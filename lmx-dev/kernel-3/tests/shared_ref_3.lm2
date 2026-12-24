@@ -1,0 +1,103 @@
+include: "<stddef.h>"
+
+# shared_ref_3.lm2 (mac-haiku, 23 December 2026; for mac-sonnet: case 3 of «The cases first» in dev/k3-actors/fable/SHARED-REFERENCES-IN-SAVED-TEXT-20261223.md).
+# The graph: Root holds Parent, which holds Child; Child's place owner is declared `:@Parent 0`.
+# The program aims the places at run time, after the base text is read: Child\owner is aimed at Parent, the Structure that holds Child.
+# The checks: sys.toLmx gives a text that is EXACTLY the expected text below; sys.fromLmx of it and sys.toLmx again give the same bytes;
+# and the identity holds in the restored graph: Child's owner, after the restore, is the Parent that holds Child. Each failed check returns its own code (set-up 1 to 3, texts 4 to 7, set-up 8 to 10, identity 11 to 15).
+# The expected text is the Writer's own markup, as mac-sonnet's run printed it for slice 1 (no trailing line break): a Structure is `name(` ... `)`,
+# a pointer place is `name :TYPE @path` with the declared TYPE (the page's form, line 55); a target written later is reached through the common
+# ancestor, and a Structure whose parent is another's is a mention `name: Other` (case 4):
+#   Root: Parent(Child(
+#       owner :@Parent @Parent
+#   ))
+# What today's Writer does (read on 23 December on f472c8b6b, nothing run here; the printed forms: mac-sonnet's run on 1a47c49fa+b3ae4db17 gives the addresses, their slice 1 gives the forms above):
+# - The place prints as the declared TYPE and the decimal address of Parent: `owner :@Parent N_P` (printer.lm2:450-478). Mac-sonnet's run printed `owner :@Parent 5217948192`. No name, no path.
+# - The parent link is not written: writer.lm2, graph_walk.lm2 and printer.lm2 never read `parent` for the text; the parent is set by sys.changeParent (records.lm2:162).
+# Corrected on 23 December after mac-sonnet's run (SHARED-REFS-20261223.md): the text is made with Literal\arena_bytes_count\text, the lookups start at root,
+# and the pointer record is written and read through the record itself, (cast: (@@) cell). Not run: check_file only; the run is mac-sonnet's. Not verified
+# here: that the record's first word is its address (the run decides; builder.lm2:196 writes `{@T 0}`).
+SharedRef3:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 1
+        source :@char "Root:\n    Parent:\n        Child:\n            owner :@Parent 0\n"
+        bytes :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        if: bytes = 0
+            return: 2
+        root :@KernelLmx sys.fromLmx(arena bytes)
+        if: root = 0
+            return: 3
+        rootStruct :@KernelLmx SharedRef3\lookup\find(arena root "Root")
+        if: rootStruct = 0
+            return: 8
+        parentStruct :@KernelLmx SharedRef3\lookup\find(arena rootStruct "Parent")
+        child :@KernelLmx SharedRef3\lookup\find(arena parentStruct "Child")
+        owner :@KernelLmx SharedRef3\lookup\find(arena child "owner")
+        if: parentStruct = 0 || child = 0 || owner = 0
+            return: 9
+        if: SharedRef3\aim\set(owner parentStruct) != 0
+            return: 10
+        text :@KernelLmx sys.toLmx(arena root)
+        if: text = 0
+            return: 4
+        expected :@char "Root: Parent(Child(\n    owner :@Parent @Parent\n))"
+        if: length(text) != Memory\text\measure(expected) || Memory\left_right_count\compare((cast: (@char) text\storage) expected Memory\text\measure(expected)) != 0
+            return: 5
+        again :@KernelLmx sys.fromLmx(arena text)
+        if: again = 0
+            return: 6
+        text2 :@KernelLmx sys.toLmx(arena again)
+        if: text2 = 0 || length(text2) != length(text) || Memory\left_right_count\compare((cast: (@char) text2\storage) (cast: (@char) text\storage) length(text)) != 0
+            return: 7
+        rootStruct2 :@KernelLmx SharedRef3\lookup\find(arena again "Root")
+        if: rootStruct2 = 0
+            return: 11
+        parent2 :@KernelLmx SharedRef3\lookup\find(arena rootStruct2 "Parent")
+        child2 :@KernelLmx SharedRef3\lookup\find(arena parent2 "Child")
+        if: parent2 = 0 || child2 = 0
+            return: 12
+        owner2 :@KernelLmx SharedRef3\lookup\find(arena child2 "owner")
+        if: owner2 = 0
+            return: 13
+        if: SharedRef3\read_target\address(owner2) != (cast: (@) parent2)
+            return: 14
+        return: 0
+    lookup:
+        arena :@KernelArena
+        structure :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        # the cell of structure whose name is word (a Structure or a place), 0 where there is none
+        find:
+            cells :@@ (cast: (@@) structure\storage)
+            at :size_t 0U
+            while: at < length(structure)
+                name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                if: name != 0 && Printer\arena_name_word\equals(arena name word) != 0
+                    return: (cast: (@KernelLmx) cells[at])
+                at := at + 1U
+            return: 0
+    ---
+    aim:
+        cell :@KernelLmx
+        target :@KernelLmx
+        return: int
+        # the pointer record itself gets the address of target: its first word, written through the record (mac-sonnet's correction)
+        set:
+            slots :@@ (cast: (@@) cell)
+            slots[0] := (cast: (@) target)
+            return: 0
+    ---
+    read_target:
+        cell :@KernelLmx
+        return: @
+        # the address the pointer record holds, read through the record itself (mac-sonnet's correction)
+        address:
+            slots :@@ (cast: (@@) cell)
+            return: slots[0]
+    ---
+end: SharedRef3

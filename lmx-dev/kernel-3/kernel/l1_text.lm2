@@ -25,15 +25,23 @@ immutable:
                 name:
                     return: Text\words\among(bytes, count, reserved_text\words())
             ---
-            # ONE spelling for the C name of an identifier that is a reserved word of C99: the names of C inside a unit are the translator's choice, so the source's name (`register`, `signed`) prevents nothing
+            # ONE spelling for the C name of an identifier: a platform word or a name beginning lmwm_ (platform_rule), a reserved word of C99 or a name beginning lmw_ (c99_rule): the names of C inside a unit are the translator's choice, so the source's name (`register`, `signed`) prevents nothing
             # (html/LMX_grammar :146); every writer of an identifier puts this before the name, and it is empty for any other
+            # two switches, one method: platform_rule 1 applies the platform words and their lmwm_ spelling; c99_rule 1 applies the C99 words and their lmw_ spelling.
+            # an identifier of the source (declared or referenced) takes both; a name that a writer prints raw, as the base does, takes the platform rule only, so the
+            # first commit changes no C99 spelling; a function name takes the C99 rule only, an exported method keeps its written name (decision of 23 December 2026)
             spelled_prefix:
                 bytes :@char
                 count :size_t
+                platform_rule :int
+                c99_rule :int
                 return: @char
                 of:
                     # a name of the source that begins as the spelling does takes it too, so that no two names meet: `register` is lmw_register, `lmw_register` is lmw_lmw_register (the translator's own names begin with lm_, lm0_ and l_)
-                    if: L1Text\words\reserved\name(bytes count) != 0 || (count >= 4U && Memory\left_right_count\compare(bytes "lmw_" 4U) = 0)
+                    # a platform word takes lmwm_ by the same rule with its own spelling: `max` is lmwm_max, `lmwm_max` is lmwm_lmwm_max (no platform word begins with lmw_, so the two spellings never meet)
+                    if: platform_rule != 0 && (L1Text\words\platform\name(bytes count) != 0 || (count >= 5U && Memory\left_right_count\compare(bytes "lmwm_" 5U) = 0))
+                        return: "lmwm_"
+                    if: c99_rule != 0 && (L1Text\words\reserved\name(bytes count) != 0 || (count >= 4U && Memory\left_right_count\compare(bytes "lmw_" 4U) = 0))
                         return: "lmw_"
                     return: ""
             ---
@@ -41,6 +49,36 @@ immutable:
                 return: @char
                 words:
                     return: "auto break case char const continue default do double else enum extern float for goto if inline int long register restrict return short signed sizeof static struct switch typedef union unsigned void volatile while _Bool _Complex _Imaginary"
+            ---
+            # the platform words: the names of the macros of the platform's headers (the 104 names of dev/k3-work/helper/win_macros/macro_words_include-win32.txt; none of them is a C99 word),
+            # in four groups of 26, each one text of words parted by single spaces, read as reserved_text is
+            platform_words_1:
+                return: @char
+                words:
+                    return: "iswalnum iswalpha iswascii iswcntrl iswdigit iswgraph iswlower iswprint iswpunct iswspace iswupper iswxdigit setjmp timerclear timercmp timerisset assert diskfree_t errno gai_strerror getwc getwchar isgreater isgreaterequal isleadbyte isless"
+            ---
+            platform_words_2:
+                return: @char
+                words:
+                    return: "islessequal islessgreater isunordered lstrcat lstrcmp lstrcmpi lstrcpy lstrcpyn lstrlen max min putwc putwchar stderr stdin stdout swprintf vswprintf wcswcs wpopen wsprintf wvsprintf abnormal_termination access alloca and"
+            ---
+            platform_words_3:
+                return: @char
+                words:
+                    return: "and_eq bitand bitor cdecl compl environ exception_code exception_info far fpclassify h_addr h_errno in_addr6 interface isascii iscsym iscsymf isfinite isinf isnan isnormal matherr memcpy mingw_getsp near not"
+            ---
+            platform_words_4:
+                return: @char
+                words:
+                    return: "not_eq onexit_t or or_eq pascal pclose popen s6_addr s6_bytes s6_words s_addr s_host s_imp s_impno s_lh s_net setjmpex signbit snprintf static_assert sys_errlist sys_nerr toascii vsnprintf xor xor_eq"
+            ---
+            # whether a name is one of the platform words: the bytes question of the reserved words, asked of each of the four groups (Text\words\among)
+            platform:
+                bytes :@char
+                count :size_t
+                return: int
+                name:
+                    return: Text\words\among(bytes, count, platform_words_1\words()) != 0 || Text\words\among(bytes, count, platform_words_2\words()) != 0 || Text\words\among(bytes, count, platform_words_3\words()) != 0 || Text\words\among(bytes, count, platform_words_4\words()) != 0
             ---
         ---
         # whether a door name, without its door c., is a C struct tag the platform gives (the documented facts of the bootstrap: c.timespec
@@ -311,7 +349,7 @@ immutable:
                 add:
                     return: bytes\add(word Memory\text\measure(word))
             ---
-            # the identifier as written: a name in backquotes is written without them; a word of C99 takes its C spelling, one that is a system TYPE is refused
+            # the identifier as written: a name in backquotes is written without them; a platform word or a word of C99 takes its spelling, one that is a system TYPE is refused
             ident:
                 name :@char
                 size :size_t
@@ -323,7 +361,10 @@ immutable:
                     if: n >= 2U && name[0] = '`' && name[n - 1U] = '`'
                         start := 1U
                         n := n - 2U
-                    prefix :@char L1Text\words\spelled_prefix\of(name size)
+                    # the platform rule reads the name the source writes, without its backquotes; the C99 rule reads the name as it is, as the base does
+                    prefix :@char L1Text\words\spelled_prefix\of(name + start, n, 1, 0)
+                    if: Memory\text\measure(prefix) = 0U
+                        prefix := L1Text\words\spelled_prefix\of(name, size, 0, 1)
                     if: bytes\add(prefix Memory\text\measure(prefix)) != 0
                         return: 1
                     return: bytes\add(name + start n)

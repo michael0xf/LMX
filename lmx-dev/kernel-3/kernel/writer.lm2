@@ -202,6 +202,7 @@ immutable:
                     Memory\address\free(state\page\out)
                     Memory\address\free(state\page)
                 Memory\address\free(state\forms)
+                Memory\address\free(state\chain)
                 Memory\address\free(state)
                 return: failed
         ---
@@ -622,7 +623,7 @@ immutable:
             target :@
             return: int
             # `@` and the path of target as a program would write it from the cell at slot of holder: a first name that is visible back and up, then steps down
-            # (html/LMX_grammar :856). 0 written; 1 where the target is of the arena and what is saved holds no such path; 2 where the value is the address of nothing
+            # (html/LMX_semantics :856). 0 written; 1 where the target is of the arena and what is saved holds no such path; 2 where the value is the address of nothing
             # the arena holds: a number that a source gave a pointer place (an address candidate, LMX_semantics 11.3), written as a number
             pathed:
                 arena :@KernelArena state\page\arena
@@ -633,36 +634,51 @@ immutable:
                 if: Records\value\type_of((cast: (@byte) target)) != Types\arena_to_ref_lmx\structure(arena)
                     return: 2
                 aim :@KernelLmx (cast: (@KernelLmx) target)
-                up :@@KernelLmx (cast: (@@KernelLmx) Memory\count_size\allocate(128U sizeof(@KernelLmx)))
-                if: up = 0
-                    return: 1
-                # the chains from the root down: of the target, and of the holder
+                # the chains from the root down, of the target and of the holder, in the one room of the writer, which follows the depth. A chain of parents that never
+                # reaches the root (two Structures made each other's parent) is no path
+                limit :size_t 1048576U
                 depth :size_t 0U
                 step :@KernelLmx aim
-                while: step != 0 && step != root && depth < 64U
-                    up[depth] := step
+                while: step != 0 && step != root && depth < limit
                     depth := depth + 1U
                     step := step\parent
                 if: step != root
-                    Memory\address\free(up)
                     return: 1
                 below :size_t 0U
                 step := holder
-                while: step != 0 && step != root && below < 64U
-                    up[64U + below] := step
+                while: step != 0 && step != root && below < limit
                     below := below + 1U
                     step := step\parent
                 if: step != root
-                    Memory\address\free(up)
                     return: 1
+                needed :size_t depth + below
+                if: needed > state\chain_room
+                    wider :size_t 2U * needed + 16U
+                    grown :@@KernelLmx (cast: (@@KernelLmx) Memory\count_size\allocate(wider sizeof(@KernelLmx)))
+                    if: grown = 0
+                        return: 1
+                    Memory\address\free(state\chain)
+                    state\chain := grown
+                    state\chain_room := wider
+                up :@@KernelLmx state\chain
+                at_up :size_t 0U
+                step := aim
+                while: at_up < depth
+                    up[at_up] := step
+                    at_up := at_up + 1U
+                    step := step\parent
+                step := holder
+                while: at_up < needed
+                    up[at_up] := step
+                    at_up := at_up + 1U
+                    step := step\parent
                 common :size_t 0U
-                while: common < depth && common < below && up[depth - 1U - common] = up[64U + below - 1U - common]
+                while: common < depth && common < below && up[depth - 1U - common] = up[depth + below - 1U - common]
                     common := common + 1U
                 # the first name of the path: an ancestor of the holder by its own name; else a branch written before the cell; else the common ancestor
                 start :size_t common
                 if: common = depth
                     if: depth = 0U
-                        Memory\address\free(up)
                         return: 1
                     start := depth - 1U
                 else:
@@ -680,14 +696,13 @@ immutable:
                     while: at < length(shared)
                         if: cells[at] = (cast: (@) first)
                             first_at := at
-                        if: common < below && cells[at] = (cast: (@) up[64U + below - 1U - common])
+                        if: common < below && cells[at] = (cast: (@) up[depth + below - 1U - common])
                             mine_at := at
                         if: common >= below && cells + at = mine
                             mine_at := at
                         at := at + 1U
                     if: first_at >= mine_at
                         if: common = 0U
-                            Memory\address\free(up)
                             return: 1
                         start := common - 1U
                 # steps from the start down to the target; each name one in its Structure, and the first one hidden by no nearer level
@@ -697,7 +712,6 @@ immutable:
                     parent_of := up[depth - start]
                 head :@KernelLmx Writer\state_structure_child_to_ref_lmx\named(state parent_of (cast: (@) up[index]))
                 if: head = 0
-                    Memory\address\free(up)
                     return: 1
                 nearer :@KernelLmx holder
                 while: nearer != 0 && nearer != parent_of
@@ -705,7 +719,6 @@ immutable:
                     each :size_t 0U
                     while: each < length(nearer)
                         if: Names\arena_slot\lookup(arena held + each) = head && held[each] != (cast: (@) up[index])
-                            Memory\address\free(up)
                             return: 1
                         each := each + 1U
                     nearer := nearer\parent
@@ -721,13 +734,11 @@ immutable:
                     index := index - 1U
                     name :@KernelLmx Writer\state_structure_child_to_ref_lmx\named(state under (cast: (@) up[index]))
                     if: name = 0
-                        Memory\address\free(up)
                         return: 1
                     Printer\state_word\write(state\page "\\")
                     Writer\state_name\spelled(state name)
                 if: steps_left > 0U
                     Printer\state_word\write(state\page ")")
-                Memory\address\free(up)
                 return: 0
         ---
         state_form:
@@ -1520,6 +1531,9 @@ immutable:
                     return: 0
                 i :size_t 1U
                 while: i < count
+                    # `K.*` at the end of the name, as the Reader reads it (kernel/scan.lm2)
+                    if: i + 2U = count && bytes[i] = '.' && bytes[i + 1U] = '*'
+                        return: 1
                     if: Text\value\is_word_byte(bytes[i]) = 0 && (bytes[i] != '.' || Scan\text_end_index_start_to_int\inner_dot(bytes count i) = 0)
                         return: 0
                     i := i + 1U

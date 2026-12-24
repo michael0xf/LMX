@@ -1,0 +1,7 @@
+# `import: K.*` of a kernel package, then its fields by their own names; a spaced `.*` stays the operation
+DotImport:
+    import: Platform.*
+    return: int
+    run:
+        text_code\line("dot import" 7)
+        return: 0

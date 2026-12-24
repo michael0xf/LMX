@@ -1,0 +1,22 @@
+# a write into a name of a block through its path and through \a; the other name stays
+RootIntWrite:
+    import: @layout
+    S:
+        int: a := 4, b := 6
+        return: int
+        sum:
+            return: a + b
+        bump:
+            \a := 20
+            return: \a
+    ---
+    return: int
+    run:
+        S\int\a := 9
+        if: S\int\a != 9 || S\int\b != 6
+            return: 1
+        if: S\bump() != 20
+            return: 2
+        if: S\int\a != 20
+            return: 3
+        return: 0

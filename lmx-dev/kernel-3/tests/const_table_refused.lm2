@@ -37,7 +37,7 @@ ConstTableRefusedCheck:
             declarations :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "fnptr: Answer () int\nstruct: Row\n    number :int 0\n    callee :Answer 0\n"))
             if: declarations = 0
                 return: 10
-            methods :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "const:\n    numbers :[]Row [[\"text\" 0]]\n"))
+            methods :@KernelLmx L1Graph\read\source(arena PrinterCheck\arena_text\made(arena "const:\n    numbers :[]Row [[nobody 0]]\n"))
             if: methods = 0
                 return: 11
             rule :@char 0
@@ -45,7 +45,7 @@ ConstTableRefusedCheck:
             text :@char L1Unit\write(arena := arena, declarations := declarations, methods := methods, source := "const_table_refused.lm2", refused_rule := @rule, refused_node := @culprit)
             if: text != 0
                 return: 13
-            if: rule = 0 || c.strcmp(rule "a const table cell is a number, a function name or 0") != 0
+            if: rule = 0 || c.strcmp(rule "a const table cell is a number, a text, a function name or 0") != 0
                 return: 14
             return: 15
     ---

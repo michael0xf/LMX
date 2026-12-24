@@ -1,0 +1,11 @@
+# a program with its own `Service` at its root, beside the kernel's `Service`: the program's own wins
+Service:
+    value :int
+    return: int
+    run:
+        return: value + 2
+RootService:
+    import: @layout
+    return: int
+    run:
+        return: Service\run(6)

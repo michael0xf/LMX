@@ -79,6 +79,11 @@ immutable:
                         if: Text\value\is_word_byte(text[i]) != 0 || Scan\text_end_index_start_to_int\inner_dot(text end_index i) != 0
                             i := i + 1U
                             continue
+                        # `K.*`, a package with all its members, is one name (LMX_grammar :1087, :1091): the dot and the star glued to the word and ending it; the operation
+                        # `.*` stands spaced from both its operands, so the two never meet
+                        if: text[i] = '.' && i + 1U < end_index && text[i + 1U] = '*' && (i + 2U >= end_index || text[i + 2U] = ' ' || text[i + 2U] = '\t' || text[i + 2U] = '\n' || text[i + 2U] = '\r' || text[i + 2U] = ')' || text[i + 2U] = ']' || text[i + 2U] = '}' || text[i + 2U] = ',' || text[i + 2U] = ';')
+                            i := i + 2U
+                            break
                         # a Mix mark glued inside the word is cut out of it
                         past :size_t Scan\text_end_index_start_to_size_t\glued_mark_end(text end_index i)
                         if: past = 0U

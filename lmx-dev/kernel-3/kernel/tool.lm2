@@ -419,6 +419,7 @@ immutable:
             arena :@KernelArena
             listed :@KernelArena
             components :@KernelLmx
+            packages :@KernelLmx
             folders :@KernelLmx
             @char: sources_folder program_path
             @LowerText: whole index
@@ -442,9 +443,12 @@ immutable:
                 # (Builder\arena_root_bytes_count_refusal\continued). Where the system ends is kept with the arena (KernelArena system_end): the loops of what comes after it carry the check
                 # of `running` (kernel/walk.lm2)
                 part :int 0
-                while: part < 2
+                while: part < 3
                     named :@KernelLmx components
+                    # the packages are of the system: read after the components, before the boundary (`packages: numbers`)
                     if: part = 1
+                        named := packages
+                    if: part = 2
                         arena\system_end := 0U
                         if: root != 0
                             arena\system_end := length(root)
@@ -627,7 +631,7 @@ immutable:
                 if: whole = 0 || index = 0
                     result := 3
                 # 1. THE RECIPE: read whole, parsed into the arena; its three fields; the check of `checks`
-                @KernelLmx: components := 0, product := 0, targets := 0, folders := 0
+                @KernelLmx: components := 0, product := 0, targets := 0, folders := 0, packages := 0
                 recipe_text :@char 0
                 # the recipe and the sources are read by the ONE method that reads a text for the kernel (L1Graph\arena_bytes_count_refusal\read:
                 # the Reader, then the Builder); where the reader refuses a text, the method answers 0 and leaves its document to the caller,
@@ -651,6 +655,7 @@ immutable:
                     product := Recipe\arena_root\product(arena recipe)
                     targets := Recipe\arena_root\targets(arena recipe)
                     folders := Recipe\arena_root\program(arena recipe)
+                    packages := Recipe\arena_root\packages(arena recipe)
                     checks :int Recipe\arena_root_to_int\checks(arena recipe)
                     if: product = 0 || checks < 0
                         result := 6
@@ -679,9 +684,9 @@ immutable:
                 if: result = 0
                     home\platforms := Tool\arena_targets_to_int\platforms(arena targets)
                 if: result = 0 && components != 0
-                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena components folders sources_folder program_path whole index 0 @settled @before @root_read)
+                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena components packages folders sources_folder program_path whole index 0 @settled @before @root_read)
                 if: result = 0 && components = 0
-                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena 0 folders sources_folder program_path whole index onto @settled @before @root_read)
+                    result := Tool\arena_components_folder_path_whole_index_root\read(home arena 0 packages folders sources_folder program_path whole index onto @settled @before @root_read)
                     # the tool's own cells keep their stored text where the new text changed none of them
                     if: result = 0 && settled = 0U
                         unchanged := items

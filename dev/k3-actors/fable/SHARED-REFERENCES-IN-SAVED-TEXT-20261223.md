@@ -36,6 +36,11 @@ Writer's behaviour is known by reading only** (finder), and mac-sonnet's small p
   primitives in `{type value}` records … The builder knows every kernel operator … When their operands are known
   and the result is defined, it computes that result during construction.»
 - :199: two unnamed occurrences «can also be selected by `Numbers[0]` and `Numbers[1]`».
+- :856, the order of a text, in the book's own words (Opus pointed to it): «A direct reference atom can resolve
+  backward and upward through the visible lexical tree, including self and ancestors. An explicit path starting
+  from an already available object can reach a later field of that object; the path's first segment must already
+  be available. An unresolved word does not retroactively become a reference because a matching declaration later
+  appears.»
 
 ## The rule (D: it only joins them)
 
@@ -87,10 +92,14 @@ descriptor («bind to ready binary modules and named entries», 15.3.4), a share
 
 ## The cases first (red before any code; haiku, when its queue allows)
 
-For each: build the graph by a program, `toLmx`, `fromLmx`, `toLmx` again; the two texts equal, and the stated
-identity holds in the restored graph. And what today's Writer does with it, in its own words.
+For each: build the graph by a program, `toLmx`, `fromLmx`, `toLmx` again; the two texts equal, the printed text
+is the expected one, and the stated identity holds in the restored graph. And what today's Writer does with it, in
+its own words.
 1. **Two cells on one child:** `p` and `q` both set to `@X`; after restoring, `p@` and `q@` are one address.
-2. **A cycle of two:** `A\next := @B`, `B\next := @A`; after restoring, `A\next@\next@` is A.
+2. **A cycle of two,** A written before B, both in `Root`, the cycle made by the program at run time. In the
+   TEXT that `toLmx` prints, A's cell is `@Root\B`, a path from the common ancestor, for a bare later `@B` is no
+   lawful text (:856); B's cell may say `@A`. After restoring, `A\next@\next@` is A. **The case holds the printed
+   text, not only the identity.**
 3. **A reference upward:** `Child\owner := @Parent`; after restoring it is the parent that holds Child.
 4. **A cell that holds another's Structure** (after `copy(@Source)`, which «leaves parents intact»): written once.
 5. **A pointer out of what is saved:** `toLmx` says which place.
@@ -113,3 +122,8 @@ numbers today. Not simple: 1 to 3.
   it is found, such a place is said by `toLmx`, as above.
 - An address inside a record (not a whole record): which record holds it is the arena's to answer.
 - `sys.changeParent` can make two Structures each other's parent; then neither has a place to be nested.
+
+## Accepted (Opus, 23 Dec, late)
+
+With no new form. mac-sonnet, who found it, writes slices 1 and 2; the cases go first, red. «Stop and name the
+place» stands. The three undecided stay open until a case meets them.

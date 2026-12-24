@@ -804,8 +804,11 @@ immutable:
                     exact_negative :int 0
                     exact_coefficient :ulonglong 0ULL
                     exact_exponent :int 0
-                    if: Numbers\text_count_exact_to_int\spelling(text count @exact_negative @exact_coefficient @exact_exponent) = 0
+                    if: Numbers\text_count_exact_to_int\spelling(text + signed_at count - signed_at @exact_negative @exact_coefficient @exact_exponent) = 0
                         return: 0
+                    # a zero has no sign in the value form
+                    if: signed_at != 0U && exact_coefficient != 0ULL
+                        exact_negative := 1
                     record_negative :int 0
                     record_coefficient :ulonglong 0ULL
                     record_exponent :int 0

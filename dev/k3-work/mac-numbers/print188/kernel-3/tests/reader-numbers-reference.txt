@@ -497,7 +497,7 @@ structure fields=1
 == fold_a_negative_quotient 11 33 2
 -1.5 / 0.5
 structure fields=1
-  atom "-3.0"
+  atom "-3e0"
 == fold_the_group_of_a_floating_operation_goes_with_it 17 33 2
 (0.5 + 0.25) * 4
 structure fields=1

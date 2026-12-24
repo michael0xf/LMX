@@ -30,6 +30,15 @@ immutable:
             told:
                 count :size_t 0U
                 text :@char Platform\path_out_count\read(path @count)
+                # the row S comes before the document (and its arena): a memory shortage of it gives the text back and 9, which is no row
+                # code (0 to 3); a producer that reads the file itself (shown 1, CatalogueRows) turns 9 into its own failure
+                if: shown != 0 && text != 0
+                    # the row S of a file this producer read: `S<TAB><number><TAB><hash><TAB><length><TAB><path>`, the CRC-32 of the bytes read
+                    # (8 hexadecimal digits, Catalogue\crc32) and their length
+                    read_crc :uint32_t 0U
+                    if: Catalogue\crc32\hash(text count @read_crc) != 0 || LowerOut\text_word_to_int\add(sink "S\t") != 0 || LowerOut\text_number_to_int\write(sink number) != 0 || LowerOut\text_char_to_int\put(sink '\t') != 0 || Catalogue\hex8\write(sink read_crc) != 0 || LowerOut\text_char_to_int\put(sink '\t') != 0 || LowerOut\text_number_to_int\write(sink count) != 0 || LowerOut\text_char_to_int\put(sink '\t') != 0 || LowerOut\text_word_to_int\add(sink path) != 0 || LowerOut\text_char_to_int\put(sink '\n') != 0
+                        Memory\address\free(text)
+                        return: 9
                 arena :@KernelArena 0
                 document :@P0Document 0
                 code :int 1
@@ -46,11 +55,6 @@ immutable:
                     else:
                         if: Builder\arena_root\graph(arena document\root) != 0
                             code := 1
-                if: shown != 0 && text != 0
-                    # the row S of a file this producer read: `S<TAB><number><TAB><hash><TAB><length><TAB><path>`, the hash of the bytes read
-                    read_hashed :uint64_t L1CName\fnv\hash(text count)
-                    if: LowerOut\text_word_to_int\add(sink "S\t") != 0 || LowerOut\text_number_to_int\write(sink number) != 0 || LowerOut\text_char_to_int\put(sink '\t') != 0 || Splice\text_value_to_int\hexed(sink read_hashed) != 0 || LowerOut\text_char_to_int\put(sink '\t') != 0 || LowerOut\text_number_to_int\write(sink count) != 0 || LowerOut\text_char_to_int\put(sink '\t') != 0 || LowerOut\text_word_to_int\add(sink path) != 0 || LowerOut\text_char_to_int\put(sink '\n') != 0
-                        return: 1
                 LowerOut\text_word_to_int\add(sink "F ")
                 LowerOut\text_number_to_int\write(sink number)
                 LowerOut\text_char_to_int\put(sink ' ')
@@ -393,14 +397,66 @@ immutable:
                 Memory\address\free(chain)
                 return: 0
         ---
+        # zlib's CRC-32 of count bytes of path: the reflected polynomial 0xEDB88320 (3988292384), the start 0xFFFFFFFF and the end XOR
+        # 0xFFFFFFFF, so that value is zlib.crc32 of the same bytes. A table of its 256 values is made for each call, and each byte is
+        # one look-up in it. The value goes to value@; 0, or 3 where memory is short (the value is then not written)
+        crc32:
+            path :@char
+            count :size_t
+            value :@uint32_t
+            return: int
+            hash:
+                table :@uint32_t (cast: (@uint32_t) Memory\count_size\allocate(256U sizeof(uint32_t)))
+                if: table = 0
+                    return: 3
+                k :size_t 0U
+                while: k < 256U
+                    entry :uint32_t (cast: (uint32_t) k)
+                    bit :size_t 0U
+                    while: bit < 8U
+                        if: (entry & 1U) != 0U
+                            entry := 3988292384U ^ (entry >> 1U)
+                        else:
+                            entry := entry >> 1U
+                        bit := bit + 1U
+                    table[k] := entry
+                    k := k + 1U
+                crc :uint32_t 4294967295U
+                n :size_t 0U
+                while: n < count
+                    crc := table[(crc ^ (cast: (uint32_t) ((cast: (@byte) path)[n]))) & 255U] ^ (crc >> 8U)
+                    n := n + 1U
+                value@ := crc ^ 4294967295U
+                Memory\address\free(table)
+                return: 0
+        ---
+        # the eight lowercase hexadecimal digits of value, the most significant first, at the end of sink; 0, or 1 where memory is short
+        hex8:
+            sink :@LowerText
+            value :uint32_t
+            return: int
+            write:
+                k :size_t 0U
+                while: k < 8U
+                    nibble :int (cast: (int) ((value >> (28U - 4U * (cast: (uint) k))) & 15U))
+                    digit :char (cast: (char) (48 + nibble))
+                    if: nibble > 9
+                        digit := (cast: (char) (87 + nibble))
+                    if: LowerOut\text_char_to_int\put(sink digit) != 0
+                        return: 1
+                    k := k + 1U
+                return: 0
+        ---
         index_text_to_int:
             index :@LowerText
             layout :@LowerText
             sink :@LowerText
+            rows :int
             return: int
             # the rows of every file that the tool has read, a path a line of its index, each under a row of its own that names it:
             # `S <number> <hash> <length> <path>`, the hash and the length taken from `layout` (one line a file, in the order of the index,
-            # written where the tool read the file: kernel/tool.lm2), and the path last
+            # written where the tool read the file: kernel/tool.lm2), and the path last. Where rows is not 0, the rows F, D and N of each
+            # file follow its row S (number_path_text); where it is 0, the row S alone is written (the calls producer's sources)
             files:
                 at :size_t 0U
                 number :size_t 0U
@@ -428,10 +484,14 @@ immutable:
                     LowerOut\text_char_to_int\put(sink '\t')
                     LowerOut\text_word_to_int\add(sink path)
                     scarce :int LowerOut\text_char_to_int\put(sink '\n')
-                    Catalogue\number_path_text\told(number path sink 0)
+                    if: rows != 0
+                        Catalogue\number_path_text\told(number path sink 0)
                     Memory\address\free(path)
                     if: scarce != 0
                         return: 1
                     at := stop + 1U
+                # every line of the layout is the row of a line of the index: a layout with lines left over is no answer
+                if: lat != layout\used
+                    return: 1
                 return: 0
     end: Catalogue

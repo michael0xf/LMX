@@ -26,7 +26,9 @@ CatalogueRows:
                 if: path = 0
                     return: 1
                 Memory\destination_source_count\copy(path word\storage length(word))
-                Catalogue\number_path_text\told(at path sink 1)
+                # 9: the row S of this file did not fit in memory (its text is given back there): the rows are not whole, so the producer fails
+                if: Catalogue\number_path_text\told(at path sink 1) = 9
+                    return: 3
                 # the rows of one file at a time: a scope of files may be large
                 if: sink\used != 0U
                     Platform\text_count\line(sink\bytes sink\used - 1U)

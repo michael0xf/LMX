@@ -1,11 +1,14 @@
 """The catalogue: what the producer prints is stored and queried. The producer is a stand-in that prints rows; no VM, no kernel."""
+import hashlib
 import json
 from pathlib import Path
+import random
 import sqlite3
 import sys
 import tempfile
 import types
 import unittest
+import zlib
 from unittest import mock
 
 import tools.lmx_dev as checkout
@@ -28,15 +31,45 @@ CELLS = [(1, 0, 0, "frame", 1, 0, "A", "", ""), (2, 1, 0, "record", 2, 0, "x", "
 WALK_ROWS = ["the walk of the program from its entries", "Q\t1\tA\\ready", "Q\t2\tA\\go", "a line of progress, not a row",
              "trace\t3\tcells", "Q\t3\tB\\ready", "Q\t4\tB\\step", "C\t1\t2", "C\t1\t2", "C\t1\t4", "C\t3\t2", "C\t2\t4"]
 R_LINE = "R\t0\t0\t0\t4\t5"  # outcome, errors, unwritten, methods, calls
+S_ROW = f"S\t1\t{'0' * 8}\t0\tsrc/a.lm2"  # a row S of an empty file: for the parser, where a text of rows has none
 WALK = "\n".join([*WALK_ROWS, R_LINE, ""])
 
 
-def fnv1a(data: bytes) -> str:
-    """FNV-1a, 64 bits, the reference of these tests: written apart from the importer's own, so that a test is not its own proof."""
-    value = 0xCBF29CE484222325
+FIXTURES = Path(__file__).resolve().parent / "catalogue_rows_fixtures"
+
+
+def _crc_table() -> list[int]:
+    """The table of CRC-32: for each byte, the value after eight shifts by the reflected polynomial 0xEDB88320."""
+    table = []
+    for index in range(256):
+        value = index
+        for _ in range(8):
+            value = ((value >> 1) ^ 0xEDB88320) if (value & 1) else (value >> 1)
+        table.append(value)
+    return table
+
+
+CRC_TABLE = _crc_table()
+
+
+def crc32_by_table(data: bytes) -> str:
+    """CRC-32 by the table, the reference of these tests: reflected polynomial 0xEDB88320, initial value and final XOR 0xFFFFFFFF.
+    Written apart from the importer's crc_text (zlib), so that a test is not its own proof; the first test checks it against zlib."""
+    value = 0xFFFFFFFF
     for byte in data:
-        value = ((value ^ byte) * 0x100000001B3) % (1 << 64)
-    return f"{value:016x}"
+        value = CRC_TABLE[(value ^ byte) & 0xFF] ^ (value >> 8)
+    return f"{value ^ 0xFFFFFFFF:08x}"
+
+
+def seeded_blob() -> bytes:
+    """100 KB from a fixed seed: the same bytes in every run and on every Python."""
+    return random.Random(20261224).getrandbits(8 * 102400).to_bytes(102400, "little")
+
+
+def tree_sources(top: Path) -> list[str]:
+    """The sources a walk of a tree reads: those of the tree but the ones under its tests/ folder, in the order of their paths."""
+    return [str(path) for path in sorted(top.rglob("*"))
+            if path.is_file() and path.suffix.lower() in catalogue.SUFFIXES and not path.relative_to(top).as_posix().startswith("tests/")]
 
 
 class Done:
@@ -45,23 +78,34 @@ class Done:
 
 
 class Producer:
-    """Stands for the native programs. The syntax producer: for every file of the argv, its row S (the FNV-1a 64 and the length of
+    """Stands for the native programs. The syntax producer: for every file of the argv, its row S (the CRC-32 and the length of
     the bytes it read; with `old_rows`, the two-field row of an older producer), its F line and the rows of CELLS; a file that
-    holds BROKEN is refused with one diagnostic. The calls producer, the program of a walk (argv[0] names it): prints `walk_text`
-    for every run, and `walks` keeps the argv of each run."""
+    holds BROKEN is refused with one diagnostic. The calls producer, the program of a walk (argv[0] names it): prints a row S for
+    each source the walk reads, then `walk_text`, for every run. The sources are `walk_reads` (paths) when that is set, else those
+    of the tree but the ones under its tests/; `walk_rows`, when set, are the row S lines as they are printed. `walks` keeps the
+    argv of each run."""
 
     def __init__(self):
         self.files, self.walks, self.walk_text, self.old_rows = [], [], WALK, False
+        self.walk_reads, self.walk_rows = None, None
 
     def __call__(self, argv, **kwargs):
         if argv[0] == catalogue.calls_product().binary:
             self.walks.append(list(argv))
-            return Done(0, self.walk_text.encode("utf-8"))
+            if self.walk_rows is not None:
+                rows = list(self.walk_rows)
+            else:
+                reads = self.walk_reads if self.walk_reads is not None else tree_sources(Path(argv[2]))
+                rows = []
+                for number, name in enumerate(reads, 1):
+                    data = Path(name).read_bytes()
+                    rows.append(f"S\t{number}\t{crc32_by_table(data)}\t{len(data)}\t{name}")
+            return Done(0, "\n".join([*rows, self.walk_text]).encode("utf-8"))
         out = []
         for number, name in enumerate(argv[1:], 1):
             self.files.append(Path(name).name)
             data = Path(name).read_bytes()
-            out.append(f"S\t{number}\t{name}" if self.old_rows else f"S\t{number}\t{fnv1a(data)}\t{len(data)}\t{name}")
+            out.append(f"S\t{number}\t{name}" if self.old_rows else f"S\t{number}\t{crc32_by_table(data)}\t{len(data)}\t{name}")
             if b"BROKEN" in data:
                 out += [f"F {number} 2", f"D\t{number}\t3\t5\tunclosed parenthesized form"]
                 continue
@@ -186,15 +230,25 @@ class CatalogueCase(unittest.TestCase):
         pin.write_text(json.dumps({"binarySha256": "q" * 64}), encoding="utf-8")
         self.assertEqual(self.query("definition", {"name": "A"})["items"], [])
 
-    def test_fnv1a64_is_fnv_1a_over_the_bytes_and_matches_its_test_vectors(self):
-        self.assertEqual(catalogue.fnv1a64(b"a"), "af63dc4c8601ec8c")
-        self.assertEqual(catalogue.fnv1a64(b"foobar"), "85944171f73967e8")
-        self.assertEqual(catalogue.fnv1a64(b""), "cbf29ce484222325")
-        blob = bytes(range(256)) * 3
-        self.assertEqual(catalogue.fnv1a64(blob), fnv1a(blob))
+    def test_the_reference_of_these_tests_is_crc_32_as_zlib_computes_it(self):
+        blob = seeded_blob()
+        for data in (b"", b"a", b"foobar", blob, (FIXTURES / "small.lm2").read_bytes()):
+            with self.subTest(length=len(data)):
+                self.assertEqual(crc32_by_table(data), f"{zlib.crc32(data) & 0xFFFFFFFF:08x}")
+
+    def test_crc_text_is_crc_32_over_the_bytes_and_matches_its_test_vectors(self):
+        self.assertEqual(catalogue.crc_text(b""), "00000000")
+        self.assertEqual(catalogue.crc_text(b"a"), "e8b7be43")
+        self.assertEqual(catalogue.crc_text(b"foobar"), "9ef61f95")
+        blob = seeded_blob()
+        self.assertEqual(catalogue.crc_text(blob), "f2710e6d")
+        self.assertEqual(catalogue.crc_text(blob), crc32_by_table(blob))
+        small = (FIXTURES / "small.lm2").read_bytes()
+        self.assertEqual(catalogue.crc_text(small), "a0e90def")
+        self.assertEqual(catalogue.crc_text(small), crc32_by_table(small))
 
     def test_a_row_s_gives_the_hash_length_and_path_of_its_file_in_either_order(self):
-        digest = fnv1a(b"A:\n")
+        digest = crc32_by_table(b"A:\n")
         row = f"S\t1\t{digest}\t3\tsrc/my file.lm2"
         for text in (f"{row}\nF 1 0\n", f"F 1 0\n{row}\n"):
             with self.subTest(text):
@@ -205,6 +259,7 @@ class CatalogueCase(unittest.TestCase):
         two_fields = catalogue.parse("S\t1\tsrc/a.lm2\nF 1 0\n", 1)[0]  # an old row: its path, and no hash and no length
         self.assertEqual((two_fields["hash"], two_fields["length"], two_fields["path"]), (None, None, "src/a.lm2"))
         self.assertRaises(ValueError, catalogue.parse, f"S\t1\t{digest.upper()}\t3\tsrc/a.lm2\nF 1 0\n", 1)  # the hex is lowercase
+        self.assertRaises(ValueError, catalogue.parse, f"S\t1\t{digest * 2}\t3\tsrc/a.lm2\nF 1 0\n", 1)  # 16 digits: the older FNV-1a 64
 
     def test_an_old_row_s_of_two_fields_stores_no_hash_and_its_file_is_never_fresh(self):
         self.producer.old_rows = True
@@ -229,11 +284,13 @@ class CatalogueCase(unittest.TestCase):
         (self.root / "src/b.lm2").unlink()  # a missing file is stale
         self.assertEqual(self.query("definition", {"name": "A"})["staleFiles"], 1)
 
-    def test_the_tree_digest_is_fnv_1a_over_the_names_and_the_hashes_of_its_sources(self):
-        self.write_tree()
-        listed = [("recipe.lm2", b"recipe\n"), ("tool-program.lm2", b"program\n")]  # the file under tests/ is no part of it
-        expected = fnv1a(b"".join(f"{name}\0{fnv1a(data)}\n".encode("utf-8") for name, data in listed))
-        self.assertEqual(catalogue.tree_digest(self.root, "tree"), expected)
+    def test_the_digest_of_a_walk_is_sha256_over_its_sources_sorted_by_path_and_is_made_of_the_rows(self):
+        pairs = [("tree/tool-program.lm2", "0f0e0d0c"), ("tree/recipe.lm2", None), ("tree/a b.lm2", "deadbeef")]
+        text = "tree/a b.lm2\tdeadbeef\ntree/recipe.lm2\t\ntree/tool-program.lm2\t0f0e0d0c\n"  # the lines by hand, by path
+        expected = hashlib.sha256(text.encode("utf-8")).hexdigest()
+        self.assertEqual(catalogue.tree_digest_of(pairs), expected)
+        self.assertEqual(catalogue.tree_digest_of(list(reversed(pairs))), expected)
+        self.assertEqual(catalogue.tree_digest_of([]), hashlib.sha256(b"").hexdigest())
 
     def test_sql_reads_and_nothing_else(self):
         self.build("src/a.lm2")
@@ -255,6 +312,15 @@ class CatalogueCase(unittest.TestCase):
         self.assertEqual([i["name"] for i in self.query("definition", {"name": "x"})["items"]], ["x"])
         self.assertEqual(self.query(sql="SELECT name FROM sqlite_master WHERE name = 'ledger'")["items"], [])
 
+    def test_a_database_of_this_format_made_before_walk_source_gets_the_table_on_its_next_write(self):
+        path = catalogue.database(self.root)
+        path.parent.mkdir(parents=True)
+        old = sqlite3.connect(path)
+        old.executescript(catalogue.SCHEMA + f"DROP TABLE walk_source; PRAGMA user_version = {catalogue.FORMAT};")  # format 4, no walk_source
+        old.close()
+        self.assertEqual(self.build("src/a.lm2")["nodes"], 5)  # the write adds the table this format gained later
+        self.assertEqual(self.query(sql="SELECT count(*) AS n FROM walk_source")["items"], [{"n": 0}])
+
     def test_what_is_not_there_says_so(self):
         tools = GraphTools(self.root)
         self.assertEqual(tools.query_catalogue("definition", {"name": "x"})["execution"], "unavailable")
@@ -266,7 +332,7 @@ class CatalogueCase(unittest.TestCase):
             self.assertEqual((wrong["execution"], wrong["result"]), ("unavailable", "notRun"), wrong)
 
     def test_build_calls_reads_the_q_c_e_and_r_rows_and_skips_the_lines_between_them(self):
-        found = catalogue.parse_walk(WALK)  # only the keys the rows give: the walk's B lines (names) are not part of this test
+        found = catalogue.parse_walk("\n".join([f"S\t1\t{crc32_by_table(b'')}\t0\tsrc/a.lm2", WALK]))  # only the keys the rows give: the walk's B lines (names) are not part of this test
         self.assertEqual((found["methods"], found["calls"], found["unknown"], found["end"]),
                          ([(1, "A\\ready"), (2, "A\\go"), (3, "B\\ready"), (4, "B\\step")],
                           [(1, 2), (1, 2), (1, 4), (3, 2), (2, 4)], [], [0, 0, 0, 4, 5]), found)
@@ -293,21 +359,56 @@ class CatalogueCase(unittest.TestCase):
         self.assertEqual(stored["items"], [{"walks": 0, "methods": 0, "calls": 0}])
         self.assertIn("phase=static", self.query("callers", {"name": "go"})["message"])
 
-    def test_the_same_tree_and_entry_are_not_walked_again_but_an_edit_of_the_tree_is(self):
+    def test_the_same_tree_and_entry_give_the_same_walk_and_an_edit_of_a_source_of_the_tree_stores_it_again(self):
         self.write_tree()
         first = catalogue.build_calls(self.root, "tree", "A\\ready", runner=self.producer)
         self.assertTrue(first["walked"])
         self.assertEqual([Path(name).name for name in self.producer.walks[0][1:4]], ["recipe.lm2", "tree", "tool-program.lm2"])
         self.assertEqual(self.producer.walks[0][4:], ["A\\ready"])
-        self.assertFalse(catalogue.build_calls(self.root, "tree", "A\\ready", runner=self.producer)["walked"])
-        self.write("tree/tests/probe.lm2", "edited\n")  # under tests/: no walk reads it
-        self.assertFalse(catalogue.build_calls(self.root, "tree", "A\\ready", runner=self.producer)["walked"])
+        self.assertFalse(catalogue.build_calls(self.root, "tree", "A\\ready", runner=self.producer)["walked"])  # the same files: not run
         self.assertEqual(len(self.producer.walks), 1)
-        self.write("tree/tool-program.lm2", "edited\n")  # a source of the tree
+        self.write("tree/tests/probe.lm2", "edited\n")  # under tests/: no walk reads it, and no row S of it is printed
+        self.assertFalse(catalogue.build_calls(self.root, "tree", "A\\ready", runner=self.producer)["walked"])
+        self.assertEqual(len(self.producer.walks), 1)  # the producer is not run for it either
+        self.write("tree/tool-program.lm2", "edited\n")  # a source of the walk: its file changed, so the producer runs
         self.assertTrue(catalogue.build_calls(self.root, "tree", "A\\ready", runner=self.producer)["walked"])
         self.assertEqual(len(self.producer.walks), 2)
         self.assertTrue(catalogue.build_calls(self.root, "tree", "B\\ready", runner=self.producer)["walked"])  # another entry
         self.assertEqual(len(self.producer.walks), 3)
+
+    def test_a_second_build_calls_with_the_same_rows_does_not_rewrite_the_walk(self):
+        self.write_tree()
+        self.assertTrue(catalogue.build_calls(self.root, "tree", "A\\ready", runner=self.producer)["walked"])
+        printed = [("tree/recipe.lm2", crc32_by_table(b"recipe\n")), ("tree/tool-program.lm2", crc32_by_table(b"program\n"))]
+        self.assertEqual(self.query(sql="SELECT path, hash, length FROM walk_source ORDER BY path")["items"],
+                         [{"path": printed[0][0], "hash": printed[0][1], "length": 7}, {"path": printed[1][0], "hash": printed[1][1], "length": 8}])
+        self.assertEqual(self.query(sql="SELECT hash FROM walk")["items"], [{"hash": catalogue.tree_digest_of(printed)}])
+        self.assertFalse(catalogue.build_calls(self.root, "tree", "A\\ready", runner=self.producer)["walked"])  # the same files: not run, not stored
+        self.assertEqual(len(self.producer.walks), 1)  # the producer did not run
+        self.write("tree/tool-program.lm2", "edited\n")  # its file changed: the producer runs and the walk is stored again
+        self.assertTrue(catalogue.build_calls(self.root, "tree", "A\\ready", runner=self.producer)["walked"])
+        self.assertEqual(len(self.producer.walks), 2)
+        self.assertEqual(self.query(sql="SELECT path FROM walk_source ORDER BY path")["items"],
+                         [{"path": "tree/recipe.lm2"}, {"path": "tree/tool-program.lm2"}])
+
+    def test_build_calls_takes_its_digest_from_the_rows_its_producer_printed_and_not_from_the_disk(self):
+        self.write_tree()
+        other = crc32_by_table(b"other")
+        self.producer.walk_rows = [f"S\t1\t{other}\t5\t{self.root / 'tree/recipe.lm2'}"]  # the walk printed another hash for the recipe
+        self.assertTrue(catalogue.build_calls(self.root, "tree", "A\\ready", runner=self.producer)["walked"])
+        self.assertEqual(self.query(sql="SELECT path, hash, length FROM walk_source")["items"],
+                         [{"path": "tree/recipe.lm2", "hash": other, "length": 5}])
+        self.assertEqual(self.query(sql="SELECT hash FROM walk")["items"], [{"hash": catalogue.tree_digest_of([("tree/recipe.lm2", other)])}])
+        self.walk_pin()
+        self.assertTrue(self.query("callers", {"name": "go"})["stale"])  # the disk holds other bytes now: the walk is stale
+
+    def test_parse_walk_reads_the_rows_s_in_number_order_and_an_old_row_of_two_fields_gives_no_hash(self):
+        digest = crc32_by_table(b"A:\n")
+        self.assertRaises(ValueError, catalogue.parse_walk, WALK)  # a walk with no row S says nothing of its sources: refused
+        found = catalogue.parse_walk("\n".join([f"S\t2\t{digest}\t3\tb.lm2", "S\t1\tsrc/a.lm2", *WALK_ROWS, R_LINE, ""]))
+        self.assertEqual(found["sources"], [(1, None, None, "src/a.lm2"), (2, digest, 3, "b.lm2")])
+        twice = "\n".join([f"S\t1\t{digest}\t3\ta.lm2", f"S\t1\t{digest}\t3\tb.lm2", R_LINE, ""])
+        self.assertRaises(ValueError, catalogue.parse_walk, twice)  # a number is given once
 
     def test_callers_and_callees_match_whole_names_count_sites_page_and_say_when_stale(self):
         self.write_tree()
@@ -383,6 +484,54 @@ class CatalogueCase(unittest.TestCase):
                                  ("unavailable", "notRun", catalogue.NEEDS_WALK), refused)
         self.assertEqual((len(self.producer.files), len(self.producer.walks)), runs)  # no producer ran for them
 
+    def test_a_source_added_under_a_walked_folder_makes_the_walk_stale_and_the_producer_runs_again(self):
+        self.write_tree()
+        self.write("tree/kernel/a.lm2", "A\n")
+        self.assertTrue(catalogue.build_calls(self.root, "tree", "A\\ready", runner=self.producer)["walked"])
+        self.assertFalse(catalogue.build_calls(self.root, "tree", "A\\ready", runner=self.producer)["walked"])  # the same files: not run
+        self.assertEqual(len(self.producer.walks), 1)
+        self.write("tree/kernel/b.lm2", "B\n")  # a new source of the walked folder
+        self.walk_pin()
+        self.assertTrue(self.query("callers", {"name": "go"})["stale"])  # the walk's inputs changed: stale, whatever the rows say
+        self.assertTrue(catalogue.build_calls(self.root, "tree", "A\\ready", runner=self.producer)["walked"])  # the producer runs again
+        self.assertEqual(len(self.producer.walks), 2)
+
+    def test_an_edited_recipe_makes_the_walk_stale_and_the_producer_runs_again(self):
+        self.write_tree()
+        self.producer.walk_reads = [str(self.root / "tree/tool-program.lm2")]  # the recipe is an input of the walk, no row S of it
+        self.assertTrue(catalogue.build_calls(self.root, "tree", "A\\ready", runner=self.producer)["walked"])
+        self.write("tree/recipe.lm2", "recipe with another component\n")
+        self.walk_pin()
+        self.assertTrue(self.query("callers", {"name": "go"})["stale"])
+        self.assertTrue(catalogue.build_calls(self.root, "tree", "A\\ready", runner=self.producer)["walked"])
+        self.assertEqual(len(self.producer.walks), 2)
+
+    def test_a_walk_that_printed_no_row_s_is_refused_and_stores_nothing(self):
+        self.write_tree()
+        self.producer.walk_rows = []
+        self.assertRaises(ValueError, catalogue.build_calls, self.root, "tree", "A\\ready", runner=self.producer)
+        self.assertEqual(self.query(sql="SELECT count(*) AS n FROM walk")["items"], [{"n": 0}])
+
+    def test_a_relative_path_in_a_row_s_is_refused(self):
+        self.write_tree()
+        self.producer.walk_rows = ["S\t1\t00000000\t0\ttree/tool-program.lm2"]
+        self.assertRaises(ValueError, catalogue.build_calls, self.root, "tree", "A\\ready", runner=self.producer)
+        self.assertEqual(self.query(sql="SELECT count(*) AS n FROM walk")["items"], [{"n": 0}])
+
+    def test_the_rows_s_of_a_walk_are_numbered_from_one(self):
+        self.assertRaises(ValueError, catalogue.parse_walk, "\n".join([f"S\t2\t{'0' * 8}\t0\tb.lm2", WALK]))
+
+    def test_a_walk_the_producer_ran_again_is_stored_again_and_its_listing_follows_the_tree(self):
+        self.write_tree()
+        self.producer.walk_reads = [str(self.root / "tree/tool-program.lm2")]  # the walk reads the program here, and no other source
+        self.assertTrue(catalogue.build_calls(self.root, "tree", "A\\ready", runner=self.producer)["walked"])
+        self.write("tree/kernel/new.lm2", "N\n")  # a file of the tree the walk does not read in this run
+        self.assertTrue(catalogue.build_calls(self.root, "tree", "A\\ready", runner=self.producer)["walked"])  # the producer ran: stored again
+        self.assertEqual(self.query(sql="SELECT path FROM walk_listing ORDER BY path")["items"],
+                         [{"path": "tree/kernel/new.lm2"}, {"path": "tree/tool-program.lm2"}])
+        self.assertFalse(catalogue.build_calls(self.root, "tree", "A\\ready", runner=self.producer)["walked"])  # the same files: not run
+        self.assertEqual(len(self.producer.walks), 2)
+
 
 def program_cells(body):
     """The cells of one file: the module M holds the Structure H, which holds the field e and the group G of the method m (its cells
@@ -422,7 +571,6 @@ BODY = [("record", "t", []), ("frame", "use", [("atom", "x", [])]), ("frame", "u
 # too: in the one graph a module has a parent, the root), 3 the root itself (a Structure with no parent, walk.lm2), 4 a local. The place is
 # the number of the cell in its Structure.
 BINDINGS = "x|1|1|0;t|1|4|0;e|1|2|0;f|1|2|1"
-
 
 class ReferenceResolution(unittest.TestCase):
     """Which references of `references` the last walk resolves (class Walked), with the kind of the declaration they name. The fixture
@@ -518,15 +666,15 @@ class ReferenceResolution(unittest.TestCase):
 
     # requirement (c): the rows of the B entries that parse_walk takes
     def test_parse_walk_takes_a_b_row_of_four_fields(self):
-        self.assertEqual(catalogue.parse_walk(walk_text("B|M|G|m|x|1|1|0"))["names"], {("M", "G", "m", "x", 1, 0)})
+        self.assertEqual(catalogue.parse_walk(S_ROW + "\n" + walk_text("B|M|G|m|x|1|1|0"))["names"], {("M", "G", "m", "x", 1, 0)})
 
     def test_parse_walk_refuses_a_b_row_of_three_fields(self):
         # the walk writes three fields for a step of a path (walk.lm2:8411-8416, called with place 5 at :8626 and :8637)
-        self.assertEqual(catalogue.parse_walk(walk_text("B|M|G|m|t|1|5", "B|M|G|m|x|1|1"))["names"], set())
+        self.assertEqual(catalogue.parse_walk(S_ROW + "\n" + walk_text("B|M|G|m|t|1|5", "B|M|G|m|x|1|1"))["names"], set())
 
     def test_parse_walk_refuses_a_place_of_2_to_the_31_or_more(self):
-        self.assertEqual(catalogue.parse_walk(walk_text(f"B|M|G|m|x|1|1|{2 ** 31}"))["names"], set())
-        self.assertEqual(catalogue.parse_walk(walk_text(f"B|M|G|m|x|1|1|{2 ** 31 - 1}"))["names"], {("M", "G", "m", "x", 1, 2 ** 31 - 1)})
+        self.assertEqual(catalogue.parse_walk(S_ROW + "\n" + walk_text(f"B|M|G|m|x|1|1|{2 ** 31}"))["names"], set())
+        self.assertEqual(catalogue.parse_walk(S_ROW + "\n" + walk_text(f"B|M|G|m|x|1|1|{2 ** 31 - 1}"))["names"], {("M", "G", "m", "x", 1, 2 ** 31 - 1)})
 
 
 if __name__ == "__main__":

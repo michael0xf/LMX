@@ -19,7 +19,7 @@ PACKAGE.__path__ = [str(Path(__file__).resolve().parents[1]), str(Path(checkout.
 sys.modules[PACKAGE.__name__] = PACKAGE
 from lmx_dev_under_test import catalogue, host, native_syntax  # noqa: E402
 
-from .test_catalogue import SHA, WALK, Producer, fnv1a  # noqa: E402
+from .test_catalogue import SHA, WALK, Producer, crc32_by_table  # noqa: E402
 
 FIXTURES = Path(__file__).resolve().parent / "catalogue_rows_fixtures"
 
@@ -29,7 +29,7 @@ def sample():
 
 
 def source_hash():
-    return fnv1a((FIXTURES / "small.lm2").read_bytes())
+    return crc32_by_table((FIXTURES / "small.lm2").read_bytes())
 
 
 class ReadRows(unittest.TestCase):
@@ -39,10 +39,10 @@ class ReadRows(unittest.TestCase):
         producer = (FIXTURES / "small.producer-rows.txt").read_text(encoding="utf-8")
         self.assertEqual(rows["files"], catalogue.parse(producer, 1))
         self.assertEqual((rows["files"][0]["code"], len(rows["files"][0]["nodes"]), rows["files"][0]["diag"]), (0, 80, []))
-        # the row S of the sample is the FNV-1a 64 and the length of the bytes of its file, as the fixture's file has them now
+        # the row S of the sample is the CRC-32 and the length of the bytes of its file, as the fixture's file has them now
         source = (FIXTURES / "small.lm2").read_bytes()
         self.assertEqual((rows["files"][0]["hash"], rows["files"][0]["length"], rows["files"][0]["path"]),
-                         (fnv1a(source), len(source), "small.lm2"))
+                         (crc32_by_table(source), len(source), "small.lm2"))
 
     def test_the_walk_and_the_kernel_calls_of_the_sample(self):
         rows = catalogue.read_rows(sample())
@@ -58,7 +58,7 @@ class ReadRows(unittest.TestCase):
             "a walk without its R row": "\n".join(line for line in whole.split("\n") if not line.startswith("R\t")),
             "a row T without its path": whole + "T\t1\n",
             "a row S twice": whole + "S\t1\tother.lm2\n",
-            "a row S twice, in the new form": whole + "S\t1\t" + "0" * 16 + "\t0\tother.lm2\n",
+            "a row S twice, in the new form": whole + "S\t1\t" + "0" * 8 + "\t0\tother.lm2\n",
             "a row S whose hash is not lowercase hex": whole.replace(source_hash(), source_hash().upper()),
             "a row N of a file with no S row": whole + "N\t2\t1\t0\t0\tatom\t1\t0\tx\t\t\n",
         }
@@ -106,14 +106,30 @@ class RowsBesideTheProduct(unittest.TestCase):
         for line in sample().split("\n"):
             if line.startswith("S\t"):
                 fields = line.split("\t", 4)
-                line = "\t".join([fields[0], fields[1], "0" * 16, fields[3], fields[4]])  # a hash the file on disk does not have
+                line = "\t".join([fields[0], fields[1], "0" * 8, fields[3], fields[4]])  # a hash the file on disk does not have
             lines.append(line)
         catalogue.build_rows(self.root, "\n".join(lines), catalogue.beside_database(self.product), "fixtures", producer=SHA,
                              launched_in=self.fixtures)
         length = len((FIXTURES / "small.lm2").read_bytes())
         self.assertEqual(catalogue.query_beside(self.root, self.product, "", None, "SELECT hash, length FROM file", 0, 10, 1000)["items"],
-                         [{"hash": "0" * 16, "length": length}])
+                         [{"hash": "0" * 8, "length": length}])
+        self.assertEqual(catalogue.query_beside(self.root, self.product, "", None, "SELECT hash FROM walk", 0, 10, 1000)["items"],
+                         [{"hash": catalogue.tree_digest_of([("fixtures/small.lm2", "0" * 8)])}])  # the walk's digest: of the rows, not the disk
         self.assertEqual(catalogue.query_beside(self.root, self.product, "definition", {"name": "Total"}, "", 0, 100, 1000)["staleFiles"], 1)
+
+    def test_the_walk_digest_is_made_of_the_rows_and_a_source_changed_after_the_import_is_stale(self):
+        catalogue.build_application(self.root, self.product, "fixtures", producer=SHA, launched_in=self.fixtures)
+        source = (FIXTURES / "small.lm2").read_bytes()
+        expected = catalogue.tree_digest_of([("fixtures/small.lm2", crc32_by_table(source))])
+
+        def stored():
+            return catalogue.query_beside(self.root, self.product, "", None, "SELECT hash FROM walk", 0, 10, 1000)["items"]
+
+        self.assertEqual(stored(), [{"hash": expected}])  # the digest of the row S, as the import took it
+        (self.fixtures / "small.lm2").write_bytes(source + b"\n")  # the source changes on disk after the import
+        self.assertEqual(stored(), [{"hash": expected}])  # the import is not read again
+        answer = catalogue.query_beside(self.root, self.product, "callers", {"name": "Total\\of"}, "", 0, 100, 1000)
+        self.assertEqual((answer["execution"], answer["stale"]), ("completed", True))  # the query reads the disk now: stale
 
     def test_a_row_s_of_two_fields_stores_no_hash_and_its_file_is_stale(self):
         old = "\n".join("S\t1\tsmall.lm2" if line.startswith("S\t") else line for line in sample().split("\n"))
@@ -189,6 +205,8 @@ class RowsEqualTheProducers(unittest.TestCase):
 
     def build_both(self):
         catalogue.build(self.root, "src", "lmx-dev/kernel-3", runner=self.producer)
+        # the walk reads the two sources that the rows file names, so that both imports take the same row S (the digest is of those)
+        self.producer.walk_reads = [str(self.root / "src/a.lm2"), str(self.root / "src/b.lm2")]
         catalogue.build_calls(self.root, "tree", "", runner=self.producer)
         product = self.root / "tree" / "lmx.c"
         catalogue.build_rows(self.root, self.rows_text(), catalogue.beside_database(product), "tree", producer=SHA, entries="",

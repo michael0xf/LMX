@@ -318,3 +318,36 @@ reply is not automatically discarded»; 15.15 «A timeout cannot interrupt arbit
    that were in the box when the expiry was seen are served first, then the expiry is acted on if its wait is
    still open. So a reply that had come in time is never called unanswered, and letters that keep coming cannot
    hold an expiry back for ever.
+
+## Native code in a made Thread: from where it reads the graph (24 Dec; on fifth's half page; D; nothing run)
+
+fifth (dev/k3-work/fifth/THREAD-MODE-HALFPAGE-20261224.md): a made Thread's root is the copy of Counter; compiled
+code reads the graph by a chain of indices from the PROGRAM's root (`lm0_graph`), so over the copy it reads wrong
+places. Three ways: (a) hand native code a VIEW shaped as the program's root with the copy at the module's index;
+(b) compile the reads relative to the method's own owner; (c) rows only for methods that read nothing outside
+their own Structure, the others interpreted.
+**The sentences.** 17.1 (:3425) «Sharing a binary shares machine methods, while each Thread retains its own graph
+and state»; (:3420, :3429) a parent equal to 0 «occurs at every Thread's R0», «R0 has no enclosing lexical scope»;
+15.5.1 (:2880) «In an interpreted Thread the interpreter executes the graph and calls the native implementation of
+a method where one exists. Native code never enters the interpreter». The author, 18 December
+(LMX_blog/2026-12-18-names-only-in-tool-threads-native-default.md:7, :27, :39): «делайте прямые вызовы и дефолт
+нативынй»; «интерпретатор это сам отдельный L3 Thread … очевидно он не может одновременно с native использовать
+тот же граф»; «нативная откомпилированная часть не должна о нем ничего знать».
+**Not (a) (D).** The view is a Structure made to look like the maker's root, standing in a Thread whose graph is
+its own and whose R0 has no parent: a shadow of another Thread's graph, kept only so that an address by the wrong
+base goes on working.
+**(b) is the sense (D).** One machine method is shared by Threads whose roots differ, so it cannot reach a place
+from «the root»: it reaches it from what is the same in every Thread that can run it, the owner it is called on.
+It is also what the author's default asks: a made Thread is native by default, on the binary's own methods over
+its own graph. It changes the C of every program, so it has a page of its own before any code; it meets slice 5
+of KERNEL-NAMES (the kernel's places from the kernel's root, one for the process and sealed).
+**(c) first, and its check is of all that the row can reach.** A native method calls other compiled methods
+directly, and those read by the same chain: the kernel's among them (`Platform\…`), for the kernel's cells are
+reached from the same root. So «reads nothing outside its own Structure» is asked of the method AND of every
+method it can call natively; one that fails it has no row in the copy and is interpreted. A read outside the copy
+fails; it never reads the maker.
+**Who chooses the mode at `endturn`:** beyond fifth's lines there are 15.5.1 (:2880), :3044 and 16.x (:3392) «In an
+interpreted Thread a call whose target has no native entry is interpreted. Nothing is compiled implicitly …
+endturn alone does not compile», and the author's words above. None gives a form by which a program says the
+mode. fifth's D (ready code: native; else interpreted) is his «дефолт нативынй» with the book's :3392; no form is
+to be added.

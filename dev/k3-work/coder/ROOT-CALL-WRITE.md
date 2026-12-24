@@ -4,6 +4,8 @@ Today on join199 (tool t199): `root_call` 0; `root_call_write` 15 «the field is
 Each method copies the root declaration into a local C variable (`SumSignature sumPtr = &l_…sum;`): the graph's cell is not read.
 
 ## Agreed with fifth (one letter, after fable_pc COMPILED-CODE-AND-THE-GRAPH-20261224.md)
+
+(One rule, not two: point 1 below says WHICH cells are records; the first line here says WHAT the record of a signature place holds.)
 - The cell of a place whose declared TYPE is a signature of the graph (`@`, `lmx`) holds the Structure's address, by the TYPE, not by what is inside.
 - The call: actuals as addresses of the values (as interpreter.lm2 about :5201), `int` result and failure,
   `Calls\row_thunks_count_actuals_result_failure_graph\call(Tables\arena_key\native_row(arena, address), c.lm_native_thunks, count, actuals, &result, &failure, graph)`.
@@ -28,3 +30,9 @@ Each method copies the root declaration into a local C variable (`SumSignature s
 3. **Result and shape.** The local of the result has the result TYPE of the place's signature, not `int`. Before the call the row's shape is compared with the shape of the place's signature (known at translation); unequal is the same failure by words.
 4. **`takes & 6`** is a valid program failing at run: its words say «not written yet» with the method's name; a row of NOT-WRITTEN-YET owned by fifth (the one entry of a row for a method with hidden places); a red case by those words stands now.
 5. **The channel of the failure** is the one compiled code already uses for a check at run (:1454: a null pointer, an array index, …); no new one.
+
+## fable_pc read cdc9225e0: the five points stand; the order
+
+1. The count of point 1 first (haiku), two columns: DATA fields, CODE locals (the kernel's graph and three programs), with the change of the graph's text size and of the ready C; to fable_pc and Opus before part 1.
+2. Name here the readers of a local's declaration that do not take the record kind as they do for `i :int 0`.
+3. Then the parts as numbered; (a) a target declared below the place, (b) `pair` with the printed path, (c) a made Thread — as cases. The `diff` case and the red case of point 4 go in with part 4.

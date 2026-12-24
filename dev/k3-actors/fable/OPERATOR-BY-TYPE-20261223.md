@@ -228,3 +228,14 @@ TYPE and no value is, by :339, a record with its type word and no value bytes; t
 that binds every other one (:143, :221). Until that slice the two shapes are refused by name. Not taken: the look
 of the description by its spelling from the compiled method (`Literal arena_spelled system`): a search by a name
 at every read, and a second way to a word the graph is to hold.
+**The fact (examples; read from the builder's and the printer's code, the graph not dumped):** `x :double 4.0` is a
+`{type value}` record whose type is the description; `x :double` with no value is a record too, of the absent-value
+family, whose target is the description; only `x :double f()` stays a Structure {`:`, TYPE, frame} whose TYPE cell
+is the written NAME, bound to no description. And a written TYPE as a value, `T :lmx int`, is not taken today (15,
+«name int», from a run).
+**So:** shapes 1 and 2 are one load now. **One slice for the builder, two places of one rule (D):** a written
+constant TYPE is bound to its canonical description when the graph is built, (i) as the declared TYPE of a
+declaration whose value is a retained computation, and (ii) in a value position (`T :lmx int`,
+`sys.descriptor(int)`), where the builder stores the finished `{lmx address}` (:177). Until then shape 3 and (ii) are
+refused by name. A case for shapes 1 and 2, since the fact is read and not run: `a :double 4.0`, `b :double`,
+`c :int`; `type(a) = type(b)` holds, `type(a) = type(c)` does not.

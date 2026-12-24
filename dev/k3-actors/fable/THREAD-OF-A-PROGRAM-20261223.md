@@ -125,3 +125,71 @@ method is walked, for: the kernel of the graph is not the program's own». The t
 answers of that walk, not of a whole translation by the current tree. haiku repeats all three, with the
 interpreter, on a tool that has main's kernel as its own (j159). And «turns: 0» is main's kernel; on fifth's slice
 of the root's turns the same program should give 3. **Until the repeat, read the three results as provisional.**
+
+## What a turn of a made Thread runs (23 Dec, late; on fifth's question; D, from the book's general sentences)
+
+fifth asked which of two: (1) the made Thread has no body, each turn runs the call of one letter; (2) Counter's own
+entry code runs as each turn, like the root. **Both are one rule, the root's own, and a made Thread is no special
+case:**
+- «A parent equal to 0 … occurs at every Thread's R0» (:3420): the made Thread has its R0, the copy of Counter.
+- The R0's own CODE is its main algorithm and «runs from its beginning as CODE» (:3415), at its first turn; «no
+  Main wrapper or alternate root dispatch is inferred». A METHOD inside Counter is no entry: «A method description
+  stored in DATA does not by itself become an entry point» (the same place). So in the example shown to the author
+  (`Counter` with `count` and a method `run`) the Thread runs nothing until a letter calls `run`.
+- A letter that carries a call is run in a turn of its own, the reached method with its own DATA: «received Messages
+  use their reached method's actual DATA»; «The recipient executes the incoming call … each in its own serial turns»
+  (15.11.3); «A turn consumes at most one admitted input» (15.5.1).
+- `sys.endturn()` in the main algorithm asks for another turn at the entry (17.7). A main algorithm that returns, or
+  that is empty, is complete and gets no further turn; the Thread lives on for its letters. This is the root's rule
+  too: there the parent stub takes the file's exit value and closes the program.
+- The Thread ends by `success := 1` found at a turn's end, or by `running = 0` (15.9). A return never ends a made
+  Thread.
+- With no letter and no turn of the main algorithm asked, it takes no turn and waits (WAITING-FOR-A-LETTER).
+So (1) is what comes out for a Counter with no CODE of its own, and (2) for a Counter that has some.
+
+**One thing the first case must show, not decided here:** a method of Counter that names a place OUTSIDE Counter by
+a path from the program's root. The made Thread's graph is the copy of Counter and nothing else («Other data and
+references … are supplied explicitly», 15.5; «Sharing a binary shares machine methods, while each Thread retains
+its own graph and state», :3424), so such a path has no place in it and must never reach the maker's graph in
+silence. What the translator and the run do with it today is to be reported by its name.
+
+## Slice 3, `post:` with `ask` and `answer`: three points and one of order (23 Dec, late; on mac-opus's questions; D; nothing run)
+
+The cut is mac-opus's, `dev/k3-work/texts/post/README.md`. What the book settles, by its general sentences:
+1. **Which input of an answer takes the value: the ordinary call decides.** 15.11.1: the result «is sent to every
+   explicitly prepared answer destination; each recipient then performs its own ordinary call»; 15.11: «map
+   arguments and results» by «the common LMX rules». So the value is the ONE POSITIONAL ACTUAL of that call:
+   `answer: Sink\accept` is the call `Sink\accept(R)`, and `answer: Sink\accept(from := 2)` is
+   `Sink\accept(R, from := 2)`, bound exactly as those calls written by hand. No rule «the one input left without a
+   value», and no refusal of its own. A destination with no input is lawful: «A no-argument handler is triggered by
+   its exchange event» (15.11.3); it is called without the value.
+2. **What the sender may check: what the declared TYPE of the reference says, as for every path through a
+   reference.** `worker :@Thread` says nothing of Counter, so the check of the call is the recipient's, on its own
+   lane: the book has a section for it, 15.10 «Checking an incoming operation». A refusal there is the book's
+   `undelivered` (15.11: «Handle refusal to deliver an original request before execution»), with the original
+   recipient and the actuals as they were formed. The sender checks its own side: the actuals, and that each answer
+   can take one value. **No inference from a `sys.thread(@S)` that happens to be in sight:** one `post:` would be
+   checked in two ways by where its Thread was made. Saying the Structure in the TYPE has a form already, the
+   declared requirement of the place; whether what `sys.thread` gives is admitted at `:@Counter` is not decided
+   here and is not needed for this slice.
+3. **An `ask` with no `answer` is lawful** (15.11.1 «A no-result callable produces no synthetic reply»; 15.11.2 «A
+   deliberate no-result call is not unanswered merely because no reply exists»). The general form of «no reply»: a
+   reply is sent where the sender prepared a wait, and a wait is prepared where the post has any destination for an
+   outcome of that ask: an `answer`, a `catch` of a declared exit, an `unanswered`. With none, the letter carries
+   no wait and the recipient stages nothing.
+**Order:** 15.8.2 «Outgoing letters remain staged during a turn. A successful boundary publishes them in staging
+order; a failed boundary discards unpublished staging. Already performed graph mutations remain.» It holds for
+`post:`. The waits of a failed turn go with its staging, so nothing is `unanswered` for a request that never left;
+and the timeout's start («when the original letter is sent», 15.11.2) is the boundary that publishes (D).
+
+## A correction to the second program's result (mac-opus, 23 Dec, late; its run, not mine)
+
+What I concluded from program 2 was wrong. `post:` was not misread. The program had a Structure named `Service`,
+and `Service` is a Structure of the kernel (`service.lm2`) at the same root: the program's own became a second of
+that name, and the walk took its definition for code; hence the refusal 11 «the local is read before anything
+gives it a value». With other names the translator answers honestly, 15, «a form is not written yet: call_method
+post». **So the small slice «the forms of the mail are refused by their own names» is not needed and is struck.**
+What the program uncovered instead is larger: 96 names of the kernel are taken from every program (Opus has it).
+The book's sentence that this breaks, html/LMX_grammar.en.md :1087-1089: «Every kernel package separates its first
+field with one dot and later steps with `\`: `math.cephes\sqrt`, `sys.c\layout` …» and «An ordinary user Structure
+with the same name retains its own paths, such as `net\layers`.»

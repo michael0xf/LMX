@@ -147,3 +147,14 @@ the body; that Thread runs the turn and answers; the cell is cleared. Taken. My 
   as it finds any service. What the lent turn runs (the checks, not the body) is said by the lender and carried by
   the letter; the executor does not read it.
 - By the long way the same cell is written at the birth of the Thread on the program's arena: one path for both.
+
+## Withdrawn in part: the program's names are not fields of the kernel's root (23 Dec, late)
+
+Two sentences of «The form» and of section 1 above are withdrawn: «P's Structures become fields after the kernel's»
+and «P is in the one graph and finds the kernel lexically, as fields of the same root». By them a program that
+names its own Structure `Service` clashes with the kernel's; 100 names of the kernel are taken from every program.
+The rule is the book's (the grammar :1087-1093) and the author's of 16 December: a program reaches the kernel by a
+package with a dot, and its own names are its own. What stands of this page: the tool takes a text into the graph
+it has and compiles it, with no second reading of the kernel. What changes: the text's root is its own. The whole
+is in KERNEL-NAMES-AND-PROGRAM-NAMES-20261223.md. A kernel TEST, which is kernel code, still continues the kernel's
+root, as this page has it.

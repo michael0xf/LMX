@@ -1,0 +1,21 @@
+--- /tmp/tb/join.lm2	2026-12-24 09:59:54.094764000 -0300
++++ /tmp/tb/mine.lm2	2026-12-24 09:59:54.343161500 -0300
+@@ -3841,9 +3841,6 @@
+             # declares a failure (takes 2 and 4) is not called, and one that takes the graph (1) only where the graph is the running Thread's own
+             by_row:
+                 arena :@KernelArena state\arena
+-                # a call with no input has no table of the inputs given: a letter that asks a method of none is such a call
+-                if: present = 0 && count != 0U
+-                    return: Interpreter\flows\next
+                 held :@KernelLmx Tables\arena_key\native(arena method)
+                 if: held = 0 || Records\value\type_of((cast: (@byte) held)) != Types\arena_to_ref_lmx\structure(arena) || length(held) != 1U
+                     return: Interpreter\flows\next
+@@ -3869,7 +3866,7 @@
+                 graph :@KernelLmx (cast: (@KernelLmx) method\parent)
+                 # every input stands in its place, the call gave each of them
+                 taken :size_t 0U
+-                while: taken < count
++                while: present != 0 && taken < count
+                     if: present[taken] = 0
+                         return: Interpreter\flows\next
+                     taken := taken + 1U

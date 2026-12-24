@@ -56,8 +56,8 @@ fi
 # `packages:`, beside the case's other packages, and the program is one root line that reaches the entry by the dot, `Entry.run()`. A file of programs/, a
 # library's test, a file with its own root lines and the second build of a `two:` case stay a program (`program:`).
 dotted=
-# LMX_CASE_KERNEL: the second build of a `two:` case of tests/, whose source the kernel printed itself: kernel code too
-if [ -n "$ENTRY" ] && [ -n "$program" ] && { [ -n "${LMX_CASE_KERNEL:-}" ] || { [ -d "$KERNEL3/tests" ] && [ "$folder" = "$(cd "$KERNEL3/tests" && pwd)" ]; }; }; then
+# A library's own test is library code, built by `packages:` with the library. LMX_CASE_KERNEL: the second build of a `two:` case of tests/, whose source the kernel printed itself: kernel code too
+if [ -n "$ENTRY" ] && [ -n "$program" ] && { [ -n "${LMX_CASE_KERNEL:-}" ] || { case $folder in */libraries/*/tests) true ;; *) false ;; esac; } || { [ -d "$KERNEL3/tests" ] && [ "$folder" = "$(cd "$KERNEL3/tests" && pwd)" ]; }; }; then
     packages=$(echo $packages $program)
     program=
     dotted=1

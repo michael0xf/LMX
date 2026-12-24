@@ -40,4 +40,19 @@ DecimalFromInt:
         row[1] := n
         if: !DecimalFromInt\is\run(row[1] "-7")
             return: 6
+        # a written number is taken by its own spelling, exactly: more digits than an int or a double holds, a point, a minus, an exponent
+        big :decimal 12345678901234567890.5
+        if: !DecimalFromInt\is\run(big "12345678901234567890.5")
+            return: 7
+        p :decimal 0.1
+        q :decimal 0.2
+        three :decimal p + q
+        if: !DecimalFromInt\is\run(three "0.3")
+            return: 8
+        p := -1.50
+        if: !DecimalFromInt\is\run(p "-1.50")
+            return: 9
+        p := 2.5e3
+        if: !DecimalFromInt\is\run(p "2.5E+3") || !DecimalFromInt\is\run(-7 "-7")
+            return: 10
         return: 0

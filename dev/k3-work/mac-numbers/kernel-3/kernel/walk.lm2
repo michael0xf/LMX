@@ -653,6 +653,29 @@ immutable:
             state :@WalkState
             slot :@@
             return: @KernelLmx
+            # the spelling of the number written at slot (a minus of a negative numeral in front), by which a `decimal` takes it exactly; 0 where the cell holds no written number
+            written_digits:
+                arena :@KernelArena state\arena
+                field :int Printer\arena_place\field(arena slot)
+                if: field = Printer\field\atom
+                    if: Walk\state_slot_to_int\spelled(state slot) = 0
+                        return: 0
+                    number :@KernelLmx Names\arena_slot\lookup(arena slot)
+                    opening_byte :char (((cast: (@char) number\storage))@)
+                    if: opening_byte = '"' || opening_byte = '\''
+                        return: 0
+                    return: number
+                if: field != Printer\field\record && field != Printer\field\literal
+                    return: 0
+                record :@byte (cast: (@byte) slot@)
+                if: Records\value\type_of(record) = Types\arena_to_ref_lmx\literal_spelling(arena)
+                    held :@@ (cast: (@@) record)
+                    return: (cast: (@KernelLmx) held@)
+                named_digits :@KernelLmx Names\arena_address\lookup(arena (cast: (@) record))
+                if: named_digits = 0 || Printer\arena_value_name\matches(arena record named_digits) = 0
+                    alone :@byte record
+                    named_digits := WalkText\arena_slot_to_lmx\item(arena (cast: (@@) @alone))
+                return: named_digits
             checking:
                 arena :@KernelArena state\arena
                 word :@KernelLmx Names\arena_slot\lookup(arena slot)
@@ -3466,6 +3489,18 @@ immutable:
                 arena :@KernelArena state\arena
                 if: into = 0
                     return: 1
+                # a written number at a `decimal` place is taken by its own spelling, exactly, not through an int or a double
+                if: Types\arena_type_to_int\decimal_cell(arena into) != 0
+                    literal_kind :int Walk\state_slot_to_int\decimal_literal(state value)
+                    if: literal_kind = 2
+                        state\wanted := Names\arena_slot\lookup(arena value)
+                        Walk\state_rule_to_int\refuse(state "a decimal takes a written number as digits with at most one point and an exponent, 34 significant digits at most")
+                        return: 1
+                    if: literal_kind = 1
+                        if: Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "text_to_decimal" "from") = 0
+                            state\wanted := Names\arena_slot\lookup(arena value)
+                            Walk\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Decimal")
+                        return: 1
                 shown :@WalkType Walk\state_to_ref_type\cell(state)
                 if: shown = 0
                     return: 1
@@ -3482,7 +3517,7 @@ immutable:
                 written_number :int (cast: (int) (shown\open != 0 || shown\bare != 0 || shown\integer != 0))
                 wanted :@KernelTypeFields (cast: (@KernelTypeFields) into\storage)
                 # an int goes into a `decimal` place exactly, by the library's conversion (the table of common TYPEs: decimal with int is decimal); a written whole number that is an int too
-                if: Types\arena_type_to_int\decimal_cell(arena into) != 0 && from = Types\arena_to_ref_lmx\integer(arena) && (written_number = 0 || shown\integer != 0)
+                if: Types\arena_type_to_int\decimal_cell(arena into) != 0 && from = Types\arena_to_ref_lmx\integer(arena)
                     if: Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "int_to_decimal" "from") = 0
                         state\wanted := Names\arena_slot\lookup(arena value)
                         Walk\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Decimal")
@@ -3609,6 +3644,18 @@ immutable:
                 arena :@KernelArena state\arena
                 if: into = 0
                     return: 0
+                # a written number at a `decimal` place: the library reads its spelling, which the value's writer puts as a C string (state quoted)
+                if: Types\arena_type_to_int\decimal_cell(arena into) != 0 && Walk\state_slot_to_int\decimal_literal(state value) = 1
+                    reader :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "text_to_decimal" "from")
+                    if: reader = 0
+                        return: 0
+                    reading_callee :@KernelLmx state\callee
+                    state\callee := reader
+                    if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                        return: -1
+                    state\callee := reading_callee
+                    state\quoted := value
+                    return: 1
                 shown :@WalkType Walk\state_to_ref_type\cell(state)
                 if: shown = 0
                     return: 0
@@ -8493,6 +8540,51 @@ immutable:
                     second :int (cast: (int) (((cast: (@char) name\storage) + 1U)@))
                     return: (cast: (int) (second >= 48 && second <= 57))
                 return: (cast: (int) (first = 34 || first = 39 || (first >= 48 && first <= 57)))
+            # a written number at a `decimal` place: 1 where it is taken by its spelling (digits, one point, an exponent, at most 34 significant digits, decQuad's exponent range), 2 where it is a number
+            # that cannot be taken exactly (a suffix, hexadecimal, more digits), 0 where the cell is no written number. A `-` over a numeral is a number too
+            decimal_literal:
+                arena :@KernelArena state\arena
+                cell :@@ slot
+                if: Printer\arena_place\field(arena slot) = Printer\field\frame
+                    sign :@KernelLmx Names\arena_slot\lookup(arena slot)
+                    under :@KernelLmx (cast: (@KernelLmx) slot@)
+                    if: sign = 0 || length(under) != 1U || Printer\arena_name_word\equals(arena sign "-") = 0
+                        return: 0
+                    cell := (cast: (@@) under\storage)
+                digits :@KernelLmx Walk\state_slot_to_ref_lmx\written_digits(state cell)
+                if: digits = 0
+                    return: 0
+                bytes :@char (cast: (@char) digits\storage)
+                count :size_t length(digits)
+                at :size_t 0U
+                if: count != 0U && bytes[0] = '-'
+                    at := 1U
+                if: at >= count || bytes[at] < '0' || bytes[at] > '9'
+                    return: 0
+                int: significant := 0, points := 0, leading := 1
+                while: at < count && ((bytes[at] >= '0' && bytes[at] <= '9') || (bytes[at] = '.' && points = 0))
+                    if: bytes[at] = '.'
+                        points := 1
+                    else:
+                        if: bytes[at] != '0'
+                            leading := 0
+                        if: leading = 0
+                            significant := significant + 1
+                    at := at + 1U
+                power :int 0
+                if: at < count && (bytes[at] = 'e' || bytes[at] = 'E')
+                    at := at + 1U
+                    if: at < count && (bytes[at] = '+' || bytes[at] = '-')
+                        at := at + 1U
+                    if: at >= count
+                        return: 2
+                    while: at < count && bytes[at] >= '0' && bytes[at] <= '9'
+                        if: power < 100000
+                            power := power * 10 + (cast: (int) bytes[at]) - '0'
+                        at := at + 1U
+                if: at != count || significant > 34 || power > 6000
+                    return: 2
+                return: 1
             # how tightly the node at slot binds, which says where the text of an expression needs a bracket (lower.lm2 job_number_to_int strength): an operand never needs one (1000), a prefix
             # operation binds as the unary operations of C (170), a suffix one as the suffixes (160), a conditional 15, an operation of two by the priority of its sign
             strength:
@@ -12017,6 +12109,22 @@ immutable:
                     taken := taken + 1U
                 arena :@KernelArena state\arena
                 field :int Printer\arena_place\field(arena slot)
+                if: state\quoted != 0 && state\quoted = slot
+                    state\quoted := 0
+                    number_cell :@@ slot
+                    minus :int 0
+                    if: field = Printer\field\frame
+                        number_holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                        number_cell := (cast: (@@) number_holder\storage)
+                        minus := 1
+                    spelling :@KernelLmx Walk\state_slot_to_ref_lmx\written_digits(state number_cell)
+                    if: spelling = 0 || LowerOut\text_word_to_int\add(text "\"") != 0
+                        return: 2
+                    if: minus != 0 && LowerOut\text_char_to_int\put(text '-') != 0
+                        return: 2
+                    if: LowerOut\text_bytes_count_to_int\add(text (cast: (@char) spelling\storage) length(spelling)) != 0 || LowerOut\text_word_to_int\add(text "\"") != 0
+                        return: 2
+                    return: 0
                 if: field = Printer\field\literal || field = Printer\field\record
                     return: spelled()
                 if: field = Printer\field\atom

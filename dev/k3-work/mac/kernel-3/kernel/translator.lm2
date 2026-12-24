@@ -71,6 +71,7 @@ immutable:
             methods :@LowerText
             taken :@char
             taken_size :size_t
+            native_names :@LowerText
             return: @KernelLmx
             answer:
                 made :@KernelLmx 0
@@ -113,8 +114,26 @@ immutable:
                 LowerOut\text_to_int\release(whole)
                 if: first\l1 = 0
                     return: 0
+                if: phase = 0
+                    # what the reader and the printer of C refuse in this unit is a refusal of the source, as the tool answers it: the next phase of sys.compile is run on a Structure of its own, its text is not kept
+                    tried :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(SysCompileFields) / sizeof(@))
+                    if: tried = 0
+                        return: 0
+                    shown :@SysCompileFields (cast: (@SysCompileFields) tried\storage)
+                    shown\errors := 0
+                    shown\l1 := 0
+                    shown\c := 0
+                    shown\unwritten := 0
+                    shown\tests := 0
+                    shown\compared_text := 0
+                    if: Translator\arena_made_declarations_methods_to_ref_lmx\compiled(arena tried declarations methods taken taken_size native_names) = 0
+                        return: 0
+                    if: shown\errors != 0 && length(shown\errors) != 0U
+                        Translator\arena_errors_kind_to_int\stamp(arena shown\errors 11)
+                        first\errors := shown\errors
+                        first\l1 := 0
                 if: phase = 1
-                    return: Translator\arena_made_declarations_methods_to_ref_lmx\compiled(arena made declarations methods taken taken_size)
+                    return: Translator\arena_made_declarations_methods_to_ref_lmx\compiled(arena made declarations methods taken taken_size native_names)
                 return: made
         ---
         # THE NEXT PHASE: the two texts read by the Reader into this arena, and the unit printed. A text the Reader refuses, or a
@@ -126,6 +145,7 @@ immutable:
             methods :@LowerText
             taken :@char
             taken_size :size_t
+            native_names :@LowerText
             return: @KernelLmx
             compiled:
                 detail :@char 0
@@ -152,7 +172,7 @@ immutable:
                 added_methods :@LowerText LowerOut\to_ref_text\new()
                 if: added_declarations = 0 || added_methods = 0
                     return: 0
-                if: NativeThunks\write(arena := arena, methods := method_graph, declarations_text := declarations, added_declarations := added_declarations, added_methods := added_methods) != 0
+                if: NativeThunks\write(arena := arena, methods := method_graph, declarations_text := declarations, native_names := native_names, added_declarations := added_declarations, added_methods := added_methods) != 0
                     return: Translator\arena_made_rule_node_to_ref_lmx\refused(arena made "the native rows and thunks of the unit are not written" 0)
                 if: LowerOut\text_bytes_count_to_int\add(declarations added_declarations\bytes added_declarations\used) != 0
                     return: 0
@@ -519,7 +539,10 @@ immutable:
                 taken :@char 0
                 taken_size :size_t 0U
                 compared_text :@KernelLmx 0
-                walked :int Unit\arena_entries_declarations_methods_errors_to_int\write(arena entries declarations methods @errors @unwritten asked @taken @taken_size @compared_text unchanged)
+                native_names :@LowerText LowerOut\to_ref_text\new()
+                if: native_names = 0
+                    return: 0
+                walked :int Unit\arena_entries_declarations_methods_errors_to_int\write(arena entries declarations methods @errors @unwritten asked @taken @taken_size @compared_text unchanged native_names)
                 answer :@KernelLmx 0
                 if: walked = 0 || walked = 1
                     pending :int (cast: (int) (unwritten != 0 && length(unwritten) != 0U))
@@ -543,7 +566,7 @@ immutable:
                             empty_fields\tests := 0
                             empty_fields\compared_text := 0
                     else:
-                        answer := Translator\arena_phase_errors_declarations_methods_to_ref_lmx\answer(arena phase errors declarations methods taken taken_size)
+                        answer := Translator\arena_phase_errors_declarations_methods_to_ref_lmx\answer(arena phase errors declarations methods taken taken_size native_names)
                     if: answer != 0 && phase = 1
                         with_unwritten :@SysCompileFields (cast: (@SysCompileFields) answer\storage)
                         with_unwritten\unwritten := unwritten

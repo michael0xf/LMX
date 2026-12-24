@@ -135,6 +135,8 @@ immutable:
             taken_size :@size_t
             compared_text :@@KernelLmx
             unchanged :size_t
+            # where given: the C name of every method of the walk, a line each in the order of the walk (native_thunks.lm2: a method's row is its line)
+            native_names :@LowerText
             return: int
             write:
                 taken@ := 0
@@ -194,6 +196,18 @@ immutable:
                     # the groups of the root, listed once for every reader of the declarations
                     group_count :size_t 0U
                     groups :@@ Walk\arena_rooted_to_ref_ref\groups(arena root @group_count)
+                    # a selected Structure (sys.translate) stands apart from the program's root: its own modules are read with the root's
+                    if: groups != 0 && state\code_root != 0 && state\code_root != root
+                        own_count :size_t 0U
+                        own :@@ Walk\arena_rooted_to_ref_ref\groups(arena state\code_root @own_count)
+                        wide :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena, (group_count + own_count + 1U) * sizeof(@), sys.alignof(@)))
+                        if: own = 0 || wide = 0
+                            outcome := 2
+                        else:
+                            Memory\destination_source_count\copy((cast: (@byte) wide) (cast: (@byte) groups) group_count * sizeof(@))
+                            Memory\destination_source_count\copy((cast: (@byte) (wide + group_count)) (cast: (@byte) own) own_count * sizeof(@))
+                            groups := wide
+                            group_count := group_count + own_count
                     if: target = 0 || groups = 0 || LowerOut\text_word_word_to_int\once(declarations "include: " "\"<stddef.h>\"") != 0
                         outcome := 2
                     if: outcome = 0
@@ -209,6 +223,13 @@ immutable:
                         if: aliased_answer = 2
                             outcome := 2
                         if: aliased_answer = 1
+                            outcome := 1
+                            Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "a signature that an alias names has an input with no TYPE text" root)
+                    if: outcome = 0 && state\code_root != 0 && state\code_root != root
+                        own_aliased :int Walk\state_holder_text_to_int\aliases(state state\code_root declarations 0U)
+                        if: own_aliased = 2
+                            outcome := 2
+                        if: own_aliased = 1
                             outcome := 1
                             Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "a signature that an alias names has an input with no TYPE text" root)
                     if: outcome = 0
@@ -235,6 +256,8 @@ immutable:
                 if: outcome = 0 && declarations != 0 && state\protos != 0 && state\protos\used != 0U
                     if: LowerOut\text_word_to_int\add(declarations "prototype:\n") != 0 || LowerOut\text_bytes_count_to_int\add(declarations state\protos\bytes state\protos\used) != 0
                         outcome := 2
+                if: outcome = 0 && native_names != 0
+                    outcome := Unit\state_text_to_int\native_names(state native_names)
                 LowerOut\text_to_int\release(state\protos)
                 state\protos := 0
                 if: outcome = 1
@@ -318,7 +341,13 @@ immutable:
                 state\callee := open
                 if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0
                     return: 2
-                LowerOut\text_word_to_int\add(out "()\n        if: arena = 0\n            return: 70\n        lm0_graph :@KernelLmx ")
+                LowerOut\text_word_to_int\add(out "()\n        if: arena = 0\n            return: 70\n")
+                # the platforms the program is written for (the rows of `targets` of its recipe), said to its arena before its graph is read: what it asks of sys.translate is judged by them
+                if: arena\platforms != 0
+                    LowerOut\text_word_to_int\add(out "        arena\\platforms := ")
+                    LowerOut\text_number_to_int\write(out (cast: (size_t) arena\platforms))
+                    LowerOut\text_word_to_int\add(out "\n")
+                LowerOut\text_word_to_int\add(out "        lm0_graph :@KernelLmx ")
                 state\callee := load
                 if: Walk\state_slot_text_to_int\named_path(state 0 out) != 0
                     return: 2
@@ -977,6 +1006,40 @@ immutable:
         # walk's records, never the text: a method that reads the graph, and the calls (by the numbers of the methods, their places in reach). A group needs the pointer where one of its methods reads or calls
         # into a group that needs it (the closure over the records), and then every method of it takes it, for its header is the group's. Afterwards reads_graph says for each method number whether it needs
         # it. 0 where it is done, 1 where memory is short
+        state_text_to_int:
+            state :@WalkState
+            names :@LowerText
+            return: int
+            # THE NUMBERS OF THE METHODS: the walk's methods in its order, the number of a method being the line of its C name (0 the first). Here the method's
+            # Structure (`node`) and its number (`number`) stand together: the binding of a graph's method to its native row is made at this place
+            native_names:
+                arena :@KernelArena state\arena
+                number :size_t 0U
+                at :size_t 0U
+                while: at < state\reach_count
+                    node :@KernelLmx (cast: (@KernelLmx) state\reach[at])
+                    at := at + 1U
+                    # a variant of a named branch of os: is the same function of C as its method under default: it has no row of its own
+                    if: (state\protos != 0 && Unit\state_node_to_int\selected(state node) = 0) || Unit\arena_lmx_to_ref_lmx\target(arena node) != 0
+                        continue
+                    top :@KernelLmx node\parent
+                    while: top != 0 && top\parent != 0 && Walk\arena_rooted_to_int\module_level(arena top) = 0
+                        top := top\parent
+                    if: top = 0
+                        continue
+                    named :@LowerText LowerOut\to_ref_text\new()
+                    if: named = 0 || LowerOut\text_lmx_to_int\add(named Names\arena_address\lookup(arena (cast: (@) top))) != 0 || LowerOut\text_char_to_int\put(named '\\') != 0
+                        return: 2
+                    if: Walk\state_group_text_to_int\chain(state node\parent named) != 0 || LowerOut\text_char_to_int\put(named '\\') != 0 || Walk\state_node_text_to_int\written(state node named) != 0
+                        return: 2
+                    c_name :@char L1CName\name(path := named\bytes, path_count := named\used)
+                    LowerOut\text_to_int\release(named)
+                    if: c_name = 0 || LowerOut\text_word_to_int\add(names c_name) != 0 || LowerOut\text_char_to_int\put(names '\n') != 0
+                        return: 2
+                    Memory\address\free(c_name)
+                    number := number + 1U
+                return: 0
+        ---
         state_sinks_to_int:
             state :@WalkState
             gnodes :@@
@@ -1604,13 +1667,14 @@ immutable:
                     member :@@ (inner + at)
                     state\list := block
                     state\index := at
-                    if: Printer\arena_place\field(arena member) != Printer\field\atom
-                        member_name :@KernelLmx 0
-                        member_value :@@ Builder\arena_member_to_ref_ref\value(state\arena member @member_name)
-                        if: member_value != 0
-                            if: Unit\state_slot_key_to_int\root(state member_value key) != 0
-                                return: 1
-                        else:
+                    member_name :@KernelLmx 0
+                    member_held :@ 0
+                    member_value :@@ Builder\arena_member_to_ref_ref\value(state\arena block at @member_name @member_held)
+                    if: member_value != 0
+                        if: Unit\state_slot_key_to_int\root(state member_value key) != 0
+                            return: 1
+                    else:
+                        if: Printer\arena_place\field(arena member) != Printer\field\atom
                             if: Unit\state_list_key_at_to_int\cell(state block key at) != 0
                                 return: 1
                     at := at + 1U

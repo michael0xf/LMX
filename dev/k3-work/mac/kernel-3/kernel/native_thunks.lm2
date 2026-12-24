@@ -11,6 +11,7 @@ immutable:
         arena :@KernelArena
         methods :@KernelLmx
         declarations_text :@LowerText
+        native_names :@LowerText
         added_declarations :@LowerText
         added_methods :@LowerText
         return: int
@@ -53,7 +54,11 @@ immutable:
                             continue
                         if: NativeThunks\arena_module_to_int\listed(arena module_name module_value declarations_text rows shapes @count) != 0
                             return: 1
-            made :int NativeThunks\text_count_to_int\printed(shapes rows count added_declarations added_methods)
+            ordered :@LowerText LowerOut\to_ref_text\new()
+            if: ordered = 0 || NativeThunks\text_text_to_int\ordered(rows native_names ordered @count) != 0
+                return: 1
+            made :int NativeThunks\text_count_to_int\printed(shapes ordered count added_declarations added_methods)
+            LowerOut\text_to_int\release(ordered)
             LowerOut\text_to_int\release(rows)
             LowerOut\text_to_int\release(shapes)
             return: made
@@ -82,7 +87,10 @@ immutable:
                         member :@@ L1Graph\slot_at\address(group member_at)
                         member_at := member_at + 1U
                         name :@KernelLmx L1Graph\cell_name\lookup(arena member)
-                        if: name = 0 || L1Graph\head_equals\same(arena name "return") != 0 || L1EmitDecl\code_child\check(arena member) = 0 || L1Headers\heads\same(arena name "prototype" 9U) != 0
+                        if: name = 0 || L1Graph\head_equals\same(arena name "return") != 0 || L1EmitDecl\code_child\check(arena member) = 0
+                            continue
+                        # as the emitter: `prototype` names a declaration, unless the member holds a method
+                        if: L1Headers\heads\same(arena name "prototype" 9U) != 0 && L1EmitFn\holds_method\check(arena member) = 0
                             continue
                         path :@LowerText LowerOut\to_ref_text\new()
                         noted :@LowerText LowerOut\to_ref_text\new()
@@ -97,7 +105,8 @@ immutable:
                         number :size_t 0U
                         if: NativeThunks\text_to_int\shaped(noted declarations_text shapes @number) != 0
                             return: 1
-                        if: LowerOut\text_char_to_int\put(rows '[') != 0 || LowerOut\text_word_to_int\add(rows c_name) != 0 || LowerOut\text_char_to_int\put(rows ' ') != 0 || LowerOut\text_number_to_int\write(rows number) != 0 || LowerOut\text_word_to_int\add(rows "] ") != 0
+                        # a line of a function: its C name, a space, its shape
+                        if: LowerOut\text_word_to_int\add(rows c_name) != 0 || LowerOut\text_char_to_int\put(rows ' ') != 0 || LowerOut\text_number_to_int\write(rows number) != 0 || LowerOut\text_char_to_int\put(rows '\n') != 0
                             return: 1
                         count@ := count@ + 1U
                         Memory\address\free(c_name)
@@ -167,6 +176,22 @@ immutable:
                     i := i + 1U
                 return: 0
         ---
+        text_bytes_count_to_count:
+            lines :@LowerText
+            name :@char
+            size :size_t
+            return: size_t
+            # where the line of this name begins in `lines` (name, space, shape, newline); lines\used where there is none
+            line:
+                at :size_t 0U
+                while: at < lines\used
+                    if: at + size < lines\used && lines\bytes[at + size] = ' ' && Memory\left_right_count\compare(lines\bytes + at name size) = 0
+                        return: at
+                    while: at < lines\used && lines\bytes[at] != '\n'
+                        at := at + 1U
+                    at := at + 1U
+                return: lines\used
+        ---
         text_count_to_int:
             shapes :@LowerText
             rows :@LowerText
@@ -174,11 +199,10 @@ immutable:
             added_declarations :@LowerText
             added_methods :@LowerText
             return: int
-            # the declarations (the thunk TYPE, the records of the tables, one fnptr a shape) and the methods (the thunks, the tables)
             printed:
                 declarations :@LowerText added_declarations
                 methods :@LowerText added_methods
-                if: LowerOut\text_word_to_int\add(declarations "fnptr: lm_native_thunk (actuals :@@; result :@; failure :@; entry :@) int\nfnptr: lm_native_fn () void\nstruct: lm_native_row\n    entry :@ 0\n    shape :int 0\nstruct: lm_native_shape\n    thunk :lm_native_thunk 0\nstruct: lm_native_count\n    rows :size_t 0\n") != 0
+                if: LowerOut\text_word_to_int\add(declarations "fnptr: lm_native_thunk (actuals :@@; result :@; failure :@; entry :@) int\nfnptr: lm_native_fn () void\nstruct: lm_native_row\n    entry :@ 0\n    shape :uint 0\nstruct: lm_native_shape\n    thunk :lm_native_thunk 0\nstruct: lm_native_count\n    rows :size_t 0\n") != 0
                     return: 1
                 thunks :@LowerText LowerOut\to_ref_text\new()
                 table :@LowerText LowerOut\to_ref_text\new()
@@ -216,6 +240,59 @@ immutable:
                     return: 1
                 LowerOut\text_to_int\release(thunks)
                 LowerOut\text_to_int\release(table)
+                return: 0
+        ---
+        text_text_to_int:
+            lines :@LowerText
+            names :@LowerText
+            out :@LowerText
+            count :@size_t
+            return: int
+            # the rows: first one for every name of the walk, in its order (a name with no function of the unit keeps its number with a row of zeros), then
+            # one for every other function
+            ordered:
+                count@ := 0U
+                from :size_t 0U
+                at :size_t 0U
+                while: names != 0 && at < names\used
+                    if: names\bytes[at] != '\n'
+                        at := at + 1U
+                        continue
+                    line :size_t NativeThunks\text_bytes_count_to_count\line(lines names\bytes + from at - from)
+                    at := at + 1U
+                    from := at
+                    count@ := count@ + 1U
+                    if: line = lines\used
+                        if: LowerOut\text_word_to_int\add(out "[0 0] ") != 0
+                            return: 1
+                        continue
+                    if: NativeThunks\text_count_text_to_int\row(lines line out) != 0
+                        return: 1
+                    # taken: a line that begins with `#` is no name any more
+                    lines\bytes[line] := '#'
+                start :size_t 0U
+                while: start < lines\used
+                    if: lines\bytes[start] != '#'
+                        if: NativeThunks\text_count_text_to_int\row(lines start out) != 0
+                            return: 1
+                        count@ := count@ + 1U
+                    while: start < lines\used && lines\bytes[start] != '\n'
+                        start := start + 1U
+                    start := start + 1U
+                return: 0
+        ---
+        text_count_text_to_int:
+            lines :@LowerText
+            line :size_t
+            out :@LowerText
+            return: int
+            # the row `[name shape] ` of the line that begins at `line`
+            row:
+                end :size_t line
+                while: end < lines\used && lines\bytes[end] != '\n'
+                    end := end + 1U
+                if: LowerOut\text_char_to_int\put(out '[') != 0 || LowerOut\text_bytes_count_to_int\add(out lines\bytes + line end - line) != 0 || LowerOut\text_word_to_int\add(out "] ") != 0
+                    return: 1
                 return: 0
         ---
         text_bytes_count_number_to_int:

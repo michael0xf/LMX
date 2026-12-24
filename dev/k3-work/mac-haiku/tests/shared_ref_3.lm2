@@ -5,14 +5,14 @@ include: "<stddef.h>"
 # The program aims the places at run time, after the base text is read: Child\owner is aimed at Parent, the Structure that holds Child.
 # The checks: sys.toLmx gives a text that is EXACTLY the expected text below; sys.fromLmx of it and sys.toLmx again give the same bytes;
 # and the identity holds in the restored graph: Child's owner, after the restore, is the Parent that holds Child. Each failed check returns its own code (set-up 1 to 3, texts 4 to 7, set-up 8 to 10, identity 11 to 15).
-# The expected text (the book's forms, from the page's table: a pointer place with a target writes `name :lmx @path`; a later sibling is reached through
+# The expected text (the book's forms, from the page's table, line 55: a pointer place with a target writes `name :TYPE @path`, TYPE as declared, `:@X` as in `p :@Model @xs[1]`; a target written later is reached through
 # the common ancestor; a Structure whose parent is another's is a mention `name: Other`; a Structure is written once, under its parent):
 #   Root:
 #       Parent:
 #           Child:
-#               owner :lmx @Parent
-# What today's Writer does (read on 23 December, nothing run; the references are the code's own lines):
-# - The place prints as the decimal address of Parent, `owner :@lmx N_P` (printer.lm2:450-478): no name, no path.
+#               owner :@Parent @Parent
+# What today's Writer does (read on 23 December on f472c8b6b, nothing run here; where a printed form is given it is mac-sonnet's run on 1a47c49fa+b3ae4db17):
+# - The place prints as the declared TYPE and the decimal address of Parent: `owner :@Parent N_P` (printer.lm2:450-478). Mac-sonnet's run printed `owner :@Parent 5217948192`. No name, no path.
 # - The parent link is not written: writer.lm2, graph_walk.lm2 and printer.lm2 never read `parent` for the text; the parent is set by sys.changeParent (records.lm2:162).
 # Corrected on 23 December after mac-sonnet's run (SHARED-REFS-20261223.md): the text is made with Literal\arena_bytes_count\text, the lookups start at root,
 # and the pointer record is written and read through the record itself, (cast: (@@) cell). Not run: check_file only; the run is mac-sonnet's. Not verified
@@ -44,7 +44,7 @@ SharedRef3:
         text :@KernelLmx sys.toLmx(arena root)
         if: text = 0
             return: 4
-        expected :@char "Root:\n    Parent:\n        Child:\n            owner :lmx @Parent"
+        expected :@char "Root:\n    Parent:\n        Child:\n            owner :@Parent @Parent"
         if: length(text) != Memory\text\measure(expected) || Memory\left_right_count\compare((cast: (@char) text\storage) expected Memory\text\measure(expected)) != 0
             return: 5
         again :@KernelLmx sys.fromLmx(arena text)

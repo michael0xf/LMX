@@ -126,6 +126,16 @@ translate "$A/2/lmx" "$B/3" "product 2, by product 1"
 build "$B/3/lmx.c" "$B/3/lmx" "$B/3" "product 2"
 translate "$B/3/lmx" "$B/4" "product 3, by product 2"
 
+# The second line of the C names the kernel that wrote it (the text of its graph). Where a change alters how the tool writes its OWN text, product 2 is
+# still written by the older writer's text and product 3 by the new one: their texts are equal and their C differ in that line alone. One generation
+# more settles it, and the verdict is asked of that pair. Any other difference stays a difference.
+if ! cmp -s "$B/3/lmx.c" "$B/4/lmx.c" && cmp -s "$B/3/lmx.lmx" "$B/4/lmx.lmx" && [ "$(diff "$B/3/lmx.c" "$B/4/lmx.c" | grep -v '^[<>-]')" = 2c2 ]; then
+    echo "product 2 and product 3 differ in the mark of their writer alone (line 2): one generation more" | tee -a "$OUT/verdict.txt"
+    build "$B/4/lmx.c" "$B/4/lmx" "$B/4" "product 3"
+    mv "$B/3" "$A/3" && mv "$B/4" "$B/3" && mkdir "$B/4" || exit 2
+    translate "$B/3/lmx" "$B/4" "product 4, by product 3"
+fi
+
 # 3. THE VERDICT
 for n in a/2 b/3 b/4; do
     echo "$n: C $(sha "$OUT/$n/lmx.c") ($(wc -c < "$OUT/$n/lmx.c") bytes), text $(sha "$OUT/$n/lmx.lmx") ($(wc -c < "$OUT/$n/lmx.lmx") bytes)"

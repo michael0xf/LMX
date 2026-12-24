@@ -107,3 +107,8 @@ so the conditions are about making that unarguable, not trusted:
    interpreter's: over its cases (the Door's, kept.lm2, the interpreted cases of the acceptance) every hit is also
    computed the long way and compared, once, mismatches 0; and that compare stays as a switch for a check.
 Told to the author as a fact, one line.
+**As speed wrote it (his report; the check still running):** the TYPE word of the value is in the check; the table
+is emptied in `Names forget`, which every collection, revert and join comes to, and is freed with the arena; the
+compare of every hit with the long way is a script that patches a product's C (`speed/memo/check.py`), not code of
+the kernel. First build: generations equal; the tool with the memo switched off gives the same C and text apart
+from its hash line. Owed: the count of mismatches over the interpreter's cases and kept.lm2.

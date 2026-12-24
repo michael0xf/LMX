@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# (fifth's case 1, for opus; html/LMX_semantics :3833, :3583: a turn keeps nothing of its frames) the count is a place of the module, written
+# through `\`: the root's turn ends with sys.endturn() while \count < 3, and the third turn returns \count, so the program should exit 3.
+KeepCount:
+    import: @layout
+    return: int
+    count :int 0
+    run:
+        \count := \count + 1
+        if: \count < 3
+            sys.endturn()
+        return: \count
+end: KeepCount

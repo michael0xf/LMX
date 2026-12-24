@@ -1,0 +1,3 @@
+case	test file	entry	expected exit	note
+keep_count	keep_count.lm2	KeepCount\run	3	turn state through \count: the module place is kept over three root turns (endturn while \count < 3, then return \count)
+keep_bare	keep_bare.lm2	KeepBare\run	1	bare count in the frame of run: a turn keeps nothing of its frame, so each turn reads 1; the second turn ends through \turns

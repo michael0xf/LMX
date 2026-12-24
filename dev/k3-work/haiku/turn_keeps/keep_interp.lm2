@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# fifth's two root cases through the interpreter (haiku, 23 December 2026): each expects -1, which no program gives; the check prints the value.
+KeepInterp:
+    import: @layout
+    return: int
+    run:
+        failed :int 0
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("\nKeepCount:\n    import: @layout\n    return: int\n    count :int 0\n    run:\n        \\count := \\count + 1\n        if: \\count < 3\n            sys.endturn()\n        return: \\count\nend: KeepCount\nmain:\n    return: int\n    run:\n        return: KeepCount\\run()\n", -1, 0)
+        Platform\text_code\line("keep count: failed so far" failed)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("\nKeepBare:\n    import: @layout\n    return: int\n    turns :int 0\n    run:\n        count :int 0\n        count := count + 1\n        \\turns := \\turns + 1\n        if: \\turns < 2\n            sys.endturn()\n        return: count\nend: KeepBare\nmain:\n    return: int\n    run:\n        return: KeepBare\\run()\n", -1, 0)
+        Platform\text_code\line("keep bare: failed so far" failed)
+        return: failed
+end: KeepInterp

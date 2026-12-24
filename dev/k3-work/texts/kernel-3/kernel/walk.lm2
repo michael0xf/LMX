@@ -1154,7 +1154,7 @@ immutable:
                 source_model :@KernelLmx Walk\state_element_to_ref_lmx\model(state cell)
                 declared :@KernelLmx 0
                 if: source_model = 0
-                    declared := Walk\state_data_to_ref_lmx\node(state cell)
+                    declared := Walk\state_data_to_ref_lmx\node(state cell 0)
                     source_model := declared
                     # the Model of a declared name is the one the TYPE word `@Name` gives, as a pointer place of it reads its Model (`p :@Model`): a TYPE's node is not the named node of the graph
                     if: declared != 0 && Printer\arena_place\field(arena cell) = Printer\field\atom
@@ -1438,7 +1438,7 @@ immutable:
             # overlap
             assigned:
                 arena :@KernelArena state\arena
-                into :@KernelLmx Walk\state_data_to_ref_lmx\node(state cell)
+                into :@KernelLmx Walk\state_data_to_ref_lmx\node(state cell 0)
                 from :@KernelLmx Walk\state_data_to_ref_lmx\node(state cell + 1U)
                 # «Place count, shape and admission are checked before writing» (LMX_semantics #group-assign)
                 if: into != 0 && from != 0 && length(into) != length(from)
@@ -6092,7 +6092,7 @@ immutable:
                         # a path that ends at a Structure held by value: assigned whole it takes the fields by position (LMX_semantics 11.3), which is not written yet; its text would not build
                         place_field :int Printer\arena_place\field(state\arena inner)
                         place_word :@KernelLmx Names\arena_slot\lookup(state\arena inner)
-                        if: (place_field = Printer\field\frame || (place_word != 0 && Printer\arena_name\composite(state\arena place_word) != 0)) && Walk\state_data_to_ref_lmx\node(state inner) != 0 && (place_type = 0 || Walk\arena_type_to_int\pointer(state\arena place_type) = 0)
+                        if: (place_field = Printer\field\frame || (place_word != 0 && Printer\arena_name\composite(state\arena place_word) != 0)) && Walk\state_data_to_ref_lmx\node(state inner 0) != 0 && (place_type = 0 || Walk\arena_type_to_int\pointer(state\arena place_type) = 0)
                             return: Walk\state_structure_whole_to_int\assigned(state inner indent text)
                         if: place_outcome = 0 && Walk\state_route_into_to_int\routed_into(state place_type inner + 1U) = 0
                             if: Walk\state_route_into_to_int\filling(state place_type inner + 1U) != 0

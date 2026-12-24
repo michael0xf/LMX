@@ -77,11 +77,8 @@ def actuals(s,i):
             if w: out.append(w)
             w=''
         else: w+=c
-    out.append(w); joined=[]
-    for w in out:
-        if joined and joined[-1].startswith('(cast:') and joined[-1].endswith(')'): joined[-1]+=' '+w
-        else: joined.append(w)
-    return joined
+    out.append(w)
+    return [w for w in out if w]
 n=0
 for f,p in files.items():
     for k,l in enumerate(open(p,encoding='utf-8').read().split('\n'),1):

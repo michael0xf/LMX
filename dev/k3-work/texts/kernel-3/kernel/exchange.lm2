@@ -885,7 +885,7 @@ immutable:
                     if: pair != 0
                         ((cast: (@@) pair\storage))[0] := (cast: (@) Names\arena_bytes_count\intern(donor name count))
                         ((cast: (@@) pair\storage))[1] := (cast: (@) Graph\arena_parent_count\create(donor 0 0U))
-                        if: Exchange\arena_from_to_payload_donor\posted(arena me asker Exchange\arena_kind_wait_path_inputs_value\payload(donor Exchange\kinds\failure wait 0 0 (cast: (@byte) pair)) donor) = 0
+                        if: Exchange\arena_from_to_payload_donor\posted(arena me asker Exchange\arena_kind_wait_path_inputs_value\payload(donor Exchange\kinds\failure wait 0 0 (cast: (@byte) pair) 0) donor) = 0
                             return: Exchange\served\done
                     Ownership\arena\release(donor)
                     return: Exchange\served\memory
@@ -908,7 +908,7 @@ immutable:
                     Memory\flag_value\store(fields\running 0)
                 if: donor != 0
                     held :@KernelLmx Names\arena_bytes_count\intern(donor name count + 1U)
-                    letter :@KernelLmx Deliver\arena_destination_payload\create(donor me Exchange\arena_kind_wait_path_inputs_value\payload(donor Exchange\kinds\stopped wait 0 0 (cast: (@byte) held)))
+                    letter :@KernelLmx Deliver\arena_destination_payload\create(donor me Exchange\arena_kind_wait_path_inputs_value\payload(donor Exchange\kinds\stopped wait 0 0 (cast: (@byte) held) 0))
                     gone :int 0
                     if: letter != 0 && Exchange\item_destination_to_int\near(me asker) != 0
                         gone := (cast: (int) (Deliver\arena_postman_letter_destination_donor\send(arena me letter asker donor) = Deliver\status\ok))
@@ -932,7 +932,7 @@ immutable:
                     return: 1
                 held :@KernelLmx Names\arena_bytes_count\intern(donor words Memory\text\measure(words) + 1U)
                 if: held != 0
-                    if: Exchange\arena_from_to_payload_donor\posted(arena from to Exchange\arena_kind_wait_path_inputs_value\payload(donor Exchange\kinds\refusal wait 0 0 (cast: (@byte) held)) donor) = 0
+                    if: Exchange\arena_from_to_payload_donor\posted(arena from to Exchange\arena_kind_wait_path_inputs_value\payload(donor Exchange\kinds\refusal wait 0 0 (cast: (@byte) held) 0) donor) = 0
                         return: 0
                 Ownership\arena\release(donor)
                 return: 1
@@ -963,7 +963,7 @@ immutable:
                             outcome := Exchange\served\refused
                 Memory\address\free(state)
                 if: outcome = Exchange\served\done
-                    payload :@KernelLmx Exchange\arena_kind_wait_path_inputs_value\payload(donor Exchange\kinds\reply wait 0 0 record)
+                    payload :@KernelLmx Exchange\arena_kind_wait_path_inputs_value\payload(donor Exchange\kinds\reply wait 0 0 record 0)
                     if: Exchange\arena_from_to_payload_donor\posted(arena Thread\ref_lmx\current() asker payload donor) != 0
                         outcome := Exchange\served\memory
                 if: outcome != Exchange\served\done && donor != 0

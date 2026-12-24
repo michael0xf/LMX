@@ -67,7 +67,10 @@ if [ -z "${SKIP_MAIN:-}" ]; then
     build "$OUT/same-main/lmx.c" "$OUT/same-main/lmx"
     translate "$OUT/same-main/lmx" "$OUT/main" "$OUT/main/tool-program.lm2" "$OUT/same-main" "main by main's tool"
     translate "$OUT/3/lmx" "$OUT/main" "$OUT/main/tool-program.lm2" "$OUT/same-mine" "main by my tool"
-    if cmp -s "$OUT/same-main/lmx.c" "$OUT/same-mine/lmx.c" && cmp -s "$OUT/same-main/lmx.lmx" "$OUT/same-mine/lmx.lmx"; then
+    # the second line of the C ends with the sign of the tool that wrote it: another kernel has another (mac-opus, as in dev/k3-work/texts/prove.sh)
+    LC_ALL=C sed '2s/ [0-9a-f]* \*\/$/ *\//' "$OUT/same-main/lmx.c" > "$OUT/same-main/lmx.c.unsigned"
+    LC_ALL=C sed '2s/ [0-9a-f]* \*\/$/ *\//' "$OUT/same-mine/lmx.c" > "$OUT/same-mine/lmx.c.unsigned"
+    if cmp -s "$OUT/same-main/lmx.c.unsigned" "$OUT/same-mine/lmx.c.unsigned" && cmp -s "$OUT/same-main/lmx.lmx" "$OUT/same-mine/lmx.lmx"; then
         echo "=== MAIN SAME"
     else
         echo "=== MAIN DIFFERS"; exit 1

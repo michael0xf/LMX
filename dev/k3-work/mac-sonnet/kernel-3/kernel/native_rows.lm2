@@ -89,6 +89,8 @@ immutable:
             # something that closes the kernel's items stands between them (speed's seal)
             from :size_t
             to :size_t
+            # how many cells of the root, from the first, are the system's (what main was written with): the number is of this root, not of the arena for all its life
+            system_items :size_t
             return: int
             # the rows of the unit's two constant tables whose modules stand in the cells from..to of the root, bound to the method the path reaches, at a start: the kernel's rows are numbered 0..K-1, the
             # program's from K. The modules of the two sides are listed once; a row then looks among them by its first name. 0, or 1 where memory is short
@@ -101,11 +103,11 @@ immutable:
                 opened :@KernelLmx Names\arena_bytes_count\intern(arena "immutable" 9U)
                 # the range cut at the end of the system's cells: a kernel's path looks only before it, a program's only from it
                 kernel_to :size_t to
-                if: kernel_to > arena\system_end
-                    kernel_to := arena\system_end
+                if: kernel_to > system_items
+                    kernel_to := system_items
                 program_from :size_t from
-                if: program_from < arena\system_end
-                    program_from := arena\system_end
+                if: program_from < system_items
+                    program_from := system_items
                 size_t: kernels := 0U, programs := 0U
                 NativeRows\arena_base_from_to_word_names_modules_count_to_int\listed(arena root from kernel_to opened 0 0 @kernels)
                 NativeRows\arena_base_from_to_word_names_modules_count_to_int\listed(arena root program_from to opened 0 0 @programs)
@@ -187,6 +189,7 @@ immutable:
             const: bytes :@char
             count :size_t
             number :size_t
+            system_items :size_t
             return: int
             # row number of the constant table, whose path stands in bytes, bound to the method the path reaches from root; 0 done or nothing to bind, 1 where
             # memory is short
@@ -199,9 +202,9 @@ immutable:
                 while: lead < 12U && lead < count && bytes[lead] = word[lead]
                     lead := lead + 1U
                 from :size_t 0U
-                to :size_t arena\system_end
+                to :size_t system_items
                 if: lead = 12U
-                    from := arena\system_end
+                    from := system_items
                     to := length(root)
                 else:
                     lead := 0U

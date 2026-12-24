@@ -101,3 +101,14 @@ test("relative source links use the reader but HTML navigation and external repo
     "https://example.test/LMX/index.html",
   ]) assert.equal(api.linkUrl(href, source), href);
 });
+
+test("both Commander editions open the full-size figures at their published URLs", () => {
+  const api = routing();
+  for (const lang of ["en", "ru"]) {
+    const source = new URL("html/commander." + lang + ".md", api.site);
+    for (const name of ["lmx-commander.png", "lmx-commander-vertical.png"]) {
+      const path = "docs/com.mtk.map/lmx_commander/" + name;
+      assert.equal(api.linkUrl("../" + path, source), new URL(path, api.site).href);
+    }
+  }
+});

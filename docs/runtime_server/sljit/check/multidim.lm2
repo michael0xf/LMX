@@ -1,0 +1,150 @@
+include: "<stdio.h>"
+MultiArrayCheck:
+    import: @layout
+    import: @RuntimeSljit
+    input:
+        model :@KernelLmx
+        rows :size_t
+        columns :size_t
+        return: @KernelLmx
+        matrix:
+            axes :@KernelLmx Arrays\rank_to_ref_lmx\axes(2U)
+            if: axes = 0
+                return: 0
+            slots :@@ (cast: (@@) axes\storage)
+            slots[0] := Arrays\extent_to_ref_byte\known(rows)
+            slots[1] := Arrays\extent_to_ref_byte\known(columns)
+            axes\length := 2U
+            return: Arrays\structure_instances_axes_count_to_ref_lmx\array(model axes rows * columns)
+    ---
+    # The called code reads a real KernelLmx array owned by this thread.
+    # A fault must preserve the result place.
+    pick:
+        owner :@Slot
+        body :@KernelLmx
+        actual :@KernelLmx
+        int: i j status expected
+        return: int
+        test:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            integer :@KernelLmx Literal\arena_spelled\system(arena "int")
+            places :[3]@
+            places[0] := @actual
+            places[1] := @i
+            places[2] := @j
+            result :int 777
+            fault :int RuntimeSljit\frame\invoke(owner body 3 (cast: (@@) owner\types) @places[0] integer @result 20)
+            if: fault != status || result != expected
+                c.printf("matrix[%d][%d] status %d out %d\n" i j fault result)
+                return: 0
+            return: 1
+    ---
+    # Each test is an independent graph with a method named Main.
+    task:
+        owner :@Slot
+        source :@char
+        int: linked status expected
+        return: int
+        test:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            root :@KernelLmx sys.fromLmx(arena text)
+            if: root = 0
+                return: 0
+            if: status = 15
+                group :@KernelLmx SljitEmit\node_word\named(root "Main")
+                if: RuntimeSljit\prepare\extended(owner group SljitEmit\node_word\named(group "run")) != 15
+                    return: 0
+                return: 1
+            body :@KernelLmx ArrayCheck\prepare\test(owner root "Main" linked)
+            if: body = 0
+                return: 0
+            result :int 777
+            integer :@KernelLmx Literal\arena_spelled\system(arena "int")
+            fault :int RuntimeSljit\frame\invoke(owner body 0 0 0 integer @result 20)
+            if: fault != status || result != expected
+                c.printf("multidimensional status %d out %d, expected %d and %d\n" fault result status expected)
+                return: 0
+            return: 1
+    ---
+    start:
+        return: int
+        run:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            owner :@Slot @Slot
+            source :@char "Point:\n    x :int 1\nPick:\n    p :@[2][3]Point\n    i :int\n    j :int\n    return: int\n    run:\n        return: p[i][j]\\x\nLarge:\n    p :@[][3]Point\n    i :long\n    j :int\n    return: int\n    run:\n        return: p[i][j]\\x\n"
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            root :@KernelLmx sys.fromLmx(arena text)
+            if: root = 0
+                return: 1
+            model :@KernelLmx SljitEmit\node_word\named(root "Point")
+            matrix :@KernelLmx MultiArrayCheck\input\matrix(model 2U 3U)
+            body :@KernelLmx ArrayCheck\prepare\test(owner root "Pick" 0)
+            if: body = 0 || matrix = 0
+                return: 2
+            elements :@@ (cast: (@@) matrix\storage)
+            third :@int (cast: (@int) SljitStructures\member\checked((cast: (@KernelLmx) elements[2]) 0U model))
+            fourth :@int (cast: (@int) SljitStructures\member\checked((cast: (@KernelLmx) elements[3]) 0U model))
+            third@ := 27
+            fourth@ := 43
+            # Only the final scalar offset is checked. [0][3] and [1][0]
+            # select the same place. [1][-1] selects the preceding element.
+            if: MultiArrayCheck\pick\test(owner body matrix 0 3 1 43) = 0 || MultiArrayCheck\pick\test(owner body matrix 1 0 1 43) = 0
+                return: 3
+            if: MultiArrayCheck\pick\test(owner body matrix 1 -1 1 27) = 0
+                return: 4
+            if: MultiArrayCheck\pick\test(owner body matrix 2 0 -10 777) = 0 || MultiArrayCheck\pick\test(owner body matrix 0 -1 -10 777) = 0
+                return: 5
+            other :@KernelLmx MultiArrayCheck\input\matrix(model 3U 2U)
+            if: other = 0 || MultiArrayCheck\pick\test(owner body other 0 0 -10 777) = 0
+                return: 6
+            if: sizeof(long) = 8U
+                # 6148914691236517206 * 3 would wrap to 2 on 64-bit.
+                body := ArrayCheck\prepare\test(owner root "Large" 0)
+                if: body = 0
+                    return: 7
+                places :[3]@
+                i :long (cast: (long) 6148914691236517206ULL)
+                j :int 0
+                out :int 777
+                places[0] := @matrix
+                places[1] := @i
+                places[2] := @j
+                integer :@KernelLmx Literal\arena_spelled\system(arena "int")
+                if: RuntimeSljit\frame\invoke(owner body 3 (cast: (@@) owner\types) @places[0] integer @out 20) != -10 || out != 777
+                    return: 8
+            # Three axes, whole-element copy, address stability, linear access.
+            source := "Point:\n    x :int 1\nMain:\n    return: int\n    run:\n        a :[2][2][2]Point\n        a[1][0][1]\\x := 7\n        q :@Point @(a[1][1][0])\n        a[1][1][0] := a[1][0][1]\n        a[5]\\x += 1\n        return: 100 * q\\x + 10 * a[1][0][1]\\x + a[0][1][2]\\x\n"
+            if: MultiArrayCheck\task\test(owner source 0 1 781) = 0
+                return: 9
+            # Each i++ executes once. A nested coordinate access must leave
+            # the outer first coordinate in its spill slot.
+            source := "Point:\n    x :int 1\nMain:\n    return: int\n    run:\n        a :[2][3]Point\n        i :int 0\n        a[i++][i++]\\x += 8\n        a[1][a[0][0]\\x]\\x := 4\n        return: 100 * i + 10 * a[0][1]\\x + a[1][1]\\x\n"
+            if: MultiArrayCheck\task\test(owner source 0 1 294) = 0
+                return: 10
+            # Infer either missing axis. Two missing sizes retain flat access.
+            source := "Point:\n    x :int 1\nMain:\n    return: int\n    run:\n        a :[6]Point\n        a[3]\\x := 7\n        b :[][3]Point a\n        c :[2][]Point b\n        d :[][]Point a\n        b[1][0]\\x += 1\n        return: b[0][3]\\x * 100 + c[1][0]\\x * 10 + d[3]\\x\n"
+            if: MultiArrayCheck\task\test(owner source 0 1 877) = 0
+                return: 11
+            source := "Point:\n    x :int 1\nMain:\n    return: int\n    run:\n        a :[6]Point\n        d :[][]Point a\n        return: d[1][0]\\x\n"
+            if: MultiArrayCheck\task\test(owner source 0 -10 777) = 0
+                return: 12
+            source := "Point:\n    x :int 1\nMain:\n    return: int\n    run:\n        a :[0][3]Point\n        return: a[0][0]\\x\n"
+            if: MultiArrayCheck\task\test(owner source 0 -10 777) = 0
+                return: 13
+            source := "Point:\n    x :int 1\nMain:\n    return: int\n    run:\n        a :[2][2][2]Point\n        return: a[0][1]\\x\n"
+            if: MultiArrayCheck\task\test(owner source 0 15 777) = 0
+                return: 14
+            # A flat pointer cannot hide a transpose during assignment.
+            source := "Point:\n    x :int 1\nMain:\n    return: int\n    run:\n        a :[2][3]Point\n        b :[3][2]Point\n        view :@[]Point @a\n        view := b\n        return: a[0]\\x\n"
+            if: MultiArrayCheck\task\test(owner source 0 -10 777) = 0
+                return: 17
+            # Return a matrix by value. A flat pointer parameter retains
+            # the instance axes, including its original second extent.
+            source := "Point:\n    x :int 1\nCopy:\n    a :[2][3]Point\n    return: [2][3]Point\n    run:\n        a[1][0]\\x += 30\n        return: a\nRead:\n    a :@[]Point\n    return: int\n    run:\n        return: a[1][0]\\x\nMain:\n    return: int\n    run:\n        a :[2][3]Point\n        b :[2][3]Point Copy\\run(a)\n        return: Read\\run(@b) * 10 + a[3]\\x\n"
+            if: MultiArrayCheck\task\test(owner source 1 1 311) = 0
+                return: 15
+            if: RuntimeSljit\boundary\close(owner) = 0
+                return: 16
+            c.puts("multidimensional arrays OK")
+            return: 0

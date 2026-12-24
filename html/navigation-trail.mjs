@@ -12,7 +12,7 @@ const MAX_TITLE_LENGTH = 240;
 const ENTRY_FILES = {
   introduction:'html/introduction.html', patterns:'html/patterns.html',
   examples:'html/examples.html', operators:'html/operators.html',
-  grammar:'html/read.html', semantics:'html/read.html', guide:'html/read.html',
+  grammar:'html/read.html', semantics:'html/read.html', guide:'html/read.html', commander:'html/read.html',
 };
 const BOOK_FILES = {grammar:'LMX_grammar', semantics:'LMX_semantics', guide:'LMX_semantics_guide'};
 const ROOTS = new Set(['introduction']);
@@ -32,7 +32,7 @@ function configuration(htmlDir) {
   if (!html.pathname.endsWith('/')) html.pathname += '/';
   html.search = ''; html.hash = '';
   const site = new URL('../', html), paths = new Map();
-  for (const [key, path] of Object.entries(ENTRY_FILES)) if (!BOOK_FILES[key])
+  for (const [key, path] of Object.entries(ENTRY_FILES)) if (path !== "html/read.html")
     paths.set(new URL(path, site).pathname, key);
   paths.set(site.pathname, 'introduction');
   paths.set(new URL('index.html', site).pathname, 'introduction');
@@ -62,7 +62,7 @@ function edition(url, fallback) {
 
 function entryReference(key, language, config) {
   const url = new URL(ENTRY_FILES[key], config.site);
-  if (BOOK_FILES[key]) url.searchParams.set('doc', key);
+  if (ENTRY_FILES[key] === 'html/read.html') url.searchParams.set('doc', key);
   url.searchParams.set('lang', language);
   return {ref:url.pathname.slice(config.site.pathname.length) + url.search,
     identity:'entry:' + key, fixedRoot:ROOTS.has(key)};
@@ -121,7 +121,7 @@ export function canonicalViewerReference(value, {htmlDir, language, patternDocum
   }
   let source;
   try {
-    const legacy = /^(?:introduction|catalog|patterns|examples|operators|LMX_semantics|LMX_grammar|LMX_semantics_guide)\.(?:en|ru)\.md$/i.test(doc);
+    const legacy = /^(?:introduction|catalog|patterns|examples|operators|commander|LMX_semantics|LMX_grammar|LMX_semantics_guide)\.(?:en|ru)\.md$/i.test(doc);
     source = /^(?:\.{1,2}\/|\/|[a-z][a-z0-9+.-]*:)/i.test(doc) || !refs.length && (doc.startsWith('operators/') || legacy)
       ? new URL(doc, config.html) : new URL(doc, config.site);
   } catch { return null; }

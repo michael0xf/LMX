@@ -7,6 +7,11 @@ readme_index:
 # Jekyll 3 matches nested entries by basename; keep this allowlist explicit.
 include:
   - docs
+  # Commander uses the original figures and the two example documents.
+  - '[c]om.mtk.map'
+  - '[l]mx_commander'
+  - '[l]mx-commander.png'
+  - '[l]mx-commander-vertical.png'
   - spec
   - LMX_grammar.en.md
   - LMX_grammar.ru.md

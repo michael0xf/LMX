@@ -1,7 +1,11 @@
 # One transaction, no process-wide symbols or shared code addresses.
 # Unit: [0] compilation hook, [1] admitted graph root, [2] rows,
 # [3..4] entry body and group, [5] optional back edge to the entry.
-# [6] borrowed, null-terminated array of admitted CODE nodes, or null.
+# [6] borrowed, null-terminated array for the restricted entry, or null.
+# [7] stable anchor for late bindings, [8] start of the already published
+# rows. The anchor heads Slot.dependencies only when late calls exist.
+# Its fields are [0] rows, [1..2] null, [3] root, [4..6] entry body, group,
+# code. Each distinct signature uses one row with null body and code.
 # Row: [0] next, [1] body, [2] code (null during compilation), [3] group,
 # [4] result TYPE (null for a procedure), [5..73] formal TYPEs and null,
 # [74] non-null for the entry: its code belongs to Slot.
@@ -30,12 +34,21 @@ RuntimeLinks:
             unit[4] := group
             unit[5] := 0
             unit[6] := 0
+            unit[7] := 0
+            unit[8] := 0
     ---
     table:
         head :@
         release:
+            RuntimeLinks\prefix\release(head 0)
+    ---
+    # A failed first use owns only the rows prepended by this transaction.
+    prefix:
+        head :@
+        stop :@
+        release:
             row :@@ (cast: (@@) head)
-            while: row != 0
+            while: row != stop
                 next :@@ (cast: (@@) row[0])
                 if: row[2] != 0 && row[74] = 0
                     c.sljit_free_code(row[2] 0)
@@ -77,14 +90,22 @@ RuntimeLinks:
                 return: 15
             row :@@ (cast: (@@) unit[2])
             size :int 0
+            fresh :int 1
             while: row != 0
+                if: row = unit[8]
+                    fresh := 0
                 if: row[1] = body && row[3] = group
                     out@ := row
                     return: 0
-                if: row[74] = 0
+                if: fresh != 0 && row[74] = 0
                     size := size + 1
                 row := (cast: (@@) row[0])
-            if: size >= 31 && body != unit[3]
+            # Bound each compilation, not the number of previously
+            # selected methods. A late transaction includes its own root.
+            bound :int 31
+            if: unit[8] != 0
+                bound := 32
+            if: size >= bound && body != unit[3]
                 return: 15
             local :[212]@
             counters :[10]size_t
@@ -181,17 +202,7 @@ RuntimeLinks:
                     continue
                 expected :@KernelLmx (cast: (@KernelLmx) row[5U + i])
                 category :int SljitEmit\kind\held(expected)
-                fault :int 0
-                if: category = 6
-                    fault := SljitValues\argument\emit(s n actuals item expected (depth + 1))
-                else:
-                    if: category = 7
-                        fault := SljitArrays\argument\emit(s n item expected)
-                    else:
-                        given :@KernelLmx 0
-                        fault := SljitEmit\expected\written(s n item (depth + 1) @given expected)
-                        if: fault = 0
-                            fault := SljitEmit\turn\made(s given expected item c.SLJIT_R0)
+                fault :int SljitValues\transfer\emit(s n actuals item expected (depth + 1))
                 if: fault != 0
                     return: fault
                 place :size_t data + i * 8U
@@ -248,7 +259,8 @@ RuntimeLinks:
 end: RuntimeLinks
 
 # A call site dispatches by graph identity. Only compiler-owned cell addresses
-# reach icall. The candidate list itself is gone by the time execution starts.
+# reach icall. linked.compile resolves on demand, dynamic.compile restricts
+# a version to the explicit list borrowed during compilation.
 RuntimeDynamic:
     import: @layout
     member:
@@ -331,6 +343,191 @@ RuntimeDynamic:
                 i := i + 1U
             return: 1
     ---
+    matches:
+        contract :@@
+        spec :@@
+        count :size_t
+        return: int
+        shape:
+            if: spec[1] != contract[4]
+                return: 0
+            i :size_t 0U
+            while: i < count
+                if: spec[135U + i] != contract[5U + i]
+                    return: 0
+                i := i + 1U
+            return: contract[5U + i] = 0
+    ---
+    # Keep the ABI used by the emitter, even when the first target is
+    # selected after publication. Signature rows have no executable code.
+    contract:
+        unit :@@
+        model :@KernelLmx
+        spec :@@
+        count :size_t
+        return: @
+        bind:
+            if: unit[7] = 0
+                anchor :@@ (cast: (@@) Memory\count_size\allocate(75U sizeof(@KernelLmx)))
+                if: anchor = 0
+                    return: 0
+                anchor[1] := 0
+                anchor[2] := 0
+                anchor[3] := unit[1]
+                anchor[4] := unit[3]
+                anchor[5] := unit[4]
+                anchor[74] := anchor
+                unit[7] := anchor
+            row :@@ (cast: (@@) unit[2])
+            while: row != 0
+                if: row[1] = 0 && row[3] = model
+                    if: RuntimeDynamic\matches\shape(row spec count) = 0
+                        return: 0
+                    return: row
+                row := (cast: (@@) row[0])
+            row := (cast: (@@) Memory\count_size\allocate(75U sizeof(@KernelLmx)))
+            if: row = 0
+                return: 0
+            row[0] := unit[2]
+            row[1] := 0
+            row[2] := 0
+            row[3] := model
+            row[4] := spec[1]
+            i :size_t 0U
+            while: i < count
+                row[5U + i] := spec[135U + i]
+                i := i + 1U
+            row[5U + count] := 0
+            row[74] := model
+            unit[2] := row
+            return: row
+    ---
+    # The key may be null, a foreign object or arbitrary bits. Look it up
+    # in the current arena's address-to-name index before reading any record.
+    # Every parent must actually contain the child on the path to the root.
+    occurrence:
+        root :@KernelLmx
+        key :@
+        return: @KernelLmx
+        find:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            if: key = 0 || key = root || Names\arena_address\lookup(arena key) = 0
+                return: 0
+            if: Arena\arena_address\held_value(arena (cast: (@byte) key)) = 0 || Records\value\type_of((cast: (@byte) key)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            body :@KernelLmx (cast: (@KernelLmx) key)
+            current :@KernelLmx body
+            slow :@KernelLmx body
+            advance :int 0
+            while: current != root
+                parent :@KernelLmx current\parent
+                if: parent = 0
+                    return: 0
+                cells :@@ (cast: (@@) parent\storage)
+                at :size_t 0U
+                while: at < length(parent) && cells[at] != current
+                    at := at + 1U
+                if: at = length(parent) || Printer\arena_place\field(arena cells + at) != Printer\field\frame
+                    return: 0
+                current := parent
+                # A foreign object in the arena need not be in this tree.
+                # Even a cycle outside the admitted root must terminate.
+                if: advance != 0
+                    slow := slow\parent
+                if: current = slow
+                    return: 0
+                advance := 1 - advance
+            return: body
+    ---
+    compatible:
+        contract :@@
+        row :@@
+        return: int
+        check:
+            if: contract[4] != row[4]
+                return: 0
+            i :size_t 5U
+            while: i <= 73U
+                if: contract[i] != row[i]
+                    return: 0
+                if: row[i] = 0
+                    return: 1
+                i := i + 1U
+            return: 0
+    ---
+    # Called by generated code before evaluating the argument list.
+    # Lookups, compilation and publication run on the owning Thread.
+    lookup:
+        key :@
+        anchor :@@
+        contract :@@
+        return: @
+        cell:
+            # Even a previously selected node has to remain in this root,
+            # with the original DATA. Published code and TYPEs stay pinned.
+            root :@KernelLmx (cast: (@KernelLmx) anchor[3])
+            body :@KernelLmx RuntimeDynamic\occurrence\find(root key)
+            if: body = 0
+                return: 0
+            row :@@ (cast: (@@) anchor[0])
+            while: row != 0
+                if: row[1] = key
+                    # A cache hit in a different signature is not a match.
+                    if: row[2] = 0 || row[3] != body\parent || RuntimeDynamic\compatible\check(contract row) = 0
+                        return: 0
+                    return: row + 2
+                row := (cast: (@@) row[0])
+            spec :[212]@
+            counts :[10]size_t
+            if: RuntimeSljit\shape\inspect(@spec[0] @counts[0] body\parent body 0) != 0 || RuntimeDynamic\matches\shape(contract @spec[0] counts[0]) = 0
+                return: 0
+            # Link against a private head. Existing rows are read-only.
+            # Recursive edges may refer to an unfinished row in this prefix.
+            local :[9]@
+            RuntimeLinks\state\init(@local[0] root (cast: (@KernelLmx) anchor[5]) (cast: (@KernelLmx) anchor[4]))
+            local[2] := anchor[0]
+            local[7] := anchor
+            local[8] := anchor[0]
+            fault :int RuntimeLinks\dependency\bind(@local[0] body\parent body @row)
+            if: fault != 0
+                RuntimeLinks\prefix\release(local[2] anchor[0])
+                return: 0
+            if: local[5] != 0
+                back :@@ (cast: (@@) local[5])
+                back[2] := anchor[6]
+            anchor[0] := local[2]
+            return: row + 2
+    ---
+    late:
+        s :@@
+        n :@size_t
+        index :int
+        contract :@@
+        actuals :@KernelLmx
+        depth :int
+        typed :@@KernelLmx
+        return: int
+        emit:
+            unit :@@ (cast: (@@) s[203])
+            SljitEmit\place\load(s n index c.SLJIT_R0)
+            c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R1, 0, c.SLJIT_IMM, (cast: (uintptr_t) unit[7]))
+            c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R2, 0, c.SLJIT_IMM, (cast: (uintptr_t) contract))
+            args :int c.SLJIT_ARG_RETURN(c.SLJIT_ARG_TYPE_P) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 1) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 2) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 3)
+            target :@ (cast: (@) @(RuntimeDynamic\lookup\cell))
+            if: c.sljit_emit_icall(s[0], c.SLJIT_CALL, args, c.SLJIT_IMM, (cast: (uintptr_t) target)) != 0
+                return: 16
+            valid :@ c.sljit_emit_cmp(s[0], c.SLJIT_NOT_EQUAL, c.SLJIT_R0, 0, c.SLJIT_IMM, 0)
+            if: valid = 0
+                return: 16
+            SljitEmit\fault\leave(s, -7)
+            c.sljit_set_label(valid, c.sljit_emit_label(s[0]))
+            selected :size_t 896U + n[5] * 16U
+            c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_MEM1(c.SLJIT_SP), selected, c.SLJIT_R0, 0)
+            n[5] := n[5] + 1U
+            status :int RuntimeLinks\edge\write(s n contract actuals depth typed selected)
+            n[5] := n[5] - 1U
+            return: status
+    ---
     dispatch:
         s :@@
         n :@size_t
@@ -358,12 +555,23 @@ RuntimeDynamic:
                 ref := (cast: (@KernelLmx) s[135U + (cast: (size_t) index)])
             targets :@@KernelLmx (cast: (@@KernelLmx) unit[6])
             model :@KernelLmx RuntimeDynamic\signature\read(unit ref)
-            if: targets = 0 || model = 0 || n[5] >= 256U
+            if: model = 0 || n[5] >= 256U
                 return: 15
             spec :[212]@
             counts :[10]size_t
             if: RuntimeSljit\shape\inspect(@spec[0] @counts[0] model 0 2) != 0
                 return: 15
+            if: targets = 0
+                if: literal != 0
+                    if: RuntimeDynamic\member\valid((cast: (@KernelLmx) unit[1]) literal) = 0 || RuntimeDynamic\candidate\accepts(@spec[0] counts[0] literal) = 0
+                        return: 15
+                    c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R0, 0, c.SLJIT_IMM, (cast: (uintptr_t) literal))
+                    typed@ := ref
+                    return: 0
+                contract :@@ (cast: (@@) RuntimeDynamic\contract\bind(unit model @spec[0] counts[0]))
+                if: contract = 0
+                    return: 16
+                return: RuntimeDynamic\late\emit(s n index contract (cast: (@KernelLmx) slot@) depth typed)
             # Test and save the selected row before evaluating the arguments.
             # Expressions inside them can select their own rows independently.
             selected :size_t 896U + n[5] * 16U

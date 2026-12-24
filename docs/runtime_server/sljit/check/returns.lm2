@@ -1,0 +1,222 @@
+include: "<stdio.h>"
+ReturnCheck:
+    import: @layout
+    import: @RuntimeSljit
+    method:
+        owner :@Slot
+        root :@KernelLmx
+        name :@char
+        return: @KernelLmx
+        prepare:
+            group :@KernelLmx SljitEmit\node_word\named(root name)
+            if: group = 0
+                return: 0
+            body :@KernelLmx SljitEmit\node_word\named(group "run")
+            if: body = 0
+                return: 0
+            fault :int RuntimeSljit\linked\compile(owner root group body)
+            if: fault != 0 || RuntimeSljit\boundary\publish(owner) = 0
+                c.printf("return method %s: compile %d\n" name fault)
+                return: 0
+            return: body
+        refused:
+            group :@KernelLmx SljitEmit\node_word\named(root name)
+            if: group = 0
+                return: 0
+            body :@KernelLmx SljitEmit\node_word\named(group "run")
+            if: body = 0 || RuntimeSljit\linked\compile(owner root group body) != 15
+                return: 0
+            return: body
+    ---
+    field:
+        point :@KernelLmx
+        return: @int
+        y:
+            if: point = 0
+                return: 0
+            inner :@KernelLmx SljitEmit\node_word\named(point "inner")
+            if: inner = 0 || length(inner) != 1U
+                return: 0
+            cells :@@ (cast: (@@) inner\storage)
+            return: (cast: (@int) cells[0])
+    ---
+    start:
+        return: int
+        run:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            integer :@KernelLmx Literal\arena_spelled\system(arena "int")
+            source :@char "Point:\n    x :int 3\n    inner:\n        y :int 9\nMove:\n    p :@Point\n    return: Point\n    run:\n        return: p@\nNamed:\n    return: Point\n    run:\n        return: Point\nForward:\n    p :@Point\n    return: Point\n    run:\n        return: Move\\run(p)\nScore:\n    p :Point\n    return: int\n    run:\n        p\\inner\\y += 6\n        return: p\\x + p\\inner\\y\nCompose:\n    p :@Point\n    return: int\n    run:\n        local :Point Move\\run(p)\n        ptr :@int @(local\\inner\\y)\n        local := Forward\\run(p)\n        ptr@ += 3\n        return: local\\inner\\y + Score\\run(Named\\run())\nBuild:\n    return: [2]Point\n    run:\n        a :[2]Point\n        a[1]\\inner\\y += 4\n        return: a\nRelay:\n    return: []Point\n    run:\n        return: Build\\run()\nTotal:\n    list :[]Point\n    return: int\n    run:\n        list[0]\\inner\\y += 1\n        return: list[0]\\inner\\y + list[1]\\inner\\y\nJoin:\n    return: int\n    run:\n        a :[2]Point Build\\run()\n        alias :@Point @(a[1])\n        a := Relay\\run()\n        alias\\inner\\y += 2\n        a[0] := Named\\run()\n        return: Total\\run(Build\\run()) + a[0]\\inner\\y + a[1]\\inner\\y\nClone:\n    list :@[]Point\n    return: []Point\n    run:\n        return: list@\nMismatch:\n    return: [3]Point\n    run:\n        return: Build\\run()\nAbort:\n    p :@Point\n    return: Point\n    run:\n        p\\x += 1\n        return: Move\\run(0)\nMissing:\n    return: Point\n    run:\n        i :int 0\nOther:\n    x :int 3\n    inner:\n        y :int 9\nWrong:\n    return: Other\n    run:\n        return: Named\\run()\nWrongScalar:\n    return: int\n    run:\n        return: 1 + Move\\run(@Point)\nWrongCondition:\n    return: int\n    run:\n        if: Build\\run()\n            return: 1\n        return: 0\nWrongArray:\n    return: [2]Other\n    run:\n        return: Build\\run()\nWrongPointer:\n    return: Point\n    run:\n        return: @Point\nRecord:\n    return:\n        x :int\n        inner:\n            y :int\n    run:\n        return: Point\nUseRecord:\n    return: int\n    run:\n        local :Point Record\\run()\n        return: Score\\run(Record\\run()) + local\\inner\\y\nBadRecord:\n    return:\n        x :int\n        inner:\n            y :long\n    run:\n        return: Point\nShortRecord:\n    return:\n        x :int\n    run:\n        return: Point\nMakeData:\n    p :@Point\n    return: Point\nMake :: @MakeData\nLate:\n    p :@Point\n    return: Point\n    run:\n        f :@Make @(Move\\run)\n        return: f(p)\nBuildData:\n    return: [2]Point\nMaker :: @BuildData\nLateArray:\n    return: [2]Point\n    run:\n        f :@Maker @(Build\\run)\n        return: f()\nMemo:\n    p :@Point\n    return: Point\n    run:\n        p\\x += 1\n        return: p@\nOnce:\n    p :@Point\n    return: int\n    run:\n        return: Score\\run(Memo\\run(p))\nRecur:\n    n :int\n    return: Point\n    run:\n        if: n > 0\n            return: Recur\\run(n - 1)\n        return: Point\nMalformed:\n    x :int 3\n    inner:\n        y :long 9\n"
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            root :@KernelLmx sys.fromLmx(arena text)
+            if: root = 0
+                return: 1
+            owner :@Slot @Slot
+            model :@KernelLmx SljitEmit\node_word\named(root "Point")
+            if: model = 0
+                return: 2
+            element :@KernelLmx SljitStructures\template\descriptor(arena model)
+            types :[1]@
+            places :[1]@
+            actual :@KernelLmx model
+            returned :@KernelLmx 0
+            types[0] := SljitStructures\template\pointer(arena model)
+            places[0] := @actual
+            body :@KernelLmx ReturnCheck\method\prepare(owner root "Forward")
+            if: body = 0
+                return: 3
+            status :int RuntimeSljit\frame\invoke(owner body 1 @types[0] @places[0] element @returned 20)
+            if: status != 1 || returned = 0 || returned = model
+                return: 4
+            original :@int ReturnCheck\field\y(model)
+            copy :@int ReturnCheck\field\y(returned)
+            if: original = 0 || copy = 0 || copy@ != 9 || original = copy
+                return: 5
+            copy@ := 21
+            first :@KernelLmx returned
+            if: RuntimeSljit\frame\invoke(owner body 1 @types[0] @places[0] element @returned 20) != 1 || returned = first || original@ != 9
+                return: 6
+            other :@int ReturnCheck\field\y(returned)
+            if: other = 0 || other@ != 9
+                return: 11
+            body := ReturnCheck\method\prepare(owner root "Compose")
+            out :int 0
+            if: body = 0 || RuntimeSljit\frame\invoke(owner body 1 @types[0] @places[0] integer @out 20) != 1 || out != 30 || copy@ != 21 || original@ != 9
+                c.printf("structure return composition %d\n" out)
+                return: 7
+            axes :@KernelLmx Arrays\rank_to_ref_lmx\axes(1U)
+            sizes :@@ (cast: (@@) axes\storage)
+            sizes[0] := Arrays\extent_to_ref_byte\known(2U)
+            axes\length := 1U
+            fixed :@KernelLmx Types\arena_element_axes\intern(arena element axes)
+            body := ReturnCheck\method\prepare(owner root "Build")
+            if: body = 0
+                return: 8
+            status := RuntimeSljit\frame\invoke(owner body 0 0 0 fixed @returned 20)
+            if: status != 1 || returned = 0 || length(returned) != 2U
+                c.printf("return array status %d\n" status)
+                return: 9
+            cells :@@ (cast: (@@) returned\storage)
+            second :@KernelLmx (cast: (@KernelLmx) cells[1])
+            other := ReturnCheck\field\y(second)
+            if: second = 0 || second\parent != returned || other = 0 || other@ != 13 || original@ != 9
+                return: 10
+            # Change a returned array through one of its nested fields.
+            # The next call and the source template are independent.
+            other@ := 31
+            first := returned
+            if: RuntimeSljit\frame\invoke(owner body 0 0 0 fixed @returned 20) != 1 || returned = first || other@ != 31 || original@ != 9
+                return: 12
+            cells := (cast: (@@) returned\storage)
+            second := (cast: (@KernelLmx) cells[1])
+            other := ReturnCheck\field\y(second)
+            if: other = 0 || other@ != 13
+                return: 13
+            # The element TYPE does not identify an array result.
+            saved :@KernelLmx returned
+            if: RuntimeSljit\frame\invoke(owner body 0 0 0 element @returned 20) != 0 || returned != saved
+                return: 14
+            body := ReturnCheck\method\prepare(owner root "Join")
+            if: body = 0 || RuntimeSljit\frame\invoke(owner body 0 0 0 integer @out 20) != 1 || out != 47
+                c.printf("array return composition %d\n" out)
+                return: 15
+            openAxis :@KernelLmx Arrays\rank_to_ref_lmx\axes(1U)
+            openSize :@@ (cast: (@@) openAxis\storage)
+            openSize[0] := Arrays\to_ref_byte\open()
+            openAxis\length := 1U
+            dynamic :@KernelLmx Types\arena_element_axes\intern(arena element openAxis)
+            actual := first
+            types[0] := Types\arena_item\pointer(arena dynamic)
+            body := ReturnCheck\method\prepare(owner root "Clone")
+            if: body = 0 || RuntimeSljit\frame\invoke(owner body 1 @types[0] @places[0] dynamic @returned 20) != 1 || returned = first || length(returned) != 2U
+                return: 16
+            cells := (cast: (@@) returned\storage)
+            second := (cast: (@KernelLmx) cells[1])
+            other := ReturnCheck\field\y(second)
+            if: other = 0 || other@ != 31
+                return: 17
+            # DATA also permits a field contract in the return block.
+            body := ReturnCheck\method\prepare(owner root "Record")
+            group :@KernelLmx SljitEmit\node_word\named(root "Record")
+            fields :@KernelLmx SljitEmit\node_word\named(group "return")
+            described :@KernelLmx SljitValues\result\read(arena fields)
+            if: body = 0 || described = 0 || RuntimeSljit\frame\invoke(owner body 0 0 0 described @returned 20) != 1 || returned = fields || returned = model
+                return: 24
+            other := ReturnCheck\field\y(returned)
+            if: other = 0 || other@ != 9 || other = original
+                return: 25
+            body := ReturnCheck\method\prepare(owner root "UseRecord")
+            if: body = 0 || RuntimeSljit\frame\invoke(owner body 0 0 0 integer @out 20) != 1 || out != 27
+                return: 26
+            if: ReturnCheck\method\refused(owner root "BadRecord") = 0 || ReturnCheck\method\refused(owner root "ShortRecord") = 0
+                return: 27
+            # The selected native methods return the same addresses of
+            # independent results as statically resolved methods.
+            actual := model
+            types[0] := SljitStructures\template\pointer(arena model)
+            body := ReturnCheck\method\prepare(owner root "Late")
+            if: body = 0 || RuntimeSljit\frame\invoke(owner body 1 @types[0] @places[0] element @returned 20) != 1 || returned = model
+                return: 28
+            other := ReturnCheck\field\y(returned)
+            if: other = 0 || other@ != 9 || other = original
+                return: 29
+            body := ReturnCheck\method\prepare(owner root "LateArray")
+            if: body = 0 || RuntimeSljit\frame\invoke(owner body 0 0 0 fixed @returned 20) != 1 || length(returned) != 2U
+                return: 30
+            cells := (cast: (@@) returned\storage)
+            second := (cast: (@KernelLmx) cells[1])
+            other := ReturnCheck\field\y(second)
+            if: other = 0 || other@ != 13
+                return: 31
+            # A nested call with effects is evaluated exactly once. The
+            # receiving method mutates the snapshot without changing y.
+            body := ReturnCheck\method\prepare(owner root "Once")
+            if: body = 0 || RuntimeSljit\frame\invoke(owner body 1 @types[0] @places[0] integer @out 20) != 1 || out != 19 || original@ != 9
+                return: 32
+            x :@int (cast: (@int) SljitStructures\member\checked(model 0U model))
+            if: x = 0 || x@ != 4
+                return: 33
+            x@ := 3
+            body := ReturnCheck\method\prepare(owner root "Recur")
+            n :int 8
+            types[0] := integer
+            places[0] := @n
+            if: body = 0 || RuntimeSljit\frame\invoke(owner body 1 @types[0] @places[0] element @returned 20) != 1 || returned = 0 || returned = model
+                return: 34
+            n := 70
+            first := returned
+            if: RuntimeSljit\frame\invoke(owner body 1 @types[0] @places[0] element @returned 20) != -6 || returned != first
+                return: 35
+            body := ReturnCheck\method\prepare(owner root "Forward")
+            actual := SljitEmit\node_word\named(root "Malformed")
+            types[0] := SljitStructures\template\pointer(arena model)
+            places[0] := @actual
+            if: body = 0 || actual = 0 || RuntimeSljit\frame\invoke(owner body 1 @types[0] @places[0] element @returned 20) != -9 || returned != first
+                return: 36
+            # Check an incompatible length at the receiving return boundary.
+            thirdAxis :@KernelLmx Arrays\rank_to_ref_lmx\axes(1U)
+            thirdSize :@@ (cast: (@@) thirdAxis\storage)
+            thirdSize[0] := Arrays\extent_to_ref_byte\known(3U)
+            thirdAxis\length := 1U
+            three :@KernelLmx Types\arena_element_axes\intern(arena element thirdAxis)
+            first := returned
+            body := ReturnCheck\method\prepare(owner root "Mismatch")
+            if: body = 0 || RuntimeSljit\frame\invoke(owner body 0 0 0 three @returned 20) != -10 || returned != first
+                return: 18
+            actual := model
+            types[0] := SljitStructures\template\pointer(arena model)
+            body := ReturnCheck\method\prepare(owner root "Abort")
+            if: body = 0 || RuntimeSljit\frame\invoke(owner body 1 @types[0] @places[0] element @returned 20) != -5 || returned != first
+                return: 19
+            if: x@ != 4
+                return: 20
+            body := ReturnCheck\method\prepare(owner root "Missing")
+            if: body = 0 || RuntimeSljit\frame\invoke(owner body 0 0 0 element @returned 20) != -4 || returned != first
+                return: 21
+            if: ReturnCheck\method\refused(owner root "Wrong") = 0 || ReturnCheck\method\refused(owner root "WrongScalar") = 0 || ReturnCheck\method\refused(owner root "WrongCondition") = 0
+                return: 22
+            if: ReturnCheck\method\refused(owner root "WrongArray") = 0 || ReturnCheck\method\refused(owner root "WrongPointer") = 0
+                return: 23
+            if: RuntimeSljit\boundary\close(owner) = 0
+                return: 99
+            c.puts("structure and array returns OK")
+            return: 0

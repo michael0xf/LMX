@@ -150,6 +150,141 @@ DynamicCheck:
                 return: 187
             return: 0
     ---
+    # Extend a test-only branch between invocations. All old nodes and
+    # bindings stay in place. There is no target array or generated source
+    # on the compilation path.
+    incoming:
+        arena :@KernelArena
+        text :@char
+        return: @KernelLmx
+        read:
+            source :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena text Memory\text\measure(text)))
+            return: sys.fromLmx(arena source)
+    ---
+    late:
+        return: int
+        run:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            root :@KernelLmx DynamicCheck\incoming\read(arena "Op :: (x :int, return: int)\nApply:\n    f :@Op\n    g :@Op\n    n :int\n    return: int\n    run:\n        return: f(g(n))\nDouble:\n    x :int\n    return: int\n    run:\n        return: x * 2\nWrong:\n    x :long\n    return: int\n    run:\n        return: 9\nInner:\n    x :int\n    return: int\n    run:\n        return: x + 3\nBroken:\n    x :int\n    return: int\n    run:\n        y :int Inner\\run(x)\n        return: missing(y)\nNew:\n    placeholder :int 0\n")
+            if: root = 0
+                return: 251
+            branch :@KernelLmx SljitEmit\node_word\named(root "New")
+            body :@KernelLmx DynamicCheck\target\body(root "Apply")
+            if: branch = 0 || body = 0
+                return: 252
+            room :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena (40U * sizeof(@KernelLmx)) sys.alignof(@KernelLmx)))
+            if: room = 0
+                return: 253
+            branch\storage := room
+            branch\length := 0U
+            slot :@Slot @Slot
+            if: RuntimeSljit\linked\compile(slot root body\parent body) != 0 || RuntimeSljit\boundary\publish(slot) != 1
+                return: 254
+            saved :@ slot\active
+            anchor :@@ (cast: (@@) slot\dependencies)
+            if: anchor = 0
+                return: 255
+            types :@@ (cast: (@@) slot\types)
+            integer :@KernelLmx Types\arena_to_ref_lmx\integer(arena)
+            chosen :@KernelLmx DynamicCheck\target\body(root "Double")
+            inner :@KernelLmx chosen
+            n :int 10
+            places :[3]@
+            places[0] := @chosen
+            places[1] := @inner
+            places[2] := @n
+            result :int 0
+            before :@ anchor[0]
+            if: RuntimeSljit\frame\invoke(slot body 3 types @places[0] integer @result 0) != 1 || result != 40 || anchor[0] = before
+                return: 241
+            before := anchor[0]
+            if: RuntimeSljit\frame\invoke(slot body 3 types @places[0] integer @result 0) != 1 || result != 40 || anchor[0] != before
+                return: 242
+            # The second build must not publish either Broken or its
+            # successfully compiled dependency Inner.
+            chosen := DynamicCheck\target\body(root "Broken")
+            if: RuntimeSljit\frame\invoke(slot body 3 types @places[0] integer @result 0) != -7 || result != 40 || anchor[0] != before
+                return: 243
+            chosen := DynamicCheck\target\body(root "Wrong")
+            if: RuntimeSljit\frame\invoke(slot body 3 types @places[0] integer @result 0) != -7 || result != 40 || anchor[0] != before
+                return: 244
+            chosen := (cast: (@KernelLmx) @n)
+            if: RuntimeSljit\frame\invoke(slot body 3 types @places[0] integer @result 0) != -7 || result != 40 || anchor[0] != before
+                return: 245
+            i :size_t 0U
+            while: i < 40U
+                text :@char "Added:\n    x :int\n    return: int\n    run:\n        return: x + 1\n"
+                expected :int 21
+                if: (i & 1U) != 0U
+                    text := "Added:\n    x :int\n    return: int\n    run:\n        return: x * 3\n"
+                    expected := 60
+                addition :@KernelLmx DynamicCheck\incoming\read(arena text)
+                if: addition = 0 || length(addition) != 1U
+                    return: 246
+                group :@KernelLmx SljitEmit\node_word\named(addition "Added")
+                chosen := DynamicCheck\target\body(addition "Added")
+                if: group = 0 || chosen = 0
+                    return: 247
+                # The body is in this arena but outside the admitted root.
+                if: RuntimeSljit\frame\invoke(slot body 3 types @places[0] integer @result 0) != -7 || anchor[0] != before
+                    return: 248
+                addition\length := 0U
+                sys.changeParent(group branch)
+                room[i] := group
+                branch\length := i + 1U
+                if: RuntimeSljit\frame\invoke(slot body 3 types @places[0] integer @result 0) != 1 || result != expected || slot\active != saved || anchor[0] = before
+                    return: 249
+                before := anchor[0]
+                i := i + 1U
+            # A stale parent link cannot stand in for physical membership.
+            # Hide the last branch without freeing the pinned nodes.
+            branch\length := 39U
+            if: RuntimeSljit\frame\invoke(slot body 3 types @places[0] integer @result 0) != -7 || result != 60 || anchor[0] != before
+                return: 237
+            branch\length := 40U
+            if: RuntimeSljit\frame\invoke(slot body 3 types @places[0] integer @result 0) != 1 || result != 60 || anchor[0] != before
+                return: 238
+            # Switching to a fresh version releases the successful cache.
+            if: RuntimeSljit\linked\compile(slot root body\parent body) != 0 || RuntimeSljit\boundary\publish(slot) != 1
+                return: 250
+            types := (cast: (@@) slot\types)
+            if: RuntimeSljit\frame\invoke(slot body 3 types @places[0] integer @result 0) != 1 || result != 60
+                return: 240
+            if: RuntimeSljit\boundary\close(slot) != 1
+                return: 239
+            c.puts("late binding: 40 new graph methods after publication, same entry, cache hit, rollback and foreign root OK")
+            return: 0
+    ---
+    # The same CODE is compatible at the first site and incompatible at
+    # the second. The second lookup must check the cached signature before
+    # evaluating Tick. Work already performed is not repeated or undone.
+    cached:
+        return: int
+        run:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            root :@KernelLmx DynamicCheck\incoming\read(arena "Small :: (x :int, return: int)\nLarge :: (x :long, return: int)\nDouble:\n    x :int\n    return: int\n    run:\n        return: x * 2\nTick:\n    p :@int\n    return: int\n    run:\n        p[0] += 1\n        return: p[0]\nCheck:\n    f :@Small\n    g :@Large\n    p :@int\n    return: int\n    run:\n        p[0] += 1\n        x :int f(2)\n        return: x + g(Tick\\run(p))\n")
+            if: root = 0
+                return: 171
+            body :@KernelLmx DynamicCheck\target\body(root "Check")
+            chosen :@KernelLmx DynamicCheck\target\body(root "Double")
+            slot :@Slot @Slot
+            if: body = 0 || chosen = 0 || RuntimeSljit\linked\compile(slot root body\parent body) != 0 || RuntimeSljit\boundary\publish(slot) != 1
+                return: 172
+            types :@@ (cast: (@@) slot\types)
+            integer :@KernelLmx Types\arena_to_ref_lmx\integer(arena)
+            places :[3]@
+            ticks :int 0
+            p :@int @ticks
+            places[0] := @chosen
+            places[1] := @chosen
+            places[2] := @p
+            result :int 91
+            if: RuntimeSljit\frame\invoke(slot body 3 types @places[0] integer @result 0) != -7 || ticks != 1 || result != 91
+                return: 173
+            if: RuntimeSljit\boundary\close(slot) != 1
+                return: 174
+            return: 0
+    ---
     start:
         return: int
         run:
@@ -249,12 +384,24 @@ DynamicCheck:
             places[0] := @n
             if: RuntimeSljit\frame\invoke(slot body 1 @types[0] @places[0] integer @result 0) != -6 || result != 9
                 return: 196
+            # An entry may itself be encountered for the first time by
+            # the late linker. Its code still belongs to the slot.
+            if: RuntimeSljit\linked\compile(slot live body\parent body) != 0 || RuntimeSljit\boundary\publish(slot) != 1
+                return: 197
+            if: RuntimeSljit\frame\invoke(slot body 1 @types[0] @places[0] integer @result 0) != -6 || result != 9
+                return: 198
             if: RuntimeSljit\boundary\close(slot) != 1
                 return: 218
             more :int DynamicCheck\received\run()
             if: more != 0
                 return: more
             more := DynamicCheck\imported\run()
+            if: more != 0
+                return: more
+            more := DynamicCheck\cached\run()
+            if: more != 0
+                return: more
+            more := DynamicCheck\late\run()
             if: more != 0
                 return: more
             c.printf("dynamic calls: imported Op, f(g(4)) = 17, 27, inline procedures 20 -> 21 -> 42, guarded recursion and no replay OK\n")

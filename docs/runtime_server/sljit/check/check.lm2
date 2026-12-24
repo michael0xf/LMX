@@ -155,6 +155,15 @@ RuntimeCheck:
             coverage := ArrayCheck\start\run()
             if: coverage != 0
                 return: coverage
+            coverage := MultiArrayCheck\start\run()
+            if: coverage != 0
+                return: coverage
+            coverage := NumericArrayCheck\start\run()
+            if: coverage != 0
+                return: coverage
+            coverage := ReturnCheck\start\run()
+            if: coverage != 0
+                return: coverage
             coverage := DynamicCheck\start\run()
             if: coverage != 0
                 return: coverage

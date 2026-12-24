@@ -77,7 +77,8 @@ The example above shows an [Observer](../docs/spec/patterns/05_observer_comparis
 5. [Types and implementations](read.html?doc=operators%2Ftypes.en.md&lang=en) — primitive types and their implementation code.
 6. [Source code examples](examples.html?lang=en) — calls, binding, arrays, expressions and failure handling.
 7. [Language operators](operators.html?lang=en) — basic operators and a reference organized by group.
-8. [Reading for the Curious](read.html?doc=html/reading/index.en.md&lang=en) — concepts and mechanisms, with explanations, diagrams and source passages.
-9. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru) — a programming textbook in Russian.
-10. [Author’s page](https://michael0xf.github.io/lastcontact/michael0xf.html)
-11. [Project repository](https://github.com/michael0xf/LMX)
+8. [LMX Commander](read.html?doc=commander&lang=en) — a two-pane file manager that is itself an LMX document.
+9. [Reading for the Curious](read.html?doc=html/reading/index.en.md&lang=en) — concepts and mechanisms, with explanations, diagrams and source passages.
+10. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru) — a programming textbook in Russian.
+11. [Author’s page](https://michael0xf.github.io/lastcontact/michael0xf.html)
+12. [Project repository](https://github.com/michael0xf/LMX)

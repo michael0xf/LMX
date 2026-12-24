@@ -1,5 +1,7 @@
 # Language operators
 
+[LMX Commander](read.html?doc=commander&lang=en) — a two-pane file manager that is itself an LMX document.
+
 <a id="reading-index-link"></a>
 
 [Reading for the Curious](read.html?doc=html/reading/index.en.md&lang=en) — concepts and mechanisms, with explanations, diagrams and source passages.

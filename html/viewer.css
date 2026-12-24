@@ -158,6 +158,9 @@ a:focus-visible { outline: 2px solid cyan; outline-offset: 2px; }
 .lmx-token-punctuation, .c-token-punctuation, .prism-token-punctuation { color: #FFFFFF; }
 .c-token-constant, .prism-token-constant { color: #AAAAFF; }
 .doc-page img { max-width: 100%; height: auto; }
+.doc-page img.commander-figure {
+  display: block; margin: .4em auto; width: auto; max-height: 78vh; cursor: zoom-in;
+}
 /* Illustration size changes must not drag the viewport; width/height attrs
    from reader.js reserve the box before decode. */
 .doc-page .reading-figure,

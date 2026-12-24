@@ -57,4 +57,36 @@ CombinedCheck:
             if: RuntimeSljit\boundary\close(owner) != 1
                 return: 231
             c.puts("one graph: imported Point and Bump, f(a[i]) by value, two targets, 443 -> 643, bounds OK")
+            return: CombinedCheck\matrix\run()
+    ---
+    # The actual CODE is supplied only after publication. The array returned by
+    # the call must preserve axes and be independent of the original matrix.
+    matrix:
+        return: int
+        run:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            source :@char "Library:\n    Point:\n        x :int 3\n    Edit:\n        a :[2][3]Point\n        return: [2][3]Point\n        run:\n            a[0][3]\\x += 4\n            return: a\n    Pick:\n        p :@[]Point\n        return: Point\n        run:\n            return: p[1][0]\nUser:\n    import: @Library\n    Signature:\n        a :[2][3]Point\n        return: [2][3]Point\n    Op :: @Signature\n    Main:\n        f :@Op\n        return: int\n        run:\n            a :[2][3]Point\n            b :[2][3]Point f(a)\n            p :Point Pick\\run(@b)\n            p\\x += 2\n            return: 100 * p\\x + 10 * b[1][0]\\x + a[3]\\x\n"
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            root :@KernelLmx sys.fromLmx(arena text)
+            if: root = 0
+                return: 233
+            group :@KernelLmx SljitEmit\node_word\named(SljitEmit\node_word\named(root "User") "Main")
+            body :@KernelLmx SljitEmit\node_word\named(group "run")
+            owner :@Slot @Slot
+            if: body = 0 || RuntimeSljit\linked\compile(owner root group body) != 0
+                return: 234
+            if: RuntimeSljit\boundary\publish(owner) != 1
+                return: 235
+            lib :@KernelLmx SljitEmit\node_word\named(root "Library")
+            chosen :@KernelLmx SljitEmit\node_word\named(SljitEmit\node_word\named(lib "Edit") "run")
+            place :@ @chosen
+            integer :@KernelLmx Literal\arena_spelled\system(arena "int")
+            result :int 0
+            status :int RuntimeSljit\frame\invoke(owner body 1 (cast: (@@) owner\types) @place integer @result 20)
+            if: status != 1 || result != 973
+                c.printf("combined matrix: status %d, result %d\n" status result)
+                return: 236
+            if: RuntimeSljit\boundary\close(owner) != 1
+                return: 237
+            c.puts("one graph: late method, imported Point, returned matrix and independent element = 973")
             return: 0

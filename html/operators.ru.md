@@ -1,5 +1,7 @@
 # Операторы языка
 
+[LMX Commander](read.html?doc=commander&lang=ru) — двухпанельный файловый менеджер, который сам является документом LMX.
+
 <a id="reading-index-link"></a>
 
 [Занимательное чтение](read.html?doc=html/reading/index.ru.md&lang=ru) — понятия и механизмы: от задачи к объяснениям, рисункам и источникам.

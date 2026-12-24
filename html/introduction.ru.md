@@ -77,7 +77,8 @@ LMX совмещает выразительность динамических �
 5. [Типы и реализации](read.html?doc=operators%2Ftypes.ru.md&lang=ru) — примитивные типы и код их реализации.
 6. [Примеры исходного кода](examples.html?lang=ru) — вызовы, связывание, массивы, выражения и обработка отказов.
 7. [Операторы языка](operators.html?lang=ru) — базовые операторы и справочник по группам.
-8. [Занимательное чтение](read.html?doc=html/reading/index.ru.md&lang=ru) — понятия и механизмы: от задачи к объяснениям, рисункам и источникам.
-9. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru)
-10. [Страница автора](https://michael0xf.github.io/lastcontact/michael0xf.html)
-11. [Репозиторий проекта](https://github.com/michael0xf/LMX)
+8. [LMX Commander](read.html?doc=commander&lang=ru) — двухпанельный файловый менеджер, который сам является документом LMX.
+9. [Занимательное чтение](read.html?doc=html/reading/index.ru.md&lang=ru) — понятия и механизмы: от задачи к объяснениям, рисункам и источникам.
+10. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru)
+11. [Страница автора](https://michael0xf.github.io/lastcontact/michael0xf.html)
+12. [Репозиторий проекта](https://github.com/michael0xf/LMX)

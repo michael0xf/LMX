@@ -1651,7 +1651,7 @@ P0 — единственный парсер. Он сохраняет запис
 
 Объявление, выполняемое внутри выражения, сохраняет обычные правила объявления/допуска и области видимости; его значение — присвоенное значение. Блок типа, *переданный как фактическая форма*, вместо этого сохраняется как DATA в соответствии с [аргументами объявления](#declaration-arguments): одна только передача никогда не вычисляет его инициализатор. Это разные позиции потребления, а не разные парсеры. Обычный фактический аргумент `Producer()` остаётся вызовом.
 
-`while` использует DATA и активацию окружающего вызываемого. При каждом вычислении `while ((c := getchar()) != EOF)` `getchar()` выполняется однократно, его результат записывается в `c`, и этот же результат сравнивается с `EOF`. Для последовательности A, B, EOF происходит три чтения и два выполнения тела, после чего `c = EOF`. Вариант `while(c := getchar() != EOF)` не эквивалентен: эта правая часть вычисляет булево значение, а отдельный именованный аргумент также подчиняется обычному контракту аргументов `while`.
+`while` использует DATA и активацию окружающего вызываемого. При каждом вычислении `while ((c := getchar()) != EOF)` `getchar()` выполняется однократно, его результат записывается в `c`, и этот же результат сравнивается с `EOF`. Для последовательности A, B, EOF происходит три чтения и два выполнения тела, после чего `c = EOF`. Вариант `while(c := getchar() != EOF)` не эквивалентен: эта правая часть вычисляет булево значение, поэтому `c` получает результат сравнения, а не символ.
 
 <a id="expression-structure-parent-guard"></a>
 <a id="operand-left-view"></a>
@@ -2438,7 +2438,7 @@ For `f` with first formal `x` and another declared place `v`, `f(1 + (v := 2) + 
 
 A declaration *executed inside an expression* retains ordinary declaration/admission and scope rules; its value is the value assigned. A type block *supplied as an actual form* is instead preserved as DATA under [declaration arguments](#declaration-arguments): transmission alone never evaluates its initializer. These are different consuming positions, not separate parsers. An ordinary `Producer()` actual remains a call.
 
-`while` uses the surrounding callable's DATA and activation. On each evaluation of `while ((c := getchar()) != EOF)`, `getchar()` runs once, its result is written to `c`, and that same result is compared with `EOF`. For the sequence A, B, EOF there are three reads and two body executions, with `c = EOF` afterward. `while(c := getchar() != EOF)` is not equivalent: that RHS computes a Boolean, and a standalone named argument is also subject to `while`'s ordinary argument contract.
+`while` uses the surrounding callable's DATA and activation. On each evaluation of `while ((c := getchar()) != EOF)`, `getchar()` runs once, its result is written to `c`, and that same result is compared with `EOF`. For the sequence A, B, EOF there are three reads and two body executions, with `c = EOF` afterward. `while(c := getchar() != EOF)` is not equivalent: that RHS computes a Boolean, so `c` receives the comparison's result, not the character.
 
 <a id="expression-structure-parent-guard"></a>
 <a id="operand-left-view"></a>
@@ -3188,6 +3188,26 @@ return: 0
 
 Счётчик позиций следует одному правилу. Именование формального на текущей позиции по-прежнему считается позиционным и оставляет счётчик активным. Именование другой позиции отключает его; все последующие фактические аргументы должны быть именованными. Он никогда не перезапускается. Неизвестные явные имена, повторная подстановка и лишние фактические аргументы являются ошибками. При повторяющихся именах формалов именованный аргумент без номера неоднозначен: формал выбирает явный `(i)`, а позиционные аргументы могут заполнить оба. Позиционные и именованные фактические аргументы записываются через пробелы или запятые. `f(a := 1 b := 2)` и `f(a := 1, b := 2)` передают по два именованных аргумента. Для ясной границы вычисляемого аргумента используйте запятую, как в `subtract(right + 1, left)`. Оператор `:=` не открывает короткую форму; `;` сохраняет свою структурную роль.
 
+<a id="one-expression-and-group"></a>
+#### Одно выражение, группа и квадратная группа как аргумент
+
+Слова автора от 24 декабря 2026 года ([разговор](../../LMX_blog/2026-12-24-round-group-opens-square-is-one-argument.md)); после каждых сказано, что из них выведено. Выведенное не является формулировкой автора (fable_pc).
+
+- «группировщик раскрывает только одиночные атомы. Он не может раскрыть группу так как группа это не выражение.» Выведено: круглые скобки вокруг ОДНОГО выражения и есть это выражение, поэтому `f((v := e))` — то же, что `f(v := e)`: передача по имени и ошибка, если у `f` нет входа `v`. Группа из нескольких полей остаётся одним аргументом.
+- «"total := total + item" это выражение и его надо записать в квадратных скобках». Выведено: `f([v := e])` передаёт одну безымянную Structure, в которой лежит выражение, и не называет никакого входа.
+- «решает тип места-приёмника — для входа @: это массив @ с узлом, для входа []int — значения, а перед этим -- общая тпизация выражений.» Выведено: полученное через вход `@:` метод исполняет тогда, когда его вызывает.
+
+| Аргумент | Что получает метод |
+| --- | --- |
+| `f((v := e))` | То же, что `f(v := e)`: вход `v`, по имени |
+| `f((a := 1, b := 2))` | Одну группу из двух полей, по позиции |
+| `f([v := e])` для входа `@:` | Одну Structure с выражением, по позиции |
+| `f([1 2 3])` для входа `[]int` | Массив значений 1, 2, 3 |
+
+**Ресиверы ядра и методы, написанные на LMX.** «ресиверы ядра у нас давно по факту отличаются. Те же модификаторы … не ищет же именованные аргументы типа body … Библиотечные методы в <package>.* надо оставить по общим правилам». Выведено: управляющие формы (`if`, `while`, `for`, `each`), модификаторы и группа с головой-TYPE, `int: body := 5, var := 3`, читают поля своей Structure так, как их хранит граф, будь то атомы или Structure: после условия `if` принимает всё, что следует дальше, как то, что он исполняет. Именованных аргументов они не ищут. Метод, написанный на LMX, следует правилам этого раздела, библиотечный тоже. Поэтому тело из одной строки для метода вроде `cycles\iterate` пишут `[total := total + item]`, а для `each` — без скобок.
+
+Вторую половину говорят слова автора от 9 декабря 2026 года ([запись](../../LMX_blog/2026-12-09-no-g-subparser-receivers.md)): «"по своим правилам" это не значит что у них аргументы по каким=то особым правилам а просто значит что "int" в роли data к примеру это не структура а объявление -- то есть эи правила "свои" это роли в трансляторе а не правила парсинга»; «"if" "for" -- просто получают аргументы, внешне ничем от пользовательских вызовов не отличаются». Об этой фразе автор сказал 24 декабря 2026 года ([разговор](../../LMX_blog/2026-12-24-round-group-opens-square-is-one-argument.md)): «ну внешне не отличаются но внутренне-то отличаются», и ещё: «ну получает, да,адальше-то у него собственный разбор чистого графа. У нас не было цели делать все операторы ядра в точности как вызовы функций, у нас и по поведению в data/code некоторые типа модифиакаторов отличаются». Выведено: любая голова, ресивер ядра или Structure программы, получает одни и те же поля чистого графа; собственного разбора текста нет ни у одной. Дальше ресивер ядра читает эти поля по-своему: сам даёт им роли и не ищет именованных входов, а некоторые ресиверы, в том числе модификаторы, ещё и ведут себя по-разному в DATA и в CODE. Цели сделать операторы ядра в точности вызовами функций не было. Метод, написанный на LMX, связывает свои поля по общим правилам вызова.
+
 <a id="declaration-arguments"></a>
 #### Поставленное объявление — это Structure данных
 
@@ -3776,6 +3796,26 @@ In code `return` is the return method: bare `return` keeps the exit without a va
 A standalone actual `a := value` selects formal `a` and supplies the RHS under its receiving contract. Through a signature-constrained reference, `a` is the public label of that signature and maps to the candidate's position; direct calls use the candidate's own names. `f(a := a(5))` evaluates the explicit inner call once. An ordinary `a(5)` or `a: 5` actual is a call whose result is supplied positionally, not a named actual merely because its head matches a formal. A callable passed in this whole-value actual position remains a reference; this does not override the CODE/Expression name/parent guard.
 
 The positional counter follows one rule. Naming the formal at the current position still counts as positional and leaves the counter active. Naming a different position disables it; all subsequent actuals must be named. It never restarts. Unknown explicit names, supplying the same selected formal twice and excess actuals are errors. With repeated formal names, an unnumbered named actual is ambiguous; explicit `(i)` selects a formal, and positional actuals can supply both. Positional and named actuals use whitespace or commas. `f(a := 1 b := 2)` and `f(a := 1, b := 2)` each supply two named actuals. Use commas to make the boundary of a computed actual clear, as in `subtract(right + 1, left)`. The operator `:=` does not open a short form; `;` retains its structural role.
+
+<a id="one-expression-and-group"></a>
+#### One expression, a group and a square group as an actual
+
+The author's words of 24 December 2026 ([the conversation](../../LMX_blog/2026-12-24-round-group-opens-square-is-one-argument.md)), each followed by what is drawn from it. What is drawn is not the author's wording (fable_pc).
+
+- «группировщик раскрывает только одиночные атомы. Он не может раскрыть группу так как группа это не выражение.» (“The grouper opens single atoms only. It cannot open a group, for a group is no expression.”) Drawn: round brackets about ONE expression are that expression, so `f((v := e))` is `f(v := e)`, a supply by name, and an error where `f` has no input `v`. A group of several fields stays one actual.
+- «"total := total + item" это выражение и его надо записать в квадратных скобках» (“`total := total + item` is an expression, and it is to be written in square brackets”). Drawn: `f([v := e])` hands over one unnamed Structure that holds the expression, and names no input.
+- «решает тип места-приёмника — для входа @: это массив @ с узлом, для входа []int — значения, а перед этим -- общая тпизация выражений.» (“The TYPE of the receiving place decides: for an input `@:` it is an Array `@` with the node, for an input `[]int` the values, and before that the general typing of expressions.”) Drawn: a method runs what it got by an input `@:` when it calls it.
+
+| Actual | What the method receives |
+| --- | --- |
+| `f((v := e))` | The same as `f(v := e)`: the input `v`, by name |
+| `f((a := 1, b := 2))` | One group of two fields, by position |
+| `f([v := e])` for an input `@:` | One Structure with the expression, by position |
+| `f([1 2 3])` for an input `[]int` | An Array of the values 1, 2, 3 |
+
+**Kernel receivers and methods written in LMX.** «ресиверы ядра у нас давно по факту отличаются. Те же модификаторы … не ищет же именованные аргументы типа body … Библиотечные методы в <package>.* надо оставить по общим правилам» (“The receivers of the kernel have long differed in fact. The modifiers, for one … do not look for named arguments such as `body` … The library methods in `<package>.*` are to be left under the general rules”). Drawn: the control forms (`if`, `while`, `for`, `each`), the modifiers and a group headed by a TYPE, `int: body := 5, var := 3`, read the fields of their own Structure as the graph holds them, atoms and Structures alike: after its condition `if` takes whatever follows as what it runs. They look for no named actuals. A method written in LMX follows the rules of this section, a library's too. So the one-line body of a method such as `cycles\iterate` is written `[total := total + item]`, and that of `each` without brackets.
+
+The author's words of 9 December 2026 ([the entry](../../LMX_blog/2026-12-09-no-g-subparser-receivers.md)) say the other half: «"по своим правилам" это не значит что у них аргументы по каким=то особым правилам а просто значит что "int" в роли data к примеру это не структура а объявление -- то есть эи правила "свои" это роли в трансляторе а не правила парсинга» (“‘by rules of their own’ does not mean that their arguments follow some special rules, but only that `int` in the role of data, for example, is no Structure but a declaration: these rules ‘of their own’ are roles in the translator and no rules of parsing”); «"if" "for" -- просто получают аргументы, внешне ничем от пользовательских вызовов не отличаются» (“`if`, `for` simply receive arguments and outwardly differ in nothing from the calls of a user”). On this sentence the author said on 24 December 2026 ([the conversation](../../LMX_blog/2026-12-24-round-group-opens-square-is-one-argument.md)): «ну внешне не отличаются но внутренне-то отличаются» (“well, outwardly they do not differ, but inwardly they do”), and: «ну получает, да,адальше-то у него собственный разбор чистого графа. У нас не было цели делать все операторы ядра в точности как вызовы функций, у нас и по поведению в data/code некоторые типа модифиакаторов отличаются» (“well, it receives them, yes, but from there it has its own reading of the clean graph. We never had the aim of making all the operators of the kernel exactly like calls of functions; in their behaviour in data/code, too, some of ours, such as the modifiers, differ”). Drawn: every head, a kernel receiver or a Structure of the program, receives the same fields of the clean graph; no head has a parser of the text of its own. From there a kernel receiver reads those fields in its own way: it gives them their roles itself and looks for no named inputs, and some receivers, the modifiers among them, also behave differently in DATA and in CODE. The operators of the kernel were never meant to be exactly calls of functions. A method written in LMX binds its fields by the general rules of a call.
 
 <a id="declaration-arguments"></a>
 #### A supplied declaration is a data Structure
@@ -4953,6 +4993,24 @@ A native local has no mandatory TypeRef prefix before its address. Its logical t
 
 `each` потребляет элементы контейнера либо явно выбранного итератора. Итератор выдаёт элемент посредством `yield`, а завершение обозначает объявленным `throw: Stop`; `None` может быть обычным элементом и не заменяет сигнал конца. Другие исключения распространяются по своим объявлениям. Ссылка `words` на источник и вызов `words()` различаются: второй явно вызывает выражение без аргументов.
 
+<a id="each-form"></a>
+Первое поле `each` объявляет элемент, как первое поле `for: (i :int 0) (i < 8) (i := i + 1)` объявляет свою переменную; второе называет источник. Слова `in` нет ([автор, 24 декабря 2026 года](../../LMX_blog/2026-12-24-each-head-line.md)). За ними идёт тело:
+
+```lmx
+Total:
+    return: int
+    run:
+        numbers :[]int [3 5 7]
+        total :int 0
+        each: (item :int) numbers
+            total := total + item
+        return: total
+```
+
+`Total\run()` возвращает **15**. Круглая группа лишь ограничивает первое поле в одной строке; те же поля, записанные каждое на своей строке, дают тот же цикл.
+
+Остальное выведено из предложений этого раздела и не является словами автора (fable_pc, 24 декабря 2026 года). Источником служит контейнер, итератор, заданный ссылкой (`words`), или явный пустой вызов (`words()`). Место элемента во всём такое же, как у первого поля `for`. На каждом проходе следующий элемент записывается в него по обычным правилам присваивания, поэтому элемент, который объявленный тип не принимает, отвергается как в любом присваивании. `throw: Stop` итератора принимает сам `each`, и цикл заканчивается.
+
 Переход задаёт **область** и одно из двух **действий** — завершить её выполнение или начать заново. Важно различать весь цикл и тело одной итерации. Для повторения отдельной части работы служит [блок `retryable`](#suspension).
 
 | Область | Завершить | Начать заново |
@@ -4984,6 +5042,24 @@ An anonymous body with `until` runs the loop in the current activation. A named 
 The basic `for` contains initialization, condition, step and body. Initialization runs once; condition checking, body and step then repeat. Range shorthands belong to a separately defined profile without changing the basic form's order.
 
 `each` consumes a container's elements or an explicitly selected iterator. The iterator produces an element through `yield` and indicates completion by declared `throw: Stop`; `None` can be an ordinary element and does not replace end-of-stream. Other exceptions propagate under their declarations. A source reference `words` differs from `words()`: the latter explicitly invokes the expression with no arguments.
+
+<a id="each-form"></a>
+The first field of `each` declares the element, as the first field of `for: (i :int 0) (i < 8) (i := i + 1)` declares its variable; the second names the source. There is no word `in` ([the author, 24 December 2026](../../LMX_blog/2026-12-24-each-head-line.md)). The body follows them:
+
+```lmx
+Total:
+    return: int
+    run:
+        numbers :[]int [3 5 7]
+        total :int 0
+        each: (item :int) numbers
+            total := total + item
+        return: total
+```
+
+`Total\run()` returns **15**. The round group only bounds the first field on one line; the same fields written each on a line of its own are the same loop.
+
+The rest is drawn from the sentences of this section and is not the author's wording (fable_pc, 24 December 2026). The source is a container, an iterator given by its reference (`words`), or an explicit empty call (`words()`). The element's place is that of the first field of `for` in every respect. At each pass the next element is stored into it by the ordinary rules of assignment, so an element that the declared TYPE does not take is refused as in any assignment. `each` takes the iterator's `throw: Stop` and the loop ends.
 
 A transfer selects a **region** and one of two **actions** — finish or restart. The whole loop and the body of one iteration are distinct regions. To repeat a particular part of the work, enclose it in a [`retryable` block](#suspension).
 

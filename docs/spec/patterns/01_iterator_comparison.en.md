@@ -40,7 +40,9 @@ numbers:
         return: total
 ```
 
-`\int\position` names the field retained between calls to `next`. Before starting the loop, `demo` resets the position. The `Stop` handler also ends the loop if the body signals `Stop`.
+`\position` names the field retained between calls to `next`. Before starting the loop, `demo` resets the position. The `Stop` handler also ends the loop if the body signals `Stop`.
+
+To sum 1 + 2 + 3 without doubling, replace the two statements with `[total := total + item]`. The square brackets pass one structure in the `body` position. Without them the ordinary method `cycles\iterate` would look for an input named `total`. Parentheses leave that meaning unchanged. The kernel control receiver `each` interprets the clean graph itself and runs `total := total + item` as its loop body.
 
 ## 2. Python
 

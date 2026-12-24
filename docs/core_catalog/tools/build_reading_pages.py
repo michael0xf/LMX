@@ -444,19 +444,15 @@ def entry_pages(root,language):
     if not numbered:
         raise ValueError('Introduction has no numbered navigation: '+intro_path)
     old=next((match for match in numbered if 'html/reading/index.' in match[0]),None)
+    # Refresh an existing link in place. Its neighbours belong to the introduction.
+    entry='['+caption+']('+link+')'+explanation
     if old:
-        source=source[:old.start()]+source[old.end()+1:]
-    numbered=list(re.finditer(r'(?m)^\d+\. .+$',source))
-    last=numbered[-1]
-    number=int(last[0].split('.',1)[0])
-    replacement=(str(number)+'. ['+caption+']('+link+')'+explanation+'\n'
-                 +str(number+1)+'.'+last[0].split('.',1)[1])
-    if old:
-        # The author item was already shifted by a previous generation.
-        number-=1
-        replacement=(str(number)+'. ['+caption+']('+link+')'+explanation+'\n'
-                     +str(number+1)+'.'+last[0].split('.',1)[1])
-    source=source[:last.start()]+replacement+source[last.end():]
+        source=source[:old.start()]+old[0].split('.',1)[0]+'. '+entry+source[old.end():]
+    else:
+        last=numbered[-1]
+        number=int(last[0].split('.',1)[0])
+        replacement=str(number)+'. '+entry+'\n'+str(number+1)+'.'+last[0].split('.',1)[1]
+        source=source[:last.start()]+replacement+source[last.end():]
     operator_path='html/operators.'+language+'.md'
     operators=(root/operator_path).read_text()
     marker='<a id="reading-index-link"></a>'

@@ -115,6 +115,8 @@ def html_document_names(directory):
 
 def reader_document(doc, base, lang="en"):
     """Map read.html?doc= to a repository path; site docs avoid html-relative ../."""
+    if doc == "commander":
+        return f"html/commander.{lang}.md"
     if doc in BOOKS:
         return f"docs/spec/LMX_{BOOKS[doc]}.{lang}.md"
     html_aliases = html_document_names(ROOT / "html")
@@ -1314,6 +1316,8 @@ def sitemap_document(base):
     for reader_id, book in (("semantics", "semantics"), ("grammar", "grammar"), ("guide", "semantics_guide")):
         add_pair({lang: f"html/read.html?doc={reader_id}&lang={lang}" for lang in languages})
         docs.extend(f"docs/spec/LMX_{book}.{lang}.md" for lang in languages)
+    add_pair({lang: f"html/read.html?doc=commander&lang={lang}" for lang in languages})
+    docs.extend(reader_document("commander", base, lang) for lang in languages)
     operator_pages = sorted({source.relative_to(ROOT / "html").as_posix().rsplit(".", 2)[0]
                              for source in (ROOT / "html/operators").rglob("*.md")
                              if source.name.endswith((".en.md", ".ru.md"))})

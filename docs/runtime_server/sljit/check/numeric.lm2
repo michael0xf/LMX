@@ -1,0 +1,103 @@
+include: "<stdio.h>"
+# Arrays of arithmetic values use the kernel's packed element storage.
+# Reading it directly here also checks the boundary between JIT and caller.
+NumericArrayCheck:
+    import: @layout
+    import: @RuntimeSljit
+    start:
+        return: int
+        run:
+            owner :@Slot @Slot
+            source :@char "Main:\n    return: int\n    run:\n        a :[2][3]int\n        a[0][3] := 7\n        a[1][0] += 2\n        return: a[3]\n"
+            if: MultiArrayCheck\task\test(owner source 0 1 9) = 0
+                return: 201
+            # An index with a side effect and an address must designate one place.
+            source := "Main:\n    return: int\n    run:\n        a :[2][3]int\n        a[2] := 7\n        i :int 1\n        p :@int @(a[i++][-1])\n        p@ += 2\n        return: i * 10 + a[0][2]\n"
+            if: MultiArrayCheck\task\test(owner source 0 1 29) = 0
+                return: 202
+            source := "Main:\n    return: int\n    run:\n        a :[2][2][2]long\n        a[1][1][1] := 4294967298L\n        b :[2][2][2]long\n        b := a\n        a[7] += 1L\n        v :long 65536L\n        v *= v\n        return: (b[7] = v + 2L) * 10 + (a[7] = v + 3L)\n"
+            if: MultiArrayCheck\task\test(owner source 0 1 11) = 0
+                return: 203
+            source := "Main:\n    return: int\n    run:\n        a :[2][2]float\n        a[0][1] := 1.25f\n        a[1][0] := 2.5f\n        a[0][1] *= 2.0f\n        return: (a[1] = 2.5f) * 10 + (a[2] = 2.5f)\n"
+            if: MultiArrayCheck\task\test(owner source 0 1 11) = 0
+                return: 204
+            source := "Step:\n    a :[2][3]int\n    return: [2][3]int\n    run:\n        a[1][0] += 4\n        return: a\nMain:\n    return: int\n    run:\n        a :[2][3]int\n        a[3] := 3\n        b :[2][3]int Step\\run(a)\n        return: b[0][3] * 10 + a[1][0]\n"
+            if: MultiArrayCheck\task\test(owner source 1 1 73) = 0
+                return: 205
+            source := "Main:\n    return: int\n    run:\n        a :[2][3]int\n        a[2][0] := 99\n        return: 0\n"
+            if: MultiArrayCheck\task\test(owner source 0 -10 777) = 0
+                return: 206
+            source := "Main:\n    return: int\n    run:\n        a :[2][3]int\n        b :[3][2]int\n        a := b\n        return: 0\n"
+            if: MultiArrayCheck\task\test(owner source 0 -10 777) = 0
+                return: 207
+            # Literal arrays, a view into the caller and a private copy.
+            source := "Main:\n    return: int\n    run:\n        a :[]int [3 5 7]\n        a[1] += 3\n        return: a[1]\n"
+            if: MultiArrayCheck\task\test(owner source 0 1 8) = 0
+                return: 216
+            source := "Main:\n    return: int\n    run:\n        v :[3]long [2 3 4]\n        v[0] += v[1] + 1L\n        return: v[0]\n"
+            if: MultiArrayCheck\task\test(owner source 0 1 6) = 0
+                return: 217
+            source := "Bump:\n    a :@[2][3]int\n    return: int\n    run:\n        a[1][1] += 3\n        return: a[1][1]\nMain:\n    return: int\n    run:\n        a :[2][3]int\n        a[1][1] := 6\n        return: Bump\\run(@a) * 10 + a[4]\n"
+            if: MultiArrayCheck\task\test(owner source 1 1 99) = 0
+                return: 218
+            source := "Main:\n    return: int\n    run:\n        a :[2][3]int\n        a[1][1] := 3\n        b :[2][3]int a\n        b[1][1]++\n        return: b[4] * 10 + a[4]\n"
+            if: MultiArrayCheck\task\test(owner source 1 1 43) = 0
+                return: 219
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            source := "Main:\n    a :[2][3]double\n    return: [2][3]double\n    run:\n        a[0][3] += 0.5\n        return: a\n"
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            root :@KernelLmx sys.fromLmx(arena text)
+            if: root = 0
+                return: 208
+            body :@KernelLmx ArrayCheck\prepare\test(owner root "Main" 1)
+            if: body = 0
+                return: 209
+            axes :@KernelLmx Arrays\rank_to_ref_lmx\axes(2U)
+            if: axes = 0
+                return: 210
+            cells :@@ (cast: (@@) axes\storage)
+            cells[0] := Arrays\extent_to_ref_byte\known(2U)
+            cells[1] := Arrays\extent_to_ref_byte\known(3U)
+            axes\length := 2U
+            element :@KernelLmx Literal\arena_spelled\system(arena "double")
+            matrix :@KernelLmx Types\arena_element_axes\intern(arena element axes)
+            actual :@KernelLmx Arrays\arena_description_parent_count_source\create(arena matrix 0 6U 0)
+            if: actual = 0
+                return: 211
+            original :@double (cast: (@double) actual\storage)
+            original[2] := 10.5
+            original[3] := 1.25
+            original[4] := 30.5
+            given :@ matrix
+            place :@ @actual
+            returned :@KernelLmx 0
+            if: RuntimeSljit\frame\invoke(owner body 1 @given @place matrix @returned 20) != 1
+                return: 212
+            if: returned = 0 || returned = actual || length(returned) != 6U || returned\storage = actual\storage
+                return: 213
+            copy :@double (cast: (@double) returned\storage)
+            if: copy[2] != 10.5 || copy[3] != 1.75 || copy[4] != 30.5 || original[3] != 1.25
+                return: 214
+            # Re-enter the very same native block. A literal is private per call.
+            source := "Main:\n    return: int\n    run:\n        a :[]int [2 3 5]\n        a[0] += a[1]\n        return: a[0]\n"
+            text := (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            root := sys.fromLmx(arena text)
+            if: root = 0
+                return: 220
+            body := ArrayCheck\prepare\test(owner root "Main" 0)
+            integer :@KernelLmx Literal\arena_spelled\system(arena "int")
+            output :int 0
+            if: body = 0 || RuntimeSljit\frame\invoke(owner body 0 0 0 integer @output 20) != 1 || output != 5
+                return: 221
+            if: RuntimeSljit\frame\invoke(owner body 0 0 0 integer @output 20) != 1 || output != 5
+                return: 222
+            source := "Main:\n    return: int\n    run:\n        a :[2][3]double\n        p :@double @(a[1][1])\n        p@ := 5.25\n        a[0][4] += 2.25\n        return: a[4] = 7.5\n"
+            if: MultiArrayCheck\task\test(owner source 0 1 1) = 0
+                return: 223
+            source := "Main:\n    return: int\n    run:\n        a :[2][3]int\n        b :[2][3]float\n        a := b\n        return: 0\n"
+            if: MultiArrayCheck\task\test(owner source 0 15 777) = 0
+                return: 224
+            if: RuntimeSljit\boundary\close(owner) = 0
+                return: 215
+            c.puts("numeric arrays: int long float double, independent packed return and bounds OK")
+            return: 0

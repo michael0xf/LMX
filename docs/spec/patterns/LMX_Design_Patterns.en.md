@@ -72,9 +72,9 @@ numbers:
 
 **Call:** `numbers\demo()`. **Expected result: 12.**
 
-`\int\position` selects the stored field of `numbers`, so successive calls to `next` observe the updated position. `demo` resets it and creates a new local `total`. Repeating the demonstration therefore gives the same result.
+`\position` selects the stored field of `numbers`, so successive calls to `next` observe the updated position. `demo` resets it and creates a new local `total`. Repeating the demonstration therefore gives the same result.
 
-The loop receives the declaration `int: item := numbers\next()` and a body that uses `item`. Calling `iteration()` executes that declaration; `body()` then doubles the value and adds it to the total. Each part has one role: `next` defines the sequence, `iterate` controls traversal, and the supplied body processes each item.
+The loop receives the declaration `item :int numbers\next()` and a body that uses `item`. Calling `iteration()` executes that declaration; `body()` then doubles the value and adds it to the total. Each part has one role: `next` defines the sequence, `iterate` controls traversal, and the supplied body processes each item.
 
 After values 1, 2 and 3, the next request raises `Stop`. The handler ends the loop. Because it covers the whole iteration, a `Stop` raised by the supplied body also ends traversal.
 

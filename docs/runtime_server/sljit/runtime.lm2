@@ -74,6 +74,10 @@ RuntimeSljit:
                 if: recorded = 0
                     return: 15
                 meta :@KernelTypeFields (cast: (@KernelTypeFields) recorded\storage)
+                # A dense array may already have its own storage even when
+                # DATA gives only its extents. The signature uses its TYPE.
+                if: meta\family = Types\arena_to_ref_lmx\characters(arena) && SljitEmit\kind\held(recorded) = 7
+                    return: RuntimeSljit\formal\bind(s n name recorded)
                 if: meta\family != Types\arena_to_ref_lmx\absent_size(arena)
                     return: 15
                 return: RuntimeSljit\formal\bind(s n name WalkText\arena_slot_to_lmx\recorded(arena slot))
@@ -160,12 +164,10 @@ RuntimeSljit:
                         return: 15
                     continue
                 if: field = Printer\field\frame && Printer\arena_name_word\equals(arena name "return") != 0
-                    @@: value := 0, spare := 0
-                    if: matched != 0 || result != 0 || SljitEmit\node_cells\carried((cast: (@KernelLmx) slot@) @value @spare) != 1U
+                    if: matched != 0 || result != 0
                         return: 15
-                    result := SljitEmit\written_type\read(value)
-                    resultKind :int SljitEmit\kind\held(result)
-                    if: resultKind = 0 || resultKind = 6 || resultKind = 7
+                    result := SljitValues\result\read(arena (cast: (@KernelLmx) slot@))
+                    if: SljitEmit\kind\held(result) = 0
                         return: 15
                 else:
                     if: field = Printer\field\frame && (cast: (@KernelLmx) slot@) = method
@@ -222,6 +224,10 @@ RuntimeSljit:
             frameSize :int 896
             if: s[203] != 0
                 frameSize := 4992
+            # Nested coordinate expressions have their own spill words.
+            n[7] := 0U
+            n[8] := (cast: (size_t) frameSize)
+            frameSize := frameSize + 64 * (cast: (int) sizeof(ptrdiff_t))
             if: c.sljit_emit_enter(s[0], 0, types, SljitEmit\scratch\registers(), 5, frameSize) != 0
                 return: 16
             c.sljit_emit_op1(s[0] c.SLJIT_MOV_P c.SLJIT_S4 0 c.SLJIT_S1 0)
@@ -266,8 +272,9 @@ RuntimeSljit:
             n :[10]size_t
             if: RuntimeSljit\shape\inspect(@s[0] @n[0] group method strict) != 0
                 return: 15
-            unit :[7]@
+            unit :[9]@
             unit[2] := 0
+            unit[7] := 0
             if: root != 0
                 RuntimeLinks\state\init(@unit[0] root group method)
                 unit[6] := targets
@@ -282,6 +289,13 @@ RuntimeSljit:
             if: s[0] != 0
                 fault := RuntimeSljit\native\emit(@s[0] @n[0] method signature @code)
                 c.sljit_free_compiler(s[0])
+            # Keep the anchor and all method/signature rows under one owner.
+            # Even a failed build frees them through the normal table path.
+            if: unit[7] != 0
+                anchor :@@ (cast: (@@) unit[7])
+                anchor[0] := unit[2]
+                anchor[6] := code
+                unit[2] := anchor
             if: code = 0
                 RuntimeLinks\table\release(unit[2])
                 Memory\address\free(signature)
@@ -484,6 +498,8 @@ RuntimeSljit:
                         out :@long (cast: (@long) result)
                         out@ := wide
                 else:
+                    # A structure or array result is the address of the
+                    # independent snapshot made before the native return.
                     h :@PointerEntry owner\active
                     address :size_t h(places remaining)
                     if: remaining[0] >= 0

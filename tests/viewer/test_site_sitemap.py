@@ -28,6 +28,7 @@ class SitemapTests(unittest.TestCase):
         for lang in ("en", "ru"):
             for book in ("semantics", "grammar", "semantics_guide"):
                 self.put(f"docs/spec/LMX_{book}.{lang}.md", "# Book\n")
+            self.put(f"html/commander.{lang}.md", "# LMX Commander\n")
             self.put(f"html/operators/math-sqrt.{lang}.md", "# Operator\n")
         for path in (self.help_file, "docs/core_catalog/bindings/help/demo.ru.md",
                      "docs/spec/patterns/01_demo.md", "docs/spec/patterns/01_demo.en.md"):
@@ -48,8 +49,11 @@ class SitemapTests(unittest.TestCase):
         self.assertIn("https://example.test/LMX/html/introduction.html?lang=ru", locations)
         self.assertNotIn(b"catalog.html", content)
         self.assertEqual(len(locations), len(set(locations)))
-        self.assertEqual(len(tree), 22)
-        self.assertEqual(len(docs), 12)
+        self.assertEqual(len(tree), 24)
+        self.assertEqual(len(docs), 14)
+        for lang in ("en", "ru"):
+            self.assertIn(f"https://example.test/LMX/html/read.html?doc=commander&lang={lang}", locations)
+            self.assertIn(f"html/commander.{lang}.md", docs)
         for node in tree:
             alternatives = node.findall(f"{{{site.XHTML}}}link")
             self.assertEqual({item.attrib["hreflang"] for item in alternatives}, {"en", "ru"})

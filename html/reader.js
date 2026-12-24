@@ -38,6 +38,7 @@
     operators: ["html/operators.html", "html/operators", "Language operators", "Операторы языка"],
     semantics: ["html/read.html", "html/LMX_semantics", "Semantics", "Семантика"],
     grammar: ["html/read.html", "html/LMX_grammar", "Grammar", "Грамматика"],
+    commander: ["html/read.html", "html/commander", "LMX Commander", "LMX Commander"],
     guide: ["html/read.html", "html/LMX_semantics_guide", "Semantics through examples", "Семантика на примерах"]
   };
   const canonicalSources = {
@@ -64,7 +65,7 @@
 
   const introductionUrl = entryUrl("introduction", lang);
   const title = known ? t(entries[key][2], entries[key][3]) : t("Document reader", "Просмотр документа");
-  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v55</span></span>`;
+  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v56</span></span>`;
   document.title = title + " · LMX";
   document.body.insertAdjacentHTML("beforeend", `
     <canvas class="fractal-background" data-fractal-background aria-hidden="true"></canvas>
@@ -160,7 +161,7 @@
   }
 
   function loadNavigationTrail() {
-    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=55", htmlDir).href)
+    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=56", htmlDir).href)
       .then(module => {
         navigationTrail = module;
         renderNavigationAncestors();
@@ -354,7 +355,7 @@
     // Canonical links/search results carry repository paths, including root
     // README files. Keep the explicit old html-relative routes working too.
     if (/^(?:\.{1,2}\/|\/|[a-z][a-z0-9+.-]*:)/i.test(doc)) return new URL(doc, htmlDir);
-    const legacyName = /^(introduction|catalog|patterns|examples|operators|LMX_semantics|LMX_grammar|LMX_semantics_guide)\.(?:en|ru)\.md$/i.test(doc);
+    const legacyName = /^(introduction|catalog|patterns|examples|operators|commander|LMX_semantics|LMX_grammar|LMX_semantics_guide)\.(?:en|ru)\.md$/i.test(doc);
     if (!address.searchParams.has("ref") && (doc.startsWith("operators/") || legacyName)) return new URL(doc, htmlDir);
     return new URL(doc, site);
   }
@@ -445,6 +446,10 @@
       "Learn LMX notation through examples: tree and table data, Mix markup, fields, literals, expressions and nested structures.",
       "Грамматика LMX на примерах: деревья и таблицы данных, разметка Mix, поля, литералы, выражения и вложенные структуры."
     ],
+    "commander": [
+      "Explore LMX Commander, a two-pane file manager written as a document that can open inside one of its own panes.",
+      "Как устроен LMX Commander — двухпанельный файловый менеджер, который можно открыть как документ в одной из его собственных панелей."
+    ],
     "guide": [
       "Learn LMX semantics through examples of declarations, calls, arguments, arrays, composition and changes to a running program.",
       "Семантика LMX на примерах: объявления, вызовы, аргументы, массивы, композиция и изменение работающей программы."
@@ -524,6 +529,7 @@
       }
       return textReaderUrl(url, lang).href;
     }
+    if (/\/commander\.(?:ru|en)\.md$/.test(source.pathname) && /\.png$/i.test(url.pathname)) return url.href;
     if (url.href.startsWith(htmlDir.href) || url.pathname === new URL("index.html", site).pathname) return url.href;
     // Other project files retain their canonical repository links.
     return "https://github.com/michael0xf/LMX/blob/main/" + url.href.slice(site.href.length);
@@ -781,7 +787,7 @@
         // Tight list items have inline content and may also contain nested block lists.
         const nodes = [...el.childNodes].filter(node =>
           node.nodeType === Node.TEXT_NODE || !/^(UL|OL|P|PRE|BLOCKQUOTE|TABLE|DIV|DETAILS|SUMMARY|H[1-6])$/.test(node.tagName));
-        if (nodes.some(node => node.textContent.trim() || node.nodeName === "IMG")) {
+        if (nodes.some(node => node.textContent.trim() || node.nodeName === "IMG" || node.querySelector?.("img"))) {
           const first = nodes[0];
           const marker = document.createComment("");
           first.before(marker);
@@ -835,6 +841,7 @@
       for (const link of section.querySelectorAll("a[href]")) link.href = linkUrl(link.getAttribute("href"), source);
       for (const image of section.querySelectorAll("img")) {
         const url = new URL(image.getAttribute("src"), source);
+        if (key === "commander") image.classList.add("commander-figure");
         if (/\/reading\/images\/[^/]+\.svg$/i.test(url.pathname)) {
           // Cancel the relative src from innerHTML before the first paint can
           // commit a 0-height box, then restore after the size is known.

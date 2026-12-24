@@ -87,3 +87,11 @@ what a pointer to a pointer to an Array is). Until then sizeof refuses by name (
 
 24 December: int into a decimal place (`d := n`, `d :decimal 5`, an actual) is refused by name today («no route», 11); opus first named it with the signs, not done yet.
 A written list of ints into `[N]decimal` is refused as «square [» (15). The debt of `@[]T`: the places are being listed by mac-finder (POINTER-TO-ARRAY.md).
+
+The debt of `@[]T` read as `[]T` (opus, 24 December): if a pointer to an Array had its own TYPE, these change (no code yet). Catalogue of all `array`/`pointer` sites:
+dev/k3-work/mac-finder/POINTER-TO-ARRAY.md (c8c4be111); its point 1 («array() knows character Arrays only») is contradicted by runs: `sizeof([3]int)` and `@[]int` are recognised.
+1. walk.lm2 state_view_to_ref_lmx classify: stops reducing `@[]T` to its target.
+2. walk.lm2 array_size: the refusal and the declaration lookup go away; `sizeof(p)` is the pointer's size by itself.
+3. Every use that today works because `p` IS the Array would need the dereference written or made: `p[i]`, `length(p)`, `u := p` / `p := u` (tests/array_assign.lm2),
+   a `[]T` input given `p`, the admission of lengths (walk admits/shaped/converts), the element model (walk state_element_to_ref_lmx model).
+4. `@@[]T` is a pointer already and keeps its TYPE.

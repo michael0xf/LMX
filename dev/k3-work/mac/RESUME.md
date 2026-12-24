@@ -124,6 +124,10 @@ They were about the first 228 rows of tools/lmx_dev/acceptance_cases.tsv at d91c
   * L1Unit: an extra graph `natives` whose prototypes, tables and functions are added (methods read once, natives text
     read apart). TinyCC -Werror and clang take a function name in a `void *` field (checked).
   * L1 of a unit to look at: dev probe in the scratchpad (a debug print in translator.lm2, probe/one.sh with EXTRA).
+- Native rows and thunks WRITTEN, main a7fbf24d4 as a draft (generations equal 53224d26, over f472c8b6b). kernel-3/kernel/
+  native_thunks.lm2 (new), l1_unit (natives graph, const tables), l1_emit_decl (noted TYPEs, pointer result of fnptr),
+  translator, unit (`Unit\state_text_to_int\native_names`: node + number; mac-sonnet binds there). Open: mac-haiku's case
+  tests/native_rows_call.lm2 on build/mac/genO (keep genO until it says done); then send opus the hash to take.
 - Lengths: not mine (coder, sonnet).
 
 ### Order since 23 December, ~15:30 (opus)

@@ -1,7 +1,5 @@
 # rows of the cases that are not on main yet: the columns of tools/lmx_dev/acceptance_cases.tsv
-post_named	post_named.lm2	PostNamed\turn	0	actuals by name in post: and in its answers
 post_undelivered	post_undelivered.lm2	PostUndelivered\turn	0	undelivered: of a post, with the Thread asked and the formed actuals
-post_values	post_values.lm2	PostValues\turn	0	a letter carries a text by a copy and a Thread by its address
-post_address_refused	post_address_refused.lm2	PostAddress\turn	refused:11	an address of this Thread in a post: is refused
 post_result	post_result.lm2	PostResult\turn	0	a Structure as the value that comes back; another address is refused before the call
 post_catch	post_catch.lm2	PostCatch\turn	0	catch: of a post: a declared failure, one with no body, interpreter caught and not caught
+post_graphs	post_graphs.lm2	PostGraphs\turn	0	an Array and a Structure in a letter, by a copy

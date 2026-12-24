@@ -381,6 +381,8 @@ immutable:
         KernelNativeRow:
             entry :@
             shape :uint
+            # the path of the method, `Module\group\method`, as the translator knows it: the start of a program binds the row by it
+            path :@char
         ScheduleFields:
             owner :@@, arena :@@
             started :@ulong, limit :@ulong
@@ -528,6 +530,9 @@ immutable:
             depth :@@
         # the writer of the base grammar at work: the page of the printer, the forms open, the walk and the table of the signs
         WriterState:
+            # the room of the two chains of a path, made as deep as the deepest asked (writer.lm2 pathed)
+            chain :@@KernelLmx
+            chain_room :size_t
             page :@PrinterState
             forms :@WriterForm
             count :size_t, room :size_t
@@ -680,8 +685,19 @@ immutable:
             real :ldouble
         # a run of one method by the interpreter (interpreter.lm2): the arena of its Thread, the signs' list, the places of the activation (an ordinary Structure, each slot a
         # {type value} record named in the table) and how many are filled, the TYPE and the value of the result, and why it was refused
+        # the places of the outer levels that the text of one method names, found once at its first call: the method, the cells it had then (a method edited since is
+        # read again), and for each name the record's slot and the name
+        InterpreterHead:
+            method :@KernelLmx
+            cells :@byte
+            length :size_t
+            slots :@@
+            labels :@@
+            count :size_t, room :size_t
         InterpreterState:
             arena :@KernelArena
+            heads :@InterpreterHead
+            head_count :size_t, head_room :size_t
             list :@OperationList
             frame :@InterpreterFrame
             result :@StaticValue
@@ -837,6 +853,9 @@ immutable:
             names_count :size_t
             names_room :size_t
             names_built :int
+            # whether a method of the container has a `required` line in its CODE (Walk state_default_to_int asked): 0 not yet asked, 1 no, 2 yes. The code of a
+            # group does not change while it is walked, and the answer is asked at every call of it
+            asks :int
         # the places of an owner that the groups below it NEED as hidden formals (the author, §558: «Операция получает те значения, которые действительно требуются её контракту»): a group needs the place of an
         # owner where a method of it names the place, or names a group (or a method) that needs it. The table of an owner is made as the groups are asked about: nodes are the Structures met, places the names
         # of the owner's places; for each node, words bit sets of places: masks the places that the names of a node itself give it (flags bit 1 says it was read), closure the places it needs together with all

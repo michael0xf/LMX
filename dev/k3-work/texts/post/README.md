@@ -146,8 +146,7 @@ stood in the arena of its own, where nobody looked. NEEDS mac-sonnet's entry of 
 A text as written, an Array, a Structure (`lmx`, `@S`) by a copy made when the post is formed; a Thread by its address; any other pointer is refused, 11, «an address of this Thread is nothing in another». The translator writes `ask_text_count given(ask "abc" sizeof("abc") - 1U)` or `ask_lmx given(ask x)`; which of the three a graph value is, is
 told when the letter is formed (`source_destination_value_to_ref_byte carried`). `apply_values.py`, after `apply_named.py`.
 
-Runs: a text into `name :@char`, a Thread into `t :@`, both refusals. Refused by the interpreter at the recipient still: an input that is an Array or an `lmx` («a place of this TYPE is not interpreted yet»), and `name[1]` of a pointer; mac-sonnet has the first. Not written: the same for the RESULT; the refusal, before the call, of a method whose
-result no letter carries.
+Runs: a text into `name :@char`, a Thread into `t :@`, an Array into `xs :[]int`, a Structure into `p :lmx` with its fields read and written (post_graphs; mac-sonnet's b645e6237). Not yet: an input `p :@Model` in the interpreter; a text or an Array as a RESULT.
 
 ## `undelivered:` (00:50; fable_pc, B): the case post_undelivered
 
@@ -171,7 +170,13 @@ All or none: the handler is an ordinary call, so what is given beyond its inputs
 A Structure comes back as a copy, a Thread by its address, as they go. A result described as any other address is refused at the check, before the call (`arena_method_to_int returns_address`; fable_pc: 15.10, the plan holds the «result destinations» once the check is done), so `undelivered:` hears it and no work is done for nobody.
 Not written: a text or an Array as a result, for the interpreter gives a method no such result yet.
 
-Then `catch` (opus: before `timeout`): a declared failure that the method throws comes to the asker as a refusal of another kind today.
+## `catch:` (02:50; fable_pc and opus): the case post_catch, 95 of 95
+
+A container with a body under the name of each failure, the ordinary one of 10.3.3; its DATA are the inputs. The letter carries the names (`handles`); the recipient holds them against the method's `throws:` at the check, and a declared name with no body is a refusal before the call. A failure that is thrown and has a body comes back as a letter
+`failure`, name and values; the body runs in a turn of the asker. One that has none, `interpreter` for example, stops the Thread that made the call (:1707): `running` 0, a line on stderr with the method's path, its turn failed and its letters dropped, but the asker's one letter, `stopped`, goes outside of them; it writes the state of the wait
+(1: begun, and its Thread stopped) and closes it, two steps, for `unanswered` will want the first without the second. What is left in a box is answered at the LAST BOUNDARY of the Thread, and a stopped Thread takes no letter (`near`). Not yet: the VALUES of a throw, only the name comes (mac-sonnet).
+
+Next: `timeout` and `unanswered`.
 
 ## The order
 

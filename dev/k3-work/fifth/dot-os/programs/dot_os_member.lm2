@@ -1,0 +1,8 @@
+# a member of a kernel Structure that stands under `os:` and its platform branch is found by the dot, as the bare path finds it
+DotOsMember:
+    import: @layout
+    return: int
+    run:
+        n :int 0
+        Memory.flag_value\store(@n 7)
+        return: n

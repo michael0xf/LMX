@@ -10,3 +10,5 @@ running_continue	../programs/running_continue.lm2	RunningContinue\run	0	the same
 running_endless	../programs/running_endless.lm2	RunningEndless\run	0	an endless loop is left once the Thread is asked to stop
 running_nested	../programs/running_nested.lm2	RunningNested\run	0	the same with a loop in the loop
 running_operation	../programs/running_operation.lm2	RunningOperation\run	0	a stop comes after an operation of the system, not in it
+root_kernel_name	../programs/root_kernel_name.lm2	RootKernelName\run	0	a root name that a kernel method uses for itself
+dot_os_member	../programs/dot_os_member.lm2	DotOsMember\run	7	K.member under os:

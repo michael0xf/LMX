@@ -1,0 +1,18 @@
+# a declaration of the root that bears a name a method of the kernel uses for itself (`chosen`): the kernel does not see it (543038850)
+PickSignature :: (int: a b; return: int)
+
+Pick:
+    int: a b
+    return: int
+    sum:
+        return: a + b
+
+chosen :@PickSignature @(Pick\sum)
+
+RootKernelName:
+    import: @layout
+    return: int
+    run:
+        if: chosen(a := 2, b := 3) != 5
+            return: 1
+        return: 0

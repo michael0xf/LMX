@@ -156,7 +156,14 @@ are copied from the ask when it leaves (`wait_lost_ask kept`), so the translator
 
 **Every ask that has a wait gets exactly one letter back, and it closes the wait:** the value, a refusal, or a bare note that calls nothing. So a method with no value is made also where an `answer` stands (it was refused in 0d859c8d2).
 
-OPEN, FOR THE AUTHOR: whether a handler may take fewer inputs than the ask had actuals; till then all or none. Proved: 93 of 93 over 0d859c8d2, C c67795f368a1324c.
+All or none: the handler is an ordinary call, so what is given beyond its inputs is refused, and the one other kind is the handler with no input, «triggered by its exchange event» (15.11.3; opus: no question for the author). Proved: 93 of 93 over 0d859c8d2, C c67795f368a1324c.
+
+## The result (01:10, WIP): the case post_result
+
+A Structure comes back as a copy, a Thread by its address, as they go. A result described as any other address is refused at the check, before the call (`arena_method_to_int returns_address`; fable_pc: 15.10, the plan holds the «result destinations» once the check is done), so `undelivered:` hears it and no work is done for nobody.
+Not written: a text or an Array as a result, for the interpreter gives a method no such result yet.
+
+Then `catch` (opus: before `timeout`): a declared failure that the method throws comes to the asker as a refusal of another kind today.
 
 ## The order
 

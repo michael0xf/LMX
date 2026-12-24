@@ -507,10 +507,57 @@ immutable:
                     return: 0
                 return: here
         ---
+        arena_type_to_int:
+            arena :@KernelArena
+            type :@KernelLmx
+            return: int
+            # whether an address of the TYPE goes with a letter: of a Structure or of a Thread
+            travels:
+                if: type = Types\arena_to_ref_lmx\thread_pointer(arena)
+                    return: 1
+                aimed :@KernelLmx Walk\arena_type_to_ref_lmx\target(arena type)
+                if: aimed = 0
+                    return: 0
+                return: (cast: (int) (Walk\arena_type_to_int\link(arena aimed) != 0 || Walk\arena_type_to_int\structure(arena aimed) != 0))
+        ---
+        arena_method_to_int:
+            arena :@KernelArena
+            method :@KernelLmx
+            return: int
+            # whether the group of the method describes a result that is an address no letter carries
+            returns_address:
+                signed :size_t 0U
+                signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @signed)
+                state :@InterpreterState (cast: (@InterpreterState) Memory\count_size\allocate(1U sizeof(InterpreterState)))
+                found :int 0
+                if: signs != 0 && state != 0
+                    state\arena := arena
+                    state\list := Operations\arena_signs_count_to_ref_list\open(arena signs signed)
+                    cells :@@ (cast: (@@) method\parent\storage)
+                    at :size_t 0U
+                    while: state\list != 0 && at < length(method\parent)
+                        name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                        if: name != 0 && Printer\arena_place\field(arena cells + at) = Printer\field\frame && Printer\arena_name_word\equals(arena name "return") != 0
+                            described :@KernelLmx (cast: (@KernelLmx) cells[at])
+                            if: length(described) = 1U
+                                type :@KernelLmx Interpreter\state_slot_to_ref_lmx\spelled(state (cast: (@@) described\storage))
+                                if: type != 0
+                                    found := (cast: (int) (Interpreter\state_type_to_int\pointered(state type) != 0 && Exchange\arena_type_to_int\travels(arena type) = 0))
+                        at := at + 1U
+                    if: state\names != 0
+                        Walk\state_to_int\release(state\names)
+                    if: state\list != 0
+                        Operations\list_to_int\release(state\list)
+                Memory\address\free(state)
+                Memory\address\free(signs)
+                return: found
+        ---
         arena_path_inputs_value_words:
             arena :@KernelArena
             @KernelLmx: path inputs
             value :@StaticValue
+            # 1 where the value goes back by a letter
+            answered :int
             words :@@char
             return: int
             # THE ONE CALL of a letter and of an answer, on the lane of the Thread whose graph holds the method: found by its names, checked as an ordinary call, made once; its value in value. Why it refuses is in words
@@ -521,6 +568,11 @@ immutable:
                 if: method = 0
                     words@ := "a letter calls a method that is not there"
                     return: Exchange\served\refused
+                # the plan holds the «result destinations» once the check is done (15.10), so a result that no letter carries is a refusal before the call, and not work done for nobody
+                if: answered != 0
+                    if: Exchange\arena_method_to_int\returns_address(arena method) != 0
+                        words@ := "its result is an address, which is nothing in another Thread"
+                        return: Exchange\served\refused
                 rule :@char 0
                 flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena method\parent method inputs value @rule 1)
                 if: flow = Interpreter\flows\returned
@@ -552,7 +604,7 @@ immutable:
                 words :@char 0
                 # EVERY ASK THAT HAS A WAIT GETS EXACTLY ONE LETTER BACK, AND IT CLOSES THE WAIT (15.11.1, the delivery state): the value where there is one, a refusal where the call was not made, else a bare note, which calls
                 # nothing of the program
-                answer :int Exchange\arena_path_inputs_value_words\called(arena path inputs value @words)
+                answer :int Exchange\arena_path_inputs_value_words\called(arena path inputs value (cast: (int) (wait@ != 0ULL)) @words)
                 if: answer = Exchange\served\done && wait@ != 0ULL
                     answer := Exchange\arena_asker_wait_value\replied(arena asker wait@ value)
                     if: answer = Exchange\served\refused
@@ -600,9 +652,12 @@ immutable:
                     state\arena := donor
                     outcome := Exchange\served\done
                     if: value\type != 0
-                        # an address of this Thread is nothing in another one
+                        # an address of this Thread is nothing in another one, but that of a Structure, which goes as a copy, and that of a Thread
                         if: Interpreter\state_type_to_int\pointered(state value\type) = 0
                             record := Interpreter\state_type_value_to_ref_byte\record(state value\type value)
+                        else:
+                            if: Exchange\arena_type_to_int\travels(arena value\type) != 0
+                                record := Exchange\source_destination_value_to_ref_byte\carried(arena donor (cast: (@KernelLmx) (cast: (uintptr_t) value\magnitude)))
                         if: record = 0
                             outcome := Exchange\served\refused
                 Memory\address\free(state)
@@ -792,7 +847,7 @@ immutable:
                         Memory\destination_source_count\copy(inputs\storage slots + 1U length(inputs) * sizeof(@))
                 Memory\destination_value_count\fill(value 0 sizeof(StaticValue))
                 words :@char 0
-                outcome :int Exchange\arena_path_inputs_value_words\called(arena ask\path inputs value @words)
+                outcome :int Exchange\arena_path_inputs_value_words\called(arena ask\path inputs value 0 @words)
                 if: outcome = Exchange\served\refused
                     Platform\text\line(words)
                 return: outcome

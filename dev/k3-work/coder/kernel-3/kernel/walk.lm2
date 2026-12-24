@@ -9824,15 +9824,14 @@ immutable:
                 arena :@KernelArena state\arena
                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
                 operands :@@ (cast: (@@) holder\storage)
-                if: length(holder) != 2U || Printer\arena_place\field(arena operands) != Printer\field\group
+                if: length(holder) != 2U
                     return: Walk\state_form_to_int\note(state "cast")
-                wrapped :@KernelLmx (cast: (@KernelLmx) operands@)
-                if: length(wrapped) != 1U
+                # «`cast: int x` and `cast: (int) x` are one Structure» (LMX_grammar :352, :723): the TYPE is the first field as grouping leaves it
+                type_field :@@ Walk\state_grouped_to_ref_ref\left(state operands)
+                if: Printer\arena_place\field(arena type_field) = Printer\field\group
                     return: Walk\state_form_to_int\note(state "cast")
-                made :@KernelLmx Walk\state_slot_origin_to_ref_lmx\head(state (cast: (@@) wrapped\storage) 0)
-                # a cast to a TYPE of C (`(cast: (c.time_t) x)`): the TYPE is the adapter's, which the walk does not hold: the value is written as the cast and has no TYPE, as the word of a door has none
-                # a pointer to a TYPE of C, `(cast: (@c.pthread_t) x)`: the @ of the head are the stars of the TYPE, the word under them is the door's
-                head_cell :@@ (cast: (@@) wrapped\storage)
+                made :@KernelLmx Walk\state_slot_origin_to_ref_lmx\head(state type_field 0)
+                head_cell :@@ type_field
                 while: Printer\arena_place\field(arena head_cell) = Printer\field\frame && length((cast: (@KernelLmx) head_cell@)) = 1U && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena head_cell) "@") != 0
                     head_cell := (cast: (@@) (cast: (@KernelLmx) head_cell@)\storage)
                 head_word :@KernelLmx Names\arena_slot\lookup(arena head_cell)
@@ -14438,14 +14437,12 @@ immutable:
                             if: LowerOut\text_word_to_int\add(text ", ") != 0
                                 return: 2
                     # the TYPE of a cast is the group that names it, written as the TYPE it names (a run of @ over a word is the head of a TYPE, not an operation)
-                    if: at = 0U && Walk\lmx_text_to_int\among(name "cast") != 0 && Printer\arena_place\field(arena operands) = Printer\field\group
-                        wrapped :@KernelLmx (cast: (@KernelLmx) operands@)
-                        made :@KernelLmx 0
-                        if: length(wrapped) = 1U
-                            made := Walk\state_slot_origin_to_ref_lmx\head(state (cast: (@@) wrapped\storage) 0)
+                    if: at = 0U && Walk\lmx_text_to_int\among(name "cast") != 0
+                        type_field :@@ Walk\state_grouped_to_ref_ref\left(state operands)
+                        made :@KernelLmx Walk\state_slot_origin_to_ref_lmx\head(state type_field 0)
                         # a cast to a TYPE of C (`(cast: (c.time_t) x)`): the TYPE is written as it stands, c.T being the foreign type (L1_spec section 21)
-                        if: made = 0 && length(wrapped) = 1U
-                            door_cell :@@ (cast: (@@) wrapped\storage)
+                        if: made = 0 && Printer\arena_place\field(arena type_field) != Printer\field\group
+                            door_cell :@@ type_field
                             door_stars :size_t 0U
                             while: Printer\arena_place\field(arena door_cell) = Printer\field\frame && length((cast: (@KernelLmx) door_cell@)) = 1U && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena door_cell) "@") != 0
                                 door_cell := (cast: (@@) (cast: (@KernelLmx) door_cell@)\storage)
@@ -14464,26 +14461,26 @@ immutable:
                                 emitted := emitted + 1U
                                 continue
                         if: made = 0
-                            if: length(wrapped) = 1U
-                                state\wanted := Names\arena_slot\lookup(arena (cast: (@@) wrapped\storage))
+                            if: Printer\arena_place\field(arena type_field) != Printer\field\group
+                                state\wanted := Names\arena_slot\lookup(arena type_field)
                             return: Walk\state_form_to_int\note(state "cast_type")
                         if: LowerOut\text_char_to_int\put(text '(') != 0
                             return: 2
                         # 1 where memory is short, 2 where the TYPE has no spelling (a form that is not written yet); a run of @ alone is the bare pointer, written as it stands (`cast((@@), root\storage)`)
                         shown_type :int 2
                         cast_model :@KernelLmx Walk\state_model_to_ref_lmx\of_type(state made 0)
-                        bare :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) wrapped\storage))
+                        bare :@KernelLmx Names\arena_slot\lookup(arena type_field)
                         if: cast_model != 0
                             shown_type := LowerOut\text_word_to_int\add(text "@KernelLmx")
                         else:
-                            if: bare != 0 && Builder\word\ats(bare) = length(bare) && Printer\arena_place\field(arena (cast: (@@) wrapped\storage)) = Printer\field\atom
+                            if: bare != 0 && Builder\word\ats(bare) = length(bare) && Printer\arena_place\field(arena type_field) = Printer\field\atom
                                 shown_type := LowerOut\text_lmx_to_int\add(text bare)
                             else:
-                                shown_type := Walk\state_head_text_to_int\shown(state (cast: (@@) wrapped\storage) made text)
+                                shown_type := Walk\state_head_text_to_int\shown(state type_field made text)
                         if: shown_type = 1
                             return: 2
                         if: shown_type != 0
-                            state\wanted := Names\arena_slot\lookup(arena (cast: (@@) wrapped\storage))
+                            state\wanted := Names\arena_slot\lookup(arena type_field)
                             return: Walk\state_form_to_int\note(state "cast_type_spelling")
                         if: LowerOut\text_char_to_int\put(text ')') != 0
                             return: 2

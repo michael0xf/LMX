@@ -51,3 +51,4 @@ root_place_local	root_place_local.lm2	RootPlaceLocal\run	refused:11	a Structure 
 root_place_formal	root_place_formal.lm2	RootPlaceFormal\run	refused:11	a Structure declares no variables of its TYPE
 root_field_index	../programs/root_field_index.lm2	PArrField\run	0	an index on an Array field through a pointer to a Structure
 root_field_copy	../programs/root_field_copy.lm2	RootFieldCopy\run	0	an Array field takes the elements, not the address
+root_cast_forms	root_cast_forms.lm2	RootCast\run	0	one cast in three writings

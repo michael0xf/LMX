@@ -1,0 +1,14 @@
+# one cast in three writings: the TYPE is the first field as grouping leaves it (LMX_grammar :352, :723)
+include: "<stddef.h>"
+
+RootCast:
+    import: @layout
+    return: int
+    run:
+        x :size_t 7U
+        a :int cast: int x
+        b :int cast: (int) x
+        c :int cast: ((int)) x
+        if: a != 7 || b != 7 || c != 7
+            return: 1
+        return: 0

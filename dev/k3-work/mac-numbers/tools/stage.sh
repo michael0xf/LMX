@@ -11,10 +11,10 @@ for d in tests html docs dev build seed; do ln -s "$R/$d" "$S/$d"; done
 cp -R "$R/tools" "$S/tools"
 [ ! -d "$M/tools/lmx_dev" ] || cp -R "$M/tools/lmx_dev/." "$S/tools/lmx_dev/"
 cp -R "$R/lmx-dev/libraries" "$S/lmx-dev/libraries"
-cp -R "$M/libraries/." "$S/lmx-dev/libraries/"
+[ ! -d "$M/libraries" ] || cp -R "$M/libraries/." "$S/lmx-dev/libraries/"
 ln -s "$R/third_party/sljit" "$S/third_party/sljit"
 for d in "$R"/third_party/lmx_c99_compact/vendor/*; do
     [ "${d##*/}" = libbf ] || ln -s "$d" "$S/third_party/lmx_c99_compact/vendor/${d##*/}"
 done
 cp -R "$R/third_party/lmx_c99_compact/vendor/libbf" "$S/third_party/lmx_c99_compact/vendor/libbf"
-cp "$M/third_party/lmx_c99_compact/vendor/libbf/"*.c "$S/third_party/lmx_c99_compact/vendor/libbf/"
+[ ! -d "$M/third_party" ] || cp "$M/third_party/lmx_c99_compact/vendor/libbf/"*.c "$S/third_party/lmx_c99_compact/vendor/libbf/"

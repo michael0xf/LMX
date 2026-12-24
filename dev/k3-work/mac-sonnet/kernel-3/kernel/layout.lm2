@@ -202,6 +202,9 @@ immutable:
             number :ulonglong
             # the calls that take the value, in their order, bound when the post was made (ExchangeAsk, each to the sender itself)
             answers :@
+            # the calls of `undelivered:`, bound in the same way, each with a copy of the actuals of the ask; and the Thread that was asked
+            lost :@
+            to :@KernelLmx
             # 1 since the boundary of the turn that made it: its letter has left
             sent :int
         # a letter that leaves at the end of the turn, if the turn ends well (LMX_semantics 15.8.2), with the arena it stands in
@@ -218,6 +221,8 @@ immutable:
             inputs :@KernelLmx
             named :size_t, given :size_t
             failed :int
+            # 1 for a call of `undelivered:`
+            lost :int
             next :@
         KernelChunk:
             next :@KernelChunk
@@ -370,6 +375,8 @@ immutable:
         KernelNativeRow:
             entry :@
             shape :uint
+            # the path of the method, `Module\group\method`, as the translator knows it: the start of a program binds the row by it
+            path :@char
         ScheduleFields:
             owner :@@, arena :@@
             started :@ulong, limit :@ulong
@@ -842,6 +849,9 @@ immutable:
             names_count :size_t
             names_room :size_t
             names_built :int
+            # whether a method of the container has a `required` line in its CODE (Walk state_default_to_int asked): 0 not yet asked, 1 no, 2 yes. The code of a
+            # group does not change while it is walked, and the answer is asked at every call of it
+            asks :int
         # the places of an owner that the groups below it NEED as hidden formals (the author, §558: «Операция получает те значения, которые действительно требуются её контракту»): a group needs the place of an
         # owner where a method of it names the place, or names a group (or a method) that needs it. The table of an owner is made as the groups are asked about: nodes are the Structures met, places the names
         # of the owner's places; for each node, words bit sets of places: masks the places that the names of a node itself give it (flags bit 1 says it was read), closure the places it needs together with all

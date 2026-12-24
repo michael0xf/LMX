@@ -124,14 +124,7 @@ immutable:
             text:
                 made :@KernelLmx 0
                 place :@KernelLmx 0
-                Writer\arena_structure_to_int\refusal(arena structure @made @place)
-                return: made
-            # the text of a graph that is saved (sys.toLmx, html/LMX_semantics 15.3.3): a Structure nested elsewhere is written as the mention of it. The text of a
-            # tree the translator makes for its own use is not: there a cell may hold a Structure of another parent by construction
-            saved:
-                made :@KernelLmx 0
-                place :@KernelLmx 0
-                Writer\arena_structure_to_int\refusal(arena structure @made @place 1)
+                Writer\arena_structure_to_int\refusal(arena structure @made @place 0)
                 return: made
         ---
         arena_structure_to_int:
@@ -563,7 +556,7 @@ immutable:
                 held[0] := slot@
                 written :@KernelLmx 0
                 failing :@KernelLmx 0
-                failed :int Writer\arena_structure_to_int\refusal(arena holder @written @failing)
+                failed :int Writer\arena_structure_to_int\refusal(arena holder @written @failing 0)
                 if: failed != 0 || written = 0
                     state\page\failed := Writer\failure\kind
                     return
@@ -1269,7 +1262,7 @@ immutable:
                 top[0] := (cast: (@) one)
                 text :@KernelLmx 0
                 place :@KernelLmx 0
-                failed :int Writer\arena_list\write(state\page\arena root state\signs @text @place)
+                failed :int Writer\arena_list\write(state\page\arena root state\signs @text @place 0)
                 if: failed != 0 || text = 0
                     state\page\failed := failed
                     return: 1
@@ -1564,6 +1557,9 @@ immutable:
                     return: 0
                 i :size_t 1U
                 while: i < count
+                    # `K.*` at the end of the name, as the Reader reads it (kernel/scan.lm2)
+                    if: i + 2U = count && bytes[i] = '.' && bytes[i + 1U] = '*'
+                        return: 1
                     if: Text\value\is_word_byte(bytes[i]) = 0 && (bytes[i] != '.' || Scan\text_end_index_start_to_int\inner_dot(bytes count i) = 0)
                         return: 0
                     i := i + 1U

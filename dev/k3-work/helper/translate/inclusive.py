@@ -38,15 +38,17 @@ def main():
             return "outside the binary"
         return syms[bisect.bisect_right(addrs, pc) - 1][1]
 
+    import os
+    depth = int(os.environ.get("SAMPLER_DEPTH", "4"))
     data = open(samples, "rb").read()
-    count = len(data) // 32
-    values = struct.unpack("<%dQ" % (4 * count), data[:32 * count])
+    count = len(data) // (8 * depth)
+    values = struct.unpack("<%dQ" % (depth * count), data[:8 * depth * count])
     own = {w: 0 for w in wanted}
     inclusive = {w: 0 for w in wanted}
     total = 0
-    for i in range(0, 4 * count, 4):
+    for i in range(0, depth * count, depth):
         total += 1
-        frames = [name(values[i + k]) for k in range(4)]
+        frames = [name(values[i + k]) for k in range(depth)]
         names = {short(f) for f in frames if f}
         if frames[0]:
             for w in wanted:

@@ -6,13 +6,16 @@
 # same translation (the counting build, instrument_counts.py, address randomization off), the total and the greatest by calls.
 # Then the product's C is compared with the tool's own C (a fixed point: the same text means the translation gives the tool back).
 set -u
-TREE=/tmp/k3-tree-opus-j187/lmx-dev/kernel-3
-TOOLC=/tmp/k3-coder-fast-j187/generations/b/3/lmx.c
+TREE=${TREE:-/tmp/k3-tree-opus-j187/lmx-dev/kernel-3}
+TOOLC=${TOOLC:-/tmp/k3-coder-fast-j187/generations/b/3/lmx.c}
 H=/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/sampler
 TCC=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/bin/tcc
 TCCLIB=/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc
 ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
-OUT=/tmp/k3-helper-translate
+OUT=${OUT:-/tmp/k3-helper-translate}
+# the frames of a sample: 12 (the program counter and eleven return addresses), so that a caller of the address table is named even
+# where the table is reached through find, row find, lookup and slot lookup (four frames hide it)
+export SAMPLER_DEPTH=${SAMPLER_DEPTH:-12}
 export PYTHONDONTWRITEBYTECODE=1
 rm -rf "$OUT" && mkdir -p "$OUT/sampler" "$OUT/run" "$OUT/count" || exit 2
 
@@ -32,6 +35,8 @@ python3 "$H/analyze.py" "$OUT/sampler/lmx_g" "$OUT/samples.bin" 200 > "$OUT/prof
 echo "profile: $OUT/profile.txt"
 # for speed: the own and the inclusive (within three callers) share of the two functions speed asked about
 python3 /mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/translate/inclusive.py "$OUT/sampler/lmx_g" "$OUT/samples.bin" Printer_arena_place_field Graph_cell_asked_fill > "$OUT/inclusive.txt" 2>&1
+# the callers of the address table, by name (the table's samples, the first caller above it and above its entry)
+python3 /mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/translate/address-callers.py "$OUT/sampler/lmx_g" "$OUT/samples.bin" 12 > "$OUT/address-callers.txt" 2>&1
 
 # the product of the sampled translation against the tool's own C (fixed point?)
 echo "product: $(wc -c < "$OUT/run/lmx.c" 2>/dev/null) bytes, second line: $(sed -n 2p "$OUT/run/lmx.c" 2>/dev/null | cut -c1-90)"

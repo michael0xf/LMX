@@ -28,12 +28,21 @@ def load_symbols(binary):
     return syms
 
 
+def sample_depth():
+    """the frames of one sample: 4 (the program counter and three return addresses) unless SAMPLER_DEPTH says the build of sampler.c
+    was made with another DEPTH (build.sh takes it from the same variable)"""
+    import os
+    return int(os.environ.get("SAMPLER_DEPTH", "4"))
+
+
 def read_samples(path):
+    depth = sample_depth()
     with open(path, "rb") as f:
         data = f.read()
-    count = len(data) // 32
-    values = struct.unpack("<%dQ" % (4 * count), data[:32 * count])
-    return [values[i:i + 4] for i in range(0, 4 * count, 4)]
+    size = 8 * depth
+    count = len(data) // size
+    values = struct.unpack("<%dQ" % (depth * count), data[:size * count])
+    return [values[i:i + depth] for i in range(0, depth * count, depth)]
 
 
 def main():
@@ -55,11 +64,11 @@ def main():
     self_count = collections.Counter()
     callers = collections.defaultdict(collections.Counter)
     chains = collections.defaultdict(collections.Counter)
-    for pc, c1, c2, c3 in rows:
-        me = name(pc)
+    for frames in rows:
+        me = name(frames[0])
         self_count[me] += 1
-        first = name(c1)
-        second = name(c2)
+        first = name(frames[1]) if len(frames) > 1 else None
+        second = name(frames[2]) if len(frames) > 2 else None
         callers[me][first] += 1
         chains[me][(first, second)] += 1
 

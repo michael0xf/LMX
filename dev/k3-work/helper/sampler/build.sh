@@ -11,7 +11,7 @@ TCC_LIBDIR=${TCC_LIBDIR:-/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-
 ATOMIC=${ATOMIC:-/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0}
 HERE=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$OUT"
-"$TCC" -B"$TCC_LIBDIR" -shared -o "$OUT/libsampler.so" "$HERE/sampler.c"
+"$TCC" -B"$TCC_LIBDIR" -shared -DDEPTH="${SAMPLER_DEPTH:-4}" -o "$OUT/libsampler.so" "$HERE/sampler.c"
 "$TCC" -B"$TCC_LIBDIR" -pthread -g -o "$OUT/lmx_g" "$TOOL_C" "$ATOMIC"
 "$TCC" -B"$TCC_LIBDIR" -g -o "$OUT/selftest" "$HERE/selftest.c"
 echo "built: $OUT/libsampler.so $OUT/lmx_g $OUT/selftest"

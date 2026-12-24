@@ -1,0 +1,19 @@
+The Array-limit mend (limit/kernel-3/kernel/walk.lm2, base main 6ffb43f3e, the same walk.lm2 on main 97d121649), checked by translation on 24 December 2026.
+
+Trees: the base and the mend tree of the head of main 97d121649 (tools, lmx-dev, third_party, tests, seed from git archive); the mend tree
+differs from the base in walk.lm2 only (15 changed lines, no other kernel file differs).
+
+Translation: the stand tool (generation 1, /home/mtk/k3-tool/lmx) translates the kernel of each tree with the same recipe, sources and tool
+program (lmx-dev/kernel-3/recipe.lm2, lmx-dev/kernel-3, tool-program.lm2).
+- base: exit 0; lmx.c 4290233 bytes; the writer mark df47dfba89ce078a; the text 4010620 bytes.
+- mend: exit 0; lmx.c 4290645 bytes; the writer mark df47dfba89ce078a; the text 4011393 bytes.
+
+Build: the mend's product compiled by TinyCC with the generations' flags (-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror
+-DSLJIT_CONFIG_AUTO=1 -DSLJIT_SINGLE_THREADED=1, libatomic, -lm): exit 0, 0 warnings.
+
+Definitions (cmp_defs2.py): 2616 in each product, 2615 the same, 1 differs:
+  l_Walk_state_slot_indent_text_to_int_array_bbb08a30d7dabf5c
+i.e. the method that holds the mended limit; nothing else in the translated kernel moves.
+
+Not checked here: the run of the mended tool on Arrays with large extents (the limit's refusal), and the generations 2 and 3 (the lead's
+generations run that).

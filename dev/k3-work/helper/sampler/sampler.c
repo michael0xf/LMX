@@ -20,7 +20,10 @@
 #include <string.h>
 #include <dlfcn.h>
 
+/* the frames of a sample: the program counter and DEPTH - 1 return addresses; 4 by default, build.sh takes SAMPLER_DEPTH */
+#ifndef DEPTH
 #define DEPTH 4
+#endif
 
 extern void *__libc_stack_end;
 

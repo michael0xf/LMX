@@ -28,13 +28,28 @@ W=$R/dev/k3-work/texts/window/window.py
 rm -rf "$P" "$G" "$WR" "$RUNS" "$CASES" || exit 2
 mkdir -p "$P" || exit 2
 git archive "$K" | tar -x -C "$P" || { echo "no pin of $K"; exit 3; }
-rm -rf "$P/dev/k3-work/mac-sonnet" || exit 3
+# SEED=<commit>: the pin's seed/linux is taken from that commit, when the kernel's own seed is an older one (mac-haiku, 24 December 2026, by mac-opus's
+# rule: the seed of the refresh commit of this kernel tree; 858bd2719 for 9839ae8fe, whose lmx-dev/kernel-3 is 2e15fd470's)
+if [ -n "${SEED:-}" ]; then
+    rm -rf "$P/seed" && git archive "$SEED" seed | tar -x -C "$P" || { echo "no seed of $SEED"; exit 3; }
+    echo "seed: $SEED (the pin's seed/linux)"
+fi
 if [ "$I" = wt ]; then
+    rm -rf "$P/dev/k3-work/mac-sonnet" || exit 3
     cp -R "$R/dev/k3-work/mac-sonnet" "$P/dev/k3-work/mac-sonnet" || exit 3
+elif [ "$I" = none ]; then
+    # no interpreter: the kernel commit as it is. Its folder keeps the generations script and loses its kernel-3, so nothing is laid over main's kernel
+    [ -f "$P/dev/k3-work/mac-sonnet/interpreter_generations.sh" ] || { echo "no generations script at $K"; exit 3; }
+    rm -rf "$P/dev/k3-work/mac-sonnet/kernel-3" || exit 3
 else
+    rm -rf "$P/dev/k3-work/mac-sonnet" || exit 3
     git archive "$I" dev/k3-work/mac-sonnet | tar -x -C "$P" || { echo "no mac-sonnet folder at $I"; exit 3; }
 fi
-SUM=$(cd "$P/dev/k3-work/mac-sonnet" && find . -type f | sort | xargs shasum -a 256 | shasum -a 256 | cut -c1-16)
+if [ "$I" = none ]; then
+    SUM=none
+else
+    SUM=$(cd "$P/dev/k3-work/mac-sonnet" && find . -type f | sort | xargs shasum -a 256 | shasum -a 256 | cut -c1-16)
+fi
 echo "interpreter: $I, folder checksum $SUM, pin $P"
 # the rows: the first line of the commit's table (run_cases.py checks it), then the rows of the last whole table that said same or
 # different, the different ones first, each with its line of the commit's table
@@ -84,7 +99,7 @@ rc=$?
 echo "table exit $rc $(date '+%H:%M:%S')"
 [ -f "$OUT" ] || { echo "no table: see $S/table-short-$TAG.log"; exit 7; }
 python3 -B - "$OUT" "$LAST" "$SUM" "$I" "$K" <<'PY' || exit 8
-import re, sys
+import os, re, sys
 out, last, summ, interp, kernel = sys.argv[1:6]
 row = re.compile(r"^\| ([a-z0-9_]+) \| .* \| (same|different|note|crash|hang|not-run) \| (.*) \|\s*$")
 def read(path):
@@ -105,7 +120,13 @@ for name, (verdict, _) in new.items():
 wrong = [(n, v[1]) for n, v in new.items() if v[0] == "different"]
 with open(out, "a", encoding="utf-8") as f:
     f.write(f"\n## Wrong values in this run: {len(wrong)}\n\n")
-    f.write(f"Kernel: the commit {kernel}. Interpreter: {interp}, mac-sonnet's kernel-3 folder with the checksum {summ}.\n\n")
+    seednote = f" The seed/linux is that of {os.environ['SEED']}." if os.environ.get("SEED") else ""
+    # SKIP_MAIN=1 is set only by mac-opus's rule for this folder: the main check differs by one line, (arena->system_end) = N; the table says so
+    skipnote = " main отличается строкой system_end, задумано; счёт с SKIP_MAIN=1." if os.environ.get("SKIP_MAIN") else ""
+    if summ == "none":
+        f.write(f"Kernel: the commit {kernel}. Interpreter: none; the kernel commit as it is, no folder of mac-sonnet laid over it.{seednote}{skipnote}\n\n")
+    else:
+        f.write(f"Kernel: the commit {kernel}. Interpreter: {interp}, mac-sonnet's kernel-3 folder with the checksum {summ}.{seednote}{skipnote}\n\n")
     for n, note in wrong:
         f.write(f"- {n}: {note}\n")
     if not wrong:

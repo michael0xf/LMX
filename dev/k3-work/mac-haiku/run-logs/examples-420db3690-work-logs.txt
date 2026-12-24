@@ -1,0 +1,443 @@
+== e064/tool.err
+== e064/tool.out
+tool: text: 0 bytes taken as stored, 3712035 written
+== e065/tool.err
+== e065/tool.out
+tool: text: 0 bytes taken as stored, 3711879 written
+== e066/tool.err
+== e066/tool.out
+tool: text: 0 bytes taken as stored, 3711933 written
+== e067/tool.err
+== e067/tool.out
+tool: text: 0 bytes taken as stored, 3712161 written
+== e068/tool.err
+== e068/tool.out
+tool: text: 0 bytes taken as stored, 3711763 written
+== e069/tool.err
+== e069/tool.out
+tool: text: 0 bytes taken as stored, 3711857 written
+== e070/tool.err
+== e070/tool.out
+tool: text: 0 bytes taken as stored, 3711881 written
+== e071/tool.err
+== e071/tool.out
+tool: text: 0 bytes taken as stored, 3711905 written
+== e072/tool.err
+== e072/tool.out
+tool: text: 0 bytes taken as stored, 3711826 written
+== e073/tool.err
+== e073/tool.out
+tool: text: 0 bytes taken as stored, 3711742 written
+== e074/tool.err
+== e074/tool.out
+a form is not written yet: name nil
+in operators\acceleration
+tool: exit 15
+== e075/tool.err
+== e075/tool.out
+tool: text: 0 bytes taken as stored, 3711682 written
+== e076/tool.err
+== e076/tool.out
+a form is not written yet: call_method linear
+in E076\run
+tool: exit 15
+== e077/tool.err
+== e077/tool.out
+a form is not written yet: group_of_many b
+in FlatDepth\run
+tool: exit 15
+== e078/tool.err
+== e078/tool.out
+a form is not written yet: group_of_many [**]
+in MatrixPowerValues\run
+tool: exit 15
+== e079/tool.err
+== e079/tool.out
+a form is not written yet: operand_field read
+in E079\run
+an input of the group has no TYPE text for the header of its functions
+at the name x
+tool: exit 15
+== e079_path/tool.err
+== e079_path/tool.out
+the occurrence selects no field of that name int
+in E079_PATH\run
+L1Unit prints the unit as the walk left it, without the methods the walk refused
+tool: exit 11
+== e080/tool.err
+== e080/tool.out
+a form is not written yet: frame_nogroup Step
+in the root of the file: the code of the root, R0
+tool: exit 15
+== e082/tool.err
+== e082/tool.out
+tool: text: 0 bytes taken as stored, 3711867 written
+== e083/tool.err
+== e083/tool.out
+tool: text: 0 bytes taken as stored, 3711722 written
+== e084/tool.err
+== e084/tool.out
+tool: text: 0 bytes taken as stored, 3711731 written
+== e085/tool.err
+== e085/tool.out
+tool: text: 0 bytes taken as stored, 3711961 written
+== e086/tool.err
+== e086/tool.out
+a form is not written yet: name Priorities
+in the root of the file: the code of the root, R0
+tool: exit 15
+== e087/tool.err
+== e087/tool.out
+tool: text: 0 bytes taken as stored, 3712185 written
+== e088/tool.err
+== e088/tool.out
+tool: text: 0 bytes taken as stored, 3711799 written
+== e089/tool.err
+== e089/tool.out
+a form is not written yet: declaration iterate
+in numbers\demo
+tool: exit 15
+== e090/tool.err
+== e090/tool.out
+a form is not written yet: declaration iteration
+in numbers\demo
+tool: exit 15
+== e091/tool.err
+== e091/tool.out
+tool: text: 0 bytes taken as stored, 3712405 written
+== e092/tool.err
+== e092/tool.out
+tool: text: 0 bytes taken as stored, 3712147 written
+== e093/tool.err
+== e093/tool.out
+a form is not written yet: a pointer place takes a target of its Model's own layout: this one is not told to be one view
+in CoordinateProbe\run
+tool: exit 15
+== e095/tool.err
+== e095/tool.out
+tool: text: 0 bytes taken as stored, 3711761 written
+== e096/tool.err
+== e096/tool.out
+tool: text: 0 bytes taken as stored, 3712014 written
+== e097/tool.err
+== e097/tool.out
+tool: text: 0 bytes taken as stored, 3711699 written
+== e098/tool.err
+== e098/tool.out
+tool: text: 0 bytes taken as stored, 3712337 written
+== e099/tool.err
+== e099/tool.out
+a form is not written yet: a group returned by a call, assigned to a group run
+in E099\run
+a form is not written yet: group_of_many 99
+in ArrayCopyProbe\run
+tool: exit 15
+== e100/tool.err
+== e100/tool.out
+tool: text: 0 bytes taken as stored, 3711892 written
+== e101/tool.err
+== e101/tool.out
+a form is not written yet: square 0
+in B\m
+a form is not written yet: square 0
+in C\m
+tool: exit 15
+== e102/tool.err
+== e102/tool.out
+a form is not written yet: square 0
+in Holder\m
+tool: exit 15
+== e103/tool.err
+== e103/tool.out
+an identifier is a reserved word of C99
+at the name @KernelLmx
+tool: exit 11
+== e104/tool.err
+== e104/tool.out
+a form is not written yet: name int
+in E104\run
+tool: exit 15
+== e105/tool.err
+== e105/tool.out
+tool: text: 0 bytes taken as stored, 3711986 written
+== e106/tool.err
+== e106/tool.out
+tool: text: 0 bytes taken as stored, 3711971 written
+== e107/tool.err
+== e107/tool.out
+tool: text: 0 bytes taken as stored, 3712192 written
+== e109/tool.err
+== e109/tool.out
+tool: text: 0 bytes taken as stored, 3712043 written
+== e110/tool.err
+== e110/tool.out
+tool: text: 0 bytes taken as stored, 3711991 written
+== e111/tool.err
+== e111/tool.out
+tool: text: 0 bytes taken as stored, 3713098 written
+== e112/tool.err
+== e112/tool.out
+a form is not written yet: path_level x
+in E112\run
+tool: exit 15
+== e113/tool.err
+== e113/tool.out
+a form is not written yet: call_method copy
+in SharingProbe\run
+tool: exit 15
+== e114/tool.err
+== e114/tool.out
+a form is not written yet: path_level x
+in E114\run
+tool: exit 15
+== e115/tool.err
+== e115/tool.out
+a form is not written yet: name limit
+in Use\get
+tool: exit 15
+== e116/tool.err
+== e116/tool.out
+a form is not written yet: name Priorities
+in the root of the file: the code of the root, R0
+tool: exit 15
+== e117/tool.err
+== e117/tool.out
+tool: text: 0 bytes taken as stored, 3712302 written
+== e118/tool.err
+== e118/tool.out
+tool: text: 0 bytes taken as stored, 3712039 written
+== e119/tool.err
+== e119/tool.out
+tool: text: 0 bytes taken as stored, 3711901 written
+== e120/tool.err
+== e120/tool.out
+a form is not written yet: context_chain 1
+in Caller\run
+context_chain
+at the name x
+tool: exit 15
+== e121/tool.err
+== e121/tool.out
+a form is not written yet: context_chain x
+in Library\Reader\fromCaller
+tool: exit 15
+== e123/tool.err
+== e123/tool.out
+tool: text: 0 bytes taken as stored, 3712143 written
+== e124/tool.err
+== e124/tool.out
+tool: text: 0 bytes taken as stored, 3712243 written
+== g001/tool.err
+== g001/tool.out
+a form is not written yet: path_level place
+in Holder\m
+tool: exit 15
+== g007/tool.err
+== g007/tool.out
+tool: text: 0 bytes taken as stored, 3713835 written
+== g008/tool.err
+== g008/tool.out
+tool: text: 0 bytes taken as stored, 3712516 written
+== g009/tool.err
+== g009/tool.out
+tool: text: 0 bytes taken as stored, 3711809 written
+== g011/tool.err
+== g011/tool.out
+tool: text: 0 bytes taken as stored, 3711787 written
+== g012/tool.err
+== g012/tool.out
+tool: text: 0 bytes taken as stored, 3711954 written
+== g013/tool.err
+== g013/tool.out
+tool: text: 0 bytes taken as stored, 3711966 written
+== g014/tool.err
+== g014/tool.out
+tool: text: 0 bytes taken as stored, 3711896 written
+== g015/tool.err
+== g015/tool.out
+tool: text: 0 bytes taken as stored, 3711812 written
+== g016/tool.err
+== g016/tool.out
+tool: text: 0 bytes taken as stored, 3711812 written
+== g023/tool.err
+== g023/tool.out
+tool: text: 0 bytes taken as stored, 3711885 written
+== g024/tool.err
+== g024/tool.out
+tool: text: 0 bytes taken as stored, 3711875 written
+== g030/tool.err
+== g030/tool.out
+tool: text: 0 bytes taken as stored, 3712314 written
+== g031/tool.err
+== g031/tool.out
+tool: text: 0 bytes taken as stored, 3711846 written
+== g032/tool.err
+== g032/tool.out
+tool: text: 0 bytes taken as stored, 3711956 written
+== g034/tool.err
+== g034/tool.out
+tool: text: 0 bytes taken as stored, 3711731 written
+== g042/tool.err
+== g042/tool.out
+return: takes one value; several are written as a group 10
+in Example\run
+L1Unit prints the unit as the walk left it, without the methods the walk refused
+tool: exit 11
+== g043/tool.err
+== g043/tool.out
+a form is not written yet: name Area
+in Calculation\run
+tool: exit 15
+== g044/tool.err
+== g044/tool.out
+a head that is no word (a group or a language Array) has no C header form (L1_spec section 20)
+at the name arrayPtr
+tool: exit 11
+== g047/tool.err
+== g047/tool.out
+a form is not written yet: square [
+in G047\run
+tool: exit 15
+== g049/tool.err
+== g049/tool.out
+tool: text: 0 bytes taken as stored, 3711978 written
+== g060/tool.err
+== g060/tool.out
+tool: text: 0 bytes taken as stored, 3711820 written
+== g061/tool.err
+== g061/tool.out
+tool: text: 0 bytes taken as stored, 3711804 written
+== g062/tool.err
+== g062/tool.out
+tool: text: 0 bytes taken as stored, 3712066 written
+== g063/tool.err
+== g063/tool.out
+tool: text: 0 bytes taken as stored, 3711848 written
+== p_e067_remaining/tool.err
+== p_e067_remaining/tool.out
+tool: text: 0 bytes taken as stored, 3711979 written
+== p_e072_alone/tool.err
+== p_e072_alone/tool.out
+tool: text: 0 bytes taken as stored, 3711743 written
+== p_e076_normal/tool.err
+== p_e076_normal/tool.out
+tool: text: 0 bytes taken as stored, 3711874 written
+== p_e079_path/tool.err
+== p_e079_path/tool.out
+tool: text: 0 bytes taken as stored, 3711864 written
+== p_e079_position/tool.err
+== p_e079_position/tool.out
+an input of the group has no TYPE text for the header of its functions
+at the name x
+tool: exit 15
+== p_e080_nocall/tool.err
+== p_e080_nocall/tool.out
+tool: text: 0 bytes taken as stored, 3711983 written
+== p_e081_alone/tool.err
+== p_e081_alone/tool.out
+tool: text: 0 bytes taken as stored, 3711751 written
+== p_e081_noconst/tool.err
+== p_e081_noconst/tool.out
+tool: text: 0 bytes taken as stored, 3711865 written
+== p_e092_checked/tool.err
+== p_e092_checked/tool.out
+tool: text: 0 bytes taken as stored, 3712263 written
+== p_e099_elements/tool.err
+== p_e099_elements/tool.out
+tool: text: 0 bytes taken as stored, 3712114 written
+== p_e099_inside/tool.err
+== p_e099_inside/tool.out
+a failure of the method called is neither caught nor declared in the throws of the caller ReceiverIndex
+in P_E099_INSIDE\run
+the unit as the walk left it is refused by L1Unit: a cast TYPE that is not one system TYPE name is not written in this slice
+at the name cast
+a form is not written yet: group_of_many 1
+in ArrayCopyProbe\run
+tool: exit 11
+== p_e099_nothrows/tool.err
+== p_e099_nothrows/tool.out
+a form is not written yet: group_of_many 1
+in ArrayCopyProbe\run
+tool: exit 15
+== p_e101_alone/tool.err
+== p_e101_alone/tool.out
+tool: text: 0 bytes taken as stored, 3711759 written
+== p_e103_names/tool.err
+== p_e103_names/tool.out
+tool: text: 0 bytes taken as stored, 3711985 written
+== p_e106_alone/tool.err
+== p_e106_alone/tool.out
+tool: text: 0 bytes taken as stored, 3711849 written
+== p_e109_alone/tool.err
+== p_e109_alone/tool.out
+tool: text: 0 bytes taken as stored, 3711765 written
+== p_e112_alone/tool.err
+== p_e112_alone/tool.out
+tool: text: 0 bytes taken as stored, 3711752 written
+== p_e115_alone/tool.err
+== p_e115_alone/tool.out
+tool: text: 0 bytes taken as stored, 3711850 written
+== p_e122_given/tool.err
+== p_e122_given/tool.out
+the local is read before anything gives it a value missing
+in Worker\work
+L1Unit prints the unit as the walk left it, without the methods the walk refused
+tool: exit 11
+== p_e124_f/tool.err
+== p_e124_f/tool.out
+tool: text: 0 bytes taken as stored, 3712104 written
+== p_g008_char/tool.err
+== p_g008_char/tool.out
+tool: text: 0 bytes taken as stored, 3711786 written
+== p_g042_call/tool.err
+== p_g042_call/tool.out
+tool: text: 0 bytes taken as stored, 3712011 written
+== p_g044_value/tool.err
+== p_g044_value/tool.out
+tool: text: 0 bytes taken as stored, 3711902 written
+== p_g047_values/tool.err
+== p_g047_values/tool.out
+tool: text: 0 bytes taken as stored, 3711944 written
+== r075_use/tool.err
+== r075_use/tool.out
+a form is not written yet: name S1
+in R075_USE\run
+tool: exit 15
+== r079_body/tool.err
+== r079_body/tool.out
+a form is not written yet: name x
+in R079_BODY\run
+tool: exit 15
+== r081/tool.err
+== r081/tool.out
+return: value in a method whose group describes no result return
+in D\const\Inner
+L1Unit prints the unit as the walk left it, without the methods the walk refused
+tool: exit 11
+== r106_short/tool.err
+== r106_short/tool.out
+a step of a path takes a physical field: the field stands under a modifier, which the path has to name double
+in R106_SHORT\run
+L1Unit prints the unit as the walk left it, without the methods the walk refused
+tool: exit 11
+== r122/tool.err
+== r122/tool.out
+the local is read before anything gives it a value missing
+in Worker\work
+L1Unit prints the unit as the walk left it, without the methods the walk refused
+tool: exit 11
+== r124_again/tool.err
+== r124_again/tool.out
+the call does not supply a required input a
+in R124_AGAIN\run
+L1Unit prints the unit as the walk left it, without the methods the walk refused
+tool: exit 11
+== r124_f/tool.err
+== r124_f/tool.out
+the call does not supply a required input a
+in R124_F\run
+L1Unit prints the unit as the walk left it, without the methods the walk refused
+tool: exit 11
+== r124_g/tool.err
+== r124_g/tool.out
+tool: text: 0 bytes taken as stored, 3711816 written

@@ -17,6 +17,16 @@ GEN=$(cd "$GEN" && pwd)
 OUT=$(cd "$OUT" && pwd)
 cp "$GEN"/sources/kernel/*.lm2 "$OUT/sources/kernel/" || exit 2
 cp "$SRC" "$OUT/sources/test/acceptance_run.lm2" || exit 2
+# the run's inputs differ by interpreter: mac-sonnet's has named and payload (8 arguments, as the file has them); main's has named only (7); the oldest has
+# neither (6). The call is cut to the generation's own interpreter (mac-haiku, 24 December 2026: the clean table of 9839ae8fe, no folder laid over main)
+if grep -q 'payload :@@KernelLmx 0' "$GEN/sources/kernel/interpreter.lm2"; then
+    :
+elif grep -q 'named :int 0' "$GEN/sources/kernel/interpreter.lm2"; then
+    sed 's/ @said 0 0)/ @said 0)/' "$OUT/sources/test/acceptance_run.lm2" > "$OUT/sources/test/acceptance_run.tmp" && mv "$OUT/sources/test/acceptance_run.tmp" "$OUT/sources/test/acceptance_run.lm2" || exit 2
+else
+    sed 's/ @said 0 0)/ @said)/' "$OUT/sources/test/acceptance_run.lm2" > "$OUT/sources/test/acceptance_run.tmp" && mv "$OUT/sources/test/acceptance_run.tmp" "$OUT/sources/test/acceptance_run.lm2" || exit 2
+fi
+echo "wrapper's run call: $(grep -o 'run(arena group method[^)]*)' "$OUT/sources/test/acceptance_run.lm2" | head -n 1)"
 printf 'recipe:\n    components: kernel test\n    product: "lmx.c"\n    checks:\n' > "$OUT/sources/recipe.lm2" || exit 2
 printf '%s\n' 'AcceptanceRun\launched\run(Thread\item_to_ref_lmx\launch(Thread\ref_lmx\current()))' > "$OUT/sources/program.lm2" || exit 2
 ( cd "$OUT/product" && "$GEN/3/lmx" "$OUT/sources/recipe.lm2" "$OUT/sources" "$OUT/sources/program.lm2" "$OUT/product" > run.out 2> run.err )

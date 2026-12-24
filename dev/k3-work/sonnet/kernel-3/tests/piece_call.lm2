@@ -1,0 +1,43 @@
+include: "<stddef.h>"
+
+# A PIECE HANDED TO A CALL (iterate, slice 1): the actual of an input `@:` that the method calls is code, run where the method calls it, on the live places of
+# the caller: one statement, a group of two, a pointer of the caller, an input of the caller
+PieceCall:
+    import: @layout
+    receiver:
+        @: piece
+        twice:
+            piece()
+            piece()
+    ---
+    outer:
+        start :int
+        return: int
+        run:
+            total :int 100
+            PieceCall\receiver\twice:
+                total += start
+            return: total
+    ---
+    return: int
+    run:
+        counter :int 5
+        PieceCall\receiver\twice:
+            counter += 1
+        if: counter != 7
+            return: 1
+        first :int 1
+        second :int 10
+        PieceCall\receiver\twice((first += 2, second += first))
+        if: first != 5 || second != 18
+            return: 2
+        pointed :int 3
+        at :@int @pointed
+        PieceCall\receiver\twice:
+            at@ := at@ * 3
+        if: pointed != 27
+            return: 3
+        if: PieceCall\outer\run(7) != 114
+            return: 4
+        return: 0
+end: PieceCall

@@ -104,3 +104,13 @@ is a row of admission; `sys.thread` answers that TYPE. The kernel's Structure `T
 is another thing: a program reaches it with a dot, as the book writes `Thread.children`.
 Not opened: a program's own Structure named `Thread` in a TYPE position. It is the question of a Structure named
 `int`, and has one answer for both.
+
+## After Opus's reading (23 Dec, late)
+
+- Findings 1 and 2 checked by Opus in the book: both hold. To 2, for the mend, :1707: an unhandled implicit failure
+  too «stops that object's execution (`running = 0`)», so `running` alone tells neither a stop from a failure: the
+  failure must come by the body's status, and a turn with status 0 publishes though a stop was asked.
+- Given out: 1, 5, 6, 7 and 3b to mac-opus; 2, 3a and 3c to speed; 4 to fifth, after 3a.
+- `Thread` as a TYPE: accepted, but NOT as a spelling of the closed set, which the last section above says and I
+  withdraw: it is a name the language gives every program, the program's own name first. The reasons are in
+  KERNEL-NAMES-AND-PROGRAM-NAMES-20261223.md, slice 1a.

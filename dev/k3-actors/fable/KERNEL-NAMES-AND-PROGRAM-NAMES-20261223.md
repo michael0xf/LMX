@@ -111,3 +111,24 @@ that proves 4. Not simple: the lookup of 1, the dot of 2, the roots of 5.
   occurrence»; «An ambiguous reference needs a prefix», 15.3.2). The walk refuses them («the name is declared more
   than once at this level; write (i)name»). Another matter; it only looked like this one.
 - The author's sentence of 18 December on the kernel and its actors is about Threads and memory and is kept apart.
+
+## Slice 1a, for fifth: `Thread` and `Message` in a TYPE position (23 Dec, late; accepted by Opus)
+
+`worker :@Thread sys.thread(@Counter)` is the author's form, so a program writes `Thread` bare. **It is a NAME that
+the language gives every program, looked for after the program's own names; the program's own name comes first,
+like any other (Opus).** It denotes the description that the kernel's Thread records carry already (the one
+`is_thread` reads); `Message` the generic one; «A Thread is admitted wherever a Message is required» (15.5) is a
+row of admission; `sys.thread` answers `@Thread`.
+**It is NOT put among the spellings of the closed set** (`types.lm2`, where `int` and `decimal` stand), which is
+what I first proposed and now withdraw:
+- a spelling of the closed set means its TYPE even inside a Structure of that name (the book's `math` example: `x
+  :double` inside the branch named `double`), and at the head of a group it declares places (`int: a b`); so
+  `Thread` there would take the name from every program, and `Thread` is one of the 54 common words;
+- the author, 6 December: the closed set is of the primitive TYPEs, and structures are `lmx`; a Thread is a
+  Structure;
+- the book does not speak against «own name first»; it speaks for it: the grammar :188 «The structural grammar has
+  no reserved names … Semantics determines a name's meaning», and :1089 «An ordinary user Structure with the same
+  name retains its own paths».
+So the language's own bare names are few and are the book's: `length` («globally available», 17.4), and now
+`Thread` and `Message` as TYPEs. They are the last look of a bare name from a program; the kernel's hundred are
+not among them. The kernel's Structure `Thread`, its group of methods, stays reached with a dot.

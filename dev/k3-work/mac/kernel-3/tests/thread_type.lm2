@@ -1,0 +1,28 @@
+include: "<stddef.h>"
+
+# thread_type.lm2 (mac, 23 December 2026): the TYPEs `Thread` and `Message` (fable_pc, POST-AND-THREAD-READING): a field `worker :@Thread 0` of a program,
+# filled by sys.thread; a Thread admitted where a Message is required. Each failed check returns its own code; 0 on pass.
+ThreadTypeCheck:
+    import: @layout
+    return: int
+    Counter:
+        n :int 0
+    ---
+    holder:
+        worker :@Thread 0
+        mail :@Message 0
+    ---
+    run:
+        if: ThreadTypeCheck\holder\worker != 0
+            return: 1
+        made :@Thread sys.thread(@ThreadTypeCheck\Counter)
+        if: made = 0
+            return: 2
+        ThreadTypeCheck\holder\worker := made
+        if: ThreadTypeCheck\holder\worker != made
+            return: 3
+        ThreadTypeCheck\holder\mail := made
+        if: ThreadTypeCheck\holder\mail != (cast: (@) made)
+            return: 4
+        return: 0
+    ---

@@ -83,7 +83,7 @@ immutable:
                     Memory\address\free(functions)
                     L1Graph\operation_release\release(operations)
                     return: 0
-                whole :@char join\text(head := functions places := thunked statics := "" functions := "")
+                whole :@char join\text(head := thunked places := functions statics := "" functions := "")
                 Memory\address\free(thunked)
                 Memory\address\free(functions)
                 functions := whole
@@ -176,6 +176,9 @@ immutable:
                         rows :@KernelLmx holder@
                         if: named = 0 || rows = 0 || Records\value\type_of((cast: (@byte) rows)) != Types\arena_to_ref_lmx\structure(arena)
                             return: L1Unit\arena_refused_to_ref_char\refuse(arena out refused_rule refused_node declared)
+                        # its mark, as the writer of the C puts one before every piece (splice.lm2 reads it)
+                        if: LowerOut\text_word_to_int\add(out "/*@ table ") != 0 || LowerOut\text_lmx_to_int\add(out named) != 0 || LowerOut\text_word_to_int\add(out "*/\n") != 0
+                            return: 0
                         if: LowerOut\text_word_to_int\add(out "static const ") != 0 || LowerOut\text_lmx_to_int\add(out element) != 0 || LowerOut\text_char_to_int\put(out ' ') != 0
                             return: 0
                         if: LowerOut\text_lmx_to_int\add(out named) != 0 || LowerOut\text_char_to_int\put(out '[') != 0 || LowerOut\text_number_to_int\write(out L1Graph\slots\count(rows)) != 0 || LowerOut\text_word_to_int\add(out "] = {") != 0

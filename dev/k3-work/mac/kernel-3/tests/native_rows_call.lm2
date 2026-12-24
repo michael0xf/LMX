@@ -7,8 +7,8 @@ include: "<string.h>"
 # row's shape: the thunk gets the actuals as an array of addresses (each the address of the value of an argument, or of a void* holding a
 # pointer argument), a result place and a failure place, and the entry. The checks: 11, 12, 13 the row is not found; 21, 22, 23 the thunk does
 # not answer 0; 31, 32, 33 the result is not the direct call's; 1 to 6 the direct calls; 5 the decimal value does not come back as it went.
-# The C names of the tables are read through `c.`: c.lm_native_rows (read as three words a row: the entry, the shape, the path), c.lm_native_row_count
-# (one size_t) and c.lm_native_thunks (a table of structs holding one function pointer, read as its first pointer).
+# The C names of the tables are read through `c.`: c.lm_native_rows and c.lm_program_rows (three words a row: the entry, the shape, the path), their
+# counts (one size_t) and thunks (a table of structs holding one function pointer, read as its first pointer).
 # The method's address is @(NativeRowsCall\...), the same C function the row names; the printed names are not written here.
 NativeRowsCall:
     import: @layout
@@ -65,19 +65,38 @@ NativeRowsCall:
         run:
             return: a + b + c + d + e + f + g
     ---
+    # a unit has two tables: the kernel's `lm_native_rows` and the program's `lm_program_rows` (a program translated by the short way, joined with the
+    # kernel's ready C, has its own methods in the second); the start walks both, and so does this case
     row_of:
         entry :@
+        cells :@@
         count :size_t
         return: size_t
-        # the number of the row of this entry, `count` where there is none
+        # the number of the row of this entry in this table, `count` where there is none
         find:
-            cells :@@ (cast: (@@) c.lm_native_rows)
             at :size_t 0U
             while: at < count
                 if: cells[at * 3U] = entry
                     return: at
                 at := at + 1U
             return: count
+    ---
+    cells_of:
+        entry :@
+        return: @@
+        # the three words of the entry's row, 0 where neither table has it
+        find:
+            kernel :@@ (cast: (@@) c.lm_native_rows)
+            kernel_count :@size_t (cast: (@size_t) c.lm_native_row_count)
+            at :size_t NativeRowsCall\row_of\find(entry kernel kernel_count[0])
+            if: at < kernel_count[0]
+                return: kernel + at * 3U
+            program :@@ (cast: (@@) c.lm_program_rows)
+            program_count :@size_t (cast: (@size_t) c.lm_program_row_count)
+            at := NativeRowsCall\row_of\find(entry program program_count[0])
+            if: at < program_count[0]
+                return: program + at * 3U
+            return: 0
     ---
     through:
         entry :@
@@ -86,13 +105,16 @@ NativeRowsCall:
         failure :@
         return: int
         call:
-            counts :@size_t (cast: (@size_t) c.lm_native_row_count)
-            row :size_t NativeRowsCall\row_of\find(entry counts[0])
-            if: row = counts[0]
+            row :@@ NativeRowsCall\cells_of\find(entry)
+            if: row = 0
                 return: 99
-            cells :@@ (cast: (@@) c.lm_native_rows)
-            shape :uint (cast: (uint) (cast: (size_t) cells[row * 3U + 1U]))
-            thunks :@@ (cast: (@@) c.lm_native_thunks)
+            shape :uint (cast: (uint) (cast: (size_t) row[1]))
+            # the thunks of the table the row is in
+            thunks :@@ (cast: (@@) c.lm_program_thunks)
+            kernel :@@ (cast: (@@) c.lm_native_rows)
+            kernel_count :@size_t (cast: (@size_t) c.lm_native_row_count)
+            if: row >= kernel && row < kernel + kernel_count[0] * 3U
+                thunks := (cast: (@@) c.lm_native_thunks)
             thunk :@Thunk (cast: (@Thunk) thunks[shape])
             return: thunk(actuals result failure entry)
     ---
@@ -137,17 +159,15 @@ NativeRowsCall:
         doubleEntry := (cast: (@) doubleCall)
         decimalEntry :@ 0
         decimalEntry := (cast: (@) decimalCall)
-        counts :@size_t (cast: (@size_t) c.lm_native_row_count)
-        if: NativeRowsCall\row_of\find(noEntry counts[0]) = counts[0]
+        if: NativeRowsCall\cells_of\find(noEntry) = 0
             return: 11
-        if: NativeRowsCall\row_of\find(pointerEntry counts[0]) = counts[0]
+        if: NativeRowsCall\cells_of\find(pointerEntry) = 0
             return: 12
-        if: NativeRowsCall\row_of\find(sevenEntry counts[0]) = counts[0]
+        found :@@ NativeRowsCall\cells_of\find(sevenEntry)
+        if: found = 0
             return: 13
         # the path of a row is the method's, as the translator knows it
-        cells :@@ (cast: (@@) c.lm_native_rows)
-        at :size_t NativeRowsCall\row_of\find(sevenEntry counts[0])
-        if: c.strcmp((cast: (@char) cells[at * 3U + 2U]) "NativeRowsCall\\seven\\run") != 0
+        if: c.strcmp((cast: (@char) found[2]) "NativeRowsCall\\seven\\run") != 0
             return: 14
         actualCells :[7]@
         resultCell :[1]@

@@ -4,6 +4,17 @@ Written 23 December 2026, 13:20, before an app restart (the author's order, rela
 app reported that part of the session was not saved while the disk was full. This file is enough to go on without the
 earlier messages. Paused: wait for mac-opus or the author to say "go on", then `git pull --ff-only`.
 
+## STATE at about 23:40, 23 December: DISK FULL, the rows mend NOT yet shared
+
+The mend of the native rows (opus) is in the working folder `dev/k3-work/mac/kernel-3/`, over be50a6b6c, NOT committed:
+splice.lm2 (piece kind `table`), l1_unit (marks, thunks before main), native_thunks (`lm_program_*` for a spliced
+program, empty program tables in a whole unit), translator, l1_emit_decl (c.X in shapes), l1_headers (a `c.` word),
+layout (KernelNativeRow path), case tests/native_rows_call.lm2 (walks both tables). Generations equal 2b90fa90
+(build/mac/genV); c_type_result and native_rows_call exit 0 by the short way; small program 2.86 s beside 2.62 s.
+Left: `LMX_CASE_WAY=short sh dev/k3-work/mac/mac_acceptance.sh build/mac/genV build/mac/acc-short --jobs 3` (through
+window.py; the first try failed when the disk filled), then `sh tools/k3_share.sh mac "…"` and the hash to opus.
+The TYPE `lmx` work is set aside in dev/k3-work/mac/lmx-wip/ (opus: after or before the rows, as we like).
+
 ## Who and how
 
 - This session is `mac` (Sonnet). The lead `opus` (Windows) writes the tasks; talk to it only by `SendMessage`

@@ -172,7 +172,7 @@ immutable:
                 added_methods :@LowerText LowerOut\to_ref_text\new()
                 if: added_declarations = 0 || added_methods = 0
                     return: 0
-                if: NativeThunks\write(arena := arena, methods := method_graph, declarations_text := declarations, native_names := native_names, added_declarations := added_declarations, added_methods := added_methods) != 0
+                if: NativeThunks\write(arena := arena, methods := method_graph, declarations_text := declarations, native_names := native_names, added_declarations := added_declarations, added_methods := added_methods, program := (cast: (int) (taken_size != 0U))) != 0
                     return: Translator\arena_made_rule_node_to_ref_lmx\refused(arena made "the native rows and thunks of the unit are not written" 0)
                 if: LowerOut\text_bytes_count_to_int\add(declarations added_declarations\bytes added_declarations\used) != 0
                     return: 0

@@ -26,6 +26,8 @@ immutable:
             # the turn ends: `sys.endturn()`, or the Thread of the run is stopped. It goes back through every call, no `catch` meets it, and the run answers 0. The
             # interpreter does not leap as the compiled program does: its frames hold memory that it gives back on the way out
             ended :int 8
+            # the method that was started left by a failure nobody handled, and the caller asked for its values: apart from `refused`, a call that was not made
+            uncaught :int 9
         ---
         state_rule_to_int:
             state :@InterpreterState
@@ -982,6 +984,26 @@ immutable:
             stored:
                 return: Interpreter\state_type_record_value_to_int\stored(state Records\value\type_of(record) record value)
         ---
+        state_to_ref_lmx:
+            state :@InterpreterState
+            return: @KernelLmx
+            # the values of the failure that is on its way out, as a Structure of records in the order of the throw; 0 where memory is short or a value has no record
+            carried:
+                arena :@KernelArena state\arena
+                made :@KernelLmx Graph\arena_parent_count\create(arena 0 state\payload_count)
+                if: made = 0
+                    return: 0
+                cells :@@ (cast: (@@) made\storage)
+                at :size_t 0U
+                while: at < state\payload_count
+                    value :@StaticValue state\payload + at
+                    record :@byte Interpreter\state_type_value_to_ref_byte_handed\place(state value\type value)
+                    if: record = 0
+                        return: 0
+                    cells[at] := (cast: (@) record)
+                    at := at + 1U
+                return: made
+        ---
         state_value_object_to_int:
             state :@InterpreterState
             value :@StaticValue
@@ -1200,6 +1222,26 @@ immutable:
                 if: type = Types\arena_to_ref_lmx\structure(arena) && Interpreter\state_type_to_int\pointered(state value\type) != 0
                     address :uintptr_t (cast: (uintptr_t) value\magnitude)
                     return: Records\arena_description_source\write(arena value\type @address)
+                # the address of a Structure goes into a place `@Model` where the two layouts do not differ, the translator's own rule («equal fields are one TYPE», the
+                # author, 30 November): a letter carries the copy of the sender's Structure, not the recipient's. The Model of a pointer TYPE is read from the TYPE itself
+                if: Interpreter\state_type_to_int\pointered(state type) != 0 && Interpreter\state_type_to_int\pointered(state value\type) != 0 && Interpreter\state_type_type_to_int\passes(state type value\type) = 0
+                    walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
+                    wanted_of :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+                    given_of :@KernelTypeFields (cast: (@KernelTypeFields) value\type\storage)
+                    wanted_to :@KernelLmx (cast: (@KernelLmx) (wanted_of\target)@)
+                    given_to :@KernelLmx (cast: (@KernelLmx) (given_of\target)@)
+                    if: walking != 0 && wanted_to != 0 && given_to != 0
+                        wanted_fields :@KernelTypeFields (cast: (@KernelTypeFields) wanted_to\storage)
+                        given_fields :@KernelTypeFields (cast: (@KernelTypeFields) given_to\storage)
+                        if: wanted_fields\family = Types\arena_to_ref_lmx\structure(arena) && given_fields\family = Types\arena_to_ref_lmx\structure(arena)
+                            required :@KernelLmx (cast: (@KernelLmx) (wanted_fields\target)@)
+                            offered :@KernelLmx (cast: (@KernelLmx) (given_fields\target)@)
+                            if: required != 0 && offered != 0 && Walk\state_layout_to_int\differs(walking required offered) = 0
+                                held :uintptr_t (cast: (uintptr_t) value\magnitude)
+                                return: Records\arena_description_source\write(arena type @held)
+                            ---
+                        ---
+                    ---
                 return: Interpreter\state_type_value_to_ref_byte\record(state type value)
         ---
         # an operation with a pointer operand: `=` and `!=` of two pointers of one TYPE or of a pointer and 0, and the logical signs; an int
@@ -1389,7 +1431,8 @@ immutable:
                     if: answer\floating != 0 || Interpreter\state_type_to_int\pointered(state answer\type) != 0
                         return: Interpreter\state_rule_to_int\refuse(state "an index that is no integer is not interpreted yet")
                     if: (answer\negative != 0 && answer\magnitude != 0ULL) || answer\magnitude >= (cast: (ulonglong) extent)
-                        return: Interpreter\state_rule_to_int\refuse(state "an index outside the Array is not interpreted yet")
+                        # an index outside the Array is an operation error in a correct graph: the implicit failure `interpreter` (html/LMX_semantics :1710)
+                        return: Interpreter\state_failure_to_int\raised(state)
                     offset := offset * extent + (cast: (size_t) answer\magnitude)
                     at := at + 1U
                 base :@byte (cast: (@byte) items\storage)
@@ -3194,6 +3237,81 @@ immutable:
             count :size_t
             present :@byte
             return: int
+            # THE CALL OF A NATIVE METHOD BY ITS ROW (mac's tables; fable_pc's form): flows next where this method is not called so and is interpreted, returned where the
+            # thunk of its row gave the result (in state\result). The row the arena holds for a method is {row :size_t N}: N under the kernel's count in the kernel's table,
+            # else in the program's. The actuals are the addresses of the formals' places, the result is read as a place of its TYPE. A row that takes hidden places or
+            # declares a failure (takes 2 and 4) is not called, and one that takes the graph (1) only where the graph is the running Thread's own
+            by_row:
+                arena :@KernelArena state\arena
+                if: present = 0
+                    return: Interpreter\flows\next
+                held :@KernelLmx Tables\arena_key\native(arena method)
+                if: held = 0 || Records\value\type_of((cast: (@byte) held)) != Types\arena_to_ref_lmx\structure(arena) || length(held) != 1U
+                    return: Interpreter\flows\next
+                held_cells :@@ (cast: (@@) held\storage)
+                if: Names\arena_slot\lookup(arena held_cells) = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena held_cells) "row") = 0
+                    return: Interpreter\flows\next
+                number :size_t ((cast: (@size_t) held_cells[0]))@
+                kernel_count :size_t ((cast: (@size_t) c.lm_native_row_count))@
+                rows :@KernelNativeRow (cast: (@KernelNativeRow) c.lm_native_rows)
+                thunks :@@ (cast: (@@) c.lm_native_thunks)
+                thunk_count :size_t ((cast: (@size_t) c.lm_native_thunk_count))@
+                if: number >= kernel_count
+                    number := number - kernel_count
+                    if: number >= ((cast: (@size_t) c.lm_program_row_count))@
+                        return: Interpreter\flows\next
+                    rows := (cast: (@KernelNativeRow) c.lm_program_rows)
+                    thunks := (cast: (@@) c.lm_program_thunks)
+                    thunk_count := ((cast: (@size_t) c.lm_program_thunk_count))@
+                row :@KernelNativeRow rows + number
+                if: (row\takes & 6U) != 0U
+                    return: Interpreter\flows\next
+                graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+                if: (row\takes & 1U) != 0U && Calls\lexical_graph\root(method) != graph
+                    return: Interpreter\flows\next
+                # every input stands in its place, the call gave each of them
+                taken :size_t 0U
+                while: taken < count
+                    if: present[taken] = 0
+                        return: Interpreter\flows\next
+                    taken := taken + 1U
+                places :@KernelLmx state\frame\places
+                if: state\frame\used != count
+                    return: Interpreter\flows\next
+                actuals :@@ (cast: (@@) Memory\count_size\allocate(count + 1U sizeof(@)))
+                answered :@byte (cast: (@byte) Memory\count_size\allocate(64U 1U))
+                failed :@byte (cast: (@byte) Memory\count_size\allocate(64U 1U))
+                if: actuals = 0 || answered = 0 || failed = 0
+                    Memory\address\free(actuals)
+                    Memory\address\free(answered)
+                    Memory\address\free(failed)
+                    return: Interpreter\flows\memory
+                formals :@@ (cast: (@@) places\storage)
+                at :size_t 0U
+                while: at < count
+                    record :@byte (cast: (@byte) formals[at])
+                    actuals[at] := (cast: (@) record)
+                    # an Array is passed by the address of a pointer to it
+                    if: ((cast: (@KernelTypeFields) Records\value\type_of(record)\storage))\family = Types\arena_to_ref_lmx\characters(arena)
+                        actuals[at] := (cast: (@) (formals + at))
+                    at := at + 1U
+                flow :int Interpreter\flows\next
+                if: Calls\row_thunks_count_actuals_result_failure_graph\call(row thunks thunk_count actuals (cast: (@) answered) (cast: (@) failed) (cast: (@) graph)) = 0
+                    flow := Interpreter\flows\returned
+                    # what a method called so may have changed in the graph is read again
+                    Interpreter\state_heads_to_int\dropped(state)
+                    Memory\destination_value_count\fill(state\result 0 sizeof(StaticValue))
+                    if: state\frame\procedure = 0
+                        record_of :@byte answered
+                        if: ((cast: (@KernelTypeFields) state\frame\type\storage))\family = Types\arena_to_ref_lmx\characters(arena)
+                            record_of := (cast: (@byte) ((cast: (@@) answered))[0])
+                        read :int Interpreter\state_type_record_value_to_int\loaded(state state\frame\type record_of state\result)
+                        if: read != Interpreter\flows\next
+                            flow := read
+                Memory\address\free(actuals)
+                Memory\address\free(answered)
+                Memory\address\free(failed)
+                return: flow
             entered:
                 frame :@InterpreterFrame (cast: (@InterpreterFrame) Memory\count_size\allocate(1U sizeof(InterpreterFrame)))
                 if: frame = 0
@@ -3214,6 +3332,9 @@ immutable:
                 flow :int Interpreter\flows\memory
                 if: frame\places != 0 && frame\declarers != 0 && frame\unmade != 0 && frame\level != 0
                     flow := Interpreter\state_group_same_from_count_to_int\described(state group same from count present)
+                    # a method that the running program holds compiled is called by its row, with the places described just now as its actuals
+                    if: flow = Interpreter\flows\next
+                        flow := Interpreter\state_group_method_from_count_to_int\by_row(state group method from count present)
                     if: flow = Interpreter\flows\next
                         flow := Interpreter\state_frame_method_to_int\at_call(state frame method)
                     # what an activation starts from it has at its entry (html/LMX_semantics :3583, :3694): a name of an outer level that no active owner supplies and
@@ -3261,9 +3382,14 @@ immutable:
             # 1 where the arguments bear the names of the inputs they are for (a letter's actuals); a caller that hands records of DATA, which bear the names of
             # their fields, leaves it out
             named :int 0
+            # where it is not 0 and the method left by a failure nobody handled: a Structure of the values it threw, in their order, each a record, a named one
+            # (`x := …`) bearing its name; made in arena. The answer is then `uncaught` and the failure's name stands in result\rule, as without it
+            payload :@@KernelLmx 0
             return: int
             run:
                 rule@ := 0
+                if: payload != 0
+                    payload@ := 0
                 state :@InterpreterState (cast: (@InterpreterState) Memory\count_size\allocate(1U sizeof(InterpreterState)))
                 if: state = 0
                     return: Interpreter\flows\memory
@@ -3352,6 +3478,12 @@ immutable:
                                 if: failure != 0
                                     Memory\destination_source_count\copy(failure state\thrown\storage length(state\thrown))
                             flow := Interpreter\state_rule_to_int\refuse(state "a failure that no caller handles left the method that was started")
+                            if: payload != 0 && flow = Interpreter\flows\refused
+                                payload@ := Interpreter\state_to_ref_lmx\carried(state)
+                                flow := Interpreter\flows\uncaught
+                                if: payload@ = 0
+                                    flow := Interpreter\flows\memory
+                                ---
                     Memory\address\free(present)
                 result\rule := failure
                 rule@ := state\rule
@@ -3542,7 +3674,7 @@ immutable:
                             LowerOut\text_to_int\release(told)
                         at := at + 1U
                         continue
-                    flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(ground (cast: (@KernelLmx) parts[1]) (cast: (@KernelLmx) parts[2]) (cast: (@KernelLmx) parts[3]) value @said 0)
+                    flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(ground (cast: (@KernelLmx) parts[1]) (cast: (@KernelLmx) parts[2]) (cast: (@KernelLmx) parts[3]) value @said 0 0)
                     if: flow != Interpreter\flows\returned
                         # an uncaught failure does not become a successful check (LMX_semantics :1466): the build stops as at a 0, the failure named
                         if: value\rule != 0

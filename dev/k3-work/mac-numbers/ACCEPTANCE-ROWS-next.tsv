@@ -1,2 +1,3 @@
+decimal_places	decimal_places.lm2	DecimalPlaces\run	0	packages: numbers; op=, ++ and -- of a decimal place, the place computed once
 sizeof_array	sizeof_array.lm2	SizeofArray\run	0	sizeof of an Array is the size of its elements: constant extents, an open one by length, a written Array TYPE
 sizeof_pointed	sizeof_pointed.lm2	SizeofPointed\run	refused:15	sizeof of a pointer to an Array is refused by name until a pointer to an Array is told apart from the Array

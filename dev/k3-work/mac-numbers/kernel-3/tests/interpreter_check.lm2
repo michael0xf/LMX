@@ -306,8 +306,9 @@ InterpreterCheck:
         failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        m :[][3]int\n        m := [1 2 3 4 5]\n        return: 0\n" 0 "a failure that no caller handles left the method that was started")
         # array 7 (7): u :[]int b takes the length of b: 2
         failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        b :[2]int [1 2]\n        u :[]int b\n        if: length(u) != 2\n            return: 1\n        return: 0\n" 0 0)
-        # array 8: an index outside the Array is refused by the rule.
-        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        b :[2]int [1 2]\n        return: b[2]\n" 0 "an index outside the Array is not interpreted yet")
+        # array 8: an index outside the Array is the implicit failure `interpreter`, which a `catch:` takes; one that nothing takes leaves the method
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        b :[2]int [1 2]\n        return: b[2]\n" 0 "a failure that no caller handles left the method that was started")
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        b :[2]int [1 2]\n        catch:\n            interpreter:\n                return: 5\n        return: b[2]\n" 5 0)
         # array 9: four elements written in a while as i * i, then summed: 0 + 1 + 4 + 9 = 14.
         failed := failed + InterpreterCheck\text_expected_rule_to_int\program("main:\n    return: int\n    run:\n        b :[4]int\n        i :int 0\n        s :int 0\n        while: i < 4\n            b[i] := i * i\n            i := i + 1\n        i := 0\n        while: i < 4\n            s := s + b[i]\n            i := i + 1\n        return: s\n" 14 0)
         # array 10: b :[2]int inside a while body is written and read on every pass; the passes give 1 + 12 + 23 = 36.
@@ -376,6 +377,8 @@ InterpreterCheck:
         failed := failed + InterpreterCheck\text_named_rule_to_int\given("times" 4 "" 9 0 "an unnamed actual follows a named one of another position")
         # a method called, its text edited two levels down so that it names another name of an outer level, and called again by another run: the new name answers
         failed := failed + InterpreterCheck\text_edited_to_int\twice()
+        # the values of a failure that left the started method, for the caller that asks for them
+        failed := failed + InterpreterCheck\text_thrown_to_int\values()
         Platform\text_code\line("interpreter check: failed " failed)
         if: failed != 0
             return: 1
@@ -482,6 +485,36 @@ InterpreterCheck:
             flow := Interpreter\arena_group_method_arguments_result_rule_to_int\run(own group method 0 result @said)
             if: flow != Interpreter\flows\returned || result\magnitude != 2ULL
                 Platform\text\line("edited case: the second run does not answer 2")
+                return: 1
+            return: 0
+    ---
+    text_thrown_to_int:
+        return: int
+        values:
+            own :@KernelArena Arena\chunk_size\create(4096U)
+            if: own = 0 || Types\arena_to_int\start(own) != 0
+                return: 1
+            text :@char "main:\n    return: int\n    run:\n        throws: Full\n        a :int 3\n        throw: Full(a, a + 1)\n"
+            document :@P0Document Reader\arena_source_count\read(own text Memory\text\measure(text))
+            if: document = 0 || document\code != 0 || Builder\arena_root\graph(own document\root) != 0
+                return: 1
+            group :@KernelLmx InterpreterCheck\arena_structure_word_to_ref_lmx\named(own document\root "main")
+            method :@KernelLmx 0
+            if: group != 0
+                method := InterpreterCheck\arena_structure_word_to_ref_lmx\named(own group "run")
+            result :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: method = 0 || result = 0
+                return: 1
+            said :@char 0
+            thrown :@KernelLmx 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(own group method 0 result @said 0 @thrown)
+            if: flow != Interpreter\flows\uncaught || thrown = 0 || result\rule = 0 || Memory\left_right_count\compare(result\rule "Full" 5U) != 0
+                Platform\text\line("thrown case: the failure does not leave with its name and values")
+                Platform\text_code\line("flow" flow)
+                return: 1
+            cells :@@ (cast: (@@) thrown\storage)
+            if: length(thrown) != 2U || ((cast: (@int) cells[0]))@ != 3 || ((cast: (@int) cells[1]))@ != 4
+                Platform\text\line("thrown case: the values are not 3 and 4")
                 return: 1
             return: 0
     ---

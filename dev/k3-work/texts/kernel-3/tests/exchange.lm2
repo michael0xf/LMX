@@ -45,10 +45,12 @@ ExchangeCheck:
         second :@char
         actuals :int
         wait :ulonglong
+        ended :int 1
         return: int
         # the letter of `to\first\second(5 …)`, actuals of them
         posted:
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(from)
+            boxed :size_t ThreadMail\item_queue_to_size_t\count(to Post\lane\inbox)
             donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
             path :@KernelLmx Graph\arena_parent_count\create(donor 0 2U)
             inputs :@KernelLmx Graph\arena_parent_count\create(donor 0 (cast: (size_t) actuals))
@@ -63,9 +65,17 @@ ExchangeCheck:
             while: at < actuals
                 given[at] := (cast: (@) Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\integer(donor), @five))
                 at := at + 1
-            return: Exchange\arena_from_to_payload_donor\posted(arena from to Exchange\arena_kind_wait_path_inputs_value\payload(donor Exchange\kinds\call wait path inputs 0) donor)
+            if: Exchange\arena_from_to_payload_donor\posted(arena from to Exchange\arena_kind_wait_path_inputs_value\payload(donor Exchange\kinds\call wait path inputs 0) donor) != 0
+                return: 1
+            # the letter leaves at the end of the turn, and only then
+            if: ended = 0
+                return: 0
+            if: ThreadMail\item_queue_to_size_t\count(to Post\lane\inbox) != boxed
+                return: 1
+            return: ExchangeCheck\turn\ended(from 0)
     turn:
         item :@KernelLmx
+        status :int 0
         return: int
         # one letter taken and served, as the turn of a Thread will do it; -1 where the box is empty
         one:
@@ -80,6 +90,15 @@ ExchangeCheck:
                     answer := Exchange\call\run(letter)
                 if: kind = Exchange\kinds\reply
                     answer := Exchange\reply\run(letter)
+            if: Turn\item_now_body_status\finish(item, Clock\ulong\now(), (cast: (int) (answer = Exchange\served\memory))) != 0
+                answer := -3
+            Thread\item\make_current(before)
+            return: answer
+        # the end of a turn that took no letter, with the status of its body
+        ended:
+            before :@KernelLmx Thread\ref_lmx\current()
+            Thread\item\make_current(item)
+            answer :int Turn\item_now_body_status\finish(item, Clock\ulong\now(), status)
             Thread\item\make_current(before)
             return: answer
     ---
@@ -128,6 +147,15 @@ ExchangeCheck:
         four :ulonglong Exchange\arena_answers\wait(arena answers)
         if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 four) != 0 || ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0 || ExchangeCheck\place\held(asker 1U) != 10
             return: 14
+        # a turn that fails sends nothing, and its wait is gone with it; the next turn is whole
+        five :ulonglong Exchange\arena_answers\wait(arena answers)
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 five 0) != 0 || ExchangeCheck\turn\ended(asker 1) != 0 || ExchangeCheck\turn\one(worker) != -1
+            return: 15
+        if: Exchange\arena_number\taken(arena five) != 0 || arena\leaving != 0
+            return: 16
+        six :ulonglong Exchange\arena_answers\wait(arena answers)
+        if: ExchangeCheck\ask\posted(asker worker "add" "to" 1 six) != 0 || ExchangeCheck\turn\one(worker) != 0 || ExchangeCheck\turn\one(asker) != 0 || ExchangeCheck\place\held(asker 1U) != 15
+            return: 17
         Platform\text\line("exchange: PASS")
         return: 0
 end: ExchangeCheck

@@ -190,6 +190,19 @@ immutable:
             # what was read of the input and not yet given out: a block of 4096 bytes, from `from` to `held`
             block :@char
             from :size_t, held :size_t
+        # a `post:` that waits for the outcome of its call (kernel/exchange.lm2): its number and the method that makes the calls of its answers
+        ExchangeWait:
+            next :@ExchangeWait
+            number :ulonglong
+            answers :@
+            # 1 since the boundary of the turn that made it: its letter has left
+            sent :int
+        # a letter that leaves at the end of the turn, if the turn ends well (LMX_semantics 15.8.2), with the arena it stands in
+        ExchangeLeaving:
+            next :@ExchangeLeaving
+            letter :@KernelLmx
+            to :@KernelLmx
+            donor :@KernelArena
         KernelChunk:
             next :@KernelChunk
             capacity :size_t, used :size_t
@@ -221,6 +234,12 @@ immutable:
             # the platforms the product compiled in this arena is written for, the bits of Static platforms (the rows of `targets` of its recipe; without them every one): a decision that a size
             # takes part in is taken from them, not from the machine this tool runs on. 0: nobody told it, and the product is for this machine
             platforms :int
+            # the waits of the Thread of this arena (ExchangeWait) and the number given last, which never comes twice
+            waits :@
+            wait_last :ulonglong
+            # the letters that leave at the end of this turn (ExchangeLeaving), in their order
+            leaving :@
+            leaving_last :@
             # the open text door of the program (DoorInput, kernel/door.lm2); 0 till its first `Door\answered()`
             door :@
             # the one of them that a constant is being counted for (Fold agreed): the widths of the operation are that platform's. 0 at every other time: this machine's

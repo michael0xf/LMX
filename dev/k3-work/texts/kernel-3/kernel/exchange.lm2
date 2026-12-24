@@ -204,14 +204,65 @@ immutable:
             @KernelLmx: from to payload
             donor :@KernelArena
             return: int
-            # the payload in its envelope, into the box of the recipient, with the arena it stands in; 0 it is there, and the donor is no longer the caller's
+            # the payload in its envelope, laid among the letters that leave at the end of the turn, with the arena it stands in; 0 it is there, and the donor is no longer the caller's
             posted:
                 if: payload = 0
                     return: 1
                 letter :@KernelLmx Deliver\arena_destination_payload\create(donor from payload)
-                if: letter = 0 || Deliver\arena_postman_letter_destination_donor\send(arena from letter to donor) != Deliver\status\ok
+                made :@ExchangeLeaving (cast: (@ExchangeLeaving) Memory\count_size\allocate(1U sizeof(ExchangeLeaving)))
+                if: letter = 0 || made = 0
+                    Memory\address\free(made)
                     return: 1
+                made\letter := letter
+                made\to := to
+                made\donor := donor
+                last :@ExchangeLeaving (cast: (@ExchangeLeaving) arena\leaving_last)
+                if: last = 0
+                    arena\leaving := made
+                else:
+                    last\next := made
+                arena\leaving_last := made
                 return: 0
+        ---
+        arena_item_success:
+            arena :@KernelArena
+            item :@KernelLmx
+            success :int
+            return: int
+            # THE BOUNDARY OF A TURN (turn.lm2, finish): the letters of the turn go into the boxes in their order, or, where the turn failed, they are dropped with their arenas and the waits made for them; how many
+            # could not be delivered. What the turn did to the graph remains
+            boundary:
+                lost :int 0
+                at :@ExchangeLeaving (cast: (@ExchangeLeaving) arena\leaving)
+                arena\leaving := 0
+                arena\leaving_last := 0
+                while: at != 0
+                    after :@ExchangeLeaving at\next
+                    gone :int 0
+                    if: success != 0
+                        gone := (cast: (int) (Deliver\arena_postman_letter_destination_donor\send(arena item at\letter at\to at\donor) = Deliver\status\ok))
+                        if: gone = 0
+                            lost := lost + 1
+                            Platform\text\line("a letter has no way to its Thread")
+                    if: gone = 0
+                        Ownership\arena\release(at\donor)
+                    Memory\address\free(at)
+                    at := after
+                before :@ExchangeWait 0
+                wait :@ExchangeWait (cast: (@ExchangeWait) arena\waits)
+                while: wait != 0
+                    next :@ExchangeWait wait\next
+                    if: wait\sent = 0 && success = 0
+                        if: before = 0
+                            arena\waits := next
+                        else:
+                            before\next := next
+                        Memory\address\free(wait)
+                    else:
+                        wait\sent := 1
+                        before := wait
+                    wait := next
+                return: lost
         ---
         reply:
             letter :@KernelLmx

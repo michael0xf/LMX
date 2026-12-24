@@ -9,7 +9,15 @@ r("        KernelChunk:\n","""        # a `post:` that waits for the outcome of 
             next :@ExchangeWait
             number :ulonglong
             answers :@
+            # 1 since the boundary of the turn that made it: its letter has left
+            sent :int
+        # a letter that leaves at the end of the turn, if the turn ends well (LMX_semantics 15.8.2), with the arena it stands in
+        ExchangeLeaving:
+            next :@ExchangeLeaving
+            letter :@KernelLmx
+            to :@KernelLmx
+            donor :@KernelArena
         KernelChunk:
 """)
-r("            platforms :int\n","            platforms :int\n            # the waits of the Thread of this arena (ExchangeWait) and the number given last, which never comes twice\n            waits :@\n            wait_last :ulonglong\n")
+r("            platforms :int\n","            platforms :int\n            # the waits of the Thread of this arena (ExchangeWait) and the number given last, which never comes twice\n            waits :@\n            wait_last :ulonglong\n            # the letters that leave at the end of this turn (ExchangeLeaving), in their order\n            leaving :@\n            leaving_last :@\n")
 open(p,'w',encoding='utf-8').write(t)

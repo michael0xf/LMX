@@ -1,0 +1,58 @@
+include: "<stddef.h>"
+
+# the book's table, named actuals (LMX_semantics.en.md:1244) (haiku, 24 December 2026; expected: result, next calls, body runs, position)
+cycles:
+    @: iteration body
+    iterate:
+        while: 1
+            iteration()
+            catch:
+                Stop:
+                    break
+            ---
+            body()
+
+numbers:
+    position :int 0
+    nexts :int 0
+    bodies :int 0
+    return: int
+    next:
+        throws: Stop
+        \nexts += 1
+        if: \position >= 3
+            throw: Stop()
+        \position += 1
+        return: \position
+    demo:
+        \position := 0
+        total :int 0
+        cycles\iterate(
+            iteration := (item :int numbers\next()),
+            body := (
+                item *= 2
+                total += item
+                \bodies += 1
+            )
+        )
+        return: total
+
+IterBookNamed:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :int numbers\demo()
+        if: got != 12
+            Platform\text_code\line("book table named result, expected 12" (cast: (int) (got)))
+            differs := 1
+        if: numbers\position != 3
+            Platform\text_code\line("book table named final position, expected 3" (cast: (int) (numbers\position)))
+            differs := 1
+        if: numbers\nexts != 4
+            Platform\text_code\line("book table named next calls, expected 4" (cast: (int) (numbers\nexts)))
+            differs := 1
+        if: numbers\bodies != 3
+            Platform\text_code\line("book table named body runs, expected 3" (cast: (int) (numbers\bodies)))
+            differs := 1
+        return: differs

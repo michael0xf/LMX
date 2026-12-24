@@ -1,0 +1,59 @@
+include: "<stddef.h>"
+
+# a method that calls itself (depthleft 1): the receiver in both activations, header form (haiku, 24 December 2026; expected: result, next calls, body runs, position)
+cycles:
+    @: iteration body
+    iterate:
+        while: 1
+            iteration()
+            catch:
+                Stop:
+                    break
+            ---
+            body()
+
+numbers:
+    position :int 0
+    nexts :int 0
+    bodies :int 0
+    depthleft :int 1
+    return: int
+    next:
+        throws: Stop
+        \nexts += 1
+        if: \position >= 3
+            throw: Stop()
+        \position += 1
+        return: \position
+    deep:
+        return: int
+        total :int 0
+        if: \depthleft > 0
+            \depthleft -= 1
+            total := numbers\deep()
+        \position := 0
+        cycles\iterate: item :int numbers\next()
+            item *= 2
+            total += item
+            \bodies += 1
+        return: total
+
+IterRecursiveHeader:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :int numbers\deep()
+        if: got != 24
+            Platform\text_code\line("recursive result, expected 24" (cast: (int) (got)))
+            differs := 1
+        if: numbers\position != 3
+            Platform\text_code\line("recursive final position, expected 3" (cast: (int) (numbers\position)))
+            differs := 1
+        if: numbers\nexts != 8
+            Platform\text_code\line("recursive next calls, expected 8" (cast: (int) (numbers\nexts)))
+            differs := 1
+        if: numbers\bodies != 6
+            Platform\text_code\line("recursive body runs, expected 6" (cast: (int) (numbers\bodies)))
+            differs := 1
+        return: differs

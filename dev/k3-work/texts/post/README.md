@@ -190,14 +190,16 @@ that declares only these two gets no others. Once for a wait; the wait stays, an
 An expired wait that never gets a reply stays until its Thread ends. 15.11.2: «Expiry alone neither cancels work, deletes routes, suppresses a late answer, nor releases a live arena. Subsequent action is user policy», and «Delivery-state inspection uses the mail API»: the program must be able to see its waits and to drop one, by an act of the
 mail API that no book names yet. After the values of a throw, an Array as a result, and `post:` in the interpreter (opus).
 
-## `post:` in the interpreter: how it is to be written (24 December; nothing written yet)
+## `post:` in the interpreter (24 December): the case post_interpreted
 
-A method that a letter calls is run by the interpreter, so a Thread that was made cannot ask another one yet: `state_slot_to_int statement` (interpreter.lm2) knows no `post`. The translator's text only calls methods of Exchange; the interpreter calls the same ones, with values in place of written lines, and no second mail comes of it:
-`post_wait begun`; each answer by `post_names_actuals formed`, `ask_text name`, the actuals, `wait_ask answer`; `undelivered:` and `unanswered:` by `post_lmx formed` with `wait_lost_ask undelivered`, `wait_late_ask unanswered`; `catch:` by `wait_lmx caught`; `timeout` by `wait_milliseconds limited`; the ask by `post_to_names_actuals formed`, its names and
-actuals, `post_ask_wait sent`. An actual is computed as that of an ordinary call is, then goes by its TYPE: a number `ask_type_place given`, a text as written `ask_text_count given`, an Array, a Structure or a Thread `ask_lmx given`, a name `ask_label named`.
-The parts of a post are told apart in walk.lm2 (`state_slot_indent_text_to_int_post posted`): that reading is to be ONE for both, not a copy.
-In a file of its own, `interpreter_post.lm2`, with one line in `statement`: interpreter.lm2 is in mac-sonnet's hands. The refusals are the translator's: a pointer that is no Thread 11, several asks with answers 15.
-Cases wanted: a Thread that asks its maker, a Thread that asks a Thread it made, and an answer that comes to a method of the made Thread.
+A method that a letter calls is run by the interpreter, so a Thread that was made asks another one there. `state_slot_to_int statement` gives the word `post` to interpreter_post.lm2, a file of its own, which calls the methods of Exchange that the translator's lines call, with values in place of written lines: one mail. The parts of a post are read
+by ONE method for both, walk.lm2 `arena_holder_parts_wanted_to_int read`. All six parts are taken.
+- A NUMBER AS WRITTEN has no TYPE until a place gives it one, and a letter has no place: the TYPE of its digits, as in C (`travelled`, Static `holding`).
+- AN ANSWER begins with the root of the Thread's graph: in a made Thread that root is the Structure the Thread was made of, so its own name is no step (`AskerWorker\take\accept` in the Thread of `AskerWorker`).
+- A name goes with its length: the storage of a name has no NUL behind it.
+- A post that is left in the middle, by a refusal or a failure in an actual, leaves no wait behind. (In the translated post it does, if a `catch:` of the method takes the failure: to be looked at.)
+Not yet: several asks with answers; a Thread made inside the interpreter; a post in a value that the translator computes is refused.
+`apply_interpreted.py FOLDER [files]` lays the changes; interpreter.lm2 is mac-sonnet's, its one statement comes by the script.
 
 ## The order
 

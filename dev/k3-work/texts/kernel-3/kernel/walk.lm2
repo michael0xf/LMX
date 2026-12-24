@@ -15270,6 +15270,44 @@ immutable:
                 Memory\address\free(own\names)
                 return: outcome
         ---
+        # the parts of a `post:`, read in one place for the translator and for the interpreter (interpreter_post.lm2)
+        arena_holder_parts_wanted_to_int:
+            arena :@KernelArena
+            holder :@KernelLmx
+            parts :@PostParts
+            wanted :@@KernelLmx
+            return: int
+            # 1 where a part is not one of the book's or is written twice: its name in wanted
+            read:
+                cells :@@ (cast: (@@) holder\storage)
+                at :size_t 0U
+                while: at < length(holder)
+                    name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    field :int Printer\arena_place\field(arena cells + at)
+                    if: field != Printer\field\comment && field != Printer\field\skip
+                        place :@@KernelLmx 0
+                        if: field = Printer\field\frame
+                            if: Walk\lmx_text_to_int\among(name "ask") != 0
+                                place := @(parts\asks)
+                            if: Walk\lmx_text_to_int\among(name "answer") != 0
+                                place := @(parts\answers)
+                            if: Walk\lmx_text_to_int\among(name "undelivered") != 0
+                                place := @(parts\losses)
+                            if: Walk\lmx_text_to_int\among(name "catch") != 0
+                                place := @(parts\catches)
+                            if: Walk\lmx_text_to_int\among(name "unanswered") != 0
+                                place := @(parts\lates)
+                            if: Walk\lmx_text_to_int\among(name "timeout") != 0
+                                place := @(parts\limits)
+                        wanted@ := name
+                        if: place = 0
+                            return: 1
+                        if: place@ != 0
+                            return: 1
+                        place@ := (cast: (@KernelLmx) cells[at])
+                    at := at + 1U
+                return: 0
+        ---
         # A CALL TO ANOTHER THREAD, `post:` with `ask` and `answer` (html LMX_semantics 15.11; kernel/exchange.lm2, which its lines call). Everything is looked at, and every actual computed, before the letter is laid
         # among those that leave at the end of the turn
         state_slot_indent_text_to_int_post:
@@ -15281,41 +15319,15 @@ immutable:
             posted:
                 arena :@KernelArena state\arena
                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
-                parts :@@ (cast: (@@) holder\storage)
-                asks :@KernelLmx 0
-                answers :@KernelLmx 0
-                losses :@KernelLmx 0
-                catches :@KernelLmx 0
-                lates :@KernelLmx 0
-                limits :@KernelLmx 0
-                at :size_t 0U
-                while: at < length(holder)
-                    part_name :@KernelLmx Names\arena_slot\lookup(arena parts + at)
-                    part_field :int Printer\arena_place\field(arena parts + at)
-                    if: part_field = Printer\field\frame && Walk\lmx_text_to_int\among(part_name "ask") != 0 && asks = 0
-                        asks := (cast: (@KernelLmx) parts[at])
-                    else:
-                        if: part_field = Printer\field\frame && Walk\lmx_text_to_int\among(part_name "answer") != 0 && answers = 0
-                            answers := (cast: (@KernelLmx) parts[at])
-                        else:
-                            if: part_field = Printer\field\frame && Walk\lmx_text_to_int\among(part_name "undelivered") != 0 && losses = 0
-                                losses := (cast: (@KernelLmx) parts[at])
-                            else:
-                                if: part_field = Printer\field\frame && Walk\lmx_text_to_int\among(part_name "catch") != 0 && catches = 0
-                                    catches := (cast: (@KernelLmx) parts[at])
-                                    at := at + 1U
-                                    continue
-                                if: part_field = Printer\field\frame && Walk\lmx_text_to_int\among(part_name "unanswered") != 0 && lates = 0
-                                    lates := (cast: (@KernelLmx) parts[at])
-                                    at := at + 1U
-                                    continue
-                                if: part_field = Printer\field\frame && Walk\lmx_text_to_int\among(part_name "timeout") != 0 && limits = 0
-                                    limits := (cast: (@KernelLmx) parts[at])
-                                else:
-                                    if: part_field != Printer\field\comment && part_field != Printer\field\skip
-                                        state\wanted := part_name
-                                        return: Walk\state_form_to_int\note(state "post (a part of it that the book does not name, or one written twice)")
-                    at := at + 1U
+                told :c.PostParts sys.c\zero(c.PostParts)
+                if: Walk\arena_holder_parts_wanted_to_int\read(arena holder @told @(state\wanted)) != 0
+                    return: Walk\state_form_to_int\note(state "post (a part of it that the book does not name, or one written twice)")
+                asks :@KernelLmx told\asks
+                answers :@KernelLmx told\answers
+                losses :@KernelLmx told\losses
+                catches :@KernelLmx told\catches
+                lates :@KernelLmx told\lates
+                limits :@KernelLmx told\limits
                 if: asks = 0 || length(asks) = 0U
                     return: Walk\state_rule_to_int\refuse(state "post: asks nothing: it has no `ask:` with a call")
                 waits :int (cast: (int) ((answers != 0 && length(answers) != 0U) || (losses != 0 && length(losses) != 0U) || (catches != 0 && length(catches) != 0U) || (lates != 0 && length(lates) != 0U)))

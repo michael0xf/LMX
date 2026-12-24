@@ -226,6 +226,10 @@ immutable:
             to :@KernelLmx
             donor :@KernelArena
         # an `ask` that is being formed: its letter's arena, the recipient, the names and the actuals laid so far; `failed` once memory was short, and then it is not sent
+        # the parts of a `post:` as they stand in the graph of the program, 0 for one that is not written
+        PostParts:
+            asks :@KernelLmx, answers :@KernelLmx
+            losses :@KernelLmx, catches :@KernelLmx, lates :@KernelLmx, limits :@KernelLmx
         ExchangeAsk:
             donor :@KernelArena
             to :@KernelLmx

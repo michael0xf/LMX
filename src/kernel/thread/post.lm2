@@ -46,6 +46,7 @@ immutable:
                 fields\inbox_count := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
                 fields\outbox_count := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
                 fields\staged_count := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
+                fields\bell := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
                 if: RuntimeRecords\item\complete(box) = 0 || arena_box_to_int\open(arena box) != status\ok
                     return: 0
                 return: box
@@ -75,6 +76,8 @@ immutable:
                     return: status\full
                 (fields\inbox_arena)@ := private_arena,
                 (fields\inbox)@ := inbox
+                # the bell is made with the box, before any letter can come, and closed with it, after the last; without one a waiter only sleeps
+                (fields\bell)@ := Platform\bell_made\open()
                 return: status\ok
             closable:
                 fields :@PostFields box_to_ref_PostFields\fields(box)
@@ -136,6 +139,9 @@ immutable:
                 (fields\inbox_count)@ := 0U,
                 (fields\outbox_count)@ := 0U,
                 (fields\staged_count)@ := 0U
+                if: (fields\bell)@ != 0
+                    Platform\bell\close((fields\bell)@)
+                    (fields\bell)@ := 0
                 box_to_int\leave(box)
                 return: status\ok
             close:
@@ -171,6 +177,12 @@ immutable:
         box_to_int:
             box :@KernelLmx
             return: int
+            # the bell of the box rung; the caller holds the box (enter), so it is not shut meanwhile
+            ring:
+                fields :@PostFields box_to_ref_PostFields\fields(box)
+                if: fields != 0 && (fields\bell)@ != 0
+                    Platform\bell\ring((fields\bell)@)
+                return: 0
             enter:
                 fields :@PostFields box_to_ref_PostFields\fields(box)
                 if: fields = 0
@@ -338,6 +350,9 @@ immutable:
                     (slot\source_arena)@ := 0
                 (fields\inbox_tail)@ := (at + 1U) % length(inbox),
                 (fields\inbox_count)@ := (fields\inbox_count)@ + 1U
+                # the change first, then the ring, both under the box's monitor, so the box is not shut between them
+                if: (fields\bell)@ != 0
+                    Platform\bell\ring((fields\bell)@)
                 box_to_int\leave(box)
                 return: status\ok
             ---
@@ -494,6 +509,20 @@ immutable:
                 if: fields = 0
                     return: 0U
                 return: (fields\staged_count)@
+            ---
+        box_milliseconds_to_int:
+            box :@KernelLmx
+            milliseconds :uint
+            return: int
+            # the Thread that owns box waits for a letter, no longer than milliseconds: it sleeps until one is accepted or the time comes, and reads the box again
+            # either way. Without a bell it sleeps the time, as before
+            await:
+                fields :@PostFields box_to_ref_PostFields\fields(box)
+                if: fields != 0 && (fields\bell)@ != 0
+                    if: Platform\bell_waiter\wait((fields\bell)@ milliseconds) >= 0
+                        return: 0
+                Platform\ms\milliseconds(milliseconds)
+                return: 0
             ---
         arena_box_parent:
             arena :@KernelArena

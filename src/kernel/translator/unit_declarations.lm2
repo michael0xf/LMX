@@ -77,6 +77,17 @@ immutable:
                         if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena fields + field) "foreign") != 0
                             foreign := 1
                         field := field + 1U
+                    # a selected Structure: a record is written once, a foreign one in any case, another only where the unit spells its name
+                    if: arena\spelled_names != 0
+                        called :@KernelLmx WalkText\arena_structure_to_lmx\named(arena record)
+                        if: called = 0
+                            return: 2
+                        if: foreign != 0 && WalkText\arena_bytes_length_to_int\note(arena (cast: (@char) called\storage) length(called)) != 0
+                            return: 1
+                        where :int WalkText\arena_bytes_length_to_int\place(arena (cast: (@char) called\storage) length(called))
+                        if: where < 0 || arena\spelled_names[(cast: (size_t) where) * 2U + 1U] != 0
+                            continue
+                        arena\spelled_names[(cast: (size_t) where) * 2U + 1U] := (cast: (@) called)
                     if: foreign != 0
                         # a foreign scalar states its size and sign, and the C compiler checks them in every product: its header is included, and the form `scalar:` is printed by the unit writer
                         if: UnitDeclarations\arena_record_out_to_int\scalar(arena record out) != 0
@@ -107,6 +118,8 @@ immutable:
                             if: written = 0
                                 written := WalkText\arena_slot_to_lmx\item(arena (cast: (@@) shape\storage) + 1U)
                             if: written = 0
+                                return: 1
+                            if: WalkText\arena_bytes_length_to_int\note(arena (cast: (@char) written\storage) length(written)) != 0
                                 return: 1
                             stop :size_t length(written)
                             bytes :@char (cast: (@char) written\storage)
@@ -292,24 +305,34 @@ immutable:
             # places) as it was written; a registry of prototypes (the C doors, kernel/atomic_doors.lm2) as it was written too, for the head of the unit prints
             # them by its own route; a Structure so named that holds methods is a group and no registry. 0 written, 1 where memory is short, 2 where a field has no spelling
             registries:
-                item :size_t 0U
-                while: item < count
-                    here :@@ (cast: (@@) groups[item])
-                    item := item + 1U
-                    if: Records\value\type_of((cast: (@byte) here@)) != Types\arena_to_ref_lmx\structure(arena)
-                        continue
-                    name :@KernelLmx Names\arena_slot\lookup(arena here)
-                    if: ((Printer\arena_name_word\equals(arena name "layout") != 0 || Printer\arena_name_word\equals(arena name "tls") != 0) && UnitDeclarations\arena_holder_to_int\holds_methods(arena (cast: (@KernelLmx) here@)) = 0) || (Printer\arena_name_word\equals(arena name "prototype") != 0 && UnitDeclarations\arena_holder_to_int\holds_prototypes(arena (cast: (@KernelLmx) here@)) != 0)
-                        if: Printer\arena_name_word\equals(arena name "layout") != 0
-                            written :int UnitDeclarations\arena_holder_out_to_int\records(arena (cast: (@KernelLmx) here@) out)
-                            if: written != 0
-                                return: written
-                        if: Printer\arena_name_word\equals(arena name "tls") != 0 || Printer\arena_name_word\equals(arena name "prototype") != 0
-                            spelled :@KernelLmx WalkText\arena_slot_to_lmx\item(arena here)
-                            if: spelled = 0 || LowerOut\text_lmx_to_int\add(out spelled) != 0
-                                return: 1
-                            if: out\bytes[out\used - 1U] != '\n' && LowerOut\text_char_to_int\put(out '\n') != 0
-                                return: 1
+                # a selected Structure: the records are written in rounds, for writing one notes the records its fields name
+                round :int 0
+                again :int 1
+                while: again != 0
+                    noted :size_t arena\spelled_count
+                    item :size_t 0U
+                    while: item < count
+                        here :@@ (cast: (@@) groups[item])
+                        item := item + 1U
+                        if: Records\value\type_of((cast: (@byte) here@)) != Types\arena_to_ref_lmx\structure(arena)
+                            continue
+                        name :@KernelLmx Names\arena_slot\lookup(arena here)
+                        if: ((Printer\arena_name_word\equals(arena name "layout") != 0 || Printer\arena_name_word\equals(arena name "tls") != 0) && UnitDeclarations\arena_holder_to_int\holds_methods(arena (cast: (@KernelLmx) here@)) = 0) || (Printer\arena_name_word\equals(arena name "prototype") != 0 && UnitDeclarations\arena_holder_to_int\holds_prototypes(arena (cast: (@KernelLmx) here@)) != 0)
+                            if: Printer\arena_name_word\equals(arena name "layout") != 0
+                                written :int UnitDeclarations\arena_holder_out_to_int\records(arena (cast: (@KernelLmx) here@) out)
+                                if: written != 0
+                                    return: written
+                                # a module whose records the declarations write is in the product too: its own include: lines with them
+                                if: UnitDeclarations\arena_holder_out_to_int\lines(arena (cast: (@KernelLmx) here@) out) != 0
+                                    return: 1
+                            if: round = 0 && (Printer\arena_name_word\equals(arena name "tls") != 0 || Printer\arena_name_word\equals(arena name "prototype") != 0)
+                                spelled :@KernelLmx WalkText\arena_slot_to_lmx\item(arena here)
+                                if: spelled = 0 || LowerOut\text_lmx_to_int\add(out spelled) != 0
+                                    return: 1
+                                if: out\bytes[out\used - 1U] != '\n' && LowerOut\text_char_to_int\put(out '\n') != 0
+                                    return: 1
+                    again := (cast: (int) (arena\spelled_names != 0 && arena\spelled_count != noted))
+                    round := round + 1
                 return: 0
         ---
         # whether a Structure holds methods: one of its cells is a method (arena_slot_to_int is_method). The rule the walk reads a group by:

@@ -57,7 +57,11 @@ immutable:
                     # a root that is stopped waits no more (its `running` is 0): the program ends
                     if: Thread\item_to_int\running(thread) = 0
                         return: 0
-                    Platform\ms\milliseconds(1U)
+                    # the give-back rings the bell of the box (kernel/schedule.lm2 returned)
+                    mine :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
+                    if: mine = 0
+                        return: 0
+                    Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (mine\mail)@) 1U)
                 return: 1
         ---
         # AFTER A TURN THAT `sys.endturn()` ENDED (THREAD-OF-A-PROGRAM, slice 2; fable_pc, 23 December): 1 where the root gets its next turn, at the entry (book
@@ -69,10 +73,25 @@ immutable:
                 if: Stub\another\turn(thread) != 0
                     return: 1
                 fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(thread)
-                if: fields = 0 || Memory\flag\load(fields\success) != 0 || Thread\item_to_int\running(thread) = 0
+                if: fields = 0
                     return: 0
-                # «на endturn он засыпает но не на долго» (the author, 17 December: LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md): look and sleep shortly
-                Platform\ms\milliseconds(1U)
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+                turned :@Exchange\Turned 0
+                if: arena != 0
+                    turned := (cast: (@Exchange\Turned) arena\exchange)
+                # the letters of the turn that is over leave, whatever comes next
+                if: turned != 0
+                    turned(thread, 1)
+                if: Memory\flag\load(fields\success) != 0 || Thread\item_to_int\running(thread) = 0
+                    return: 0
+                # one letter of the box, one turn, then the CODE at its entry, so that neither starves the other
+                if: turned != 0
+                    if: turned(thread, 0) != 0
+                        if: Memory\flag\load(fields\success) != 0 || Thread\item_to_int\running(thread) = 0
+                            return: 0
+                        return: 1
+                # «на endturn он засыпает но не на долго» (the author, 17 December: LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md): look and sleep shortly; a letter that comes wakes it (the bell of the box)
+                Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (fields\mail)@) 1U)
                 return: 1
         ---
         finish:
@@ -84,8 +103,13 @@ immutable:
                 # here and nowhere before
                 # the Thread is not the current one from here: its arena is released below, and no current Thread may be read whose
                 # arena is gone
-                Thread\item_to_int\leave(thread)
                 arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+                # a root that returns has ended its last turn well: what it laid leaves before the program ends
+                if: arena != 0
+                    if: arena\exchange != 0
+                        turned :@Exchange\Turned (cast: (@Exchange\Turned) arena\exchange)
+                        turned(thread, 2)
+                Thread\item_to_int\leave(thread)
                 if: arena = 0
                     return: result
                 canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)

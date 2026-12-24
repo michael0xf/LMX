@@ -43,11 +43,11 @@ RefusedRowsG:
     return: int
     run:
         bad :int 0
-        if: RefusedRowsG\first\ask("# the same count in other written axes is not said yet\nArrayOtherAxes:\n    import: @layout\n    return: int\n    run:\n        a :[2][3]int\n        b :[3][2]int\n        a := b\n        return: 0\nArrayOtherAxes\\run()\n", 11, "the Array does not take that shape: its written extents and the source's differ 0") != 1
+        if: RefusedRowsG\first\ask("# the same count in other written axes is not said yet\nArrayOtherAxes:\n    import: @layout\n    return: int\n    run:\n        a :[2][3]int\n        b :[3][2]int\n        a := b\n        return: 0\nArrayOtherAxes\\run()\n", 11, "the Array does not take that shape: its written extents and the source's differ a") != 1
             if: bad = 0
                 Platform\text_code\line("the first row that differs: array_other_axes", 0)
             bad := bad + 1
-        if: RefusedRowsG\first\ask("# groups of two against a written three\nArrayShapeContradicts:\n    import: @layout\n    return: int\n    run:\n        a :[][3]int\n        b :[3][2]int\n        a := b\n        return: 0\nArrayShapeContradicts\\run()\n", 11, "the Array does not take that shape: its written extents and the source's differ 0") != 1
+        if: RefusedRowsG\first\ask("# groups of two against a written three\nArrayShapeContradicts:\n    import: @layout\n    return: int\n    run:\n        a :[][3]int\n        b :[3][2]int\n        a := b\n        return: 0\nArrayShapeContradicts\\run()\n", 11, "the Array does not take that shape: its written extents and the source's differ a") != 1
             if: bad = 0
                 Platform\text_code\line("the first row that differs: array_shape_contradicts", 0)
             bad := bad + 1

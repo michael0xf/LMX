@@ -21,6 +21,14 @@ TranslateAsked:
             answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
             if: length(answer\errors) != rows || (rows = 0U && answer\l1 = 0) || (rows != 0U && answer\l1 != 0)
                 return: 0
+            # the declarations of a lawful source are narrowed to what it names: the record of a parsed document is none of this unit's
+            if: rows = 0U
+                lowered :@char (cast: (@char) answer\l1\storage)
+                seek :size_t 0U
+                while: seek + 18U <= length(answer\l1)
+                    if: Memory\left_right_count\compare(lowered + seek "struct: P0Document" 18U) = 0
+                        return: 0
+                    seek := seek + 1U
             if: rows != 0U
                 slots :@@ (cast: (@@) answer\errors\storage)
                 first :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[0])\storage)

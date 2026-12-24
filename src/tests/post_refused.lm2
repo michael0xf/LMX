@@ -1,0 +1,25 @@
+# AN `answer:` THAT LEADS TO NO METHOD IS REFUSED BEFORE ANYTHING LEAVES (html/LMX_semantics 15.11.1: «Before sending, arguments, signatures, result routes to answer and declared exits are checked»): `RefusedShown\take\nobody` is not
+# there. The translator says it, exit 11
+RefusedCounter:
+    add:
+        by :int
+        return: int
+        to:
+            return: by
+RefusedShown:
+    take:
+        value :int
+        accept:
+            return
+PostRefused:
+    import: @layout
+    return: int
+    run:
+        worker :@KernelLmx sys.thread(@RefusedCounter)
+        post:
+            ask:
+                worker\add\to(6)
+            answer:
+                RefusedShown\take\nobody
+        return: 0
+end: PostRefused

@@ -1,0 +1,50 @@
+# A PROGRAM WITH A SECOND THREAD OF ITS OWN, by the language alone (html/LMX_semantics 15.5, 15.11, 17.7; the author, 23 December: `worker :@Thread sys.thread(@Counter)`): the program makes a Thread of TwoCounter, asks it
+# twice and takes the answers in its next turns. `\count` of the Thread lives over its two turns, for each letter is a turn of its own; the TwoCounter of the program is not touched, for the Thread has a copy.
+# Exit 0: both answers have come, the last is 12, and the count here is still 0; else the number of the check
+TwoCounter:
+    count :int 0
+    add:
+        by :int
+        return: int
+        to:
+            \count := \count + by
+            return: \count
+TwoShown:
+    last :int 0
+    calls :int 0
+    take:
+        value :int
+        accept:
+            TwoShown\last := value
+            TwoShown\calls := TwoShown\calls + 1
+TwoThreads:
+    import: @layout
+    turns :int 0
+    return: int
+    # one turn of the program: the first makes the Thread and asks it twice, the next ones look whether both answers have come
+    turn:
+        TwoThreads\turns := TwoThreads\turns + 1
+        if: TwoThreads\turns > 100000
+            return: 9
+        if: TwoThreads\turns = 1
+            worker :@KernelLmx sys.thread(@TwoCounter)
+            if: worker = 0
+                return: 1
+            post:
+                ask:
+                    worker\add\to(6)
+                answer:
+                    TwoShown\take\accept
+            post:
+                ask:
+                    worker\add\to(6)
+                answer:
+                    TwoShown\take\accept
+        if: TwoShown\calls < 2
+            sys.endturn()
+        if: TwoShown\last != 12
+            return: 3
+        if: TwoCounter\count != 0
+            return: 4
+        return: 0
+end: TwoThreads

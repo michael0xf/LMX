@@ -1,0 +1,13 @@
+# `throws: copy(@`op`\throws)` of an operator (book :1690, :2648; fable_pc, 23 December): the machine's own operators declare no failure, so the list is empty
+# and the method is as written; the caller catches and declares nothing
+ThrowsCopyOperator:
+    return: int
+    run:
+        throws: copy(@`[*]`\throws) copy(@`*`\throws) copy(@`:=`\throws)
+        a :int 3
+        return: a * 7
+ThrowsCopyCheck:
+    import: @layout
+    return: int
+    run:
+        return: ThrowsCopyOperator\run()

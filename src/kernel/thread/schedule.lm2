@@ -66,7 +66,21 @@ immutable:
                 fields :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(item)
                 if: fields = 0
                     return: 1
+                # the lender waits on the bell of its box, and the turn comes back by a cell, not by a letter: the bell is rung here too. The box is held across the
+                # two, so that the lender, which may run and end the moment the cell is 0, does not shut it under the ring
+                lender :@KernelLmx (cast: (@KernelLmx) (fields\owner)@)
+                box :@KernelLmx 0
+                if: lender != 0
+                    mine :@ThreadFields Thread\item_to_ref_ThreadFields\fields(lender)
+                    if: mine != 0
+                        box := (cast: (@KernelLmx) (mine\mail)@)
+                held :int 0
+                if: box != 0
+                    held := Post\box_to_int\enter(box) = Post\status\ok
                 Memory\cell_value\release(fields\runner 0)
+                if: held != 0
+                    Post\box_to_int\ring(box)
+                    Post\box_to_int\leave(box)
                 return: 0
         ---
         item_now:

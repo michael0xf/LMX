@@ -1,0 +1,25 @@
+# one place an activation: an address of it, a write through it and a nearer local change no cell of the root
+k :int 5
+RootOnce:
+    import: @layout
+    return: int
+    run:
+        if: RootOnce\pointed() != 9
+            return: 1
+        if: RootOnce\seen() != 5
+            return: 2
+        if: RootOnce\nearer() != 7
+            return: 3
+        if: RootOnce\seen() != 5
+            return: 4
+        return: 0
+    pointed:
+        p :@int @k
+        p@ := 9
+        return: k
+    nearer:
+        k :int 1
+        k := 7
+        return: k
+    seen:
+        return: k

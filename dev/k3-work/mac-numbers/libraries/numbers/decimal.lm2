@@ -90,6 +90,65 @@ Decimal:
             made :decimal
             c.decQuadFromInt32((cast: (@c.decQuad) @made) value)
             return: made
+    # `x op= y` of a decimal place: the walk writes the call with the place's address, so an index or a path is computed once; the answer is the new value
+    place_right_to_decimal:
+        value :@decimal
+        right :decimal
+        return: decimal
+        add:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            c.decQuadAdd((cast: (@c.decQuad) value) (cast: (@c.decQuad) value) (cast: (@c.decQuad) @right) @set)
+            return: value@
+        subtract:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            c.decQuadSubtract((cast: (@c.decQuad) value) (cast: (@c.decQuad) value) (cast: (@c.decQuad) @right) @set)
+            return: value@
+        multiply:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            c.decQuadMultiply((cast: (@c.decQuad) value) (cast: (@c.decQuad) value) (cast: (@c.decQuad) @right) @set)
+            return: value@
+        divide:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            c.decQuadDivide((cast: (@c.decQuad) value) (cast: (@c.decQuad) value) (cast: (@c.decQuad) @right) @set)
+            return: value@
+    # `++` and `--` of a decimal place: before the place the new value, after it the old one
+    place_to_decimal:
+        value :@decimal
+        return: decimal
+        increment:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            one :decimal
+            c.decQuadFromInt32((cast: (@c.decQuad) @one) 1)
+            c.decQuadAdd((cast: (@c.decQuad) value) (cast: (@c.decQuad) value) (cast: (@c.decQuad) @one) @set)
+            return: value@
+        decrement:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            one :decimal
+            c.decQuadFromInt32((cast: (@c.decQuad) @one) 1)
+            c.decQuadSubtract((cast: (@c.decQuad) value) (cast: (@c.decQuad) value) (cast: (@c.decQuad) @one) @set)
+            return: value@
+        take_increment:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            old :decimal value@
+            one :decimal
+            c.decQuadFromInt32((cast: (@c.decQuad) @one) 1)
+            c.decQuadAdd((cast: (@c.decQuad) value) (cast: (@c.decQuad) value) (cast: (@c.decQuad) @one) @set)
+            return: old
+        take_decrement:
+            set :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+            old :decimal value@
+            one :decimal
+            c.decQuadFromInt32((cast: (@c.decQuad) @one) 1)
+            c.decQuadSubtract((cast: (@c.decQuad) value) (cast: (@c.decQuad) value) (cast: (@c.decQuad) @one) @set)
+            return: old
     value_to_decimal:
         value :decimal
         return: decimal

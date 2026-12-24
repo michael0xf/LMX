@@ -6,3 +6,4 @@ power_check	../../libraries/numbers/tests/power_check.lm2	NumbersPowerCheck\run	
 operator_branches	../../libraries/numbers/tests/operator_branches.lm2	NumbersOperatorBranches\run	0	packages: numbers; the case branches of + and < by the TYPE, chosen by choose
 decimal_compare_signs	decimal_compare_signs.lm2	DecimalCompareSigns\run	0	packages: numbers; comparisons of two decimals and the signs of one by the library
 decimal_beside_int	decimal_beside_int.lm2	DecimalBesideInt\run	0	packages: numbers; a decimal beside an int: the int to decimal by the library, then the sign
+decimal_places	decimal_places.lm2	DecimalPlaces\run	0	packages: numbers; op=, ++ and -- of a decimal place, the place computed once

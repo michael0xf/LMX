@@ -289,6 +289,11 @@ immutable:
                 if: left = 0
                     answer\rule := "an operand that has no TYPE gives the operation none"
                     return: 1
+                # `++` and `--` of a decimal place are methods of the library too
+                if: kind = Operations\kinds\increment && Types\arena_type_to_int\decimal_cell(arena left) != 0
+                    answer\rule := "an increment is of what it increments"
+                    answer\result := left
+                    return: 0
                 # a minus of a decimal is the library's negate, a plus is the value itself (the walk writes them)
                 if: kind = Operations\kinds\arithmetic && Types\arena_type_to_int\decimal_cell(arena left) != 0
                     answer\rule := "a sign of one decimal is its value or a method of the library"

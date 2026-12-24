@@ -1,0 +1,117 @@
+include: "<stdio.h>"
+ImportLibrary:
+    scale:
+        int: value
+        return: int
+        twice:
+            return: value * 2
+end: ImportLibrary
+ImportClient:
+    import: @ImportLibrary
+    combine:
+        int: x y
+        return: int
+        run:
+            return: scale\twice(x) + ImportLibrary\scale\twice(y)
+end: ImportClient
+ImportCheck:
+    import: @layout
+    import: @RuntimeSljit
+    invalid:
+        slot :@Slot
+        root :@KernelLmx
+        label :@char
+        return: int
+        refused:
+            group :@KernelLmx SljitEmit\node_word\named(root label)
+            if: group = 0
+                return: 0
+            body :@KernelLmx SljitEmit\node_word\named(group "run")
+            return: body != 0 && RuntimeSljit\linked\compile(slot root group body) = 15
+    start:
+        return: int
+        run:
+            live :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            job :@KernelLmx SljitEmit\node_word\named(live "ImportClient")
+            if: job = 0
+                return: 200
+            group :@KernelLmx SljitEmit\node_word\named(job "combine")
+            body :@KernelLmx SljitEmit\node_word\named(group "run")
+            slot :@Slot @Slot
+            if: RuntimeSljit\linked\compile(slot live group body) != 0
+                return: 201
+            if: RuntimeSljit\boundary\publish(slot) != 1
+                return: 202
+            dependencies :@@ (cast: (@@) slot\dependencies)
+            if: dependencies = 0 || dependencies[0] != 0
+                return: 203
+            result :int 0
+            x :int 0
+            while: x < 9
+                y :int 0
+                while: y < 9
+                    if: RuntimeSljit\call\invoke(slot body x y @result) != 1 || result != ImportClient\combine\run(x y)
+                        return: 204
+                    read :int 0
+                    if: RuntimeCheck\interpret\compare(group body x y @read) = 0 || read != result
+                        return: 205
+                    y := y + 1
+                x := x + 1
+            if: RuntimeSljit\linked\compile(slot job group body) != 15
+                return: 206
+            if: RuntimeSljit\boundary\close(slot) != 1
+                return: 207
+            c.puts("81 imports: interpreter = AOT = SLJIT, one shared callee")
+            # All following declarations are read after the image was built.
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            source :@char "Offsets:\n    int: x\n    return: int\n    shift:\n        return: x + 10\nOther:\n    int: x\n    return: int\n    shift:\n        return: x + 99\nProvider:\n    import: @Offsets\n    wrap:\n        int: x\n        return: int\n        twice:\n            return: shift(x) * 2\nFacade:\n    import: @Provider\nUse:\n    import: @Offsets @Offsets\n    int: a b\n    return: int\n    run:\n        return: shift(a) + Offsets\\shift(b)\nClient:\n    import: @Other @Provider\n    int: a b\n    return: int\n    run:\n        return: wrap\\twice(a) + Facade\\wrap\\twice(b) + shift(0)\nStars:\n    import: Provider.*\n    int: a b\n    return: int\n    run:\n        return: wrap\\twice(a + b)\nAmbiguous:\n    import: @Offsets @Other\n    int: a b\n    return: int\n    run:\n        return: shift(a) + b\nDuplicate:\n    import: @Offsets\n    import: @Other\n    int: a b\n    return: int\n    run:\n        return: shift(a) + b\nShadow:\n    import: @Offsets\n    int: shift b\n    return: int\n    run:\n        return: shift(b)\nNested:\n    import: @Provider\n    int: a b\n    return: int\n    run:\n        return: twice(a + b)\nUnknown:\n    import: @Missing\n    int: a b\n    return: int\n    run:\n        return: shift(a + b)\nInBody:\n    import: @Other\n    int: a b\n    return: int\n    run:\n        import: @Offsets\n        return: shift(a + b)\nBadSource:\n    int: a b\n    return: int\n    run:\n        import: getLibrary()\n        return: a + b\nBadBody:\n    int: a b\n    return: int\n    run:\n        import: @Offsets @Other\n        return: shift(a + b)\n"
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            root :@KernelLmx sys.fromLmx(arena text)
+            if: root = 0
+                return: 208
+            group := SljitEmit\node_word\named(root "Use")
+            body := SljitEmit\node_word\named(group "run")
+            if: RuntimeSljit\linked\compile(slot root group body) != 0 || RuntimeSljit\boundary\publish(slot) != 1
+                return: 209
+            if: RuntimeSljit\call\invoke(slot body 7 3 @result) != 1 || result != 30
+                return: 210
+            dependencies := (cast: (@@) slot\dependencies)
+            if: dependencies = 0 || dependencies[0] != 0
+                return: 211
+            group := SljitEmit\node_word\named(root "Client")
+            next :@KernelLmx SljitEmit\node_word\named(group "run")
+            if: RuntimeSljit\linked\compile(slot root group next) != 0
+                return: 212
+            if: ImportCheck\invalid\refused(slot root "Ambiguous") = 0
+                return: 213
+            if: ImportCheck\invalid\refused(slot root "Duplicate") = 0
+                return: 214
+            if: ImportCheck\invalid\refused(slot root "Shadow") = 0
+                return: 215
+            if: ImportCheck\invalid\refused(slot root "Nested") = 0
+                return: 216
+            if: ImportCheck\invalid\refused(slot root "Unknown") = 0
+                return: 217
+            # Both the active method and its prepared replacement survive.
+            if: RuntimeSljit\call\invoke(slot body 1 2 @result) != 1 || result != 23
+                return: 218
+            if: RuntimeSljit\boundary\publish(slot) != 1 || RuntimeSljit\call\invoke(slot next 7 3 @result) != 1 || result != 159
+                return: 219
+            group := SljitEmit\node_word\named(root "Stars")
+            body := SljitEmit\node_word\named(group "run")
+            if: RuntimeSljit\linked\compile(slot root group body) != 0 || RuntimeSljit\boundary\publish(slot) != 1
+                return: 220
+            if: RuntimeSljit\call\invoke(slot body 7 3 @result) != 1 || result != 40
+                return: 221
+            group := SljitEmit\node_word\named(root "InBody")
+            body := SljitEmit\node_word\named(group "run")
+            if: RuntimeSljit\linked\compile(slot root group body) != 0 || RuntimeSljit\boundary\publish(slot) != 1
+                return: 233
+            if: RuntimeSljit\call\invoke(slot body 7 3 @result) != 1 || result != 20
+                return: 234
+            if: ImportCheck\invalid\refused(slot root "BadSource") = 0 || ImportCheck\invalid\refused(slot root "BadBody") = 0
+                return: 235
+            if: RuntimeSljit\boundary\close(slot) != 1
+                return: 222
+            c.puts("received imports: bare method, qualified path, lexical owner, wildcard, ambiguity and shadowing")
+            return: 0

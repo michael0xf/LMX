@@ -1,0 +1,165 @@
+include: "<stdio.h>"
+ValueCheck:
+    import: @layout
+    import: @RuntimeSljit
+    prepare:
+        owner :@Slot
+        root :@KernelLmx
+        name :@char
+        return: @KernelLmx
+        linked:
+            group :@KernelLmx SljitEmit\node_word\named(root name)
+            if: group = 0
+                return: 0
+            body :@KernelLmx SljitEmit\node_word\named(group "run")
+            if: body = 0
+                return: 0
+            fault :int RuntimeSljit\linked\compile(owner root group body)
+            if: fault != 0 || RuntimeSljit\boundary\publish(owner) = 0
+                c.printf("value method %s: compile %d\n" name fault)
+                return: 0
+            return: body
+        refused:
+            group :@KernelLmx SljitEmit\node_word\named(root name)
+            if: group = 0
+                return: 0
+            body :@KernelLmx SljitEmit\node_word\named(group "run")
+            if: body = 0 || RuntimeSljit\linked\compile(owner root group body) != 15
+                return: 0
+            return: body
+    ---
+    start:
+        return: int
+        run:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            integer :@KernelLmx Literal\arena_spelled\system(arena "int")
+            # This graph is received at runtime. It has no translated copy.
+            source :@char "Point:\n    x :int 3\n    inner:\n        y :int 9\nMove:\n    p :Point\n    return: int\n    run:\n        p\\x += 4\n        p\\inner\\y += p\\x\n        return: p\\inner\\y\nForward:\n    Point: p\n    return: int\n    run:\n        result :int Move\\run(p)\n        return: result + p\\x + p\\inner\\y\nTwin:\n    x :int 5\n    inner:\n        y :int 13\nWrong:\n    x :int 5\n    inner:\n        y :long 13\nOther:\n    x :int 5\n    inner:\n        z :int 13\nFirst:\n    p :Point\n    return: int\n    run:\n        return: p\\x\nBoth:\n    Point: p q\n    return: int\n    run:\n        p\\x += 7\n        p\\inner\\y += 6\n        return: p\\x + q\\x + q\\inner\\y\nBump:\n    p :@Point\n    return: int\n    run:\n        p\\x += 1\n        return: p\\x\nPair:\n    p :Point\n    y :int\n    return: int\n    run:\n        return: 10 * p\\x + y\nOrder:\n    p :Point\n    return: int\n    run:\n        result :int Pair\\run(p Bump\\run(@p))\n        return: result * 10 + p\\x\nThrough:\n    p :@Point\n    return: int\n    run:\n        return: Move\\run(p@)\nNamed:\n    return: int\n    run:\n        return: Move\\run(Point)\nMismatched:\n    p :Twin\n    return: int\n    run:\n        return: Move\\run(p)\nNoDecay:\n    p :Point\n    return: int\n    run:\n        return: Bump\\run(p)\nNoCoerce:\n    p :@Point\n    return: int\n    run:\n        return: Move\\run(p)\nNoScalar:\n    p :Point\n    return: int\n    run:\n        return: p + 1\nNoStore:\n    p :Point\n    return: int\n    run:\n        p := 5\n        return: p\\x\nNoIndex:\n    p :@Point\n    return: int\n    run:\n        p[1] := 0\n        return: p\\x\nHolder:\n    ptr :int 0\nFollow:\n    p :Holder\n    return: int\n    run:\n        link :@int p\\ptr\n        link@ += 1\n        p\\ptr := 0\n        return: link@\nReplace:\n    Point: p q\n    return: int\n    run:\n        ptr :@int @(p\\inner\\y)\n        p := q\n        ptr@ += 1\n        return: p\\x + p\\inner\\y + q\\inner\\y\nReset:\n    p :Point\n    return: int\n    run:\n        p := Point\n        return: p\\x + p\\inner\\y\n"
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            root :@KernelLmx sys.fromLmx(arena text)
+            if: root = 0
+                return: 1
+            owner :@Slot @Slot
+            model :@KernelLmx SljitEmit\node_word\named(root "Point")
+            if: model = 0
+                return: 2
+            formal :@KernelLmx SljitStructures\template\descriptor(arena model)
+            if: formal = 0 || SljitEmit\kind\held(formal) != 6
+                return: 3
+            body :@KernelLmx ValueCheck\prepare\linked(owner root "Move")
+            if: body = 0
+                return: 4
+            actual :@KernelLmx model
+            inner :@KernelLmx SljitEmit\node_word\named(model "inner")
+            if: inner = 0
+                return: 5
+            x :@int (cast: (@int) ((cast: (@@) model\storage))[0])
+            y :@int (cast: (@int) ((cast: (@@) inner\storage))[0])
+            types :[2]@
+            places :[2]@
+            types[0] := formal
+            places[0] := @actual
+            out :int 101
+            status :int RuntimeSljit\frame\invoke(owner body 1 @types[0] @places[0] integer @out 20)
+            if: status != 1 || out != 16 || x@ != 3 || y@ != 9 || actual != model || places[0] != (cast: (@) @actual)
+                c.printf("value status %d, got %d, source %d %d\n" status out x@ y@)
+                return: 6
+            # A second snapshot on the next edge must not update this frame.
+            body := ValueCheck\prepare\linked(owner root "Forward")
+            if: body = 0
+                return: 7
+            status := RuntimeSljit\frame\invoke(owner body 1 @types[0] @places[0] integer @out 20)
+            if: status != 1 || out != 28 || x@ != 3 || y@ != 9
+                c.printf("value forward status %d, got %d\n" status out)
+                return: 8
+            body := ValueCheck\prepare\linked(owner root "First")
+            if: body = 0
+                return: 9
+            # Identical data shape can be admitted under formal. A second
+            # descriptor, even for the same shape, is still a signature miss.
+            actual := SljitEmit\node_word\named(root "Twin")
+            if: actual = 0 || RuntimeSljit\frame\invoke(owner body 1 @types[0] @places[0] integer @out 20) != 1 || out != 5
+                return: 10
+            types[0] := SljitStructures\template\descriptor(arena actual)
+            if: RuntimeSljit\frame\invoke(owner body 1 @types[0] @places[0] integer @out 20) != 0 || out != 5
+                return: 11
+            types[0] := formal
+            actual := 0
+            if: RuntimeSljit\frame\invoke(owner body 1 @types[0] @places[0] integer @out 20) != -9 || out != 5
+                return: 12
+            # First only reads x. The mismatches are in the unused child.
+            actual := SljitEmit\node_word\named(root "Wrong")
+            if: actual = 0 || RuntimeSljit\frame\invoke(owner body 1 @types[0] @places[0] integer @out 20) != -9 || out != 5
+                return: 13
+            actual := SljitEmit\node_word\named(root "Other")
+            if: actual = 0 || RuntimeSljit\frame\invoke(owner body 1 @types[0] @places[0] integer @out 20) != -9 || out != 5
+                return: 14
+            # Both arguments come from one actual. Only one copy changes.
+            actual := model
+            body := ValueCheck\prepare\linked(owner root "Both")
+            types[1] := formal
+            places[1] := @actual
+            if: body = 0 || RuntimeSljit\frame\invoke(owner body 2 @types[0] @places[0] integer @out 20) != 1 || out != 22 || x@ != 3 || y@ != 9
+                return: 15
+            # An assignment updates existing places. A pointer obtained
+            # before assignment still addresses the private nested field.
+            body := ValueCheck\prepare\linked(owner root "Replace")
+            twin :@KernelLmx SljitEmit\node_word\named(root "Twin")
+            places[1] := @twin
+            if: body = 0 || RuntimeSljit\frame\invoke(owner body 2 @types[0] @places[0] integer @out 20) != 1 || out != 32 || x@ != 3 || y@ != 9
+                return: 26
+            # Look up a named source in the lexical scope of the body.
+            body := ValueCheck\prepare\linked(owner root "Reset")
+            actual := twin
+            if: body = 0 || RuntimeSljit\frame\invoke(owner body 1 @types[0] @places[0] integer @out 20) != 1 || out != 12
+                return: 29
+            actual := model
+            # Snapshot p before Bump changes p\x through @p.
+            body := ValueCheck\prepare\linked(owner root "Order")
+            if: body = 0 || RuntimeSljit\frame\invoke(owner body 1 @types[0] @places[0] integer @out 20) != 1 || out != 344 || x@ != 3 || y@ != 9
+                c.printf("structure argument order %d\n" out)
+                return: 16
+            body := ValueCheck\prepare\linked(owner root "Named")
+            if: body = 0 || RuntimeSljit\frame\invoke(owner body 0 0 0 integer @out 20) != 1 || out != 16 || x@ != 3 || y@ != 9
+                return: 17
+            types[0] := SljitStructures\template\pointer(arena model)
+            body := ValueCheck\prepare\linked(owner root "Through")
+            if: body = 0 || RuntimeSljit\frame\invoke(owner body 1 @types[0] @places[0] integer @out 20) != 1 || out != 16 || x@ != 3 || y@ != 9
+                return: 18
+            actual := SljitEmit\node_word\named(root "Wrong")
+            if: RuntimeSljit\frame\invoke(owner body 1 @types[0] @places[0] integer @out 20) != -9 || out != 16
+                return: 19
+            if: ValueCheck\prepare\refused(owner root "Mismatched") = 0 || ValueCheck\prepare\refused(owner root "NoDecay") = 0 || ValueCheck\prepare\refused(owner root "NoCoerce") = 0
+                return: 20
+            if: ValueCheck\prepare\refused(owner root "NoScalar") = 0 || ValueCheck\prepare\refused(owner root "NoStore") = 0 || ValueCheck\prepare\refused(owner root "NoIndex") = 0
+                return: 21
+            # Set up an actual pointer field in the owner graph. Mutating
+            # its target is visible. Rebinding the copied field is private.
+            actual := SljitEmit\node_word\named(root "Holder")
+            if: actual = 0
+                return: 22
+            target :int 41
+            pointer :@int @target
+            cells :@@ (cast: (@@) actual\storage)
+            named :@KernelLmx Names\arena_slot\lookup(arena @cells[0])
+            cells[0] := Records\arena_description_source\write(arena Types\arena_item\pointer(arena integer) (cast: (@byte) @pointer))
+            if: cells[0] = 0 || named = 0 || Names\arena_slot_record\bind(arena @cells[0] named) != 0
+                return: 23
+            types[0] := SljitStructures\template\descriptor(arena actual)
+            body := ValueCheck\prepare\linked(owner root "Follow")
+            if: body = 0 || RuntimeSljit\frame\invoke(owner body 1 @types[0] @places[0] integer @out 20) != 1 || out != 42 || target != 42
+                return: 24
+            if: (cast: (@@int) cells[0])@ != pointer
+                return: 25
+            # Two containers plus three positions consume five units.
+            remaining :[4]int
+            remaining[3] := 4
+            if: SljitValues\copy\checked(model formal @remaining[0]) != 0
+                return: 27
+            remaining[3] := 5
+            if: SljitValues\copy\checked(model formal @remaining[0]) = 0 || remaining[3] != 0
+                return: 28
+            if: RuntimeSljit\boundary\close(owner) = 0
+                return: 99
+            c.puts("structure values OK")
+            return: 0

@@ -1,0 +1,60 @@
+include: "<stdio.h>"
+# One received document exercises all four paths on a single published unit.
+CombinedCheck:
+    import: @layout
+    import: @RuntimeSljit
+    start:
+        return: int
+        run:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            source :@char "Library:\n    Point:\n        x :int 3\n    Bump:\n        p :Point\n        return: int\n        run:\n            p\\x += 1\n            return: p\\x\n    Twice:\n        p :Point\n        return: int\n        run:\n            p\\x *= 2\n            return: p\\x\nUser:\n    import: @Library\n    Signature:\n        p :Point\n        return: int\n    Op :: @Signature\n    Main:\n        f :@Op\n        a :@[]Point\n        i :int\n        return: int\n        run:\n            direct :@Op @(Bump\\run)\n            if: i = 0\n                return: direct(a[i])\n            return: f(a[i]) * 100 + Bump\\run(a[i]) * 10 + a[i]\\x\n"
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            root :@KernelLmx sys.fromLmx(arena text)
+            if: root = 0
+                return: 223
+            library :@KernelLmx SljitEmit\node_word\named(root "Library")
+            user :@KernelLmx SljitEmit\node_word\named(root "User")
+            if: library = 0 || user = 0
+                return: 224
+            group :@KernelLmx SljitEmit\node_word\named(user "Main")
+            body :@KernelLmx SljitEmit\node_word\named(group "run")
+            model :@KernelLmx SljitEmit\node_word\named(library "Point")
+            targets :[2]@KernelLmx
+            targets[0] := SljitEmit\node_word\named(SljitEmit\node_word\named(library "Bump") "run")
+            targets[1] := SljitEmit\node_word\named(SljitEmit\node_word\named(library "Twice") "run")
+            owner :@Slot @Slot
+            if: RuntimeSljit\dynamic\compile(owner root group body @targets[0] 2U) != 0
+                return: 225
+            if: RuntimeSljit\boundary\publish(owner) != 1
+                return: 226
+            axes :@KernelLmx Arrays\rank_to_ref_lmx\axes(1U)
+            cells :@@ (cast: (@@) axes\storage)
+            cells[0] := Arrays\extent_to_ref_byte\known(2U)
+            axes\length := 1U
+            actual :@KernelLmx Arrays\structure_instances_axes_count_to_ref_lmx\array(model axes 2U)
+            if: actual = 0
+                return: 227
+            chosen :@KernelLmx targets[0]
+            index :int 0
+            places :[3]@
+            places[0] := @chosen
+            places[1] := @actual
+            places[2] := @index
+            integer :@KernelLmx Literal\arena_spelled\system(arena "int")
+            types :@@ (cast: (@@) owner\types)
+            result :int 0
+            if: RuntimeSljit\frame\invoke(owner body 3 types @places[0] integer @result 0) != 1 || result != 4
+                return: 232
+            index := 1
+            if: RuntimeSljit\frame\invoke(owner body 3 types @places[0] integer @result 0) != 1 || result != 443
+                return: 228
+            chosen := targets[1]
+            if: RuntimeSljit\frame\invoke(owner body 3 types @places[0] integer @result 0) != 1 || result != 643
+                return: 229
+            index := 2
+            if: RuntimeSljit\frame\invoke(owner body 3 types @places[0] integer @result 0) != -10 || result != 643
+                return: 230
+            if: RuntimeSljit\boundary\close(owner) != 1
+                return: 231
+            c.puts("one graph: imported Point and Bump, f(a[i]) by value, two targets, 443 -> 643, bounds OK")
+            return: 0

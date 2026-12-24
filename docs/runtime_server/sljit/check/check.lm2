@@ -143,4 +143,19 @@ RuntimeCheck:
             coverage := StructureCases\start\run()
             if: coverage != 0
                 return: coverage
-            return: CallCheck\start\run()
+            coverage := CallCheck\start\run()
+            if: coverage != 0
+                return: coverage
+            coverage := ImportCheck\start\run()
+            if: coverage != 0
+                return: coverage
+            coverage := ValueCheck\start\run()
+            if: coverage != 0
+                return: coverage
+            coverage := ArrayCheck\start\run()
+            if: coverage != 0
+                return: coverage
+            coverage := DynamicCheck\start\run()
+            if: coverage != 0
+                return: coverage
+            return: CombinedCheck\start\run()

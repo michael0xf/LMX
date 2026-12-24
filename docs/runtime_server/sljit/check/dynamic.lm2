@@ -1,0 +1,261 @@
+include: "<stdio.h>"
+DynamicJob:
+    model:
+        value :int
+        return: int
+    Op :: @model
+    plus:
+        x :int
+        return: int
+        run:
+            return: x + 5
+    times:
+        y :int
+        return: int
+        run:
+            return: y * 3
+    other:
+        x :long
+        return: int
+        run:
+            return: 13
+    wide:
+        x :int
+        return: long
+        run:
+            return: x
+    unused:
+        x :int
+        return: int
+        run:
+            return: 11
+    cycle:
+        n :int
+        return: int
+        run:
+            self :@Op @(DynamicJob\cycle\run)
+            return: self(n)
+    nested:
+        f :@Op
+        g :@Op
+        n :int
+        return: int
+        run:
+            return: f(g(n))
+    effect:
+        @Op: f
+        @int: place
+        return: int
+        run:
+            place[0] := place[0] + 1
+            chosen :@Op @(DynamicJob\plus\run)
+            if: place[0] > 1
+                chosen := f
+            total :int chosen(place[0])
+            place[0] := place[0] + 1
+            return: total
+    relay:
+        f :@Op
+        n :int
+        return: int
+        run:
+            return: DynamicJob\nested\run(f, @(DynamicJob\times\run), n)
+end: DynamicJob
+
+DynamicCheck:
+    import: @layout
+    import: @RuntimeSljit
+    target:
+        job :@KernelLmx
+        name :@char
+        return: @KernelLmx
+        body:
+            group :@KernelLmx SljitEmit\node_word\named(job name)
+            if: group = 0
+                return: 0
+            return: SljitEmit\node_word\named(group "run")
+    ---
+    # An inline procedure signature is read directly from received DATA.
+    received:
+        return: int
+        run:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            source :@char "Action :: (p :@int)\nIncrement:\n    x :@int\n    run:\n        x[0] += 1\nTwice:\n    x :@int\n    run:\n        x[0] *= 2\nApply:\n    step :@Action\n    addr :@int\n    run:\n        step(addr)\n"
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            root :@KernelLmx sys.fromLmx(arena text)
+            if: root = 0
+                return: 191
+            targets :[2]@KernelLmx
+            targets[0] := DynamicCheck\target\body(root "Increment")
+            targets[1] := DynamicCheck\target\body(root "Twice")
+            body :@KernelLmx DynamicCheck\target\body(root "Apply")
+            slot :@Slot @Slot
+            if: body = 0 || RuntimeSljit\dynamic\compile(slot root body\parent body @targets[0] 2U) != 0 || RuntimeSljit\boundary\publish(slot) != 1
+                return: 192
+            places :[2]@
+            chosen :@KernelLmx targets[0]
+            value :int 20
+            address :@int @value
+            places[0] := @chosen
+            places[1] := @address
+            types :@@ (cast: (@@) slot\types)
+            if: RuntimeSljit\frame\invoke(slot body 2 types @places[0] 0 0 0) != 1 || value != 21
+                return: 193
+            chosen := targets[1]
+            if: RuntimeSljit\frame\invoke(slot body 2 types @places[0] 0 0 0) != 1 || value != 42
+                return: 194
+            if: RuntimeSljit\boundary\close(slot) != 1
+                return: 195
+            return: 0
+    ---
+    # Import exposes the declaration itself. Use also defines a Signature
+    # with a conflicting result TYPE. Op must retain Library as its owner.
+    imported:
+        return: int
+        run:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            source :@char "Library:\n    Signature:\n        n :int\n        return: int\n    Earlier :: @Signature\n    Op :: @Signature\n    Add:\n        x :int\n        return: int\n        run:\n            return: x + 1\nOther:\n    Alias :: (y :int, return: int)\nSecond:\n    Op :: (z :int, return: int)\nUse:\n    import: @Other @Library\n    Signature:\n        n :int\n        return: long\n    Main:\n        f :@Op\n        n :int\n        return: int\n        run:\n            return: f(n)\nConflict:\n    import: @Library @Second\n    Main:\n        f :@Op\n        n :int\n        return: int\n        run:\n            return: f(n)\n"
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            root :@KernelLmx sys.fromLmx(arena text)
+            if: root = 0
+                return: 181
+            library :@KernelLmx SljitEmit\node_word\named(root "Library")
+            user :@KernelLmx SljitEmit\node_word\named(root "Use")
+            conflict :@KernelLmx SljitEmit\node_word\named(root "Conflict")
+            if: library = 0 || user = 0 || conflict = 0
+                return: 182
+            chosen :@KernelLmx DynamicCheck\target\body(library "Add")
+            body :@KernelLmx DynamicCheck\target\body(user "Main")
+            ambiguous :@KernelLmx DynamicCheck\target\body(conflict "Main")
+            if: body = 0 || chosen = 0 || ambiguous = 0
+                return: 183
+            slot :@Slot @Slot
+            if: RuntimeSljit\dynamic\compile(slot root body\parent body @chosen 1U) != 0
+                return: 184
+            if: RuntimeSljit\dynamic\compile(slot root ambiguous\parent ambiguous @chosen 1U) != 15 || RuntimeSljit\boundary\publish(slot) != 1
+                return: 185
+            places :[2]@
+            n :int 41
+            places[0] := @chosen
+            places[1] := @n
+            integer :@KernelLmx Types\arena_to_ref_lmx\integer(arena)
+            op :@KernelLmx SljitSignatures\reference\read(arena chosen Names\arena_bytes_count\intern(arena "Op" 2U))
+            types :[2]@
+            types[0] := Types\arena_item\pointer(arena op)
+            types[1] := integer
+            result :int 0
+            if: RuntimeSljit\frame\invoke(slot body 2 @types[0] @places[0] integer @result 0) != 1 || result != 42
+                return: 186
+            if: RuntimeSljit\boundary\close(slot) != 1
+                return: 187
+            return: 0
+    ---
+    start:
+        return: int
+        run:
+            live :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            job :@KernelLmx SljitEmit\node_word\named(live "DynamicJob")
+            if: job = 0
+                return: 201
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            integer :@KernelLmx Types\arena_to_ref_lmx\integer(arena)
+            targets :[4]@KernelLmx
+            targets[0] := DynamicCheck\target\body(job "plus")
+            targets[1] := DynamicCheck\target\body(job "times")
+            targets[2] := DynamicCheck\target\body(job "other")
+            targets[3] := DynamicCheck\target\body(job "wide")
+            body :@KernelLmx DynamicCheck\target\body(job "nested")
+            slot :@Slot @Slot
+            if: RuntimeSljit\dynamic\compile(slot live body\parent body @targets[0] 4U) != 0
+                return: 202
+            if: RuntimeSljit\boundary\publish(slot) != 1
+                return: 203
+            entry :@ slot\active
+            types :[3]@
+            op :@KernelLmx SljitSignatures\reference\read(arena body Names\arena_bytes_count\intern(arena "Op" 2U))
+            if: op = 0
+                return: 204
+            types[0] := Types\arena_item\pointer(arena op)
+            types[1] := types[0]
+            types[2] := integer
+            places :[3]@
+            first :@KernelLmx targets[0]
+            second :@KernelLmx targets[1]
+            n :int 4
+            places[0] := @first
+            places[1] := @second
+            places[2] := @n
+            result :int 0
+            if: RuntimeSljit\frame\invoke(slot body 3 @types[0] @places[0] integer @result 0) != 1 || result != 17
+                return: 205
+            first := targets[1]
+            second := targets[0]
+            if: RuntimeSljit\frame\invoke(slot body 3 @types[0] @places[0] integer @result 0) != 1 || result != 27 || slot\active != entry
+                return: 206
+            # Same machine address, changed graph identity. Both the input
+            # TYPE and result TYPE matter even when the arity is unchanged.
+            first := targets[2]
+            if: RuntimeSljit\frame\invoke(slot body 3 @types[0] @places[0] integer @result 0) != -7 || result != 27
+                return: 207
+            first := targets[3]
+            if: RuntimeSljit\frame\invoke(slot body 3 @types[0] @places[0] integer @result 0) != -7 || result != 27
+                return: 208
+            first := DynamicCheck\target\body(job "unused")
+            if: RuntimeSljit\frame\invoke(slot body 3 @types[0] @places[0] integer @result 0) != -7 || result != 27
+                return: 209
+            first := 0
+            if: RuntimeSljit\frame\invoke(slot body 3 @types[0] @places[0] integer @result 0) != -7 || result != 27
+                return: 210
+            types[0] := integer
+            if: RuntimeSljit\frame\invoke(slot body 3 @types[0] @places[0] integer @result 0) != 0 || result != 27
+                return: 219
+            types[0] := types[1]
+            outsider :@KernelLmx DynamicCheck\target\body(SljitEmit\node_word\named(live "DynamicCheck") "start")
+            if: outsider = 0 || RuntimeSljit\dynamic\compile(slot job body\parent body @outsider 1U) != 15
+                return: 220
+            if: RuntimeSljit\dynamic\compile(slot live body\parent body @targets[2] 2U) != 15 || slot\active != entry
+                return: 211
+            body := DynamicCheck\target\body(job "relay")
+            if: RuntimeSljit\dynamic\compile(slot live body\parent body @targets[0] 2U) != 0 || RuntimeSljit\boundary\publish(slot) != 1
+                return: 212
+            types[1] := integer
+            places[1] := @n
+            first := targets[0]
+            if: RuntimeSljit\frame\invoke(slot body 2 @types[0] @places[0] integer @result 0) != 1 || result != 17
+                return: 213
+            first := 0
+            if: RuntimeSljit\frame\invoke(slot body 2 @types[0] @places[0] integer @result 0) != -7 || result != 17
+                return: 221
+            body := DynamicCheck\target\body(job "effect")
+            if: RuntimeSljit\dynamic\compile(slot live body\parent body @targets[0] 2U) != 0 || RuntimeSljit\boundary\publish(slot) != 1
+                return: 214
+            types[1] := Types\arena_item\pointer(arena integer)
+            counter :int 0
+            address :@int @counter
+            places[1] := @address
+            first := targets[1]
+            if: RuntimeSljit\frame\invoke(slot body 2 @types[0] @places[0] integer @result 0) != 1 || result != 6 || counter != 2
+                return: 215
+            if: RuntimeSljit\frame\invoke(slot body 2 @types[0] @places[0] integer @result 0) != 1 || result != 9 || counter != 4
+                return: 216
+            first := 0
+            if: RuntimeSljit\frame\invoke(slot body 2 @types[0] @places[0] integer @result 0) != -7 || result != 9 || counter != 5
+                return: 217
+            # The target is the entry itself, resolved only at publication.
+            body := DynamicCheck\target\body(job "cycle")
+            if: RuntimeSljit\dynamic\compile(slot live body\parent body @body 1U) != 0 || RuntimeSljit\boundary\publish(slot) != 1
+                return: 222
+            types[0] := integer
+            places[0] := @n
+            if: RuntimeSljit\frame\invoke(slot body 1 @types[0] @places[0] integer @result 0) != -6 || result != 9
+                return: 196
+            if: RuntimeSljit\boundary\close(slot) != 1
+                return: 218
+            more :int DynamicCheck\received\run()
+            if: more != 0
+                return: more
+            more := DynamicCheck\imported\run()
+            if: more != 0
+                return: more
+            c.printf("dynamic calls: imported Op, f(g(4)) = 17, 27, inline procedures 20 -> 21 -> 42, guarded recursion and no replay OK\n")
+            return: 0

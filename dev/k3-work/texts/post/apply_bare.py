@@ -5,6 +5,8 @@ d=sys.argv[1]
 def lay(name,prs):
     p=os.path.join(d,name); t=open(p,encoding='utf-8').read()
     for o,n in prs:
+        # laid already, by a share of mac-sonnet that holds the same place
+        if name=='interpreter.lm2' and t.count(n)==1: continue
         assert t.count(o)==1,(name,t.count(o),o[:110]); t=t.replace(o,n)
     open(p,'w',encoding='utf-8').write(t); print(name,len(prs))
 lay('exchange.lm2',[(r'''                # a number as written has no TYPE until a place gives it one, and a letter has no place: the TYPE of its digits then, as in C (C99 6.4.4.1, 6.4.4.2)

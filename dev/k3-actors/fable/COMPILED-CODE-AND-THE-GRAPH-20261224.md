@@ -221,3 +221,33 @@ author, 18 December: «запускает много своих независи
 way to the interpreter (tool.lm2:818, interpreter.lm2:4253-4260, `ground` = the lender's arena) is shape (2) and is
 right as designed, given that the lent step ends without a collection. Withdrawn: my sentence «its runner never
 works in the lender's arena».
+
+## A call of C from the interpreter: the wrapper is a thunk, and its row is the door's (24 Dec; asked by Opus on mac's C-CALLS-DESIGN.md, fc28eb5ca; D; nothing run)
+
+**The design read:** for each pair of a C name and a shape of actuals that stands in a program's own text the
+translator writes one small method around that very call (`return: c.snprintf(a0 a1 a2 a3)`) into the unit, and a
+row for it; the interpreter, at a `c.` call in a frame of the program's own text, finds the row by the name and the
+shape and calls through the thunk of the shape.
+**The sentences.** The author, 20 December: «компилированные методы это просто проекция исполняемых частей графа»,
+and that he set no limit to the number of C functions made from one method. 15.5.1 (html/LMX_semantics.en.md:2895):
+«the interpreter executes the graph and calls the native implementation of a method where one exists. Native code
+never enters the interpreter». The door's name is no name of the tree: «no Structure bears it» (builder.lm2:217).
+**Judgement: a thunk, not a thing beside the graph.** What the author forbids beside the graph is DATA that says
+again, or otherwise, what the graph says (a shadow table, a start part, a second tree). The wrapper is machine code,
+the projection of a node that is in the graph (the call `c.name(…)` in the program's text), made by the translator
+from that node and by no list. It is of one kind with the thunks of native_thunks.lm2: a piece of machine code the
+interpreter needs because it cannot make a C call of an arbitrary shape by itself.
+**Conditions:**
+1. It stands in the translator's output only: never a Structure of the graph, never written by `sys.toLmx`, not
+   nameable from LMX text (the row's name is the door's own, asked only for a `c.` call).
+2. One mechanism: the same writer and the same thunks as the methods' rows have; no second kind of bridge.
+3. **Its rows are the door's, a list of their own.** Every row of a method has a Structure behind it, and the
+   shares to come lean on that (the entry taken from the Structure's row; a reference to a method holding the
+   Structure's address; `sys.toLmx` saving native descriptors). A row of a C function has none, by the nature of a
+   door. So it does not stand among the methods' rows where a walker of them would meet it.
+4. Nothing for the kernel's own names where no interpreter is reached (Opus's condition; main's C byte for byte).
+**On its question 0 (which frames may call `c.`):** by the author, R0 differs from another actor in nothing, and
+the graph of an actor is the Structure it was made from. So a run made by compiled code from a graph it read is
+that run's OWN text, no less than R0's; what is foreign is a document that came through the door, and the door
+marks it. The flag of way (a) is right if it says that («this run's graph is its own», set by whoever made the
+run), and wrong if it is a permission for one caller.

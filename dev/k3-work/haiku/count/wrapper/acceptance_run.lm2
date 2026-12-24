@@ -56,7 +56,11 @@ AcceptanceRun:
                     if: whole = 0 || index = 0
                         c.printf("NOT-RUN %s no memory for the text of the sources\n" case_name)
                     else:
+                        # a program may make another Thread current and be refused before it gives the old one back (mac-opus, 24 December): the next case
+                        # must begin on the Thread that was current before this one, so the current one is taken and given back around the case
+                        own_thread :@KernelLmx Thread\ref_lmx\current()
                         kept := AcceptanceRun\case_one\run(own whole index case_name recipe_path sources_folder program_path entry)
+                        Thread\item\make_current(own_thread)
                     # a Thread of the case that still works keeps its arena and its texts: nothing is given back under it
                     if: kept = 0
                         LowerOut\text_to_int\release(whole)
@@ -143,13 +147,13 @@ AcceptanceRun:
             group :@KernelLmx root
             if: has != 0
                 group := AcceptanceRun\holder_path\method(arena root prefix)
-            # the entry `-` (no entry): the file is the program itself and its root lines are the code that runs (prepare_case.sh drops the dash);
-            # the root is then the method that runs, as the acceptance driver starts such a program
-            root_run :int (cast: (int) (has = 0 && entry[0] = '-' && entry[1] = 0))
+            # the entry `-`: the program is its own root, and the interpreter does not run a root as the turn of a Thread (a gap of the interpreter; by the
+            # author's word of 24 December R0 is an actor like any other): the row stays not run, on a line of its own (Opus, 24 December)
+            if: has = 0 && entry[0] = '-' && entry[1] = 0
+                c.printf("NOT-RUN %s the root is not interpreted yet\n" case_name)
+                return: 0
             method :@KernelLmx 0
-            if: root_run != 0
-                method := root
-            if: root_run = 0 && group != 0
+            if: group != 0
                 method := AcceptanceRun\holder_path\method(arena group name)
             if: has != 0 && group = 0
                 c.printf("NOT-RUN %s no group %s in the graph\n" case_name prefix)

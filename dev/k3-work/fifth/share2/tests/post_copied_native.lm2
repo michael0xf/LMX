@@ -1,0 +1,79 @@
+# A COPIED METHOD THAT READS A PLACE OF ITS OWN STRUCTURE RUNS THE READY MACHINE CODE in a made Thread (fifth, 24 December; share 2). post_native_made with one change:
+# `bumps\one` puts a floating value into an integer place, a form the interpreter refuses by words. Walked, its letter brings no answer (exit 2); native, it does
+NativeMade:
+    n :int 0
+    ends:
+        return: int
+        at_once:
+            sys.endturn()
+            return: 5
+    bumps:
+        return: int
+        one:
+            x :double n
+            k :int x * 2.5
+            return: k + 1
+    peek:
+        return: int
+        one:
+            return: Heard\bumps
+    through:
+        return: int
+        two:
+            return: peek\one()
+Heard:
+    ends :int 0
+    through :int 0
+    c:
+        note:
+            Heard\through := Heard\through + 1
+    bumps :int 0
+    a:
+        note:
+            Heard\ends := Heard\ends + 1
+    b:
+        note:
+            Heard\bumps := Heard\bumps + 1
+PostCopiedNative:
+    import: @layout
+    turns :int 0
+    worker :@ 0
+    return: int
+    turn:
+        PostCopiedNative\turns := PostCopiedNative\turns + 1
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        if: PostCopiedNative\turns = 1
+            PostCopiedNative\worker := sys.thread(@NativeMade)
+            asked :@ PostCopiedNative\worker
+            post:
+                ask:
+                    asked\ends\at_once()
+                answer:
+                    Heard\a\note
+            post:
+                ask:
+                    asked\bumps\one()
+                answer:
+                    Heard\b\note
+            post:
+                ask:
+                    asked\through\two()
+                answer:
+                    Heard\c\note
+        if: PostCopiedNative\turns > 100000
+            NativeMade\ends\at_once()
+            NativeMade\bumps\one()
+            NativeMade\through\two()
+        if: PostCopiedNative\turns < 400 && arena\waits != 0
+            sys.endturn()
+        if: Heard\ends != 0
+            return: 1
+        if: Heard\bumps != 1
+            return: 2
+        if: Heard\through != 0
+            return: 4
+        if: NativeMade\n != 0
+            return: 3
+        return: (cast: (int) (arena\waits != 0))
+end: PostCopiedNative

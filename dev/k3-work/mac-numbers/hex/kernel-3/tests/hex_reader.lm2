@@ -23,8 +23,28 @@ HexReaderCheck:
                 c.printf("float %s\n" text)
                 return: 1
             return: 0
+    # where the reading ends, too: as far as strtod goes, in both readers
+    ends:
+        text :@char
+        return: int
+        run:
+            ours :@char 0
+            theirs :@char 0
+            a :double Memory\text_end_to_double\parse(text @ours)
+            b :double c.strtod(text @theirs)
+            if: ours != theirs || c.memcmp(@a @b sizeof(double)) != 0
+                c.printf("end %s\n" text)
+                return: 1
+            small :float Memory\text_end_to_float\parse(text @ours)
+            wanted :float c.strtof(text @theirs)
+            if: ours != theirs || c.memcmp(@small @wanted sizeof(float)) != 0
+                c.printf("float end %s\n" text)
+                return: 1
+            return: 0
     run:
         int: wrong := 0, at := 0
+        wrong := wrong + HexReaderCheck\ends\run("0x") + HexReaderCheck\ends\run("0xz") + HexReaderCheck\ends\run("-0x") + HexReaderCheck\ends\run("0x.p1") + HexReaderCheck\ends\run("  0X")
+        wrong := wrong + HexReaderCheck\ends\run("0x1p") + HexReaderCheck\ends\run("0x1p+z") + HexReaderCheck\ends\run("0x1.8.4") + HexReaderCheck\ends\run("0x10rest")
         wrong := wrong + HexReaderCheck\same\run("0x1p0") + HexReaderCheck\same\run("0X1.8P-3") + HexReaderCheck\same\run("-0x0p0") + HexReaderCheck\same\run("-0x1.fp+4")
         wrong := wrong + HexReaderCheck\same\run("0x.8p1") + HexReaderCheck\same\run("0x10") + HexReaderCheck\same\run("0x1.fffffffffffffp+1023") + HexReaderCheck\same\run("0x1.ffffffffffffffp+1023")
         wrong := wrong + HexReaderCheck\same\run("0x1p+100000") + HexReaderCheck\same\run("0x1p-100000") + HexReaderCheck\same\run("0x0.0000000000001p-1022") + HexReaderCheck\same\run("0x1p-1075")

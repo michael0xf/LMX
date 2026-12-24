@@ -69,19 +69,19 @@
 | 2517 `state_reads_to_int\cell` | не проверено | в функции нет `state\method`; видимость задаёт вызывающий `state_reads_to_int` (не прослежено) |
 | 2589 `state_method_reads_to_int\method` | не проверено | имя функции — «для метода»; ветки DATA в самой функции не выделены |
 | 2923, 2925 `state_unset_to_int\cell` | не проверено | в этих ветках нет проверки метода |
-| 2971 (ветка `else`, `declares_fields`) | **да** — блок под Structure в корне кода; **да** для блока под Structure, не в корне (через `declared_here`) | `state\r0 != 0 && state\method = state\code_root` (2963); `declared_here = holder` (2970) |
+| 2971 (ветка `else`, `declares_fields`) | **да** для блока в корне кода (проверка 2963); для блока под Structure не в корне — **не подтверждено** (2970 только находит уровень имени от `state\method`) | `state\r0 != 0 && state\method = state\code_root` (2963); `declared_here = holder` (2970) |
 | 5000 `state_slot_limit_into_to_int\headed` | не проверено | вызывается из 298 и 4210 — кто из них даёт DATA, не прослежено |
 | 5634 `array_block` | не проверено | в строке нет признака уровня |
-| 6052–6110 `statement_once` | **нет по смыслу** — функция обходит операторы тела метода (CODE); блок DATA в неё не попадает | имя `statement_once` и цепочка `state_slot_indent_text_to_int`; при этом проверка `state\method` в самой функции не найдена |
+| 6052–6110 `statement_once` | **вероятно нет**, не подтверждено — по имени это обход операторов тела (CODE); проверки `state\method` в самой функции не найдено | цепочка `state_slot_indent_text_to_int`; вызывающие не прослежены |
 | 6143 `statement_once` (дверь `CDoor`) | не проверено | та же функция, что 6052–6110 |
 | 6156, 6171–6200 `block_declares` | не проверено | поднимается по уровням (`length(block) = 1U`) от `above`, но признака «метод» нет; блок под Structure проходит, если его голова — тип |
 | 6188 (`@: callback := v`) | не проверено | одиночный блок `@`, в DATA не выделен |
 | 9063, 9085 `infix` | нет | функция разбирает выражения (CODE) |
 | 9354 `state_frame_to_int\declaring` | не проверено | нет проверки метода; обходит кадр, в котором стоит блок |
 | 10627 `state_block_to_int\assigned` | не проверено | нет проверки метода; видит любой блок с TYPE-головой из `CDoor`/`layout`, DATA или CODE |
-| 11159–11173, 11356 `state_slot_group_to_int` | **да** для входов группы — именованный актуал относится к входу группы, а не к телу | проверка «имя — вход группы» (11356) |
+| 11159–11173, 11356 `state_slot_group_to_int` | **да** для входов группы по тексту комментария (именованный актуал — вход группы, не тело) — прогоном не проверено | проверка «имя — вход группы» (11356) |
 | 12162 `framed`, 12285 `through_call`, 13331 `bind_write` | не проверено | в строках нет `state\method` |
-| 13555–13566 `bind_write` → `state_default_to_ref\value` (2355) | **да** для формалов группы (умолчания входов) | формал берётся через `state_formal_to_ref_lmx\declared` (13550-ish) и `state_default_to_ref\value(state formal_cell)` (13563); `state_default_to_ref` отказывает только для массива (2358–2360) |
+| 13555–13566 `bind_write` → `state_default_to_ref\value` (2355) | **да** для формалов группы (умолчания входов) | формал берётся через `state_formal_to_ref_lmx\declared` (в `bind_write`, строки перед 13563) и `state_default_to_ref\value(state formal_cell)` (13563); `state_default_to_ref` отказывает только для массива (2358–2360) |
 | 13782 `graph_place` | не проверено | лист кадра, без проверки метода |
 | 14682 `stored`, 14832 `statement_calls`, 15343 `row` | не проверено | нет признака уровня в строке |
 

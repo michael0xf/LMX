@@ -1,0 +1,437 @@
+0	base	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+1	physical	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+2	names	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+3	conversions	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+4	lexer	refused	a call of what is not one method of the program is not interpreted yet
+5	literal_typed	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+6	p0_right_tail	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+7	p0_square_terminal	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+8	builder_pair	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+9	parser_stream	refused	a call of what is not one method of the program is not interpreted yet
+10	parser_set	refused	a call of what is not one method of the program is not interpreted yet
+11	parser_service	refused	a pointer to what the interpreter holds no record of
+12	parser_parallel	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+13	printer	refused	a call of what is not one method of the program is not interpreted yet
+14	parser_random	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+15	static_rules	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+16	graph_tables	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+17	arrays	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+18	array_commit	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+19	array_snapshot	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+20	array_snapshot_reason	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+21	array_snapshot_oom	refused	a write to what is no place of an activation is not interpreted yet
+22	mark_byte	refused	a call of what is not one method of the program is not interpreted yet
+23	places	refused	a place of this TYPE is not interpreted yet
+24	places_context	refused	a name that no place of the method has is not interpreted yet
+25	places_graph	refused	a call of what is not one method of the program is not interpreted yet
+26	mail	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+27	memory	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+28	ownership	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+29	name_identity	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+30	names_index	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+31	child	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+32	callback	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+33	running_message	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+34	thread_leave	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+35	collect_current	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+36	forms	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+37	thread	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+38	running	refused	a pointer to what the interpreter holds no record of
+39	executor	refused	a pointer to what the interpreter holds no record of
+40	watchdog_deferred	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+41	executor_mail	refused	a pointer to what the interpreter holds no record of
+42	l1_graph	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+43	l1_text	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+44	l1_state	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+45	l1_emit_expr	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+46	l1_emit_stmt	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+47	l1_emit_decl	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+48	l1_emit_header	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+49	l1_receivers	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+50	l1_emit_fn	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+51	l1_platform	refused	a call of what is not one method of the program is not interpreted yet
+52	l1_unit	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+53	reader_check	refused	a call of what is not one method of the program is not interpreted yet
+54	kernel_lines	refused	a call of what is not one method of the program is not interpreted yet
+55	fold	refused	a call of what is not one method of the program is not interpreted yet
+56	l1_two_routes	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+57	definition_collision_check	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+58	graph_tool_types	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+59	walk_check	refused	a call of what is not one method of the program is not interpreted yet
+60	extents	refused	a call of what is not one method of the program is not interpreted yet
+61	types_arenas	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+62	test_uncalled	value	state=1 negative=0 magnitude=0
+63	test_data_group	value	state=1 negative=0 magnitude=0
+64	named_through	refused	a place of this TYPE is not interpreted yet
+65	deep_pointer	value	state=1 negative=0 magnitude=0
+66	stored_no_operand	value	state=1 negative=0 magnitude=0
+67	absent_places	refused	a call of what is not one method of the program is not interpreted yet
+68	c_words	value	state=1 negative=0 magnitude=0
+69	shape_input	value	state=1 negative=0 magnitude=0
+70	pair	refused	a call of what is not one method of the program is not interpreted yet
+71	pointer_model	value	state=1 negative=0 magnitude=0
+72	disabled_places	value	state=1 negative=0 magnitude=0
+73	occurrences	value	state=1 negative=0 magnitude=0
+74	doc_examples	refused	a call of what is not one method of the program is not interpreted yet
+75	counted_calls	refused	a path that names no one value is not interpreted yet
+76	struct_occurrence	refused	an index of what is no Array of a system TYPE or of pointers is not interpreted yet
+77	numbers_pairs	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+78	pointer_return	value	state=1 negative=0 magnitude=0
+79	folded_field	value	state=1 negative=0 magnitude=0
+80	view_slots	refused	a declaration of an Array from this value is not interpreted yet
+81	routed_actuals	value	state=1 negative=0 magnitude=0
+82	executor_close_deferred	refused	a pointer to what the interpreter holds no record of
+83	fold_random_gen	refused	a call of what is not one method of the program is not interpreted yet
+84	fold_random	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+85	float_midpoint	refused	an index of what is no Array of a system TYPE or of pointers is not interpreted yet
+86	conditional	refused	an operation of this sign is not interpreted yet
+87	local_array_init	value	state=1 negative=0 magnitude=0
+88	postfix_update	refused	an operation of this sign is not interpreted yet
+89	walk_random_gen	refused	a call of what is not one method of the program is not interpreted yet
+90	walk_random_s1	refused	an operation of this sign is not interpreted yet
+91	walk_random_s2	refused	an operation of this sign is not interpreted yet
+92	walk_random_s3	refused	an operation of this sign is not interpreted yet
+93	walk_random_c1	refused	a call of what is not one method of the program is not interpreted yet
+94	walk_random_c2	refused	a call of what is not one method of the program is not interpreted yet
+95	walk_random_c3	refused	a call of what is not one method of the program is not interpreted yet
+96	pointer_field	value	state=1 negative=0 magnitude=0
+97	pointer_field_zero	value	state=1 negative=0 magnitude=0
+98	held_bytes	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+99	float_printer	refused	a call of what is not one method of the program is not interpreted yet
+100	walk_v3_hand9	value	state=1 negative=0 magnitude=0
+101	walk_v3_refused_p2_pointer	value	state=1 negative=0 magnitude=0
+102	walk_v3_p5_slots	value	state=1 negative=0 magnitude=0
+103	walk_v3_s1	value	state=1 negative=0 magnitude=0
+104	walk_v3_s2	value	state=1 negative=0 magnitude=0
+105	walk_v3_s3	value	state=1 negative=0 magnitude=0
+106	walk_random_gen3	refused	a call of what is not one method of the program is not interpreted yet
+107	routed_places	value	state=1 negative=0 magnitude=0
+108	zeroed_object	refused	a call of what is not one method of the program is not interpreted yet
+109	data_rows	refused	a place of this TYPE is not interpreted yet
+110	pointer_deref_field	refused	a path whose Structure is not found is not interpreted yet
+111	interpreter_check	refused	a call of what is not one method of the program is not interpreted yet
+112	walk_v3_p1_explicit	refused	a path whose Structure is not found is not interpreted yet
+113	holder_field	value	state=1 negative=0 magnitude=0
+114	signed_numbers	refused	a value that is no number is not interpreted yet
+115	modified_name	value	state=1 negative=0 magnitude=0
+116	step_names_modifier	value	state=1 negative=0 magnitude=0
+117	modified_row_direct	value	state=1 negative=0 magnitude=0
+118	immutable_read	value	state=1 negative=0 magnitude=0
+119	returned_cell	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+120	collision_assertions	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+121	deliver_letter	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+122	enter_array_probe	refused	an index of what is no Array of a system TYPE or of pointers is not interpreted yet
+123	enter_probe	refused	a pointer to what the interpreter holds no record of
+124	losses_return_element	refused	a call of what is not one method of the program is not interpreted yet
+125	losses	refused	a call of what is not one method of the program is not interpreted yet
+126	recipe	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+127	squares	refused	a call of what is not one method of the program is not interpreted yet
+128	thread_methods	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+129	repair_graph	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+130	terra_arena_page_index	refused	a call of what is not one method of the program is not interpreted yet
+131	returned_local	value	state=1 negative=0 magnitude=0
+132	losses_return_local	value	state=1 negative=0 magnitude=0
+133	losses_return_input	value	state=1 negative=0 magnitude=0
+134	stack_left	refused	a name that no place of the method has is not interpreted yet
+135	returned_value	refused	an address of this form is not interpreted yet
+136	losses_return_expression	refused	an address of this form is not interpreted yet
+137	losses_return_local_array	refused	a pointer place takes a pointer of its TYPE or 0
+138	platform_file	refused	a call of what is not one method of the program is not interpreted yet
+139	interpreter_random_s1	refused	a call of what is not one method of the program is not interpreted yet
+140	interpreter_random_s2	refused	a call of what is not one method of the program is not interpreted yet
+141	interpreter_random_s3	refused	a call of what is not one method of the program is not interpreted yet
+142	losses_type_groups	refused	a call of what is not one method of the program is not interpreted yet
+143	layout_scalar	value	state=1 negative=0 magnitude=0
+144	path_store	refused	an index of what is no Array of a system TYPE or of pointers is not interpreted yet
+145	walk_v3_p1_decl_paren	value	state=1 negative=0 magnitude=0
+146	path_into_literals	refused	a pointer place takes a pointer of its TYPE or 0
+147	path_group_address	refused	a place of this TYPE is not interpreted yet
+148	return_of_address	refused	a pointer place takes a pointer of its TYPE or 0
+149	signs_table	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+150	array_of_model_pointers	refused	a path whose Structure is not found is not interpreted yet
+151	array_of_structures	refused	a place of this TYPE is not interpreted yet
+152	prefix_address_path	value	state=1 negative=0 magnitude=0
+153	climbed_parent	refused	a place of this TYPE is not interpreted yet
+154	writer_marks	refused	a call of what is not one method of the program is not interpreted yet
+155	family_types	refused	an operation of this sign is not interpreted yet
+156	layout_alias	refused	a place of this TYPE is not interpreted yet
+157	branch_copy	refused	a pointer to what the interpreter holds no record of
+158	pointer_part	refused	a place of this TYPE is not interpreted yet
+159	splice_check	refused	a call of what is not one method of the program is not interpreted yet
+160	nested_same_name	value	state=1 negative=0 magnitude=0
+161	element_copy	refused	a place of this TYPE is not interpreted yet
+162	int_family	refused	an operation of this sign is not interpreted yet
+163	pointer_family	refused	a call of what is not one method of the program is not interpreted yet
+164	double_family	refused	an operation of this sign is not interpreted yet
+165	element_list	refused	a value that is no number is not interpreted yet
+166	join_index	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+167	copy_address	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+168	index_paths	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+169	array_assign	refused	a declaration of an Array from this value is not interpreted yet
+170	computed_default	value	state=1 negative=0 magnitude=0
+171	default_of_sibling	refused	a pointer place takes a pointer of its TYPE or 0
+172	arrays_family	refused	a declaration of an Array from this value is not interpreted yet
+173	prototype_result	refused	a call of what is not one method of the program is not interpreted yet
+174	thread_stack	refused	a name that no place of the method has is not interpreted yet
+175	service_text	refused	a pointer to what the interpreter holds no record of
+176	control_calls_family	value	state=1 negative=0 magnitude=0
+177	char_array_text	refused	a declaration of an Array from this value is not interpreted yet
+178	control_calls_c23	refused	a call of what is not one method of the program is not interpreted yet
+179	control_calls_c24	refused	a call of what is not one method of the program is not interpreted yet
+180	context_input	refused	a write to what is no place of an activation is not interpreted yet
+181	target_branches	value	state=1 negative=0 magnitude=0
+182	unread_default	value	state=1 negative=0 magnitude=0
+183	cast_places	refused	a pointer place takes a pointer of its TYPE or 0
+184	lexical_path	refused	a method that ends without return: is not interpreted yet
+185	choose_type	refused	a value that is no number is not interpreted yet
+186	fold_bases	value	state=1 negative=0 magnitude=0
+187	left_out_unread	value	state=1 negative=0 magnitude=0
+188	array_declared_from_array	value	state=1 negative=0 magnitude=0
+189	signature_aliases	value	state=1 negative=0 magnitude=0
+190	end_without_value	refused	a method that ends without return: is not interpreted yet
+191	left_out_from_frame	value	state=1 negative=0 magnitude=0
+192	group_assign	refused	a write to what is no place of an activation is not interpreted yet
+193	group_structure	refused	a write to what is no place of an activation is not interpreted yet
+194	type_of_name	refused	a place of this TYPE is not interpreted yet
+195	number_to_pointer	refused	a pointer place takes a pointer of its TYPE or 0
+196	sized_literals	value	state=1 negative=0 magnitude=0
+197	lmx_places	refused	a place of this TYPE is not interpreted yet
+198	group_pointer	refused	a group of several expressions has no one value
+199	throws_depth	value	state=1 negative=0 magnitude=0
+200	throws_depth_control	value	state=1 negative=0 magnitude=0
+201	throws_propagate	refused	an operation of this sign is not interpreted yet
+202	throws_propagate_control	refused	an operation of this sign is not interpreted yet
+203	catch_after_call	value	state=1 negative=0 magnitude=0
+204	catch_after_call_control	value	state=1 negative=0 magnitude=0
+205	catch_before_call	value	state=1 negative=0 magnitude=0
+206	catch_before_call_control	value	state=1 negative=0 magnitude=0
+207	catch_break	value	state=1 negative=0 magnitude=0
+208	catch_break_control	value	state=1 negative=0 magnitude=0
+209	catch_nested_blocks	value	state=1 negative=0 magnitude=0
+210	catch_nested_blocks_control	value	state=1 negative=0 magnitude=0
+211	catch_rethrow	value	state=1 negative=0 magnitude=0
+212	catch_rethrow_control	value	state=1 negative=0 magnitude=0
+213	context_type_block	refused	a name that no place of the method has is not interpreted yet
+214	number_in_record	value	state=1 negative=0 magnitude=0
+215	unset_then_written	refused	a read of a place that holds no value
+216	conversion_rule	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+217	group_occurrence	refused	a group of several expressions has no one value
+218	group_occurrence_written	refused	a group of several expressions has no one value
+219	fold_quotient	refused	an operation with no value
+220	long_numerals	refused	a value that is no number is not interpreted yet
+221	throws_value	value	state=1 negative=0 magnitude=0
+222	throws_value_control	value	state=1 negative=0 magnitude=0
+223	throws_value_taken	value	state=1 negative=0 magnitude=0
+224	throws_value_taken_control	value	state=1 negative=0 magnitude=0
+225	throws_value_two	value	state=1 negative=0 magnitude=0
+226	throws_value_two_control	value	state=1 negative=0 magnitude=0
+227	throws_value_before_exit	value	state=1 negative=0 magnitude=0
+228	throws_value_before_exit_control	value	state=1 negative=0 magnitude=0
+229	throws_value_depth	value	state=1 negative=0 magnitude=0
+230	throws_value_depth_control	value	state=1 negative=0 magnitude=0
+231	throws_value_rethrow	value	state=1 negative=0 magnitude=0
+232	throws_value_rethrow_control	value	state=1 negative=0 magnitude=0
+233	throws_value_shared	value	state=1 negative=0 magnitude=0
+234	throws_value_shared_control	value	state=1 negative=0 magnitude=0
+235	throws_value_rethrow_nested	value	state=1 negative=0 magnitude=0
+236	throws_value_rethrow_control_nested	value	state=1 negative=0 magnitude=0
+237	throws_values	value	state=1 negative=0 magnitude=0
+238	c_type_result	refused	a method whose group describes no integer result is not interpreted yet
+239	unset_shadowed	value	state=1 negative=0 magnitude=0
+240	builder_continue	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+241	throws_in_sum	value	state=1 negative=0 magnitude=0
+242	throws_in_sum_control	value	state=1 negative=0 magnitude=0
+243	throws_in_argument	value	state=1 negative=0 magnitude=0
+244	throws_in_argument_control	value	state=1 negative=0 magnitude=0
+245	throws_in_two	value	state=1 negative=0 magnitude=0
+246	throws_in_two_control	value	state=1 negative=0 magnitude=0
+247	throws_in_condition	value	state=1 negative=0 magnitude=0
+248	throws_in_condition_control	value	state=1 negative=0 magnitude=0
+249	call_result	refused	a place of this TYPE is not interpreted yet
+250	call_result_more	refused	a place of this TYPE is not interpreted yet
+251	context_type	refused	a method whose group describes no integer result is not interpreted yet
+252	array_input	refused	a place of this TYPE is not interpreted yet
+253	group_arrays	refused	a write to what is no place of an activation is not interpreted yet
+254	group_arrays_mixed	refused	a write to what is no place of an activation is not interpreted yet
+255	throws_chain	value	state=1 negative=0 magnitude=0
+256	array_resized	value	state=1 negative=0 magnitude=0
+257	array_flat_six	value	state=1 negative=0 magnitude=0
+258	array_run_length_same	value	state=1 negative=0 magnitude=0
+259	array_grown	refused	a place of this TYPE is not interpreted yet
+260	group_elements	refused	a place of this TYPE is not interpreted yet
+261	array_shape_parted	refused	an assignment between Arrays of several axes of different TYPEs is not interpreted yet
+262	array_result	refused	a declaration of an Array from this value is not interpreted yet
+263	unset_void_written	value	state=1 negative=0 magnitude=0
+264	unset_locals_63	value	state=1 negative=0 magnitude=0
+265	unset_locals_64	value	state=1 negative=0 magnitude=0
+266	unset_locals_65	value	state=1 negative=0 magnitude=0
+267	unset_locals_96	value	state=1 negative=0 magnitude=0
+268	valued_path_read	value	state=1 negative=0 magnitude=0
+269	endturn_deep	value	state=1 negative=0 magnitude=0
+270	endturn_past_catch	value	state=1 negative=0 magnitude=0
+271	array_other_type	refused	an assignment between Arrays of different TYPEs is not interpreted yet
+272	running_endless	refused	a pointer to what the interpreter holds no record of
+273	running_continue	refused	a pointer to what the interpreter holds no record of
+274	running_nested	refused	a pointer to what the interpreter holds no record of
+275	running_operation	refused	a pointer to what the interpreter holds no record of
+276	running_answer	hang	no end in 20 s
+277	array_fill	value	state=1 negative=0 magnitude=0
+278	array_block_copy	value	state=1 negative=0 magnitude=0
+279	mail_admit_ends	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+280	mail_admit_posts	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+281	mail_admit_takes	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+282	mail_admit_skips	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+283	turn_lent	refused	a pointer to what the interpreter holds no record of
+284	translate_asked	refused	a pointer to what the interpreter holds no record of
+285	array_longlong_from_long	refused	an assignment between Arrays of different TYPEs is not interpreted yet
+286	group_pointer_takes_array	refused	a write to what is no place of an activation is not interpreted yet
+287	choose_uint_or_ulong	value	state=1 negative=0 magnitude=0
+288	platforms_same	refused	a pointer to what the interpreter holds no record of
+289	omitted_under_shadow	value	state=1 negative=0 magnitude=0
+290	turn_lent_root	refused	a pointer to what the interpreter holds no record of
+291	platforms_operation	refused	a pointer to what the interpreter holds no record of
+292	choose_operation	refused	a call of what is not one method of the program is not interpreted yet
+293	dl_07_dyn_longer	value	state=1 negative=0 magnitude=0
+294	dl_08_dyn_shorter	value	state=1 negative=0 magnitude=0
+295	dl_09_dyn_empty	value	state=1 negative=0 magnitude=0
+296	dl_10_2d_open_six	value	state=1 negative=0 magnitude=0
+297	dl_13_2d_flat_six	value	state=1 negative=0 magnitude=0
+298	in_08_2d_flat_six	refused	an index of this form is not interpreted yet
+299	in_15_open_2d_from_six	refused	an index of this form is not interpreted yet
+300	dl_12_2d_same	value	state=1 negative=0 magnitude=0
+301	dl_17_dyn_assign_two	value	state=1 negative=0 magnitude=0
+302	dl_18_dyn_assign_five	value	state=1 negative=0 magnitude=0
+303	in_07_2d_same	value	state=1 negative=0 magnitude=1
+304	decimal_local	refused	a call of what is not one method of the program is not interpreted yet
+305	decimal_input	refused	a call of what is not one method of the program is not interpreted yet
+306	decimal_result	refused	a call of what is not one method of the program is not interpreted yet
+307	decimal_add	refused	a call of what is not one method of the program is not interpreted yet
+308	array_list_self	refused	a list of lists as the value of an Array is not interpreted yet
+309	sljit_int	refused	a pointer to what the interpreter holds no record of
+310	nested_whole	refused	a path that names no one value is not interpreted yet
+311	door_text	refused	a pointer to what the interpreter holds no record of
+312	platforms_asked	refused	a pointer to what the interpreter holds no record of
+313	const_table_call	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+314	const_table_sum	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+315	refused_rows_a	refused	a pointer to what the interpreter holds no record of
+316	refused_rows_b	refused	a pointer to what the interpreter holds no record of
+317	refused_rows_c	refused	a pointer to what the interpreter holds no record of
+318	refused_rows_d	refused	a pointer to what the interpreter holds no record of
+319	refused_rows_e	refused	a pointer to what the interpreter holds no record of
+320	refused_rows_f	refused	a pointer to what the interpreter holds no record of
+321	refused_rows_g	refused	a pointer to what the interpreter holds no record of
+322	native_row	refused	a place of this TYPE is not interpreted yet
+323	axes_63_declared	value	state=1 negative=0 magnitude=0
+324	zero_last_declared	value	state=1 negative=0 magnitude=0
+325	zero_first_declared	value	state=1 negative=0 magnitude=0
+326	zero_last_value	value	state=1 negative=0 magnitude=0
+327	zero_first_value	value	state=1 negative=0 magnitude=0
+328	b4_array_input_emitter	refused	a call of what is not one method of the program is not interpreted yet
+329	c4_unit_reader_refused	refused	a place of this TYPE is not interpreted yet
+330	conversion_memory	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+331	orphan_carry	refused	a pointer to what the interpreter holds no record of
+332	orphan_print_after_adopt	refused	a pointer to what the interpreter holds no record of
+333	p6_address_dump	refused	a call of what is not one method of the program is not interpreted yet
+334	group_fill	refused	a write to what is no place of an activation is not interpreted yet
+335	mail_own_word	value	state=1 negative=0 magnitude=0
+336	success_write	value	state=1 negative=0 magnitude=0
+337	door_input	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+338	signature_inline	refused	a call of what is not one method of the program is not interpreted yet
+339	exchange	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+340	sys_thread	refused	sys.thread outside of the turn of a Thread
+341	native_rows_check	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+342	bell	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+343	root_read	value	state=1 negative=0 magnitude=0
+344	root_write	value	state=1 negative=0 magnitude=0
+345	root_hidden	value	state=1 negative=0 magnitude=0
+346	book_e105	value	state=1 negative=0 magnitude=0
+347	post_form	refused	a pointer to what the interpreter holds no record of
+348	array_literal	refused	a place of this TYPE is not interpreted yet
+349	signature_literal	refused	a place of this TYPE is not interpreted yet
+350	exchange_loop	refused	a pointer to what the interpreter holds no record of
+351	common_table	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+352	root_once	value	state=1 negative=0 magnitude=0
+353	root_slot	value	state=1 negative=0 magnitude=0
+354	two_threads	refused	sys.thread outside of the turn of a Thread
+355	sljit_wide	refused	a pointer to what the interpreter holds no record of
+356	shared_ref_5	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+357	include_inside	refused	a call of what is not one method of the program is not interpreted yet
+358	include_unreached	value	state=1 negative=0 magnitude=0
+359	own_service	value	state=1 negative=0 magnitude=0
+360	own_thread	refused	a call of what is not one method of the program is not interpreted yet
+361	post_named	refused	sys.thread outside of the turn of a Thread
+362	dot_call	refused	a call of what is not one method of the program is not interpreted yet
+363	native_rows_call	refused	a call of what is not one method of the program is not interpreted yet
+364	block_defaults	value	state=1 negative=0 magnitude=0
+365	dot_own_thread	refused	a call of what is not one method of the program is not interpreted yet
+366	post_values	refused	sys.thread outside of the turn of a Thread
+367	shared_ref_1	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+368	shared_ref_2	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+369	shared_ref_3	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+370	type_of_array	refused	a call of what is not one method of the program is not interpreted yet
+371	platform_names	value	state=1 negative=0 magnitude=0
+372	book_e067	refused	a path that names no one value is not interpreted yet
+373	book_g023	refused	a path that names no one value is not interpreted yet
+374	root_int_block	refused	a path that names no one value is not interpreted yet
+375	dot_import	refused	a call of what is not one method of the program is not interpreted yet
+376	root_int_write	refused	a path that names no one value is not interpreted yet
+377	post_undelivered	refused	sys.thread outside of the turn of a Thread
+378	post_result	refused	sys.thread outside of the turn of a Thread
+379	post_catch	refused	a pointer to what the interpreter holds no record of
+380	shared_ref_4	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+381	root_call	refused	a call of what is not one method of the program is not interpreted yet
+382	post_graphs	refused	sys.thread outside of the turn of a Thread
+383	book_e085	refused	a call of what is not one method of the program is not interpreted yet
+384	book_e087	refused	a call of what is not one method of the program is not interpreted yet
+385	decimal_signs	refused	a call of what is not one method of the program is not interpreted yet
+386	decimal_ops	not-run	no group NumbersDecimalOps in the graph
+387	decimal_values	not-run	no group NumbersDecimalValues in the graph
+388	decimal_compare	not-run	no group NumbersDecimalCompare in the graph
+389	power_check	not-run	no group NumbersPowerCheck in the graph
+390	operator_branches	not-run	no group NumbersOperatorBranches in the graph
+391	post_timeout	refused	a pointer to what the interpreter holds no record of
+392	root_kernel_name	refused	a call of what is not one method of the program is not interpreted yet
+393	decimal_compare_signs	refused	a call of what is not one method of the program is not interpreted yet
+394	catalogue_calls_start	refused	a pointer to what the interpreter holds no record of
+395	rows_interpreted	refused	a pointer to what the interpreter holds no record of
+396	at_group_input	refused	more arguments than the method has inputs
+397	lmx_field	value	state=1 negative=0 magnitude=0
+398	post_catch_values	refused	sys.thread outside of the turn of a Thread
+399	model_input	refused	sys.thread outside of the turn of a Thread
+400	hex_reader	refused	an index of what is no Array of a system TYPE or of pointers is not interpreted yet
+401	decimal_beside_int	refused	a call of what is not one method of the program is not interpreted yet
+402	choose_kept_type	refused	a call of what is not one method of the program is not interpreted yet
+403	sizeof_array	refused	a sizeof of what is no system TYPE and no pointer is not interpreted yet
+404	piece_call	refused	more arguments than the method has inputs
+405	book_example_103	refused	a call of what is not one method of the program is not interpreted yet
+406	type_array_element	refused	a call of what is not one method of the program is not interpreted yet
+407	type_array_formal	refused	a call of what is not one method of the program is not interpreted yet
+408	type_body_reads	refused	a call of what is not one method of the program is not interpreted yet
+409	type_formal_argument	refused	a call of what is not one method of the program is not interpreted yet
+410	type_formal_condition	refused	a call of what is not one method of the program is not interpreted yet
+411	type_formal_local	refused	a call of what is not one method of the program is not interpreted yet
+412	type_return_and_named	refused	a call of what is not one method of the program is not interpreted yet
+413	type_word_places	refused	a call of what is not one method of the program is not interpreted yet
+414	post_actual_fails	refused	a pointer to what the interpreter holds no record of
+415	post_interpreted	refused	sys.thread outside of the turn of a Thread
+416	linear_grouping	refused	a call of what is not one method of the program is not interpreted yet
+417	root_book_e072	refused	a path whose Structure is not found is not interpreted yet
+418	root_through	refused	a path whose Structure is not found is not interpreted yet
+419	type_word_names	value	state=1 negative=0 magnitude=0
+420	post_open_wait	refused	a pointer to what the interpreter holds no record of
+421	memory_returned	refused	a pointer to what the interpreter holds no record of
+422	local_decimal	value	state=1 negative=0 magnitude=0
+423	type_word_input	value	state=1 negative=0 magnitude=0
+424	linear_own	value	state=1 negative=0 magnitude=0
+425	post_several	refused	sys.thread outside of the turn of a Thread
+426	decimal_places	refused	a call of what is not one method of the program is not interpreted yet
+427	decimal_case_array	refused	a call of what is not one method of the program is not interpreted yet
+428	post_nine	refused	a pointer to what the interpreter holds no record of
+429	post_made_inside	refused	sys.thread outside of the turn of a Thread
+430	type_of_primitive	refused	a call of what is not one method of the program is not interpreted yet
+431	root_return	not-run	no method - at the top of the graph
+432	decimal_from_int	refused	a call of what is not one method of the program is not interpreted yet
+433	thread_names	refused	sys.thread outside of the turn of a Thread
+434	post_main	refused	a pointer to what the interpreter holds no record of
+435	post_main_fails	refused	a pointer to what the interpreter holds no record of
+436	decimal_int_sign	refused	a place of this TYPE is not interpreted yet

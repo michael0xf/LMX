@@ -193,3 +193,21 @@ context finds or creates shared canonical type descriptions and relocates the re
    of S's three actual header fields, in the order `parent`, `length`, `storage`», live addresses through which
    `(d\length)@ := n` writes past `sys.resize`. A slice of its own with its own cases; now only if e104 or e107
    call it on an instance.
+
+**The fact, and what it turns (examples, 24 Dec; read from code and refusals):** today `type(x)` and
+`sys.descriptor(int)` are Frames as written; no builder, reader or fold names them; the walk reads `int` as a name
+(e104 answers 15, «name int»). So point 2 is a slice. And e104 does call `sys.descriptor(obj)` on an Array.
+**One correction of point 2 (D).** «The finished record of the expression» holds only where the operand is a TYPE
+that is written: `sys.descriptor(int)` is fully determined, and the builder makes `{lmx address}` (:177). `type(x)`
+of a variable is NOT folded: :191 «A variable, user call or user operator leaves the part of the expression that
+depends on it in the graph». Its cell is the TYPE word of x's own DECLARATION record, which the builder has made
+and the start has bound; the translator knows which record that is. It adds no record: «компилятор граф не
+строит».
+**What e104 needs, line by line:**
+| The line | What it is | Whose |
+| --- | --- | --- |
+| `savedType :lmx type(obj)` | the TYPE word of an Array's record | done (examples, 9b150e679) |
+| `sys.descriptor(type(obj))` | the description itself, of a value known as a description | the walk |
+| `sys.descriptor(savedType)` | `savedType` is an `lmx`: told AT RUN whether it points at a shared description (the canonical arena owns it: then itself) or at an instance (then the three addresses); 12.2 «Resemblance in names or fields does not turn a user Structure into a system … descriptor» | the operator, at run |
+| `sys.descriptor(int)` | a TYPE written as an operand: the builder's finished record | the fold |
+| `sys.descriptor(obj)` | 13.4: a Structure of three live addresses, `parent`, `length`, `storage` | a slice of its own |

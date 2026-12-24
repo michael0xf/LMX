@@ -1,0 +1,95 @@
+# A declaration and a body handed to a method and called there: `iterate` (fable_pc, 24 December 2026; for examples and Opus)
+
+Sources: finder, `dev/k3-work/finder/ITERATE-GROUND.md` (e6ee93a95), read by me; the book's 7.7, 7.7.1, 8.1, 10.2,
+15.7.1, 17.2, 17.3, read by me. **Nothing run.** D marks what is mine.
+Book programs: e089 (the headed form) and e090 (the named form); both refused today, 15, «declaration iterate in
+numbers\demo» (`walk.lm2:8308`).
+**What the author did not name:** the record «entry and context» that stands for a supplied piece at run time, and
+the answer a piece gives to its caller (how it ended). No word of the author on `cycles` or `iterate` was found
+outside his own example of 23 November (the removed journal).
+
+## What the book fixes
+
+- 7.7: «A declaration Structure supplied as an actual is a DATA Structure … Passing it does not execute the
+  initializer.» «The method can later execute the retained declaration explicitly. Each reached execution repeats
+  the initializer and establishes or updates the corresponding place.»
+- «When the receiving method executes the supplied declaration, the declared place joins its root CODE namespace
+  … The associated body uses that same place and the live source places of the supplied context; entering the
+  body neither repeats the initializer nor copies the place … its physical parent remains the original argument
+  Structure. Retaining the form does not extend a finished activation's lifetime.»
+- 7.7.1: «`iteration()` explicitly calls next once and establishes or updates item. `body()` doubles that same item
+  and directly changes the original live total from demo.» «independent receiving executions do not share an item
+  stored in the source graph».
+- 17.3 (:3482): «associated declaration/body arguments keep the live source context required by their contracts.
+  This is a specific way of passing a region for later consumption, not implicit lookup into unrelated CODE
+  activations. It cannot revive an ended activation … keeping a CODE reference alone neither captures nor prolongs
+  the old frame.»
+- 15.7.1 (:2934): «A method implementation has no lexical parent; each actual callable occurrence supplies its own
+  Structure and context.»
+- :3761: «A lexically bound free name accesses the outer owner's actual place directly, without a temporary copy
+  or write-back.»
+- 10.2 (:1634): «Without a label, `break`, `continue` and `redo` select the nearest active loop».
+
+## Which of the two ways: the pieces become functions (D)
+
+**The declaration and the body are Structures of the graph, each gets its own C function, and the receiving method
+is compiled once.** Not the method written out at the place of each call.
+- *Projection.* Compiled methods are the projection of the executable parts of the graph. The two pieces ARE such
+  parts; the graph has one `iterate`. Writing `iterate` out at every call would project one method many times and
+  the pieces never. The author, 20 December: «Я не вводил ограничение на число генерируемых Си функций из метода
+  LMX», so two more functions from `demo` are his own allowance.
+- *Generality.* A method reached through a pointer, or compiled in another unit, cannot be written out at the
+  call; the pieces as functions serve every case, and one rule is enough.
+- *The interpreter.* It executes the same graph: `iteration()` and `body()` are calls of two Structures. With the
+  other way the interpreter would do something the compiled program does not.
+- Writing a known method out at its call stays possible later as an optimization that changes no answer.
+
+## What a supplied piece is at run time (D)
+
+**An entry and the live context of the activation it was written in**, the book's «its own Structure and context».
+- The context is the caller's activation, alive for the whole call (17.3: «live source context»; «cannot revive an
+  ended activation»). So nothing is copied and nothing is allocated: the record {entry, context} and the places
+  stand in the caller's own frame, and the receiver's inputs `@: iteration body` hold the addresses of two such
+  records.
+- **Every piece has one signature,** the context in and «how it ended» out, so that a receiver compiled once calls
+  whatever it is given. The kernel has such a signature for a body already (`Calls\Body`: the arena, the lexical
+  owner, the result); whether that one is taken is examples' and Opus's to say.
+- A piece names the caller's places as an inner method names its owner's: by their addresses, the hidden formals
+  the walk already makes (`walk.lm2:7079-7082`). The difference from a method reached by address is the one the
+  book states: that entry «makes each hidden place itself» from the graph (`walk.lm2:7591-7593`); a supplied piece
+  must get the LIVE places, so it cannot be a bare address of an entry.
+- **The place `item`** belongs to the receiving execution («joins its root CODE namespace»; «creates a local
+  place»). Its bytes are provided by the caller's activation, which alone knows its TYPE; one for each execution
+  of the call. The declaration's function writes it, the body's reads it. The receiver itself does not name it in
+  native L2 (a name not known when the receiver is translated).
+
+## How a piece ends
+
+| In the piece | What happens | The sentence |
+| --- | --- | --- |
+| it comes to its end | the call `body()` is over; the receiver goes on | 8.1 «ordinary completion of the body likewise leaves the call» |
+| `throw` | the failure goes to the receiver as from any call; e089's `catch: Stop:` takes it | 10.3 |
+| `break`, `continue` with no loop of the piece's own around them | they take the nearest ACTIVE loop, which is the receiver's `while` | :1634 |
+| bare `return` | ends the call of the piece, as its end does | 8 «ends the call» |
+| `return: value` | **no sentence**: the piece has no DATA that describes a result, and nothing says that it leaves the method it is written in | — |
+
+So a piece answers its caller with how it ended (came to its end, broke, continued, threw), and the receiver's
+call of it acts on that where it stands. The interpreter has those answers already (`Interpreter\flows`).
+
+## The slices
+
+1. **e089 and e090 as written:** the two pieces as functions with the one signature; the record {entry, context}
+   in the caller's frame; a call through an input that holds a piece; the place of the declaration; a `throw`
+   inside a piece reaching the receiver's `catch`. Both forms of the call are one graph (7.7.1: «The named
+   equivalent supplies the same two arguments»), so both programs pass or neither.
+   Cases: the book's table (four calls of next, three bodies, 12, position 3); the same with the receiver called
+   twice from one activation; the same from a method that calls itself.
+2. `break` and `continue` in a supplied body.
+3. The interpreter: the same two programs, the same answers.
+**Refused until its slice, by its name:** `break`/`continue` in a supplied body (until 2); `return: value` in a
+supplied body (until the author or the book says what receives it); the receiver naming the declared place; a
+piece kept and called after its activation has ended (native L2 cannot see it; checked L3 must).
+
+**Simple parts (haiku, mac-haiku):** the cases of slice 1 as programs with their expected values; the list of the
+book's other programs that hand a declaration or a body to a method (finder found none beside e089, e090).
+Not simple: everything else.

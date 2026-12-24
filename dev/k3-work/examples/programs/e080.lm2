@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e080: example 80 (LMX_semantics.en.md:913)
+# e080: example 80 (LMX_semantics.en.md:917)
 E080:
     import: @layout
     Counter:

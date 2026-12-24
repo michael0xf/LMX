@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e088: example 88 (LMX_semantics.en.md:1097)
+# e088: example 88 (LMX_semantics.en.md:1101)
 f :: (int -> (int int))
 fFlat :: int -> (int int)
 f3 :: int -> (int int int)

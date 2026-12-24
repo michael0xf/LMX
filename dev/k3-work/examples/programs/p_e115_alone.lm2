@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# p_e115_alone: example 115 (LMX_semantics.en.md:2782)
+# p_e115_alone: example 117 (LMX_semantics.en.md:2823)
 Library:
     const: limit :int 10
     counter :int 0

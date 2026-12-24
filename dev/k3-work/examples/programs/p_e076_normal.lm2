@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# p_e076_normal (part: the example's line without `, sequential := linear(...)`): example 76 (LMX_semantics.en.md:649)
+# p_e076_normal (part: the example's line without `, sequential := linear(...)`): example 76 (LMX_semantics.en.md:651)
 P_E076_NORMAL:
     import: @layout
     return: int

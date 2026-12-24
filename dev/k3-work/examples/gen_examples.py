@@ -21,7 +21,7 @@ for page in ("html/LMX_grammar.en.md", "html/LMX_semantics.en.md"):
             blocks.append((page.split("/")[1], at + 2, [line.rstrip("\r") for line in lines[at + 1:end]]))
             at = end
         at += 1
-assert len(blocks) == 124, len(blocks)
+assert len(blocks) == 126, len(blocks)
 
 
 def block(number, depth=0):
@@ -32,7 +32,7 @@ def block(number, depth=0):
 
 
 def program(name, numbers, text):
-    """text: the program; {e93} is block 93, {e93|2} the same two levels deeper; CHECK(got, want, label) one cell"""
+    """text: the program; {e94} is block 93, {e94|2} the same two levels deeper; CHECK(got, want, label) one cell"""
     def put(found):
         return block(int(found.group(1)), int(found.group(2) or 0))
 
@@ -99,7 +99,7 @@ program("e087", [87], "{e87}\n\n" + check("e087",
         "        direct :int First\\select(s := \"x\", n := 3)\n"
         "        CHECK[direct][3][e087 direct by its own names, book 3]\n"))
 
-program("e091", [91], "{e91}\n\n" + check("e091",
+program("e091", [92], "{e92}\n\n" + check("e091",
         "        a :int stream\\next()\n        b :int stream\\next()\n"
         "        c :int stream\\next()\n        d :int stream\\next()\n"
         "        CHECK[a][5][e091 first call, book 5]\n"
@@ -108,56 +108,56 @@ program("e091", [91], "{e91}\n\n" + check("e091",
         "        CHECK[d][-1][e091 fourth call, book -1]\n"
         "        CHECK[stream\\reads][4][e091 reads, book 4]\n"))
 
-program("e093", [93, 94], "{e93}\n\n" + check("e093",
-        "        got :int {e94}\n"
+program("e093", [94, 95], "{e94}\n\n" + check("e093",
+        "        got :int {e95}\n"
         "        CHECK[got][4797][e093 CoordinateProbe, book 4797]\n"
         "        CHECK[Scrambled\\x][9][e093 Scrambled x after, book 9]\n"))
 
-program("e096", [96], "{e96}\n\n" + check("e096",
+program("e096", [98], "{e98}\n\n" + check("e096",
         "        got :int LazyConditional\\run()\n"
         "        catch:\n"
         "            NotChosen:\n"
         "                differs := 1\n"
         "        CHECK[got][42][e096 lazy conditional, book 42]\n"))
 
-program("e099", [99], "{e99}\n\n" + check("e099",
+program("e099", [101], "{e101}\n\n" + check("e099",
         "        a :int 0\n        b :int 0\n        c :int 0\n"
         "        (a b c) := ArrayCopyProbe\\run()\n"
         "        CHECK[a][8][e099 destination0, book 8]\n"
         "        CHECK[b][99][e099 source0, book 99]\n"
         "        CHECK[c][99][e099 reference0, book 99]\n"))
 
-program("e100", [100], "{e100}\n\n" + check("e100",
+program("e100", [102], "{e102}\n\n" + check("e100",
         "        eight :int 8\n"
         "        half :@int Half\\half(right := @eight)\n"
         "        CHECK[half@][4][e100 half of 8, book 4]\n"))
 
-program("e109", [109], check("e109",
-        "{e109|2}\n"
+program("e109", [111], check("e109",
+        "{e111|2}\n"
         "        CHECK[selected][20][e109 occurrence 1, book 20]\n"
         "        zero :int S\\(0)field\n"
         "        CHECK[zero][10][e109 occurrence 0, book 10]\n"))
 
-program("e110", [110], check("e110",
-        "{e110|2}\n"
+program("e110", [112], check("e110",
+        "{e112|2}\n"
         "        CHECK[c][1][e110 c, book 1]\n"
         "        CHECK[b][2][e110 b, book 2]\n"
         "        CHECK[a][3][e110 a, book 3]\n"))
 
-program("e111", [111], check("e111",
+program("e111", [113], check("e111",
         "        A := B\n"
         "        CHECK[A\\x][7][e111 A x, book 7]\n"
         "        CHECK[A\\y][8][e111 A y, book 8]\n"
         "        CHECK[B\\x][7][e111 B x unchanged]\n"
         "        CHECK[B\\y][8][e111 B y unchanged]\n",
-        data="\n".join("    " + line if line.strip() else "" for line in block(111).split("\n")[:6]) + "\n"))
-assert block(111).split("\n")[6] == "A := B"
+        data="\n".join("    " + line if line.strip() else "" for line in block(113).split("\n")[:6]) + "\n"))
+assert block(113).split("\n")[6] == "A := B"
 
-program("e113", [113], "{e113}\n\n" + check("e113",
+program("e113", [115], "{e115}\n\n" + check("e113",
         "        got :int SharingProbe\\run()\n"
         "        CHECK[got][2121][e113 SharingProbe, book 2121]\n"))
 
-program("e117", [117], "{e117}\n\n" + check("e117",
+program("e117", [119], "{e119}\n\n" + check("e117",
         "        outer :int Example\\outer()\n"
         "        CHECK[outer][5][e117 outer, book 5]\n"
         "        seven :int Example\\change(7)\n"
@@ -166,32 +166,32 @@ program("e117", [117], "{e117}\n\n" + check("e117",
         "        CHECK[zero][10][e117 change of 0, book 10]\n"
         "        CHECK[Example\\x][1][e117 graph x, book 1]\n"))
 
-program("e118", [118], "{e118}\n\n" + check("e118",
+program("e118", [120], "{e120}\n\n" + check("e118",
         "        outer :int Example\\outer()\n"
         "        CHECK[outer][10][e118 outer, book 10]\n"
         "        CHECK[Example\\x][1][e118 graph x, book 1]\n"))
 
 # 119 and 120: the value the book names is a local of the caller's run, so the check lines stand after the example's
 # own last line of that run; no line of the example is changed.
-lines = block(119).split("\n")
+lines = block(121).split("\n")
 assert lines[3].strip() == "Callee\\work()"
-program("e119", [119], "\n".join(lines[:4]) + "\n"
+program("e119", [121], "\n".join(lines[:4]) + "\n"
         "        if: x != 5\n            Platform\\text_code\\line(\"e119 caller x, book 5\" x)\n"
         "            Seen\\differs := 1\n" + "\n".join(lines[4:]) + "\n\nSeen:\n    differs :int 0\n\n"
         + check("e119", "        Caller\\run()\n        differs := Seen\\differs\n"))
 
-lines = block(120).split("\n")
+lines = block(122).split("\n")
 assert lines[-1].strip() == "Context\\Worker\\work()"
-program("e120", [120], "\n".join(lines) + "\n"
+program("e120", [122], "\n".join(lines) + "\n"
         "        if: x != 9\n            Platform\\text_code\\line(\"e120 caller x, book 9\" x)\n"
         "            Seen\\differs := 1\n\nSeen:\n    differs :int 0\n\n"
         + check("e120", "        Caller\\run()\n        differs := Seen\\differs\n"))
 
-program("e121", [121], "{e121}\n\n" + check("e121",
+program("e121", [123], "{e123}\n\n" + check("e121",
         "        got :int Run\\run()\n"
         "        CHECK[got][31][e121 Run, book 31]\n"))
 
-program("e123", [123], "E123:\n    import: @layout\n{e123|1}\n    return: int\n    run:\n        differs :int 0\n"
+program("e123", [125], "E123:\n    import: @layout\n{e125|1}\n    return: int\n    run:\n        differs :int 0\n"
         "        Main()\n"
         "        CHECK[E123\\seen][9][e123 seen after Main, book 9]\n"
         "        CHECK[E123\\x][5][e123 graph x, book 5]\n"
@@ -199,7 +199,7 @@ program("e123", [123], "E123:\n    import: @layout\n{e123|1}\n    return: int\n 
         "        CHECK[E123\\seen][12][e123 seen after C with 12, book 12]\n"
         "        return: differs\n")
 
-program("e124", [124], "{e124}\n\n" + check("e124",
+program("e124", [126], "{e126}\n\n" + check("e124",
         "        a :int F\\f(7)\n        CHECK[a][7][e124 f of 7, book 7]\n"
         "        b :int F\\f(a := 7)\n        CHECK[b][7][e124 f of a 7, book 7]\n"
         "        c :int F\\f(0)\n        CHECK[c][0][e124 f of 0, book 0]\n"
@@ -243,13 +243,13 @@ data = "\n".join(line[4:] if line.strip() else line for line in data.split("\n")
     (head.replace("E080:\n    import: @layout\n", "") + data + "P_E080_NOCALL:\n    import: @layout\n    return: int\n    run:\n"
      + tail).replace("        call(@(Step\\add))\n", "").replace("!= 12", "!= 7").replace("e080 steps, book 12", "e080 two calls, 5 and 2")
     .replace("# e080:", "# p_e080_nocall (part: without the `call(...)` line; steps is then 7):"), encoding="utf-8")
-part("p_e124_f", "e124", "the block without G", drop=(block(124)[block(124).index("G:"):] + "\n\n", "        d :int G\\g(7)\n"))
+part("p_e124_f", "e124", "the block without G", drop=(block(126)[block(126).index("G:"):] + "\n\n", "        d :int G\\g(7)\n"))
 drop_cells("p_e124_f", "e124 g of 7, book 7")
 
 # 099 read inside the example's own run, so that the group result is not taken by a form of the check's own
-lines = block(99).split("\n")
+lines = block(101).split("\n")
 assert lines[-1].strip().startswith("return: (")
-program("p_e099_inside", [99], "\n".join(lines[:-1]) + "\n"
+program("p_e099_inside", [101], "\n".join(lines[:-1]) + "\n"
         "        if: destination[0] != 8 || source[0] != 99 || reference[0] != 99\n"
         "            Platform\\text\\line(\"e099 elements, book 8 99 99\")\n"
         "            Seen\\differs := 1\n" + lines[-1] + "\n\nSeen:\n    differs :int 0\n\n"
@@ -259,16 +259,16 @@ part("p_e099_nothrows", "p_e099_inside", "without the example's `throws:` line",
 part("p_e099_elements", "p_e099_nothrows", "without the example's `throws:`, `return: @` and `return: (...)` lines", drop=(
     "    return: @\n", "        return: (destination[0] source[0] reference[0])\n"))
 # 109 alone: the example's lines in run and nothing of the check beside them
-program("p_e109_alone", [109], "P_E109_ALONE:\n    return: int\n    run:\n{e109|2}\n        return: 0\n")
+program("p_e109_alone", [111], "P_E109_ALONE:\n    return: int\n    run:\n{e111|2}\n        return: 0\n")
 part("p_e079_position", "e079", "without the call by named positions", drop=("        second :int Model\\read((0)x := 5, (1)x := 8)\n",))
 drop_cells("p_e079_position", "e079 read by named positions, book 8")
 
 # the refusals the book names: each of these is expected to be refused at translation
 program("r079_body", [79], "{e79}\n".replace("{e79}", "{e79}").replace("x\n", "x\n") + check("r079_body",
         "        got :int Model\\read(x := 5)\n        differs := got - got\n"))
-program("r124_f", [124], "{e124}\n\n" + check("r124_f", "        got :int F\\f()\n        differs := got - got\n"))
-program("r124_g", [124], "{e124}\n\n" + check("r124_g", "        got :int G\\g()\n        differs := got - got\n"))
-program("r124_again", [124], "{e124}\n\n" + check("r124_again",
+program("r124_f", [126], "{e126}\n\n" + check("r124_f", "        got :int F\\f()\n        differs := got - got\n"))
+program("r124_g", [126], "{e126}\n\n" + check("r124_g", "        got :int G\\g()\n        differs := got - got\n"))
+program("r124_again", [126], "{e126}\n\n" + check("r124_again",
         "        a :int F\\f(7)\n        b :int F\\f()\n        differs := a - 7 + b - b\n"))
 # 7.2.1: by S:272 ("there is no intermediate int field") the path of the second x is Model\(1)x, not Model\(1)int\x
 program("p_e079_path", [79], "{e79}\n" + check("p_e079_path",
@@ -327,70 +327,79 @@ program("e090", [89, 90], "\n".join(lines[:at]) + "\n{e90|2}\n" + "\n".join(line
         "        CHECK[got][12][e090 demo by named actuals, book 12]\n"
         "        CHECK[numbers\\position][3][e090 final position, book 3]\n"))
 
+# 7.7.1 with the single-expression body of block 91 (added by the book): demo returns 6, the sum of 1, 2 and 3 (the book's own words)
+lines7 = block(89).split("\n")
+at7 = next(k for k, line in enumerate(lines7) if line.strip().startswith("cycles\\iterate:"))
+assert [line.strip() for line in lines7[at7 + 1:at7 + 3]] == ["item *= 2", "total += item"]
+program("e091_iterate", [89, 91], "\n".join(lines7[:at7]) + "\n{e91|2}\n" + "\n".join(lines7[at7 + 3:]) + "\n\n" + check("e091_iterate",
+        "        got :int numbers\\demo()\n"
+        "        CHECK[got][6][e091_iterate demo, book 6]\n"
+        "        CHECK[numbers\\position][3][e091_iterate final position, book 3]\n"))
+
 # 072: the example alone; e072 adds a read of Holder\\model\\a from the check, and the C of that read does not compile
 program("p_e072_alone", [72], "{e72}\n\n" + check("p_e072_alone", "        differs := 0\n"))
 
 # ---- the third portion: the rest of LMX_semantics.en.md (92-122)
 # 092 is the inside of a method: the names it uses (reserve_query, arena, item, result) are given here
-program("e092", [92], "Item:\n    length :size_t 5\n\nreserve_query:\n    arena :int\n    item :@Item\n    return: @size_t\n"
+program("e092", [93], "Item:\n    length :size_t 5\n\nreserve_query:\n    arena :int\n    item :@Item\n    return: @size_t\n"
         "    find:\n        return: 0\n\nHolder:\n    return: int\n    m:\n        arena :int 0\n        item :@Item @Item\n        cell :size_t 0\n"
-        "        result :@size_t @cell\n{e92|2}\n\n" + check("e092",
+        "        result :@size_t @cell\n{e93|2}\n\n" + check("e092",
         "        code :int Holder\\m()\n        CHECK[code][0][e092 return, book 0]\n"))
 # the value the book names for 092 is read before the example's own last line
 text = (here / "programs" / "e092.lm2").read_text(encoding="utf-8")
-assert block(92).split("\n")[-1] == "return: 0" and "place@\n        return: 0\n" in text
+assert block(93).split("\n")[-1] == "return: 0" and "place@\n        return: 0\n" in text
 text = text.replace("place@\n        return: 0\n", "place@\n        if: cell != 5\n            return: 1\n        return: 0\n", 1)
 (here / "programs" / "p_e092_checked.lm2").write_text(text.replace("E092", "P_E092_CHECKED").replace("# e092:",
     "# p_e092_checked (the cell result points to is read before `return: 0`):"), encoding="utf-8")
-program("e095", [95], "checkIncrement:\n    return: int\n    run:\n        return: 1\n\nHolder:\n    op :int 1\n{e95|1}\n\n"
+program("e095", [96], "checkIncrement:\n    return: int\n    run:\n        return: 1\n\nHolder:\n    op :int 1\n{e96|1}\n\n"
         + check("e095", "        differs := 0\n"))
-program("e097", [97], "{e97}\n\n" + check("e097", "        differs := 0\n"))
-lines = block(98).split("\n")
+program("e097", [99], "{e99}\n\n" + check("e097", "        differs := 0\n"))
+lines = block(100).split("\n")
 assert lines[-1].strip() == "observed :int badValue"
-text = block(98)
+text = block(100)
 assert "Hello:\n    run:\n" in text
 text = text.replace("Hello:\n    run:\n", "Hello:\n    return: int\n    run:\n", 1) + "\n        return: first * 10 + second"
-program("e098", [98], text + "\n\n" + check("e098",
+program("e098", [100], text + "\n\n" + check("e098",
         "        got :int Hello\\run()\n        CHECK[got][12][e098 each handler once, first 1 second 2]\n"))
-lines = block(101).split("\n")
+lines = block(103).split("\n")
 assert len(lines) == 5
-program("e101", [101], "A:\n    return: int\n    m:\n        " + lines[0] + "\n        return: values[1][0]\n"
-        "B:\n    return: int\n    m:\n        " + lines[1] + "\n        return: values[1][0]\n"
-        "C:\n    return: int\n    m:\n        " + lines[2] + "\n        return: values[1][0]\n"
+program("e101", [103], "A:\n    return: int\n    m:\n        " + lines[0] + "\n        return: values[1][0]\n"
+        "B:\n    return: int\n    m:\n        " + lines[1] + "\n        return: values[3]\n"
+        "C:\n    return: int\n    m:\n        " + lines[2] + "\n        return: values[3]\n"
         "D:\n    return: int\n    m:\n        " + lines[3] + "\n        " + lines[4] + "\n        return: values[1][0]\n\n"
-        + check("e101", "".join(f"        {v} :int {n}\\m()\n        CHECK[{v}][4][e101 {n} row 1 column 0, 4]\n"
+        + check("e101", "".join(f"        {v} :int {n}\\m()\n        CHECK[{v}][4][e101 {n} fourth element, 4]\n"
                                 for v, n in (("a", "A"), ("b", "B"), ("c", "C"), ("d", "D")))))
-program("e102", [102], "myStruct:\n    a :int 1\ntemplates:\n    b :int 2\n\nHolder:\n    return: int\n    m:\n{e102|2}\n"
+program("e102", [104], "myStruct:\n    a :int 1\ntemplates:\n    b :int 2\n\nHolder:\n    return: int\n    m:\n{e104|2}\n"
         "        return: 0\n\n" + check("e102", "        Holder\\m()\n"))
-program("e103", [103], check("e103", "{e103|2}\n        CHECK[shortType != longerType][0][e103 one description, book]\n"))
-program("e104", [104], check("e104", "{e104|2}\n"))
-program("e105", [58, 105], "{e58}\n\n" + check("e105",
+program("e103", [105], check("e103", "{e105|2}\n        CHECK[shortType != longerType][0][e103 one description, book]\n"))
+program("e104", [106], check("e104", "{e106|2}\n"))
+program("e105", [58, 107], "{e58}\n\n" + check("e105",
         "        got :int light\\(choose(type(pixel)))\\white()\n        CHECK[got][255][e105 int branch, 255]\n"))
-program("e106", [106], 'include: "<math.h>"\n\n{e106}\n\n' + check("e106",
+program("e106", [108], 'include: "<math.h>"\n\n{e108}\n\n' + check("e106",
         "        got :double math\\case\\double\\sqrt(4.0)\n        CHECK[got][2.0][e106 sqrt of 4]\n"))
-program("r106_short", [106], 'include: "<math.h>"\n\n{e106}\n\n' + check("r106_short",
+program("r106_short", [108], 'include: "<math.h>"\n\n{e108}\n\n' + check("r106_short",
         "        got :double math\\double\\sqrt(4.0)\n        differs := (cast: (int) (got - got))\n"))
-lines = block(107).split("\n")
+lines = block(109).split("\n")
 assert len(lines) == 3 and lines[1].startswith("math") and lines[2].startswith("math")
-program("e107", [106, 107], 'include: "<math.h>"\n\n{e106}\n\n' + check("e107",
+program("e107", [108, 109], 'include: "<math.h>"\n\n{e108}\n\n' + check("e107",
         "        x :double 4.0\n        " + lines[0] + "\n        a :double " + lines[1] + "\n        b :double " + lines[2] + "\n"
         "        CHECK[a][2.0][e107 through T]\n        CHECK[b][2.0][e107 through type of x]\n"))
-program("e112", [112], "{e112}\n\n" + check("e112",
+program("e112", [114], "{e114}\n\n" + check("e112",
         "        CHECK[Copied\\x][5][e112 copied x, 5]\n        CHECK[Copied\\y][8][e112 copied y, 8]\n"))
-program("e114", [112, 114], "{e112}\n{e114}\n\n" + check("e114",
+program("e114", [114, 116], "{e114}\n{e116}\n\n" + check("e114",
         "        CHECK[Combined\\x][5][e114 x of the model, 5]\n        CHECK[Combined\\y][9][e114 y replaced, 9]\n"))
-program("e115", [115], "{e115}\n    return: int\n    get:\n        return: limit + Settings\\width + Tool\\value\n\n"
+program("e115", [117], "{e117}\n    return: int\n    get:\n        return: limit + Settings\\width + Tool\\value\n\n"
         + check("e115", "        got :int Use\\get()\n        CHECK[got][15][e115 limit width value, 10 2 3]\n"))
-program("p_e101_alone", [101], "A:\n    return: int\n    m:\n        " + block(101).split("\n")[0] + "\n        return: 0\n\n"
+program("p_e101_alone", [103], "A:\n    return: int\n    m:\n        " + block(103).split("\n")[0] + "\n        return: 0\n\n"
         + check("p_e101_alone", "        A\\m()\n"))
-program("p_e106_alone", [106], "{e106}\n\n" + check("p_e106_alone", "        differs := 0\n"))
-program("p_e112_alone", [112], "{e112}\n\n" + check("p_e112_alone", "        differs := 0\n"))
-program("p_e115_alone", [115], "{e115}\n\n" + check("p_e115_alone", "        differs := 0\n"))
-program("e116", [116], "{e116}\n\n" + check("e116", "        differs := 0\n"))
-program("r122", [122], "{e122}\n\n" + check("r122", "        Worker\\work()\n"))
+program("p_e106_alone", [108], "{e108}\n\n" + check("p_e106_alone", "        differs := 0\n"))
+program("p_e112_alone", [114], "{e114}\n\n" + check("p_e112_alone", "        differs := 0\n"))
+program("p_e115_alone", [117], "{e117}\n\n" + check("p_e115_alone", "        differs := 0\n"))
+program("e116", [118], "{e118}\n\n" + check("e116", "        differs := 0\n"))
+program("r122", [124], "{e124}\n\n" + check("r122", "        Worker\\work()\n"))
 # :3644 "`missing :int 9` permits the use and leaves outer x at 5": written in Worker's DATA
-lines = block(122).split("\n")
-program("p_e122_given", [122], "\n".join(lines[:1]) + "\n    missing :int 9\n" + "\n".join(lines[1:]) + "\n\n"
+lines = block(124).split("\n")
+program("p_e122_given", [124], "\n".join(lines[:1]) + "\n    missing :int 9\n" + "\n".join(lines[1:]) + "\n\n"
         + check("p_e122_given", "        Worker\\work()\n"))
 
 # ---- the grammar book, blocks 1-63: programs only where the book gives a value or an outcome
@@ -484,5 +493,13 @@ texts("g062", [62], [(first, "a\\n) # not syntax\\n\\\"\\\"\\\" stays data\\nb",
                      (second, "c\\n( # not syntax\\n''' stays data\\nd", 32, "g062 second literal")])
 texts("g063", [63], [("\n" + "\n".join(block(63).split("\n")[1:-1]), "alpha\\n=== literal content\\nbeta", 30,
                       "g063 the fenced field")])
+
+# The committed programs name a member of a package with a dot (ed72e339a: Platform.text_code, Memory.left_right_count).
+# The generator builds the backslash form, which drop_cells and part read back while it runs, so this pass comes last.
+for path in sorted((here / "programs").glob("*.lm2")):
+    text = path.read_text(encoding="utf-8")
+    dotted = re.sub(r"(Platform|Memory)\\([A-Za-z_][A-Za-z_0-9]*)", r"\1.\2", text)
+    if dotted != text:
+        path.write_text(dotted, encoding="utf-8")
 
 print(len(list((here / "programs").glob("*.lm2"))), "programs")

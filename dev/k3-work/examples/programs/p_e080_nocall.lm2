@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# p_e080_nocall (part: without the `call(...)` line; steps is then 7): example 80 (LMX_semantics.en.md:913)
+# p_e080_nocall (part: without the `call(...)` line; steps is then 7): example 80 (LMX_semantics.en.md:917)
 Counter:
     steps :int 0
 

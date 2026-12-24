@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# p_e081_noconst: example 81 (LMX_semantics.en.md:938)
+# p_e081_noconst: example 81 (LMX_semantics.en.md:942)
 D:
     return: int
     Inner(return: 7)

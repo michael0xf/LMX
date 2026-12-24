@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e100: example 100 (LMX_semantics.en.md:1885)
+# e100: example 102 (LMX_semantics.en.md:1922)
 Half:
     right :@int
     return: @int

@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e083: example 83 (LMX_semantics.en.md:991)
+# e083: example 83 (LMX_semantics.en.md:995)
 SumData:
     int: a b
     return: int

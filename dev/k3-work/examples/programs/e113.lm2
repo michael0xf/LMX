@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e113: example 113 (LMX_semantics.en.md:2384)
+# e113: example 115 (LMX_semantics.en.md:2425)
 SharedValue:
     value :int 7
 

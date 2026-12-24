@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e078: example 78 (LMX_semantics.en.md:803)
+# e078: example 78 (LMX_semantics.en.md:807)
 MatrixPowerValues:
     return: @
     run:

@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e095: example 95 (LMX_semantics.en.md:1461)
+# e095: example 96 (LMX_semantics.en.md:1478)
 checkIncrement:
     return: int
     run:

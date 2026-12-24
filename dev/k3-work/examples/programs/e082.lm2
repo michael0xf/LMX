@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e082: example 82 (LMX_semantics.en.md:979)
+# e082: example 82 (LMX_semantics.en.md:983)
 SumSignature :: (int: a b; return: int)
 SameSignature :: (int: first := 7, second := computeDefault(); return: int)
 WithHelper :: (x :int computeDefault(); Helper(internal :int 3), return: int)

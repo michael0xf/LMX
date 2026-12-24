@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e092: example 92 (LMX_semantics.en.md:1305)
+# e092: example 93 (LMX_semantics.en.md:1322)
 Item:
     length :size_t 5
 

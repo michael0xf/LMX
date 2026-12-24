@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# p_e122_given: example 122 (LMX_semantics.en.md:3637)
+# p_e122_given: example 124 (LMX_semantics.en.md:3678)
 Worker:
     missing :int 9
     work:

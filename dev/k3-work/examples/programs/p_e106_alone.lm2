@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# p_e106_alone: example 106 (LMX_semantics.en.md:2126)
+# p_e106_alone: example 108 (LMX_semantics.en.md:2165)
 math:
     case:
         double:

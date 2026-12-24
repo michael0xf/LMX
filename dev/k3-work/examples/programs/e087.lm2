@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# e087: example 87 (LMX_semantics.en.md:1061)
+# e087: example 87 (LMX_semantics.en.md:1065)
 SelectSignature :: (count :int; text :[]char; return: int)
 
 First:

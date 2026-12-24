@@ -1,21 +1,22 @@
 include: "<stddef.h>"
 
 # shared_ref_4.lm2 (mac-haiku, 23 December 2026; for mac-sonnet: case 4 of «The cases first» in dev/k3-actors/fable/SHARED-REFERENCES-IN-SAVED-TEXT-20261223.md).
-# The graph: Root holds Source (a Structure with v :int 3) and Holder, whose one cell is declared `cell :int 0`.
-# The program aims the places at run time, after the base text is read: after copy(@Source), which leaves parents intact, Holder's cell holds Source's Structure: the record of Source is put into the cell, as writer_copy.lm2 does.
+# The graph: Root holds A (a Structure that holds S, with v :int 3) and the cell B, declared `B :int 0` in Root. No copy of S anywhere.
+# The program aims the places at run time, after the base text is read: the program writes the address of A\S into the slot of B (the record of S goes into the slot, as in the earlier version of this case; no copy).
 # The checks: sys.toLmx gives a text that is EXACTLY the expected text below; sys.fromLmx of it and sys.toLmx again give the same bytes;
-# and the identity holds in the restored graph: Holder's cell, after the restore, is Source itself: one Structure, not a copy. Each failed check returns its own code (set-up 1 to 3, texts 4 to 7, set-up 8 to 10, identity 11 to 15).
+# and the identity holds in the restored graph: after the restore, B holds the address of A\S, the same S that A holds (not a copy of it). Each failed check returns its own code (set-up 1 to 3, texts 4 to 7, set-up 8 to 10, identity 11 to 15).
 # The expected text is the Writer's own markup, as mac-sonnet's run printed it for slice 1 (no trailing line break): a Structure is `name(` ... `)`,
 # a pointer place is `name :TYPE @path` with the declared TYPE (the page's form, line 55); a target written later is reached through the common
 # ancestor, and a Structure whose parent is another's is a mention `name: Other` (case 4):
 #   Root:
-#       Source:
-#           v :int 3
-#       Holder:
-#           cell: Source
+#       A:
+#           S:
+#               v :int 3
+#       B: A\S
+#   acceptance, next to B: A\S: toLmx gives the expected text above exactly, once; fromLmx and toLmx give the same bytes; in the restored graph A's S is A's own, and B holds the address of A\S (the same S), not a copy.
 # What today's Writer does (read on 23 December on f472c8b6b, nothing run here; the printed forms: mac-sonnet's run on 1a47c49fa+b3ae4db17 gives the addresses, their slice 1 gives the forms above):
-# - The Writer decides by TYPE alone (graph_walk.lm2:169-170): Source is written where the cell is, as an ordinary child. Its parent Root is never mentioned, and there is no refusal (writer.lm2:54-62).
-# - The text is then read back with the Builder making the Structure being built the parent of each child (builder.lm2:160, 1418): the copy's own parent does not survive the text.
+# - Today's Writer (read on f472c8b6b, nothing run here) takes the record in B as a Structure again, where the cell is, and writes S a second time as a copy (graph_walk.lm2:169-173). The page's mention `B: A\S` (no @, line 137) is not written yet.
+# - The exact text of this case is for mac-sonnet to check when their writer is ready; until then the expected text is the page's form, not a run.
 # Corrected on 23 December after mac-sonnet's run (SHARED-REFS-20261223.md): the text is made with Literal\arena_bytes_count\text, the lookups start at root,
 # and the pointer record is written and read through the record itself, (cast: (@@) cell). Not run: check_file only; the run is mac-sonnet's. Not verified
 # here: that the record's first word is its address (the run decides; builder.lm2:196 writes `{@T 0}`).
@@ -26,7 +27,7 @@ SharedRef4:
         arena :@KernelArena Arena\chunk_size\create(4096U)
         if: arena = 0 || Types\arena_to_int\start(arena) != 0
             return: 1
-        source :@char "Root:\n    Source:\n        v :int 3\n    Holder:\n        cell :int 0\n"
+        source :@char "Root:\n    A:\n        S:\n            v :int 3\n    B :int 0\n"
         bytes :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
         if: bytes = 0
             return: 2
@@ -36,16 +37,18 @@ SharedRef4:
         rootStruct :@KernelLmx SharedRef4\lookup\find(arena root "Root")
         if: rootStruct = 0
             return: 8
-        sourceStruct :@KernelLmx SharedRef4\lookup\find(arena rootStruct "Source")
-        holder :@KernelLmx SharedRef4\lookup\find(arena rootStruct "Holder")
-        if: sourceStruct = 0 || holder = 0
+        aStruct :@KernelLmx SharedRef4\lookup\find(arena rootStruct "A")
+        if: aStruct = 0
             return: 9
-        cells :@@ (cast: (@@) holder\storage)
-        cells[0] := (cast: (@) sourceStruct)
+        sStruct :@KernelLmx SharedRef4\lookup\find(arena aStruct "S")
+        if: sStruct = 0
+            return: 9
+        rootCells :@@ (cast: (@@) rootStruct\storage)
+        rootCells[1] := (cast: (@) sStruct)
         text :@KernelLmx sys.toLmx(arena root)
         if: text = 0
             return: 4
-        expected :@char "Root:\n    Source:\n        v :int 3\n    Holder:\n        cell: Source"
+        expected :@char "Root: A(S(\n    v :int 3\n)) B: A\\S"
         if: length(text) != Memory\text\measure(expected) || Memory\left_right_count\compare((cast: (@char) text\storage) expected Memory\text\measure(expected)) != 0
             return: 5
         again :@KernelLmx sys.fromLmx(arena text)
@@ -57,14 +60,14 @@ SharedRef4:
         rootStruct2 :@KernelLmx SharedRef4\lookup\find(arena again "Root")
         if: rootStruct2 = 0
             return: 11
-        source2 :@KernelLmx SharedRef4\lookup\find(arena rootStruct2 "Source")
-        holder2 :@KernelLmx SharedRef4\lookup\find(arena rootStruct2 "Holder")
-        if: source2 = 0 || holder2 = 0
+        aStruct2 :@KernelLmx SharedRef4\lookup\find(arena rootStruct2 "A")
+        if: aStruct2 = 0
             return: 12
-        cell2 :@KernelLmx SharedRef4\lookup\find(arena holder2 "cell")
-        if: cell2 = 0
+        sStruct2 :@KernelLmx SharedRef4\lookup\find(arena aStruct2 "S")
+        if: sStruct2 = 0
             return: 13
-        if: (cast: (@) cell2) != (cast: (@) source2)
+        cells2 :@@ (cast: (@@) rootStruct2\storage)
+        if: cells2[1] != (cast: (@) sStruct2)
             return: 14
         return: 0
     lookup:

@@ -64,8 +64,11 @@ translate "$OUT/3/lmx" "$OUT/4" "product 3, by product 2"
 for n in 2 3 4; do
     echo "$n: C $(shasum -a 256 "$OUT/$n/lmx.c" | cut -c1-16) ($(wc -c < "$OUT/$n/lmx.c" | tr -d ' ') bytes)"
 done
+# from the seed the 3rd may differ from the 4th by one line of its head (kernel 201 on arm64, found by mac): then the 4th is asked against a 5th
 if cmp -s "$OUT/3/lmx.c" "$OUT/4/lmx.c" && { [ ! -f "$OUT/3/lmx.lmx" ] || cmp -s "$OUT/3/lmx.lmx" "$OUT/4/lmx.lmx"; }; then
     echo "=== GENERATIONS EQUAL"
+elif mkdir -p "$OUT/5" && build "$OUT/4/lmx.c" "$OUT/4/lmx" && translate "$OUT/4/lmx" "$OUT/5" "product 4, by product 3" && cmp -s "$OUT/4/lmx.c" "$OUT/5/lmx.c" && { [ ! -f "$OUT/4/lmx.lmx" ] || cmp -s "$OUT/4/lmx.lmx" "$OUT/5/lmx.lmx"; }; then
+    echo "=== GENERATIONS EQUAL (4th and 5th)"
 else
     echo "=== GENERATIONS DIFFER"; exit 1
 fi

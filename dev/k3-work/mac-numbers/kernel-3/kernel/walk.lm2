@@ -11291,15 +11291,13 @@ immutable:
                 if: holder = 0
                     return: 0
                 head :@KernelLmx Names\arena_slot\lookup(arena node)
-                calls :int 0
-                if: field = Printer\field\frame && head != 0
-                    if: Walk\lmx_text_to_int\among(head "if else while for each until return break continue throw catch := cast sizeof") = 0 && Operations\list_name_to_ref_sign\row(state\ops head) = 0
-                        calls := 1
                 cells :@@ (cast: (@@) holder\storage)
                 at :size_t 0U
                 while: at < length(holder)
-                    if: calls != 0 && (cast: (@byte) (cells + at)) = (cast: (@byte) slot)
-                        return: 1
+                    # whether this node is a call is asked only where slot stands right in it: that is the rare case of the walk down
+                    if: (cast: (@byte) (cells + at)) = (cast: (@byte) slot) && field = Printer\field\frame && head != 0
+                        if: Walk\lmx_text_to_int\among(head "if else while for each until return break continue throw catch := cast sizeof") = 0 && Operations\list_name_to_ref_sign\row(state\ops head) = 0
+                            return: 1
                     if: Walk\state_node_slot_size_to_int_piece\supplied(state cells + at slot depth + 1U) != 0
                         return: 1
                     at := at + 1U

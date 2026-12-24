@@ -1,7 +1,7 @@
 include: "<stddef.h>"
 include: "<stdio.h>"
 
-# sizeof of an Array is the size of its elements (opus, 24 December; LMX_semantics :105): constant extents, an open one by length, a written Array TYPE; a pointer to an Array is a pointer
+# sizeof of an Array is the size of its elements (opus, 24 December; LMX_semantics :105): constant extents, an open one by length, a written Array TYPE; `@[]T` and `@[N]T` are read as the Array TYPE (walk.lm2, view classify: both are the address of the record), so they answer as it
 SizeofArray:
     return: int
     open:
@@ -14,11 +14,12 @@ SizeofArray:
         three :[3]int
         square :[2][3]int
         pointed :@[]int @three
+        fixed :@[3]int @three
         if: sizeof(text) != 64U
             return: 1
         if: sizeof(three) != 3U * sizeof(int) || sizeof(square) != 6U * sizeof(int)
             return: 2
-        if: sizeof(three[0]) != sizeof(int) || sizeof(pointed) != sizeof(@)
+        if: sizeof(three[0]) != sizeof(int) || sizeof(fixed) != 3U * sizeof(int) || sizeof(pointed) != 3U * sizeof(int)
             return: 3
         if: sizeof([64]char) != 64U || sizeof([2][3]int) != 6U * sizeof(int)
             return: 4

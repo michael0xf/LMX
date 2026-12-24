@@ -35,6 +35,15 @@ if [ "$WALK" = 1 ]; then
             > "$EXPORT/lmx-dev/kernel-3/tests/group_pointer_takes_array.lm2" || exit 2
     fi
 fi
+if [ -n "${OVERLAY:-}" ]; then
+    # OVERLAY=<dir> lays the files of <dir>/kernel/ over the commit's lmx-dev/kernel-3/kernel before the tool is made (mac-haiku, 24 December 2026:
+    # the trace copy of the interpreter for mac-sonnet's refusals). Nothing else of the commit changes; the tool and its sources carry the overlay.
+    OVERLAY=$(cd "$OVERLAY" && pwd) || exit 2
+    for f in "$OVERLAY"/kernel/*.lm2; do
+        cp "$f" "$EXPORT/lmx-dev/kernel-3/kernel/$(basename "$f")" || { echo "no overlay file $f"; exit 2; }
+    done
+    echo "overlay: $(ls "$OVERLAY"/kernel/*.lm2 | wc -l | tr -d ' ') kernel file(s) from $OVERLAY laid over the export"
+fi
 if [ -n "${PREBUILT:-}" ]; then
     # PREBUILT=<dir> takes the tool as it is: lmx and lmx.lmx of a build of this commit, copied here, nothing built (mac-haiku, 23 December 2026,
     # by mac-opus's order: the tool of 0d859c8d2 that his build made, the commit's recipe not used for it). The sources below still come from the export.

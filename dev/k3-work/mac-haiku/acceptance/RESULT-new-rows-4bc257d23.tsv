@@ -1,0 +1,13 @@
+case	expected	got	note
+array_links_copy	0	0	a Structure named in a list of links is its graph node; an Array of Structures copied from another takes its length
+array_pointer	0	0	a pointer to an Array is a pointer place: rebound by @u, another pointer and 0, copied into by an Array value, an input @[]int shares
+array_pointer_refused	refused:11	refused:11	an Array place takes no pointer to an Array
+collect_waits	0	0	a post that waits keeps its handlers through a collection
+decimal_field	0	tcc:1 RED	packages: numbers; a written value of a decimal field is a record of the bytes decNumber makes, 60 spellings
+decimal_print	0	0	a graph with decimal fields printed and read back to the same bytes, no library
+decimal_text	0	tcc:1 RED	packages: numbers; a decimal to its text by the library
+interpreter_decimal	0	tcc:1 RED	packages: numbers; decimal in the interpreter: locals, an input, a result, the signs, a made Thread
+interpreter_decimal_no_package	0	0	a decimal in the interpreter with no package of numbers: refused by the library, the program goes on
+interpreter_decimal_refused	0	tcc:1 RED	packages: numbers; what a decimal does not take in the interpreter is refused in words
+iterate_book	0	0	`cycles\iterate:` of the book: a declaration and a body handed to a method, `throw: Stop` from the declaration caught by its `catch:`
+iterate_twice	0	0	the same called twice from one activation

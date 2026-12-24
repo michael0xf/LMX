@@ -1,0 +1,13 @@
+# case	test file	entry	expected exit	note
+array_links_copy	array_links_copy.lm2	ArrayLinksCopy\run	0	a Structure named in a list of links is its graph node; an Array of Structures copied from another takes its length
+array_pointer	../programs/array_pointer.lm2	ArrayPointer\run	0	a pointer to an Array is a pointer place: rebound by @u, another pointer and 0, copied into by an Array value, an input @[]int shares
+array_pointer_refused	../programs/array_pointer_refused.lm2	ArrayPointerRefused\run	refused:11	an Array place takes no pointer to an Array
+collect_waits	collect_waits.lm2	CollectWaits\run	0	a post that waits keeps its handlers through a collection
+decimal_field	decimal_field.lm2	DecimalField\run	0	packages: numbers; a written value of a decimal field is a record of the bytes decNumber makes, 60 spellings
+decimal_print	decimal_print.lm2	DecimalPrintCheck\run	0	a graph with decimal fields printed and read back to the same bytes, no library
+decimal_text	decimal_text.lm2	DecimalText\run	0	packages: numbers; a decimal to its text by the library
+interpreter_decimal	../programs/interpreter_decimal.lm2	-	0	packages: numbers; decimal in the interpreter: locals, an input, a result, the signs, a made Thread
+interpreter_decimal_no_package	../programs/interpreter_decimal_no_package.lm2	-	0	a decimal in the interpreter with no package of numbers: refused by the library, the program goes on
+interpreter_decimal_refused	../programs/interpreter_decimal_refused.lm2	-	0	packages: numbers; what a decimal does not take in the interpreter is refused in words
+iterate_book	iterate_book.lm2	IterBookHeader\run	0	`cycles\iterate:` of the book: a declaration and a body handed to a method, `throw: Stop` from the declaration caught by its `catch:`
+iterate_twice	iterate_twice.lm2	IterTwiceHeader\run	0	the same called twice from one activation

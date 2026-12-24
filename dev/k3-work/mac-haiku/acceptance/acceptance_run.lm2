@@ -8,6 +8,8 @@ include: "<stdio.h>"
 # ONE graph: the components are read the way the tool reads them (Tool\arena_components_folder_path_whole_index_root\read, as
 # lmx-dev/kernel-3/tests/catalogue_calls.lm2 reads them). The entry is walked from the root of that graph by its names, and the method is run with no
 # arguments by Interpreter\arena_group_method_arguments_result_rule_to_int\run, as lmx-dev/kernel-3/tests/interpreter_check.lm2 runs a program.
+# The argument lists are those of kernel 8355c3dd6 and on: the read with its folders, the run with named and payload given as 0. The wrapper of
+# the kernels before it is the 12-argument one of commit 2930d4975.
 # Before each case the process prints `begin <case>` and flushes; after it, one outcome line, flushed as well:
 #   RESULT <case> value state=S negative=N magnitude=M   the method returned; the value is known where S is 1 (Static\states\known)
 #   RESULT <case> refused WORDS                          the interpreter refused the method; WORDS are the rule's own words, verbatim
@@ -98,7 +100,8 @@ AcceptanceRun:
             root_read :@ 0
             settled :size_t 0U
             before :size_t 0U
-            read_code :int Tool\arena_components_folder_path_whole_index_root\read(arena arena components 0 sources_folder program_path whole index 0 @settled @before @root_read)
+            # the read as the tool of kernel 8355c3dd6 has it (tool.lm2): packages, then folders (0 here), the sources, onto 0, the three outputs
+            read_code :int Tool\arena_components_folder_path_whole_index_root\read(arena arena components 0 0 sources_folder program_path whole index 0 @settled @before @root_read)
             if: read_code != 0
                 c.printf("NOT-RUN %s the tool's read refuses the sources: code %d\n" case_name read_code)
                 return: 0
@@ -144,7 +147,8 @@ AcceptanceRun:
                 c.printf("NOT-RUN %s no memory for the result\n" case_name)
                 return: 0
             said :@char 0
-            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 answer @said)
+            # named and payload are given as 0 here: an omitted default is read from the program's graph (found by mac-opus)
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 answer @said 0 0)
             if: flow = Interpreter\flows\returned
                 c.printf("RESULT %s value state=%d negative=%d magnitude=%llu\n" case_name answer\state answer\negative answer\magnitude)
             if: flow = Interpreter\flows\refused && said != 0

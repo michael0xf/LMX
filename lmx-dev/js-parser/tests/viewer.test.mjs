@@ -1025,6 +1025,8 @@ function navigationFixture(document, root) {
   assert.ok(normalization, 'Navigation normalization changed');
   const api = runInNewContext(
     normalization + '\nlet lastMatch = null; const toolbarOffset = () => 40;\n'
+      // closedDetailsForNode is declared in the same function as rangeTop, before it: the cut must carry it too
+      + between(navigationSource, '  const rawSourceRows =', '  const lineRowsForPage =')
       + between(navigationSource, '  const textLines =', '  const centerTarget =')
       + between(navigationSource, '  const findFirst =', '  const runFind =')
       + `\n({ matches, makeRange, findFirst, findLast, findAfterLast, findBeforeLast, findFromViewport,

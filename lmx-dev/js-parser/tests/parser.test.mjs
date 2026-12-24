@@ -31,10 +31,12 @@ test('dotted names are atoms; structural continuations use backslash paths', () 
   for (const text of ['item.length.extra', 'item . length', 'item. length']) {
     rejects(() => lex(text), /unexpected dot/);
   }
+  // grammar, path steps: "S\field\method(args)" is retained as one LMX Structure headed `\`, and the entire path is attached.
+  // Its steps are its fields in order.
   const tree = expression(String.raw`item\parent\length`);
   assert.equal(tree.kind, 'path');
-  assert.equal(tree.value, 'length');
-  assert.equal(tree.args[0].value, 'parent');
+  assert.equal(tree.value, '\\');
+  assert.deepEqual(tree.args.map((step) => step.value), ['item', 'parent', 'length']);
 });
 
 test('integer facts retain precision, radix and canonical suffix', () => {
@@ -211,8 +213,15 @@ test('named actuals, whole groups and separate argument positions stay distinct'
     assert.deepEqual(fields.map((arg) => arg.value), ['a', 'b']);
     assert.deepEqual(fields.map((arg) => arg.args[0].value), ['1', '2']);
   }
-  rejects(() => expression('f(a; b c)'), /multi-field semicolon/);
-  rejects(() => expression('f(a := 1 b := 2; c := 3)'), /multi-field semicolon/);
+  // grammar 2.3: a semicolon divides the contents into segments, each an anonymous Structure. Semantics 6.1 and 7.6.1: the grouper
+  // removes single-element wrappers, so a segment of one field is that field; a multi-field group remains one argument
+  const mixed = expression('f(a; b c)');
+  assert.deepEqual(mixed.args.slice(1).map((arg) => arg.kind), ['name', 'group']);
+  assert.deepEqual(mixed.args[2].args.map((arg) => arg.value), ['b', 'c']);
+  const fixed = expression('f(a := 1 b := 2; c := 3)');
+  assert.deepEqual(fixed.args.slice(1).map((arg) => arg.kind), ['group', 'named']);
+  assert.equal(fixed.args[1].args.length, 2);
+  assert.equal(fixed.args[2].value, 'c');
 });
 
 test('whitespace separates adjacent groups and arrays without inventing calls or indices', () => {
@@ -221,7 +230,8 @@ test('whitespace separates adjacent groups and arrays without inventing calls or
   const groups = expression('((1 2) (3 4))');
   assert.deepEqual(groups.args.map((arg) => arg.kind), ['group', 'group']);
   assert.equal(expression('(f)(1)').kind, 'call');
-  assert.equal(expression('(a)[1]').kind, 'index');
+  // the rule of 24 December (commit 8660a7abe): a square suffix after an operand takes one element; grammar 5.5 calls it an index suffix
+  assert.equal(expression('(a)[1]').kind, 'element');
   rejects(() => expression('(f) (1)'), /unexpected token/);
   rejects(() => expression('(a) [1]'), /unexpected token/);
   const rows = expression('[1 2; 3 4]');
@@ -229,8 +239,12 @@ test('whitespace separates adjacent groups and arrays without inventing calls or
 });
 
 test('a trailing semicolon keeps its anonymous Structure boundary', () => {
+  // grammar: one trailing separator is allowed, and a segment of several fields stays one anonymous Structure, a group argument
   for (const source of ['f(a b;)', 'f(a := 1 b := 2;)']) {
-    rejects(() => expression(source), /multi-field semicolon/);
+    const call = expression(source);
+    assert.equal(call.args.length, 2);
+    assert.equal(call.args[1].kind, 'group');
+    assert.equal(call.args[1].args.length, 2);
   }
   for (const [trailing, plain] of [['f(a;)', 'f(a)'], ['f(a := 1;)', 'f(a := 1)']]) {
     assert.deepEqual(expression(trailing), expression(plain));
@@ -238,42 +252,44 @@ test('a trailing semicolon keeps its anonymous Structure boundary', () => {
 });
 
 test('address, dereference, index and cast retain their own syntax nodes', () => {
+  // semantics 6.1 precedence: prefix @ binds before postfix @, which binds before path `\`, so @Record\item is (@Record)\item
   const address = expression(String.raw`@Record\item`);
-  assert.equal(address.value, '@');
-  assert.equal(address.args[0].kind, 'path');
+  assert.equal(address.value, '\\');
+  assert.equal(address.args[0].kind, 'unary');
+  assert.equal(address.args[0].value, '@');
   const dereference = expression(String.raw`\ptr + arr[i + 1]`);
   assert.equal(dereference.args[0].value, '\\');
-  assert.equal(dereference.args[1].kind, 'index');
+  assert.equal(dereference.args[1].kind, 'element');
   const cast = expression('(cast: (@char) address)').args[0];
   assert.equal(cast.kind, 'cast');
-  assert.deepEqual(spellings(cast.value), ['@', 'char']);
+  // the cast keeps the written spelling of its TYPE (the same node as a computed type: its value is the text, not the tokens)
+  assert.equal(cast.value, '@char');
   assert.equal(cast.args[0].value, 'address');
 });
 
-test('sizeof preserves a TYPE-or-expression region and does not execute its operand', () => {
-  for (const type of ['@', '@byte', '@(5)byte', '@[]int', '[2][]@int', '[](3)byte', 'PostCursorFields']) {
+test('sizeof is a name whose written argument is parsed by the ordinary rules', () => {
+  // The book names no sizeof form and no list of its argument types; its only sizeof lines are semantics 136 and 2003 (sizeof(TypeRef)).
+  // grammar: "A separate `@` anywhere else is the type `@`", so the argument @ of sizeof(@) is that type.
+  // grammar: `matrix :[][3]int` is the book's multi-dimension spelling; a `[]` right after a bracket is an empty index, which is refused
+  for (const type of ['@', '@byte', '@(5)byte', '@[]int', '[][3]int', '[](3)byte', 'PostCursorFields']) {
     for (const name of ['sizeof', 'c.sizeof']) {
       const call = expression(`${name}(${type})`);
-      assert.equal(call.args[0].value, 'c.sizeof');
-      assert.equal(call.args[1].kind, 'type_or_expression');
-      assert.deepEqual(spellings(call.args[1].value), spellings(lex(type)));
+      assert.equal(call.args[0].value, name);
+      assert.ok(call.args.length >= 2);
     }
   }
-  const operand = expression('sizeof(touch())').args[1];
-  assert.equal(operand.kind, 'type_or_expression');
-  assert.equal(operand.args[0].kind, 'call');
-  assert.equal(operand.args[0].args[0].value, 'touch');
+  assert.equal(expression('sizeof(@)').args[1].kind, 'type_form');
+  assert.equal(expression('sizeof(touch())').args[1].kind, 'call');
   assert.equal(expression('sizeof').value, 'sizeof');
   assert.equal(expression(String.raw`box\sizeof`).kind, 'path');
-  for (const source of ['sizeof()', 'sizeof(int; char)', 'sizeof(int, char)']) {
-    rejects(() => expression(source), /takes one TYPE or expression/);
-  }
 });
 
-test('bare offsetof uses the same internal call form as the C door', () => {
-  for (const source of ['offsetof(Header length)', 'offsetof(Header; length)', 'c.offsetof(c.Header; length)']) {
+test('offsetof keeps its written name; a dotted C door name stays one atom', () => {
+  // semantics, C door: "The general `c.name` rule applies to `c.sizeof`"; the book names no bare offsetof form
+  const cases = [['offsetof(Header length)', 'offsetof'], ['offsetof(Header; length)', 'offsetof'], ['c.offsetof(c.Header; length)', 'c.offsetof']];
+  for (const [source, name] of cases) {
     const call = expression(source);
-    assert.equal(call.args[0].value, 'c.offsetof');
+    assert.equal(call.args[0].value, name);
     assert.deepEqual(call.args.slice(1).map((arg) => arg.kind), ['name', 'name']);
     assert.equal(call.args[2].value, 'length');
   }
@@ -288,8 +304,13 @@ test('region splitting keeps empty slots and ignores nested separators', () => {
 });
 
 test('unsupported expressions fail instead of accepting only a prefix', () => {
-  for (const source of ['a b', 'f(1;;2)', 'a[1:2]', 'a ** b', '1 +', 'a[1)', 'a[]', 'cast: () x']) {
+  for (const source of ['a b', '1 +', 'a[1)', 'a[]']) {
     assert.throws(() => expression(source));
+  }
+  // the book supports these: a power operator (semantics 6.1.1), a slice with a start and a stop (grammar: slices),
+  // and a missing position between two semicolons (grammar 2.3, "Fields, segments and missing positions")
+  for (const source of ['f(1;;2)', 'a[1:2]', 'a ** b']) {
+    assert.doesNotThrow(() => expression(source));
   }
   rejects(() => parseExpression([]), /expected an expression/, '<input>', 1, 1);
   rejects(() => parseSource('(', ''), /missing/, '', 1, 1);

@@ -29,7 +29,12 @@ export function highlightSource(text) {
       continue;
     }
     if (next.end !== next.start + 1) continue;
-    if (text[next.start] === ":" && next.start >= current.end) current.kind = "head";
+    // A colon right after a name heads a Frame (grammar). In `name :TYPE value` the colon touches the type and not the name
+    // (grammar: single_declaration ::= name horizontal_space+ ":" type_head), so that name is declared, not a head.
+    if (text[next.start] === ":") {
+      const touchesType = next.start + 1 < text.length && !/\s/u.test(text[next.start + 1]);
+      if (next.start === current.end || !touchesType) current.kind = "head";
+    }
     else if ((text[next.start] === "(" || text[next.start] === "[") && next.start >= current.end) current.kind = "call";
   }
 

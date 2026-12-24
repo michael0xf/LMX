@@ -125,3 +125,10 @@ is none, an entry is kept only for the asker's own arena and for the canonical o
 plain words, the asker's own collection empties its table, no transfer copies it, `sys.toLmx` never sees it, only the
 arena's own Thread writes its table; the memo reads the binds only of arenas whose cells the Thread reads in that
 turn anyway.
+**As laid (speed, main 4d502f40c):** the canonical arena is asked through the table of the running Thread; a
+non-canonical arena's own table is used at one load, with no question of which Thread reads (asking at every field
+cost 1.1 G calls a translation). The assumption is to be worded as the rule of turns, not as «its own Thread alone»:
+a non-canonical arena has one worker at a time (15.5.1), its own Thread or the one it handed the arena to with the
+turn (the interpreter on the tool's short way reads the lender's arena through `field`, lawfully); that worker
+writes the table. A second worker in an arena whose owner goes on working is a fault of the route, not something
+the memo guards against.

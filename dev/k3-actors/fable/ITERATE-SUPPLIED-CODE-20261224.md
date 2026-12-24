@@ -246,3 +246,24 @@ three: the first a declaration of the element in a round group, the second the s
   declared TYPE does not take is refused as any such assignment is;
 - an iterator ends by its declared `throw: Stop`, which `each` takes; `break`, `continue`, `redo` take its loop.
 Withdrawn with it: my default (the old `each: item in source`). The old specification's forms are history.
+
+## A direct `throw` in a supplied body is the writer's exit; its own `catch` does not take it (24 Dec; Opus's correction, taken)
+
+**The sentences** (10.3.2, html/LMX_semantics.en.md:1709-1718): «In `throw: Name(arguments)`, arguments … are
+evaluated before the current activation is exited under the cleanup rules. The call does not return its ordinary
+result»; «A `catch` establishes a landing point in the caller's block»; «A block's handler covers calls in its
+nested statement bodies, such as `if`, loops, and anonymous blocks».
+**Mended, mine:** in «his measure applied to this page» I wrote of a failure the receiver does not catch that it
+«is that method's to catch or to declare». That holds for one of two cases only, and I had not told them apart:
+1. **A failure of a method CALLED in the body** (`numbers\next()` of 7.7.1): it goes up the calls. The receiver's
+   `catch` takes it where the receiver has one for that name; where it has none, it goes on to the writer, whose
+   own `catch` takes it (the call stands in a nested body of the writer's block) or whose `throws` declares it.
+2. **A direct `throw: Name()` written in the body:** the body has no activation of its own (it changes the
+   writer's live places, 7.7.1), so the activation that is exited is the writer's. Where the receiver has a
+   `catch` for that name it takes it, for the piece was called by a call that handler covers. Where it has none,
+   the throw is the writer's named exit, as the same line would be in the body of a `while`: the piece ends LEFT,
+   the receiver runs its `finally` actions and goes back, the writer leaves for ITS caller, and the writer needs
+   `throws: Name`. The writer's own `catch` does not take it: a `catch` is a landing point for calls.
+The author's measure holds for both: the same lines in the body of a plain `while` do the same.
+sonnet has 2 (6f676abba) and writes 1 after `each:`. The row `throw` of «How a piece ends» and slice 1 speak of
+case 1 where the receiver catches (e089); they stand.

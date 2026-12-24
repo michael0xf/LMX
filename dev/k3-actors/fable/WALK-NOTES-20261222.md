@@ -1044,3 +1044,23 @@ caller):** only `plain` was a maker of a second Structure, and it is gone since 
 `Builder\arena_name_to_ref_lmx\head` has one caller, the settling of a declaration (builder.lm2:1408), once for each
 declaration, and the Structure of the parts it makes becomes the TYPE's cell itself; it stands nowhere twice and is
 not made at each ask. So by the author's first criterion nothing known is left.
+
+## 24. `copy` and `merge` written in DATA: where the result stands (24 Dec, evening; asked by Opus for examples; nothing run)
+
+Read: the book 14.3 to 14.3.2, :932, :961, :1700, :2333, :2877; the held patch
+dev/k3-work/examples/held/copy-merge-body.patch (87d91e5cb) and its case; builder.lm2 `exposed` (an `import` stores no
+result: a lookup through the cell at use).
+- **The held patch stays held:** it replaces the Structure's storage, so the written call leaves the graph (against
+  :2415 «The `copy` syntax stays in the source graph» and the author's «no Structure missing»), and it performs the
+  operation in the builder (against :2415 «Inspecting the source or parsing it does not perform the operation», :961).
+- **The book never reads `Copied\x`:** e112 and e114 are declarations with prose; the case's reads by an explicit path
+  are examples' own.
+- **Two readings; the sentences do not decide.** (A) the result stands in the graph beside the written call, and
+  `Copied\x` is a field: needs a place for an operation's result, lookups through such cells, a writer that prints the
+  call and not the result; none of it named by the book. (B) the «new receiving slots» are the slots of the frame of a
+  call that uses Copied as its DATA; the stored graph stays its one written cell: :2877 «Local activation values
+  neither replace initializers nor become published fields merely because execution occurred», :1700, :932.
+  **I hold (B)** (nothing new in the graph or beside it) and put it to the author; until he answers nothing is
+  written and e112, e114 stay «not written yet».
+- Either way: `Copied\x := v` is a store into the shared record, seen through Original too; only a replacement of the
+  slot «affects only it» (14.3.1).

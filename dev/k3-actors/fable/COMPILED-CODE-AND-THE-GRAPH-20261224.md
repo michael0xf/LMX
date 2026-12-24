@@ -410,3 +410,28 @@ step up first): pointer and path disagree. I read translator.lm2 `selected` and 
   fields, internal tree and CODE namespace»; no sentence of the author's for a lent parent was found by a quick
   grep. Before any change, a count of what is found only through the lent parent, kernel names and program names
   apart; finder to search the journal properly.
+
+## The collection and a standing interpreted run (24 Dec, evening; asked by Opus on mac-opus's part for 201; D; nothing run)
+
+The fact: the places of an interpreted activation are records of the program's arena that no root holds; post_form,
+which calls `Turn\item_now_body_status\finish` by hand inside one run (post_form.lm2:57), swept them under itself.
+mac-opus's mend: a run counts itself in the arena, and the arena is not collected while a run stands in it.
+**The sentences.** The book :2947: «At the end of each turn … completed input and temporary roots are then released,
+followed by collection of the owner's arena. This is one local sequence of actions. An ordinary return, loop
+transfer, retry or caught failure does not trigger separate collection. A suspended continuation retains its
+references.» :1700; :3208 «Endturn runs cleanups, does not return»; :2943 (the roots); :3797.
+- **The mend is the book's invariant, no stand-in:** no activation of the turn stands at a turn's end, so no
+  collection runs under a standing run. Only a kernel test that ends a turn by hand reaches that state.
+- **The condition that decides:** on `sys.endturn()` from interpreted code the interpreter ends its run first
+  (cleanups, counted out), then the turn's end collects; else every turn of an interpreted Thread skips its
+  collection. A case: N turns ended by `sys.endturn()`, the memory after turn N as after turn 2.
+- **Not wanted:** the collector marking from the state of a standing run (a second set of roots beside the graph).
+- **Owed, in the book's form:** a continuation. An interpreted activation suspended by `yield` across a boundary has
+  its state as a record of the arena reachable from the value that holds the producer; a row of NOT-WRITTEN-YET.
+- **A cost, not a fault:** inside one turn nothing is collected; the interpreter's places are records where compiled
+  ones lie on the C stack. A place whose address is never taken could be given back at the activation's end; later,
+  with a measure.
+**mac-opus's answer on the condition (his run, not mine):** `sys.endturn()` in interpreted text ends the run first,
+then the turn's end collects; pinned by interpreter_turns_hold (dev/k3-work/texts/standing): 60 Arrays a turn, 42276
+bytes held after turn 2 and after turn 40; a control whose run is never counted out holds 56912, then 232012, and
+fails. The continuation is in his README as owed; its row of NOT-WRITTEN-YET goes to finder.

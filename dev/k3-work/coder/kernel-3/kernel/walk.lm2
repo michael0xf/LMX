@@ -10909,6 +10909,14 @@ immutable:
                                     return: 0
                             if: level_named > 1 || met\hits > 1
                                 return: Walk\state_rule_to_int\refuse(state "the name is declared more than once at this level; write (i)name")
+                            # `S\int\a`: a step that is the TYPE word of a declaring block of S names that block, whose names S holds as its own fields
+                            if: Types\arena_bytes_description\get(arena (cast: (@char) name\storage) length(name)) != 0
+                                block_cells :@@ (cast: (@@) out\container\storage)
+                                block_at :size_t 0U
+                                while: block_at < length(out\container)
+                                    if: Printer\arena_place\field(arena block_cells + block_at) = Printer\field\frame && Names\arena_slot\lookup(arena block_cells + block_at) = name
+                                        return: 0
+                                    block_at := block_at + 1U
                             return: Walk\state_form_to_int\note(state "path_level")
                         if: Walk\state_holder_name_to_size_t\occurrence(state out\container name (cast: (size_t) -1) 0 1 0 0) > 1U
                             return: Walk\state_rule_to_int\refuse(state "the name is declared more than once at this level; write (i)name")
@@ -13569,6 +13577,32 @@ immutable:
                 return: 0
         ---
         # the place of the graph: the Structure that holds it and its cell there
+        state_holding_to_ref_lmx:
+            state :@WalkState
+            owner :@KernelLmx
+            leaf :@@
+            return: @KernelLmx
+            # the Lmx whose cells hold the cell `leaf`: owner, or a Frame or group under it; owner where none does
+            of:
+                if: owner = 0 || leaf = 0
+                    return: owner
+                arena :@KernelArena state\arena
+                cells :@@ (cast: (@@) owner\storage)
+                if: (cast: (uintptr_t) leaf) >= (cast: (uintptr_t) cells) && (cast: (uintptr_t) leaf) < (cast: (uintptr_t) (cells + length(owner)))
+                    return: owner
+                at :size_t 0U
+                while: at < length(owner)
+                    field :int Printer\arena_place\field(arena cells + at)
+                    if: field = Printer\field\frame || field = Printer\field\group
+                        inner :@KernelLmx (cast: (@KernelLmx) cells[at])
+                        if: inner != 0 && inner\parent = owner
+                            found :@KernelLmx Walk\state_holding_to_ref_lmx\of(state inner leaf)
+                            inner_cells :@@ (cast: (@@) found\storage)
+                            if: (cast: (uintptr_t) leaf) >= (cast: (uintptr_t) inner_cells) && (cast: (uintptr_t) leaf) < (cast: (uintptr_t) (inner_cells + length(found)))
+                                return: found
+                    at := at + 1U
+                return: owner
+        ---
         state_owner_leaf_text_to_int:
             state :@WalkState
             owner :@KernelLmx
@@ -13589,6 +13623,12 @@ immutable:
                     return: Walk\state_form_to_int\note(state "graph_place_owner")
                 if: leaf = 0
                     return: Walk\state_form_to_int\note(state "graph_place_cell")
+                # a name of a declaring block of the owner stands deeper: the Frame that holds the cell is the step before it
+                owner := Walk\state_holding_to_ref_lmx\of(state owner leaf)
+                # the name of a block with its initializer is `a := v`: the place is the value it was given
+                if: Printer\arena_place\field(arena leaf) = Printer\field\frame && Names\arena_slot\lookup(arena leaf) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena leaf) ":=") != 0 && length((cast: (@KernelLmx) leaf@)) = 2U
+                    owner := (cast: (@KernelLmx) leaf@)
+                    leaf := (cast: (@@) owner\storage) + 1U
                 # a field that the graph holds as its declaration (`j :int f()`, and every pointer to a Structure of the source, `link :@Model 0`, whose TYPE the graph's builder does not know) has no value of its
                 # own: «An explicit path reads the selected field, including the record of a computed declaration, without executing it» (LMX_semantics :928); its read, store and address as a value are not written
                 if: Printer\arena_place\field(arena leaf) = Printer\field\declaration

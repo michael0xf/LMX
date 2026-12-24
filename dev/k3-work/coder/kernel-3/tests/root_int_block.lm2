@@ -1,0 +1,16 @@
+# `S\int\a` and the bare `a` read the same value of a block of two initializers
+RootIntBlock:
+    import: @layout
+    S:
+        int: a := 4, b := 6
+        return: int
+        sum:
+            return: a + b
+    ---
+    return: int
+    run:
+        if: S\int\a != 4 || S\int\b != 6
+            return: 1
+        if: S\sum() != 10
+            return: 2
+        return: 0

@@ -26,3 +26,6 @@ book_e105	book_e105.lm2	E105\run	0	the author book program e105: a root declarat
 root_once	root_once.lm2	RootOnce\run	0	an address of the place, a write through it, a nearer local
 root_slot	root_slot.lm2	RootSlot\run	0	the source cell written and read by \\k; the place keeps its value
 block_defaults	block_defaults.lm2	BlockDefaults\run	0	two initializers of a block are two inputs with defaults
+book_e067	book_e067.lm2	E067\run	0	book e067
+book_g023	book_g023.lm2	G023\run	0	book g023
+root_int_block	root_int_block.lm2	RootIntBlock\run	0	a path through a TYPE block and a bare name

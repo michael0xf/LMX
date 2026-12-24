@@ -152,22 +152,78 @@ lay('''                    owner :@KernelLmx 0
                         return: 0
                     ---
 ''','''                    owner :@KernelLmx 0
-                    # characters end with a zero that their length does not count: the address of a string is given where C takes one (`@char`), and the compiled
-                    # program gives a C literal there. The size of an element is what is asked, that of char and that of wchar_t
-                    room :size_t count
+                    # characters, `char` and `wchar_t`, end with a zero: the address of a string is given where C takes one (`@char`), and the compiled program gives a C literal there. The zero lies behind the storage: neither the
+                    # length nor the region of the Array counts it, so one past the last character is still the end
+                    behind :size_t 0U
                     if: fields\\family = Types\\arena_to_ref_lmx\\characters(arena)
                         owner := result
-                        if: (element_size = 1U || element_size = sizeof(wchar_t)) && count < (cast: (size_t) -1) / element_size
-                            room := count + 1U
+                        if: Records\\arena_type_to_int\\character(arena (cast: (@KernelLmx) (fields\\target)@)) != 0
+                            behind := element_size
                         ---
-                    backing := Arena\\arena_count_alignment_owner\\allocate(arena, room * element_size, element_alignment, owner)
+                    backing := Arena\\arena_count_alignment_owner_behind\\allocate(arena, count * element_size, element_alignment, owner behind)
                     if: backing = 0
                         return: 0
-                    if: room != count
-                        Memory\\destination_value_count\\fill(backing + count * element_size, 0, element_size)
+                    if: behind != 0U
+                        Memory\\destination_value_count\\fill(backing + count * element_size, 0, behind)
                     ---
 ''')
-open(p,'w',encoding='utf-8').write(t); print('interpreter.lm2 2, records.lm2 1')
+lay('''        owner_index_to_ref_ref:
+            owner :@KernelLmx
+            index :size_t
+''','''        arena_type_to_int:
+            arena :@KernelArena
+            type :@KernelLmx
+            return: int
+            # 1 where the TYPE is that of a character, `char` or `wchar_t`: asked by the TYPE, for an int is as wide as a wchar_t
+            character:
+                if: type = 0
+                    return: 0
+                narrow :@KernelTypeFields (cast: (@KernelTypeFields) Types\\arena_to_ref_lmx\\characters(arena)\\storage)
+                if: type = (cast: (@KernelLmx) (narrow\\target)@)
+                    return: 1
+                if: Types\\item\\bytes(type) != sizeof(wchar_t)
+                    return: 0
+                return: (cast: (int) (type = Types\\arena_spelled_description\\get(Types\\arena_to_ref_KernelArena\\canonical(arena) "wchar_t")))
+        ---
+        owner_index_to_ref_ref:
+            owner :@KernelLmx
+            index :size_t
+''')
+open(p,'w',encoding='utf-8').write(t)
+# 7. the room behind an owned storage: arena.lm2, arrays.lm2
+p=os.path.join(sys.argv[1],'arena.lm2'); t=open(p,encoding='utf-8').read()
+lay('''return: Arena\\arena_count_alignment_owner\\allocate(arena count alignment 0)''','''return: Arena\\arena_count_alignment_owner_behind\\allocate(arena count alignment 0 0U)''')
+lay('''        arena_count_alignment_owner:
+            arena :@KernelArena
+            size_t: count alignment
+            owner :@KernelLmx
+            return: @byte
+''','''        arena_count_alignment_owner_behind:
+            arena :@KernelArena
+            size_t: count alignment
+            owner :@KernelLmx
+            # bytes that lie behind the count and belong to no one: the region of the owner ends before them
+            behind :size_t
+            return: @byte
+''')
+lay('''                extra :size_t (alignment - 1U)
+                if: owner != 0
+                    # the byte before owned''','''                extra :size_t (alignment - 1U + behind)
+                if: owner != 0
+                    # the byte before owned''')
+t=t.replace('Arena\\\\arena_count_alignment_owner\\\\chunk\\\\take'.replace('\\\\','\\'),'Arena\\\\arena_count_alignment_owner_behind\\\\chunk\\\\take'.replace('\\\\','\\'))
+lay('''                    if: padding > remaining || count > remaining - padding
+                        return: 0
+                    chunk\\used := from + padding + count
+''','''                    if: padding > remaining || count > remaining - padding || behind > remaining - padding - count
+                        return: 0
+                    chunk\\used := from + padding + count + behind
+''')
+assert 'arena_count_alignment_owner\\' not in t
+open(p,'w',encoding='utf-8').write(t)
+p=os.path.join(sys.argv[1],'arrays.lm2'); t=open(p,encoding='utf-8').read()
+lay('''Arena\\arena_count_alignment_owner\\allocate(arena, new_capacity * item_size, Types\\item\\alignment(target), item)''','''Arena\\arena_count_alignment_owner_behind\\allocate(arena, new_capacity * item_size, Types\\item\\alignment(target), item 0U)''')
+open(p,'w',encoding='utf-8').write(t); print('interpreter.lm2 2, records.lm2 2, arena.lm2 5, arrays.lm2 1')
 # 6. `@: a b := 0`, pointers with no TYPE told, among the inputs and among the locals
 p=os.path.join(sys.argv[1],'interpreter.lm2'); t=open(p,encoding='utf-8').read()
 lay('''                if: Printer\\arena_name_word\\equals(arena word "@") != 0

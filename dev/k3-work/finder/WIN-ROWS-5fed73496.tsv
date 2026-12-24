@@ -1,0 +1,9 @@
+case	file	entry	expected	family	in_c81693b3d	changed	path_in_5fed73496
+index_paths	index_paths.lm2	IndexPaths\run	0	index	yes	no	lmx-dev/kernel-3/tests/index_paths.lm2
+sizeof_array	sizeof_array.lm2	SizeofArray\run	0	sizeof	yes	no	lmx-dev/kernel-3/tests/sizeof_array.lm2
+piece_call	piece_call.lm2	PieceCall\run	0	piece_call	yes	no	lmx-dev/kernel-3/tests/piece_call.lm2
+
+# rows in 5fed73496 whose case belongs to the families above and whose expected exit is 0: 3 (not in c81693b3d: 0; in c81693b3d: 3; changed: 0)
+# by family (all, not in c81): {'index': 1, 'sizeof': 1, 'piece_call': 1}
+# by family, new since c81693b3d only: {}
+# missing program files in 5fed73496 tree: 0

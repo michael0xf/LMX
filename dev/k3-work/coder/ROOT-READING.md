@@ -43,3 +43,9 @@ Build places are given by haiku (at most two in the machine beside Opus's join).
 - e112, e114: `copy(@Original)`, `merge(…)` produce the Structures; their paths wait for those forms.
 - e067, g023 (`path_level int`): a step through a block `int:` needs (a) the step into the block's lmx (a match of a frame headed by a TYPE word; tried, passes), (b) its `count := 1` cells known as declarations of that TYPE, with their places in the graph. (b) is not a small step.
 - g001: `\place` where `place` is a local of the method itself: to read against :2179.
+
+## A pointer to a method declared at the root (24 December)
+
+Done, slice (a): a method that calls (or reads) a pointer of the root writes that declaration at its head as a local, from the written initializer; `\sumPtr := …` is 15.
+
+What (b) becomes (Opus): the graph's cell holds the reference to the method's Structure, and the entry of a ready method is found by its row (mac's table bound at the start, mac-sonnet's NativeRows). When `takes` and that binding are in main, the read of the cell goes through the row, and the write is allowed with it. No second table.

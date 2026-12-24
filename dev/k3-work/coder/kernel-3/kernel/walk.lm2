@@ -10977,6 +10977,12 @@ immutable:
                         return: Walk\state_rule_to_int\refuse(state "the name is no method and no place that holds one")
                     if: state\flat != 0 && (seen_variable = 1 || seen_variable = 2)
                         through := 1
+                        rooted :c.NameHit sys.c\zero(c.NameHit)
+                        rooted\level := 2
+                        state\wanted := name
+                        if: state\method != 0 && state\method\parent != 0 && state\root_used != 0 && Walk\state_into_to_int\find(state @rooted) = 1 && rooted\owner != 0 && rooted\owner\parent = 0 && rooted\owner != state\group
+                            if: Walk\state_root_used_to_int\held(state name) = 0 && (LowerOut\text_lmx_to_int\add(state\root_used name) != 0 || LowerOut\text_char_to_int\put(state\root_used '|') != 0)
+                                return: 2
                     else:
                         return: Walk\state_form_to_int\note(state "call_method")
                 if: through = 0 && chosen = 0 && Walk\state_holder_name_to_size_t\occurrence(state group name (cast: (size_t) -1) 0 1 0 0) > 1U
@@ -11440,7 +11446,14 @@ immutable:
                         met :c.NameHit sys.c\zero(c.NameHit)
                         met\level := 2
                         Walk\state_container_limit_into_to_int\scan(state root (cast: (size_t) -1) @met)
-                        if: met\hits = 1 && met\type != 0
+                        if: met\hits = 1 && met\type != 0 && Walk\arena_type_to_int\pointer(arena met\type) != 0
+                            # a pointer declared at the root is taken from its ordinary source, the initializer as written (LMX_semantics :3583)
+                            state\root_cell := 1
+                            declared_outcome :int Walk\state_slot_indent_text_to_int\statement(state cells + at indent text)
+                            state\root_cell := 0
+                            if: declared_outcome != 0
+                                return: 1
+                        if: met\hits = 1 && met\type != 0 && Walk\arena_type_to_int\pointer(arena met\type) = 0
                             LowerOut\text_count_to_int\spaces(text indent)
                             if: LowerOut\text_word_to_int\add(text "lm_w_") != 0 || LowerOut\text_lmx_to_int\add(text label) != 0 || LowerOut\text_word_to_int\add(text " :") != 0 || Walk\state_model_text_to_int\spelled(state met\type text) != 0 || LowerOut\text_char_to_int\put(text ' ') != 0
                                 return: 1
@@ -11489,6 +11502,10 @@ immutable:
                     named :@KernelLmx state\wanted
                     # ONE PLACE AN ACTIVATION, read or written (LMX_semantics :3583): a method names it `lm_w_<name>` and fills it at its head from the cell; what it took an address of or assigned
                     # to is that place, the cell keeps its value
+                    if: state\root_cell = 0 && state\method != 0 && state\method\parent != 0 && state\root_used != 0 && Walk\arena_type_to_int\pointer(arena met\type) != 0
+                        if: LowerOut\text_lmx_to_int\add(text named) != 0 || (Walk\state_root_used_to_int\held(state named) = 0 && (LowerOut\text_lmx_to_int\add(state\root_used named) != 0 || LowerOut\text_char_to_int\put(state\root_used '|') != 0))
+                            return: 2
+                        return: 0
                     if: state\root_cell = 0 && state\method != 0 && state\method\parent != 0 && state\root_used != 0
                         if: LowerOut\text_word_to_int\add(text "lm_w_") != 0 || LowerOut\text_lmx_to_int\add(text named) != 0 || Walk\state_reading_to_int\note(state) != 0
                             return: 2

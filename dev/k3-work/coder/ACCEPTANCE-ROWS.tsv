@@ -30,3 +30,5 @@ book_e067	book_e067.lm2	E067\run	0	book e067
 book_g023	book_g023.lm2	G023\run	0	book g023
 root_int_block	root_int_block.lm2	RootIntBlock\run	0	a path through a TYPE block and a bare name
 root_int_write	root_int_write.lm2	RootIntWrite\run	0	write into a name of a block
+root_call	root_call.lm2	SignatureRootCall\run	0	a call through a pointer to a method declared at the root
+root_call_write	root_call_write.lm2	SignatureRootCall\run	refused:15	a write to a pointer of the root is not written yet

@@ -1757,7 +1757,7 @@ immutable:
             # address of a local Array. -1 where it is none such
             assigned:
                 arena :@KernelArena state\arena
-                if: state\flat = 0 || Walk\state_to_int\system_method(state) != 0 || Printer\arena_place\field(arena cell) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cell) "\\") = 0
+                if: state\flat = 0 || Printer\arena_place\field(arena cell) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cell) "\\") = 0
                     return: -1
                 left :@KernelLmx (cast: (@KernelLmx) cell@)
                 if: length(left) != 2U
@@ -2590,7 +2590,7 @@ immutable:
                 arena :@KernelArena state\arena
                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
                 operands :@@ (cast: (@@) holder\storage)
-                if: Walk\state_to_int\system_method(state) != 0 || length(holder) < 2U || Printer\arena_place\field(arena operands) != Printer\field\atom
+                if: length(holder) < 2U || Printer\arena_place\field(arena operands) != Printer\field\atom
                     return: -1
                 base_word :@KernelLmx Names\arena_slot\lookup(arena operands)
                 state\wanted := base_word

@@ -384,7 +384,7 @@ decimal_local	decimal_local.lm2	NumbersDecimalLocal\check\run	0	a place of the s
 decimal_input	decimal_input.lm2	NumbersDecimalInput\check\run	0	a decimal as an input by value
 decimal_result	decimal_result.lm2	NumbersDecimalResult\check\run	0	a decimal as a result, received by a declaration and by :=
 decimal_add	decimal_add.lm2	NumbersDecimalAdd\check\run	0	two decimal inputs and a decimal result: 0.10 + 0.20 is 0.30 by the library
-decimal_sum	decimal_sum.lm2	NumbersDecimalSum\check\run	refused:15	a + b on two decimals: no row for this sign and these TYPEs
+decimal_sum	decimal_sum.lm2	NumbersDecimalSum\check\run	refused:11	a + b on two decimals without the library in the recipe: refused by its true cause, the method and the way to name it
 type_word_names	type_word_names.lm2	TypeWordNames\run	0	the TYPE words int and decimal as names of members and of branches of case
 refused_local_decimal	refused_local_decimal.lm2	RefusedLocalDecimal\run	refused:15	a local named decimal: local_is_a_word, as a local named int
 array_list_self	array_list_self.lm2	ArrayListSelf\run	0	a list reads the Array it assigns
@@ -471,7 +471,6 @@ shared_ref_2	shared_ref_2.lm2	SharedRef2\run	0	a cycle made at run time: A write
 shared_ref_3	shared_ref_3.lm2	SharedRef3\run	0	a reference upward to the owner is written by its name and read back
 array_literal_call_and	array_literal_call_and.lm2	ArrayLiteralCallAnd\run	refused:15	a call among the elements of a written list given to an Array input: computed where the call stands, not written yet
 array_literal_call_loop	array_literal_call_loop.lm2	ArrayLiteralCallLoop\run	refused:15	a call among the elements of a written list given to an Array input: computed where the call stands, not written yet
-signature_root_call	signature_root_call.lm2	SignatureRootCall\run	refused:15	a call through a variable of the root (e085 as written): not written yet, said by the translator
 type_of_array	type_of_array.lm2	TypeOfArray\run	0	type(x) of an Array as a value: one description for two []int, another for []char (e103)
 platform_names	platform_names_linux.lm2	PlatformNames\run	0	words that the headers of a platform define as macros (max, far, near, interface) as names of a program
 book_e067	book_e067.lm2	E067\run	0	book e067
@@ -479,3 +478,19 @@ book_g023	book_g023.lm2	G023\run	0	book g023
 root_int_block	root_int_block.lm2	RootIntBlock\run	0	a path through a TYPE block and a bare name
 dot_import	dot_import.lm2	DotImport\run	0	import: K.* of a kernel package
 root_int_write	root_int_write.lm2	RootIntWrite\run	0	write into a name of a block
+post_undelivered	post_undelivered.lm2	PostUndelivered\turn	0	undelivered: of a post, with the Thread asked and the formed actuals
+post_result	post_result.lm2	PostResult\turn	0	a Structure as the value that comes back; another address is refused before the call
+post_catch	post_catch.lm2	PostCatch\turn	0	catch: of a post: a declared failure, one with no body, interpreter caught and not caught
+shared_ref_4	shared_ref_4.lm2	SharedRef4\run	0	a cell that holds another's Structure is written as its path, not nested a second time
+root_call	root_call.lm2	SignatureRootCall\run	0	a call through a pointer to a method declared at the root
+root_call_write	root_call_write.lm2	SignatureRootCall\run	refused:15	a write to a pointer of the root is not written yet
+post_graphs	post_graphs.lm2	PostGraphs\turn	0	an Array and a Structure in a letter, by a copy
+book_e085	book_e085.lm2	E085\run	0	book e085
+book_e087	book_e087.lm2	E087\run	0	book e087
+decimal_signs	decimal_signs.lm2	DecimalSigns\run	0	packages: numbers; + - * / of two decimals by the library's methods; 1/3 is 34 threes
+decimal_ops	../../libraries/numbers/tests/decimal_ops.lm2	NumbersDecimalOps\run	0	packages: numbers; the library of decimal: every method, a value known beforehand
+decimal_values	../../libraries/numbers/tests/decimal_values.lm2	NumbersDecimalValues\run	0	decNumber through the C door on values of TYPE decimal
+decimal_compare	../../libraries/numbers/tests/decimal_compare.lm2	NumbersDecimalCompare\run	0	decQuad compare against double: 0.1 + 0.2 = 0.3 in decimal
+power_check	../../libraries/numbers/tests/power_check.lm2	NumbersPowerCheck\run	0	packages: numbers; ** of a machine TYPE with an integer power
+operator_branches	../../libraries/numbers/tests/operator_branches.lm2	NumbersOperatorBranches\run	0	packages: numbers; the case branches of + and < by the TYPE, chosen by choose
+root_dot_seven	root_dot_seven.lm2	-	7	a root line that calls by the dot runs: the value of the program is what the call returns

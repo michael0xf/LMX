@@ -97,10 +97,14 @@ export CFLAGS LIBS LMX_CSOURCES HERE
 [ -d "$LMX_LIBRARIES/decnumber" ] && CFLAGS="$CFLAGS -I$LMX_LIBRARIES/decnumber"
 export CFLAGS LIBS
 
-# one case: arguments name file entry expected
+# one case: arguments name file entry expected note
 cat > "$OUT/one.sh" <<'SH'
 #!/bin/sh
 name="$1"; file="$2"; entry="$3"; expected="$4"
+# a row whose note begins `packages: numbers;` builds the case with those packages (prepare_case.sh)
+LMX_CASE_PACKAGES=
+case "${5:-}" in "packages: "*";"*) LMX_CASE_PACKAGES=${5#packages: }; LMX_CASE_PACKAGES=${LMX_CASE_PACKAGES%%;*} ;; esac
+export LMX_CASE_PACKAGES
 folder="$OUT/$name"
 mkdir -p "$folder/sources" "$folder/product" || exit 2
 result() { printf '%s\t%s\n' "$name" "$1" > "$folder/result.tsv"; }
@@ -221,7 +225,7 @@ while IFS="$TAB" read -r name file entry expected note; do
     expected=$(printf '%s' "$expected" | tr -d '\r')
     entry=$(printf '%s' "$entry" | tr -d '\r')
     while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ] || { [ "$(jobs -rp | wc -l)" -gt 0 ] && [ "$(awk '/^MemAvailable/ {print int($2/1024)}' /proc/meminfo)" -lt 1200 ]; }; do sleep 0.3; done
-    "$OUT/one.sh" "$name" "$file" "$entry" "$expected" &
+    "$OUT/one.sh" "$name" "$file" "$entry" "$expected" "$note" &
 done < "$LIST"
 wait
 cat "$OUT"/*/result.tsv 2> /dev/null | sort > "$OUT/results.tsv"

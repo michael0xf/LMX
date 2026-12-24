@@ -143,3 +143,19 @@ Marked mine by the check and standing as D: that the BRANCH says the result TYPE
 one method with that signature; bare fractions as the `decimal` branch of `+`; a SIGN C lacks as a library method.
 The record of `sys.operators` holds the address of a METHOD (html :590), not of a Structure of branches: how a sign's
 branches are reached from its record is to be said on mac-opus's page 3, from his form above.
+
+## `target\throws` of an operator (23 Dec, late; on fifth's question; D; nothing run)
+
+The books write `throws: copy(@`[*]`\throws)`, `copy(@`[**]`\throws)`, `copy(@`:=`\throws)` (:782, :806, :1865). The
+rule, :1690: «Every selected operation exposes its finite list of recoverable failures at `target\throws`,
+including operators and system methods … uses the actual resize operation's failure list without calling it. If
+the program explicitly chooses among several operations, its failure description uses the selected target or the
+union of all reachable targets' lists … Translation diagnostics remain outside the recoverable-failure list.»
+The book names no failure of these operators (searched). So:
+- the list is the ACTUAL one: what the operator's implementations declare. For an operator whose implementation is
+  the machine's own operation it is empty, and `copy` of it adds nothing (fifth's reading, right);
+- where an operator has implementations by TYPE (the `case` branches of its Structure), the list is the union of
+  their methods' own `throws`: nothing is kept in a second place;
+- the implicit `interpreter` failure (a length that does not fit, an index out of range; :1981, :2031) is not in
+  the list: «implicit failures whose lists need not be written» (:1707); a refusal at translation is not in it;
+- no branch for «an empty list»: the read finds what stands there.

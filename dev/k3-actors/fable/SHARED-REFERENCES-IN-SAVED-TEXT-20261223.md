@@ -97,7 +97,7 @@ is the expected one, and the stated identity holds in the restored graph. And wh
 its own words.
 1. **Two cells on one child:** `p` and `q` both set to `@X`; after restoring, `p@` and `q@` are one address.
 2. **A cycle of two,** A written before B, both in `Root`, the cycle made by the program at run time. In the
-   TEXT that `toLmx` prints, A's cell is `@Root\B`, a path from the common ancestor, for a bare later `@B` is no
+   TEXT that `toLmx` prints, A's cell is `@(Root\B)`, a path from the common ancestor, for a bare later `@B` is no
    lawful text (:856); B's cell may say `@A`. After restoring, `A\next@\next@` is A. **The case holds the printed
    text, not only the identity.**
 3. **A reference upward:** `Child\owner := @Parent`; after restoring it is the parent that holds Child.
@@ -127,3 +127,11 @@ numbers today. Not simple: 1 to 3.
 
 With no new form. mac-sonnet, who found it, writes slices 1 and 2; the cases go first, red. «Stop and name the
 place» stands. The three undecided stay open until a case meets them.
+
+## The address of a path of several steps is written with parentheses (mac-sonnet's question, 23 Dec, late)
+
+A prefix `@` binds before `\`: `@Root\B` is `(@Root)\B`. The grammar, 6.1: «To dereference the whole selected
+path, use `(S\p)@`; to address its place, use `@(S\p)`.» The book's own pointers are written so:
+`@(Priorities\lookup)`, `@(Steps\throws)`. So the Writer prints `@S` for a path of one step and `@(Root\B)` for
+several; an element as the book has it, `@xs[1]`, and inside a path `@(Root\xs[1])`. Case 2 above is corrected.
+A cell that holds another's Structure is a mention and has no `@`: `Root\B`.

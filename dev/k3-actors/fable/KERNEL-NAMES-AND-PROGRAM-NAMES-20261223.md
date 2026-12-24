@@ -204,3 +204,17 @@ does not yet stop at a sealed record: `state_chunk\find` answers 0 for one, and 
 for a failure (collection.lm2). **Mine, to him:** «sealed» and «not found» must not share the answer 0: one question
 before the look, «is this address sealed», with its own answer; `find`'s 0 stays the failure it is; and a case that
 an address in neither chain still fails the collection.
+
+## Done (fifth, 24 December)
+
+The slices are done and on main through join182. What holds now, for the plan and for the authors of examples:
+
+**A program's text sees bare:** its own names; `layout` (`import: @layout`), `sys`, the language's words at the root (`tls`, `prototype`, `include`, `import`,
+`end`, `os`, `external`) and the modifiers (`const`, `context`, `required`, `immutable`, `independent`, `uninit`); and `Thread`, `Message` as names the language
+gives (mac's thread_names). A program's own name always wins over any of these but the words themselves.
+**Every other kernel Structure** is reached by the dot: `Platform.text_code\line`, `Memory.left_right_count\compare`, also under `os:` branches, or after
+`import: K.*`. A bare kernel name is «the name is not declared» (11), in a call, a path and a TYPE. A kernel place under `immutable` is not written (11).
+**What is still kernel code, names bare:** the cases of `tests/` with an entry (`packages: test`), a library's own tests (`packages:` with the library), the
+second build of a `two:` case of `tests/`. **A program:** `programs/`, the examples, a file with its own root lines, the tool's start line.
+**Not by the dot:** a computed first step (`K\(choose(T))\x`): inside the library or the kernel only, where the source is included (LMX_semantics :2150,
+LMX_grammar :1093); a program calls the operator or method and the choice is made within.

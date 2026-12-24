@@ -321,3 +321,18 @@ So, restated:
 - So Opus was right that the callee's places matter for an assignment INSIDE an actual: the book says so in so many
   words, and the silent change he feared (a callee that gains a place of that name) is the book's own behaviour
   there. Only the entire-argument form is an error for an unknown name.
+
+**The author's word on the two forms (24 December, in my chat, word for word), which turns both of my answers above:**
+«Группировщик же работает тут на раскрытие, так? Это жеотличается от формы f([total := total + 2]) где передаётся
+один аргумент? Причем обраи внимание что тут аргумент- безымянная lmx структура которая и есть массив "@"!»
+**So:**
+- `f((total := total + 2))`: the grouper removes the round group of one thing (7.6.1); what is left, `total :=
+  total + 2`, forms the entire argument and is a named actual (6.1.3); no input `total` is an error. **The kernel's
+  refusal of today is right.** Withdrawn, mine: «one positional field, a group, which is the body», and «the naming
+  test is made on the field as written, before the wrapper is removed».
+- `f([total := total + 2])`: ONE argument, the anonymous Structure in square brackets, an Array of `@` with one
+  element; square brackets are not unwrapped (grammar :505; 6.1). Withdrawn, mine: «its element is the value; it
+  does not become a body». An input that takes a Structure receives this one.
+- The same holds for a body of one line under a head line with fields: the block writing is grouping, as the round
+  one is; a lone `total := …` there is unwrapped and names an input. One assignment handed as a body is written in
+  square brackets (D, drawn from his words; to be pinned by a case).

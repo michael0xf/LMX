@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+Mini:
+    return: int
+    Shape_r:
+        @int: p
+        return: long
+    S_r :: @Shape_r
+    run:
+        code_r :@ 0
+        f_r :@S_r code_r
+        if: f_r = 0
+            return: 1
+        return: 0
+    ---
+end: Mini

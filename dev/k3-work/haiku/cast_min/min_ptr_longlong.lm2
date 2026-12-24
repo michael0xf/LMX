@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+Mini:
+    return: int
+    run:
+        ours :@int 0
+        value :longlong (cast: (longlong) ours)
+        if: value = 0
+            return: 0
+        return: 1
+    ---
+end: Mini

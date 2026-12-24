@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+Mini:
+    return: int
+    run:
+        ll :longlong 4294967301LL
+        if: ll > 100L
+            return: 0
+        return: 1
+    ---
+end: Mini

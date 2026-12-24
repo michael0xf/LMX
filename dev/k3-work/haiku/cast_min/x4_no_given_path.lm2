@@ -1,0 +1,744 @@
+include: "<stddef.h>"
+
+# SLJIT, slice 2b: methods over long and pointers give in the code SLJIT made of their L1 text what the C of the program gives, and the number methods give it in the interpreter too.
+# The constants above 2^32 need a long of 8 bytes: the case is for the systems that have it.
+Probe:
+    g_longs:
+        long: a
+        int: b
+        return: long
+        longs:
+            return: a * 3L + b - a
+    ---
+    g_narrowed:
+        long: a
+        return: int
+        narrowed:
+            c :int a
+            return: c + 1
+    ---
+    g_judged:
+        long: a
+        return: int
+        judged:
+            return: (a > 100000L) + (a < 0L) * 2 + (a = 4294967301L) * 4 + (0L - a > 5L) * 8
+    ---
+    g_elements:
+        @int: p
+        int: i
+        return: int
+        elements:
+            p[i] := p[i + 1] + 2
+            p[0] := p[0] + 1
+            return: p[i] + p[0]
+    ---
+    g_summed:
+        @int: p
+        int: n
+        return: long
+        summed:
+            s :long 0
+            i :int 0
+            while: i < n
+                s := s + p[i] * 100000L
+                i := i + 1
+            return: s
+    ---
+    g_pointed:
+        @int: p
+        return: int
+        pointed:
+            v :@int p
+            z :@int 0
+            if: v != 0 && z = 0 && v = p
+                v[0] := v[0] + 5
+            return: v[0]
+    ---
+    g_rowed:
+        @@int: q
+        int: i
+        return: int
+        rowed:
+            q[0][i] := 0 - q[1][0]
+            return: q[0][i] + q[1][i]
+    ---
+    g_kept:
+        @long: p
+        long: v
+        return: long
+        kept:
+            p[1] := v
+            return: p[1] + p[0]
+    ---
+    g_given:
+        @int: p
+        return: @int
+        given:
+            return: p
+    ---
+    g_stepped:
+        @int: p
+        return: int
+        stepped:
+            v :@int p + 1
+            return: v[0]
+    ---
+    g_returned:
+        int: a
+        return: long
+        returned:
+            return: a - 10
+    ---
+    g_assigned:
+        @long: p
+        int: a
+        return: long
+        assigned:
+            s :long a - 10
+            t :long 0
+            t := a - 10
+            p[0] := a - 10
+            return: s + t * 1000L + p[0] * 1000000L
+    ---
+    g_lefted:
+        int: a
+        long: b
+        return: long
+        lefted:
+            return: a - 10 - b
+    ---
+    g_backed:
+        @int: p
+        int: i
+        return: int
+        backed:
+            return: p[i - 1]
+    ---
+    g_addressed:
+        @int: p
+        int: i
+        return: int
+        addressed:
+            q :@int @p[i]
+            return: q[0]
+    ---
+    g_diffed:
+        @int: p
+        @int: q
+        return: long
+        diffed:
+            return: p - q
+    ---
+    g_divided:
+        long: a
+        long: b
+        return: long
+        divided:
+            return: a / b
+    ---
+    g_five:
+        int: a
+        int: b
+        int: c
+        int: d
+        int: e
+        return: int
+        five:
+            return: a + b + c + d + e
+    ---
+    g_notp:
+        @int: p
+        return: int
+        notp:
+            return: !p
+    ---
+    g_bothp:
+        @int: p
+        @int: q
+        return: int
+        bothp:
+            flag :int 0
+            if: p && q
+                flag := 1
+            return: flag
+    ---
+    g_indexed:
+        @int: p
+        int: n
+        return: int
+        indexed:
+            total :int 0
+            k :int 0
+            while: k != n
+                total := total + p[k]
+                k := k + 1
+            return: total
+    ---
+    g_rows_long:
+        @@long: q
+        int: i
+        return: long
+        rows_long:
+            q[i][0] := q[0][0] * 2L + 1L
+            return: q[i][0] + q[1][0]
+    ---
+    g_wide_literal:
+        long: a
+        return: long
+        wide_literal:
+            return: a + 8589934593L
+    ---
+    g_negated:
+        long: a
+        return: long
+        negated:
+            return: -a
+    ---
+    g_negative:
+        int: a
+        return: long
+        negative:
+            n :int a - 10
+            wide :long n
+            return: wide * 1000L
+end: Probe
+
+SljitWide:
+    import: @layout
+    Shape_longs:
+        long: a
+        int: b
+        return: long
+    S_longs :: @Shape_longs
+    Shape_narrowed:
+        long: a
+        return: int
+    S_narrowed :: @Shape_narrowed
+    Shape_judged:
+        long: a
+        return: int
+    S_judged :: @Shape_judged
+    Shape_elements:
+        @int: p
+        int: i
+        return: int
+    S_elements :: @Shape_elements
+    Shape_summed:
+        @int: p
+        int: n
+        return: long
+    S_summed :: @Shape_summed
+    Shape_pointed:
+        @int: p
+        return: int
+    S_pointed :: @Shape_pointed
+    Shape_rowed:
+        @@int: q
+        int: i
+        return: int
+    S_rowed :: @Shape_rowed
+    Shape_kept:
+        @long: p
+        long: v
+        return: long
+    S_kept :: @Shape_kept
+    # a pointer result is read here as a long, which comes in the same register where a long is as wide as a pointer (LP64): no shape with a result `@int` can be written yet
+    Shape_given:
+        @int: p
+        return: longlong
+    S_given :: @Shape_given
+    Shape_returned:
+        int: a
+        return: long
+    S_returned :: @Shape_returned
+    Shape_assigned:
+        @long: p
+        int: a
+        return: long
+    S_assigned :: @Shape_assigned
+    Shape_lefted:
+        int: a
+        long: b
+        return: long
+    S_lefted :: @Shape_lefted
+    Shape_backed:
+        @int: p
+        int: i
+        return: int
+    S_backed :: @Shape_backed
+    # haiku, slice 2b: the four refusals have no shape (their compile gives 0 and the fault 15); the successes are compared with the program's C
+    Shape_notp:
+        @int: p
+        return: int
+    S_notp :: @Shape_notp
+    Shape_bothp:
+        @int: p
+        @int: q
+        return: int
+    S_bothp :: @Shape_bothp
+    Shape_indexed:
+        @int: p
+        int: n
+        return: int
+    S_indexed :: @Shape_indexed
+    Shape_rows_long:
+        @@long: q
+        int: i
+        return: long
+    S_rows_long :: @Shape_rows_long
+    Shape_wide_literal:
+        long: a
+        return: long
+    S_wide_literal :: @Shape_wide_literal
+    Shape_negated:
+        long: a
+        return: long
+    S_negated :: @Shape_negated
+    Shape_negative:
+        int: a
+        return: long
+    S_negative :: @Shape_negative
+    # what the interpreter gives for method of group with one or two whole numbers, each of its TYPE; 1 where it returned it
+    walked:
+        group :@KernelLmx
+        method :@KernelLmx
+        first_type :@char
+        a :long
+        second_type :@char
+        b :long
+        answer :@longlong
+        return: int
+        asked:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            count :size_t 1U
+            if: second_type != 0
+                count := 2U
+            result :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            arguments :@KernelLmx Graph\arena_parent_count\create(arena 0 count)
+            if: result = 0 || arguments = 0
+                return: 0
+            slots :@@ (cast: (@@) arguments\storage)
+            negative_a :int 0
+            magnitude_a :longlong (cast: (longlong) a)
+            if: a < 0L
+                negative_a := 1
+                magnitude_a := 0LL - magnitude_a
+            slots[0] := Types\arena_type_negative_magnitude_to_ref_byte\kept(arena Literal\arena_spelled\system(arena first_type) negative_a (cast: (ulonglong) magnitude_a))
+            if: second_type != 0
+                negative_b :int 0
+                magnitude_b :longlong (cast: (longlong) b)
+                if: b < 0L
+                    negative_b := 1
+                    magnitude_b := 0LL - magnitude_b
+                slots[1] := Types\arena_type_negative_magnitude_to_ref_byte\kept(arena Literal\arena_spelled\system(arena second_type) negative_b (cast: (ulonglong) magnitude_b))
+            said :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method arguments result @said)
+            if: flow != Interpreter\flows\returned
+                return: 0
+            answer@ := (cast: (longlong) result\magnitude)
+            if: result\negative != 0
+                answer@ := 0LL - answer@
+            return: 1
+    ---
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "Probe:\n    g_longs:\n        long: a\n        int: b\n        return: long\n        longs:\n            return: a * 3L + b - a\n    ---\n    g_narrowed:\n        long: a\n        return: int\n        narrowed:\n            c :int a\n            return: c + 1\n    ---\n    g_judged:\n        long: a\n        return: int\n        judged:\n            return: (a > 100000L) + (a < 0L) * 2 + (a = 4294967301L) * 4 + (0L - a > 5L) * 8\n    ---\n    g_elements:\n        @int: p\n        int: i\n        return: int\n        elements:\n            p[i] := p[i + 1] + 2\n            p[0] := p[0] + 1\n            return: p[i] + p[0]\n    ---\n    g_summed:\n        @int: p\n        int: n\n        return: long\n        summed:\n            s :long 0\n            i :int 0\n            while: i < n\n                s := s + p[i] * 100000L\n                i := i + 1\n            return: s\n    ---\n    g_pointed:\n        @int: p\n        return: int\n        pointed:\n            v :@int p\n            z :@int 0\n            if: v != 0 && z = 0 && v = p\n                v[0] := v[0] + 5\n            return: v[0]\n    ---\n    g_rowed:\n        @@int: q\n        int: i\n        return: int\n        rowed:\n            q[0][i] := 0 - q[1][0]\n            return: q[0][i] + q[1][i]\n    ---\n    g_kept:\n        @long: p\n        long: v\n        return: long\n        kept:\n            p[1] := v\n            return: p[1] + p[0]\n    ---\n    g_given:\n        @int: p\n        return: @int\n        given:\n            return: p\n    ---\n    g_stepped:\n        @int: p\n        return: int\n        stepped:\n            v :@int p + 1\n            return: v[0]\n    ---\n    g_returned:\n        int: a\n        return: long\n        returned:\n            return: a - 10\n    ---\n    g_assigned:\n        @long: p\n        int: a\n        return: long\n        assigned:\n            s :long a - 10\n            t :long 0\n            t := a - 10\n            p[0] := a - 10\n            return: s + t * 1000L + p[0] * 1000000L\n    ---\n    g_lefted:\n        int: a\n        long: b\n        return: long\n        lefted:\n            return: a - 10 - b\n    ---\n    g_backed:\n        @int: p\n        int: i\n        return: int\n        backed:\n            return: p[i - 1]\n    ---\n    g_addressed:\n        @int: p\n        int: i\n        return: int\n        addressed:\n            q :@int @p[i]\n            return: q[0]\n    ---\n    g_diffed:\n        @int: p\n        @int: q\n        return: long\n        diffed:\n            return: p - q\n    ---\n    g_divided:\n        long: a\n        long: b\n        return: long\n        divided:\n            return: a / b\n    ---\n    g_five:\n        int: a\n        int: b\n        int: c\n        int: d\n        int: e\n        return: int\n        five:\n            return: a + b + c + d + e\n    ---\n    g_notp:\n        @int: p\n        return: int\n        notp:\n            return: !p\n    ---\n    g_bothp:\n        @int: p\n        @int: q\n        return: int\n        bothp:\n            flag :int 0\n            if: p && q\n                flag := 1\n            return: flag\n    ---\n    g_indexed:\n        @int: p\n        int: n\n        return: int\n        indexed:\n            total :int 0\n            k :int 0\n            while: k != n\n                total := total + p[k]\n                k := k + 1\n            return: total\n    ---\n    g_rows_long:\n        @@long: q\n        int: i\n        return: long\n        rows_long:\n            q[i][0] := q[0][0] * 2L + 1L\n            return: q[i][0] + q[1][0]\n    ---\n    g_wide_literal:\n        long: a\n        return: long\n        wide_literal:\n            return: a + 8589934593L\n    ---\n    g_negated:\n        long: a\n        return: long\n        negated:\n            return: -a\n    ---\n    g_negative:\n        int: a\n        return: long\n        negative:\n            n :int a - 10\n            wide :long n\n            return: wide * 1000L\nProbe\\g_longs\\longs(1L, 2)\nProbe\\g_narrowed\\narrowed(1L)\nProbe\\g_judged\\judged(1L)\nProbe\\g_elements\\elements(0, 0)\nProbe\\g_summed\\summed(0, 0)\nProbe\\g_pointed\\pointed(0)\nProbe\\g_rowed\\rowed(0, 0)\nProbe\\g_kept\\kept(0, 1L)\nProbe\\g_given\\given(0)\nProbe\\g_stepped\\stepped(0)\nProbe\\g_returned\\returned(0)\nProbe\\g_assigned\\assigned(0, 0)\nProbe\\g_lefted\\lefted(0, 1L)\nProbe\\g_backed\\backed(0, 0)\nProbe\\g_addressed\\addressed(0, 0)\nProbe\\g_diffed\\diffed(0, 0)\nProbe\\g_divided\\divided(0L, 0L)\nProbe\\g_five\\five(0, 0, 0, 0, 0)\nProbe\\g_notp\\notp(0)\nProbe\\g_bothp\\bothp(0, 0)\nProbe\\g_indexed\\indexed(0, 0)\nProbe\\g_rows_long\\rows_long(0, 0)\nProbe\\g_wide_literal\\wide_literal(0L)\nProbe\\g_negated\\negated(0L)\nProbe\\g_negative\\negative(0)\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 2
+        made :@KernelLmx sys.translate(graph)
+        if: made = 0
+            return: 3
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) != 0U || answer\l1 = 0
+            return: 4
+        lowered :@KernelLmx sys.fromLmx(arena answer\l1)
+        if: lowered = 0
+            return: 5
+        probe :@KernelLmx SljitEmit\node_word\named(lowered "Probe")
+        live :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+        own_probe :@KernelLmx SljitEmit\node_word\named(live "Probe")
+        if: probe = 0 || own_probe = 0
+            return: 6
+        fault :int 0
+        group_longs :@KernelLmx SljitEmit\node_word\named(probe "g_longs")
+        if: group_longs = 0
+            return: 10
+        code_longs :@ SljitEmit\method\compile(group_longs, SljitEmit\node_word\named(group_longs "longs"), @fault)
+        if: code_longs = 0 || fault != 0
+            return: 11
+        f_longs :@S_longs code_longs
+        group_narrowed :@KernelLmx SljitEmit\node_word\named(probe "g_narrowed")
+        if: group_narrowed = 0
+            return: 12
+        code_narrowed :@ SljitEmit\method\compile(group_narrowed, SljitEmit\node_word\named(group_narrowed "narrowed"), @fault)
+        if: code_narrowed = 0 || fault != 0
+            return: 13
+        f_narrowed :@S_narrowed code_narrowed
+        group_judged :@KernelLmx SljitEmit\node_word\named(probe "g_judged")
+        if: group_judged = 0
+            return: 14
+        code_judged :@ SljitEmit\method\compile(group_judged, SljitEmit\node_word\named(group_judged "judged"), @fault)
+        if: code_judged = 0 || fault != 0
+            return: 15
+        f_judged :@S_judged code_judged
+        group_elements :@KernelLmx SljitEmit\node_word\named(probe "g_elements")
+        if: group_elements = 0
+            return: 16
+        code_elements :@ SljitEmit\method\compile(group_elements, SljitEmit\node_word\named(group_elements "elements"), @fault)
+        if: code_elements = 0 || fault != 0
+            return: 17
+        f_elements :@S_elements code_elements
+        group_summed :@KernelLmx SljitEmit\node_word\named(probe "g_summed")
+        if: group_summed = 0
+            return: 18
+        code_summed :@ SljitEmit\method\compile(group_summed, SljitEmit\node_word\named(group_summed "summed"), @fault)
+        if: code_summed = 0 || fault != 0
+            return: 19
+        f_summed :@S_summed code_summed
+        group_pointed :@KernelLmx SljitEmit\node_word\named(probe "g_pointed")
+        if: group_pointed = 0
+            return: 20
+        code_pointed :@ SljitEmit\method\compile(group_pointed, SljitEmit\node_word\named(group_pointed "pointed"), @fault)
+        if: code_pointed = 0 || fault != 0
+            return: 21
+        f_pointed :@S_pointed code_pointed
+        group_rowed :@KernelLmx SljitEmit\node_word\named(probe "g_rowed")
+        if: group_rowed = 0
+            return: 22
+        code_rowed :@ SljitEmit\method\compile(group_rowed, SljitEmit\node_word\named(group_rowed "rowed"), @fault)
+        if: code_rowed = 0 || fault != 0
+            return: 23
+        f_rowed :@S_rowed code_rowed
+        group_kept :@KernelLmx SljitEmit\node_word\named(probe "g_kept")
+        if: group_kept = 0
+            return: 24
+        code_kept :@ SljitEmit\method\compile(group_kept, SljitEmit\node_word\named(group_kept "kept"), @fault)
+        if: code_kept = 0 || fault != 0
+            return: 25
+        f_kept :@S_kept code_kept
+        group_returned :@KernelLmx SljitEmit\node_word\named(probe "g_returned")
+        if: group_returned = 0
+            return: 130
+        code_returned :@ SljitEmit\method\compile(group_returned, SljitEmit\node_word\named(group_returned "returned"), @fault)
+        if: code_returned = 0 || fault != 0
+            return: 131
+        f_returned :@S_returned code_returned
+        group_assigned :@KernelLmx SljitEmit\node_word\named(probe "g_assigned")
+        if: group_assigned = 0
+            return: 132
+        code_assigned :@ SljitEmit\method\compile(group_assigned, SljitEmit\node_word\named(group_assigned "assigned"), @fault)
+        if: code_assigned = 0 || fault != 0
+            return: 133
+        f_assigned :@S_assigned code_assigned
+        group_lefted :@KernelLmx SljitEmit\node_word\named(probe "g_lefted")
+        if: group_lefted = 0
+            return: 134
+        code_lefted :@ SljitEmit\method\compile(group_lefted, SljitEmit\node_word\named(group_lefted "lefted"), @fault)
+        if: code_lefted = 0 || fault != 0
+            return: 135
+        f_lefted :@S_lefted code_lefted
+        group_backed :@KernelLmx SljitEmit\node_word\named(probe "g_backed")
+        if: group_backed = 0
+            return: 136
+        code_backed :@ SljitEmit\method\compile(group_backed, SljitEmit\node_word\named(group_backed "backed"), @fault)
+        if: code_backed = 0 || fault != 0
+            return: 137
+        f_backed :@S_backed code_backed
+        big :long (cast: (long) 100000) * 100000L
+        above :long (cast: (long) 65536) * 65536L + 5L
+        method_longs :@KernelLmx SljitEmit\node_word\named(SljitEmit\node_word\named(own_probe "g_longs") "longs")
+        live_longs :@KernelLmx SljitEmit\node_word\named(own_probe "g_longs")
+        c_longs_0 :long Probe\g_longs\longs(big, 7)
+        if: f_longs(big, 7) != c_longs_0
+            return: 40
+        i_longs_0 :longlong 0
+        if: SljitWide\walked\asked(live_longs, method_longs, "long", big, "int", 7, @i_longs_0) = 0 || i_longs_0 != (cast: (longlong) c_longs_0)
+            return: 41
+        c_longs_1 :long Probe\g_longs\longs(0L - big, 0 - 3)
+        if: f_longs(0L - big, 0 - 3) != c_longs_1
+            return: 40
+        i_longs_1 :longlong 0
+        if: SljitWide\walked\asked(live_longs, method_longs, "long", 0L - big, "int", 0 - 3, @i_longs_1) = 0 || i_longs_1 != (cast: (longlong) c_longs_1)
+            return: 41
+        c_longs_2 :long Probe\g_longs\longs(5L, 2000000000)
+        if: f_longs(5L, 2000000000) != c_longs_2
+            return: 40
+        i_longs_2 :longlong 0
+        if: SljitWide\walked\asked(live_longs, method_longs, "long", 5L, "int", 2000000000, @i_longs_2) = 0 || i_longs_2 != (cast: (longlong) c_longs_2)
+            return: 41
+        method_narrowed :@KernelLmx SljitEmit\node_word\named(SljitEmit\node_word\named(own_probe "g_narrowed") "narrowed")
+        live_narrowed :@KernelLmx SljitEmit\node_word\named(own_probe "g_narrowed")
+        c_narrowed_0 :int Probe\g_narrowed\narrowed(above)
+        if: f_narrowed(above) != c_narrowed_0
+            return: 42
+        i_narrowed_0 :longlong 0
+        if: SljitWide\walked\asked(live_narrowed, method_narrowed, "long", above, 0, 0L, @i_narrowed_0) = 0 || i_narrowed_0 != (cast: (longlong) c_narrowed_0)
+            return: 43
+        c_narrowed_1 :int Probe\g_narrowed\narrowed(0L - 7L)
+        if: f_narrowed(0L - 7L) != c_narrowed_1
+            return: 42
+        i_narrowed_1 :longlong 0
+        if: SljitWide\walked\asked(live_narrowed, method_narrowed, "long", 0L - 7L, 0, 0L, @i_narrowed_1) = 0 || i_narrowed_1 != (cast: (longlong) c_narrowed_1)
+            return: 43
+        c_narrowed_2 :int Probe\g_narrowed\narrowed(41L)
+        if: f_narrowed(41L) != c_narrowed_2
+            return: 42
+        i_narrowed_2 :longlong 0
+        if: SljitWide\walked\asked(live_narrowed, method_narrowed, "long", 41L, 0, 0L, @i_narrowed_2) = 0 || i_narrowed_2 != (cast: (longlong) c_narrowed_2)
+            return: 43
+        method_judged :@KernelLmx SljitEmit\node_word\named(SljitEmit\node_word\named(own_probe "g_judged") "judged")
+        live_judged :@KernelLmx SljitEmit\node_word\named(own_probe "g_judged")
+        c_judged_0 :int Probe\g_judged\judged(above)
+        if: f_judged(above) != c_judged_0
+            return: 44
+        i_judged_0 :longlong 0
+        if: SljitWide\walked\asked(live_judged, method_judged, "long", above, 0, 0L, @i_judged_0) = 0 || i_judged_0 != (cast: (longlong) c_judged_0)
+            return: 45
+        c_judged_1 :int Probe\g_judged\judged(0L - 3L)
+        if: f_judged(0L - 3L) != c_judged_1
+            return: 44
+        i_judged_1 :longlong 0
+        if: SljitWide\walked\asked(live_judged, method_judged, "long", 0L - 3L, 0, 0L, @i_judged_1) = 0 || i_judged_1 != (cast: (longlong) c_judged_1)
+            return: 45
+        c_judged_2 :int Probe\g_judged\judged(100001L)
+        if: f_judged(100001L) != c_judged_2
+            return: 44
+        i_judged_2 :longlong 0
+        if: SljitWide\walked\asked(live_judged, method_judged, "long", 100001L, 0, 0L, @i_judged_2) = 0 || i_judged_2 != (cast: (longlong) c_judged_2)
+            return: 45
+        c_judged_3 :int Probe\g_judged\judged(big)
+        if: f_judged(big) != c_judged_3
+            return: 44
+        i_judged_3 :longlong 0
+        if: SljitWide\walked\asked(live_judged, method_judged, "long", big, 0, 0L, @i_judged_3) = 0 || i_judged_3 != (cast: (longlong) c_judged_3)
+            return: 45
+        ours :@int (cast: (@int) Memory\count_size\allocate(8U sizeof(int)))
+        theirs :@int (cast: (@int) Memory\count_size\allocate(8U sizeof(int)))
+        if: ours = 0 || theirs = 0
+            return: 7
+        at :int 0
+        while: at < 8
+            ours[at] := 10 * (at + 1)
+            theirs[at] := ours[at]
+            at := at + 1
+        c_elements :int Probe\g_elements\elements(theirs, 2)
+        if: f_elements(ours, 2) != c_elements || c_elements != 53
+            return: 60
+        at := 0
+        while: at < 8
+            if: ours[at] != theirs[at]
+                return: 61
+            at := at + 1
+        c_summed :long Probe\g_summed\summed(theirs, 8)
+        if: f_summed(ours, 8) != c_summed || c_summed < 30000000L
+            return: 62
+        c_pointed :int Probe\g_pointed\pointed(theirs)
+        if: f_pointed(ours) != c_pointed || c_pointed != 16
+            return: 64
+        at := 0
+        while: at < 8
+            if: ours[at] != theirs[at]
+                return: 65
+            at := at + 1
+        mine_rows :@@int (cast: (@@int) Memory\count_size\allocate(2U sizeof(@)))
+        their_rows :@@int (cast: (@@int) Memory\count_size\allocate(2U sizeof(@)))
+        if: mine_rows = 0 || their_rows = 0
+            return: 7
+        mine_rows[0] := ours
+        mine_rows[1] := ours + 4
+        their_rows[0] := theirs
+        their_rows[1] := theirs + 4
+        c_rowed :int Probe\g_rowed\rowed(their_rows, 1)
+        if: f_rowed(mine_rows, 1) != c_rowed
+            return: 66
+        at := 0
+        while: at < 8
+            if: ours[at] != theirs[at]
+                return: 67
+            at := at + 1
+        wide_ours :@long (cast: (@long) Memory\count_size\allocate(2U sizeof(long)))
+        wide_theirs :@long (cast: (@long) Memory\count_size\allocate(2U sizeof(long)))
+        if: wide_ours = 0 || wide_theirs = 0
+            return: 7
+        wide_ours[0] := 11L
+        wide_ours[1] := 0L
+        wide_theirs[0] := 11L
+        wide_theirs[1] := 0L
+        c_kept :long Probe\g_kept\kept(wide_theirs, big)
+        if: f_kept(wide_ours, big) != c_kept || wide_ours[1] != wide_theirs[1] || c_kept != big + 11L
+            return: 68
+        if: f_returned(5) != Probe\g_returned\returned(5) || f_returned(5) != 0L - 5L
+            return: 140
+        one_long :@long (cast: (@long) Memory\count_size\allocate(1U sizeof(long)))
+        two_long :@long (cast: (@long) Memory\count_size\allocate(1U sizeof(long)))
+        if: one_long = 0 || two_long = 0
+            return: 7
+        c_assigned :long Probe\g_assigned\assigned(two_long, 7)
+        if: f_assigned(one_long, 7) != c_assigned || one_long[0] != two_long[0] || c_assigned != 0L - 3003003L
+            return: 142
+        c_lefted :long Probe\g_lefted\lefted(8, big)
+        if: f_lefted(8, big) != c_lefted || c_lefted != 0L - 2L - big
+            return: 144
+        c_backed :int Probe\g_backed\backed(theirs + 2, 0)
+        if: f_backed(ours + 2, 0) != c_backed
+            return: 146
+        group_stepped :@KernelLmx SljitEmit\node_word\named(probe "g_stepped")
+        if: group_stepped = 0
+            return: 100
+        fault := 0
+        code_stepped :@ SljitEmit\method\compile(group_stepped, SljitEmit\node_word\named(group_stepped "stepped"), @fault)
+        if: code_stepped != 0 || fault != 15
+            return: 101
+        fault := 0
+        group_addressed :@KernelLmx SljitEmit\node_word\named(probe "g_addressed")
+        if: group_addressed = 0
+            return: 200
+        code_addressed :@ SljitEmit\method\compile(group_addressed, SljitEmit\node_word\named(group_addressed "addressed"), @fault)
+        if: code_addressed != 0 || fault != 15
+            return: 201
+        fault := 0
+        group_diffed :@KernelLmx SljitEmit\node_word\named(probe "g_diffed")
+        if: group_diffed = 0
+            return: 202
+        code_diffed :@ SljitEmit\method\compile(group_diffed, SljitEmit\node_word\named(group_diffed "diffed"), @fault)
+        if: code_diffed != 0 || fault != 15
+            return: 203
+        fault := 0
+        group_divided :@KernelLmx SljitEmit\node_word\named(probe "g_divided")
+        if: group_divided = 0
+            return: 204
+        code_divided :@ SljitEmit\method\compile(group_divided, SljitEmit\node_word\named(group_divided "divided"), @fault)
+        if: code_divided != 0 || fault != 15
+            return: 205
+        fault := 0
+        group_five :@KernelLmx SljitEmit\node_word\named(probe "g_five")
+        if: group_five = 0
+            return: 206
+        code_five :@ SljitEmit\method\compile(group_five, SljitEmit\node_word\named(group_five "five"), @fault)
+        if: code_five != 0 || fault != 15
+            return: 207
+        fault := 0
+        group_notp :@KernelLmx SljitEmit\node_word\named(probe "g_notp")
+        if: group_notp = 0
+            return: 210
+        code_notp :@ SljitEmit\method\compile(group_notp, SljitEmit\node_word\named(group_notp "notp"), @fault)
+        if: code_notp = 0 || fault != 0
+            return: 211
+        f_notp :@S_notp code_notp
+        none :@int 0
+        c_notp_0 :int Probe\g_notp\notp(none)
+        if: f_notp(none) != c_notp_0 || c_notp_0 != 1
+            return: 212
+        c_notp_1 :int Probe\g_notp\notp(ours)
+        if: f_notp(ours) != c_notp_1 || c_notp_1 != 0
+            return: 212
+        fault := 0
+        group_bothp :@KernelLmx SljitEmit\node_word\named(probe "g_bothp")
+        if: group_bothp = 0
+            return: 214
+        code_bothp :@ SljitEmit\method\compile(group_bothp, SljitEmit\node_word\named(group_bothp "bothp"), @fault)
+        if: code_bothp = 0 || fault != 0
+            return: 215
+        f_bothp :@S_bothp code_bothp
+        c_bothp_0 :int Probe\g_bothp\bothp(ours, theirs)
+        if: f_bothp(ours, theirs) != c_bothp_0 || c_bothp_0 != 1
+            return: 216
+        c_bothp_1 :int Probe\g_bothp\bothp(none, theirs)
+        if: f_bothp(none, theirs) != c_bothp_1 || c_bothp_1 != 0
+            return: 216
+        c_bothp_2 :int Probe\g_bothp\bothp(ours, none)
+        if: f_bothp(ours, none) != c_bothp_2 || c_bothp_2 != 0
+            return: 216
+        fault := 0
+        group_indexed :@KernelLmx SljitEmit\node_word\named(probe "g_indexed")
+        if: group_indexed = 0
+            return: 218
+        code_indexed :@ SljitEmit\method\compile(group_indexed, SljitEmit\node_word\named(group_indexed "indexed"), @fault)
+        if: code_indexed = 0 || fault != 0
+            return: 219
+        f_indexed :@S_indexed code_indexed
+        c_indexed_0 :int Probe\g_indexed\indexed(theirs, 0)
+        if: f_indexed(ours, 0) != c_indexed_0 || c_indexed_0 != 0
+            return: 220
+        c_indexed_1 :int Probe\g_indexed\indexed(theirs, 8)
+        if: f_indexed(ours, 8) != c_indexed_1
+            return: 220
+        fault := 0
+        group_rows_long :@KernelLmx SljitEmit\node_word\named(probe "g_rows_long")
+        if: group_rows_long = 0
+            return: 222
+        code_rows_long :@ SljitEmit\method\compile(group_rows_long, SljitEmit\node_word\named(group_rows_long "rows_long"), @fault)
+        if: code_rows_long = 0 || fault != 0
+            return: 223
+        f_rows_long :@S_rows_long code_rows_long
+        rl_mine :@@long (cast: (@@long) Memory\count_size\allocate(2U sizeof(@)))
+        rl_theirs :@@long (cast: (@@long) Memory\count_size\allocate(2U sizeof(@)))
+        rl_a_mine :@long (cast: (@long) Memory\count_size\allocate(1U sizeof(long)))
+        rl_b_mine :@long (cast: (@long) Memory\count_size\allocate(1U sizeof(long)))
+        rl_a_theirs :@long (cast: (@long) Memory\count_size\allocate(1U sizeof(long)))
+        rl_b_theirs :@long (cast: (@long) Memory\count_size\allocate(1U sizeof(long)))
+        if: rl_mine = 0 || rl_theirs = 0 || rl_a_mine = 0 || rl_b_mine = 0 || rl_a_theirs = 0 || rl_b_theirs = 0
+            return: 7
+        rl_a_mine[0] := 4L
+        rl_b_mine[0] := 5L
+        rl_a_theirs[0] := 4L
+        rl_b_theirs[0] := 5L
+        rl_mine[0] := rl_a_mine
+        rl_mine[1] := rl_b_mine
+        rl_theirs[0] := rl_a_theirs
+        rl_theirs[1] := rl_b_theirs
+        c_rows_0 :long Probe\g_rows_long\rows_long(rl_theirs, 1)
+        if: f_rows_long(rl_mine, 1) != c_rows_0 || c_rows_0 != 18L
+            return: 224
+        if: rl_a_mine[0] != rl_a_theirs[0] || rl_b_mine[0] != rl_b_theirs[0]
+            return: 225
+        fault := 0
+        group_wide_literal :@KernelLmx SljitEmit\node_word\named(probe "g_wide_literal")
+        if: group_wide_literal = 0
+            return: 226
+        code_wide_literal :@ SljitEmit\method\compile(group_wide_literal, SljitEmit\node_word\named(group_wide_literal "wide_literal"), @fault)
+        if: code_wide_literal = 0 || fault != 0
+            return: 227
+        f_wide_literal :@S_wide_literal code_wide_literal
+        c_wide_0 :long Probe\g_wide_literal\wide_literal(5L)
+        if: f_wide_literal(5L) != c_wide_0 || c_wide_0 != 8589934598L
+            return: 228
+        c_wide_1 :long Probe\g_wide_literal\wide_literal(0L - 3L)
+        if: f_wide_literal(0L - 3L) != c_wide_1 || c_wide_1 != 8589934590L
+            return: 228
+        fault := 0
+        group_negated :@KernelLmx SljitEmit\node_word\named(probe "g_negated")
+        if: group_negated = 0
+            return: 230
+        code_negated :@ SljitEmit\method\compile(group_negated, SljitEmit\node_word\named(group_negated "negated"), @fault)
+        if: code_negated = 0 || fault != 0
+            return: 231
+        f_negated :@S_negated code_negated
+        c_neg_big :long Probe\g_negated\negated(big)
+        if: f_negated(big) != c_neg_big || c_neg_big != 0L - big
+            return: 232
+        c_neg_small :long Probe\g_negated\negated(0L - 7L)
+        if: f_negated(0L - 7L) != c_neg_small || c_neg_small != 7L
+            return: 232
+        fault := 0
+        group_negative :@KernelLmx SljitEmit\node_word\named(probe "g_negative")
+        if: group_negative = 0
+            return: 234
+        code_negative :@ SljitEmit\method\compile(group_negative, SljitEmit\node_word\named(group_negative "negative"), @fault)
+        if: code_negative = 0 || fault != 0
+            return: 235
+        f_negative :@S_negative code_negative
+        c_negative_0 :long Probe\g_negative\negative(3)
+        if: f_negative(3) != c_negative_0 || c_negative_0 != 0L - 7000L
+            return: 236
+        c_negative_1 :long Probe\g_negative\negative(12)
+        if: f_negative(12) != c_negative_1 || c_negative_1 != 2000L
+            return: 236
+        c_negative_2 :long Probe\g_negative\negative(0)
+        if: f_negative(0) != c_negative_2 || c_negative_2 != 0L - 10000L
+            return: 236
+        return: 0
+end: SljitWide

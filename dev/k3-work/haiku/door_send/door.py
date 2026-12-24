@@ -40,6 +40,19 @@ class _Pipe:
         self.errors: list[str] = []
         self.eof = False
         self.cond = threading.Condition()
+        self.threads: list[threading.Thread] = []
+
+
+def _close(pipe: _Pipe) -> None:
+    """After the program has ended: its readers finish at the end of its output, then its pipes are closed."""
+    for thread in pipe.threads:
+        thread.join(timeout=2)
+    for stream in (pipe.proc.stdin, pipe.proc.stdout, pipe.proc.stderr):
+        try:
+            if stream is not None:
+                stream.close()
+        except OSError:
+            pass
 
 
 def _read(pipe: _Pipe, which: str) -> None:
@@ -135,6 +148,9 @@ class Door:
         with self._request:
             if self._pipe is not None and self._pipe.proc.poll() is None:
                 raise DoorError("a program is already running (pid %d): stop it first" % self._pipe.proc.pid)
+            if self._pipe is not None:
+                _close(self._pipe)                 # the program before it has ended: its pipes are closed
+                self._pipe = None
             folder = self._folder(product_dir)
             if command is None:
                 exe = folder / ("lmx.exe" if sys.platform == "win32" else "lmx")
@@ -146,8 +162,10 @@ class Door:
             pipe = _Pipe(proc)
             self._pipe = pipe
             self._pending = None
-            threading.Thread(target=_read, args=(pipe, "lines"), daemon=True).start()
-            threading.Thread(target=_read, args=(pipe, "errors"), daemon=True).start()
+            for which in ("lines", "errors"):
+                thread = threading.Thread(target=_read, args=(pipe, which), daemon=True)
+                pipe.threads.append(thread)
+                thread.start()
             return {"status": "started", "pid": proc.pid, "folder": str(folder)}
 
     def status(self) -> dict:
@@ -205,6 +223,7 @@ class Door:
                 code = proc.wait(timeout=timeout)
             except subprocess.TimeoutExpired:
                 return {"status": "still_running", "pid": proc.pid}
+            _close(pipe)
             self._pipe = None
             self._pending = None
             return {"status": "stopped", "pid": proc.pid, "exit_code": code}
@@ -238,6 +257,8 @@ class Door:
             code = pipe.proc.wait(timeout=5)
         except subprocess.TimeoutExpired:
             code = None
+        if code is not None:
+            _close(pipe)
         return {"status": "ended", "exit_code": code, "output": output or [], "errors": pipe.errors[-10:]}
 
     def _stop_at_exit(self) -> None:
@@ -247,4 +268,5 @@ class Door:
             try:
                 pipe.proc.wait(timeout=2)
             except subprocess.TimeoutExpired:
-                pass
+                return
+            _close(pipe)

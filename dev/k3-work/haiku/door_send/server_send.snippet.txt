@@ -1,0 +1,29 @@
+# For tools/lmx_dev/server.py (not merged here): the one tool more, `send(document)`, beside the other tools of the FastMCP server.
+# The product folder is read from the environment at start: LMX_DOOR_PRODUCT, a folder inside build/ or dev/k3-work/<agent>/.
+# No path is taken from a call; the program is started only by this tool, and the child is stopped by its own pid when the server exits.
+
+import asyncio
+import os
+
+from tools.lmx_dev.door import Door, DoorError
+
+door = Door()
+door_product = os.environ.get("LMX_DOOR_PRODUCT", "")
+
+
+@mcp.tool(annotations={"readOnlyHint": False, "destructiveHint": False, "openWorldHint": False})
+async def send(document: str) -> dict:
+    """Give one document to the running program's door and return its answer, matched by the document's name.
+
+    A document is one block at the first column, ending with `end: <its name>` at the first column; the answer is a block of the
+    same name, or `document` where the reader refused the text. A timeout is `no_answer_yet` (not a refusal): the next call waits
+    for that answer and sends nothing while it is missing. When the program has ended, `ended` is told with its exit code.
+    """
+    try:
+        if door.status()["status"] != "running":
+            if not door_product:
+                return {"status": "not_running", "reason": "LMX_DOOR_PRODUCT is not set"}
+            door.start(door_product)
+        return await asyncio.to_thread(door.send, document, 10.0)
+    except DoorError as error:
+        return {"status": "refused", "reason": str(error)}

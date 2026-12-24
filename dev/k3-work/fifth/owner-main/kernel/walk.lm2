@@ -15509,21 +15509,11 @@ immutable:
                     if: state\holes != 0 && state\flat != 0 && held_row[Splice\word\graph] != 0U
                         # no mark inside the path to a callee's owner, as for a numbered one
                         if: state\owner_marking = 0
-                            if: LowerOut\text_char_to_int\put(text '\001') != 0 || LowerOut\text_char_to_int\put(text 'T') != 0 || LowerOut\text_char_to_int\put(text '\002') != 0
+                            if: LowerOut\text_char_to_int\put(text '\001') != 0 || LowerOut\text_char_to_int\put(text 'T') != 0
                                 return: 2
-                            taken_node :@KernelLmx state\callee
-                            taken_callee :@KernelLmx state\callee
-                            taken_marking :int state\owner_marking
-                            taken_number :size_t state\reached_number
-                            state\owner_marking := 1
-                            taken_outcome :int Walk\state_owner_text_text_to_int\graph_owner(state taken_node\parent text)
-                            state\owner_marking := taken_marking
-                            state\callee := taken_callee
-                            state\reached_number := taken_number
+                            taken_outcome :int Walk\state_owner_mark_to_int\written(state state\callee text)
                             if: taken_outcome != 0
                                 return: taken_outcome
-                            if: LowerOut\text_char_to_int\put(text '\001') != 0
-                                return: 2
                         if: Walk\state_to_int\reading(state) != 0
                             return: 2
                     return: 0
@@ -15533,21 +15523,11 @@ immutable:
                     # THE HOLE after the name: the mark, the callee's number, the mark. The assembly of the unit fills it: the pointer to the graph is given to the call where the callee's group needs it
                     # no mark inside the path to a callee's owner: the read it calls is handed no pointer, and a mark within a mark would end the outer one
                     if: state\owner_marking = 0
-                        if: LowerOut\text_char_to_int\put(text '\001') != 0 || LowerOut\text_number_to_int\write(text state\reached_number) != 0 || LowerOut\text_char_to_int\put(text '\002') != 0
+                        if: LowerOut\text_char_to_int\put(text '\001') != 0 || LowerOut\text_number_to_int\write(text state\reached_number) != 0
                             return: 2
-                        called_node :@KernelLmx (cast: (@KernelLmx) state\reach[state\reached_number - 1U])
-                        kept_callee :@KernelLmx state\callee
-                        kept_number :size_t state\reached_number
-                        owner_outcome :int 0
-                        state\owner_marking := 1
-                        owner_outcome := Walk\state_owner_text_text_to_int\graph_owner(state called_node\parent text)
-                        state\owner_marking := 0
-                        state\callee := kept_callee
-                        state\reached_number := kept_number
-                        if: owner_outcome != 0
-                            return: owner_outcome
-                        if: LowerOut\text_char_to_int\put(text '\001') != 0
-                            return: 2
+                        marked_outcome :int Walk\state_owner_mark_to_int\written(state (cast: (@KernelLmx) state\reach[state\reached_number - 1U]) text)
+                        if: marked_outcome != 0
+                            return: marked_outcome
                     # THE CALL is recorded for the method whose text this is, state writing: every text the walk writes for a method stays in that method (its condition lines, the values it passes, the
                     # locals at its head), R0 declares the pointer itself and an entry reaches it from its lexical, so none of the two records; an address is recorded as a call, which can only give a
                     # formal too many, and the address of a method that needs it is refused at the assembly
@@ -18343,7 +18323,9 @@ immutable:
             # writes the base; `skip` is how many of the steps from the root down to `owner` the base has already made. 0 written; 2 where memory is short
             based:
                 start :@KernelLmx state\group
-                # R0 is written with no group: its pointer is the root
+                # R0 is written with no group: its pointer stands for `code_root`, the top of the code being translated (the root of the graph in the tool, S under `sys.translate`)
+                if: start = 0
+                    start := state\code_root
                 if: start = 0
                     start := owner
                     while: start != 0 && start\parent != 0
@@ -18400,6 +18382,29 @@ immutable:
                     climbed := climbed + 1U
                 return: 0
         ---
+        # THE CALLEE'S OWNER IN THE MARK OF A CALL, for both marks (by the callee's number, and of a word taken from the stored C): the byte 2, the path to the owner as the
+        # caller reaches it, the byte 1; the assembly of the unit puts the path where the callee takes the pointer
+        state_owner_mark_to_int:
+            state :@WalkState
+            callee :@KernelLmx
+            text :@LowerText
+            return: int
+            written:
+                if: LowerOut\text_char_to_int\put(text '\002') != 0
+                    return: 2
+                kept_callee :@KernelLmx state\callee
+                kept_number :size_t state\reached_number
+                state\owner_marking := 1
+                outcome :int Walk\state_owner_text_text_to_int\graph_owner(state callee\parent text)
+                state\owner_marking := 0
+                state\callee := kept_callee
+                state\reached_number := kept_number
+                if: outcome != 0
+                    return: outcome
+                if: LowerOut\text_char_to_int\put(text '\001') != 0
+                    return: 2
+                return: 0
+        ---
         state_owner_text_text_to_int:
             state :@WalkState
             owner :@KernelLmx
@@ -18410,6 +18415,8 @@ immutable:
                 arena :@KernelArena state\arena
                 above :@KernelLmx owner\parent
                 standing :@KernelLmx state\group
+                if: standing = 0
+                    standing := state\code_root
                 while: standing != 0 && standing != owner
                     standing := standing\parent
                 if: above = 0 || standing = owner

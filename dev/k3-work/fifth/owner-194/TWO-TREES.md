@@ -37,3 +37,7 @@ under it) holds it. The method being written and the failing Structure have the 
 Holders, measured (exit inside graph_owner): root 717 cells; ShapeLocal\run (2) → parent (6) → parent (4) → parent = root; neither is reached from the root by its
 cells. Who set that parent: translator.lm2, `arena_structure_to_ref_lmx\selected` (sys.translate): a Structure S with no parent is given the program's graph while it
 is looked at, and given back after — by design, so that its names are seen upward; it gets no cell in that graph.
+
+## The path is counted from `code_root` (fable_pc's ruling: from the nearest common ancestor): 71 of 71
+HOLE, not mended: code of S (under `sys.translate`) that calls a method of the PROGRAM which has a hidden place, whose owner stands above `code_root` by S's `parent`.
+I have not found or written a case for it, and have not checked what path is written there.

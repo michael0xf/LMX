@@ -429,3 +429,14 @@ door_input	door_input.lm2	DoorInputCheck\run	0	the text door: lines of the input
 signature_inline	signature_inline.lm2	SignatureInline\run	0	a signature written at its alias in the root of the file as the TYPE of DATA and of locals (e085, e087): positional, named, public labels, an Array input
 signature_literal	signature_literal.lm2	SignatureLiteral\run	refused:15	a string literal to an Array input through a variable of a signature: not written yet, said by the translator
 exchange	exchange.lm2	ExchangeCheck\run	0	a call carried by a letter: the reply comes to its wait, letters leave at the end of a turn
+sys_thread	sys_thread.lm2	SysThreadCheck\run	0	sys.thread makes a Thread of a Structure without CODE
+sys_thread_two	sys_thread_two.lm2	SysThreadTwo\run	7	two makings, two Threads; the Structure of the maker unchanged
+native_rows_check	native_rows_check.lm2	NativeRowsCheck\run	0	the rows of the native table bound to their methods by path at a start; a path to nothing binds nothing
+bell	bell.lm2	BellCheck\run	0	the bell of the platform: a ring is kept, a wait ends by its time
+root_read	root_read.lm2	RootRead\run	0	a method reads a declaration of the root
+root_write	root_write.lm2	RootWrite\run	refused:15	an assignment to a root declaration, not written yet
+root_hidden	root_hidden.lm2	RootHidden\run	0	the active frame wins over the root
+keep_count	keep_count.lm2	KeepCount\run	3	a count written by \count lives across three turns of the root (LMX_semantics 17.7)
+keep_bare	keep_bare.lm2	KeepBare\run	1	a local of a turn begins anew in the next one
+book_e105	book_e105.lm2	E105\run	0	the author book program e105: a root declaration read from a method
+post_form	post_form.lm2	PostForm\run	0	post: with ask and answer as a program writes it

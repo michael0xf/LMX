@@ -1,0 +1,25 @@
+include: "<stddef.h>"
+
+# dev/k3-work/mac-haiku/mixa/reach2.lm2 (mac-haiku, 24 December 2026): one call of each Mix method that the native check of c81693b3d does not reach.
+# The Tool translates a method only where an entry calls it. The 11 calls of reach.lm2 are kept as they are; the two playlist methods were added,
+# because the longer shell.lm2 and the new playlist.lm2 came with round two. The calls give the group's parameters in the order of the draft.
+# A pointer parameter gets the null constant: the translation of the method is the point, its run is not made.
+MixaReach2:
+    import: @layout
+    start:
+        return: int
+        run:
+            n1 :int MixPath\pair\covers("3.17" "3.17.4.0")
+            n2 :int MixPath\pair\siblings("3.17" "3.18")
+            n3 :int MixHttp\owner\decide(1 1 0 1 1)
+            n4 :int MixaFont\extent\even(7)
+            n5 :int MixaList\move\apply(0 1)
+            n6 :int MixaShell\screen\route(2)
+            n7 :int MixaShell\caret\physical(1 12 10 15 1)
+            n8 :int MixaShell\caret\column(1 12 10 15 1)
+            n9 :int MixaShell\edit\next(2 5 2)
+            n10 :int MixaShell\file\plan(6 1 1 1)
+            n11 :int MixaViewer\search\advance(5 2 1)
+            n12 :int MixaPlaylist\select\next(3 1 1 0 0)
+            n13 :int MixaPlaylist\position\step(30 120 1)
+            return: n1 + n2 + n3 + n4 + n5 + n6 + n7 + n8 + n9 + n10 + n11 + n12 + n13

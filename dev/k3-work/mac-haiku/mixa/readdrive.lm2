@@ -55,4 +55,12 @@ MixaRead:
                 bad := bad + 1
             if: MixaRead\file\test("docs/com.mtk.map/mixamanager/providers.lmx") != 0
                 bad := bad + 1
+            if: MixaRead\file\test("docs/com.mtk.map/mixamanager/actions.lmx") != 0
+                bad := bad + 1
+            if: MixaRead\file\test("docs/com.mtk.map/mixamanager/menus.lmx") != 0
+                bad := bad + 1
+            if: MixaRead\file\test("docs/com.mtk.map/rights/example.lmx") != 0
+                bad := bad + 1
+            if: MixaRead\file\test("docs/com.mtk.map/rights/owner.lmx") != 0
+                bad := bad + 1
             return: bad

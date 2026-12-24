@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sqlite3
 import subprocess
 import time
@@ -30,11 +31,11 @@ from pathlib import Path
 from . import host, native_syntax, new_sources
 
 ENTRY = "lmx-dev/kernel-3/tests/catalogue_rows.lm2"
-PROGRAM = "CatalogueRows\\launched\\run(Thread\\item_to_ref_lmx\\launch(Thread\\ref_lmx\\current()))"
+PROGRAM = "CatalogueRows.launched\\run(Thread.item_to_ref_lmx\\launch(Thread.ref_lmx\\current()))"
 PRODUCER = "kernel-3 reader, builder and printer (native)"
 CALLS_ENTRY = "lmx-dev/kernel-3/tests/catalogue_calls.lm2"
-CALLS_PROGRAM = ("CatalogueCalls\\launched\\run(Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current()) "
-                 "Thread\\item_to_ref_lmx\\launch(Thread\\ref_lmx\\current()))")
+CALLS_PROGRAM = ("CatalogueCalls.launched\\run(Thread.item_to_ref_KernelArena\\arena(Thread.ref_lmx\\current()) "
+                 "Thread.item_to_ref_lmx\\launch(Thread.ref_lmx\\current()))")
 CALLS_PRODUCER = "kernel-3 walk by reach (native)"
 PROGRAM_FILE, RECIPE_FILE = "tool-program.lm2", "recipe.lm2"  # of a tree: the entry of the kernel itself, as the generations have it
 CALL_QUERIES = ("callers", "callees")
@@ -53,10 +54,12 @@ STATEMENTS = ("return", "if", "while", "else")  # no argument of a call is one o
 UNSURE = "a call or a declaration: the graph alone does not tell"
 ROWS = "lmx.rows"  # the file the tool writes beside a product whose recipe asks `catalogue: "lmx.rows"` (kernel/catalogue.lm2)
 APPLICATION = ".catalogue.sqlite"  # the database of one application: beside its product, `<product>.catalogue.sqlite`
-FORMAT = 3  # the number of the tables below (PRAGMA user_version): change it with them
+FORMAT = 4  # the number of the tables below (PRAGMA user_version): change it with them
+FNV_OFFSET, FNV_PRIME, FNV_MASK = 0xCBF29CE484222325, 0x100000001B3, (1 << 64) - 1  # FNV-1a, 64 bits
+HASH_TEXT = re.compile(r"[0-9a-f]{16}")  # a hash of a row S: 16 lowercase hex digits
 
 SCHEMA = """
-CREATE TABLE IF NOT EXISTS file(id INTEGER PRIMARY KEY, path TEXT NOT NULL UNIQUE, sha256 TEXT NOT NULL, producer TEXT NOT NULL,
+CREATE TABLE IF NOT EXISTS file(id INTEGER PRIMARY KEY, path TEXT NOT NULL UNIQUE, hash TEXT, length INTEGER, producer TEXT NOT NULL,
     code INTEGER NOT NULL, nodes INTEGER NOT NULL, indexedAt TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS node(file INTEGER NOT NULL REFERENCES file(id) ON DELETE CASCADE, id INTEGER NOT NULL,
     parent INTEGER NOT NULL, idx INTEGER NOT NULL, kind TEXT NOT NULL, number INTEGER NOT NULL, ref INTEGER NOT NULL,
@@ -65,7 +68,7 @@ CREATE TABLE IF NOT EXISTS diag(file INTEGER NOT NULL REFERENCES file(id) ON DEL
     col INTEGER NOT NULL, message TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS node_name ON node(name, kind);
 CREATE INDEX IF NOT EXISTS node_parent ON node(file, parent, idx);
-CREATE TABLE IF NOT EXISTS walk(id INTEGER PRIMARY KEY CHECK(id = 1), tree TEXT NOT NULL, producer TEXT NOT NULL, sha256 TEXT NOT NULL,
+CREATE TABLE IF NOT EXISTS walk(id INTEGER PRIMARY KEY CHECK(id = 1), tree TEXT NOT NULL, producer TEXT NOT NULL, hash TEXT NOT NULL,
     entries TEXT NOT NULL, outcome INTEGER NOT NULL, errors INTEGER NOT NULL, unwritten INTEGER NOT NULL, unknown TEXT NOT NULL,
     indexedAt TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS method(number INTEGER PRIMARY KEY, path TEXT NOT NULL);
@@ -156,11 +159,50 @@ def unescape(field: str) -> str:
     return "".join(out)
 
 
+def fnv1a64(data: bytes) -> str:
+    """FNV-1a, 64 bits, over the bytes as they are, as 16 lowercase hex digits. The one hash of the importer: the hash of a source
+    (its row S), the digest of a walk's tree and the freshness of a file on disk all use it."""
+    value = FNV_OFFSET
+    for byte in data:
+        value = ((value ^ byte) * FNV_PRIME) & FNV_MASK
+    return f"{value:016x}"
+
+
+def fresh(path: Path, stored_hash: str | None, stored_length: int | None) -> bool:
+    """Whether the file on disk is the one the rows hold: the same length and the same FNV-1a 64 of its bytes now. A missing file,
+    or a row with no hash (NULL), is never fresh."""
+    if stored_hash is None or stored_length is None or not path.is_file():
+        return False
+    data = path.read_bytes()
+    return len(data) == stored_length and fnv1a64(data) == stored_hash
+
+
+def source_row(line: str) -> tuple[int, str | None, int | None, str]:
+    """A row S: `S<TAB><number><TAB><hash><TAB><length><TAB><path>`, the path last so that it may hold spaces. An old row of two
+    fields, `S<TAB><number><TAB><path>`, gives no hash and no length (None): its file is never fresh."""
+    fields = line.split("\t", 4)
+    if len(fields) == 5:
+        _, number, digest, length, path = fields
+        if not (number.isdigit() and HASH_TEXT.fullmatch(digest) and length.isdigit()):
+            raise ValueError(f"a row S is a number, 16 lowercase hex digits, a length and a path: {line[:200]}")
+        return int(number), digest, int(length), path
+    fields = line.split("\t", 2)
+    if len(fields) != 3 or not fields[1].isdigit():
+        raise ValueError(f"a row S is a number and a path, once for each file: {line[:200]}")
+    return int(fields[1]), None, None, fields[2]
+
+
 def parse(text: str, count: int) -> list[dict]:
-    """What the producer printed for `count` files, in their order. A file without its F line, or without its end, raises."""
-    files = [None] * count
+    """What the producer printed for `count` files, in their order. A row S, in any place of the text, gives a file's hash, length
+    and path; a file with no row S has none (None). A file without its F line, or without its end, raises."""
+    sources, files = {}, [None] * count
     for line in text.split("\n"):
-        if line.startswith("F "):
+        if line.startswith("S\t"):
+            number, digest, length, path = source_row(line)
+            if not 1 <= number <= count or number in sources:
+                raise ValueError(f"a row S names one of the {count} files, once: {line[:200]}")
+            sources[number] = (digest, length, path)
+        elif line.startswith("F "):
             _, number, code = line.split()
             files[int(number) - 1] = {"code": int(code), "nodes": [], "diag": []}
         elif line.startswith(("N\t", "D\t")):
@@ -175,6 +217,8 @@ def parse(text: str, count: int) -> list[dict]:
                 file["diag"].append((int(fields[2]), int(fields[3]), unescape("\t".join(fields[4:]))))
     if any(file is None for file in files):
         raise ValueError(f"the producer answered for {sum(1 for file in files if file)} of {count} files")
+    for number, file in enumerate(files, 1):
+        file["hash"], file["length"], file["path"] = sources.get(number, (None, None, None))
     return files
 
 
@@ -187,7 +231,6 @@ def build(root: Path, scope, tree_root: str, runner=subprocess.run, config: Path
     if state["state"] != "fresh":
         return {"execution": "unavailable", "result": "notRun", "message": f"the producer is not there ({state['state']}): {state['reason']}"}
     producer = state["binarySha256"]
-    hashes = {path: hashlib.sha256(path.read_bytes()).hexdigest() for path in files}
     with new_sources.native_slot(config or root / "build/lmx_dev/config.json", root, "catalogue_build", f"{len(files)} files"):
         connection = connect(root)
         try:
@@ -199,8 +242,8 @@ def build(root: Path, scope, tree_root: str, runner=subprocess.run, config: Path
                     for (name,) in connection.execute("SELECT path FROM file WHERE substr(path, 1, ?) = ?", (len(prefix), prefix)).fetchall():
                         if name not in present:
                             connection.execute("DELETE FROM file WHERE path = ?", (name,))
-            known = dict(connection.execute("SELECT path, sha256 FROM file"))
-            changed = [path for path in files if known.get(path.relative_to(root).as_posix()) != hashes[path]]
+            stored = {name: (digest, length) for name, digest, length in connection.execute("SELECT path, hash, length FROM file")}
+            changed = [path for path in files if not fresh(path, *stored.get(path.relative_to(root).as_posix(), (None, None)))]
             for at in range(0, len(changed), BATCH):
                 batch = changed[at:at + BATCH]
                 argv = host.command(made.binary, *[host.path(path) for path in batch])
@@ -212,8 +255,8 @@ def build(root: Path, scope, tree_root: str, runner=subprocess.run, config: Path
                     for path, rows in zip(batch, parse(output, len(batch))):
                         name = path.relative_to(root).as_posix()
                         connection.execute("DELETE FROM file WHERE path = ?", (name,))
-                        key = connection.execute("INSERT INTO file(path, sha256, producer, code, nodes, indexedAt) VALUES(?,?,?,?,?,?)",
-                                                 (name, hashes[path], producer, rows["code"], len(rows["nodes"]),
+                        key = connection.execute("INSERT INTO file(path, hash, length, producer, code, nodes, indexedAt) VALUES(?,?,?,?,?,?,?)",
+                                                 (name, rows["hash"], rows["length"], producer, rows["code"], len(rows["nodes"]),
                                                   time.strftime("%Y-%m-%dT%H:%M:%S"))).lastrowid
                         connection.executemany("INSERT INTO node VALUES(?,?,?,?,?,?,?,?,?,?)", [(key, *row) for row in rows["nodes"]])
                         connection.executemany("INSERT INTO diag VALUES(?,?,?,?)", [(key, *row) for row in rows["diag"]])
@@ -232,13 +275,14 @@ def build(root: Path, scope, tree_root: str, runner=subprocess.run, config: Path
 
 
 def tree_digest(root: Path, tree: str) -> str:
-    """One hash of the sources a walk of a tree reads: every source under it but its tests, with the names."""
-    top, total = root / tree, hashlib.sha256()
+    """One hash of the sources a walk of a tree reads: every source under it but its tests, with the names. FNV-1a 64 over the
+    names and the FNV-1a 64 of each source's bytes."""
+    top, parts = root / tree, []
     for path in sorted(top.rglob("*")):
         name = path.relative_to(top).as_posix()
         if path.suffix.lower() in SUFFIXES and path.is_file() and not name.startswith("tests/"):
-            total.update(f"{name}\0{hashlib.sha256(path.read_bytes()).hexdigest()}\n".encode("utf-8"))
-    return total.hexdigest()
+            parts.append(f"{name}\0{fnv1a64(path.read_bytes())}\n".encode("utf-8"))
+    return fnv1a64(b"".join(parts))
 
 
 def parse_walk(text: str) -> dict:
@@ -283,7 +327,7 @@ def build_calls(root: Path, tree_root: str, entry: str = "", runner=subprocess.r
     with new_sources.native_slot(config or root / "build/lmx_dev/config.json", root, "catalogue_build", f"walk of {tree}"):
         connection = connect(root)
         try:
-            known = connection.execute("SELECT tree, producer, sha256, entries FROM walk").fetchone()
+            known = connection.execute("SELECT tree, producer, hash, entries FROM walk").fetchone()
             walked = known != (tree, producer, digest, entries)
             if walked:
                 argv = host.command(made.binary, host.path(top / RECIPE_FILE), host.path(top), host.path(top / PROGRAM_FILE), *entries.split())
@@ -318,7 +362,7 @@ class Walked:
     def __init__(self, root: Path, connection, producer: str | None = None):
         self.root, self.connection, self.methods, self.files, self.tree = root, connection, set(), {}, None
         pin = root / native_syntax.BUILD_DIR / calls_product().pin
-        known = connection.execute("SELECT tree, producer, sha256 FROM walk").fetchone()
+        known = connection.execute("SELECT tree, producer, hash FROM walk").fetchone()
         if producer is None and pin.is_file():
             producer = json.loads(pin.read_text(encoding="utf-8"))["binarySha256"]
         if known and producer is not None and producer == known[1] and tree_digest(root, known[0]) == known[2]:
@@ -329,10 +373,10 @@ class Walked:
         """The cells of a file the walk speaks of: id -> (parent, idx, kind, name), and the declaring cells by name. None for
         another file. Read once: a query asks of many atoms of one file."""
         if file not in self.files:
-            path, sha = self.connection.execute("SELECT path, sha256 FROM file WHERE id = ?", (file,)).fetchone()
+            path, stored_hash, stored_length = self.connection.execute("SELECT path, hash, length FROM file WHERE id = ?", (file,)).fetchone()
             here, read = self.root / path, None
             if (self.tree and path.startswith(self.tree + "/") and not path.startswith(self.tree + "/tests/")
-                    and here.is_file() and hashlib.sha256(here.read_bytes()).hexdigest() == sha):
+                    and fresh(here, stored_hash, stored_length)):
                 cells, declaring = {}, {}
                 for key, parent, index, kind, name in self.connection.execute(
                         "SELECT id, parent, idx, kind, name FROM node WHERE file = ?", (file,)):
@@ -414,7 +458,7 @@ def query_calls(root: Path, connection, name: str, parameters: dict, offset: int
     if set(parameters) != {"name"} or not parameters["name"]:
         raise ValueError(f"{name} takes ['name']: a method, or its path `Group\\method`")
     pin = root / native_syntax.BUILD_DIR / calls_product().pin
-    known = connection.execute("SELECT tree, producer, sha256, entries, errors + unwritten FROM walk").fetchone()
+    known = connection.execute("SELECT tree, producer, hash, entries, errors + unwritten FROM walk").fetchone()
     if producer is None and pin.is_file():
         producer = json.loads(pin.read_text(encoding="utf-8"))["binarySha256"]
     if not known or producer is None or producer != known[1]:
@@ -541,11 +585,9 @@ WORDS = {"definition": "declared under this name", "references": "atoms that spe
 
 
 def stale_files(root: Path, connection, producer: str) -> int:
-    stale = 0
-    for name, sha in connection.execute("SELECT path, sha256 FROM file WHERE producer = ?", (producer,)):
-        path = root / name
-        stale += not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != sha
-    return stale
+    """The files of the producer's rows that are not fresh: missing, with no hash, or with another length or hash on disk now."""
+    return sum(not fresh(root / name, stored_hash, stored_length) for name, stored_hash, stored_length in
+               connection.execute("SELECT path, hash, length FROM file WHERE producer = ?", (producer,)))
 
 
 def _arguments(name: str, sql: str, offset: int, limit: int) -> None:
@@ -657,18 +699,18 @@ def beside_database(product_path: Path) -> Path:
 
 def read_rows(text: str) -> dict:
     """What the tool wrote beside a product (kernel/catalogue.lm2), read whole, in any order of its lines: the files that `S`
-    numbers, with their paths as the compiler had them (raw), what each holds as parse reads the producer's `F`, `D` and `N`
-    rows, the walk as parse_walk reads the calls producer's rows (`B`, `Q`, `C`, `E`, `R`), and the calls into kernel methods
-    whose C stands ready (`T`: the number of the caller and the method's path). A file without its S row, or a walk without
-    its R row, raises."""
+    numbers, with their paths as the compiler had them (raw) and their hashes and lengths (the bytes the compiler read), what
+    each holds as parse reads the producer's `F`, `D` and `N` rows, the walk as parse_walk reads the calls producer's rows (`B`,
+    `Q`, `C`, `E`, `R`), and the calls into kernel methods whose C stands ready (`T`: the number of the caller and the method's
+    path). A file without its S row, or a walk without its R row, raises."""
     lines = text.split("\n")
     named = {}
     for line in lines:
         if line.startswith("S\t"):
-            fields = line.split("\t", 2)
-            if len(fields) != 3 or not fields[1].isdigit() or int(fields[1]) in named:
+            number, _, _, path = source_row(line)
+            if number in named:
                 raise ValueError(f"a row S is a number and a path, once for each file: {line[:200]}")
-            named[int(fields[1])] = fields[2]
+            named[number] = path
     if sorted(named) != list(range(1, len(named) + 1)):
         raise ValueError("the files of the rows are numbered from 1 to their count: a row S is missing")
     try:
@@ -691,7 +733,8 @@ def build_rows(root: Path, text: str, database_path: Path, tree: str, producer: 
     """Store what one rows file holds in the tables the two producers fill, in the database at database_path, which it replaces:
     the rows of one file are the whole catalogue it names, and the kernel's calls of `T` go to kernel_call. Each path of `S` is
     as the compiler had it: relative to the folder it was launched in (launched_in, the root by default) or absolute. Each
-    source must be on disk, for its hash. producer names the compiler (its binary's sha256); none means the hash of the rows."""
+    path must be a file of the repository; each file's hash and length are the ones its row `S` gives, the bytes the compiler
+    read, and are never taken from the disk here. producer names the compiler (its binary's sha256); none means the hash of the rows."""
     started = time.monotonic()
     root = root.resolve()
     launched = (launched_in or root).resolve()
@@ -701,14 +744,13 @@ def build_rows(root: Path, text: str, database_path: Path, tree: str, producer: 
     if not top.is_relative_to(root) or not top.is_dir():
         raise ValueError(f"not a folder of the repository: {tree}")
     tree = top.relative_to(root).as_posix()
-    names, hashes = [], []
+    names = []
     for given in rows["paths"]:
         path = Path(given)
         here = (path if path.is_absolute() else launched / path).resolve()
         if not here.is_relative_to(root) or not here.is_file():
             raise ValueError(f"a file of the rows is no source of the repository: {given}")
         names.append(here.relative_to(root).as_posix())
-        hashes.append(hashlib.sha256(here.read_bytes()).hexdigest())
     digest, now = tree_digest(root, tree), time.strftime("%Y-%m-%dT%H:%M:%S")
     connection = connect_at(database_path, write=True)
     try:
@@ -716,9 +758,9 @@ def build_rows(root: Path, text: str, database_path: Path, tree: str, producer: 
             for table in ("kernel_call", "binding", "call", "method", "walk", "file"):
                 connection.execute(f"DELETE FROM {table}")
             nodes = 0
-            for name, sha, file in zip(names, hashes, rows["files"]):
-                key = connection.execute("INSERT INTO file(path, sha256, producer, code, nodes, indexedAt) VALUES(?,?,?,?,?,?)",
-                                         (name, sha, producer, file["code"], len(file["nodes"]), now)).lastrowid
+            for name, file in zip(names, rows["files"]):
+                key = connection.execute("INSERT INTO file(path, hash, length, producer, code, nodes, indexedAt) VALUES(?,?,?,?,?,?,?)",
+                                         (name, file["hash"], file["length"], producer, file["code"], len(file["nodes"]), now)).lastrowid
                 connection.executemany("INSERT INTO node VALUES(?,?,?,?,?,?,?,?,?,?)", [(key, *row) for row in file["nodes"]])
                 connection.executemany("INSERT INTO diag VALUES(?,?,?,?)", [(key, *row) for row in file["diag"]])
                 nodes += len(file["nodes"])
@@ -747,11 +789,11 @@ def build_application(root: Path, product_path: Path, tree: str, producer: str |
 
 
 COMPARED = {  # the tables, each row as it stands in the order it was inserted: ids of files, the producers' identity and the times are left out
-    "file": "SELECT path, sha256, code, nodes FROM file ORDER BY id",
+    "file": "SELECT path, hash, length, code, nodes FROM file ORDER BY id",
     "node": "SELECT f.path, n.id, n.parent, n.idx, n.kind, n.number, n.ref, n.name, n.type, n.value FROM node n "
             "JOIN file f ON f.id = n.file ORDER BY n.rowid",
     "diag": "SELECT f.path, d.line, d.col, d.message FROM diag d JOIN file f ON f.id = d.file ORDER BY d.rowid",
-    "walk": "SELECT tree, entries, sha256, outcome, errors, unwritten, unknown FROM walk ORDER BY id",
+    "walk": "SELECT tree, entries, hash, outcome, errors, unwritten, unknown FROM walk ORDER BY id",
     "method": "SELECT number, path FROM method ORDER BY rowid",
     "call": "SELECT caller, callee FROM call ORDER BY rowid",
     "binding": "SELECT module, holder, method, name, level, idx FROM binding ORDER BY rowid",

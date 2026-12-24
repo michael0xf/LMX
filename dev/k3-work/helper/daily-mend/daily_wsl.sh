@@ -161,17 +161,35 @@ main() {
                 fi
                 # product 2 against product 3, whole files and nothing masked: the red and green test
                 if cmp -s "$W/laid2/lmx.c" "$W/laid3/lmx.c" && cmp -s "$W/laid2/lmx.lmx" "$W/laid3/lmx.lmx"; then say "- the self-build of the layout of src/ has its fixed point (product 2 = product 3, whole files); its C sha256 $(sha256sum < "$W/laid2/lmx.c" | cut -c1-16)"
-                    # the flat tree's product 2 and the layout's product 2 are the same kernel: whole files, nothing masked, nothing sorted.
-                    # Line 2 alone (the mark of the program's text: its length, checksum, count and writer) is named and passes; any other
-                    # changed line is red, with the lines it is at.
-                    if ! cmp -s "$W/gens/b/3/lmx.c" "$W/laid2/lmx.c"; then
-                        diff "$W/gens/b/3/lmx.c" "$W/laid2/lmx.c" > "$run/flat-laid.diff"
-                        changed=$(grep -c '^<' "$run/flat-laid.diff")
-                        at=$(grep -a '^[0-9]' "$run/flat-laid.diff" | paste -sd' ')
-                        if [ "$at" = "2c2" ] && sed -n '2p' "$W/gens/b/3/lmx.c" | grep -q '^/\* text .* \*/$' && sed -n '2p' "$W/laid2/lmx.c" | grep -q '^/\* text .* \*/$'; then
-                            say "- the flat tree and the layout differ in line 2 by its mark alone (the length, checksum, count and writer of the program's text)"
+                    # the flat tree's files in the order of src/ (the same folders of the components, the same files, the recipe of src/):
+                    # each file of src/ is compared whole with the flat file of the same name, and the product of that arrangement, by
+                    # product 1's binary, whole with product 2 of the layout. Nothing is masked or sorted; line 2 alone (the mark of the
+                    # program's text) is named and passes, any other changed line is red with its lines.
+                    flat="$W/flatord"
+                    rm -rf "$flat" && mkdir -p "$flat/tool" "$flat/kernel" || { red "the flat check: no folder"; ready=0; }
+                    (cd "$W/src/kernel" && find . -name '*.lm2' | LC_ALL=C sort) > "$run/flat-order.txt"
+                    differ=""
+                    while read -r f; do
+                        name=$(basename "$f")
+                        mkdir -p "$flat/kernel/$(dirname "$f")" || { red "the flat check: no folder for $f"; ready=0; }
+                        cp "$W/tree/lmx-dev/kernel-3/kernel/$name" "$flat/kernel/$f" || { red "the flat check: $name is not copied"; ready=0; }
+                        cmp -s "$W/src/kernel/$f" "$flat/kernel/$f" || differ="$differ $f"
+                    done < "$run/flat-order.txt"
+                    if [ -n "$differ" ]; then red "the layout of src/ does not copy these flat files whole:$differ"; ready=0; else say "- the layout copies every file whole ($(wc -l < "$run/flat-order.txt") files of src/)"; fi
+                    cp "$W/src/tool/recipe.lm2" "$W/src/tool/tool-program.lm2" "$flat/tool/" || { red "the flat check: no recipe copied"; ready=0; }
+                    mkdir -p "$W/flat2"
+                    if ! ( cd "$W/flat2" && ulimit -v $((1212 * 1024)) && exec timeout 1800 "$W/laid1/lmx" "$flat/tool/recipe.lm2" "$flat/kernel" "$flat/tool/tool-program.lm2" "$W/flat2" ) > "$run/flat2.log" 2>&1; then
+                        red "the flat arrangement: its product is not written (flat2.log)"; ready=0
+                    elif cmp -s "$W/flat2/lmx.c" "$W/laid2/lmx.c"; then
+                        say "- the layered seed translates itself: section 4 shows it"
+                    else
+                        diff "$W/flat2/lmx.c" "$W/laid2/lmx.c" > "$run/flat2-laid2.diff"
+                        changed=$(grep -c '^<' "$run/flat2-laid2.diff")
+                        at=$(grep -a '^[0-9]' "$run/flat2-laid2.diff" | paste -sd' ')
+                        if [ "$at" = "2c2" ] && sed -n '2p' "$W/flat2/lmx.c" | grep -q '^/\* text .* \*/$' && sed -n '2p' "$W/laid2/lmx.c" | grep -q '^/\* text .* \*/$'; then
+                            say "- the flat sources in the order of src/ and the layout differ in line 2 by its mark alone (the length, checksum, count and writer of the program's text)"
                         else
-                            red "the C of the flat tree and of the layout differ in $changed lines, whole files, at $at (flat-laid.diff)"
+                            red "the C of the flat sources in the order of src/ and of the layout differ in $changed lines, whole files, at $at (flat2-laid2.diff)"
                         fi
                     fi
                 else

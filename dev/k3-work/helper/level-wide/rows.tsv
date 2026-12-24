@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+level_wide	level_wide.lm2	LevelWide\run	0	Fifth: a method of the interpreter with 262 blocks nested one in another, each with one local, read in the innermost block (sum 34453); refused at 250 by the interpreter on main's tree (checked 24 December: the case fails there with the words of that refusal, and passes on Fifth's tree), with the places' levels kept in a byte

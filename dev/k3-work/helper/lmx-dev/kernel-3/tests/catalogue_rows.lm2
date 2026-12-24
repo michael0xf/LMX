@@ -1,0 +1,39 @@
+include: "<stdio.h>"
+
+# The producer of the rows of files (tools/lmx_dev/catalogue.py): each launch value is one source file, and its rows are printed (kernel/catalogue.lm2 says what a row is). Nothing is translated and nothing runs
+CatalogueRows:
+    import: @layout
+    return: int
+    launched:
+        record :@KernelLmx
+        return: int
+        run:
+            if: record = 0
+                return: 1
+            settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) record\storage)
+            arguments :@KernelLmx settings\mainArgs
+            if: arguments = 0 || length(arguments) < 2U
+                Platform\text\line("usage: the files to read are the launch values")
+                return: 1
+            words :@@ (cast: (@@) arguments\storage)
+            sink :@LowerText LowerOut\to_ref_text\new()
+            if: sink = 0
+                return: 1
+            at :size_t 1U
+            while: at < length(arguments)
+                word :@KernelLmx (cast: (@KernelLmx) words[at])
+                path :@char (cast: (@char) Memory\count_size\allocate(length(word) + 1U, 1U))
+                if: path = 0
+                    return: 1
+                Memory\destination_source_count\copy(path word\storage length(word))
+                Catalogue\number_path_text\told(at path sink 1)
+                # the rows of one file at a time: a scope of files may be large
+                if: sink\used != 0U
+                    Platform\text_count\line(sink\bytes sink\used - 1U)
+                sink\used := 0U
+                Memory\address\free(path)
+                at := at + 1U
+            LowerOut\text_to_int\release(sink)
+            c.fflush(c.NULL)
+            return: 0
+        ---

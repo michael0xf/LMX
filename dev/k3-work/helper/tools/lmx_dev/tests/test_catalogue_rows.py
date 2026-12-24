@@ -19,13 +19,17 @@ PACKAGE.__path__ = [str(Path(__file__).resolve().parents[1]), str(Path(checkout.
 sys.modules[PACKAGE.__name__] = PACKAGE
 from lmx_dev_under_test import catalogue, host, native_syntax  # noqa: E402
 
-from .test_catalogue import SHA, WALK, Producer  # noqa: E402
+from .test_catalogue import SHA, WALK, Producer, fnv1a  # noqa: E402
 
 FIXTURES = Path(__file__).resolve().parent / "catalogue_rows_fixtures"
 
 
 def sample():
     return (FIXTURES / "small.rows").read_text(encoding="utf-8")
+
+
+def source_hash():
+    return fnv1a((FIXTURES / "small.lm2").read_bytes())
 
 
 class ReadRows(unittest.TestCase):
@@ -35,6 +39,10 @@ class ReadRows(unittest.TestCase):
         producer = (FIXTURES / "small.producer-rows.txt").read_text(encoding="utf-8")
         self.assertEqual(rows["files"], catalogue.parse(producer, 1))
         self.assertEqual((rows["files"][0]["code"], len(rows["files"][0]["nodes"]), rows["files"][0]["diag"]), (0, 80, []))
+        # the row S of the sample is the FNV-1a 64 and the length of the bytes of its file, as the fixture's file has them now
+        source = (FIXTURES / "small.lm2").read_bytes()
+        self.assertEqual((rows["files"][0]["hash"], rows["files"][0]["length"], rows["files"][0]["path"]),
+                         (fnv1a(source), len(source), "small.lm2"))
 
     def test_the_walk_and_the_kernel_calls_of_the_sample(self):
         rows = catalogue.read_rows(sample())
@@ -46,10 +54,12 @@ class ReadRows(unittest.TestCase):
     def test_a_rows_file_that_is_not_whole_is_refused(self):
         whole = sample()
         cases = {
-            "a file without its S row": whole.replace("S\t1\tsmall.lm2\n", ""),
+            "a file without its S row": "\n".join(line for line in whole.split("\n") if not line.startswith("S\t")),
             "a walk without its R row": "\n".join(line for line in whole.split("\n") if not line.startswith("R\t")),
             "a row T without its path": whole + "T\t1\n",
             "a row S twice": whole + "S\t1\tother.lm2\n",
+            "a row S twice, in the new form": whole + "S\t1\t" + "0" * 16 + "\t0\tother.lm2\n",
+            "a row S whose hash is not lowercase hex": whole.replace(source_hash(), source_hash().upper()),
             "a row N of a file with no S row": whole + "N\t2\t1\t0\t0\tatom\t1\t0\tx\t\t\n",
         }
         for name, text in cases.items():
@@ -90,6 +100,31 @@ class RowsBesideTheProduct(unittest.TestCase):
     def test_a_product_without_its_database_says_so(self):
         answer = catalogue.query_beside(self.root, self.product, "definition", {"name": "Total"}, "", 0, 100, 1000)
         self.assertEqual(answer["execution"], "unavailable")
+
+    def test_the_hash_stored_is_the_one_the_row_gives_not_one_read_from_the_disk(self):
+        lines = []
+        for line in sample().split("\n"):
+            if line.startswith("S\t"):
+                fields = line.split("\t", 4)
+                line = "\t".join([fields[0], fields[1], "0" * 16, fields[3], fields[4]])  # a hash the file on disk does not have
+            lines.append(line)
+        catalogue.build_rows(self.root, "\n".join(lines), catalogue.beside_database(self.product), "fixtures", producer=SHA,
+                             launched_in=self.fixtures)
+        length = len((FIXTURES / "small.lm2").read_bytes())
+        self.assertEqual(catalogue.query_beside(self.root, self.product, "", None, "SELECT hash, length FROM file", 0, 10, 1000)["items"],
+                         [{"hash": "0" * 16, "length": length}])
+        self.assertEqual(catalogue.query_beside(self.root, self.product, "definition", {"name": "Total"}, "", 0, 100, 1000)["staleFiles"], 1)
+
+    def test_a_row_s_of_two_fields_stores_no_hash_and_its_file_is_stale(self):
+        old = "\n".join("S\t1\tsmall.lm2" if line.startswith("S\t") else line for line in sample().split("\n"))
+        catalogue.build_rows(self.root, old, catalogue.beside_database(self.product), "fixtures", producer=SHA, launched_in=self.fixtures)
+        self.assertEqual(catalogue.query_beside(self.root, self.product, "", None, "SELECT hash, length FROM file", 0, 10, 1000)["items"],
+                         [{"hash": None, "length": None}])
+        self.assertEqual(catalogue.query_beside(self.root, self.product, "definition", {"name": "Total"}, "", 0, 100, 1000)["staleFiles"], 1)
+        summary = catalogue.build_rows(self.root, sample(), catalogue.beside_database(self.product), "fixtures", producer=SHA,
+                                       launched_in=self.fixtures)
+        self.assertEqual(summary["files"], 1)
+        self.assertEqual(catalogue.query_beside(self.root, self.product, "definition", {"name": "Total"}, "", 0, 100, 1000)["staleFiles"], 0)
 
     def test_the_file_tables_of_the_sample_are_the_producers_tables_row_by_row(self):
         producer_text = (FIXTURES / "small.producer-rows.txt").read_text(encoding="utf-8")
@@ -147,11 +182,10 @@ class RowsEqualTheProducers(unittest.TestCase):
             pin.write_text(json.dumps({"binarySha256": SHA}), encoding="utf-8")
 
     def rows_text(self):
-        """The rows the tool would write for the two sources and the walk: the S rows, the producer's rows of the files, the walk."""
+        """The rows the tool would write for the two sources and the walk: the producer's rows of the files, S rows included, and the walk."""
         names = ["src/a.lm2", "src/b.lm2"]
         syntax = Producer()(["lmx", *[str(self.root / name) for name in names]]).stdout.decode("utf-8")
-        head = "".join(f"S\t{number}\t{name}\n" for number, name in enumerate(names, 1))
-        return head + syntax + WALK
+        return syntax + WALK
 
     def build_both(self):
         catalogue.build(self.root, "src", "lmx-dev/kernel-3", runner=self.producer)

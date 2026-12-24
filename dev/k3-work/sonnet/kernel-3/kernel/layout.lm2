@@ -96,6 +96,11 @@ immutable:
             # 0 until the name `decimal` is met, then decimal_class: a value of that TYPE cannot exist where the word was never written, so a walk asks about one only then
             # (a pointer, as every cell of the roots is read)
             decimal_written :@KernelLmx
+            # the system TYPE `bigint`: a primary of its own, of the family pointer so that the transfer, the collector and a letter follow the reference its place holds, and no pointer for the language;
+            # its target, the open Array of uint32_t that holds a value (element 0 the sign, then the magnitude, least significant first, no leading zero element; zero is [0]); and its numeric class
+            bigint_type :@KernelLmx
+            bigint_limbs :@KernelLmx
+            bigint_class :@KernelLmx
             # the cell of the newest row of the table of common TYPEs, 0 while there is none
             common_rows :@@
         KernelLinkFields:
@@ -345,6 +350,8 @@ immutable:
             type :@
             first :@
             size :size_t, binds :size_t
+            # the arena the slot was read in: the table is the asking Thread's and serves its own arena and the canonical one (kernel/printer.lm2)
+            of :@
             kind :int
         KernelPages:
             keys :@uintptr_t
@@ -940,6 +947,10 @@ immutable:
             # the group's automatic word (Walk state_auto_to_ref_lmx of_group), asked of every word of a method's text: found once for the group; 0 for a group with none
             automatic_known :int
             automatic :@KernelLmx
+            # whether the group declares a C alias, a `::` among its cells (walk.lm2 aliased asks it once for a level): 0 not asked, 1 none, 2 some; and the group's
+            # length when it was asked, for one that has grown since
+            colons :int
+            colons_length :size_t
         # the places of an owner that the groups below it NEED as hidden formals (the author, §558: «Операция получает те значения, которые действительно требуются её контракту»): a group needs the place of an
         # owner where a method of it names the place, or names a group (or a method) that needs it. The table of an owner is made as the groups are asked about: nodes are the Structures met, places the names
         # of the owner's places; for each node, words bit sets of places: masks the places that the names of a node itself give it (flags bit 1 says it was read), closure the places it needs together with all
@@ -1112,6 +1123,8 @@ immutable:
             protos :@LowerText
             # 1 once a method of the unit calls a supplied piece: the unit then declares the one signature of a piece
             piece_calls :int
+            # 1 once a head of the unit's methods is classified to the TYPE `decimal` (or an Array or pointer of it): the module `Decimal` then brings its include: lines with no method of it reached
+            decimal_met :int
             # the methods a letter may name (`sys.thread(@S)`): `letters` once some were reached for that alone, `no_letters` in the second walk, which reaches none
             letters :int
             no_letters :int
@@ -1206,6 +1219,10 @@ immutable:
             # 0 outside such a method. call_bound: the TYPE that the last call typed gave it, beside callee. reach_bound: beside each method of the work list the TYPE it is written for, 0 where it has
             # none, so that the list holds pairs (method, T)
             auto_name :@KernelLmx, auto_type :@KernelLmx
+            # the cells of the CODE where a TYPE is written as a value, `T :lmx int`: the walk typed them as such, and writes the shared description there
+            type_slots :@@
+            type_count :size_t
+            type_room :size_t
             call_bound :@KernelLmx
             reach_bound :@@
             # the groups that the unit writes, kept for the declarations: a module's own include: lines are written only where the module is among them

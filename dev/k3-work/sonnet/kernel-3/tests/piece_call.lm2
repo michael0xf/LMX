@@ -72,6 +72,24 @@ PieceCall:
                 n :int 0
                 PieceCall\thrice\run: @n
                     throw: Other()
+        kept_out:
+            run:
+                throws: Other
+                n :int 0
+                PieceCall\thrice\run: @n
+                    throw: Other()
+                catch:
+                    Other:
+                        return
+        past:
+            return: int
+            run:
+                PieceCall\failing\kept_out\run()
+                catch:
+                    Other:
+                        return: 1
+                ---
+                return: 0
         outer:
             return: int
             run:
@@ -205,6 +223,8 @@ PieceCall:
         # a failure the receiver does not catch is the writer's, passed on by its `throws:`
         if: PieceCall\failing\outer\run() != 1
             return: 21
+        if: PieceCall\failing\past\run() != 1
+            return: 22
         # `return` in a supplied body leaves the method the body is written in
         if: PieceCall\leaving\with_value\run() != 102
             return: 11

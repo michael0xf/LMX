@@ -21,6 +21,12 @@ rm -rf "$EXPORT" "$TOOL" && mkdir -p "$EXPORT" || exit 2
 git -C "$ROOT" archive "$COMMIT" seed lmx-dev/kernel-3 tools dev/k3-work/examples dev/k3-work/mac/mac_shim.h > "$SCR/archive-$TAG.tar" \
     || { echo "no export of $COMMIT"; exit 2; }
 tar -x -f "$SCR/archive-$TAG.tar" -C "$EXPORT" || { echo "no unpacking of the export of $COMMIT"; exit 2; }
+# RECIPE=checkout takes examples' tool_from_seed_mac.sh from the checkout (its working tree as it is now), not the commit's own: a seed that branches
+# on the system itself (`#elif defined(__APPLE__)`) is translated as it is by that recipe; the commit's recipe cut those branches (mac-haiku, 23 December 2026)
+if [ "${RECIPE:-commit}" = checkout ]; then
+    cp "$ROOT/dev/k3-work/examples/tool_from_seed_mac.sh" "$EXPORT/dev/k3-work/examples/tool_from_seed_mac.sh" || { echo "no recipe in the checkout"; exit 2; }
+    echo "recipe: the checkout's, sha $(shasum -a 256 "$EXPORT/dev/k3-work/examples/tool_from_seed_mac.sh" | cut -c1-16)"
+fi
 if [ "$WALK" = 1 ]; then
     git -C "$ROOT" show "$COMMIT:dev/k3-work/mac/kernel-3/kernel/walk.lm2" > "$EXPORT/lmx-dev/kernel-3/kernel/walk.lm2" \
         || { echo "no staged walk.lm2 at $COMMIT"; exit 2; }
@@ -29,9 +35,17 @@ if [ "$WALK" = 1 ]; then
             > "$EXPORT/lmx-dev/kernel-3/tests/group_pointer_takes_array.lm2" || exit 2
     fi
 fi
-python3 -B "$WINDOW" run --jobs 1 --minutes 25 --mib 600 "mac-haiku: tool of $COMMIT ($TAG) from its seed" -- \
-    sh -c "cd '$EXPORT' && sh dev/k3-work/examples/tool_from_seed_mac.sh '$TOOL'" > "$EXPORT/build.out" 2>&1 \
-    || { mkdir -p "$TOOL" && cp "$EXPORT/build.out" "$TOOL/build.out"; echo "the tool step failed; see $TOOL/build.out"; exit 3; }
+if [ -n "${PREBUILT:-}" ]; then
+    # PREBUILT=<dir> takes the tool as it is: lmx and lmx.lmx of a build of this commit, copied here, nothing built (mac-haiku, 23 December 2026,
+    # by mac-opus's order: the tool of 0d859c8d2 that his build made, the commit's recipe not used for it). The sources below still come from the export.
+    test -x "$PREBUILT/lmx" && test -f "$PREBUILT/lmx.lmx" || { echo "no prebuilt tool in $PREBUILT"; exit 2; }
+    mkdir -p "$TOOL/b" && cp "$PREBUILT/lmx" "$PREBUILT/lmx.lmx" "$TOOL/b/" || { echo "no copy of the prebuilt tool from $PREBUILT"; exit 2; }
+    echo "tool: copied from $PREBUILT, not built here" > "$EXPORT/build.out"
+else
+    python3 -B "$WINDOW" run --jobs 1 --minutes 25 --mib 600 "mac-haiku: tool of $COMMIT ($TAG) from its seed" -- \
+        sh -c "cd '$EXPORT' && sh dev/k3-work/examples/tool_from_seed_mac.sh '$TOOL'" > "$EXPORT/build.out" 2>&1 \
+        || { mkdir -p "$TOOL" && cp "$EXPORT/build.out" "$TOOL/build.out"; echo "the tool step failed; see $TOOL/build.out"; exit 3; }
+fi
 test -x "$TOOL/b/lmx" && test -f "$TOOL/b/lmx.lmx" || { mkdir -p "$TOOL" && cp "$EXPORT/build.out" "$TOOL/build.out"; echo "no tool or no text at $TOOL/b; see $TOOL/build.out"; exit 3; }
 mkdir -p "$TOOL" && cp "$EXPORT/build.out" "$TOOL/build.out" && mkdir -p "$TOOL/b/sources" && cp -R "$EXPORT/lmx-dev/kernel-3/kernel" "$EXPORT/lmx-dev/kernel-3/tests" "$TOOL/b/sources/" \
     || { echo "no sources in $TOOL/b/sources"; exit 2; }
@@ -39,6 +53,7 @@ sha=$(shasum -a 256 "$TOOL/b/lmx") || { echo "no checksum of $TOOL/b/lmx"; exit 
 {
     echo "commit $COMMIT"
     echo "walk overlay (staged walk.lm2 of the commit laid over its kernel-3): $WALK"
+    if [ -n "${PREBUILT:-}" ]; then echo "tool prebuilt, copied from $PREBUILT"; fi
     echo "tool sha256 ${sha%% *}"
 } > "$TOOL/ID.txt" || { echo "no $TOOL/ID.txt"; exit 2; }
 cat "$TOOL/ID.txt"

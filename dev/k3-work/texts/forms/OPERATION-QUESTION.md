@@ -93,14 +93,14 @@ in a short `&&`, `||` and between pointers too; 3 the conditional of two narrow 
 a C text, so their proof is the acceptance and a fixed point. No number from 0x80000000 to 0xFFFFFFFF stands in the code of the kernel (a text search), so I expect 1 to leave its C as it is.
 
 **The table of common TYPEs.** The author, 23 December (`LMX_blog/2026-12-23-common-type-is-lmx-tables-are-ours.md`): «Общий тип это lmx -- дескриптор любого общего типа … в конкретных выражениях нам достаточно опираться на имеющиеся типы и на
-таблицу конвертации». So `common` comes from a table of pairs of TYPEs, ordinary data beside `conversion_table.lm2`, and no rule of the language decides it for a pair C does not have. Its rows: for two machine TYPEs C99's usual
-conversions; for a pair with `decimal`, `real` or `bigint` rows we write, by his hint «если нецелое то наиболее вместительный нецелый». A pair without a row is refused, «no common type in the table for A and B», and a row mends
-it. Numbers as written are unchanged.
+таблицу конвертации». So `common` comes from a table of pairs of TYPEs, ordinary data beside `conversion_table.lm2`, for the pairs where the TYPE is a CHOICE OF OURS: those with `decimal`, `real` or `bigint`, by his hint «если нецелое то наиболее вместительный нецелый».
 
-It is **a step of its own, 6, after the five** (D), not a part of step 2: until then `typed` asks `promoted` and `arithmetic`, whose answers the kernel's C is made of, so steps 1-5 stay a pure move. Step 6 puts the rows for the
-machine TYPEs in, and its test asks both, the table and the two helpers, about every ordered pair of the system TYPEs and wants one answer; then the helpers go, and the C is byte for byte as before. Two things for its writer:
-- the rows belong to a target: `long` with `uint` is `long` where a `long` has 8 bytes and `ulong` where it has 4, so the table is filled from the widths of the target, as `Types` is, and is proved for each;
-- `wchar_t` is a pair like the others, which ends its special case.
+**Two machine TYPEs are no rows of it** (opus, 23 December, evening; this replaces what stood here). They are no choice: C99's usual arithmetic conversions compute the TYPE from the widths of the platform that is counted, and rows would be that one rule written out once for each platform. The question stays one, and `typed` asks it so:
+1. the pair is looked up in the table: a row is the answer;
+2. no row, and both are machine numbers: C's rule, by the helpers `promoted` and `arithmetic`, which stay;
+3. else: «there is no common TYPE for these two», and a row mends it. `decimal` with `double` or `float` has no row.
+
+Numbers as written are unchanged. It is **a step of its own, 6, after the five** (D), not a part of step 2, so steps 1-5 stay a pure move. The rows by target and `wchar_t` as a pair, which stood here as two things for its writer, fall away. Who writes it: mac-numbers.
 
 **The smallest first step:** 1.
 

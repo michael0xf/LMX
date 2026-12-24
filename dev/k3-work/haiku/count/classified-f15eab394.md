@@ -1,0 +1,233 @@
+# Counts of the interpreted count f15eab394, all rows: 675 rows of 675
+
+- value same: 252
+- ended: 20
+- note: 290
+- different: 30
+- hang: 20
+- not run: 63
+- crash: 0
+
+## Note words, most frequent first
+
+- 39 x `a call of what is not one method of the program is not interpreted yet`
+- 21 x `a place of this TYPE is not interpreted yet: @KernelLmx`
+- 14 x `a call of what is not one method of the program is not interpreted yet: Platform.text_code\line`
+- 13 x `a read of a place that holds no value`
+- 11 x `a value that is no number is not interpreted yet`
+- 11 x `a path that names no one value is not interpreted yet`
+- 9 x `a place of this TYPE is not interpreted yet`
+- 8 x `a path whose Structure is not found is not interpreted yet`
+- 8 x `a name that no place of the method has is not interpreted yet`
+- 8 x `a call of what is not one method of the program is not interpreted yet: c.snprintf`
+- 7 x `a value that is no Array where an Array is wanted is not interpreted yet`
+- 7 x `a statement of this form is not interpreted yet`
+- 6 x `a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet`
+- 6 x `a method whose group describes no integer result is not interpreted yet`
+- 6 x `a place of this TYPE is not interpreted yet: @`
+- 6 x `an expression of this form is not interpreted yet`
+- 5 x `a pointer place takes a pointer of its TYPE or 0`
+- 5 x `a group of several expressions has no one value`
+- 5 x `a write into a place of this TYPE is not interpreted yet`
+- 5 x `a place of this TYPE is not interpreted yet: int`
+- 5 x `an assignment of this form is not interpreted yet`
+- 4 x ` the running program holds no machine code of a method whose address is taken as `@`: run `
+- 3 x `a write to what is no place of an activation is not interpreted yet`
+- 3 x `a failure that no caller handles left the method that was started`
+- 3 x `a call of what is not one method of the program is not interpreted yet: choose`
+- 3 x `an operation of this sign is not interpreted yet`
+- 2 x `a call of what is not one method of the program is not interpreted yet: sys.alignof`
+- 2 x `an address of this form is not interpreted yet`
+- 2 x `a method that ends without return: is not interpreted yet`
+- 2 x `an operation with no value`
+- 2 x `an assignment between Arrays of different TYPEs is not interpreted yet`
+- 2 x `an index of this form is not interpreted yet`
+- 2 x `a place of this TYPE is not interpreted yet: c.decContext`
+- 2 x `a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made (also: c.strstr)`
+- 2 x `the library of this method is not among the components of the build (packages: numbers): Decimal`
+- 2 x `more arguments than the method has inputs`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.memcpy (also: c.memset)`
+- 1 x `a place of this TYPE is not interpreted yet: c.pthread_mutex_t`
+- 1 x `a call of what is not one method of the program is not interpreted yet: sys.fromLmx (also: GraphDump\arena_structure\print, sys.toLmx)`
+- 1 x ` the running program holds no machine code of a method whose address is taken as `@`: serve `
+- 1 x `a call of what is not one method of the program is not interpreted yet: DefinitionCollisionCheck\run (also: L1EmitFnCheck\run)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.fprintf`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.strcmp`
+- 1 x `a path through a pointer to no Structure is not interpreted yet`
+- 1 x `a call of what is not one method of the program is not interpreted yet: PrototypeResult\atomics\run`
+- 1 x ` the running program holds no machine code of a method whose address is taken as `@`: begin `
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.lmx_undeclared_probe`
+- 1 x `a place of this TYPE is not interpreted yet: double`
+- 1 x `a place of this TYPE is not interpreted yet: @@`
+- 1 x `an assignment between Arrays of several axes of different TYPEs is not interpreted yet`
+- 1 x ` the running program holds no machine code of a method whose address is taken as `@`: owner_read `
+- 1 x `a place of this TYPE is not interpreted yet: @longlong`
+- 1 x `a place of this TYPE is not interpreted yet: X`
+- 1 x `a list of lists as the value of an Array is not interpreted yet`
+- 1 x `a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made (also: c.strcmp)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.labs`
+- 1 x `a declared value is named before it is computed at the call`
+- 1 x `a call of what is not one method of the program is not interpreted yet: sys.fromLmx`
+- 1 x `a place of this TYPE is not interpreted yet: 0`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.isdigit`
+- 1 x `a call of what is not one method of the program is not interpreted yet: Platform.text_code\line (also: Memory.left_right_count\compare)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: Thread.ref_lmx\current`
+- 1 x `a call of what is not one method of the program is not interpreted yet: sumPtr`
+- 1 x `a path of one step to what the graph does not declare is not interpreted yet`
+- 1 x `a call of what is not one method of the program is not interpreted yet: sumPtr (also: Platform.text_code\line)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.memcpy (also: c.strlen, HexReaderCheck\library\differs, c.printf)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: L1Platform\path_is_absolute\run (also: L1Platform\replace_file\run)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made (also: c.strstr, c.strcmp)`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.getrusage`
+- 1 x `no row of the conversion table for these TYPEs: decimal`
+- 1 x `a place of this TYPE is not interpreted yet: @Thread`
+- 1 x `a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.fflush`
+- 1 x `a value that is no integer is not interpreted yet`
+- 1 x `a place of this TYPE is not interpreted yet: Holder`
+- 1 x `a place of this TYPE is not interpreted yet: Ge`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.printf`
+- 1 x `a declaration of this form is not interpreted yet`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.printf (also: c.fprintf, c.snprintf, c.fflush, c.strtol, c.strcmp, c.strstr)`
+- 1 x `a return: of this form is not interpreted yet`
+- 1 x `a call of what is not one method of the program is not interpreted yet: n`
+- 1 x `a place of this TYPE is not interpreted yet: Foo`
+- 1 x `a sizeof of a division or a remainder by what is not a written number other than zero is not interpreted yet`
+- 1 x `a call of what is not one method of the program is not interpreted yet: c.strtof (also: c.memcmp)`
+
+## Rows that are not value same or note
+
+- parser_set (ParserSetCheck\run) expected 0: hang: no outcome line within 20 s
+- walk_random_gen (WalkRandomGen\run1) expected 0: hang: no outcome line within 20 s
+- parser_parallel (ParserParallel\run) expected 0: hang: no outcome line within 20 s
+- printer (PrinterCheck\run) expected 0: hang: no outcome line within 20 s
+- refused_test_zero (TestZero\run) expected refused:16 the check of the build positive returned 0: the build stops: different: value 0, expected refused:16 the check of the build positive returned 0: the build stops
+- refused_test_no_input (TestNoInput\run) expected refused:17 more arguments than the method has inputs: different: value 3, expected refused:17 more arguments than the method has inputs
+- refused_test_of_requirement (TestOfRequirement\run) expected refused:16: different: value -3, expected refused:16
+- layout_scalar_wrong (LayoutScalarWrong\run) expected cc:refused: different: value 0, expected cc:refused
+- graph_copy_bytes (GraphCopyMake\run) expected two:graph_copy_run.lm2:GraphCopyRun\run:0: hang: no outcome line within 20 s
+- start_by_path (HolderField\run) expected path:0: different: value 0, expected path:0
+- registry_mixed (RegistryMixed\run) expected refused:15 a registry that holds a method beside a declaration line in immutable\prototype: different: value 0, expected refused:15 a registry that holds a method beside a declaration line in immutable\prototype
+- catch_break (CatchBreak\run) expected 0: not run: the preparer refused: a package names ../../sljit/sljit_src and LMX_LIBRARIES, the folder of the C libraries, is not set
+- names_index (NamesIndexCheck\run) expected 0: hang: no outcome line within 20 s
+- catch_break_control (CatchBreak\run) expected 0: not run: the preparer refused: a package names ../../sljit/sljit_src and LMX_LIBRARIES, the folder of the C libraries, is not set
+- refused_test_throws (CheckThrows\run) expected refused:16 the check of the build positive threw Halt: the build stops: different: value 3, expected refused:16 the check of the build positive threw Halt: the build stops
+- refused_test_returns_two (CheckTwo\run) expected refused:16 the check of the build positive returned 2: the build stops: different: value 3, expected refused:16 the check of the build positive returned 2: the build stops
+- refused_test_returns_minus (CheckMinus\run) expected refused:16 the check of the build positive returned -1: the build stops: different: value 3, expected refused:16 the check of the build positive returned -1: the build stops
+- refused_test_requirement_two (RequirementTwo\run) expected refused:16: different: value 3, expected refused:16
+- refused_test_requirement_minus (RequirementMinus\run) expected refused:16: different: value 3, expected refused:16
+- refused_test_second (CheckSecond\run) expected refused:16 the check of the build second returned 2: the build stops: different: value 3, expected refused:16 the check of the build second returned 2: the build stops
+- forms (FormsCheck\run) expected 0: hang: no outcome line within 20 s
+- refused_test_override (CheckPositive\run) expected refused:16 the check of the build positive returned 0: the build stops: different: value 0, expected refused:16 the check of the build positive returned 0: the build stops
+- refused_test_two_calls (CheckPositive\run) expected refused:16 the check of the build positive returned 0: the build stops: different: value 0, expected refused:16 the check of the build positive returned 0: the build stops
+- endturn_deep (EndturnDeep\run) expected 0: ended: flow 8 (unnamed)
+- endturn_past_catch (EndturnPastCatch\run) expected 0: ended: flow 8 (unnamed)
+- running_endless (RunningEndless\run) expected 0: ended: flow 8 (unnamed)
+- running_continue (RunningContinue\run) expected 0: ended: flow 8 (unnamed)
+- running_nested (RunningNested\run) expected 0: ended: flow 8 (unnamed)
+- running_operation (RunningOperation\run) expected 0: ended: flow 8 (unnamed)
+- running_answer (RunningAnswer\run) expected 0: hang: no outcome line within 20 s
+- mail_admit_ends (MailAdmit\ends) expected 0: ended: flow 8 (unnamed)
+- sljit_int (SljitInt\run) expected 0: not run: the preparer refused: a package names ../../sljit/sljit_src and LMX_LIBRARIES, the folder of the C libraries, is not set
+- platforms_asked (PlatformsAsked\run) expected 0: different: value 1, expected 0
+- axes_64_declared (LimAxes64\run) expected refused:11 an Array has more axes than a size can count in LimAxes64\run: different: value 0, expected refused:11 an Array has more axes than a size can count in LimAxes64\run
+- lexer (LexerCheck\run) expected 0: hang: no outcome line within 20 s
+- root_turns_three (RootTurnsThree\run) expected 3: ended: flow 8 (unnamed)
+- success_write (SuccessWriteCheck\run) expected 0: ended: flow 8 (unnamed)
+- keep_count (KeepCount\run) expected 3: ended: flow 8 (unnamed)
+- keep_bare (KeepBare\run) expected 1: ended: flow 8 (unnamed)
+- keep_outer (KeepOuter\run) expected 1: ended: flow 8 (unnamed)
+- l1_emit_expr (L1EmitExprCheck\run) expected 0: hang: no outcome line within 20 s
+- sljit_wide (SljitWide\run) expected 0: not run: the preparer refused: a package names ../../sljit/sljit_src and LMX_LIBRARIES, the folder of the C libraries, is not set
+- l1_emit_stmt (L1EmitStmtCheck\run) expected 0: hang: no outcome line within 20 s
+- array_literal_call_and (ArrayLiteralCallAnd\run) expected refused:15 an Array actual that is no named Array in ArrayLiteralCallAnd\run: different: value 0, expected refused:15 an Array actual that is no named Array in ArrayLiteralCallAnd\run
+- l1_emit_header (L1EmitHeaderCheck\run) expected 0: hang: no outcome line within 20 s
+- decimal_signs (DecimalSigns\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- decimal_ops (NumbersDecimalOps\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- decimal_values (NumbersDecimalValues\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- decimal_compare (NumbersDecimalCompare\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- power_check (NumbersPowerCheck\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- l1_receivers (L1ReceiversCheck\run) expected 0: hang: no outcome line within 20 s
+- operator_branches (NumbersOperatorBranches\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- root_dot_seven (-) expected 7: not run: the root is not interpreted yet
+- decimal_compare_signs (DecimalCompareSigns\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- kw_dot (KwDot\run) expected refused:11: different: value 0, expected refused:11
+- kw_dot_compound (KwDotCompound\run) expected refused:11: different: value 0, expected refused:11
+- decimal_beside_int (DecimalBesideInt\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- reader_check (ReaderCheck\run) expected 0: hang: no outcome line within 20 s
+- decimal_places (DecimalPlaces\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- decimal_case_array (DecimalCaseArray\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- kernel_lines (KernelLinesCheck\run) expected 0: hang: no outcome line within 20 s
+- root_lines (-) expected 57: not run: the root is not interpreted yet
+- root_loops (-) expected 53: not run: the root is not interpreted yet
+- root_locals (-) expected 56: not run: the root is not interpreted yet
+- root_arrays (-) expected 24: not run: the root is not interpreted yet
+- root_return (-) expected 0: not run: the root is not interpreted yet
+- root_turns (-) expected 35: not run: the root is not interpreted yet
+- root_for (-) expected 7: not run: the root is not interpreted yet
+- root_until (-) expected 7: not run: the root is not interpreted yet
+- decimal_from_int (DecimalFromInt\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- post_main (PostMain\turn) expected 0: ended: flow 8 (unnamed)
+- post_main_fails (PostMainFails\turn) expected 0: ended: flow 8 (unnamed)
+- decimal_int_sign (DecimalIntSign\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- power_signs (PowerSigns\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- bare_call (BareCall\run) expected refused:11 the name is not declared Platform in BareCall\run: different: value 0, expected refused:11 the name is not declared Platform in BareCall\run
+- bare_path (BarePath\run) expected refused:11 the name is not declared Exchange in BarePath\run: different: value 0, expected refused:11 the name is not declared Exchange in BarePath\run
+- bare_type (BareType\run) expected refused:11 the TYPE of the place names nothing Exchange in BareType\run: different: value 0, expected refused:11 the TYPE of the place names nothing Exchange in BareType\run
+- power_fold (PowerFold\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- power_real (PowerReal\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- door_turns (DoorTurns\turn) expected 0: ended: flow 8 (unnamed)
+- decimal_bare_operands (DecimalBareOperands\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- power_exponent_refused (PowerExponentRefused\run) expected refused:15 a power with an exponent that is no int in PowerExponentRefused\run: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- post_bare_number (PostBareNumber\turn) expected 0: ended: flow 8 (unnamed)
+- post_ends_native (PostEndsNative\turn) expected 0: ended: flow 8 (unnamed)
+- post_ends_turn (PostEndsTurn\turn) expected 0: ended: flow 8 (unnamed)
+- type_from_actual (TypeFromActual\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- array_pointer_refused (ArrayPointerRefused\run) expected refused:11 an Array place takes an Array value, not a pointer to one in ArrayPointerRefused\run: different: value 0, expected refused:11 an Array place takes an Array value, not a pointer to one in ArrayPointerRefused\run
+- walk_check (WalkCheck\run) expected 0: hang: no outcome line within 20 s
+- decimal_text (DecimalText\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- decimal_field (DecimalField\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- interpreter_decimal (-) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- interpreter_decimal_refused (-) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- interpreter_decimal_no_package (-) expected 0: not run: the root is not interpreted yet
+- decimal_fold_quantum (FoldQuantum\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- decimal_field_minus (DecimalField\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- interpreter_inputs (InterpreterInputs\run) expected 0: different: value 1, expected 0
+- post_native_made (PostNativeMade\turn) expected 0: ended: flow 8 (unnamed)
+- type_of_value (TypeOfValue\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- interpreter_pointers (InterpreterPointers\run) expected 0: different: value 8, expected 0
+- sqlite_purchases (-) expected 0: not run: the preparer refused: a package names sqlite3 and LMX_LIBRARIES, the folder of the C libraries, is not set
+- sqlite_examples (-) expected 0: not run: the preparer refused: a package names sqlite3 and LMX_LIBRARIES, the folder of the C libraries, is not set
+- sqlite_two_threads (-) expected 0: not run: the preparer refused: a package names sqlite3 and LMX_LIBRARIES, the folder of the C libraries, is not set
+- decimal_local (NumbersDecimalLocal\check\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- decimal_input (NumbersDecimalInput\check\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- decimal_result (NumbersDecimalResult\check\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- decimal_add (NumbersDecimalAdd\check\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- decimal_type_array (DecimalTypeArray\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- decimal_type_keep (DecimalTypeKeep\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- sqlite_methods (SqliteMethods\run) expected 0: not run: the preparer refused: a package names sqlite3 and LMX_LIBRARIES, the folder of the C libraries, is not set
+- bigint_method_local (BigintMethodLocal\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- bigint_into_int (BigintIntoInt\run) expected refused:11: different: value 0, expected refused:11
+- atoms_in_graph (Atoms\run) expected 0: hang: no outcome line within 20 s
+- interpreter_bare (InterpreterBare\run) expected 0: different: value 3, expected 0
+- sqlite_backup_busy (-) expected 0: not run: the preparer refused: a package names sqlite3 and LMX_LIBRARIES, the folder of the C libraries, is not set
+- test_expression (CheckExpression\run) expected refused:15 a form is not written yet: test in CheckExpression\run: different: value 3, expected refused:15 a form is not written yet: test in CheckExpression\run
+- root_each (-) expected 7: not run: the root is not interpreted yet
+- test_unreadable (CheckUnreadable\run) expected refused:15 a form is not written yet: test in CheckUnreadable\run: different: value 3, expected refused:15 a form is not written yet: test in CheckUnreadable\run
+- interpreter_stopped (InterpreterStopped\run) expected 0: ended: flow 8 (unnamed)
+- bigint_signs (BigintSigns\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- bigint_add_sub (BigintAddSub\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- bigint_mul (BigintMul\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- bigint_divide (BigintDivide\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- bigint_compare (BigintCompare\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- bigint_unary_place (BigintUnaryPlace\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- bigint_int_beside (BigintIntBeside\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- bigint_methods (BigintMethods\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- bigint_power (BigintPower\run) expected 0: not run: the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+- sodium_vectors (SodiumVectors\run) expected 0: not run: the preparer refused: a package names libsodium/src/libsodium/include and LMX_LIBRARIES, the folder of the C libraries, is not set
+- pair (Pair\run) expected 0: hang: no outcome line within 20 s
+- doc_examples (DocExamplesCheck\run) expected 0: different: value 2, expected 0
+- parser_stream (ParserStreamCheck\run) expected 0: hang: no outcome line within 20 s
+- refused_eq (RefusedEq\run) expected refused:9: not run: the tool's read refuses the sources: code 9
+- fold_random_gen (FoldRandomGen\run) expected 0: hang: no outcome line within 20 s

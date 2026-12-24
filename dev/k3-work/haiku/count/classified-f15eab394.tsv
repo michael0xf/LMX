@@ -1,0 +1,676 @@
+case	entry	expected	run outcome	value	kind	words
+base	DraftChecks\run	0	same	0	value same	0
+physical	PhysicalCheck\run	0	note		note	a call of what is not one method of the program is not interpreted yet: sys.alignof
+parser_set	ParserSetCheck\run	0	hang		hang	no outcome line within 20 s
+local_array_init	LocalArrayInit\run	0	same	0	value same	0
+postfix_update	PostfixUpdate\run	0	same	0	value same	0
+walk_random_gen	WalkRandomGen\run1	0	hang		hang	no outcome line within 20 s
+walk_random_s1	WalkRandomCheck1\run	0	same	0	value same	0
+walk_random_s2	WalkRandomCheck2\run	0	same	0	value same	0
+walk_random_s3	WalkRandomCheck3\run	0	same	0	value same	0
+walk_random_c1	WalkRandomCheck11\run	0	same	0	value same	0
+walk_random_c2	WalkRandomCheck12\run	0	same	0	value same	0
+walk_random_c3	WalkRandomCheck13\run	0	same	0	value same	0
+walk_random_s1_negative_control	WalkRandomCheck1\run	1	note		note	a call of what is not one method of the program is not interpreted yet
+parser_service	ParserServiceCheck\run	0	note		note	a place of this TYPE is not interpreted yet
+walk_random_s2_negative_control	WalkRandomCheck2\run	1	note		note	a call of what is not one method of the program is not interpreted yet
+walk_random_s3_negative_control	WalkRandomCheck3\run	1	note		note	a call of what is not one method of the program is not interpreted yet
+walk_random_c1_negative_control	WalkRandomCheck11\run	1	note		note	a call of what is not one method of the program is not interpreted yet
+walk_random_c2_negative_control	WalkRandomCheck12\run	1	note		note	a call of what is not one method of the program is not interpreted yet
+walk_random_c3_negative_control	WalkRandomCheck13\run	1	note		note	a call of what is not one method of the program is not interpreted yet
+walk_random_s1_branch_control	WalkRandomCheck1\run	1	note		note	a call of what is not one method of the program is not interpreted yet
+walk_random_s2_branch_control	WalkRandomCheck2\run	1	note		note	a call of what is not one method of the program is not interpreted yet
+walk_random_s3_branch_control	WalkRandomCheck3\run	1	note		note	a call of what is not one method of the program is not interpreted yet
+walk_random_c1_branch_control	WalkRandomCheck11\run	1	note		note	a call of what is not one method of the program is not interpreted yet
+walk_random_c2_branch_control	WalkRandomCheck12\run	1	note		note	a call of what is not one method of the program is not interpreted yet
+parser_parallel	ParserParallel\run	0	hang		hang	no outcome line within 20 s
+walk_random_c3_branch_control	WalkRandomCheck13\run	1	note		note	a call of what is not one method of the program is not interpreted yet
+pointer_field	PointerField\run	0	same	0	value same	0
+pointer_field_zero	PointerFieldZero\run	0	same	0	value same	0
+held_bytes	HeldBytesCheck\all\run	0	same	0	value same	0
+float_printer	FloatPrinterCheck\all\run	0	note		note	a call of what is not one method of the program is not interpreted yet: c.memcpy (also: c.memset)
+walk_v3_hand9	WalkV3Hand9\run	0	same	0	value same	0
+walk_v3_hand9_negative_control	WalkV3Hand9Control\run	1	different	1	value same	1
+walk_v3_refused_p2_pointer	WalkV3RefusedP2Pointer\run	0	same	0	value same	0
+walk_v3_p5_slots	WalkV3P5Slots\run	0	same	0	value same	0
+walk_v3_p5_slots_negative_control	WalkV3P5SlotsControl\run	1	different	1	value same	1
+printer	PrinterCheck\run	0	hang		hang	no outcome line within 20 s
+walk_v3_s1	WalkV3Check1\run	0	same	0	value same	0
+walk_v3_s1_negative_control	WalkV3Check1Control\run	1	different	1	value same	1
+walk_v3_s2	WalkV3Check2\run	0	same	0	value same	0
+walk_v3_s2_negative_control	WalkV3Check2Control\run	1	different	1	value same	1
+walk_v3_s3	WalkV3Check3\run	0	same	0	value same	0
+walk_v3_s3_negative_control	WalkV3Check3Control\run	1	different	1	value same	1
+walk_random_gen3	WalkV3Gen\run1	0	same	0	value same	0
+routed_places	RoutedPlaces\run	0	same	0	value same	0
+zeroed_object	ZeroedObjectCheck\check\run	0	note		note	a place of this TYPE is not interpreted yet: c.pthread_mutex_t
+data_rows	DataRows\run	0	same	0	value same	0
+parser_random	ParserRandomCheck\run	0	note		note	a call of what is not one method of the program is not interpreted yet: sys.fromLmx (also: GraphDump\arena_structure\print, sys.toLmx)
+pointer_deref_field	PointerDerefField\run	0	note		note	a call of what is not one method of the program is not interpreted yet
+interpreter_check	InterpreterCheck\run	0	note		note	 the running program holds no machine code of a method whose address is taken as `@`: serve 
+walk_v3_p1_explicit	WalkV3P1Explicit\run	0	note		note	a call of what is not one method of the program is not interpreted yet
+walk_v3_p1_explicit_negative_control	WalkV3P1ExplicitControl\run	1	note		note	a call of what is not one method of the program is not interpreted yet
+holder_field	HolderField\run	0	same	0	value same	0
+signed_numbers	SignedNumbersCheck\check\run	0	note		note	a value that is no number is not interpreted yet
+modified_name	ModifiedName\run	0	same	0	value same	0
+step_names_modifier	StepNamesModifier\run	0	same	0	value same	0
+modified_row_direct	ModifiedRowDirect\run	0	same	0	value same	0
+immutable_read	ImmutableRead\run	0	same	0	value same	0
+static_rules	StaticRulesCheck\run	0	same	0	value same	0
+refused_test_zero	TestZero\run	refused:16 the check of the build positive returned 0: the build stops	same	0	different	value 0, expected refused:16 the check of the build positive returned 0: the build stops
+refused_test_no_input	TestNoInput\run	refused:17 more arguments than the method has inputs	different	3	different	value 3, expected refused:17 more arguments than the method has inputs
+returned_cell	ReturnedCellCheck\run	0	same	0	value same	0
+test_in_data	CheckRefused\run	3	different	3	value same	3
+collision_assertions	CollisionAssertions\run	0	note		note	a call of what is not one method of the program is not interpreted yet: DefinitionCollisionCheck\run (also: L1EmitFnCheck\run)
+deliver_letter	DeliverLetterCheck\run	0	same	0	value same	0
+enter_array_probe	EnterArrayProbe\run	0	same	0	value same	0
+enter_probe	EnterProbe\run	0	same	0	value same	0
+losses_return_element	LossesReturnElement\run	0	same	0	value same	0
+losses	Losses\run	0	same	0	value same	0
+graph_tables	GraphTablesCheck\run	0	same	0	value same	0
+recipe	RecipeCheck\run	0	same	0	value same	0
+squares	SquaresCheck\run	0	same	0	value same	0
+thread_methods	ThreadMethodsCheck\run	0	same	0	value same	0
+repair_graph	RepairGraphCheck\run	0	same	0	value same	0
+terra_arena_page_index	TerraArenaPageIndexCheck\run	0	same	0	value same	0
+returned_local	ReturnedLocalCheck\check\run	0	same	0	value same	0
+losses_return_local	LossesReturnLocal\run	0	same	0	value same	0
+losses_return_input	LossesReturnInput\run	0	same	0	value same	0
+refused_test_of_requirement	TestOfRequirement\run	refused:16	different	-3	different	value -3, expected refused:16
+stack_left	StackLeftCheck\check\run	0	same	0	value same	0
+arrays	ArrayCheck\run	0	same	0	value same	0
+returned_value	ReturnedValueCheck\check\run	0	note		note	an address of this form is not interpreted yet
+losses_return_expression	LossesReturnExpression\run	0	note		note	an address of this form is not interpreted yet
+losses_return_local_array	LossesReturnLocalArray\run	0	note		note	a pointer place takes a pointer of its TYPE or 0
+platform_file	PlatformFileCheck\run	0	note		note	a call of what is not one method of the program is not interpreted yet: TestFile\root_path_out_count\read
+interpreter_random_s1	InterpreterRandomCheck\run	0	note		note	a call of what is not one method of the program is not interpreted yet
+interpreter_random_s2	InterpreterRandomCheck2\run	0	note		note	a call of what is not one method of the program is not interpreted yet
+interpreter_random_s3	InterpreterRandomCheck3\run	0	note		note	a call of what is not one method of the program is not interpreted yet
+losses_type_groups	LossesTypeGroups\run	0	same	0	value same	0
+layout_scalar	LayoutScalar\run	0	same	0	value same	0
+layout_scalar_wrong	LayoutScalarWrong\run	cc:refused	same	0	different	value 0, expected cc:refused
+mark_byte	MarkByteCheck\run	0	same	0	value same	0
+path_store	PathStore\run	0	same	0	value same	0
+walk_v3_p1_decl_paren	WalkV3P1DeclParen\run	0	same	0	value same	0
+walk_v3_p1_decl_paren_negative_control	WalkV3P1DeclParenControl\run	1	different	1	value same	1
+path_into_literals	DfltPath\run	0	same	0	value same	0
+path_group_address	PathGroupAddress\run	0	same	0	value same	0
+return_of_address	DfltCall\run	0	same	0	value same	0
+signs_table	SignsTable\run	0	note		note	a call of what is not one method of the program is not interpreted yet
+array_of_model_pointers	ArrayOfModelPointers\run	0	note		note	a path whose Structure is not found is not interpreted yet
+array_of_structures	ArrayOfStructures\run	0	same	0	value same	0
+prefix_address_path	PrefixAddressPath\run	0	same	0	value same	0
+places	PlacesCheck\run	0	same	0	value same	0
+climbed_parent	ClimbedParent\run	0	same	0	value same	0
+writer_marks	WriterMarksCheck\run	0	note		note	a call of what is not one method of the program is not interpreted yet: c.fprintf
+family_types	TypesFamilyVL\run	0	note		note	a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet
+family_types_control	TypesFamilyVL\run	1	note		note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+layout_alias	LayoutAlias\run	0	same	0	value same	0
+branch_copy	BranchCopy\run	0	same	0	value same	0
+test_of_requirement	TestOfRequirement\run	3	different	3	value same	3
+pointer_part	PointerPart\run	0	note		note	a call of what is not one method of the program is not interpreted yet: c.strcmp
+splice_check	SpliceCheck\check\run	0	same	0	value same	0
+nested_same_name	NestedSameName\run	0	same	0	value same	0
+names	NamesCheck\run	0	same	0	value same	0
+places_context	PlacesContextCheck\run	0	note		note	a name that no place of the method has is not interpreted yet
+element_copy	ElementCopy\run	0	same	0	value same	0
+int_family	IntFamily\run	0	note		note	a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet
+int_control	IntFamily\run	1	note		note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+pointer_family	PointerFamily\run	0	same	0	value same	0
+pointer_control	PointerFamily\run	1	note		note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+double_family	DoubleFamily\run	0	note		note	a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet
+double_control	DoubleFamily\run	1	note		note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+int_pow	Cell\run	0	note		note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+element_list	ElementList\run	0	note		note	a value that is no number is not interpreted yet
+join_index	JoinIndexCheck\run	0	note		note	a call of what is not one method of the program is not interpreted yet: c.snprintf
+places_graph	PlacesGraphCheck\run	0	same	0	value same	0
+copy_address	CopyAddressCheck\run	0	same	0	value same	0
+index_paths	IndexPaths\run	0	note		note	a path through a pointer to no Structure is not interpreted yet
+array_assign	ArrayAssign\run	0	note		note	a value that is no Array where an Array is wanted is not interpreted yet
+graph_copy_bytes	GraphCopyMake\run	two:graph_copy_run.lm2:GraphCopyRun\run:0	hang		hang	no outcome line within 20 s
+computed_default	ComputedDefault\run	0	same	0	value same	0
+default_of_sibling	DefaultOfSibling\run	0	same	0	value same	0
+arrays_family	ArrayFamily\run	0	note		note	a value that is no Array where an Array is wanted is not interpreted yet
+arrays_control	ArrayFamily\run	1	note		note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+arrays_growth_int_m07	Cell\run	refused:11 the sys operations are not written in this slice	note		note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+arrays_growth_pointer_m14	Cell\run	refused:11 the sys operations are not written in this slice	note		note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+mail	MailCheck\run	0	note		note	 the running program holds no machine code of a method whose address is taken as `@`: run 
+arrays_growth_structure_m20	Cell\run	refused:11 the sys operations are not written in this slice	note		note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+prototype_result	PrototypeResult\run	0	note		note	a call of what is not one method of the program is not interpreted yet: PrototypeResult\atomics\run
+thread_stack	ThreadStackCheck\run	0	note		note	 the running program holds no machine code of a method whose address is taken as `@`: begin 
+start_by_path	HolderField\run	path:0	same	0	different	value 0, expected path:0
+service_text	ServiceTextCheck\run	0	note		note	a place of this TYPE is not interpreted yet
+control_calls_family	ControlCalls\run	0	same	0	value same	0
+control_calls_control	ControlCalls\run	1	note		note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+char_array_text	CharArrayText\run	0	same	0	value same	0
+control_calls_c23	ControlCalls\run	0	note		note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+control_calls_c24	ControlCalls\run	0	note		note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+memory	MemoryCheck\run	0	same	0	value same	0
+context_input	ContextInput\run	0	note		note	a write to what is no place of an activation is not interpreted yet
+target_branches	TargetBranches\check\main	0	same	0	value same	0
+registry_mixed	RegistryMixed\run	refused:15 a registry that holds a method beside a declaration line in immutable\prototype	same	0	different	value 0, expected refused:15 a registry that holds a method beside a declaration line in immutable\prototype
+implicit_declaration	ImplicitDeclaration\run	cc:refused	note		note	a call of what is not one method of the program is not interpreted yet: c.lmx_undeclared_probe
+unread_default	UnreadDefault\run	0	same	0	value same	0
+cast_places	CastPlaces\run	0	note		note	a pointer place takes a pointer of its TYPE or 0
+lexical_path	LexicalPath\run	0	note		note	a method that ends without return: is not interpreted yet
+choose_type	ChooseType\run	0	note		note	a value that is no number is not interpreted yet
+fold_bases	FoldBases\run	0	same	0	value same	0
+left_out_unread	LeftOutUnread\run	0	same	0	value same	0
+ownership	OwnershipCheck\run	0	note		note	 the running program holds no machine code of a method whose address is taken as `@`: run 
+array_declared_from_array	ArrayDeclaredFromArray\run	0	same	0	value same	0
+signature_aliases	SignatureAliases\run	0	same	0	value same	0
+end_without_value	EndWithoutValue\run	0	note		note	a method that ends without return: is not interpreted yet
+left_out_from_frame	LeftOutFromFrame\run	0	same	0	value same	0
+group_assign	GroupAssign\run	0	same	0	value same	0
+group_structure	GroupStructure\run	0	note		note	a write to what is no place of an activation is not interpreted yet
+type_of_name	TypeOfName\run	0	note		note	a place of this TYPE is not interpreted yet: double
+number_to_pointer	NumberToPointer\run	0	note		note	a pointer place takes a pointer of its TYPE or 0
+sized_literals	SizedLiterals\run	0	same	0	value same	0
+lmx_places	LmxPlaces\run	0	note		note	a place of this TYPE is not interpreted yet: @@
+name_identity	NameIdentityCheck\run	0	note		note	a call of what is not one method of the program is not interpreted yet
+group_pointer	GroupPointer\run	0	note		note	a group of several expressions has no one value
+throws_depth	ThrowsDepth\run	0	same	0	value same	0
+throws_depth_control	ThrowsDepth\run	0	same	0	value same	0
+throws_propagate	ThrowsPropagate\run	0	note		note	a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet
+throws_propagate_control	ThrowsPropagateControl\run	0	note		note	a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet
+catch_after_call	CatchAfterCall\run	0	same	0	value same	0
+catch_after_call_control	CatchAfterCallControl\run	0	same	0	value same	0
+catch_before_call	CatchBeforeCall\run	0	same	0	value same	0
+catch_before_call_control	CatchBeforeCallControl\run	0	same	0	value same	0
+catch_break	CatchBreak\run	0	not-run		not run	the preparer refused: a package names ../../sljit/sljit_src and LMX_LIBRARIES, the folder of the C libraries, is not set
+names_index	NamesIndexCheck\run	0	hang		hang	no outcome line within 20 s
+catch_break_control	CatchBreak\run	0	not-run		not run	the preparer refused: a package names ../../sljit/sljit_src and LMX_LIBRARIES, the folder of the C libraries, is not set
+catch_nested_blocks	CatchNestedBlocks\run	0	same	0	value same	0
+catch_nested_blocks_control	CatchNestedBlocks\run	0	same	0	value same	0
+catch_rethrow	CatchRethrow\run	0	same	0	value same	0
+catch_rethrow_control	CatchRethrow\run	0	same	0	value same	0
+context_type_block	ContextTypeBlock\run	0	note		note	a name that no place of the method has is not interpreted yet
+number_in_record	NumberInRecord\run	0	same	0	value same	0
+unset_then_written	UnsetThenWritten\run	0	note		note	a read of a place that holds no value
+conversion_rule	ConversionRuleCheck\run	0	same	0	value same	0
+group_occurrence	GroupOccurrence\run	0	note		note	a group of several expressions has no one value
+child	ChildCheck\run	0	same	0	value same	0
+group_occurrence_written	GroupOccurrenceWritten\run	0	note		note	a group of several expressions has no one value
+fold_quotient	FoldQuotient\run	0	note		note	an operation with no value
+long_numerals	LongNumerals\run	0	note		note	a value that is no number is not interpreted yet
+throws_value	ThrowsValue\run	0	same	0	value same	0
+throws_value_control	ThrowsValueControl\run	0	same	0	value same	0
+throws_value_taken	ThrowsValueTaken\run	0	same	0	value same	0
+throws_value_taken_control	ThrowsValueTakenControl\run	0	same	0	value same	0
+throws_value_two	ThrowsValueTwo\run	0	same	0	value same	0
+throws_value_two_control	ThrowsValueTwoControl\run	0	same	0	value same	0
+throws_value_before_exit	ThrowsValueBeforeExit\run	0	same	0	value same	0
+callback	CallbackCheck\check\run	0	note		note	 the running program holds no machine code of a method whose address is taken as `@`: run 
+throws_value_before_exit_control	ThrowsValueBeforeExitControl\run	0	same	0	value same	0
+throws_value_depth	ThrowsValueDepth\run	0	same	0	value same	0
+throws_value_depth_control	ThrowsValueDepthControl\run	0	same	0	value same	0
+throws_value_rethrow	ThrowsValueRethrow\run	0	same	0	value same	0
+throws_value_rethrow_control	ThrowsValueRethrowControl\run	0	same	0	value same	0
+throws_value_shared	ThrowsValueShared\run	0	same	0	value same	0
+throws_value_shared_control	ThrowsValueSharedControl\run	0	same	0	value same	0
+throws_value_rethrow_nested	NestedThrowsValueRethrow\run	0	same	0	value same	0
+throws_value_rethrow_control_nested	NestedThrowsValueRethrowControl\run	0	same	0	value same	0
+throws_values	ThrowsValues\run	0	same	0	value same	0
+running_message	RunningMessageCheck\run	0	same	0	value same	0
+c_type_result	CTypeResult\run	0	note		note	a method whose group describes no integer result is not interpreted yet
+unset_shadowed	UnsetShadowed\run	0	same	0	value same	0
+builder_continue	BuilderContinueCheck\run	0	same	0	value same	0
+throws_in_sum	ThrowsInSum\run	0	same	0	value same	0
+throws_in_sum_control	ThrowsInSumControl\run	0	same	0	value same	0
+throws_in_argument	ThrowsInArgument\run	0	same	0	value same	0
+throws_in_argument_control	ThrowsInArgumentControl\run	0	same	0	value same	0
+throws_in_two	ThrowsInTwo\run	0	same	0	value same	0
+throws_in_two_control	ThrowsInTwoControl\run	0	same	0	value same	0
+throws_in_condition	ThrowsInCondition\run	0	same	0	value same	0
+conversions	ConversionCheck\run	0	same	0	value same	0
+thread_leave	ThreadLeaveCheck\run	0	same	0	value same	0
+throws_in_condition_control	ThrowsInConditionControl\run	0	same	0	value same	0
+call_result	CallResult\run	0	note		note	a method whose group describes no integer result is not interpreted yet
+call_result_more	CallResultMore\run	0	note		note	a method whose group describes no integer result is not interpreted yet
+context_type	ContextType\run	0	note		note	a method whose group describes no integer result is not interpreted yet
+array_input	ArrayInput\run	0	note		note	a place of this TYPE is not interpreted yet
+group_arrays	GroupArrays\run	0	note		note	a write into a place of this TYPE is not interpreted yet
+group_arrays_mixed	GroupArraysMixed\run	0	note		note	a write into a place of this TYPE is not interpreted yet
+throws_chain	ThrowsChain\run	0	same	0	value same	0
+test_in_code	CheckInCode\run	3	note		note	a call of what is not one method of the program is not interpreted yet
+refused_test_in_code	CheckInCodeZero\run	refused:16	note		note	a call of what is not one method of the program is not interpreted yet
+collect_current	CollectCurrentCheck\run	0	same	0	value same	0
+refused_test_throws	CheckThrows\run	refused:16 the check of the build positive threw Halt: the build stops	different	3	different	value 3, expected refused:16 the check of the build positive threw Halt: the build stops
+test_unknown_candidate	CheckUnknown\run	3	different	3	value same	3
+refused_test_returns_two	CheckTwo\run	refused:16 the check of the build positive returned 2: the build stops	different	3	different	value 3, expected refused:16 the check of the build positive returned 2: the build stops
+refused_test_returns_minus	CheckMinus\run	refused:16 the check of the build positive returned -1: the build stops	different	3	different	value 3, expected refused:16 the check of the build positive returned -1: the build stops
+refused_test_requirement_two	RequirementTwo\run	refused:16	different	3	different	value 3, expected refused:16
+refused_test_requirement_minus	RequirementMinus\run	refused:16	different	3	different	value 3, expected refused:16
+refused_test_second	CheckSecond\run	refused:16 the check of the build second returned 2: the build stops	different	3	different	value 3, expected refused:16 the check of the build second returned 2: the build stops
+array_resized	ArrayResized\run	0	same	0	value same	0
+array_flat_six	ArrayFlatSix\run	0	same	0	value same	0
+array_run_length_same	ArrayRunLengthSame\run	0	same	0	value same	0
+forms	FormsCheck\run	0	hang		hang	no outcome line within 20 s
+array_run_length_short	ArrayRunLengthShort\run	134	note		note	a failure that no caller handles left the method that was started
+array_grown	ArrayGrown\run	0	same	0	value same	0
+group_elements	GroupElements\run	0	same	0	value same	0
+array_shape_parted	ArrayShapeParted\run	0	note		note	an assignment between Arrays of several axes of different TYPEs is not interpreted yet
+group_run_length	GroupRunLength\run	134	note		note	a write into a place of this TYPE is not interpreted yet
+array_result	ArrayResult\run	0	same	0	value same	0
+unset_void_written	VoidWritesFirst\run	0	same	0	value same	0
+unset_locals_63	UnsetLocals63\run	0	same	0	value same	0
+unset_locals_64	UnsetLocals64\run	0	same	0	value same	0
+unset_locals_65	UnsetLocals65\run	0	same	0	value same	0
+thread	ThreadCheck\run	0	note		note	a place of this TYPE is not interpreted yet: int
+unset_locals_96	UnsetLocals96\run	0	same	0	value same	0
+refused_test_override	CheckPositive\run	refused:16 the check of the build positive returned 0: the build stops	same	0	different	value 0, expected refused:16 the check of the build positive returned 0: the build stops
+test_override_rev	CheckPositive\run	3	different	3	value same	3
+refused_test_two_calls	CheckPositive\run	refused:16 the check of the build positive returned 0: the build stops	same	0	different	value 0, expected refused:16 the check of the build positive returned 0: the build stops
+valued_path_read	ValuedPathRead\run	0	same	0	value same	0
+endturn_deep	EndturnDeep\run	0	note		ended	flow 8 (unnamed)
+endturn_past_catch	EndturnPastCatch\run	0	note		ended	flow 8 (unnamed)
+endturn_not_reached	EndturnNotReached\run	9	different	9	value same	9
+array_other_type	ArrayOtherType\run	0	note		note	an assignment between Arrays of different TYPEs is not interpreted yet
+running_endless	RunningEndless\run	0	note		ended	flow 8 (unnamed)
+running	RunningCheck\run	0	note		note	 the running program holds no machine code of a method whose address is taken as `@`: owner_read 
+running_continue	RunningContinue\run	0	note		ended	flow 8 (unnamed)
+running_nested	RunningNested\run	0	note		ended	flow 8 (unnamed)
+running_operation	RunningOperation\run	0	note		ended	flow 8 (unnamed)
+running_answer	RunningAnswer\run	0	hang		hang	no outcome line within 20 s
+array_fill	ArrayFill\run	0	same	0	value same	0
+array_block_copy	ArrayBlockCopy\run	0	same	0	value same	0
+mail_admit_ends	MailAdmit\ends	0	note		ended	flow 8 (unnamed)
+mail_admit_posts	MailAdmit\posts	0	same	0	value same	0
+mail_admit_takes	MailAdmit\takes	0	same	0	value same	0
+mail_admit_skips	MailAdmit\skips	0	same	0	value same	0
+executor	ExecutorCheck\R0	0	note		note	a place of this TYPE is not interpreted yet: int
+turn_lent	TurnLentCheck\run	0	note		note	a place of this TYPE is not interpreted yet
+translate_asked	TranslateAsked\run	0	note		note	a read of a place that holds no value
+array_longlong_from_long	ArrayLonglongFromLong\run	0	note		note	an assignment between Arrays of different TYPEs is not interpreted yet
+group_pointer_takes_array	GroupPointerTakesArray\run	0	note		note	a pointer place takes a pointer of its TYPE or 0
+choose_uint_or_ulong	ChooseUintOrUlong\run	0	same	0	value same	0
+platforms_same	PlatformsSame\run	0	same	0	value same	0
+refused_pointer_long	RefusedPointerLong\run	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE p in RefusedPointerLong\run	note		note	a place of this TYPE is not interpreted yet: @longlong
+omitted_under_shadow	ProbeOmittedUnderShadow\run	0	same	0	value same	0
+turn_lent_root	TurnLentRoot\run	0	note		note	a place of this TYPE is not interpreted yet: X
+platforms_operation	PlatformsOperation\run	0	same	0	value same	0
+watchdog_past	WatchdogCheck\past\run	abort	note		note	a place of this TYPE is not interpreted yet: @
+choose_operation	ChooseOperation\run	0	note		note	a call of what is not one method of the program is not interpreted yet: choose
+refused_choose_operation	RefusedChooseOperation\run	refused:11 the TYPE of the operation is one on one platform of the product and another on another in RefusedChooseOperation\run	note		note	a call of what is not one method of the program is not interpreted yet: choose
+refused_automatic_operation	RefusedAutomaticOperation\run	refused:11 an input of the automatic TYPE in RefusedAutomaticOperation\run	note		note	a method whose group describes no integer result is not interpreted yet
+dl_07_dyn_longer	DeclDynLonger\run	0	same	0	value same	0
+dl_08_dyn_shorter	DeclDynShorter\run	0	same	0	value same	0
+dl_09_dyn_empty	DeclDynEmpty\run	0	same	0	value same	0
+dl_10_2d_open_six	DeclTwoDOpenSix\run	0	same	0	value same	0
+dl_13_2d_flat_six	DeclTwoDFlatSix\run	0	same	0	value same	0
+in_08_2d_flat_six	InTwoDFlatSix\run	0	note		note	an index of this form is not interpreted yet
+in_15_open_2d_from_six	InOpenSix\run	0	note		note	an index of this form is not interpreted yet
+watchdog_deferred	WatchdogCheck\deferred\run	0	note		note	a place of this TYPE is not interpreted yet: @
+dl_12_2d_same	DeclTwoDSame\run	0	same	0	value same	0
+dl_17_dyn_assign_two	DeclDynAssignTwo\run	0	same	0	value same	0
+dl_18_dyn_assign_five	DeclDynAssignFive\run	0	same	0	value same	0
+in_07_2d_same	InTwoDSame\run	0	same	0	value same	0
+decimal_sum	NumbersDecimalSum\check\run	refused:11 the library of this method is not among the components of the build (packages: numbers) in NumbersDecimalSum\check\run	note		note	a place of this TYPE is not interpreted yet: c.decContext
+array_list_self	ArrayListSelf\run	0	note		note	a list of lists as the value of an Array is not interpreted yet
+sljit_int	SljitInt\run	0	not-run		not run	the preparer refused: a package names ../../sljit/sljit_src and LMX_LIBRARIES, the folder of the C libraries, is not set
+nested_whole	NestedWhole\run	0	note		note	a path that names no one value is not interpreted yet
+door_text	DoorTextCheck\run	0	note		note	a call of what is not one method of the program is not interpreted yet
+platforms_asked	PlatformsAsked\run	0	different	1	different	value 1, expected 0
+executor_mail	ExecutorMailCheck\run	0	note		note	a place of this TYPE is not interpreted yet
+const_table_call	ConstTableCallCheck\run	0	note		note	a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made (also: c.strstr)
+const_table_refused	ConstTableRefusedCheck\run	15	note		note	a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made (also: c.strcmp)
+const_table_sum	ConstTableSumCheck\run	0	note		note	a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made (also: c.strstr)
+refused_rows_a	RefusedRowsA\run	0	note		note	a read of a place that holds no value
+refused_rows_b	RefusedRowsB\run	0	note		note	a read of a place that holds no value
+refused_rows_c	RefusedRowsC\run	0	note		note	a read of a place that holds no value
+refused_rows_d	RefusedRowsD\run	0	note		note	a read of a place that holds no value
+refused_rows_e	RefusedRowsE\run	0	note		note	a read of a place that holds no value
+refused_rows_f	RefusedRowsF\run	0	note		note	a read of a place that holds no value
+refused_rows_g	RefusedRowsG\run	0	note		note	a read of a place that holds no value
+deadline_expiry	RunningCheck\expired	abort	note		note	a place of this TYPE is not interpreted yet: @
+native_row	NativeRowCheck\run	0	note		note	 the running program holds no machine code of a method whose address is taken as `@`: run 
+axes_63_declared	LimAxes63\run	0	same	0	value same	0
+axes_64_declared	LimAxes64\run	refused:11 an Array has more axes than a size can count in LimAxes64\run	same	0	different	value 0, expected refused:11 an Array has more axes than a size can count in LimAxes64\run
+overflow_declared	LimOverflow\run	refused:11 the written extents of an Array multiply to more elements than a size can count in LimOverflow\run	note		note	a place of this TYPE is not interpreted yet
+zero_last_declared	LimZeroLast\run	0	same	0	value same	0
+zero_first_declared	LimZeroFirst\run	0	same	0	value same	0
+at_limit_declared	LimAtLimit\run	134	note		note	a place of this TYPE is not interpreted yet
+over_limit_declared	LimOverLimit\run	refused:11 the written extents of an Array multiply to more elements than a size can count in LimOverLimit\run	note		note	a place of this TYPE is not interpreted yet
+zero_last_value	LimZeroLastValue\run	0	same	0	value same	0
+zero_first_value	LimZeroFirstValue\run	0	same	0	value same	0
+lexer	LexerCheck\run	0	hang		hang	no outcome line within 20 s
+c_call_one_actual	CDoorProbe\run	7	note		note	a call of what is not one method of the program is not interpreted yet: c.labs
+b4_array_input_emitter	B4\run	0	note		note	a call of what is not one method of the program is not interpreted yet
+c4_unit_reader_refused	C4\run	0	note		note	a place of this TYPE is not interpreted yet: int
+conversion_memory	ConversionMemoryCheck\run	0	note		note	a call of what is not one method of the program is not interpreted yet
+orphan_carry	OrphanCarryCheck\run	0	note		note	a place of this TYPE is not interpreted yet: @
+orphan_print_after_adopt	OrphanPrintAfterAdoptCheck\run	0	note		note	a place of this TYPE is not interpreted yet: @
+p6_address_dump	P6AddressDump\run	0	same	0	value same	0
+immutable_frame_copy	ImmutableFrameCopy\run	83	different	83	value same	83
+group_fill	GroupFill\run	0	note		note	a write into a place of this TYPE is not interpreted yet
+nested_count	NestedCount\run	refused:11 the two Structures have different numbers of fields in NestedCount\run	note		note	a path that names no one value is not interpreted yet
+mail_own_word	MailOwnWord\run	0	same	0	value same	0
+l1_graph	L1GraphCheck\run	0	same	0	value same	0
+root_turns_three	RootTurnsThree\run	3	note		ended	flow 8 (unnamed)
+success_write	SuccessWriteCheck\run	0	note		ended	flow 8 (unnamed)
+success_local	SuccessLocal\run	5	different	5	value same	5
+door_input	DoorInputCheck\run	0	same	0	value same	0
+signature_inline	SignatureInline\run	0	note		note	a declared value is named before it is computed at the call
+exchange	ExchangeCheck\run	0	same	0	value same	0
+sys_thread	SysThreadCheck\run	0	note		note	a place of this TYPE is not interpreted yet: @KernelLmx
+sys_thread_two	SysThreadTwo\run	7	note		note	a place of this TYPE is not interpreted yet: @KernelLmx
+native_rows_check	NativeRowsCheck\run	0	note		note	a call of what is not one method of the program is not interpreted yet: sys.fromLmx
+bell	BellCheck\run	0	same	0	value same	0
+l1_text	L1TextCheck\run	0	same	0	value same	0
+root_read	RootRead\run	0	same	0	value same	0
+root_write	RootWrite\run	0	same	0	value same	0
+root_hidden	RootHidden\run	0	same	0	value same	0
+keep_count	KeepCount\run	3	note		ended	flow 8 (unnamed)
+keep_bare	KeepBare\run	1	note		ended	flow 8 (unnamed)
+book_e105	E105\run	0	same	0	value same	0
+post_form	PostForm\run	0	note		note	a name that no place of the method has is not interpreted yet
+throws_copy_operator	ThrowsCopyCheck\run	21	different	21	value same	21
+keep_outer	KeepOuter\run	1	note		ended	flow 8 (unnamed)
+array_literal	ArrayLiteral\run	0	note		note	a place of this TYPE is not interpreted yet: int
+l1_state	L1StateCheck\run	0	same	0	value same	0
+signature_literal	SignatureLiteral\run	0	note		note	a place of this TYPE is not interpreted yet: int
+required_supplied	RequiredSupplied\run	12	note		note	a call of what is not one method of the program is not interpreted yet
+required_missing	RequiredMissing\run	16	note		note	a call of what is not one method of the program is not interpreted yet
+exchange_loop	ExchangeLoop\run	0	note		note	a place of this TYPE is not interpreted yet: 0
+common_table	CommonTableCheck\run	0	same	0	value same	0
+refused_no_common_type	RefusedNoCommonType\run	refused:11 there is no common TYPE for these two in RefusedNoCommonType\take\go	note		note	a place of this TYPE is not interpreted yet: c.decContext
+root_once	RootOnce\run	0	same	0	value same	0
+root_slot	RootSlot\run	0	same	0	value same	0
+two_threads	TwoThreads\turn	0	note		note	a place of this TYPE is not interpreted yet: @KernelLmx
+post_refused	PostRefused\run	refused:11 answer: leads to a method that is not there in PostRefused\run	note		note	a place of this TYPE is not interpreted yet: @KernelLmx
+l1_emit_expr	L1EmitExprCheck\run	0	hang		hang	no outcome line within 20 s
+sljit_wide	SljitWide\run	0	not-run		not run	the preparer refused: a package names ../../sljit/sljit_src and LMX_LIBRARIES, the folder of the C libraries, is not set
+shared_ref_5	SharedRef5\run	0	same	0	value same	0
+include_inside	Words\run	0	note		note	a call of what is not one method of the program is not interpreted yet: c.isdigit
+include_unreached	Words\run	0	same	0	value same	0
+own_service	OwnService\run	0	same	0	value same	0
+root_service	RootService\run	8	note		note	a call of what is not one method of the program is not interpreted yet
+own_thread	OwnThread\run	0	note		note	a call of what is not one method of the program is not interpreted yet
+post_named	PostNamed\turn	0	note		note	a place of this TYPE is not interpreted yet: @KernelLmx
+dot_call	DotCall\run	0	note		note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line (also: Memory.left_right_count\compare)
+native_rows_call	NativeRowsCall\run	0	note		note	the library of this method is not among the components of the build (packages: numbers): Decimal
+l1_emit_stmt	L1EmitStmtCheck\run	0	hang		hang	no outcome line within 20 s
+block_defaults	BlockDefaults\run	0	same	0	value same	0
+dot_own_thread	DotOwnThread\run	0	note		note	a call of what is not one method of the program is not interpreted yet: Thread.ref_lmx\current
+post_values	PostValues\turn	0	note		note	a place of this TYPE is not interpreted yet: @KernelLmx
+post_address_refused	PostAddress\turn	refused:11 an address of this Thread is nothing in another in PostAddress\turn	note		note	a place of this TYPE is not interpreted yet: @KernelLmx
+shared_ref_1	SharedRef1\run	0	same	0	value same	0
+shared_ref_2	SharedRef2\run	0	same	0	value same	0
+shared_ref_3	SharedRef3\run	0	same	0	value same	0
+array_literal_call_and	ArrayLiteralCallAnd\run	refused:15 an Array actual that is no named Array in ArrayLiteralCallAnd\run	same	0	different	value 0, expected refused:15 an Array actual that is no named Array in ArrayLiteralCallAnd\run
+array_literal_call_loop	ArrayLiteralCallLoop\run	refused:15 an Array actual that is no named Array in ArrayLiteralCallLoop\run	note		note	a value that is no number is not interpreted yet
+type_of_array	TypeOfArray\run	0	same	0	value same	0
+l1_emit_decl	L1EmitDeclCheck\run	0	same	0	value same	0
+platform_names	PlatformNames\run	0	same	0	value same	0
+book_e067	E067\run	0	note		note	a path that names no one value is not interpreted yet
+book_g023	G023\run	0	note		note	a path that names no one value is not interpreted yet
+root_int_block	RootIntBlock\run	0	note		note	a path that names no one value is not interpreted yet
+dot_import	DotImport\run	0	note		note	a call of what is not one method of the program is not interpreted yet
+root_int_write	RootIntWrite\run	0	note		note	a path that names no one value is not interpreted yet
+post_undelivered	PostUndelivered\turn	0	note		note	a place of this TYPE is not interpreted yet: @KernelLmx
+post_result	PostResult\turn	0	note		note	a place of this TYPE is not interpreted yet: @KernelLmx
+post_catch	PostCatch\turn	0	note		note	a place of this TYPE is not interpreted yet: @KernelLmx
+shared_ref_4	SharedRef4\run	0	same	0	value same	0
+l1_emit_header	L1EmitHeaderCheck\run	0	hang		hang	no outcome line within 20 s
+root_call	SignatureRootCall\run	0	note		note	a call of what is not one method of the program is not interpreted yet: sumPtr
+root_call_write	SignatureRootCall\run	refused:15	note		note	a path of one step to what the graph does not declare is not interpreted yet
+post_graphs	PostGraphs\turn	0	note		note	a place of this TYPE is not interpreted yet: @KernelLmx
+book_e085	E085\run	0	note		note	a call of what is not one method of the program is not interpreted yet: sumPtr (also: Platform.text_code\line)
+book_e087	E087\run	0	note		note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+decimal_signs	DecimalSigns\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+decimal_ops	NumbersDecimalOps\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+decimal_values	NumbersDecimalValues\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+decimal_compare	NumbersDecimalCompare\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+power_check	NumbersPowerCheck\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+l1_receivers	L1ReceiversCheck\run	0	hang		hang	no outcome line within 20 s
+operator_branches	NumbersOperatorBranches\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+root_dot_seven	-	7	not-run		not run	the root is not interpreted yet
+post_timeout	PostTimeout\turn	0	note		note	a place of this TYPE is not interpreted yet: @KernelLmx
+root_kernel_name	RootKernelName\run	0	note		note	a call of what is not one method of the program is not interpreted yet
+decimal_compare_signs	DecimalCompareSigns\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+group_return_not_written	GroupReturnNotWritten\run	refused:15 a call that can fail inside a larger expression) run in GroupReturnNotWritten\run	note		note	an assignment of this form is not interpreted yet
+nil_not_written	NilNotWritten\run	refused:15 a form is not written yet: name nil in operators\acceleration	note		note	more arguments than the method has inputs
+catalogue_calls_start	CatalogueCallsStart\run	0	same	0	value same	0
+rows_interpreted	RowsInterpreted\run	0	note		note	a name that no place of the method has is not interpreted yet
+kw_dot	KwDot\run	refused:11	same	0	different	value 0, expected refused:11
+l1_emit_fn	L1EmitFnCheck\run	0	same	0	value same	0
+kw_dot_compound	KwDotCompound\run	refused:11	same	0	different	value 0, expected refused:11
+kw_bare	KwBare\run	refused:15	note		note	a path whose Structure is not found is not interpreted yet
+kw_bare_compound	KwBareCompound\run	refused:15	note		note	a path whose Structure is not found is not interpreted yet
+at_group_input	AtGroupInput\run	0	note		note	a path that names no one value is not interpreted yet
+lmx_field	LmxField\run	0	same	0	value same	0
+post_catch_values	PostCatchValues\turn	0	note		note	a place of this TYPE is not interpreted yet: @KernelLmx
+model_input	ModelGo\turn	0	note		note	a place of this TYPE is not interpreted yet: @KernelLmx
+hex_reader	HexReaderCheck\run	0	note		note	a call of what is not one method of the program is not interpreted yet: c.memcpy (also: c.strlen, HexReaderCheck\library\differs, c.printf)
+decimal_beside_int	DecimalBesideInt\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+choose_kept_type	ChooseKeptType\run	0	note		note	a call of what is not one method of the program is not interpreted yet: choose
+literal_typed	LiteralTypedCheck\run	0	note		note	a value that is no number is not interpreted yet
+l1_platform	L1PlatformCheck\run	0	note		note	a call of what is not one method of the program is not interpreted yet: L1Platform\path_is_absolute\run (also: L1Platform\replace_file\run)
+sizeof_array	SizeofArray\run	0	same	0	value same	0
+piece_call	PieceCall\run	0	note		note	an operation of this sign is not interpreted yet
+dot_os_member	DotOsMember\run	7	different	7	value same	7
+book_example_103	E103\run	0	note		note	a call of what is not one method of the program is not interpreted yet
+type_array_element	TypeArrayElement\run	0	note		note	a call of what is not one method of the program is not interpreted yet
+type_array_formal	TypeArrayFormal\run	0	note		note	a call of what is not one method of the program is not interpreted yet
+type_body_reads	TypeBodyReads\run	0	same	0	value same	0
+type_formal_argument	TypeFormalArgument\run	0	same	0	value same	0
+type_formal_condition	TypeFormalCondition\run	0	same	0	value same	0
+type_formal_local	TypeFormalLocal\run	0	same	0	value same	0
+l1_unit	L1UnitCheck\run	0	note		note	a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made (also: c.strstr, c.strcmp)
+type_return_and_named	TypeReturnAndNamed\run	0	same	0	value same	0
+type_word_places	TypeWordPlaces\run	0	note		note	a call of what is not one method of the program is not interpreted yet
+post_actual_fails	PostActualFails\turn	0	note		note	a place of this TYPE is not interpreted yet: @KernelLmx
+post_interpreted	PostInterpreted\turn	0	note		note	a place of this TYPE is not interpreted yet: @KernelLmx
+linear_grouping	LinearGrouping\run	0	same	0	value same	0
+root_book_e072	E072\run	0	note		note	a path whose Structure is not found is not interpreted yet
+root_through	RootThrough\run	0	note		note	a path whose Structure is not found is not interpreted yet
+type_word_names	TypeWordNames\run	0	same	0	value same	0
+post_open_wait	PostOpenWait\turn	0	note		note	a place of this TYPE is not interpreted yet: @KernelLmx
+memory_returned	MemoryReturned\run	0	note		note	a call of what is not one method of the program is not interpreted yet: c.getrusage
+reader_check	ReaderCheck\run	0	hang		hang	no outcome line within 20 s
+local_decimal	LocalDecimal\run	0	same	0	value same	0
+type_word_input	WordInput\run	0	same	0	value same	0
+path_through_root	PathThroughRoot\run	0	note		note	a path whose Structure is not found is not interpreted yet
+linear_own	LinearOwn\run	0	same	0	value same	0
+root_through_own	RootThroughOwn\run	0	note		note	a path whose Structure is not found is not interpreted yet
+post_several	PostSeveral\turn	0	note		note	a place of this TYPE is not interpreted yet: @KernelLmx
+decimal_places	DecimalPlaces\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+decimal_place_refused	DecimalPlaceRefused\run	refused:11 a decimal is not taken by a place of the TYPE int in DecimalPlaceRefused\run	note		note	the library of this method is not among the components of the build (packages: numbers): Decimal
+decimal_case_array	DecimalCaseArray\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+post_nine	PostNine\turn	0	note		note	a place of this TYPE is not interpreted yet: @KernelLmx
+kernel_lines	KernelLinesCheck\run	0	hang		hang	no outcome line within 20 s
+post_made_inside	PostMadeInside\turn	0	note		note	a place of this TYPE is not interpreted yet: @KernelLmx
+type_of_primitive	TypeOfPrimitive\run	0	note		note	a read of a place that holds no value
+root_lines	-	57	not-run		not run	the root is not interpreted yet
+root_loops	-	53	not-run		not run	the root is not interpreted yet
+root_locals	-	56	not-run		not run	the root is not interpreted yet
+root_arrays	-	24	not-run		not run	the root is not interpreted yet
+root_return	-	0	not-run		not run	the root is not interpreted yet
+root_turns	-	35	not-run		not run	the root is not interpreted yet
+root_for	-	7	not-run		not run	the root is not interpreted yet
+root_until	-	7	not-run		not run	the root is not interpreted yet
+fold	FoldCheck\run	0	same	0	value same	0
+decimal_from_int	DecimalFromInt\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+decimal_from_double_refused	DecimalFromDoubleRefused\run	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE d in DecimalFromDoubleRefused\run	note		note	no row of the conversion table for these TYPEs: decimal
+decimal_written_refused	DecimalWrittenRefused\run	refused:11 34 significant digits at most in DecimalWrittenRefused\run	note		note	a value that is no number is not interpreted yet
+thread_names	ThreadNames\run	0	note		note	a place of this TYPE is not interpreted yet: @Thread
+post_main	PostMain\turn	0	note		ended	flow 8 (unnamed)
+post_main_fails	PostMainFails\turn	0	note		ended	flow 8 (unnamed)
+decimal_int_sign	DecimalIntSign\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+power_signs	PowerSigns\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+bare_call	BareCall\run	refused:11 the name is not declared Platform in BareCall\run	same	0	different	value 0, expected refused:11 the name is not declared Platform in BareCall\run
+bare_path	BarePath\run	refused:11 the name is not declared Exchange in BarePath\run	same	0	different	value 0, expected refused:11 the name is not declared Exchange in BarePath\run
+l1_two_routes	L1TwoRoutes\run	0	same	0	value same	0
+bare_type	BareType\run	refused:11 the TYPE of the place names nothing Exchange in BareType\run	same	0	different	value 0, expected refused:11 the TYPE of the place names nothing Exchange in BareType\run
+layout_import	LayoutImport\run	0	same	0	value same	0
+root_until_forms	RootUntil\run	0	note		note	a call of what is not one method of the program is not interpreted yet
+root_for_forms	RootFor\run	0	note		note	a call of what is not one method of the program is not interpreted yet
+root_until_none	RootNone\run	refused:11 until closes no block in RootNone\run	note		note	a statement of this form is not interpreted yet
+root_until_call	RootCall\run	refused:11	note		note	a statement of this form is not interpreted yet
+bare_thread_path	BareThreadPath\run	refused:15	note		note	a path whose Structure is not found is not interpreted yet
+power_fold	PowerFold\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+power_fold_constants	PowerFoldConstants\run	0	same	0	value same	0
+power_real	PowerReal\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+definition_collision_check	DefinitionCollisionCheck\run	0	note		note	a call of what is not one method of the program is not interpreted yet: PrinterCheck\arena_text\made
+root_until_fence	RootFence\run	0	note		note	a statement of this form is not interpreted yet
+root_until_method	RootLoop\run	0	note		note	a statement of this form is not interpreted yet
+door_turns	DoorTurns\turn	0	note		ended	flow 8 (unnamed)
+double_pow	Cell\run	refused:11 the library of this method is not among the components of the build (packages: numbers) in Cell\calc	note		note	an operation with no value
+control_calls_c04	ControlCalls\run	0	note		note	a statement of this form is not interpreted yet
+control_calls_c20	ControlCalls\run	0	note		note	a statement of this form is not interpreted yet
+control_calls_c21	ControlCalls\run	0	note		note	a statement of this form is not interpreted yet
+decimal_bare_operands	DecimalBareOperands\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+power_exponent_refused	PowerExponentRefused\run	refused:15 a power with an exponent that is no int in PowerExponentRefused\run	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+catalogue_text	CatalogueText\run	0	same	0	value same	0
+graph_tool_types	GraphToolTypes\check	0	note		note	a call of what is not one method of the program is not interpreted yet: c.fflush
+post_bare_number	PostBareNumber\turn	0	note		ended	flow 8 (unnamed)
+post_ends_native	PostEndsNative\turn	0	note		ended	flow 8 (unnamed)
+post_ends_turn	PostEndsTurn\turn	0	note		ended	flow 8 (unnamed)
+pointer_field_initial	PointerFieldInitial\run	0	same	0	value same	0
+type_from_actual	TypeFromActual\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+array_pointer	ArrayPointer\run	0	note		note	a value that is no Array where an Array is wanted is not interpreted yet
+array_pointer_refused	ArrayPointerRefused\run	refused:11 an Array place takes an Array value, not a pointer to one in ArrayPointerRefused\run	same	0	different	value 0, expected refused:11 an Array place takes an Array value, not a pointer to one in ArrayPointerRefused\run
+collect_waits	CollectWaits\run	0	same	0	value same	0
+array_links_copy	ArrayLinksCopy\run	0	note		note	a name that no place of the method has is not interpreted yet
+iterate_book	IterBookHeader\run	0	note		note	an expression of this form is not interpreted yet
+walk_check	WalkCheck\run	0	hang		hang	no outcome line within 20 s
+iterate_twice	IterTwiceHeader\run	0	note		note	an expression of this form is not interpreted yet
+decimal_text	DecimalText\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+decimal_field	DecimalField\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+decimal_print	DecimalPrintCheck\run	0	same	0	value same	0
+interpreter_decimal	-	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+interpreter_decimal_refused	-	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+interpreter_decimal_no_package	-	0	not-run		not run	the root is not interpreted yet
+type_given_back	TypeGivenBack\run	0	note		note	a method whose group describes no integer result is not interpreted yet
+made_reach	MadeReach\run	0	note		note	a place of this TYPE is not interpreted yet: @KernelLmx
+array_pointer_null	ArrayPointerNull\run	16	note		note	a pointer place takes a pointer of its TYPE or 0
+extents	ExtentsCheck\run	0	same	0	value same	0
+sizeof_pointed	SizeofPointed\run	8	note		note	a value that is no Array where an Array is wanted is not interpreted yet
+decimal_fold_quantum	FoldQuantum\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+decimal_field_minus	DecimalField\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+root_block_length	RootBlockLength\run	refused:15	note		note	a path that names no one value is not interpreted yet
+interpreter_inputs	InterpreterInputs\run	0	different	1	different	value 1, expected 0
+iterate_named	IterBookNamed\run	0	note		note	an expression of this form is not interpreted yet
+post_native_made	PostNativeMade\turn	0	note		ended	flow 8 (unnamed)
+type_of_value	TypeOfValue\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+interpreter_pointers	InterpreterPointers\run	0	different	8	different	value 8, expected 0
+root_list_call	RootList\run	0	note		note	a value that is no number is not interpreted yet
+p0_right_tail	P0RightTailCheck\run	0	same	0	value same	0
+skip_read	SkipRead\run	abort	note		note	a call of what is not one method of the program is not interpreted yet
+root_place_formal	RootPlaceFormal\run	refused:11	note		note	a value that is no integer is not interpreted yet
+root_place_local	RootPlaceLocal\run	refused:11 a Structure declares no variables of its own TYPE in RootPlaceLocal\run	note		note	a place of this TYPE is not interpreted yet: Holder
+sqlite_purchases	-	0	not-run		not run	the preparer refused: a package names sqlite3 and LMX_LIBRARIES, the folder of the C libraries, is not set
+sqlite_examples	-	0	not-run		not run	the preparer refused: a package names sqlite3 and LMX_LIBRARIES, the folder of the C libraries, is not set
+sqlite_two_threads	-	0	not-run		not run	the preparer refused: a package names sqlite3 and LMX_LIBRARIES, the folder of the C libraries, is not set
+decimal_local	NumbersDecimalLocal\check\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+decimal_input	NumbersDecimalInput\check\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+decimal_result	NumbersDecimalResult\check\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+decimal_add	NumbersDecimalAdd\check\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+decimal_type_array	DecimalTypeArray\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+types_arenas	TypesArenas\run	0	same	0	value same	0
+decimal_type_keep	DecimalTypeKeep\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+named_lookup	NamedLookupCheck\run	0	same	0	value same	0
+interpreter_records	InterpreterRecords\run	0	note		note	a call of what is not one method of the program is not interpreted yet: c.snprintf
+interpreter_signatures	InterpreterSignatures\run	0	same	0	value same	0
+root_field_index	PArrField\run	0	note		note	a call of what is not one method of the program is not interpreted yet: Platform.text_code\line
+root_field_copy	RootFieldCopy\run	0	note		note	a path that names no one value is not interpreted yet
+type_written	TypeWritten\run	0	note		note	a name that no place of the method has is not interpreted yet
+sqlite_methods	SqliteMethods\run	0	not-run		not run	the preparer refused: a package names sqlite3 and LMX_LIBRARIES, the folder of the C libraries, is not set
+bigint_print	BigintPrintCheck\run	0	same	0	value same	0
+bigint_method_local	BigintMethodLocal\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+test_uncalled	CheckStored\run	0	same	0	value same	0
+bigint_into_int	BigintIntoInt\run	refused:11	same	0	different	value 0, expected refused:11
+bigint_into_pointer	BigintIntoPointer\run	refused:15	note		note	a value that is no Array where an Array is wanted is not interpreted yet
+type_block_of_structure	TypeBlockOfStructure\run	0	note		note	more arguments than the method has inputs
+root_cast_forms	RootCast\run	0	same	0	value same	0
+atoms_in_graph	Atoms\run	0	hang		hang	no outcome line within 20 s
+interpreter_bare	InterpreterBare\run	0	different	3	different	value 3, expected 0
+interpreter_sizes	InterpreterSizes\run	0	same	0	value same	0
+interpreter_reach	InterpreterReach\run	0	note		note	a call of what is not one method of the program is not interpreted yet: c.snprintf
+interpreter_zero	InterpreterZero\run	0	note		note	a call of what is not one method of the program is not interpreted yet: c.snprintf
+sqlite_backup_busy	-	0	not-run		not run	the preparer refused: a package names sqlite3 and LMX_LIBRARIES, the folder of the C libraries, is not set
+test_expression	CheckExpression\run	refused:15 a form is not written yet: test in CheckExpression\run	different	3	different	value 3, expected refused:15 a form is not written yet: test in CheckExpression\run
+each_forms	EachForms\run	0	same	0	value same	0
+each_by_value	EachByValue\run	refused:15 `each` over an Array of Structures held by value in EachByValue\run	note		note	a place of this TYPE is not interpreted yet: Ge
+root_each	-	7	not-run		not run	the root is not interpreted yet
+root_unresolved_dot	Try\run	refused:11 the name is not declared sys.noSuchTable in Try\run	note		note	a name that no place of the method has is not interpreted yet
+root_unresolved_dot_known	Try\run	refused:11 the name is not declared sys.operators in Try\run	note		note	a name that no place of the method has is not interpreted yet
+turn_lent_ground	TurnLentGroundCheck\run	0	note		note	a place of this TYPE is not interpreted yet
+interpreter_steps	InterpreterSteps\run	0	note		note	a call of what is not one method of the program is not interpreted yet: c.snprintf
+array_computed	ArrayComputed\run	0	note		note	a failure that no caller handles left the method that was started
+level_wide	LevelWide\run	0	note		note	a call of what is not one method of the program is not interpreted yet
+interpreter_index	InterpreterIndex\run	0	note		note	a call of what is not one method of the program is not interpreted yet: sys.alignof
+test_unreadable	CheckUnreadable\run	refused:15 a form is not written yet: test in CheckUnreadable\run	different	3	different	value 3, expected refused:15 a form is not written yet: test in CheckUnreadable\run
+interpreter_heads	InterpreterHeads\run	0	same	0	value same	0
+interpreter_sizeof	InterpreterSizeof\run	0	same	0	value same	0
+array_two_axes_index	ArrayTwoAxesIndex\run	0	note		note	a failure that no caller handles left the method that was started
+interpreter_through	InterpreterThrough\run	0	note		note	a call of what is not one method of the program is not interpreted yet: c.snprintf
+interpreter_kept	InterpreterKept\run	0	note		note	a call of what is not one method of the program is not interpreted yet: c.snprintf
+os_native_rows	OsNativeRows\run	0	same	0	value same	0
+root_e099	E099\run	refused:15	note		note	an assignment of this form is not interpreted yet
+root_group_count	GroupReturnB\run	refused:11	note		note	an assignment of this form is not interpreted yet
+root_group_next	GroupReturnE\run	refused:15	note		note	a group of several expressions has no one value
+root_group_swap	GroupReturnC\run	0	note		note	an assignment of this form is not interpreted yet
+test_data_group	CheckData\run	0	same	0	value same	0
+root_group_three	GroupReturnA\run	0	note		note	an assignment of this form is not interpreted yet
+root_group_twice	GroupReturnD\run	refused:15	note		note	a group of several expressions has no one value
+interpreter_owner	InterpreterOwner\run	0	note		note	a call of what is not one method of the program is not interpreted yet: c.printf
+root_book_p_e099	P_E099_NOTHROWS\run	0	note		note	a value that is no Array where an Array is wanted is not interpreted yet
+refused_named_group	RefusedNamedGroup\run	refused:11 the call names an input the method does not have in RefusedNamedGroup\run	note		note	an operation of this sign is not interpreted yet
+interpreter_parent	InterpreterParent\run	0	note		note	a call of what is not one method of the program is not interpreted yet: c.snprintf
+interpreter_stopped	InterpreterStopped\run	0	note		ended	flow 8 (unnamed)
+refused_named_line	RefusedNamedLine\run	refused:11 the call names an input the method does not have in RefusedNamedLine\run	note		note	an operation of this sign is not interpreted yet
+bigint_signs	BigintSigns\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+bigint_add_sub	BigintAddSub\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+refused_two_values	RefusedTwo\run	refused:11 a single declaration has one value in RefusedTwo\run	note		note	a declaration of this form is not interpreted yet
+bigint_mul	BigintMul\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+bigint_divide	BigintDivide\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+bigint_compare	BigintCompare\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+bigint_unary_place	BigintUnaryPlace\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+bigint_int_beside	BigintIntBeside\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+bigint_methods	BigintMethods\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+bigint_power	BigintPower\run	0	not-run		not run	the preparer refused: a package names decnumber and LMX_LIBRARIES, the folder of the C libraries, is not set
+sodium_vectors	SodiumVectors\run	0	not-run		not run	the preparer refused: a package names libsodium/src/libsodium/include and LMX_LIBRARIES, the folder of the C libraries, is not set
+array_three_axes	ArrayThreeAxes\run	0	same	0	value same	0
+c_rows_forms	CRowsForms\run	0	note		note	a call of what is not one method of the program is not interpreted yet: c.printf (also: c.fprintf, c.snprintf, c.fflush, c.strtol, c.strcmp, c.strstr)
+refused_return_values	RefusedReturn\run	refused:11 return: takes one value in RefusedReturn\run	note		note	a return: of this form is not interpreted yet
+iterate_square	IterateSquare\run	0	note		note	an expression of this form is not interpreted yet
+refused_iterate_line	RefusedIterateLine\run	refused:11 the call names an input the method does not have total in numbers\demo	note		note	an expression of this form is not interpreted yet
+refused_iterate_seven	RefusedIterateSeven\run	refused:11 the call names an input the method does not have total in numbers\demo	note		note	an expression of this form is not interpreted yet
+owner_lent	OwnerLent\run	0	note		note	a read of a place that holds no value
+owner_given	OwnerGiven\run	0	note		note	a read of a place that holds no value
+refused_call_scalar	RefusedCall\run	refused:11 the name is no method and no place that holds one in RefusedCall\counted\take	note		note	a call of what is not one method of the program is not interpreted yet: n
+refused_index_scalar	RefusedIndex\run	refused:11 the item indexed is a scalar in RefusedIndex\run	note		note	a path that names no one value is not interpreted yet
+p0_square_terminal	P0SquareTerminalCheck\run	0	same	0	value same	0
+refused_type_names_nothing	RefusedType\run	refused:11 the TYPE of the place names nothing in RefusedType\run	note		note	a place of this TYPE is not interpreted yet: Foo
+named_through	NamedThrough\run	0	same	0	value same	0
+deep_pointer	DeepPointer\run	0	same	0	value same	0
+refused_no_right	RefusedRight\run	refused:11 the operation has no right operand in RefusedRight\run	note		note	a value that is no number is not interpreted yet
+refused_no_left	RefusedLeft\run	refused:11 the operation has no left operand in RefusedLeft\run	note		note	a value that is no number is not interpreted yet
+stored_no_operand	StoredMissing\run	0	same	0	value same	0
+absent_places	AbsentPlacesCheck\run	0	same	0	value same	0
+absent_store	AbsentStore\run	refused:11 the place has no value to be written in AbsentStore\run	note		note	a write into a place of this TYPE is not interpreted yet
+absent_step	AbsentStep\run	refused:11 the place has no value to be written in AbsentStep\run	note		note	a read of a place that holds no value
+c_words	CWords\run	0	same	0	value same	0
+builder_pair	BuilderPairCheck\run	0	note		note	a value that is no number is not interpreted yet
+shape_input	ShapeInput\run	0	same	0	value same	0
+refused_no_left_statement	RefusedStatement\run	refused:11 the operation has no left operand in RefusedStatement\run	note		note	a write to what is no place of an activation is not interpreted yet
+pair	Pair\run	0	hang		hang	no outcome line within 20 s
+pointer_model	PointerModel\run	0	same	0	value same	0
+disabled_places	DisabledPlaces\run	0	same	0	value same	0
+occurrences	Occurrences\run	0	same	0	value same	0
+doc_examples	DocExamplesCheck\run	0	different	2	different	value 2, expected 0
+counted_calls	CountedCalls\run	0	note		note	a path that names no one value is not interpreted yet
+struct_occurrence	StructOccurrence\run	0	same	0	value same	0
+numbers_pairs	NumbersPairsCheck\run	0	same	0	value same	0
+parser_stream	ParserStreamCheck\run	0	hang		hang	no outcome line within 20 s
+pointer_return	PointerReturn\run	0	same	0	value same	0
+folded_field	FoldedField\run	0	same	0	value same	0
+refused_eq	RefusedEq\run	refused:9	not-run		not run	the tool's read refuses the sources: code 9
+view_slots	ViewSlots\run	0	note		note	a value that is no Array where an Array is wanted is not interpreted yet
+routed_actuals	RoutedActuals\run	0	same	0	value same	0
+executor_close_deferred	ExecutorCheck\watchdog\run	0	note		note	a place of this TYPE is not interpreted yet: @
+fold_random_gen	FoldRandomGen\run	0	hang		hang	no outcome line within 20 s
+fold_random	FoldRandomCheck\run	0	note		note	a sizeof of a division or a remainder by what is not a written number other than zero is not interpreted yet
+float_midpoint	FloatMidpointCheck\all\run	0	note		note	a call of what is not one method of the program is not interpreted yet: c.strtof (also: c.memcmp)
+conditional	Conditional\run	0	note		note	a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet

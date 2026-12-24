@@ -1,0 +1,30 @@
+#!/bin/sh
+# Builds the http check application: build.sh TOOL OUT, TOOL an LMX tool of this machine, OUT a new folder. The C compiler is $CC (tcc where it is not named),
+# ATOMIC the atomic library where the target needs one; TARGET=win takes the Windows rows from another machine, with a win32 compiler in CC. The product is OUT/product/lmx.
+set -u
+[ $# = 2 ] || { echo "build.sh TOOL OUT" >&2; exit 2; }
+TOOL=$(cd "$(dirname "$1")" && pwd)/$(basename "$1") || exit 2
+[ ! -e "$2" ] || { echo "the folder is there already: $2" >&2; exit 2; }
+mkdir -p "$2/src/modules" "$2/product" || exit 2
+OUT=$(cd "$2" && pwd)
+ROOT=$(cd "$(dirname "$0")/../../../../.." && pwd)
+APP=$ROOT/docs/com.mtk.map/http/app
+cp "$APP/http.lm2" "$APP/check/site.lm2" "$OUT/src/modules/" || exit 2
+(cd "$OUT" && "$TOOL" "$APP/check/recipe.lm2" "$OUT/src" "$APP/check/program.lm2" "$OUT/product") > "$OUT/tool.out" 2>&1 || { tail -n 5 "$OUT/tool.out"; exit 3; }
+[ "${TARGET:-}" != win ] || uname() { printf 'MINGW\n'; }
+. "$ROOT/tools/lmx_dev/target_row.sh"
+. "$ROOT/tools/lmx_dev/packages.sh"
+LMX_LIBRARIES=$ROOT/third_party/lmx_c99_compact/vendor
+export LMX_LIBRARIES
+# the flags are the product's where it wrote them, else those the tool was built with, as the acceptance takes them
+FLAGS=$OUT/product/lmx.build
+[ -f "$FLAGS" ] || FLAGS=$(dirname "$TOOL")/lmx.build
+[ -f "$FLAGS" ] || { echo "no lmx.build beside the tool: $FLAGS" >&2; exit 2; }
+lmx_target "$FLAGS" "${ATOMIC:-}"
+: > "$OUT/rows"
+packages_write "$APP" http "$OUT/rows" || exit 2
+packages_apply "$OUT/rows"
+EXE=
+case $(uname -s) in MINGW*|MSYS*|CYGWIN*) EXE=.exe ;; esac
+${CC:-tcc} $CFLAGS -o "$OUT/product/lmx$EXE" "$OUT/product/lmx.c" $LMX_CSOURCES $LIBS || exit 4
+echo "built: $OUT/product/lmx$EXE"

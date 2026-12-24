@@ -1,0 +1,7 @@
+# The flags of the http package, read by tools/lmx_dev/packages.sh: the headers of the two libraries everywhere; on Windows also what its compiler lacks,
+# beside the libraries and not in them: the folder win/ with a strings.h, llhttp's __builtin_unreachable made nothing, and the sockets of ws2_32.
+default.include=llhttp/include
+default.include=dyad/src
+win.include=./win
+win.defines=-D__builtin_unreachable()=((void)0)
+win.libraries=ws2_32

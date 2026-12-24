@@ -72,3 +72,5 @@ python3 -B docs/com.mtk.map/validation/temporary/http_app.py "$P/out/lmx"
 ```
 
 24 декабря 2026 года на Linux x86-64 прошли проверки шести HTTP-методов, заголовков, экранированного пути, границы сегмента, параметров UTF-8 и POST-форм, двоичного тела с нулями, отказов 400, 404, 405, 413 и 415, двух одновременных клиентов, защиты от двойного ответа и завершения цикла.
+
+Та же проверка собирается TinyCC на Linux, Mac и Windows: `sh docs/com.mtk.map/http/app/check/build.sh TOOL OUT` строит приложение `OUT/product/lmx` (компилятор в `CC`), `sh docs/com.mtk.map/http/app/check/exchange.sh OUT/product/lmx` посылает три запроса по loopback и просит сервер завершиться. Что нужно пакету сверх ядра, названо в [http.sources](http.sources) и [http.defines](http.defines); чего нет у компилятора Windows, лежит в [win/](win/strings.h).

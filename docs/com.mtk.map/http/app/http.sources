@@ -1,0 +1,6 @@
+# The C of the http package: llhttp frames the requests, dyad runs the loop of the sockets; from the folder of the libraries (third_party/lmx_c99_compact/vendor),
+# byte for byte as they came.
+llhttp/src/api.c
+llhttp/src/http.c
+llhttp/src/llhttp.c
+dyad/src/dyad.c

@@ -214,6 +214,14 @@ by ONE method for both, walk.lm2 `arena_holder_parts_wanted_to_int read`. All si
 OWN: the last takes the one that was made for the post, each before it a TWIN (`post_ask_twin sent`), with the prepared calls of `answer:`, `undelivered:` and `unanswered:` copied on arenas of their own, the same `catch:` container and the same limit. The actuals of the answers are computed once for the post. Everything is formed before the first
 ask leaves: in the translated post the calls that can fail are taken out before it, in the interpreted one the asks stand in a list (PostParts `formed`) until all are there.
 
+## `sys.thread(@S)` for a Structure with CODE of its own (24 December): post_main, post_main_fails
+
+The sense is fable_pc's (THREAD-OF-A-PROGRAM, «What a turn of a made Thread runs»): the R0 of a made Thread is the copy of S, and the CODE of S is its main algorithm. THE FIRST TURN runs it from its first line; after `sys.endturn()` it is due again, and a letter that lies in the box has its turn first (KernelArena `main_due` 1, 2, 0); when it returns it is over, and the Thread
+lives for its letters. A failure that nobody catches stops the Thread. A method inside S is no entry. Its own declarations are locals, anew at each turn, as in the root of a program (root_turns): what must live stands in a Structure.
+WHICH CELLS ARE CODE is one rule for the root and for S: Walk `state_holder_name_body_to_int declares` (dev/k3-work/texts/root). `@S` for a Structure with CODE is taken in `sys.thread(@S)` alone (`arena_holder_to_int addressed`).
+RUN BY THE INTERPRETER, as every method of a made Thread today; a native mode of a Thread is not written (15.5.1: the mode is chosen at endturn).
+Not yet: an Array declared in the CODE itself («a place of this TYPE is not interpreted yet»); a post to a method that stands in S and in no group of it.
+
 ## The order
 
 1. ~~The forms refused by their own names~~ Done already: 15, «call_method post», «call_method send», «call_method receive». The wrong words that haiku and coder saw came of the NAME `Service`, which is a Structure of the kernel at the same root (opus has it).

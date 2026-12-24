@@ -1,0 +1,11 @@
+# `for:` in the code of a root is not written yet, as in a method: refused, and not left out without a word (as it was from 19 to 24 December)
+Box:
+    a :int 1
+Give:
+    x :int
+    return: int
+    of:
+        return: x
+for: i :int 0; i < 6; i++
+    Box\a := Box\a + 1
+Give\of(Box\a)

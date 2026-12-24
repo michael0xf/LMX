@@ -4,3 +4,14 @@ memory_returned	memory_returned.lm2	MemoryReturned\run	0	what a call by a letter
 post_several	post_several.lm2	PostSeveral\turn	0	several asks in one post, every value to every answer; by the translator and by the interpreter
 post_nine	post_nine.lm2	PostNine\turn	0	15.11.4: three requests, three destinations: three executions, nine deliveries
 post_made_inside	post_made_inside.lm2	PostMadeInside\turn	0	sys.thread in the interpreter: a made Thread makes two of its own and asks them
+post_main	post_main.lm2	PostMain\turn	0	a Thread whose Structure has CODE: its main algorithm, again after sys.endturn(), letters between
+post_main_fails	post_main_fails.lm2	PostMainFails\turn	0	the main algorithm of a Thread fails: the Thread stops, the program goes on
+root_lines	../programs/root_lines.lm2	-	57	the first assignment, if/else, while, += of a root
+root_loops	../programs/root_loops.lm2	-	53	while with break, ++, a block with no name, in a root
+root_locals	../programs/root_locals.lm2	-	56	the locals of a root, ++, +=, a pointer given its address later, a write through it
+root_arrays	../programs/root_arrays.lm2	-	24	an Array declared in a root, read and written
+root_return	../programs/root_return.lm2	-	0	a bare return ends the program
+root_turns	../programs/root_turns.lm2	-	35	sys.endturn() in a root: again from its first line, three turns
+root_for	../programs/root_for.lm2	-	refused:15	for: in a root, not written yet
+root_each	../programs/root_each.lm2	-	refused:15	each: in a root, not written yet
+root_until	../programs/root_until.lm2	-	refused:15	until: in a root, not written yet

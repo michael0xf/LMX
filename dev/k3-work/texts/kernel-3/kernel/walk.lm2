@@ -3141,9 +3141,13 @@ immutable:
                                 if: member_kind = Printer\field\record || member_kind = Printer\field\declaration
                                     declares_fields := 1
                                 field_at := field_at + 1U
-                            declared_here :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state state\method label)
-                            if: declares_fields != 0 && state\named = 1 && declared_here = holder
-                                return: 0
+                            if: state\r0 != 0 && state\method = state\code_root
+                                if: Walk\state_holder_name_body_to_int\declares(state state\method label holder) != 0
+                                    return: 0
+                            else:
+                                declared_here :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state state\method label)
+                                if: declares_fields != 0 && state\named = 1 && declared_here = holder
+                                    return: 0
                     # a statement under `@` alone holds the block or the write it heads (`@: callback := v`, `@int: a b`)
                     if: actual = 0 && Walk\lmx_text_to_int\among(label "@") != 0 && length(holder) = 1U
                         return: Walk\state_unset_to_int\cell(state cells count 0)
@@ -3318,6 +3322,20 @@ immutable:
                     return: described
                 return: 0
         ---
+        arena_holder_to_int:
+            arena :@KernelArena
+            holder :@KernelLmx
+            return: int
+            # how the address of a Structure is asked by the block `@`: 2 as the one operand of `sys.thread`, 1 anywhere else
+            addressed:
+                above :@KernelLmx 0
+                if: holder\parent != 0
+                    above := Names\arena_address\lookup(arena (cast: (@) holder\parent))
+                if: above != 0
+                    if: Printer\arena_name\composite(arena above) = 0 && Printer\arena_name_word\equals(arena above "sys.thread") != 0
+                        return: 2
+                return: 1
+        ---
         state_data_to_ref_lmx:
             state :@WalkState
             slot :@@
@@ -3368,7 +3386,12 @@ immutable:
                 state\wanted := name
                 state\named := 0
                 found :@KernelLmx Walk\state_name_to_ref_lmx\structure(state name)
-                if: found = 0 || state\named != 1 || found\parent = 0 || Walk\state_group_to_int\declares_result(state found) != 0
+                if: found = 0 || state\named != 1 || found\parent = 0
+                    return: 0
+                # the Structure of a Thread is what it is: its CODE is the main algorithm of the Thread, and nobody calls it here
+                if: addressed = 2
+                    return: found
+                if: Walk\state_group_to_int\declares_result(state found) != 0
                     return: 0
                 if: addressed = 0 || steps != 0U
                     if: Walk\state_holder_to_int\holds_code(state found) != 0
@@ -5956,6 +5979,8 @@ immutable:
                     if: name != 0 && Walk\lmx_text_to_int\among(name "break continue return") != 0
                         LowerOut\text_count_to_int\spaces(text indent)
                         LowerOut\text_lmx_to_int\add(text name)
+                        if: state\r0 != 0 && state\method = state\code_root && Walk\lmx_text_to_int\among(name "return") != 0
+                            LowerOut\text_word_to_int\add(text ": 0")
                         if: LowerOut\text_char_to_int\put(text '\n') != 0
                             return: 2
                         return: 0
@@ -5963,7 +5988,7 @@ immutable:
                     return: Walk\state_form_to_int\note(state "statement_word")
                 if: field = Printer\field\record
                     # a text of the root that is held as an Array of characters (the comments of a file) is no statement of the code of the root
-                    if: state\r0 != 0 && state\list = state\method && state\method = state\code_root && WalkText\arena_slot_array_to_int\array(arena slot) != 0
+                    if: state\r0 != 0 && state\list = state\method && state\method = state\code_root && name = 0 && WalkText\arena_slot_array_to_int\array(arena slot) != 0
                         return: 0
                     if: WalkText\arena_slot_array_to_int\array(arena slot) != 0
                         return: Walk\state_slot_indent_text_to_int\array_local(state slot indent text)
@@ -6100,18 +6125,7 @@ immutable:
                     # the file has, and it writes nothing here. «Repeated declarations are allowed» (:2118): a name declared twice is refused where it is selected without its occurrence (aliased), not here
                     if: Printer\arena_name_word\equals(arena name "::") != 0 && length(body) = 2U
                         return: 0
-                    declared_cell :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state state\method name)
-                    # a path (`Probe\run()`) is a call, never a declaration: in a root of a few statements the look by the name `\` finds the statement itself
-                    # a name with a dot between two words is a path (`K.member`), a call and never a declaration: the level's look by that name finds the line itself, which was
-                    # then left out without a word; a path that nothing names is refused where it is called
-                    dotted_line :int 0
-                    name_chars :@char (cast: (@char) name\storage)
-                    at_dot :size_t 1U
-                    while: dotted_line = 0 && at_dot + 1U < length(name)
-                        if: name_chars[at_dot] = '.' && Text\value\is_word_byte(name_chars[at_dot - 1U]) != 0 && Scan\character\is_word_start_byte(name_chars[at_dot + 1U]) != 0
-                            dotted_line := 1
-                        at_dot := at_dot + 1U
-                    if: state\named = 1 && declared_cell = body && Printer\arena_name_word\equals(arena name "\\") = 0 && dotted_line = 0
+                    if: Walk\state_holder_name_body_to_int\declares(state state\method name body) != 0
                         return: 0
                 if: said = Builder\cells\word_return
                     if: length(body) > 1U
@@ -9367,7 +9381,7 @@ immutable:
                 if: kind != Operations\kinds\arithmetic && kind != Operations\kinds\bitwise && kind != Operations\kinds\logical && kind != Operations\kinds\address && kind != Operations\kinds\increment
                     return: Walk\state_form_to_int\note(state "sign")
                 if: kind = Operations\kinds\address && length(holder) = 1U
-                    model :@KernelLmx Walk\state_data_to_ref_lmx\node(state (cast: (@@) holder\storage) 1)
+                    model :@KernelLmx Walk\state_data_to_ref_lmx\node(state (cast: (@@) holder\storage) Walk\arena_holder_to_int\addressed(arena holder))
                     if: model != 0
                         out\sort := Operations\sorts\value
                         out\type := Types\arena_item\pointer(arena Walk\state_owner_to_ref_lmx\described(state model))
@@ -9638,6 +9652,47 @@ immutable:
                     at := at + 1U
                 return: 0
         ---
+        arena_name_to_int:
+            arena :@KernelArena
+            name :@KernelLmx
+            return: int
+            # whether the name that a block bears heads a statement and is no name of a Structure: a word of the language (`if:`, `post:`), or a sign (`:=`, `+=`, and the one of a path, `Probe\run()`), alone or beside the word that stands for its operand (`var++`, `var@`)
+            heads_statement:
+                if: name = 0 || Printer\arena_name\composite(arena name) != 0
+                    return: 0
+                if: length(name) = 0U
+                    return: 0
+                letters :@char (cast: (@char) name\storage)
+                if: Scan\character\is_word_start_byte(letters[0]) = 0
+                    return: 1
+                at :size_t 1U
+                while: at < length(name)
+                    if: letters[at] != '.' && Text\value\is_word_byte(letters[at]) = 0
+                        return: 1
+                    at := at + 1U
+                return: Walk\lmx_text_to_int\among(name "if else while break continue until for each return throws throw catch post cast sizeof")
+        ---
+        state_holder_name_body_to_int:
+            state :@WalkState
+            holder :@KernelLmx
+            name :@KernelLmx
+            body :@KernelLmx
+            return: int
+            # whether the block `Name:` among the statements of a root declares a Structure, and so is no statement: the only one of its name at this level. A name with a dot between two words (`K.member`) is a path: that nothing names is
+            # refused where it is called
+            declares:
+                arena :@KernelArena state\arena
+                if: name = 0 || body = 0 || Printer\arena_name\composite(arena name) != 0 || Walk\arena_name_to_int\heads_statement(arena name) != 0
+                    return: 0
+                letters :@char (cast: (@char) name\storage)
+                at :size_t 1U
+                while: at + 1U < length(name)
+                    if: letters[at] = '.' && Text\value\is_word_byte(letters[at - 1U]) != 0 && Scan\character\is_word_start_byte(letters[at + 1U]) != 0
+                        return: 0
+                    at := at + 1U
+                found :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state holder name)
+                return: (cast: (int) (state\named = 1 && found = body))
+        ---
         state_holder_name_to_ref_lmx:
             state :@WalkState
             holder :@KernelLmx
@@ -9649,6 +9704,9 @@ immutable:
                 arena :@KernelArena state\arena
                 state\named := 0
                 state\twice := 0
+                # a statement of the root is not found by the word or the sign that heads it
+                if: state\r0 != 0 && holder = state\code_root && Walk\arena_name_to_int\heads_statement(arena name) != 0
+                    return: 0
                 first :@KernelLmx 0
                 imports :int 0
                 index :@ScopeIndex Walk\state_container_to_ref_index\get(state holder 1)
@@ -12537,7 +12595,7 @@ immutable:
                                 if: LowerOut\text_char_to_int\put(text ']') != 0
                                     return: 2
                                 return: 0
-                    model :@KernelLmx Walk\state_data_to_ref_lmx\node(state (cast: (@@) holder\storage) 1)
+                    model :@KernelLmx Walk\state_data_to_ref_lmx\node(state (cast: (@@) holder\storage) Walk\arena_holder_to_int\addressed(arena holder))
                     if: model != 0
                         kept_callee_of :@KernelLmx state\bind_callee
                         kept_name :@KernelLmx state\want_name

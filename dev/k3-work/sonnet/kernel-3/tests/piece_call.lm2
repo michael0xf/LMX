@@ -1,0 +1,106 @@
+include: "<stddef.h>"
+
+# A PIECE HANDED TO A CALL (iterate, slice 1): the actual of an input `@:` that the method calls is code, run where the method calls it, on the live places of
+# the caller: one statement, a group of two, a pointer of the caller, an input of the caller
+PieceCall:
+    import: @layout
+    receiver:
+        @: piece
+        twice:
+            piece()
+            piece()
+    ---
+    outer:
+        start :int
+        return: int
+        run:
+            total :int 100
+            PieceCall\receiver\twice:
+                total += start
+            return: total
+    ---
+    pair:
+        @: iteration body
+        three:
+            iteration()
+            body()
+            iteration()
+            body()
+    ---
+    thrice:
+        out :@int
+        @: body
+        run:
+            k :int 0
+            ticks :int 0
+            while: k < 3
+                k += 1
+                body()
+                ticks += 1
+            out@ := ticks * 10 + k
+    ---
+    numbers:
+        position :int 0
+        return: int
+        next:
+            \position := \position + 1
+            return: \position
+    ---
+    return: int
+    run:
+        counter :int 5
+        PieceCall\receiver\twice:
+            counter += 1
+        if: counter != 7
+            return: 1
+        first :int 1
+        second :int 10
+        PieceCall\receiver\twice((first += 2, second += first))
+        if: first != 5 || second != 18
+            return: 2
+        pointed :int 3
+        at :@int @pointed
+        PieceCall\receiver\twice:
+            at@ := at@ * 3
+        if: pointed != 27
+            return: 3
+        if: PieceCall\outer\run(7) != 114
+            return: 4
+        a :int 0
+        b :int 0
+        PieceCall\pair\three(a += 1, b += a)
+        if: a != 2 || b != 3
+            return: 5
+        sum :int 0
+        PieceCall\pair\three: item :int PieceCall\numbers\next()
+            item *= 2
+            sum += item
+        if: sum != 6
+            return: 6
+        if: PieceCall\numbers\position != 2
+            return: 7
+        got :int 0
+        n :int 0
+        PieceCall\thrice\run: @got
+            n += 1
+            if: n = 2
+                continue
+        if: got != 23 || n != 3
+            return: 8
+        m :int 0
+        PieceCall\thrice\run: @got
+            m += 1
+            if: m = 2
+                break
+        if: got != 12 || m != 2
+            return: 9
+        own :int 0
+        PieceCall\thrice\run: @got
+            own += 1
+            while: own < 100
+                own += 1
+                break
+        if: got != 33 || own != 6
+            return: 10
+        return: 0
+end: PieceCall

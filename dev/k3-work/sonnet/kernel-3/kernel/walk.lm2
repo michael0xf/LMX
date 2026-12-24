@@ -6167,6 +6167,14 @@ immutable:
                         if: owed_here != 0
                             state\ret_done := 1
                             return: Walk\state_type_indent_text_to_int\returned(state owed_here indent text)
+                    if: name != 0 && state\piece_catches != 0 && Walk\lmx_text_to_int\among(name "break continue") != 0
+                        leaving :size_t 0U
+                        while: leaving < state\piece_leave_count
+                            if: (cast: (@byte) state\piece_leaves[leaving]) = (cast: (@byte) slot)
+                                if: LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "return: ") != 0 || LowerOut\text_number_to_int\write(text (cast: (size_t) (1 + Walk\lmx_text_to_int\among(name "continue")))) != 0 || LowerOut\text_char_to_int\put(text '\n') != 0
+                                    return: 2
+                                return: 0
+                            leaving := leaving + 1U
                     if: name != 0 && Walk\lmx_text_to_int\among(name "break continue return") != 0
                         LowerOut\text_count_to_int\spaces(text indent)
                         LowerOut\text_lmx_to_int\add(text name)
@@ -10089,6 +10097,51 @@ immutable:
                     at := at + 1U
                 return: 1
         ---
+        # whether the block at list stands in a loop of the running method
+        state_lmx_to_int_piece:
+            state :@WalkState
+            list :@KernelLmx
+            return: int
+            looped:
+                arena :@KernelArena state\arena
+                around :@KernelLmx list
+                while: around != 0 && around != state\method
+                    held :@KernelLmx Names\arena_address\lookup(arena (cast: (@) around))
+                    if: held != 0 && Walk\lmx_text_to_int\among(held "while for until each") != 0
+                        return: 1
+                    around := around\parent
+                return: 0
+        ---
+        # whether a call `name()` of the method stands outside every loop
+        state_node_name_to_int_piece:
+            state :@WalkState
+            node :@KernelLmx
+            name :@KernelLmx
+            looped :int
+            depth :size_t
+            return: int
+            unlooped:
+                arena :@KernelArena state\arena
+                if: node = 0 || depth > 40U
+                    return: 0
+                cells :@@ (cast: (@@) node\storage)
+                at :size_t 0U
+                while: at < length(node)
+                    kind :int Printer\arena_place\field(arena cells + at)
+                    if: kind = Printer\field\frame || kind = Printer\field\group
+                        inner :@KernelLmx (cast: (@KernelLmx) cells[at])
+                        if: inner != 0
+                            held :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                            if: looped = 0 && kind = Printer\field\frame && held = name && length(inner) = 0U
+                                return: 1
+                            within :int looped
+                            if: kind = Printer\field\frame && held != 0 && Walk\lmx_text_to_int\among(held "while for until each") != 0
+                                within := 1
+                            if: Walk\state_node_name_to_int_piece\unlooped(state inner name within depth + 1U) != 0
+                                return: 1
+                    at := at + 1U
+                return: 0
+        ---
         # the statements that call the piece of the input name: the record's two cells and the call of its entry, then the failure the piece reported, taken to the handler of this
         # method (the numbers are the places of the names among all the `catch:` of the method, in written order, each once)
         state_name_indent_text_to_int_piece:
@@ -10124,6 +10177,12 @@ immutable:
                     if: LowerOut\text_count_to_int\spaces(text indent + 4U) != 0 || LowerOut\text_word_to_int\add(text "l1_jump(lm_catch_") != 0 || LowerOut\text_number_to_int\write(text ordinal) != 0 || LowerOut\text_word_to_int\add(text ")\n") != 0
                         return: 2
                     k := k + 1U
+                # how the piece ended: 1 `break`, 2 `continue` of the loop this call stands in
+                if: Walk\state_lmx_to_int_piece\looped(state state\list) != 0
+                    if: LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "if: lm_how") != 0 || LowerOut\text_number_to_int\write(text number) != 0 || LowerOut\text_word_to_int\add(text " = 1\n") != 0 || LowerOut\text_count_to_int\spaces(text indent + 4U) != 0 || LowerOut\text_word_to_int\add(text "break\n") != 0
+                        return: 2
+                    if: LowerOut\text_count_to_int\spaces(text indent) != 0 || LowerOut\text_word_to_int\add(text "if: lm_how") != 0 || LowerOut\text_number_to_int\write(text number) != 0 || LowerOut\text_word_to_int\add(text " = 2\n") != 0 || LowerOut\text_count_to_int\spaces(text indent + 4U) != 0 || LowerOut\text_word_to_int\add(text "continue\n") != 0
+                        return: 2
                 return: 0
         ---
         # the names of the failures a method catches, all of its `catch:` in written order, each once, into state piece_caught
@@ -10260,6 +10319,8 @@ immutable:
                     number :size_t first_number + k
                     decl_cell :@@ Walk\state_slot_to_ref_ref_piece\declaration(state actual)
                     state\piece_name_count := 0U
+                    state\piece_leave_count := 0U
+                    state\piece_looped := 0U
                     named_from :@@ actual
                     if: decl_cell != 0
                         inside :@KernelLmx (cast: (@KernelLmx) decl_cell@)
@@ -10270,6 +10331,10 @@ immutable:
                     refused :int Walk\state_slot_to_int_piece\names(state named_from 0U declared_name)
                     if: refused != 0
                         return: refused
+                    # a transfer goes to the receiver's loop: every call of this input there stands in one
+                    if: state\piece_leave_count != 0U && Walk\state_node_name_to_int_piece\unlooped(state receiver (cast: (@KernelLmx) state\piece_inputs[k]) 0 0U) != 0
+                        state\wanted := (cast: (@KernelLmx) state\piece_inputs[k])
+                        return: Walk\state_rule_to_int\refuse(state "a break or continue in a piece that its receiver calls outside a loop")
                     # the C name of the piece's method: that of `p` in the group `lm_piece_<N>` of the caller's module
                     scratch :@LowerText LowerOut\to_ref_text\new()
                     if: scratch = 0
@@ -10533,9 +10598,33 @@ immutable:
                 name :@KernelLmx Names\arena_slot\lookup(arena slot)
                 if: kind = Printer\field\declaration || kind = Printer\field\record
                     return: Walk\state_form_to_int\note(state "a declaration inside a piece (slice 1)")
-                if: name != 0 && Walk\lmx_text_to_int\among(name "return break continue") != 0
+                # «Without a label, `break`, `continue` and `redo` select the nearest active loop» (LMX_semantics :1634): outside a loop of its own a piece leaves with 1
+                # (break) or 2 (continue), and the receiver applies it to its loop; `return` in a piece and a labelled transfer are not written
+                if: name != 0 && Walk\lmx_text_to_int\among(name "return") != 0
                     state\wanted := name
-                    return: Walk\state_rule_to_int\refuse(state "return, break and continue in a piece are not written in this slice")
+                    return: Walk\state_rule_to_int\refuse(state "return in a piece is not written in this slice")
+                if: name != 0 && Walk\lmx_text_to_int\among(name "break continue redo retry") != 0
+                    if: kind != Printer\field\atom || Walk\lmx_text_to_int\among(name "redo retry") != 0
+                        state\wanted := name
+                        return: Walk\state_rule_to_int\refuse(state "a labelled transfer, redo and retry in a piece are not written in this slice")
+                    if: state\piece_looped = 0U
+                        if: state\piece_leaves = 0
+                            state\piece_leaves := (cast: (@@) Memory\count_size\allocate(32U sizeof(@)))
+                        if: state\piece_leaves = 0 || state\piece_leave_count >= 32U
+                            return: Walk\state_form_to_int\note(state "a piece with more transfers than the table holds")
+                        state\piece_leaves[state\piece_leave_count] := (cast: (@) slot)
+                        state\piece_leave_count := state\piece_leave_count + 1U
+                if: kind = Printer\field\frame && name != 0 && Walk\lmx_text_to_int\among(name "while for until each") != 0
+                    state\piece_looped := state\piece_looped + 1U
+                    looped_holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                    looped_cells :@@ (cast: (@@) looped_holder\storage)
+                    looped_at :size_t 0U
+                    looped_answer :int 0
+                    while: looped_at < length(looped_holder) && looped_answer = 0
+                        looped_answer := Walk\state_slot_to_int_piece\names(state looped_cells + looped_at depth + 1U declared_name)
+                        looped_at := looped_at + 1U
+                    state\piece_looped := state\piece_looped - 1U
+                    return: looped_answer
                 # the place a word names: the name up to its first `@` or `\` (`p@`, `s\field`)
                 if: name != 0 && kind = Printer\field\atom
                     written_name :@char (cast: (@char) name\storage)
@@ -15681,6 +15770,11 @@ immutable:
                         state\pieces_written := state\pieces_written + 1U
                         state\piece_receiver := state\bind_callee
                         state\piece_actuals[state\piece_call_count] := (cast: (@) values[at])
+                        if: state\piece_inputs = 0
+                            state\piece_inputs := (cast: (@@) Memory\count_size\allocate(4U sizeof(@)))
+                            if: state\piece_inputs = 0
+                                return: 2
+                        state\piece_inputs[state\piece_call_count] := (cast: (@) names[at])
                         state\piece_call_count := state\piece_call_count + 1U
                         if: LowerOut\text_word_to_int\add(text "(cast: (@) @lm_rec") != 0 || LowerOut\text_number_to_int\write(text state\pieces_written) != 0 || LowerOut\text_char_to_int\put(text ')') != 0
                             return: 2

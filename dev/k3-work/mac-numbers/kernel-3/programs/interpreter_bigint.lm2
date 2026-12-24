@@ -22,6 +22,12 @@ Count:
             other += 1
             if: other > 265252859812191058636308480000000 && other <= 265252859812191058636308480000001
                 Count\good := Count\good + 100
+    edges:
+        x :bigint
+        y :bigint
+        take:
+            if: x = -9223372036854775808 && y = 18446744073709551615 && x < 0 && y > 0
+                Count\good := Count\good + 1000
     double:
         d :bigint
         return: bigint
@@ -56,6 +62,12 @@ Counted:
                     me\Count\add\take(123456789012345678901234567890)
                     me\Count\add\take(123456789012345678901234567891)
                     me\Count\check\large()
+            least :longlong -9223372036854775807
+            least := least - 1
+            greatest :ulonglong 18446744073709551615
+            post:
+                ask:
+                    me\Count\edges\take(least greatest)
             post:
                 ask:
                     me\Count\double\of(12345678901234567890123456789)
@@ -66,8 +78,8 @@ Counted:
                     other\of\made(1000000000000000)
                 answer:
                     Count\got\twice
-        if: Counted\n < 400 && Count\good != 31111
+        if: Counted\n < 400 && Count\good != 32111
             sys.endturn()
         Platform.text_code\line("good", Count\good)
-        return: (cast: (int) (Count\good != 31111))
+        return: (cast: (int) (Count\good != 32111))
 Counted\go()

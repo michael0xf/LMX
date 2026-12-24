@@ -191,8 +191,13 @@ immutable:
                     if: Retention\arena_to_int\open(arena) = 0
                         sealing := 1
                 if: sealing != 0
+                    roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                    older :@ (roots\names)@
                     kernel :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text split @refusal)
                     Retention\arena_to_int\close(arena)
+                    if: (roots\names)@ != older
+                        arena\rows_sealed := (roots\names)@
+                        arena\rows_older := older
                     if: kernel != 0
                         root := Graph\arena_parent_count\create(arena 0 length(kernel))
                     if: root != 0
@@ -330,7 +335,10 @@ immutable:
                     return: 0
                 # the native rows of the methods, bound by their paths now that the graph is here (kernel/native_rows.lm2); short memory binds less, the methods are
                 # walked then
-                NativeRows\arena_root_from_to_to_int\bound(arena root 0U length(root))
+                system_items :size_t arena\system_end
+                # main said it for the binding alone: a source translated in this arena later has no system cells (sys.translate, walk.lm2)
+                arena\system_end := 0U
+                NativeRows\arena_root_from_to_to_int\bound(arena root 0U length(root) system_items)
                 return: thread
             ---
     end: Stub

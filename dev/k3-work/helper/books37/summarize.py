@@ -42,6 +42,12 @@ def tool_facts(folder):
         if s and not s.startswith('tool:'):
             words = s
             break
+    if exit_code is None:
+        # a program the tool translated prints no `tool: exit` line; the acceptance's result says PASS (exit 0) for it
+        for l in read_lines(os.path.join(folder, 'result.tsv')):
+            if '\tPASS' in l:
+                exit_code = 0
+                break
     return exit_code, words
 
 

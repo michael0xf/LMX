@@ -21,6 +21,8 @@
 #        `case | N/A <why>` — then the refusals counted by their first line, then one summary. Files: OUT/results.tsv (the lines), OUT/<case>/ (every
 #        output of the case).
 # Exit: 0 where every case that can run PASSED (N/A cases are counted apart); 1 otherwise; 2 a wrong call.
+# the count of the jobs below (jobs -rp) is bash's: under sh it is always 0, and every case of the table would start at once (23 December: it took the whole machine down)
+[ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
 set -u
 CHECKOUT="${1:-}"
 TOOL="${2:-}"
@@ -48,6 +50,8 @@ case "$OUT" in
 esac
 [ -x "$TOOL" ] || { echo "no executable: $TOOL" >&2; exit 2; }
 SOURCES="$CHECKOUT/lmx-dev/kernel-3"
+# the folder of the libraries, for a case that names C files of them (`sources:`): the caller's, never a recipe's
+export LMX_LIBRARIES="${LMX_LIBRARIES:-$CHECKOUT/third_party/lmx_c99_compact/vendor}"
 # A checkout that holds only src/ (a clean clone: src/kernel/<component>/, src/tool/, src/tests/): the tests name their files under
 # lmx-dev/kernel-3/, so the run makes that view of src/ in its out folder, below, and runs in it
 LAID=
@@ -73,6 +77,7 @@ if [ -n "$LAID" ]; then
     # the modules of the tool stand in the program file of src/tool; a test that names one takes them, without the root lines
     grep -v '^[A-Za-z_][A-Za-z0-9_\\]*(' "$LAID/tool/tool-program.lm2" > "$view/lmx-dev/kernel-3/kernel/tool_modules.lm2" || exit 2
     if [ -d "$CHECKOUT/tests" ]; then ln -s "$(cd "$CHECKOUT/tests" && pwd)" "$view/tests" || exit 2; fi
+    if [ -d "$CHECKOUT/third_party" ]; then ln -s "$(cd "$CHECKOUT/third_party" && pwd)" "$view/third_party" || exit 2; fi
     CHECKOUT=$view
     SOURCES="$view/lmx-dev/kernel-3"
 fi
@@ -86,15 +91,29 @@ export ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
 # the switches and libraries: the lmx.build beside the tool, of the product that built it
 . "$HERE/target_row.sh"
 lmx_target "$(dirname "$TOOL")/lmx.build" "$ATOMIC"
+export CFLAGS LIBS LMX_CSOURCES HERE
+# the headers and C that a case includes come from its packages only (a row whose note begins `packages: NAME;`): their rows are written
+# by prepare_case.sh and added to the flags of the compile by packages_apply (packages.sh), after lmx_target
 export CFLAGS LIBS
 
-# one case: arguments name file entry expected
+# one case: arguments name file entry expected note
 cat > "$OUT/one.sh" <<'SH'
 #!/bin/sh
 name="$1"; file="$2"; entry="$3"; expected="$4"
+. "$HERE/packages.sh" || exit 2
+# a row whose note begins `packages: NAME;` builds the case with those packages (prepare_case.sh)
+LMX_CASE_PACKAGES=
+case "${5:-}" in "packages: "*";"*) LMX_CASE_PACKAGES=${5#packages: }; LMX_CASE_PACKAGES=${LMX_CASE_PACKAGES%%;*} ;; esac
+export LMX_CASE_PACKAGES
 folder="$OUT/$name"
 mkdir -p "$folder/sources" "$folder/product" || exit 2
 result() { printf '%s\t%s\n' "$name" "$1" > "$folder/result.tsv"; }
+# a case whose own recipe names C files of libraries (`sources:`) takes the row of its product; the others keep the row of the tool
+own_row() {
+    grep -q '\.sources=' "$1/lmx.build" 2> /dev/null || return 0
+    . "$HERE/target_row.sh"
+    lmx_target "$1/lmx.build" "$ATOMIC"
+}
 if [ "$expected" = "n/a" ]; then result "N/A the case cannot run under the pinned TinyCC (see the table)"; exit 0; fi
 # path:<expected> - the product is started by its name through PATH from another folder, as a program found on a machine is: its text is beside it, not beside the run
 by_path=""
@@ -103,7 +122,9 @@ case "$expected" in
 esac
 if [ ! -f "$SOURCES/tests/$file" ]; then result "REFUSED no file tests/$file in the checkout"; exit 0; fi
 # the folder the tool translates: the one preparation of this table and of the service's static and translate (prepare_case.sh)
-sh "$PREPARE" "$SOURCES" "$folder/sources" "$SOURCES/tests/$file" "$entry" || exit 2
+# a case that could not be prepared is told as a red: without its line only the sum of the table would show that it is missing
+not_prepared() { cat "$folder/prepare.err" >&2; result "REFUSED not prepared: $(grep -m1 . "$folder/prepare.err" | cut -c1-200)"; }
+sh "$PREPARE" "$SOURCES" "$folder/sources" "$SOURCES/tests/$file" "$entry" 2> "$folder/prepare.err" || { not_prepared; exit 0; }
 if [ "$ENVLAUNCH" = 1 ]; then
     ( cd "$folder" && ulimit -v $((1212 * 1024)) && LMX_TOOL_RECIPE="$folder/sources/recipe.lm2" LMX_TOOL_SOURCES="$folder/sources" LMX_TOOL_PROGRAM="$folder/sources/program.lm2" LMX_TOOL_PRODUCT="$folder/product" exec timeout 900 "$TOOL" > "$folder/tool.out" 2> "$folder/tool.err" )
 else
@@ -116,10 +137,31 @@ if [ "$told" = 14 ]; then
     result "FAIL the translator's own fault: ${said:-the tool exited 14}"
     exit 0
 fi
-# refused:N - the source is one the translator must refuse with its exit N (15: a form this kernel does not translate, such as a check it would have to execute)
+# refused:N - the source is one the translator must refuse with its exit N (15: a form this kernel does not translate, such as a check it would have to execute).
+# A row may name the first words of the refusal after the number, and its `in Name\method` after those: `refused:15 a form is not
+# written yet: test in CheckExpression\run`. Then the tool's refusal (its output without the line `tool: exit N`, the lines joined by a
+# space) must hold the words, and ` in Name\method` where the row names one: the tool says other lines before and after them. A row with the number alone is told by
+# the number alone; the summary counts those.
 case "$expected" in
     refused:*)
-        if [ "$told" = "${expected#refused:}" ]; then result "PASS"; else result "FAIL the tool's exit $told, expected a refusal ${expected#refused:}"; fi
+        rest="${expected#refused:}"
+        num="${rest%% *}"
+        named=""
+        case "$rest" in *" "*) named="${rest#* }" ;; esac
+        if [ "$told" != "$num" ]; then result "FAIL the tool's exit $told, expected a refusal $num"; exit 0; fi
+        if [ -z "$named" ]; then result "PASS"; exit 0; fi
+        words="$named"
+        where=""
+        case "$named" in
+            *" in "*) tailname="${named##* in }"
+                      case "$tailname" in *\\*) where="$tailname"; words="${named% in *}" ;; esac ;;
+        esac
+        said=$(cat "$folder/tool.out" "$folder/tool.err" 2> /dev/null | grep -v '^tool: exit' | grep -v '^[[:space:]]*$' | tr '\n' ' ' | sed 's/  */ /g; s/ *$//')
+        ok=1
+        case "$said" in *"$words"*) ;; *) ok=0 ;; esac
+        if [ -n "$where" ]; then case "$said " in *" in $where "*) ;; *) ok=0 ;; esac; fi
+        if [ "$ok" = 1 ]; then result "PASS"
+        else result "FAIL the refusal says: $(printf '%s' "$said" | cut -c1-200); the row names: $words${where:+ in $where}"; fi
         exit 0 ;;
 esac
 if [ "$told" != 0 ] || [ ! -f "$folder/product/lmx.c" ]; then
@@ -128,7 +170,9 @@ if [ "$told" != 0 ] || [ ! -f "$folder/product/lmx.c" ]; then
     result "REFUSED the tool's exit $told: $said"
     exit 0
 fi
-( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/product/lmx" "$folder/product/lmx.c" $LIBS > "$folder/compile.out" 2>&1 )
+own_row "$folder/product"
+packages_apply "$folder/sources.packages"
+( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/product/lmx" "$folder/product/lmx.c" $LMX_CSOURCES $LIBS > "$folder/compile.out" 2>&1 )
 built=$?
 # cc:refused - the C of the product must not compile: a check the translator writes into it does not hold (a foreign scalar stated wrongly)
 if [ "$expected" = "cc:refused" ]; then
@@ -165,11 +209,16 @@ case "$expected" in
         rest=${expected#two:}; second_file=${rest%%:*}; rest=${rest#*:}; second_entry=${rest%%:*}; want=${rest##*:}
         mkdir -p "$folder/second/product"
         cp "$SOURCES/tests/$second_file" "$folder/built/" || exit 2
-        sh "$PREPARE" "$SOURCES" "$folder/second/sources" "$folder/built/$second_file" "$second_entry" || exit 2
+        # the second source was printed by the first program: of a case of tests/ it is kernel code, built as the first one is
+        kernel_case=
+        case "$file" in */*) ;; *) kernel_case=1 ;; esac
+        LMX_CASE_KERNEL=$kernel_case sh "$PREPARE" "$SOURCES" "$folder/second/sources" "$folder/built/$second_file" "$second_entry" 2> "$folder/prepare.err" || { not_prepared; exit 0; }
         ( cd "$folder" && ulimit -v $((1212 * 1024)) && exec timeout 900 "$TOOL" "$folder/second/sources/recipe.lm2" "$folder/second/sources" "$folder/second/sources/program.lm2" "$folder/second/product" > "$folder/second/tool.out" 2>&1 )
         second_told=$?
         if [ "$second_told" != 0 ]; then result "REFUSED the second build: the tool's exit $second_told: $(grep -v '^[[:space:]]*$' "$folder/second/tool.out" | head -n 1 | cut -c1-160)"; exit 0; fi
-        ( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/second/product/lmx" "$folder/second/product/lmx.c" $LIBS > "$folder/second/compile.out" 2>&1 ) || { result "TCC the second build: $(grep -m1 -v '^[[:space:]]*$' "$folder/second/compile.out" | cut -c1-160)"; exit 0; }
+        own_row "$folder/second/product"
+packages_apply "$folder/second/sources.packages"
+        ( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/second/product/lmx" "$folder/second/product/lmx.c" $LMX_CSOURCES $LIBS > "$folder/second/compile.out" 2>&1 ) || { result "TCC the second build: $(grep -m1 -v '^[[:space:]]*$' "$folder/second/compile.out" | cut -c1-160)"; exit 0; }
         ( cd "$CHECKOUT" && ulimit -v $((1212 * 1024)) && exec timeout 120 "$folder/second/product/lmx" > "$folder/second/run.out" 2> "$folder/second/run.err" )
         ran=$?
         if [ "$ran" = "$want" ]; then result "PASS"; else result "FAIL the second build's program exit $ran, expected $want"; fi ;;
@@ -204,7 +253,7 @@ while IFS="$TAB" read -r name file entry expected note; do
     expected=$(printf '%s' "$expected" | tr -d '\r')
     entry=$(printf '%s' "$entry" | tr -d '\r')
     while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ] || { [ "$(jobs -rp | wc -l)" -gt 0 ] && [ "$(awk '/^MemAvailable/ {print int($2/1024)}' /proc/meminfo)" -lt 1200 ]; }; do sleep 0.3; done
-    "$OUT/one.sh" "$name" "$file" "$entry" "$expected" &
+    "$OUT/one.sh" "$name" "$file" "$entry" "$expected" "$note" &
 done < "$LIST"
 wait
 cat "$OUT"/*/result.tsv 2> /dev/null | sort > "$OUT/results.tsv"
@@ -223,4 +272,7 @@ sh "$HERE/win32_check.sh" "$OUT" "tool=$(dirname "$TOOL")/lmx.c" "callback=$OUT/
     "held_bytes=$OUT/held_bytes/product/lmx.c" "deadline_expiry=$OUT/deadline_expiry/product/lmx.c"
 win32=$?
 echo "=== $pass of $total PASS; $failed ran with another exit; $tccfail not built by TinyCC; $refused refused by the tool; $known known red; $na not applicable; the translator's own fault: $own"
+# the refusals a row checks by the number alone (no first words named): the table moves over them a row at a time
+numonly=$(tr -d '\r' < "$LIST" | awk -F'\t' '$4 ~ /^refused:[0-9]+$/ { n++ } END { print n + 0 }')
+echo "refusals told by the number alone: $numonly"
 [ "$pass" = "$((total - na))" ] && [ "$total" != 0 ] && [ "$win32" = 0 ]

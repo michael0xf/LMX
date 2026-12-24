@@ -1,0 +1,16 @@
+21:29:32 start w1 place=whole free=5797MiB cmd=sleep 30
+21:29:42 start s2 place=1 free=6042MiB cmd=sleep 30
+21:29:52 start s1 place=2 free=5870MiB cmd=sleep 30
+21:30:02 end w1 place=whole rc=0
+21:30:12 end s2 place=1 rc=0
+21:30:22 end s1 place=2 rc=0
+21:30:22 start w2 place=whole free=5431MiB cmd=sleep 5
+21:30:32 end w2 place=whole rc=0
+21:30:34 start w3 place=whole free=5013MiB cmd=sleep 5
+21:30:44 end w3 place=whole rc=0
+21:30:44 start t3 place=1 free=5232MiB cmd=sleep 3
+21:30:54 end t3 place=1 rc=0
+21:30:54 start t1 place=2 free=5094MiB cmd=sleep 3
+21:31:04 end t1 place=2 rc=0
+21:31:04 start t2 place=1 free=5190MiB cmd=sleep 3
+21:31:14 end t2 place=1 rc=0

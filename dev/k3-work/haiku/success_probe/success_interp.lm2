@@ -1,13 +1,14 @@
 include: "<stddef.h>"
 
-# The success program as an interpreter text (haiku, 23 December 2026): the check expects -1, which no program gives, and prints the value the
-# interpreter got ("another value") or its refusal.
+# The bare success write, two programs (haiku, 23 December 2026): each expects -1, which no program gives; the check prints what the interpreter got.
 SuccessInterp:
     import: @layout
     return: int
     run:
         failed :int 0
-        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("\nSuccessProbe:\n    import: @layout\n    return: int\n    run:\n        success := 1\n        return: 0\nend: SuccessProbe\nmain:\n    return: int\n    run:\n        return: SuccessProbe\\run()\n", -1, 0)
-        Platform\text_code\line("success interpreter: failed" failed)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("SuccessProbe:\n    import: @layout\n    return: int\n    run:\n        success := 1\n        return: 0\nmain:\n    return: int\n    run:\n        return: SuccessProbe\\run()\n", -1, 0)
+        Platform\text_code\line("success probe: failed so far" failed)
+        failed := failed + InterpreterCheck\text_expected_rule_to_int\program("SuccessRead:\n    import: @layout\n    return: int\n    run:\n        success := 1\n        return: success\nmain:\n    return: int\n    run:\n        return: SuccessRead\\run()\n", -1, 0)
+        Platform\text_code\line("success read: failed so far" failed)
         return: failed
 end: SuccessInterp

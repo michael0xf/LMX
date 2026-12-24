@@ -1,0 +1,850 @@
+include: "<stddef.h>"
+
+# SLJIT slice 1: the same method gives the same number in the C of the program, in the interpreter and in the code SLJIT made of its L1 text; a form the emitter does not write is 15.
+# No overflow of int and no division stands among the cases: C leaves them open.
+Probe:
+    g_plain:
+        int: a b
+        return: int
+        plain:
+            return: a * b + a - b
+    ---
+    g_grouped:
+        int: a b
+        return: int
+        grouped:
+            return: (a + b) * 2 - -a
+    ---
+    g_literal:
+        int: a b
+        return: int
+        literal:
+            return: 7
+    ---
+    g_divided:
+        int: a b
+        return: int
+        divided:
+            return: a / b
+    ---
+    g_compared:
+        int: a b
+        return: int
+        compared:
+            return: a < b
+    ---
+    g_local:
+        int: a b
+        return: int
+        local:
+            c :int a
+            return: c + b
+    ---
+    g_chain:
+        int: a b c
+        return: int
+        chain:
+            return: a - b - c
+    ---
+    g_negated:
+        int: a b
+        return: int
+        negated:
+            return: -(a * b)
+    ---
+    g_nested:
+        int: a b
+        return: int
+        nested:
+            return: ((a + (b * 2)) * (a - (b - 3))) - (a)
+    ---
+    g_one:
+        int: a
+        return: int
+        one:
+            return: a * 3 - 2
+    ---
+    g_four:
+        int: a b c d
+        return: int
+        four:
+            return: (a - b) * c + d - a
+    ---
+    g_maximum:
+        int: a b
+        return: int
+        maximum:
+            return: 2147483647
+    ---
+    g_deep31:
+        int: a b
+        return: int
+        deep31:
+            return: (((((((((((((((((((((((((((((((a)))))))))))))))))))))))))))))))
+    ---
+    g_five:
+        int: a b c d e
+        return: int
+        five:
+            return: a + b + c + d + e
+    ---
+    g_big:
+        int: a b
+        return: int
+        big:
+            return: 2147483648
+    ---
+    g_deep33:
+        int: a b
+        return: int
+        deep33:
+            return: (((((((((((((((((((((((((((((((((a)))))))))))))))))))))))))))))))))
+
+SljitInt:
+    import: @layout
+    Shape:
+        int: a b
+        return: int
+    S :: @Shape
+    Shape1:
+        int: a
+        return: int
+    S1 :: @Shape1
+    Shape3:
+        int: a b c
+        return: int
+    S3 :: @Shape3
+    Shape4:
+        int: a b c d
+        return: int
+    S4 :: @Shape4
+    node_word:
+        structure :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        named:
+            return: SljitEmit\node_word\named(structure word)
+    ---
+    # the value the interpreter gives for method of group with two actuals; 1 where it returned it
+    walked:
+        group :@KernelLmx
+        method :@KernelLmx
+        a :int
+        b :int
+        answer :@longlong
+        return: int
+        asked:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            result :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            arguments :@KernelLmx Graph\arena_parent_count\create(arena 0 2U)
+            if: result = 0 || arguments = 0
+                return: 0
+            slots :@@ (cast: (@@) arguments\storage)
+            number :@KernelLmx Literal\arena_spelled\system(arena "int")
+            negative_a :int 0
+            magnitude_a :longlong (cast: (longlong) a)
+            if: a < 0
+                negative_a := 1
+                magnitude_a := 0 - magnitude_a
+            negative_b :int 0
+            magnitude_b :longlong (cast: (longlong) b)
+            if: b < 0
+                negative_b := 1
+                magnitude_b := 0 - magnitude_b
+            slots[0] := Types\arena_type_negative_magnitude_to_ref_byte\kept(arena number negative_a (cast: (ulonglong) magnitude_a))
+            slots[1] := Types\arena_type_negative_magnitude_to_ref_byte\kept(arena number negative_b (cast: (ulonglong) magnitude_b))
+            said :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method arguments result @said)
+            if: flow != Interpreter\flows\returned
+                return: 0
+            answer@ := (cast: (longlong) result\magnitude)
+            if: result\negative != 0
+                answer@ := 0 - answer@
+            return: 1
+    ---
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "Probe:\n    g_plain:\n        int: a b\n        return: int\n        plain:\n            return: a * b + a - b\n    ---\n    g_grouped:\n        int: a b\n        return: int\n        grouped:\n            return: (a + b) * 2 - -a\n    ---\n    g_literal:\n        int: a b\n        return: int\n        literal:\n            return: 7\n    ---\n    g_divided:\n        int: a b\n        return: int\n        divided:\n            return: a / b\n    ---\n    g_compared:\n        int: a b\n        return: int\n        compared:\n            return: a < b\n    ---\n    g_local:\n        int: a b\n        return: int\n        local:\n            c :int a\n            return: c + b\nProbe\\g_plain\\plain(1, 2)\nProbe\\g_grouped\\grouped(1, 2)\nProbe\\g_literal\\literal(1, 2)\nProbe\\g_divided\\divided(1, 2)\nProbe\\g_compared\\compared(1, 2)\nProbe\\g_local\\local(1, 2)\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 2
+        made :@KernelLmx sys.translate(graph)
+        if: made = 0
+            return: 3
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) != 0U || answer\l1 = 0
+            return: 4
+        lowered :@KernelLmx sys.fromLmx(arena answer\l1)
+        if: lowered = 0
+            return: 5
+        probe :@KernelLmx SljitInt\node_word\named(lowered "Probe")
+        live :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+        own_probe :@KernelLmx SljitInt\node_word\named(live "Probe")
+        if: probe = 0 || own_probe = 0
+            return: 6
+        fault :int 0
+        group_plain :@KernelLmx SljitInt\node_word\named(probe "g_plain")
+        if: group_plain = 0
+            return: 10
+        code_plain :@ SljitEmit\method\compile(group_plain, SljitInt\node_word\named(group_plain "plain"), @fault)
+        if: code_plain = 0 || fault != 0
+            return: 11
+        group_grouped :@KernelLmx SljitInt\node_word\named(probe "g_grouped")
+        if: group_grouped = 0
+            return: 12
+        code_grouped :@ SljitEmit\method\compile(group_grouped, SljitInt\node_word\named(group_grouped "grouped"), @fault)
+        if: code_grouped = 0 || fault != 0
+            return: 13
+        group_literal :@KernelLmx SljitInt\node_word\named(probe "g_literal")
+        if: group_literal = 0
+            return: 14
+        code_literal :@ SljitEmit\method\compile(group_literal, SljitInt\node_word\named(group_literal "literal"), @fault)
+        if: code_literal = 0 || fault != 0
+            return: 15
+        group_divided :@KernelLmx SljitInt\node_word\named(probe "g_divided")
+        if: group_divided = 0
+            return: 16
+        code_divided :@ SljitEmit\method\compile(group_divided, SljitInt\node_word\named(group_divided "divided"), @fault)
+        if: code_divided != 0 || fault != 15
+            return: 17
+        group_compared :@KernelLmx SljitInt\node_word\named(probe "g_compared")
+        if: group_compared = 0
+            return: 18
+        code_compared :@ SljitEmit\method\compile(group_compared, SljitInt\node_word\named(group_compared "compared"), @fault)
+        if: code_compared != 0 || fault != 15
+            return: 19
+        group_local :@KernelLmx SljitInt\node_word\named(probe "g_local")
+        if: group_local = 0
+            return: 20
+        code_local :@ SljitEmit\method\compile(group_local, SljitInt\node_word\named(group_local "local"), @fault)
+        if: code_local != 0 || fault != 15
+            return: 21
+        f_plain :@S code_plain
+        live_plain :@KernelLmx SljitInt\node_word\named(own_probe "g_plain")
+        method_plain :@KernelLmx SljitInt\node_word\named(live_plain "plain")
+        if: live_plain = 0 || method_plain = 0
+            return: 40
+        a_plain_0 :int 0
+        b_plain_0 :int 0
+        c_plain_0 :int Probe\g_plain\plain(a_plain_0, b_plain_0)
+        if: f_plain(a_plain_0, b_plain_0) != c_plain_0
+            return: 41
+        i_plain_0 :longlong 0
+        if: SljitInt\walked\asked(live_plain, method_plain, a_plain_0, b_plain_0, @i_plain_0) = 0 || i_plain_0 != (cast: (longlong) c_plain_0)
+            return: 42
+        a_plain_1 :int 3
+        b_plain_1 :int 4
+        c_plain_1 :int Probe\g_plain\plain(a_plain_1, b_plain_1)
+        if: f_plain(a_plain_1, b_plain_1) != c_plain_1
+            return: 41
+        i_plain_1 :longlong 0
+        if: SljitInt\walked\asked(live_plain, method_plain, a_plain_1, b_plain_1, @i_plain_1) = 0 || i_plain_1 != (cast: (longlong) c_plain_1)
+            return: 42
+        a_plain_2 :int 0 - 3
+        b_plain_2 :int 4
+        c_plain_2 :int Probe\g_plain\plain(a_plain_2, b_plain_2)
+        if: f_plain(a_plain_2, b_plain_2) != c_plain_2
+            return: 41
+        i_plain_2 :longlong 0
+        if: SljitInt\walked\asked(live_plain, method_plain, a_plain_2, b_plain_2, @i_plain_2) = 0 || i_plain_2 != (cast: (longlong) c_plain_2)
+            return: 42
+        a_plain_3 :int 5
+        b_plain_3 :int 0 - 7
+        c_plain_3 :int Probe\g_plain\plain(a_plain_3, b_plain_3)
+        if: f_plain(a_plain_3, b_plain_3) != c_plain_3
+            return: 41
+        i_plain_3 :longlong 0
+        if: SljitInt\walked\asked(live_plain, method_plain, a_plain_3, b_plain_3, @i_plain_3) = 0 || i_plain_3 != (cast: (longlong) c_plain_3)
+            return: 42
+        a_plain_4 :int 0 - 11
+        b_plain_4 :int 0 - 13
+        c_plain_4 :int Probe\g_plain\plain(a_plain_4, b_plain_4)
+        if: f_plain(a_plain_4, b_plain_4) != c_plain_4
+            return: 41
+        i_plain_4 :longlong 0
+        if: SljitInt\walked\asked(live_plain, method_plain, a_plain_4, b_plain_4, @i_plain_4) = 0 || i_plain_4 != (cast: (longlong) c_plain_4)
+            return: 42
+        a_plain_5 :int 1000
+        b_plain_5 :int 999
+        c_plain_5 :int Probe\g_plain\plain(a_plain_5, b_plain_5)
+        if: f_plain(a_plain_5, b_plain_5) != c_plain_5
+            return: 41
+        i_plain_5 :longlong 0
+        if: SljitInt\walked\asked(live_plain, method_plain, a_plain_5, b_plain_5, @i_plain_5) = 0 || i_plain_5 != (cast: (longlong) c_plain_5)
+            return: 42
+        f_grouped :@S code_grouped
+        live_grouped :@KernelLmx SljitInt\node_word\named(own_probe "g_grouped")
+        method_grouped :@KernelLmx SljitInt\node_word\named(live_grouped "grouped")
+        if: live_grouped = 0 || method_grouped = 0
+            return: 43
+        a_grouped_0 :int 0
+        b_grouped_0 :int 0
+        c_grouped_0 :int Probe\g_grouped\grouped(a_grouped_0, b_grouped_0)
+        if: f_grouped(a_grouped_0, b_grouped_0) != c_grouped_0
+            return: 44
+        i_grouped_0 :longlong 0
+        if: SljitInt\walked\asked(live_grouped, method_grouped, a_grouped_0, b_grouped_0, @i_grouped_0) = 0 || i_grouped_0 != (cast: (longlong) c_grouped_0)
+            return: 45
+        a_grouped_1 :int 3
+        b_grouped_1 :int 4
+        c_grouped_1 :int Probe\g_grouped\grouped(a_grouped_1, b_grouped_1)
+        if: f_grouped(a_grouped_1, b_grouped_1) != c_grouped_1
+            return: 44
+        i_grouped_1 :longlong 0
+        if: SljitInt\walked\asked(live_grouped, method_grouped, a_grouped_1, b_grouped_1, @i_grouped_1) = 0 || i_grouped_1 != (cast: (longlong) c_grouped_1)
+            return: 45
+        a_grouped_2 :int 0 - 3
+        b_grouped_2 :int 4
+        c_grouped_2 :int Probe\g_grouped\grouped(a_grouped_2, b_grouped_2)
+        if: f_grouped(a_grouped_2, b_grouped_2) != c_grouped_2
+            return: 44
+        i_grouped_2 :longlong 0
+        if: SljitInt\walked\asked(live_grouped, method_grouped, a_grouped_2, b_grouped_2, @i_grouped_2) = 0 || i_grouped_2 != (cast: (longlong) c_grouped_2)
+            return: 45
+        a_grouped_3 :int 5
+        b_grouped_3 :int 0 - 7
+        c_grouped_3 :int Probe\g_grouped\grouped(a_grouped_3, b_grouped_3)
+        if: f_grouped(a_grouped_3, b_grouped_3) != c_grouped_3
+            return: 44
+        i_grouped_3 :longlong 0
+        if: SljitInt\walked\asked(live_grouped, method_grouped, a_grouped_3, b_grouped_3, @i_grouped_3) = 0 || i_grouped_3 != (cast: (longlong) c_grouped_3)
+            return: 45
+        a_grouped_4 :int 0 - 11
+        b_grouped_4 :int 0 - 13
+        c_grouped_4 :int Probe\g_grouped\grouped(a_grouped_4, b_grouped_4)
+        if: f_grouped(a_grouped_4, b_grouped_4) != c_grouped_4
+            return: 44
+        i_grouped_4 :longlong 0
+        if: SljitInt\walked\asked(live_grouped, method_grouped, a_grouped_4, b_grouped_4, @i_grouped_4) = 0 || i_grouped_4 != (cast: (longlong) c_grouped_4)
+            return: 45
+        a_grouped_5 :int 1000
+        b_grouped_5 :int 999
+        c_grouped_5 :int Probe\g_grouped\grouped(a_grouped_5, b_grouped_5)
+        if: f_grouped(a_grouped_5, b_grouped_5) != c_grouped_5
+            return: 44
+        i_grouped_5 :longlong 0
+        if: SljitInt\walked\asked(live_grouped, method_grouped, a_grouped_5, b_grouped_5, @i_grouped_5) = 0 || i_grouped_5 != (cast: (longlong) c_grouped_5)
+            return: 45
+        a_grouped_6 :int 46000
+        b_grouped_6 :int 46000
+        c_grouped_6 :int Probe\g_grouped\grouped(a_grouped_6, b_grouped_6)
+        if: f_grouped(a_grouped_6, b_grouped_6) != c_grouped_6
+            return: 44
+        i_grouped_6 :longlong 0
+        if: SljitInt\walked\asked(live_grouped, method_grouped, a_grouped_6, b_grouped_6, @i_grouped_6) = 0 || i_grouped_6 != (cast: (longlong) c_grouped_6)
+            return: 45
+        f_literal :@S code_literal
+        live_literal :@KernelLmx SljitInt\node_word\named(own_probe "g_literal")
+        method_literal :@KernelLmx SljitInt\node_word\named(live_literal "literal")
+        if: live_literal = 0 || method_literal = 0
+            return: 46
+        a_literal_0 :int 0
+        b_literal_0 :int 0
+        c_literal_0 :int Probe\g_literal\literal(a_literal_0, b_literal_0)
+        if: f_literal(a_literal_0, b_literal_0) != c_literal_0
+            return: 47
+        i_literal_0 :longlong 0
+        if: SljitInt\walked\asked(live_literal, method_literal, a_literal_0, b_literal_0, @i_literal_0) = 0 || i_literal_0 != (cast: (longlong) c_literal_0)
+            return: 48
+        a_literal_1 :int 3
+        b_literal_1 :int 4
+        c_literal_1 :int Probe\g_literal\literal(a_literal_1, b_literal_1)
+        if: f_literal(a_literal_1, b_literal_1) != c_literal_1
+            return: 47
+        i_literal_1 :longlong 0
+        if: SljitInt\walked\asked(live_literal, method_literal, a_literal_1, b_literal_1, @i_literal_1) = 0 || i_literal_1 != (cast: (longlong) c_literal_1)
+            return: 48
+        a_literal_2 :int 0 - 3
+        b_literal_2 :int 4
+        c_literal_2 :int Probe\g_literal\literal(a_literal_2, b_literal_2)
+        if: f_literal(a_literal_2, b_literal_2) != c_literal_2
+            return: 47
+        i_literal_2 :longlong 0
+        if: SljitInt\walked\asked(live_literal, method_literal, a_literal_2, b_literal_2, @i_literal_2) = 0 || i_literal_2 != (cast: (longlong) c_literal_2)
+            return: 48
+        a_literal_3 :int 5
+        b_literal_3 :int 0 - 7
+        c_literal_3 :int Probe\g_literal\literal(a_literal_3, b_literal_3)
+        if: f_literal(a_literal_3, b_literal_3) != c_literal_3
+            return: 47
+        i_literal_3 :longlong 0
+        if: SljitInt\walked\asked(live_literal, method_literal, a_literal_3, b_literal_3, @i_literal_3) = 0 || i_literal_3 != (cast: (longlong) c_literal_3)
+            return: 48
+        a_literal_4 :int 0 - 11
+        b_literal_4 :int 0 - 13
+        c_literal_4 :int Probe\g_literal\literal(a_literal_4, b_literal_4)
+        if: f_literal(a_literal_4, b_literal_4) != c_literal_4
+            return: 47
+        i_literal_4 :longlong 0
+        if: SljitInt\walked\asked(live_literal, method_literal, a_literal_4, b_literal_4, @i_literal_4) = 0 || i_literal_4 != (cast: (longlong) c_literal_4)
+            return: 48
+        a_literal_5 :int 1000
+        b_literal_5 :int 999
+        c_literal_5 :int Probe\g_literal\literal(a_literal_5, b_literal_5)
+        if: f_literal(a_literal_5, b_literal_5) != c_literal_5
+            return: 47
+        i_literal_5 :longlong 0
+        if: SljitInt\walked\asked(live_literal, method_literal, a_literal_5, b_literal_5, @i_literal_5) = 0 || i_literal_5 != (cast: (longlong) c_literal_5)
+            return: 48
+        a_literal_6 :int 46000
+        b_literal_6 :int 46000
+        c_literal_6 :int Probe\g_literal\literal(a_literal_6, b_literal_6)
+        if: f_literal(a_literal_6, b_literal_6) != c_literal_6
+            return: 47
+        i_literal_6 :longlong 0
+        if: SljitInt\walked\asked(live_literal, method_literal, a_literal_6, b_literal_6, @i_literal_6) = 0 || i_literal_6 != (cast: (longlong) c_literal_6)
+            return: 48
+        group_chain :@KernelLmx SljitInt\node_word\named(probe "g_chain")
+        if: group_chain = 0
+            return: 50
+        code_chain :@ SljitEmit\method\compile(group_chain, SljitInt\node_word\named(group_chain "chain"), @fault)
+        if: code_chain = 0 || fault != 0
+            return: 51
+        f_chain :@S3 code_chain
+        live_chain :@KernelLmx SljitInt\node_word\named(own_probe "g_chain")
+        method_chain :@KernelLmx SljitInt\node_word\named(live_chain "chain")
+        if: live_chain = 0 || method_chain = 0
+            return: 52
+        if: Probe\g_chain\chain(10, 3, 2) != 5
+            return: 85
+        a_chain_0 :int 0
+        b_chain_0 :int 0
+        x_chain_0 :int 0
+        c_chain_0 :int Probe\g_chain\chain(a_chain_0, b_chain_0, x_chain_0)
+        if: f_chain(a_chain_0, b_chain_0, x_chain_0) != c_chain_0
+            return: 53
+        i_chain_0 :longlong 0
+        if: SljitInt\walked_n\asked(live_chain, method_chain, 3U, a_chain_0, b_chain_0, x_chain_0, 0, @i_chain_0) = 0 || i_chain_0 != (cast: (longlong) c_chain_0)
+            return: 54
+        a_chain_1 :int 10
+        b_chain_1 :int 3
+        x_chain_1 :int 2
+        c_chain_1 :int Probe\g_chain\chain(a_chain_1, b_chain_1, x_chain_1)
+        if: f_chain(a_chain_1, b_chain_1, x_chain_1) != c_chain_1
+            return: 53
+        i_chain_1 :longlong 0
+        if: SljitInt\walked_n\asked(live_chain, method_chain, 3U, a_chain_1, b_chain_1, x_chain_1, 0, @i_chain_1) = 0 || i_chain_1 != (cast: (longlong) c_chain_1)
+            return: 54
+        a_chain_2 :int 5
+        b_chain_2 :int 0 - 7
+        x_chain_2 :int 0 - 2
+        c_chain_2 :int Probe\g_chain\chain(a_chain_2, b_chain_2, x_chain_2)
+        if: f_chain(a_chain_2, b_chain_2, x_chain_2) != c_chain_2
+            return: 53
+        i_chain_2 :longlong 0
+        if: SljitInt\walked_n\asked(live_chain, method_chain, 3U, a_chain_2, b_chain_2, x_chain_2, 0, @i_chain_2) = 0 || i_chain_2 != (cast: (longlong) c_chain_2)
+            return: 54
+        a_chain_3 :int 0 - 11
+        b_chain_3 :int 0 - 13
+        x_chain_3 :int 17
+        c_chain_3 :int Probe\g_chain\chain(a_chain_3, b_chain_3, x_chain_3)
+        if: f_chain(a_chain_3, b_chain_3, x_chain_3) != c_chain_3
+            return: 53
+        i_chain_3 :longlong 0
+        if: SljitInt\walked_n\asked(live_chain, method_chain, 3U, a_chain_3, b_chain_3, x_chain_3, 0, @i_chain_3) = 0 || i_chain_3 != (cast: (longlong) c_chain_3)
+            return: 54
+        a_chain_4 :int 1000
+        b_chain_4 :int 999
+        x_chain_4 :int 998
+        c_chain_4 :int Probe\g_chain\chain(a_chain_4, b_chain_4, x_chain_4)
+        if: f_chain(a_chain_4, b_chain_4, x_chain_4) != c_chain_4
+            return: 53
+        i_chain_4 :longlong 0
+        if: SljitInt\walked_n\asked(live_chain, method_chain, 3U, a_chain_4, b_chain_4, x_chain_4, 0, @i_chain_4) = 0 || i_chain_4 != (cast: (longlong) c_chain_4)
+            return: 54
+        a_chain_5 :int 3
+        b_chain_5 :int 4
+        x_chain_5 :int 5
+        c_chain_5 :int Probe\g_chain\chain(a_chain_5, b_chain_5, x_chain_5)
+        if: f_chain(a_chain_5, b_chain_5, x_chain_5) != c_chain_5
+            return: 53
+        i_chain_5 :longlong 0
+        if: SljitInt\walked_n\asked(live_chain, method_chain, 3U, a_chain_5, b_chain_5, x_chain_5, 0, @i_chain_5) = 0 || i_chain_5 != (cast: (longlong) c_chain_5)
+            return: 54
+        group_negated :@KernelLmx SljitInt\node_word\named(probe "g_negated")
+        if: group_negated = 0
+            return: 55
+        code_negated :@ SljitEmit\method\compile(group_negated, SljitInt\node_word\named(group_negated "negated"), @fault)
+        if: code_negated = 0 || fault != 0
+            return: 56
+        f_negated :@S code_negated
+        live_negated :@KernelLmx SljitInt\node_word\named(own_probe "g_negated")
+        method_negated :@KernelLmx SljitInt\node_word\named(live_negated "negated")
+        if: live_negated = 0 || method_negated = 0
+            return: 57
+        a_negated_0 :int 0
+        b_negated_0 :int 0
+        c_negated_0 :int Probe\g_negated\negated(a_negated_0, b_negated_0)
+        if: f_negated(a_negated_0, b_negated_0) != c_negated_0
+            return: 58
+        i_negated_0 :longlong 0
+        if: SljitInt\walked\asked(live_negated, method_negated, a_negated_0, b_negated_0, @i_negated_0) = 0 || i_negated_0 != (cast: (longlong) c_negated_0)
+            return: 59
+        a_negated_1 :int 3
+        b_negated_1 :int 4
+        c_negated_1 :int Probe\g_negated\negated(a_negated_1, b_negated_1)
+        if: f_negated(a_negated_1, b_negated_1) != c_negated_1
+            return: 58
+        i_negated_1 :longlong 0
+        if: SljitInt\walked\asked(live_negated, method_negated, a_negated_1, b_negated_1, @i_negated_1) = 0 || i_negated_1 != (cast: (longlong) c_negated_1)
+            return: 59
+        a_negated_2 :int 0 - 3
+        b_negated_2 :int 4
+        c_negated_2 :int Probe\g_negated\negated(a_negated_2, b_negated_2)
+        if: f_negated(a_negated_2, b_negated_2) != c_negated_2
+            return: 58
+        i_negated_2 :longlong 0
+        if: SljitInt\walked\asked(live_negated, method_negated, a_negated_2, b_negated_2, @i_negated_2) = 0 || i_negated_2 != (cast: (longlong) c_negated_2)
+            return: 59
+        a_negated_3 :int 5
+        b_negated_3 :int 0 - 7
+        c_negated_3 :int Probe\g_negated\negated(a_negated_3, b_negated_3)
+        if: f_negated(a_negated_3, b_negated_3) != c_negated_3
+            return: 58
+        i_negated_3 :longlong 0
+        if: SljitInt\walked\asked(live_negated, method_negated, a_negated_3, b_negated_3, @i_negated_3) = 0 || i_negated_3 != (cast: (longlong) c_negated_3)
+            return: 59
+        a_negated_4 :int 0 - 11
+        b_negated_4 :int 0 - 13
+        c_negated_4 :int Probe\g_negated\negated(a_negated_4, b_negated_4)
+        if: f_negated(a_negated_4, b_negated_4) != c_negated_4
+            return: 58
+        i_negated_4 :longlong 0
+        if: SljitInt\walked\asked(live_negated, method_negated, a_negated_4, b_negated_4, @i_negated_4) = 0 || i_negated_4 != (cast: (longlong) c_negated_4)
+            return: 59
+        a_negated_5 :int 46000
+        b_negated_5 :int 46000
+        c_negated_5 :int Probe\g_negated\negated(a_negated_5, b_negated_5)
+        if: f_negated(a_negated_5, b_negated_5) != c_negated_5
+            return: 58
+        i_negated_5 :longlong 0
+        if: SljitInt\walked\asked(live_negated, method_negated, a_negated_5, b_negated_5, @i_negated_5) = 0 || i_negated_5 != (cast: (longlong) c_negated_5)
+            return: 59
+        group_nested :@KernelLmx SljitInt\node_word\named(probe "g_nested")
+        if: group_nested = 0
+            return: 60
+        code_nested :@ SljitEmit\method\compile(group_nested, SljitInt\node_word\named(group_nested "nested"), @fault)
+        if: code_nested = 0 || fault != 0
+            return: 61
+        f_nested :@S code_nested
+        live_nested :@KernelLmx SljitInt\node_word\named(own_probe "g_nested")
+        method_nested :@KernelLmx SljitInt\node_word\named(live_nested "nested")
+        if: live_nested = 0 || method_nested = 0
+            return: 62
+        a_nested_0 :int 0
+        b_nested_0 :int 0
+        c_nested_0 :int Probe\g_nested\nested(a_nested_0, b_nested_0)
+        if: f_nested(a_nested_0, b_nested_0) != c_nested_0
+            return: 63
+        i_nested_0 :longlong 0
+        if: SljitInt\walked\asked(live_nested, method_nested, a_nested_0, b_nested_0, @i_nested_0) = 0 || i_nested_0 != (cast: (longlong) c_nested_0)
+            return: 64
+        a_nested_1 :int 3
+        b_nested_1 :int 4
+        c_nested_1 :int Probe\g_nested\nested(a_nested_1, b_nested_1)
+        if: f_nested(a_nested_1, b_nested_1) != c_nested_1
+            return: 63
+        i_nested_1 :longlong 0
+        if: SljitInt\walked\asked(live_nested, method_nested, a_nested_1, b_nested_1, @i_nested_1) = 0 || i_nested_1 != (cast: (longlong) c_nested_1)
+            return: 64
+        a_nested_2 :int 0 - 3
+        b_nested_2 :int 4
+        c_nested_2 :int Probe\g_nested\nested(a_nested_2, b_nested_2)
+        if: f_nested(a_nested_2, b_nested_2) != c_nested_2
+            return: 63
+        i_nested_2 :longlong 0
+        if: SljitInt\walked\asked(live_nested, method_nested, a_nested_2, b_nested_2, @i_nested_2) = 0 || i_nested_2 != (cast: (longlong) c_nested_2)
+            return: 64
+        a_nested_3 :int 5
+        b_nested_3 :int 0 - 7
+        c_nested_3 :int Probe\g_nested\nested(a_nested_3, b_nested_3)
+        if: f_nested(a_nested_3, b_nested_3) != c_nested_3
+            return: 63
+        i_nested_3 :longlong 0
+        if: SljitInt\walked\asked(live_nested, method_nested, a_nested_3, b_nested_3, @i_nested_3) = 0 || i_nested_3 != (cast: (longlong) c_nested_3)
+            return: 64
+        a_nested_4 :int 0 - 11
+        b_nested_4 :int 0 - 13
+        c_nested_4 :int Probe\g_nested\nested(a_nested_4, b_nested_4)
+        if: f_nested(a_nested_4, b_nested_4) != c_nested_4
+            return: 63
+        i_nested_4 :longlong 0
+        if: SljitInt\walked\asked(live_nested, method_nested, a_nested_4, b_nested_4, @i_nested_4) = 0 || i_nested_4 != (cast: (longlong) c_nested_4)
+            return: 64
+        a_nested_5 :int 46000
+        b_nested_5 :int 46000
+        c_nested_5 :int Probe\g_nested\nested(a_nested_5, b_nested_5)
+        if: f_nested(a_nested_5, b_nested_5) != c_nested_5
+            return: 63
+        i_nested_5 :longlong 0
+        if: SljitInt\walked\asked(live_nested, method_nested, a_nested_5, b_nested_5, @i_nested_5) = 0 || i_nested_5 != (cast: (longlong) c_nested_5)
+            return: 64
+        group_one :@KernelLmx SljitInt\node_word\named(probe "g_one")
+        if: group_one = 0
+            return: 65
+        code_one :@ SljitEmit\method\compile(group_one, SljitInt\node_word\named(group_one "one"), @fault)
+        if: code_one = 0 || fault != 0
+            return: 66
+        f_one :@S1 code_one
+        live_one :@KernelLmx SljitInt\node_word\named(own_probe "g_one")
+        method_one :@KernelLmx SljitInt\node_word\named(live_one "one")
+        if: live_one = 0 || method_one = 0
+            return: 67
+        a_one_0 :int 0
+        c_one_0 :int Probe\g_one\one(a_one_0)
+        if: f_one(a_one_0) != c_one_0
+            return: 68
+        i_one_0 :longlong 0
+        if: SljitInt\walked_n\asked(live_one, method_one, 1U, a_one_0, 0, 0, 0, @i_one_0) = 0 || i_one_0 != (cast: (longlong) c_one_0)
+            return: 69
+        a_one_1 :int 3
+        c_one_1 :int Probe\g_one\one(a_one_1)
+        if: f_one(a_one_1) != c_one_1
+            return: 68
+        i_one_1 :longlong 0
+        if: SljitInt\walked_n\asked(live_one, method_one, 1U, a_one_1, 0, 0, 0, @i_one_1) = 0 || i_one_1 != (cast: (longlong) c_one_1)
+            return: 69
+        a_one_2 :int 0 - 3
+        c_one_2 :int Probe\g_one\one(a_one_2)
+        if: f_one(a_one_2) != c_one_2
+            return: 68
+        i_one_2 :longlong 0
+        if: SljitInt\walked_n\asked(live_one, method_one, 1U, a_one_2, 0, 0, 0, @i_one_2) = 0 || i_one_2 != (cast: (longlong) c_one_2)
+            return: 69
+        a_one_3 :int 5
+        c_one_3 :int Probe\g_one\one(a_one_3)
+        if: f_one(a_one_3) != c_one_3
+            return: 68
+        i_one_3 :longlong 0
+        if: SljitInt\walked_n\asked(live_one, method_one, 1U, a_one_3, 0, 0, 0, @i_one_3) = 0 || i_one_3 != (cast: (longlong) c_one_3)
+            return: 69
+        a_one_4 :int 0 - 11
+        c_one_4 :int Probe\g_one\one(a_one_4)
+        if: f_one(a_one_4) != c_one_4
+            return: 68
+        i_one_4 :longlong 0
+        if: SljitInt\walked_n\asked(live_one, method_one, 1U, a_one_4, 0, 0, 0, @i_one_4) = 0 || i_one_4 != (cast: (longlong) c_one_4)
+            return: 69
+        a_one_5 :int 46000
+        c_one_5 :int Probe\g_one\one(a_one_5)
+        if: f_one(a_one_5) != c_one_5
+            return: 68
+        i_one_5 :longlong 0
+        if: SljitInt\walked_n\asked(live_one, method_one, 1U, a_one_5, 0, 0, 0, @i_one_5) = 0 || i_one_5 != (cast: (longlong) c_one_5)
+            return: 69
+        group_four :@KernelLmx SljitInt\node_word\named(probe "g_four")
+        if: group_four = 0
+            return: 70
+        code_four :@ SljitEmit\method\compile(group_four, SljitInt\node_word\named(group_four "four"), @fault)
+        if: code_four = 0 || fault != 0
+            return: 71
+        f_four :@S4 code_four
+        live_four :@KernelLmx SljitInt\node_word\named(own_probe "g_four")
+        method_four :@KernelLmx SljitInt\node_word\named(live_four "four")
+        if: live_four = 0 || method_four = 0
+            return: 72
+        a_four_0 :int 0
+        b_four_0 :int 0
+        x_four_0 :int 0
+        y_four_0 :int 0
+        c_four_0 :int Probe\g_four\four(a_four_0, b_four_0, x_four_0, y_four_0)
+        if: f_four(a_four_0, b_four_0, x_four_0, y_four_0) != c_four_0
+            return: 73
+        i_four_0 :longlong 0
+        if: SljitInt\walked_n\asked(live_four, method_four, 4U, a_four_0, b_four_0, x_four_0, y_four_0, @i_four_0) = 0 || i_four_0 != (cast: (longlong) c_four_0)
+            return: 74
+        a_four_1 :int 3
+        b_four_1 :int 4
+        x_four_1 :int 5
+        y_four_1 :int 6
+        c_four_1 :int Probe\g_four\four(a_four_1, b_four_1, x_four_1, y_four_1)
+        if: f_four(a_four_1, b_four_1, x_four_1, y_four_1) != c_four_1
+            return: 73
+        i_four_1 :longlong 0
+        if: SljitInt\walked_n\asked(live_four, method_four, 4U, a_four_1, b_four_1, x_four_1, y_four_1, @i_four_1) = 0 || i_four_1 != (cast: (longlong) c_four_1)
+            return: 74
+        a_four_2 :int 0 - 3
+        b_four_2 :int 4
+        x_four_2 :int 5
+        y_four_2 :int 0 - 7
+        c_four_2 :int Probe\g_four\four(a_four_2, b_four_2, x_four_2, y_four_2)
+        if: f_four(a_four_2, b_four_2, x_four_2, y_four_2) != c_four_2
+            return: 73
+        i_four_2 :longlong 0
+        if: SljitInt\walked_n\asked(live_four, method_four, 4U, a_four_2, b_four_2, x_four_2, y_four_2, @i_four_2) = 0 || i_four_2 != (cast: (longlong) c_four_2)
+            return: 74
+        a_four_3 :int 5
+        b_four_3 :int 0 - 7
+        x_four_3 :int 0 - 2
+        y_four_3 :int 11
+        c_four_3 :int Probe\g_four\four(a_four_3, b_four_3, x_four_3, y_four_3)
+        if: f_four(a_four_3, b_four_3, x_four_3, y_four_3) != c_four_3
+            return: 73
+        i_four_3 :longlong 0
+        if: SljitInt\walked_n\asked(live_four, method_four, 4U, a_four_3, b_four_3, x_four_3, y_four_3, @i_four_3) = 0 || i_four_3 != (cast: (longlong) c_four_3)
+            return: 74
+        a_four_4 :int 1000
+        b_four_4 :int 999
+        x_four_4 :int 998
+        y_four_4 :int 997
+        c_four_4 :int Probe\g_four\four(a_four_4, b_four_4, x_four_4, y_four_4)
+        if: f_four(a_four_4, b_four_4, x_four_4, y_four_4) != c_four_4
+            return: 73
+        i_four_4 :longlong 0
+        if: SljitInt\walked_n\asked(live_four, method_four, 4U, a_four_4, b_four_4, x_four_4, y_four_4, @i_four_4) = 0 || i_four_4 != (cast: (longlong) c_four_4)
+            return: 74
+        a_four_5 :int 4600
+        b_four_5 :int 1000
+        x_four_5 :int 46000
+        y_four_5 :int 0 - 46000
+        c_four_5 :int Probe\g_four\four(a_four_5, b_four_5, x_four_5, y_four_5)
+        if: f_four(a_four_5, b_four_5, x_four_5, y_four_5) != c_four_5
+            return: 73
+        i_four_5 :longlong 0
+        if: SljitInt\walked_n\asked(live_four, method_four, 4U, a_four_5, b_four_5, x_four_5, y_four_5, @i_four_5) = 0 || i_four_5 != (cast: (longlong) c_four_5)
+            return: 74
+        group_maximum :@KernelLmx SljitInt\node_word\named(probe "g_maximum")
+        if: group_maximum = 0
+            return: 75
+        code_maximum :@ SljitEmit\method\compile(group_maximum, SljitInt\node_word\named(group_maximum "maximum"), @fault)
+        if: code_maximum = 0 || fault != 0
+            return: 76
+        f_maximum :@S code_maximum
+        live_maximum :@KernelLmx SljitInt\node_word\named(own_probe "g_maximum")
+        method_maximum :@KernelLmx SljitInt\node_word\named(live_maximum "maximum")
+        if: live_maximum = 0 || method_maximum = 0
+            return: 77
+        if: Probe\g_maximum\maximum(0, 0) != 2147483647
+            return: 86
+        a_maximum_0 :int 0
+        b_maximum_0 :int 0
+        c_maximum_0 :int Probe\g_maximum\maximum(a_maximum_0, b_maximum_0)
+        if: f_maximum(a_maximum_0, b_maximum_0) != c_maximum_0
+            return: 78
+        i_maximum_0 :longlong 0
+        if: SljitInt\walked\asked(live_maximum, method_maximum, a_maximum_0, b_maximum_0, @i_maximum_0) = 0 || i_maximum_0 != (cast: (longlong) c_maximum_0)
+            return: 79
+        a_maximum_1 :int 3
+        b_maximum_1 :int 4
+        c_maximum_1 :int Probe\g_maximum\maximum(a_maximum_1, b_maximum_1)
+        if: f_maximum(a_maximum_1, b_maximum_1) != c_maximum_1
+            return: 78
+        i_maximum_1 :longlong 0
+        if: SljitInt\walked\asked(live_maximum, method_maximum, a_maximum_1, b_maximum_1, @i_maximum_1) = 0 || i_maximum_1 != (cast: (longlong) c_maximum_1)
+            return: 79
+        a_maximum_2 :int 0 - 3
+        b_maximum_2 :int 4
+        c_maximum_2 :int Probe\g_maximum\maximum(a_maximum_2, b_maximum_2)
+        if: f_maximum(a_maximum_2, b_maximum_2) != c_maximum_2
+            return: 78
+        i_maximum_2 :longlong 0
+        if: SljitInt\walked\asked(live_maximum, method_maximum, a_maximum_2, b_maximum_2, @i_maximum_2) = 0 || i_maximum_2 != (cast: (longlong) c_maximum_2)
+            return: 79
+        a_maximum_3 :int 5
+        b_maximum_3 :int 0 - 7
+        c_maximum_3 :int Probe\g_maximum\maximum(a_maximum_3, b_maximum_3)
+        if: f_maximum(a_maximum_3, b_maximum_3) != c_maximum_3
+            return: 78
+        i_maximum_3 :longlong 0
+        if: SljitInt\walked\asked(live_maximum, method_maximum, a_maximum_3, b_maximum_3, @i_maximum_3) = 0 || i_maximum_3 != (cast: (longlong) c_maximum_3)
+            return: 79
+        a_maximum_4 :int 0 - 11
+        b_maximum_4 :int 0 - 13
+        c_maximum_4 :int Probe\g_maximum\maximum(a_maximum_4, b_maximum_4)
+        if: f_maximum(a_maximum_4, b_maximum_4) != c_maximum_4
+            return: 78
+        i_maximum_4 :longlong 0
+        if: SljitInt\walked\asked(live_maximum, method_maximum, a_maximum_4, b_maximum_4, @i_maximum_4) = 0 || i_maximum_4 != (cast: (longlong) c_maximum_4)
+            return: 79
+        a_maximum_5 :int 46000
+        b_maximum_5 :int 46000
+        c_maximum_5 :int Probe\g_maximum\maximum(a_maximum_5, b_maximum_5)
+        if: f_maximum(a_maximum_5, b_maximum_5) != c_maximum_5
+            return: 78
+        i_maximum_5 :longlong 0
+        if: SljitInt\walked\asked(live_maximum, method_maximum, a_maximum_5, b_maximum_5, @i_maximum_5) = 0 || i_maximum_5 != (cast: (longlong) c_maximum_5)
+            return: 79
+        group_deep31 :@KernelLmx SljitInt\node_word\named(probe "g_deep31")
+        if: group_deep31 = 0
+            return: 80
+        code_deep31 :@ SljitEmit\method\compile(group_deep31, SljitInt\node_word\named(group_deep31 "deep31"), @fault)
+        if: code_deep31 = 0 || fault != 0
+            return: 81
+        f_deep31 :@S code_deep31
+        live_deep31 :@KernelLmx SljitInt\node_word\named(own_probe "g_deep31")
+        method_deep31 :@KernelLmx SljitInt\node_word\named(live_deep31 "deep31")
+        if: live_deep31 = 0 || method_deep31 = 0
+            return: 82
+        a_deep31_0 :int 0
+        b_deep31_0 :int 0
+        c_deep31_0 :int Probe\g_deep31\deep31(a_deep31_0, b_deep31_0)
+        if: f_deep31(a_deep31_0, b_deep31_0) != c_deep31_0
+            return: 83
+        i_deep31_0 :longlong 0
+        if: SljitInt\walked\asked(live_deep31, method_deep31, a_deep31_0, b_deep31_0, @i_deep31_0) = 0 || i_deep31_0 != (cast: (longlong) c_deep31_0)
+            return: 84
+        a_deep31_1 :int 3
+        b_deep31_1 :int 4
+        c_deep31_1 :int Probe\g_deep31\deep31(a_deep31_1, b_deep31_1)
+        if: f_deep31(a_deep31_1, b_deep31_1) != c_deep31_1
+            return: 83
+        i_deep31_1 :longlong 0
+        if: SljitInt\walked\asked(live_deep31, method_deep31, a_deep31_1, b_deep31_1, @i_deep31_1) = 0 || i_deep31_1 != (cast: (longlong) c_deep31_1)
+            return: 84
+        a_deep31_2 :int 0 - 3
+        b_deep31_2 :int 4
+        c_deep31_2 :int Probe\g_deep31\deep31(a_deep31_2, b_deep31_2)
+        if: f_deep31(a_deep31_2, b_deep31_2) != c_deep31_2
+            return: 83
+        i_deep31_2 :longlong 0
+        if: SljitInt\walked\asked(live_deep31, method_deep31, a_deep31_2, b_deep31_2, @i_deep31_2) = 0 || i_deep31_2 != (cast: (longlong) c_deep31_2)
+            return: 84
+        a_deep31_3 :int 5
+        b_deep31_3 :int 0 - 7
+        c_deep31_3 :int Probe\g_deep31\deep31(a_deep31_3, b_deep31_3)
+        if: f_deep31(a_deep31_3, b_deep31_3) != c_deep31_3
+            return: 83
+        i_deep31_3 :longlong 0
+        if: SljitInt\walked\asked(live_deep31, method_deep31, a_deep31_3, b_deep31_3, @i_deep31_3) = 0 || i_deep31_3 != (cast: (longlong) c_deep31_3)
+            return: 84
+        a_deep31_4 :int 0 - 11
+        b_deep31_4 :int 0 - 13
+        c_deep31_4 :int Probe\g_deep31\deep31(a_deep31_4, b_deep31_4)
+        if: f_deep31(a_deep31_4, b_deep31_4) != c_deep31_4
+            return: 83
+        i_deep31_4 :longlong 0
+        if: SljitInt\walked\asked(live_deep31, method_deep31, a_deep31_4, b_deep31_4, @i_deep31_4) = 0 || i_deep31_4 != (cast: (longlong) c_deep31_4)
+            return: 84
+        a_deep31_5 :int 46000
+        b_deep31_5 :int 46000
+        c_deep31_5 :int Probe\g_deep31\deep31(a_deep31_5, b_deep31_5)
+        if: f_deep31(a_deep31_5, b_deep31_5) != c_deep31_5
+            return: 83
+        i_deep31_5 :longlong 0
+        if: SljitInt\walked\asked(live_deep31, method_deep31, a_deep31_5, b_deep31_5, @i_deep31_5) = 0 || i_deep31_5 != (cast: (longlong) c_deep31_5)
+            return: 84
+        group_five :@KernelLmx SljitInt\node_word\named(probe "g_five")
+        if: group_five = 0
+            return: 104
+        fault := 0
+        code_five :@ SljitEmit\method\compile(group_five, SljitInt\node_word\named(group_five "five"), @fault)
+        if: code_five != 0 || fault != 15
+            return: 101
+        group_big :@KernelLmx SljitInt\node_word\named(probe "g_big")
+        if: group_big = 0
+            return: 105
+        fault := 0
+        code_big :@ SljitEmit\method\compile(group_big, SljitInt\node_word\named(group_big "big"), @fault)
+        if: code_big != 0 || fault != 15
+            return: 102
+        group_deep33 :@KernelLmx SljitInt\node_word\named(probe "g_deep33")
+        if: group_deep33 = 0
+            return: 106
+        fault := 0
+        code_deep33 :@ SljitEmit\method\compile(group_deep33, SljitInt\node_word\named(group_deep33 "deep33"), @fault)
+        if: code_deep33 != 0 || fault != 15
+            return: 103
+        return: 0
+end: SljitInt

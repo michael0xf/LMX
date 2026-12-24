@@ -1,0 +1,18 @@
+21:26:27 start t1 places=1 free=5385MiB cmd=sleep 20
+21:26:27 start t4 places=2 free=5385MiB cmd=sleep 20
+21:26:47 end t1 places=1 rc=0
+21:26:47 end t4 places=2 rc=0
+21:26:47 start t5 places=2 free=5057MiB cmd=sleep 20
+21:26:47 start t3 places=1 free=5057MiB cmd=sleep 20
+21:27:07 end t5 places=2 rc=0
+21:27:07 end t3 places=1 rc=0
+21:27:07 start t2 places=1 free=4892MiB cmd=sleep 20
+21:27:27 end t2 places=1 rc=0
+21:27:34 start t7 places=1 free=5663MiB cmd=sleep 15
+21:27:34 start t6 places=2 free=5664MiB cmd=sleep 15
+21:27:49 end t7 places=1 rc=0
+21:27:49 end t6 places=2 rc=0
+21:27:49 start t8 places=1 free=5392MiB cmd=sleep 1
+21:27:50 end t8 places=1 rc=0
+21:27:52 start w1 places=1 2 free=5814MiB cmd=sleep 5
+21:27:57 end w1 places=1 2 rc=0

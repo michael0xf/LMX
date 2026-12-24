@@ -1,0 +1,23 @@
+include: "<stddef.h>"
+
+# (4) ten operations on int in the body of a loop of 10^9 turns (haiku, for opus's window): nine steps of a that net to zero over the turn,
+# and n counts the turns; a stays within -1..4, n below 2^31, and the answer is 0 (a = 0 and n = 10^9 at the end)
+LoopTenOps:
+    import: @layout
+    return: int
+    run:
+        n :int 0
+        a :int 0
+        while: n < 1000000000
+            a := a + 2
+            a := a - 1
+            a := a + 3
+            a := a - 2
+            a := a + 1
+            a := a - 3
+            a := a + 4
+            a := a - 5
+            a := a + 1
+            n := n + 1
+        return: a + (n - 1000000000)
+end: LoopTenOps

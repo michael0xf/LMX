@@ -53,3 +53,7 @@ What (b) becomes (Opus): the graph's cell holds the reference to the method's St
 ## A method of the Structure that holds the pointer (24 December, open)
 
 `Holder` with `read: return: Holder\model\a` answers 15; every other method reads it. Seen with marked exits: inside `Holder`, the name `Holder` leads to what the method declares, where `model` is no record of a pointer; taking the Structure from the root of the graph, and the field by its cell, did not yet change the answer. Case: root_through_own (refused:15). Not broken C in any tried form.
+
+### Cause found (24 December, 03:50)
+
+`Holder\model\a` is 15 when `Holder` holds a method because the builder's `aimed` (builder.lm2) does not turn `model :@Model @Model` into a record inside a level that `is_method` answers for, so the field stays a declaration. Skipping the exclusion for a level that holds methods of its own makes the record (generations equal, root_through still passes), and then both cases stop at the next layer: «a cast TYPE that is not one system TYPE name … at the name cast», where the method reads the field as its own input and its TYPE is spelled from the record. So the mend is the two together. Cases: path_through_root, root_through_own.

@@ -1,7 +1,8 @@
 include: "<stddef.h>"
 
 # NEGATIVE CONTROL B (helper, 24 December 2026; not the deliverable): this copy of the check changes one unnamed literal of the GRAPH after the
-# Builder ran (its stored value plus one, see AtomsNegativeUnnamed respell), so the Reader literal of the same text must come out missing; the census is the check's own.
+# Builder ran (a literal spelled as written: one character of its spelling; a number: its stored value plus one; see AtomsNegativeUnnamed respell),
+# so the Reader literal of the same text must come out missing; the census is the census of the check itself.
 # The check atoms in graph (the coordinator, 24 December 2026; fable_pc's point 6 of dev/k3-actors/fable/WALK-NOTES-20261222.md, section 23): every
 # atom and literal of the Reader's material of a source is found in the graph that the Builder makes of the same source, counted by field. The
 # entry is AtomsNegativeUnnamed\run (the case atoms_negative_unnamed of rows_negative_unnamed.tsv, expected exit 1). The sources are read as the pair and the parser set read
@@ -730,8 +731,10 @@ AtomsNegativeUnnamed:
         arena :@KernelArena
         root :@KernelLmx
         return: int
-        # NEGATIVE CONTROL B (not the deliverable): changes the first unnamed literal of the graph after the Builder ran. Its stored value's first byte
-        # rises by one, so the printer writes another spelling for it. 1 where one literal was changed, 0 where the graph holds none
+        # NEGATIVE CONTROL B (not the deliverable): changes the first unnamed literal of the graph after the Builder ran, so that the printer writes
+        # another canonical spelling for it. A literal spelled as written (TYPE literal_spelling: its value holds the characters of its spelling) has
+        # the character at place 1 of that spelling changed (y, or z where it is y); a number has its first stored byte raised by one. 1 where one
+        # literal was changed, 0 where the graph holds no unnamed literal
         first:
             walk :@GraphWalkState GraphWalk\arena_structure\open(arena root)
             if: walk = 0
@@ -745,10 +748,20 @@ AtomsNegativeUnnamed:
                         Platform\text\line("negative control B: canonical spelling of the first unnamed literal of the graph, before the change:")
                         Platform\text_count\line(before\out before\used)
                         AtomsNegativeUnnamed\literal_page\close(before)
-                        chars :@char (cast: (@char) walk\value)
-                        chars[0] := (cast: (char) (chars[0] + 1))
+                        if: walk\type = Types\arena_to_ref_lmx\literal_spelling(arena)
+                            held :@@ (cast: (@@) walk\value)
+                            characters :@KernelLmx (cast: (@KernelLmx) held@)
+                            spelt :@char (cast: (@char) characters\storage)
+                            if: length(characters) >= 2U
+                                if: spelt[1] = 'y'
+                                    spelt[1] := 'z'
+                                else:
+                                    spelt[1] := 'y'
+                        else:
+                            chars :@char (cast: (@char) walk\value)
+                            chars[0] := (cast: (char) (chars[0] + 1))
                         after :@PrinterState AtomsNegativeUnnamed\unnamed_literal\spell(arena walk\value)
-                        Platform\text\line("negative control B: and after the change (its first stored byte plus one):")
+                        Platform\text\line("negative control B: and after the change:")
                         Platform\text_count\line(after\out after\used)
                         AtomsNegativeUnnamed\literal_page\close(after)
                         changed := 1

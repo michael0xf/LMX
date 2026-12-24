@@ -1,0 +1,4 @@
+Modifiers_arena_name_to_int_modifier: as the previous caller 0; as the repeat caller 0 (by value_type_of 0, by fill 0); of all repeats 137809022 (0.0000 %)
+Admission_arena_value_number: as the previous caller 2732777; as the repeat caller 2733733 (by value_type_of 2733733, by fill 0); of all repeats 137809022 (1.9837 %)
+Graph_cell_asked_fill: as the previous caller 13679946; as the repeat caller 13679946 (by value_type_of 13679946, by fill 0); of all repeats 137809022 (9.9267 %)
+Printer_arena_place_field: as the previous caller 51114482; as the repeat caller 50981504 (by value_type_of 46016925, by fill 4964579); of all repeats 137809022 (36.9943 %)

@@ -1,0 +1,4 @@
+fill: definition l_Graph_cell_asked_fill_f862d853c2030c8b hook after line 20285
+vtype: definition l_Records_value_type_of_c049245e97768a6c hook after line 19443
+step: definition l_GraphWalk_walk_to_int_step_04d9ce2569ca9bfb hook after line 50776
+written: /tmp/k3-helper-askpairs/ask.c (84015 lines)

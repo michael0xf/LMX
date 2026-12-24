@@ -1,0 +1,140 @@
+calls (instrumented run): fill 13679946, vtype 285829292, step 4056436
+asks of cells: 138423367 (fill and mapped vtype); repeats: 137809022; repeats in the same walk step: 114134465
+vtype calls on values never met as a fill: 161085871; values stored: 498470; cells used: 614345; pairs: 602; table full: 0
+pairs counted: 137809022 (must equal the repeats: yes)
+
+repeats by route (previous -> repeat); route 1 = fill, route 2 = value_type_of:
+  2 -> 2     111063475   80.59 %
+  1 -> 2      13679946    9.93 %
+  2 -> 1      13065601    9.48 %
+repeats by walk step: same step 114134465 (82.82 %), other steps 23674557
+
+top 40 pairs (previous caller and route -> repeat caller and route), all routes:
+         count  step  previous caller                                route  repeat caller                                  route
+      27774839  same  Printer_arena_place_field                      2     Printer_arena_place_field                      2   
+      13679946  same  Graph_cell_asked_fill                          2     Types_value_to_ref_lmx_family                  2   
+       8049189  other  Walk_state_name_to_ref_lmx_inline              2     Walk_state_name_to_ref_lmx_inline              2   
+       5265118  same  Printer_arena_place_field                      1     Graph_cell_asked_fill                          2   
+       4987734  other  Printer_arena_place_field                      2     Printer_arena_place_field                      2   
+       4776410  same  Printer_arena_place_field                      2     Printer_arena_place_field                      1   
+       4626104  same  Walk_state_name_to_ref_lmx_inline              2     Walk_state_name_to_ref_lmx_inline              2   
+       2875799  same  Builder_arena_place_named_declared_to_re       2     Builder_arena_place_named_declared_to_re       2   
+       2844731  same  Walk_state_slot_limit_into_to_int_headed       1     Graph_cell_asked_fill                          2   
+       2750195  same  Records_arena_list_child_to_size_t_posit       2     Walk_state_slot_limit_into_to_int_headed       1   
+       2737785  same  Types_value_to_ref_lmx_family                  2     Records_arena_list_child_to_size_t_posit       2   
+       2605047  same  Types_value_to_ref_lmx_family                  2     Admission_arena_value_number                   2   
+       2511892  same  GraphWalk_walk_to_int_step                     1     Graph_cell_asked_fill                          2   
+       2458877  same  Records_arena_list_child_to_size_t_posit       2     Records_arena_list_child_to_size_t_posit       2   
+       2276630  same  Builder_arena_place_declared_to_ref_lmx_       2     Builder_arena_place_named_declared_to_re       2   
+       2272444  same  Types_value_to_ref_lmx_family                  2     Printer_arena_place_field                      2   
+       2227983  same  Builder_arena_place_named_declared_to_re       2     Builder_arena_place_named_declared_to_re       2   
+       2199972  same  Admission_arena_value_number                   2     Admission_arena_value_spelled                  2   
+       2100232  same  Builder_arena_slot_depth_to_ref_lmx_poin       2     Printer_arena_place_field                      2   
+       1988936  same  Builder_arena_place_named_declared_to_re       2     Builder_arena_slot_depth_to_ref_lmx_poin       2   
+       1938683  other  Builder_arena_place_named_declared_to_re       2     Builder_arena_place_named_declared_to_re       2   
+       1839304  same  Builder_arena_place_named_declared_to_re       2     Printer_arena_place_field                      2   
+       1704585  same  Printer_arena_place_field                      2     Builder_arena_place_named_declared_to_re       2   
+       1569591  same  Builder_arena_slot_depth_to_ref_lmx_poin       2     Builder_arena_slot_depth_to_ref_lmx_poin       2   
+       1504843  same  Printer_arena_place_field                      2     Builder_arena_place_named_declared_to_re       2   
+       1443061  same  Walk_state_through_to_int_pointer              1     Graph_cell_asked_fill                          2   
+       1400814  other  Types_value_to_ref_lmx_family                  2     GraphWalk_walk_to_int_step                     1   
+       1389064  same  Printer_arena_place_field                      2     Builder_arena_place_declared_to_ref_lmx_       2   
+       1359244  other  Types_value_to_ref_lmx_family                  2     Printer_arena_place_field                      2   
+       1075220  same  Walk_state_container_cell_into_to_int_vi       2     Printer_arena_place_field                      2   
+       1060846  same  Types_value_to_ref_lmx_family                  2     Types_value_to_ref_lmx_family                  2   
+        858375  same  Builder_arena_place_named_declared_to_re       2     Builder_arena_place_declared_to_ref_lmx_       2   
+        779342  same  Admission_arena_value_spelled                  2     Printer_arena_place_field                      2   
+        628434  same  Builder_arena_place_named_declared_to_re       2     Walk_state_container_cell_into_to_int_vi       2   
+        603797  other  Types_value_to_ref_lmx_family                  2     Walk_state_through_to_int_pointer              1   
+        557384  same  Builder_arena_place_named_declared_to_re       2     Printer_arena_place_field                      2   
+        534977  same  Walk_state_holder_at_to_int_cell               1     Graph_cell_asked_fill                          2   
+        529894  other  Admission_arena_value_spelled                  2     Printer_arena_place_field                      2   
+        515769  other  Walk_state_name_to_ref_lmx_inline              2     Printer_arena_place_field                      2   
+        515704  same  Walk_state_slot_to_int_disabled                1     Graph_cell_asked_fill                          2   
+
+repeats asked by value_type_of (route 2 is the repeat): by the repeat caller, with the previous caller of the same cell:
+  repeats by value_type_of: 124743421 (90.52 % of all repeats)
+      46016925   36.89 %  Printer_arena_place_field
+      15194210   12.18 %  Types_value_to_ref_lmx_family
+      13934587   11.17 %  Walk_state_name_to_ref_lmx_inline
+      13683425   10.97 %  Builder_arena_place_named_declared_to_re
+      13679946   10.97 %  Graph_cell_asked_fill
+       5386257    4.32 %  Records_arena_list_child_to_size_t_posit
+       3812432    3.06 %  Builder_arena_slot_depth_to_ref_lmx_poin
+       2733733    2.19 %  Admission_arena_value_number
+       2419926    1.94 %  Builder_arena_place_declared_to_ref_lmx_
+       2199972    1.76 %  Admission_arena_value_spelled
+       1169756    0.94 %  Walk_state_container_cell_into_to_int_vi
+        791329    0.63 %  Types_arena_record_to_ref_lmx_numeric
+        680666    0.55 %  Walk_state_index_to_int_cell
+        518280    0.42 %  Builder_arena_member_to_ref_ref_value
+        418656    0.34 %  Writer_arena_place_list_to_int_use
+        328200    0.26 %  WalkText_arena_slot_to_lmx_recorded
+        303091    0.24 %  Walk_state_slot_to_int_fold_number
+        268622    0.22 %  Walk_state_slot_to_int_kept
+        230113    0.18 %  Walk_state_slot_out_to_int_literal
+        182151    0.15 %  UnitDeclarations_arena_holder_out_to_int
+        138654    0.11 %  Builder_arena_head_status_to_ref_lmx_cla
+        116814    0.09 %  Builder_arena_root_from_graph
+        116702    0.09 %  Walk_state_slot_to_int_open_number
+        100041    0.08 %  Printer_arena_value_name_matches
+         69327    0.06 %  Walk_state_head_to_ref_lmx_base
+         58470    0.05 %  Builder_arena_structure_at_to_int_owed
+         58470    0.05 %  Builder_arena_structure_at_to_int_aimed
+         27558    0.02 %  Builder_arena_structure_index_status_to_
+         21933    0.02 %  Printer_arena_value_to_int_written
+         17430    0.01 %  Printer_state_value_literal
+         12806    0.01 %  Printer_state_value_declared
+         11451    0.01 %  Printer_arena_value_head
+          9444    0.01 %  Writer_state_slot_record
+          5896    0.00 %  L1EmitStmt_local_at_write
+          5509    0.00 %  UnitDeclarations_arena_groups_count_word
+          5009    0.00 %  Writer_state_slot_valued
+          4704    0.00 %  L1EmitExpr_one_step
+          3674    0.00 %  Walk_state_slot_indent_text_to_int_state
+          1568    0.00 %  Builder_arena_level_slot_name_to_int_exp
+          1024    0.00 %  Walk_state_into_to_int_find
+
+the previous askers of those repeats (the caller and route of the question before the repeat):
+      39842633   31.94 %  route 2  Printer_arena_place_field
+      13679946   10.97 %  route 2  Graph_cell_asked_fill
+      13629973   10.93 %  route 2  Walk_state_name_to_ref_lmx_inline
+      13444309   10.78 %  route 2  Builder_arena_place_named_declared_to_re
+      11962687    9.59 %  route 2  Types_value_to_ref_lmx_family
+       5265118    4.22 %  route 1  Printer_arena_place_field
+       3803671    3.05 %  route 2  Builder_arena_slot_depth_to_ref_lmx_poin
+       2894916    2.32 %  route 1  Walk_state_slot_limit_into_to_int_headed
+       2625586    2.10 %  route 2  Records_arena_list_child_to_size_t_posit
+       2593200    2.08 %  route 2  Admission_arena_value_number
+       2511892    2.01 %  route 1  GraphWalk_walk_to_int_step
+       2343742    1.88 %  route 2  Builder_arena_place_declared_to_ref_lmx_
+       1827379    1.46 %  route 2  Admission_arena_value_spelled
+       1443061    1.16 %  route 1  Walk_state_through_to_int_pointer
+       1075220    0.86 %  route 2  Walk_state_container_cell_into_to_int_vi
+        722232    0.58 %  route 2  Types_arena_record_to_ref_lmx_numeric
+        667495    0.54 %  route 2  Walk_state_index_to_int_cell
+        534977    0.43 %  route 1  Walk_state_holder_at_to_int_cell
+        515704    0.41 %  route 1  Walk_state_slot_to_int_disabled
+        511724    0.41 %  route 2  Builder_arena_member_to_ref_ref_value
+        485532    0.39 %  route 1  Walk_state_step_out_to_int_advance
+        328074    0.26 %  route 2  WalkText_arena_slot_to_lmx_recorded
+        303091    0.24 %  route 2  Walk_state_slot_to_int_fold_number
+        267773    0.21 %  route 2  Walk_state_slot_to_int_kept
+        263681    0.21 %  route 2  Writer_arena_place_list_to_int_use
+        230113    0.18 %  route 2  Walk_state_slot_out_to_int_literal
+        173895    0.14 %  route 2  UnitDeclarations_arena_holder_out_to_int
+        138534    0.11 %  route 2  Builder_arena_head_status_to_ref_lmx_cla
+        116814    0.09 %  route 2  Builder_arena_root_from_graph
+        116702    0.09 %  route 2  Walk_state_slot_to_int_open_number
+        100041    0.08 %  route 2  Printer_arena_value_name_matches
+         69327    0.06 %  route 2  Walk_state_head_to_ref_lmx_base
+         58470    0.05 %  route 2  Builder_arena_structure_at_to_int_owed
+         53712    0.04 %  route 2  Builder_arena_structure_at_to_int_aimed
+         27558    0.02 %  route 2  Builder_arena_structure_index_status_to_
+         17555    0.01 %  route 2  Printer_arena_value_to_int_written
+         13696    0.01 %  route 1  Walk_state_places_names_collect_collect
+         13527    0.01 %  route 1  Walk_state_places_names_scan_scan
+         11451    0.01 %  route 2  Printer_arena_value_head
+         10392    0.01 %  route 2  Printer_state_value_declared
+
+the same repeats, with the walk step: same 104749407, other 19994014

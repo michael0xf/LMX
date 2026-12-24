@@ -42,3 +42,9 @@ The builder change does not go into main without the interpreter part: the inter
 - `block_defaults` (3, 7, 8: `F\sum()`, `F\sum(5)`, `F\sum(b := 7)`) PASSES as the kernel stands (:403-406): it is the guard of the change.
 - A mixed block `int: a b c := 1` stays a tree for now; by :1472 («a grouped type head retains a dense named array») it belongs to the dense Array too, once an element without a value has its mark.
 - The kernel has three all-valued DATA blocks, all input defaults: l1_emit_fn.lm2:20-23 (`@KernelLmx:`), l1_emit_stmt.lm2:14-17 (`size_t:`), l1_path.lm2:10-14 (`@KernelLmx:`) (finder).
+
+## Size and order (24 December)
+
+- The walk tests `:=` in 25 places (the interpreter in 8); other readers iterate a block's cells without that test. They read names and values of declarations from the tree.
+- A dense Array holds finished values only: a block with a computed initializer (`b := limit`, `b := f()`) cannot be one at build time. Only a block whose every value is a literal becomes the record; the others stay trees.
+- Order: (1) one way in walk.lm2 to go over the declarations of a block (name, value), every reader through it, no behaviour change: the generated C stays the same byte for byte; (2) the builder makes the record for all-literal blocks and that one way learns to read it, with the interpreter and the Writer (mac-sonnet), in one laying.

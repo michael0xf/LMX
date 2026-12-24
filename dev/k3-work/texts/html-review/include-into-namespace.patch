@@ -1,0 +1,22 @@
+--- a/html/LMX_grammar.en.md
++++ b/html/LMX_grammar.en.md
+@@ -1090,7 +1090,7 @@ An ordinary user Structure with the same name retains its own paths, such as `ne
+ 
+ One dot between an initial identifier and its first member is accepted for any identifier root: `library.member`, `library.member\child`, `import: library.*`. The known-package inventory does not restrict lexical parsing; name resolution determines whether the name exists and what it denotes.
+ 
+-`include` inserts the named file into the current source. When that file declares a kernel package, the name is a Structure of this text and its fields stay structural: `include: "../math.lm2"` is followed by `math\transform\pffft\pffft_transform_t`. The same holds for every kernel package. Documentation and examples that do not include the package source write the first step with a dot, as in `math.sdl\case\double\x\sqrt`.
++`include` brings the Structures of the named file into the namespace where it is written; the graph keeps the written `include`. When that file declares a kernel package, its name is then an ordinary Structure of that namespace, and its fields are reached structurally: `include: "../math.lm2"` is followed by `math\transform\pffft\pffft_transform_t`. The same holds for every kernel package. Documentation and examples that do not include the package source write the first step with a dot, as in `math.sdl\case\double\x\sqrt`.
+ 
+ A repeated name is selected by a zero-based occurrence: `S\(number)field`. The whole `(number)field` head is retained, with the number expression and name or call inside. Count all same-named fields of the owner before testing type or callability. `S\ (number)field` and `S\(number) field` violate adjacency.
+ 
+--- a/html/LMX_grammar.ru.md
++++ b/html/LMX_grammar.ru.md
+@@ -1090,7 +1090,7 @@ a .(level())+ b
+ 
+ Запись с одной точкой между основой и первым полем допускается для любой основы-идентификатора: `library.member`, `library.member\child`, `import: library.*`. Перечень известных пакетов не ограничивает лексический разбор; существование и роль имени устанавливаются при разрешении ссылки.
+ 
+-`include` вставляет указанный файл в текущий исходник. Если файл объявляет пакет ядра, это имя уже является Structure данного текста, и её поля пишутся структурным путём: после `include: "../math.lm2"` следует `math\transform\pffft\pffft_transform_t`. Так же устроен любой пакет ядра. Документация и примеры без такого `include` отделяют первое поле точкой, как в `math.sdl\case\double\x\sqrt`.
++`include` вносит Structure указанного файла в пространство имён, где он записан; в графе остаётся записанный `include`. Если файл объявляет пакет ядра, его имя становится обычной Structure этого пространства имён, и её поля пишутся структурным путём: после `include: "../math.lm2"` следует `math\transform\pffft\pffft_transform_t`. Так же устроен любой пакет ядра. Документация и примеры без такого `include` отделяют первое поле точкой, как в `math.sdl\case\double\x\sqrt`.
+ 
+ Повторное имя выбирается номером с нуля: `S\(number)field`. Голова `(number)field` сохраняется полностью; внутри — выражение номера и имя либо вызов. Номер считают среди всех одноимённых полей владельца, без фильтрации по типу или возможности вызова. Пробел в `S\ (number)field` или `S\(number) field` нарушает примыкание.
+ 

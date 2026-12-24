@@ -7,17 +7,17 @@ Clerk:
         price :int
         return: int
         of:
-            db :@ Sqlite.path_to_ref\opened(path)
+            db :@ Sqlite.path_to_ref\open(path)
             if: db = 0
                 return: -1
-            Sqlite.db_text_to_int\run(db "pragma busy_timeout = 5000")
-            put :@ Sqlite.db_text_to_ref\prepared(db "insert into purchase values(?)")
+            Sqlite.db_text_to_int\exec(db "pragma busy_timeout = 5000")
+            put :@ Sqlite.db_text_to_ref\prepare(db "insert into purchase values(?)")
             done :int -2
             if: put != 0
-                Sqlite.statement_place_int_to_int\bound(put 1 price)
-                done := Sqlite.statement_to_int\next(put)
-                Sqlite.statement_to_int\finished(put)
-            Sqlite.db_to_int\closed(db)
+                Sqlite.statement_place_int_to_int\bind(put 1 price)
+                done := Sqlite.statement_to_int\step(put) - Sqlite.code\done()
+                Sqlite.statement_to_int\finalize(put)
+            Sqlite.db_to_int\close(db)
             if: done != 0
                 return: done
             return: price
@@ -37,20 +37,20 @@ Shop:
     sum:
         return: int
         of:
-            all :@ Sqlite.db_text_to_ref\prepared(Shop\db "select sum(price) from purchase")
+            all :@ Sqlite.db_text_to_ref\prepare(Shop\db "select sum(price) from purchase")
             if: all = 0
                 return: -1
             given :int -2
-            if: Sqlite.statement_to_int\next(all) = 1
-                given := Sqlite.statement_column_to_int\value(all 0)
-            Sqlite.statement_to_int\finished(all)
+            if: Sqlite.statement_to_int\step(all) = Sqlite.code\row()
+                given := Sqlite.statement_column_to_int\column(all 0)
+            Sqlite.statement_to_int\finalize(all)
             return: given
     return: int
     of:
         Shop\turn := Shop\turn + 1
         if: Shop\turn = 1
-            Shop\db := Sqlite.path_to_ref\opened(Shop\file)
-            if: Shop\db = 0 || Sqlite.db_text_to_int\run(Shop\db "pragma busy_timeout = 5000; drop table if exists purchase; create table purchase(price integer)") != 0
+            Shop\db := Sqlite.path_to_ref\open(Shop\file)
+            if: Shop\db = 0 || Sqlite.db_text_to_int\exec(Shop\db "pragma busy_timeout = 5000; drop table if exists purchase; create table purchase(price integer)") != 0
                 return: 2
             asked :@ sys.thread(@Clerk)
             i :int 1
@@ -69,7 +69,7 @@ Shop:
             sys.endturn()
         total :int Shop\sum\of()
         c.printf("%d answers, %d failed, %d in all\n" Shop\answered Shop\failed total)
-        Sqlite.db_to_int\closed(Shop\db)
+        Sqlite.db_to_int\close(Shop\db)
         if: total != 1830 || Shop\failed != 0 || Shop\counted < 2
             return: 1
         return: 0

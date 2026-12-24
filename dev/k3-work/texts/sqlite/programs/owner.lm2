@@ -9,35 +9,35 @@ Store:
         now:
             if: Store\db != 0
                 return: 0
-            Store\db := Sqlite.path_to_ref\opened(":memory:")
+            Store\db := Sqlite.path_to_ref\open(":memory:")
             if: Store\db = 0
                 return: 1
-            return: Sqlite.db_text_to_int\run(Store\db "create table purchase(price integer)")
+            return: Sqlite.db_text_to_int\exec(Store\db "create table purchase(price integer)")
     add:
         price :int
         return: int
         of:
             if: Store\opened\now() != 0
                 return: -1
-            put :@ Sqlite.db_text_to_ref\prepared(Store\db "insert into purchase values(?)")
+            put :@ Sqlite.db_text_to_ref\prepare(Store\db "insert into purchase values(?)")
             if: put = 0
                 return: -2
-            Sqlite.statement_place_int_to_int\bound(put 1 price)
-            done :int Sqlite.statement_to_int\next(put)
-            Sqlite.statement_to_int\finished(put)
+            Sqlite.statement_place_int_to_int\bind(put 1 price)
+            done :int Sqlite.statement_to_int\step(put) - Sqlite.code\done()
+            Sqlite.statement_to_int\finalize(put)
             if: done != 0
                 return: -3
             return: price
     sum:
         return: int
         of:
-            all :@ Sqlite.db_text_to_ref\prepared(Store\db "select sum(price) from purchase")
+            all :@ Sqlite.db_text_to_ref\prepare(Store\db "select sum(price) from purchase")
             if: all = 0
                 return: -1
             given :int -2
-            if: Sqlite.statement_to_int\next(all) = 1
-                given := Sqlite.statement_column_to_int\value(all 0)
-            Sqlite.statement_to_int\finished(all)
+            if: Sqlite.statement_to_int\step(all) = Sqlite.code\row()
+                given := Sqlite.statement_column_to_int\column(all 0)
+            Sqlite.statement_to_int\finalize(all)
             return: given
 Totals:
     count :int 0

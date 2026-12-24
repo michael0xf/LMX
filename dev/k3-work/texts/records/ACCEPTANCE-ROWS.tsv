@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_records	interpreter_records.lm2	InterpreterRecords\run	0	a field of a record of the registry of C through a pointer in the interpreter: read, written, its address, a path through it; refused to a text from outside

@@ -6,10 +6,10 @@ A program names it in its recipe, `packages: sqlite`, and reaches it by the dot:
 
 - `libraries/sqlite/sqlite.lm2` into `lmx-dev/libraries/sqlite/`;
 - `vendor/lmx_sqlite3.c` into `third_party/lmx_c99_compact/vendor/sqlite3/`, beside the unchanged sqlite3.c, as lmx_decquad.c stands beside decNumber;
-- the three programs into `lmx-dev/kernel-3/programs/`, two rows from ACCEPTANCE-ROWS.tsv (`owner.lm2` has none yet, see below);
+- the programs into `lmx-dev/kernel-3/programs/`, the rows from ACCEPTANCE-ROWS.tsv (`owner.lm2` has none yet, see below);
 - the acceptance and the tools: `-I$LMX_LIBRARIES/sqlite3` beside `-I$LMX_LIBRARIES/decnumber`, and `-lm` on Linux. The module takes its C by `include: "<lmx_sqlite3.c>"`, only where a method of it is reached, as `Decimal` does; so no `sources:` is needed.
 
-**The methods** (a group for each signature): `path_to_ref opened`; `db_to_int closed, changed, code`; `db_to_ref_char message`; `db_text_to_int run`; `db_text_to_ref prepared`; `statement_to_int next, again, finished, columns`; `statement_place_int|longlong|double|text_to_int bound`; `statement_column_to_int value, empty`; `statement_column_to_longlong|double|ref_char value`. A text comes back as a copy in the arena of the current Thread. A connection belongs to the Thread that opened it.
+**The methods** (a group for each signature; since the second cut they bear SQLite's own names without `sqlite3_`, as the catalogue's `base:sqlite3` has them): `path_to_ref open`; `db_to_int close, changes, get_autocommit, errcode`; `db_to_ref_char errmsg`; `db_text_to_int exec`; `db_text_to_ref prepare`; `statement_to_int step, reset, finalize, column_count`; `statement_place_int|longlong|double|text_to_int bind`; `statement_column_to_int column, empty`; `statement_column_to_longlong|double|ref_char column`; `from_to_to_int backup`; the codes `Sqlite.code\ok()`, `row()`, `done()`. They give SQLite's codes: this is the lower layer (fable_pc, the end of dev/k3-actors/fable/AGENT-API-20261223.md). The upper one, a Structure `Database` with an iterator and declared failures, is examples' task. A text comes back as a copy in the arena of the current Thread. A connection belongs to the Thread that opened it.
 
 **It leans on** the zero behind a text (../interpreted, join188): the copy is given as `@char`.
 

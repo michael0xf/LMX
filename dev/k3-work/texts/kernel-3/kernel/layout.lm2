@@ -205,6 +205,10 @@ immutable:
             # the calls of `undelivered:`, bound in the same way, each with a copy of the actuals of the ask; and the Thread that was asked
             lost :@
             to :@KernelLmx
+            # the container `catch:` of the post, in the graph of the program: a declared failure of the asked method calls its body of that name
+            caught :@KernelLmx
+            # what is known of the delivery (15.11.1): 0 on its way, 1 the call was begun and its Thread stopped
+            state :int
             # 1 since the boundary of the turn that made it: its letter has left
             sent :int
         # a letter that leaves at the end of the turn, if the turn ends well (LMX_semantics 15.8.2), with the arena it stands in

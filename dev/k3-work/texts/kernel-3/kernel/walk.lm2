@@ -2925,7 +2925,7 @@ immutable:
                         Walk\state_unset_to_int\given(state cells count 0)
                         return: 0
                     # the places declared in the group of a `catch:` are given by the throw (LMX_semantics 10): none is unset; each handler is a body of its own
-                    if: actual = 0 && field = Printer\field\frame && Walk\lmx_text_to_int\among(label "catch") != 0
+                    if: field = Printer\field\frame && Walk\lmx_text_to_int\among(label "catch") != 0
                         caught_count :size_t count@
                         caught_at :size_t 0U
                         while: caught_at < length(holder)
@@ -2942,7 +2942,7 @@ immutable:
                                     handled_at := handled_at + 1U
                                 count@ := given_count
                             else:
-                                if: Walk\state_unset_to_int\shadowed(state (cells + caught_at) count actual) != 0
+                                if: Walk\state_unset_to_int\shadowed(state (cells + caught_at) count 0) != 0
                                     return: 1
                             caught_at := caught_at + 1U
                         count@ := caught_count
@@ -14993,6 +14993,7 @@ immutable:
                 asks :@KernelLmx 0
                 answers :@KernelLmx 0
                 losses :@KernelLmx 0
+                catches :@KernelLmx 0
                 at :size_t 0U
                 while: at < length(holder)
                     part_name :@KernelLmx Names\arena_slot\lookup(arena parts + at)
@@ -15006,13 +15007,16 @@ immutable:
                             if: part_field = Printer\field\frame && Walk\lmx_text_to_int\among(part_name "undelivered") != 0 && losses = 0
                                 losses := (cast: (@KernelLmx) parts[at])
                             else:
-                                if: part_field != Printer\field\comment && part_field != Printer\field\skip
-                                    state\wanted := part_name
-                                    return: Walk\state_form_to_int\note(state "post (a part of it other than one ask, one answer and one undelivered)")
+                                if: part_field = Printer\field\frame && Walk\lmx_text_to_int\among(part_name "catch") != 0 && catches = 0
+                                    catches := (cast: (@KernelLmx) parts[at])
+                                else:
+                                    if: part_field != Printer\field\comment && part_field != Printer\field\skip
+                                        state\wanted := part_name
+                                        return: Walk\state_form_to_int\note(state "post (a part of it other than one ask, one answer, one undelivered and one catch)")
                     at := at + 1U
                 if: asks = 0 || length(asks) = 0U
                     return: Walk\state_rule_to_int\refuse(state "post: asks nothing: it has no `ask:` with a call")
-                waits :int (cast: (int) ((answers != 0 && length(answers) != 0U) || (losses != 0 && length(losses) != 0U)))
+                waits :int (cast: (int) ((answers != 0 && length(answers) != 0U) || (losses != 0 && length(losses) != 0U) || (catches != 0 && length(catches) != 0U)))
                 if: waits != 0 && length(asks) != 1U
                     return: Walk\state_form_to_int\note(state "post (several asks with answers)")
                 serial :size_t state\array_serial
@@ -15030,6 +15034,8 @@ immutable:
                         row := row + 1U
                     if: outcome = 0 && losses != 0 && length(losses) != 0U
                         outcome := Walk\state_handler_word_serial_indent_text_to_int\bound(state losses "wait_lost_ask" serial indent + 4U text)
+                    if: outcome = 0 && catches != 0 && length(catches) != 0U
+                        outcome := Walk\state_handler_word_serial_indent_text_to_int\held(state catches "wait_lmx" serial indent + 4U text)
                 asked :@@ (cast: (@@) asks\storage)
                 ask_at :size_t 0U
                 while: outcome = 0 && ask_at < length(asks)
@@ -15047,19 +15053,37 @@ immutable:
             return: int
             # a handler of the post bound to its wait: the block itself, as it stands in the graph of the program, is what the exchange calls when the event comes («the sender executes answer calls and outcome handlers, each
             # in its own serial turns», 15.11.3)
+            # the container of a `catch:` given to its wait, whose bodies are found by their names when a failure comes
+            held:
+                outcome :int Walk\state_word_number_indent_text_to_int\opened(state word serial indent text)
+                if: outcome != 0
+                    return: outcome
+                LowerOut\text_word_to_int\add(text "lm_w")
+                LowerOut\text_number_to_int\write(text serial)
+                LowerOut\text_word_to_int\add(text ", ")
+                outcome := standing()
+                if: outcome != 0
+                    return: outcome
+                if: LowerOut\text_word_to_int\add(text ")\n") != 0
+                    return: 2
+                return: 0
+            # the block as it stands in the graph of the program
+            standing:
+                kept_callee :@KernelLmx state\bind_callee
+                kept_name :@KernelLmx state\want_name
+                state\bind_callee := state\method
+                state\want_name := Names\arena_address\lookup(state\arena (cast: (@) handler))
+                written :int Walk\state_owner_text_to_int\graph_node(state handler text)
+                state\bind_callee := kept_callee
+                state\want_name := kept_name
+                return: written
             bound:
                 number :size_t state\array_serial
                 state\array_serial := state\array_serial + 1U
                 outcome :int Walk\state_word_number_indent_text_to_int\opened(state "post_lmx" number indent text)
                 if: outcome != 0
                     return: outcome
-                kept_callee :@KernelLmx state\bind_callee
-                kept_name :@KernelLmx state\want_name
-                state\bind_callee := state\method
-                state\want_name := Names\arena_address\lookup(state\arena (cast: (@) handler))
-                outcome := Walk\state_owner_text_to_int\graph_node(state handler text)
-                state\bind_callee := kept_callee
-                state\want_name := kept_name
+                outcome := standing()
                 if: outcome != 0
                     return: outcome
                 if: LowerOut\text_word_to_int\add(text ")\n") != 0

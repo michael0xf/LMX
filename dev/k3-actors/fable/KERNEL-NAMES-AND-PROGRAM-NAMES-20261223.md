@@ -157,3 +157,16 @@ R0 can therefore have process-long storage». The kernel's sources stand under `
   makes them; and a case that after such a bind every lookup gives the new row.
 - **What guards it:** the proof over some 430 programs that no kernel item is written is a proof, not a rule. The
   rule is `immutable`; one case is owed that a program's write to a place of the kernel is refused by it.
+
+**The count (speed, on j172; his run, not mine):** 455 programs write no kernel item. Binds of a kernel address after
+the start: 27 055, in 11 programs, all of them translating at run time; one caller, `WalkText
+arena_slot_to_lmx\item`, which wraps a slot's value in a throwaway Structure and binds the value's own name to it
+again, a write that changes nothing. A fault, being mended (bind only the copy), then counted again. If the count
+is then zero, no path of its own is built for «a bind of a sealed address»: the relation's ordinary add of a row in
+front serves, and the count stays as a check so that a new binder is seen.
+**After the mend (speed, main 20e92a76a; his run):** binds of a kernel address after the start 0, kernel writes 0, on
+the 11 programs that had them; all pass, generations equal. No path of its own for a bind of a sealed address. A
+program that writes `Platform\thread_stack\bytes` is refused at translation, exit 11, «the place is immutable:
+nothing writes it». Left to check (mine, asked of speed): the four names of the kernel's root that do not stand
+under `immutable:` (`prototype`, `layout`, `sys`, `tls`): whether they hold a place a program can write, and
+whether they are in the sealed chain.

@@ -30,11 +30,11 @@ from pathlib import Path
 from . import host, native_syntax, new_sources
 
 ENTRY = "lmx-dev/kernel-3/tests/catalogue_rows.lm2"
-PROGRAM = "CatalogueRows\\launched\\run(Thread\\item_to_ref_lmx\\launch(Thread\\ref_lmx\\current()))"
+PROGRAM = "CatalogueRows.launched\\run(Thread.item_to_ref_lmx\\launch(Thread.ref_lmx\\current()))"
 PRODUCER = "kernel-3 reader, builder and printer (native)"
 CALLS_ENTRY = "lmx-dev/kernel-3/tests/catalogue_calls.lm2"
-CALLS_PROGRAM = ("CatalogueCalls\\launched\\run(Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current()) "
-                 "Thread\\item_to_ref_lmx\\launch(Thread\\ref_lmx\\current()))")
+CALLS_PROGRAM = ("CatalogueCalls.launched\\run(Thread.item_to_ref_KernelArena\\arena(Thread.ref_lmx\\current()) "
+                 "Thread.item_to_ref_lmx\\launch(Thread.ref_lmx\\current()))")
 CALLS_PRODUCER = "kernel-3 walk by reach (native)"
 PROGRAM_FILE, RECIPE_FILE = "tool-program.lm2", "recipe.lm2"  # of a tree: the entry of the kernel itself, as the generations have it
 CALL_QUERIES = ("callers", "callees")

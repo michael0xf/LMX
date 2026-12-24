@@ -124,27 +124,27 @@ a + 1
 == static_open_add_none_wins_over_undefined_recomputed 10 8
 a + 1 / 0
 +<none>
-== static_open_overflow_int_is_exact_recomputed 15 25
+== static_open_overflow_int_is_exact_recomputed 15 29
 2147483647 + 1
-2147483648<decimal long>
+2147483648<decimal longlong>
 == static_open_greatest_int_minus_one_more_recomputed 16 25
 -2147483647 - 1
 -2147483648<decimal int>
-== static_open_overflow_below_int_is_exact_recomputed 16 26
+== static_open_overflow_below_int_is_exact_recomputed 16 30
 -2147483647 - 2
--2147483649<decimal long>
-== static_open_overflow_multiply_is_exact_recomputed 16 26
+-2147483649<decimal longlong>
+== static_open_overflow_multiply_is_exact_recomputed 16 30
 100000 * 100000
-10000000000<decimal long>
+10000000000<decimal longlong>
 == static_open_divide_by_zero_recomputed 6 8
 1 / 0
 /<none>
 == static_open_remainder_by_zero_recomputed 6 8
 1 % 0
 %<none>
-== static_open_least_int_by_minus_one_is_exact_recomputed 23 25
+== static_open_least_int_by_minus_one_is_exact_recomputed 23 29
 (-2147483647 - 1) / -1
-2147483648<decimal long>
+2147483648<decimal longlong>
 == static_open_bit_and_recomputed 8 15
 12 & 10
 8<decimal int>
@@ -169,12 +169,12 @@ a + 1 / 0
 == static_open_shift_left_recomputed 7 16
 1 << 4
 16<decimal int>
-== static_open_shift_left_into_the_sign_is_exact_recomputed 8 25
+== static_open_shift_left_into_the_sign_is_exact_recomputed 8 29
 1 << 31
-2147483648<decimal long>
-== static_open_shift_left_by_the_width_is_exact_recomputed 8 25
+2147483648<decimal longlong>
+== static_open_shift_left_by_the_width_is_exact_recomputed 8 29
 1 << 32
-4294967296<decimal long>
+4294967296<decimal longlong>
 == static_open_shift_negative_left_recomputed 8 16
 -1 << 1
 -2<decimal int>

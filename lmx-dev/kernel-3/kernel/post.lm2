@@ -476,6 +476,14 @@ immutable:
                 count :size_t (fields\inbox_count)@
                 box_to_int\leave(box)
                 return: count
+            # where the next letter of the inbox stands in its ring: it moves as letters are taken, so two readings tell whether one was
+            head:
+                if: box_to_int\enter(box) != status\ok
+                    return: 0U
+                fields :@PostFields box_to_ref_PostFields\fields(box)
+                at :size_t (fields\inbox_head)@
+                box_to_int\leave(box)
+                return: at
             outbox:
                 fields :@PostFields box_to_ref_PostFields\fields(box)
                 if: fields = 0

@@ -1,0 +1,285 @@
+# A CALL CARRIED BY A LETTER (html/LMX_semantics 15.11; dev/k3-work/texts/post/README.md): `post:` with `ask` and `answer`. The graph of another Thread is its own, so the letter carries the NAMES of the path to
+# the method and the values of the actuals, and the recipient finds, checks and calls the method on its own lane (15.10); the reply carries the value back with the number of the wait, and the sender makes the
+# answer calls, ordinary calls, on its own. The letter is a Message with the envelope of deliver.lm2, {the one it is from, payload}
+immutable:
+    Exchange:
+        import: @layout
+        # the cells of the payload; `wait` is 0 where the sender wants no outcome, and then nothing is sent back
+        fields:
+            kind :size_t 0U
+            wait :size_t 1U
+            path :size_t 2U
+            inputs :size_t 3U
+            value :size_t 4U
+            count :size_t 5U
+        kinds:
+            call :int 1
+            reply :int 2
+        # what a method that serves a letter answers to the turn: 2 fails the turn
+        served:
+            done :int 0
+            refused :int 1
+            memory :int 2
+        # the calls of the answers of one `post:`, written by the translator: the graph of the sender, which every method that reads it is given, and the value of the reply, 0 where the method gave none; 0 they are made
+        Answers :: @(Exchange\answers_data)
+        answers_data:
+            graph :@KernelLmx
+            value :@byte
+            return: int
+        arena_kind_wait_path_inputs_value:
+            arena :@KernelArena
+            kind :int
+            wait :ulonglong
+            @KernelLmx: path inputs
+            value :@byte
+            return: @KernelLmx
+            # the payload in the arena of the letter: path a Structure of literals, the names in their order; inputs a Structure of {type value} records, a named one under its name; both of this arena
+            payload:
+                made :@KernelLmx Graph\arena_parent_count\create(arena 0 Exchange\fields\count)
+                if: made = 0
+                    return: 0
+                slots :@@ (cast: (@@) made\storage)
+                slots[Exchange\fields\kind] := Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\integer(arena), @kind)
+                slots[Exchange\fields\wait] := Records\arena_description_source\write(arena, Literal\arena_spelled\system(arena "ulonglong"), @wait)
+                slots[Exchange\fields\path] := path
+                slots[Exchange\fields\inputs] := inputs
+                slots[Exchange\fields\value] := value
+                if: slots[Exchange\fields\kind] = 0 || slots[Exchange\fields\wait] = 0
+                    return: 0
+                return: made
+        ---
+        # THE WAITS of the sender, a list in its arena: the number, which never comes twice, and the calls of the answers
+        arena_answers:
+            arena :@KernelArena
+            answers :@Exchange\Answers
+            return: ulonglong
+            # a new wait; its number, 0 where memory is short
+            wait:
+                made :@ExchangeWait (cast: (@ExchangeWait) Memory\count_size\allocate(1U sizeof(ExchangeWait)))
+                if: made = 0
+                    return: 0ULL
+                arena\wait_last := arena\wait_last + 1ULL
+                made\number := arena\wait_last
+                made\answers := (cast: (@) answers)
+                made\next := (cast: (@ExchangeWait) arena\waits)
+                arena\waits := made
+                return: made\number
+        ---
+        arena_number:
+            arena :@KernelArena
+            number :ulonglong
+            return: @ExchangeWait
+            # the wait of the number taken out of the list, the caller frees it; 0 where it is gone
+            taken:
+                before :@ExchangeWait 0
+                at :@ExchangeWait (cast: (@ExchangeWait) arena\waits)
+                while: at != 0 && at\number != number
+                    before := at
+                    at := at\next
+                if: at = 0
+                    return: 0
+                if: before = 0
+                    arena\waits := at\next
+                else:
+                    before\next := at\next
+                return: at
+        ---
+        letter_index:
+            letter :@KernelLmx
+            index :size_t
+            return: @byte
+            # a cell of the payload of a letter; 0 where the letter carries no such payload
+            cell:
+                message :@MessageFields Message\item_to_ref_MessageFields\fields(letter)
+                if: message = 0
+                    return: 0
+                envelope :@KernelLmx (cast: (@KernelLmx) (message\graph)@)
+                if: envelope = 0 || length(envelope) < Deliver\envelope_fields\count
+                    return: 0
+                payload :@KernelLmx (cast: (@KernelLmx) Records\owner_index_to_ref\read(envelope Deliver\envelope_fields\payload))
+                if: payload = 0 || length(payload) != Exchange\fields\count
+                    return: 0
+                return: (cast: (@byte) ((cast: (@@) payload\storage))[index])
+        ---
+        letter_to_int:
+            letter :@KernelLmx
+            return: int
+            # what the letter carries, a call or a reply; 0 where it is neither
+            kind:
+                held :@int (cast: (@int) Exchange\letter_index\cell(letter Exchange\fields\kind))
+                if: held = 0
+                    return: 0
+                return: held@
+        ---
+        arena_root_path:
+            arena :@KernelArena
+            @KernelLmx: root path
+            return: @KernelLmx
+            # the method that the names lead to from the root, its group the parent; 0 where a name is not there
+            method:
+                here :@KernelLmx root
+                names :@@ (cast: (@@) path\storage)
+                at :size_t 0U
+                while: here != 0 && at < length(path)
+                    said :@KernelLmx (cast: (@KernelLmx) names[at])
+                    name :@KernelLmx Names\arena_bytes_count\find(arena (cast: (@char) said\storage) length(said))
+                    slot :@@ Walk\arena_named_to_ref_ref\found(arena here name)
+                    here := 0
+                    if: slot != 0
+                        here := (cast: (@KernelLmx) slot@)
+                    at := at + 1U
+                if: at = 0U || here = root
+                    return: 0
+                return: here
+        ---
+        call:
+            letter :@KernelLmx
+            return: int
+            # THE RECIPIENT, in its turn: the call is made once, and its value goes back where the sender waits for an outcome
+            run:
+                me :@KernelLmx Thread\ref_lmx\current()
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+                asker :@KernelLmx Deliver\letter\read(letter)
+                path :@KernelLmx (cast: (@KernelLmx) Exchange\letter_index\cell(letter Exchange\fields\path))
+                inputs :@KernelLmx (cast: (@KernelLmx) Exchange\letter_index\cell(letter Exchange\fields\inputs))
+                wait :@ulonglong (cast: (@ulonglong) Exchange\letter_index\cell(letter Exchange\fields\wait))
+                if: asker = 0 || path = 0 || wait = 0
+                    return: Exchange\served\refused
+                method :@KernelLmx Exchange\arena_root_path\method(arena Thread\item_to_ref_lmx\graph(me) path)
+                if: method = 0
+                    Platform\text\line("a letter calls a method that is not there")
+                    return: Exchange\served\refused
+                value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+                if: value = 0
+                    return: Exchange\served\memory
+                rule :@char 0
+                flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena method\parent method inputs value @rule)
+                answer :int Exchange\served\done
+                if: flow != Interpreter\flows\returned
+                    if: rule != 0
+                        Platform\text\line(rule)
+                    Memory\address\free(value\rule)
+                    answer := Exchange\served\refused
+                    if: flow = Interpreter\flows\memory
+                        answer := Exchange\served\memory
+                else:
+                    if: wait@ != 0ULL
+                        answer := Exchange\arena_asker_wait_value\replied(arena asker wait@ value)
+                Memory\address\free(value)
+                return: answer
+        ---
+        arena_asker_wait_value:
+            arena :@KernelArena
+            asker :@KernelLmx
+            wait :ulonglong
+            value :@StaticValue
+            return: int
+            # the reply on an arena of its own, which goes with it into the box of the asker
+            replied:
+                donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+                state :@InterpreterState (cast: (@InterpreterState) Memory\count_size\allocate(1U sizeof(InterpreterState)))
+                record :@byte 0
+                outcome :int Exchange\served\memory
+                if: donor != 0 && state != 0
+                    state\arena := donor
+                    outcome := Exchange\served\done
+                    if: value\type != 0
+                        # an address of this Thread is nothing in another one
+                        if: Interpreter\state_type_to_int\pointered(state value\type) = 0
+                            record := Interpreter\state_type_value_to_ref_byte\record(state value\type value)
+                        if: record = 0
+                            Platform\text\line("a value of this TYPE is not carried by a letter yet")
+                            outcome := Exchange\served\refused
+                Memory\address\free(state)
+                if: outcome = Exchange\served\done
+                    payload :@KernelLmx Exchange\arena_kind_wait_path_inputs_value\payload(donor Exchange\kinds\reply wait 0 0 record)
+                    if: Exchange\arena_from_to_payload_donor\posted(arena Thread\ref_lmx\current() asker payload donor) != 0
+                        outcome := Exchange\served\memory
+                if: outcome != Exchange\served\done && donor != 0
+                    Ownership\arena\release(donor)
+                return: outcome
+        ---
+        arena_from_to_payload_donor:
+            arena :@KernelArena
+            @KernelLmx: from to payload
+            donor :@KernelArena
+            return: int
+            # the payload in its envelope, laid among the letters that leave at the end of the turn, with the arena it stands in; 0 it is there, and the donor is no longer the caller's
+            posted:
+                if: payload = 0
+                    return: 1
+                letter :@KernelLmx Deliver\arena_destination_payload\create(donor from payload)
+                made :@ExchangeLeaving (cast: (@ExchangeLeaving) Memory\count_size\allocate(1U sizeof(ExchangeLeaving)))
+                if: letter = 0 || made = 0
+                    Memory\address\free(made)
+                    return: 1
+                made\letter := letter
+                made\to := to
+                made\donor := donor
+                last :@ExchangeLeaving (cast: (@ExchangeLeaving) arena\leaving_last)
+                if: last = 0
+                    arena\leaving := made
+                else:
+                    last\next := made
+                arena\leaving_last := made
+                return: 0
+        ---
+        arena_item_success:
+            arena :@KernelArena
+            item :@KernelLmx
+            success :int
+            return: int
+            # THE BOUNDARY OF A TURN (turn.lm2, finish): the letters of the turn go into the boxes in their order, or, where the turn failed, they are dropped with their arenas and the waits made for them; how many
+            # could not be delivered. What the turn did to the graph remains
+            boundary:
+                lost :int 0
+                at :@ExchangeLeaving (cast: (@ExchangeLeaving) arena\leaving)
+                arena\leaving := 0
+                arena\leaving_last := 0
+                while: at != 0
+                    after :@ExchangeLeaving at\next
+                    gone :int 0
+                    if: success != 0
+                        gone := (cast: (int) (Deliver\arena_postman_letter_destination_donor\send(arena item at\letter at\to at\donor) = Deliver\status\ok))
+                        if: gone = 0
+                            lost := lost + 1
+                            Platform\text\line("a letter has no way to its Thread")
+                    if: gone = 0
+                        Ownership\arena\release(at\donor)
+                    Memory\address\free(at)
+                    at := after
+                before :@ExchangeWait 0
+                wait :@ExchangeWait (cast: (@ExchangeWait) arena\waits)
+                while: wait != 0
+                    next :@ExchangeWait wait\next
+                    if: wait\sent = 0 && success = 0
+                        if: before = 0
+                            arena\waits := next
+                        else:
+                            before\next := next
+                        Memory\address\free(wait)
+                    else:
+                        wait\sent := 1
+                        before := wait
+                    wait := next
+                return: lost
+        ---
+        reply:
+            letter :@KernelLmx
+            return: int
+            # THE SENDER, in its turn: the wait of the number is closed and its answers are called; a reply to a wait that is gone changes nothing
+            run:
+                me :@KernelLmx Thread\ref_lmx\current()
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+                number :@ulonglong (cast: (@ulonglong) Exchange\letter_index\cell(letter Exchange\fields\wait))
+                if: number = 0
+                    return: Exchange\served\refused
+                held :@ExchangeWait Exchange\arena_number\taken(arena number@)
+                if: held = 0
+                    return: Exchange\served\done
+                answers :@Exchange\Answers (cast: (@Exchange\Answers) held\answers)
+                Memory\address\free(held)
+                if: answers(Thread\item_to_ref_lmx\graph(me), Exchange\letter_index\cell(letter Exchange\fields\value)) != 0
+                    return: Exchange\served\refused
+                return: Exchange\served\done
+    end: Exchange

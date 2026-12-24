@@ -1,0 +1,15 @@
+# Structures of different numbers of fields are refused
+NestedCount:
+    import: @layout
+    Pair:
+        left:
+            x :int 0
+        ---
+        right:
+            x :int 0
+            y :int 0
+    ---
+    return: int
+    run:
+        Pair\left := Pair\right
+        return: 0

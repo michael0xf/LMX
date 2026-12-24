@@ -1,0 +1,55 @@
+include: "<stddef.h>"
+
+# signature_inline.lm2 (examples, 23 December 2026): a signature written where its alias stands, `S :: (in: ...; return: T)`, declared at the root of
+# the file (e085, e087 of the books), used as the TYPE of a place of a group's DATA and of a local of a method. The public labels of the signature map to
+# the implementation's inputs by position. An Array input of a signature is the record, as in the method's header. run returns 0, or the number of the
+# first call that gave another value: 1 positional in DATA, 2 named in a local, 3 public labels that differ, 4 an Array input.
+SumSignature :: (int: a b; return: int)
+
+SelectSignature :: (count :int; extra :int; return: int)
+
+WordSignature :: (count :int; text :[]char; return: int)
+
+SumContext:
+    int: a b
+    return: int
+    sum:
+        return: a + b
+
+First:
+    n :int
+    s :int
+    return: int
+    select:
+        return: n
+
+Words:
+    n :int
+    s :[]char
+    return: int
+    measure:
+        return: n + (cast: (int) length(s))
+
+SignatureInline:
+    import: @layout
+    return: int
+    held :@SumSignature @(SumContext\sum)
+    run:
+        got :int held(2, 3)
+        if: got != 5
+            return: 1
+        local :@SumSignature @(SumContext\sum)
+        named :int local(a := 2, b := 3)
+        if: named != 5
+            return: 2
+        chosen :@SelectSignature @(First\select)
+        labels :int chosen(extra := 9, count := 3)
+        if: labels != 3
+            return: 3
+        word :[]char "ab"
+        measured :@WordSignature @(Words\measure)
+        direct :int Words\measure(n := 3, s := word)
+        through :int measured(count := 3, text := word)
+        if: through != direct
+            return: 4
+        return: 0

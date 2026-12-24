@@ -1,0 +1,12 @@
+# a single value for an Array place of a group fills it, held before the first store
+GroupFill:
+    import: @layout
+    return: int
+    run:
+        a :[3]int [1 2 3]
+        b :[2]int [4 5]
+        n :int 7
+        (a n b) := (n 9 n + 1)
+        if: a[0] != 7 || a[2] != 7 || n != 9 || b[0] != 8 || b[1] != 8
+            return: 1
+        return: 0

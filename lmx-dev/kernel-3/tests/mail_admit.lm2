@@ -1,11 +1,19 @@
 include: "<stddef.h>"
 
 # the receive that asks a method of the program which letter it wants (ThreadMail select): what that method may do with the same box while it is asked. No lock is held at the question
+# the state of the first turn of the entry ends (haiku, 23 December 2026, for fifth's slice 2): the first turn asks the question and is ended by
+# the sys.endturn() of the asked method, as before; the next turn of the root begins at the entry and answers 0 at once, because the place is set.
+# The module is outside immutable:, so that the entry may write its place.
+MailAdmitEndsState:
+    turns :int 0
 MailAdmit:
     import: @layout
     return: int
     # the method ends the turn: the box is not locked at that moment, nothing after the question is reached, and the program answers 0
     ends:
+        if: MailAdmitEndsState\turns != 0
+            return: 0
+        MailAdmitEndsState\turns := 1
         arena :@KernelArena 0
         thread :@KernelLmx out_count_to_ref_lmx\thread(@arena 1)
         if: thread = 0

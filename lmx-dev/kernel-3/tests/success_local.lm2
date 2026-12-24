@@ -1,0 +1,8 @@
+# a local named success is nearer and wins: the Thread's cell is not written, the turn's next one would come, the method returns the local
+SuccessLocal:
+    import: @layout
+    return: int
+    run:
+        success :int 0
+        success := 5
+        return: success

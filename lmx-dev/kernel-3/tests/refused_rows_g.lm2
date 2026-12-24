@@ -1,0 +1,87 @@
+include: "<stddef.h>"
+
+# RefusedRowsG: 10 rows of the table that expect a refusal (refused:N) and that sys.translate answers the same way as the tool, its number and its
+# words. Each row is one test file as its whole source text with its entry called at the end, asked of sys.translate by first\ask: at least
+# one error, the number of the FIRST error is the table's N, and its words are the tool's own words (L1Text\words\equals). The first row that
+# differs is named on the first line printed; the result is the number of rows that differ (0 = all agree). Nothing is adjusted to a result.
+RefusedRowsG:
+    import: @layout
+    first:
+        source :@char
+        number :int
+        words :@char
+        return: int
+        ask:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0
+                return: 0
+            made :@KernelLmx sys.translate(graph)
+            if: made = 0 || graph\parent != 0
+                return: 0
+            answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+            if: answer\l1 != 0
+                return: 0
+            count :size_t length(answer\errors)
+            if: count = 0U
+                return: 0
+            slots :@@ (cast: (@@) answer\errors\storage)
+            first_error :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[0])\storage)
+            if: first_error\fault != number
+                return: 0
+            if: first_error\rule = 0
+                return: 0
+            rule_count :size_t length(first_error\rule)
+            words_count :size_t Memory\text\measure(words)
+            if: rule_count != words_count
+                return: 0
+            if: Memory\left_right_count\compare((cast: (@char) first_error\rule\storage) words rule_count) != 0
+                return: 0
+            return: 1
+    ---
+    return: int
+    run:
+        bad :int 0
+        if: RefusedRowsG\first\ask("# the same count in other written axes is not said yet\nArrayOtherAxes:\n    import: @layout\n    return: int\n    run:\n        a :[2][3]int\n        b :[3][2]int\n        a := b\n        return: 0\nArrayOtherAxes\\run()\n", 11, "the Array does not take that shape: its written extents and the source's differ 0") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: array_other_axes", 0)
+            bad := bad + 1
+        if: RefusedRowsG\first\ask("# groups of two against a written three\nArrayShapeContradicts:\n    import: @layout\n    return: int\n    run:\n        a :[][3]int\n        b :[3][2]int\n        a := b\n        return: 0\nArrayShapeContradicts\\run()\n", 11, "the Array does not take that shape: its written extents and the source's differ 0") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: array_shape_contradicts", 0)
+            bad := bad + 1
+        if: RefusedRowsG\first\ask("include: \"<stddef.h>\"\n\n# a declaration of a fixed length takes only its own count: a shorter Array is refused\nRefusedArrayDeclaredShorter:\n    import: @layout\n    return: int\n    run:\n        two :[2]int [1 2]\n        wide :[4]int two\n        return: wide[0]\nend: RefusedArrayDeclaredShorter\nRefusedArrayDeclaredShorter\\run()\n", 11, "an Array of a written shape takes exactly the count of its extents wide") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_array_declared_shorter", 0)
+            bad := bad + 1
+        if: RefusedRowsG\first\ask("include: \"<stddef.h>\"\n\n# an input of a fixed length takes only its own count: a shorter Array is refused (the author, 23 December: a fixed length takes no other)\nTouch:\n    a :[3]int\n    return: int\n    calc:\n        return: a[0]\nRefusedArrayInputShorter:\n    import: @layout\n    return: int\n    run:\n        two :[2]int [1 2]\n        return: Touch\\calc(two)\nend: RefusedArrayInputShorter\nRefusedArrayInputShorter\\run()\n", 11, "an Array of a written shape takes exactly the count of its extents a") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_array_input_shorter", 0)
+            bad := bad + 1
+        if: RefusedRowsG\first\ask("include: \"<stddef.h>\"\n\n# the author's example 122 (LMX_semantics :3637) as it stands: a method without a result is looked at too\nWorker:\n    work:\n        x :int 5\n        if: x = 5\n            int: missing seen := missing\n\nRefusedUnsetVoid:\n    import: @layout\n    return: int\n    run:\n        differs :int 0\n        Worker\\work()\n        return: differs\nRefusedUnsetVoid\\run()\n", 11, "the local is read before anything gives it a value missing") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_unset_void", 0)
+            bad := bad + 1
+        if: RefusedRowsG\first\ask("include: \"<stddef.h>\"\n\n# the sixty-fifth local is watched like the first: read before anything gives it a value, it is refused by its name\nRefusedUnsetLocals65:\n    import: @layout\n    return: int\n    run:\n        v0 :int\n        v1 :int\n        v2 :int\n        v3 :int\n        v4 :int\n        v5 :int\n        v6 :int\n        v7 :int\n        v8 :int\n        v9 :int\n        v10 :int\n        v11 :int\n        v12 :int\n        v13 :int\n        v14 :int\n        v15 :int\n        v16 :int\n        v17 :int\n        v18 :int\n        v19 :int\n        v20 :int\n        v21 :int\n        v22 :int\n        v23 :int\n        v24 :int\n        v25 :int\n        v26 :int\n        v27 :int\n        v28 :int\n        v29 :int\n        v30 :int\n        v31 :int\n        v32 :int\n        v33 :int\n        v34 :int\n        v35 :int\n        v36 :int\n        v37 :int\n        v38 :int\n        v39 :int\n        v40 :int\n        v41 :int\n        v42 :int\n        v43 :int\n        v44 :int\n        v45 :int\n        v46 :int\n        v47 :int\n        v48 :int\n        v49 :int\n        v50 :int\n        v51 :int\n        v52 :int\n        v53 :int\n        v54 :int\n        v55 :int\n        v56 :int\n        v57 :int\n        v58 :int\n        v59 :int\n        v60 :int\n        v61 :int\n        v62 :int\n        v63 :int\n        v64 :int\n        v0 := 7\n        return: v0 + v64\nend: RefusedUnsetLocals65\nRefusedUnsetLocals65\\run()\n", 11, "the local is read before anything gives it a value v64") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_unset_locals_65", 0)
+            bad := bad + 1
+        if: RefusedRowsG\first\ask("include: \"<stddef.h>\"\n\n# a path reads a place of the graph: one declared without a value holds nothing to read\nPlain:\n    int: a\nRefusedValuelessPath:\n    import: @layout\n    return: int\n    run:\n        return: Plain\\a\nRefusedValuelessPath\\run()\n", 11, "the place has no value to be read: it is declared without one (LMX_semantics :3522) a") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_valueless_path", 0)
+            bad := bad + 1
+        if: RefusedRowsG\first\ask("include: \"<stddef.h>\"\n\n# a path reads a place of the graph: one declared without a value holds nothing to read\nPlain:\n    a :int\nRefusedValuelessPathDeclared:\n    import: @layout\n    return: int\n    run:\n        return: Plain\\a\nRefusedValuelessPathDeclared\\run()\n", 11, "the place has no value to be read: it is declared without one (LMX_semantics :3522) a") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: refused_valueless_path_declared", 0)
+            bad := bad + 1
+        if: RefusedRowsG\first\ask("include: \"<stddef.h>\"\n\n# tests/route_scalar_into_array.lm2 (mac-haiku, for mac, 23 December 2026): a number at the right of a declaration of an Array,\n# `y :[2]int x` with x an int, is refused as a route; the acceptance row is ACCEPTANCE-ROW-route_scalar_into_array.tsv beside the folder.\nRouteScalarIntoArray:\n    import: @layout\n    return: int\n    run:\n        x :int 5\n        y :[2]int x\n        return: 0\nRouteScalarIntoArray\\run()\n", 11, "the conversion table has no route from the TYPE of the initial value to the declared TYPE y") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: route_scalar_into_array", 0)
+            bad := bad + 1
+        if: RefusedRowsG\first\ask("include: \"<stddef.h>\"\n\n# tests/route_array_as_pointer.lm2 (mac-haiku, for mac, 23 December 2026): an Array named bare where a pointer to its element is wanted,\n# `y :@int x` with x :[2]int, is refused as a route; the acceptance row is ACCEPTANCE-ROW-route_array_as_pointer.tsv beside the folder.\nRouteArrayAsPointer:\n    import: @layout\n    return: int\n    run:\n        x :[2]int [1 2]\n        y :@int x\n        return: 0\nRouteArrayAsPointer\\run()\n", 11, "an Array is no pointer to its element: the address of the element is written, @x[0] x") != 1
+            if: bad = 0
+                Platform\text_code\line("the first row that differs: route_array_as_pointer", 0)
+            bad := bad + 1
+        return: bad
+end: RefusedRowsG

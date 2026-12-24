@@ -1,9 +1,214 @@
+include: "<stdio.h>"
+
 # THE TEXT DOOR OF A RUNNING PROGRAM (html/LMX_semantics 15.15, #edit-api-runtime-server; dev/k3-work/texts/door/README.md): a document of LMX in, a document of LMX out. The API is the
 # language: to look is `return: path`, to change is an assignment, to call is a call. A document is one named block at the first column, whose last member is the method to run, and
 # `end: <its name>`; a text cut short has no such end and is not run. HOW the document is run is known here alone: in place today, by the lent turn when written programs have turns
 immutable:
     Door:
         import: @layout
+        return: int
+        # THE ONE LINE OF THE PROGRAM, where its data are whole: the documents that have come are answered here, on the lane of the owner, each on the standard output; how many they were. The first call opens the
+        # door: a lane of its own waits at the standard input, so the program never does. With nothing come a call reads one cell. The program with no such line has no door and pays nothing
+        answered:
+            thread :@KernelLmx Thread\ref_lmx\current()
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
+            if: arena = 0
+                return: 0
+            input :@DoorInput (cast: (@DoorInput) arena\door)
+            if: input = 0
+                input := Door\arena_to_ref_DoorInput\opened(arena)
+                if: input = 0
+                    return: 0
+                arena\door := input
+            done :int 0
+            while: 1
+                old :@DoorDocument input\first
+                come :@DoorDocument (cast: (@DoorDocument) Memory\cell\acquire(@(old\next)))
+                if: come = 0
+                    break
+                Memory\address\free(old)
+                input\first := come
+                said :@KernelLmx Door\arena_root_source_count\answer(arena Thread\item_to_ref_lmx\graph(thread) come\text come\count)
+                Memory\address\free(come\text)
+                come\text := 0
+                if: said = 0 || length(said) = 0U
+                    Platform\text\line("document:\n    refused :[]char \"no memory for the answer\"\nend: document")
+                else:
+                    Platform\text_count\line((cast: (@char) said\storage) length(said) - 1U)
+                # an answer on a pipe stays in the buffer of the stream till it is full: the agent waits for this one
+                c.fflush(c.stdout)
+                done := done + 1
+            return: done
+        arena_to_ref_DoorInput:
+            arena :@KernelArena
+            return: @DoorInput
+            # the queue between the two lanes: the lane that reads puts a document behind the last and publishes it by the cell `next` of the one before (release), the owner takes from the front (acquire). One
+            # writer and one reader, no lock; the first cell is an empty one
+            opened:
+                input :@DoorInput (cast: (@DoorInput) Memory\count_size\allocate(1U sizeof(DoorInput)))
+                empty :@DoorDocument (cast: (@DoorDocument) Memory\count_size\allocate(1U sizeof(DoorDocument)))
+                block :@char (cast: (@char) Memory\count_size\allocate(4096U 1U))
+                if: input = 0 || empty = 0 || block = 0
+                    Memory\address\free(input)
+                    Memory\address\free(empty)
+                    Memory\address\free(block)
+                    return: 0
+                input\block := block
+                input\first := empty
+                input\last := empty
+                lane :@KernelLmx RunningWork\arena_entry_argument\prepare(arena @(Door\payload\listen) input)
+                if: lane = 0 || RunningWork\item\launch(lane) != 0
+                    Memory\address\free(input)
+                    Memory\address\free(empty)
+                    Memory\address\free(block)
+                    return: 0
+                return: input
+        ---
+        payload:
+            payload :@
+            return: int
+            # the lane at the standard input: lines into documents, documents into the queue, until the input ends. It touches nothing of the arena, so the program may end while it waits
+            listen:
+                input :@DoorInput (cast: (@DoorInput) payload)
+                while: 1
+                    count :size_t 0U
+                    line :@char Door\input_out_to_ref_char\line(input @count)
+                    if: line = 0
+                        break
+                    failed :int Door\input_line_count_to_int\taken(input line count)
+                    Memory\address\free(line)
+                    if: failed != 0
+                        break
+                # what the end of the input cut short is given to the owner too: it is refused, and said so
+                Door\input_to_int\handed(input)
+                # the lane does not return: its packet stands in the arena, which the program may be giving back at this moment. It sleeps till the process ends
+                while: 1
+                    Platform\ms\milliseconds(1000000000U)
+                return: 0
+        ---
+        input_out_to_ref_char:
+            input :@DoorInput
+            out :@size_t
+            return: @char
+            # the next line of the standard input with its end, of any length, on the heap; the last one may have no end. CR LF comes as LF. 0 where the input is over or memory is short
+            line:
+                made :@char 0
+                used :size_t 0U
+                whole :int 0
+                while: whole = 0
+                    if: input\from = input\held
+                        got :longlong Platform\bytes_count_to_longlong\input(input\block 4096U)
+                        if: got <= 0LL
+                            break
+                        input\from := 0U
+                        input\held := (cast: (size_t) got)
+                    stop :size_t input\from
+                    while: stop < input\held && whole = 0
+                        if: input\block[stop] = 10
+                            whole := 1
+                        stop := stop + 1U
+                    taken :size_t stop - input\from
+                    wider :@char (cast: (@char) Memory\count_size\allocate(used + taken 1U))
+                    if: wider = 0
+                        Memory\address\free(made)
+                        return: 0
+                    if: used != 0U
+                        Memory\destination_source_count\copy(wider made used)
+                    Memory\destination_source_count\copy(wider + used input\block + input\from taken)
+                    Memory\address\free(made)
+                    made := wider
+                    used := used + taken
+                    input\from := stop
+                if: whole != 0 && used >= 2U && made[used - 2U] = 13
+                    made[used - 2U] := 10
+                    used := used - 1U
+                out@ := used
+                return: made
+        ---
+        input_line_count_to_int:
+            input :@DoorInput
+            const: line :@char
+            count :size_t
+            return: int
+            # one line more: 0; 1 where memory is short. Between documents an empty line and a comment are passed over, and a line that begins no block is a document by itself, which the owner refuses. A block goes
+            # on to the line `end: <its name>` at the first column; an `end:` further in, or of another name, is a line of the block
+            taken:
+                if: input\used = 0U
+                    solid :size_t 0U
+                    while: solid < count && (line[solid] = ' ' || line[solid] = 9 || line[solid] = 13 || line[solid] = 10)
+                        solid := solid + 1U
+                    if: solid = count || line[0] = '#'
+                        return: 0
+                    input\named := Door\line_count_to_size_t\headed(line count)
+                if: Door\input_line_count_to_int\added(input line count) != 0
+                    return: 1
+                if: input\named = 0U || Door\input_line_count_to_int\closes(input line count) != 0
+                    return: Door\input_to_int\handed(input)
+                return: 0
+            added:
+                if: input\used + count > input\room
+                    room :size_t (input\used + count) * 2U
+                    if: room < 256U
+                        room := 256U
+                    wider :@char (cast: (@char) Memory\count_size\allocate(room 1U))
+                    if: wider = 0
+                        return: 1
+                    if: input\used != 0U
+                        Memory\destination_source_count\copy(wider input\text input\used)
+                    Memory\address\free(input\text)
+                    input\text := wider
+                    input\room := room
+                Memory\destination_source_count\copy(input\text + input\used line count)
+                input\used := input\used + count
+                return: 0
+            closes:
+                if: count < 4U || line[0] != 'e' || line[1] != 'n' || line[2] != 'd' || line[3] != ':'
+                    return: 0
+                at :size_t 4U
+                while: at < count && line[at] = ' '
+                    at := at + 1U
+                if: count - at < input\named || Memory\left_right_count\compare(line + at, input\text, input\named) != 0
+                    return: 0
+                at := at + input\named
+                while: at < count && (line[at] = ' ' || line[at] = 9 || line[at] = 13 || line[at] = 10)
+                    at := at + 1U
+                return: (cast: (int) (at = count))
+        ---
+        line_count_to_size_t:
+            const: line :@char
+            count :size_t
+            return: size_t
+            # the length of the name where the line is `name:` at the first column; 0 where it is not
+            headed:
+                at :size_t 0U
+                while: at < count && ((line[at] >= 'a' && line[at] <= 'z') || (line[at] >= 'A' && line[at] <= 'Z') || line[at] = '_' || (at != 0U && line[at] >= '0' && line[at] <= '9'))
+                    at := at + 1U
+                if: at = count || line[at] != ':'
+                    return: 0U
+                return: at
+        ---
+        input_to_int:
+            input :@DoorInput
+            return: int
+            # the document that is gathered goes to the owner, with its bytes; nothing where nothing is gathered. 1 where memory is short
+            handed:
+                if: input\used = 0U
+                    return: 0
+                made :@DoorDocument (cast: (@DoorDocument) Memory\count_size\allocate(1U sizeof(DoorDocument)))
+                if: made = 0
+                    return: 1
+                made\text := input\text
+                made\count := input\used
+                input\text := 0
+                input\used := 0U
+                input\room := 0U
+                input\named := 0U
+                before :@DoorDocument input\last
+                input\last := made
+                # the last act: from here the document is the owner's, and the cell before it is not read again by this lane
+                Memory\cell_value\release(@(before\next) made)
+                return: 0
+        ---
         arena_root_source_count:
             arena :@KernelArena
             root :@KernelLmx
@@ -61,9 +266,20 @@ immutable:
                             state\arena := arena
                             record :@byte Interpreter\state_type_value_to_ref_byte\record(state value\type value)
                             words :@char 0
-                            if: record = 0 || Interpreter\state_type_to_int\pointered(state value\type) != 0
+                            if: Interpreter\state_type_to_int\pointered(state value\type) != 0
+                                # a pointer to a Structure of the graph, `lmx`: the answer holds the Structure itself, under its own name and with what it holds now. An address of anything else says nothing to
+                                # who reads the answer
                                 record := 0
-                                words := "a value of this TYPE has no text yet"
+                                pointed :@KernelTypeFields (cast: (@KernelTypeFields) value\type\storage)
+                                if: (cast: (@KernelLmx) (pointed\target)@) = Types\arena_to_ref_lmx\structure(arena)
+                                    record := (cast: (@byte) (cast: (uintptr_t) value\magnitude))
+                                    if: record = 0
+                                        words := "it is 0: there is no Structure"
+                                else:
+                                    words := "an address has no text; a Structure is shown by `return: lmx`"
+                            else:
+                                if: record = 0
+                                    words := "a value of this TYPE has no text yet"
                             said := Door\arena_name_record_words_line_column\document(arena name record words 0U 0U)
                         ---
                 Memory\address\free(state)
@@ -137,7 +353,8 @@ immutable:
                 at :size_t 0U
                 if: record != 0
                     slots[at] := (cast: (@) record)
-                    if: Names\arena_slot_bytes_count\bind(arena slots + at, "value", 5U) != 0
+                    # a Structure of the program keeps the name it has
+                    if: Names\arena_address\lookup(arena (cast: (@) record)) = 0 && Names\arena_slot_bytes_count\bind(arena slots + at, "value", 5U) != 0
                         return: 0
                     at := at + 1U
                 if: words != 0

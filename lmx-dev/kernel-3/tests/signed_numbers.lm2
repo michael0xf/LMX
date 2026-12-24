@@ -66,7 +66,11 @@ SignedNumbersCheck:
             least_longlong :longlong -9223372036854775808
             if: least_int >= 0 || least_int + 2147483647 != -1
                 return: 13
-            if: least_long >= 0L || least_long + 9223372036854775807L != -1L
+            # the first is the least long where a long has 8 bytes, the second where it has 4; both are lawful on each
+            least_long_of_four :long -2147483647L - 1L
+            if: sizeof(long) = 8U && (least_long >= 0L || least_long + 9223372036854775807L != -1L)
+                return: 14
+            if: least_long_of_four >= 0L || least_long_of_four + 2147483647L != -1L
                 return: 14
             if: least_longlong >= 0LL || least_longlong + 9223372036854775807LL != -1LL
                 return: 15

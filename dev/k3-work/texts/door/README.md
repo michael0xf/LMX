@@ -126,5 +126,4 @@ The answers are texts on the standard output, one document each: `look:`, the va
 
 ## Run on Linux and Windows (haiku, 23 December, 7ff5a2c0a; dev/k3-work/haiku/door/RESULT.md)
 
-Linux: 6 of 6 of edges.py. Windows: the same words in all six, exit 0, but the answers end in CR LF where the script waits for LF: the text mode of the C library. **Next touch: standard input and output of the door are set to binary on Windows** (`_setmode`), not the script loosened: an agent reads one text on every platform, and in text
-mode a byte 0x1A in a document would be read as the end of the input. Not done by anybody: a document typed by hand in a Windows console.
+Linux: 6 of 6 of edges.py. Windows: the same words in all six, exit 0, but the answers end in CR LF where the script waits for LF: the text mode of the C library. **Next touch: standard input and output of the door are set to binary on Windows** (`_setmode`), not the script loosened: an agent reads one text on every platform, (the input is read by ReadFile and was bytes already). DONE by `apply_binary.py`: Platform output_to_int binary, asked when the door opens; platform.lm2, door.lm2; to be run on Windows by haiku. Not done by anybody: a document typed by hand in a Windows console.

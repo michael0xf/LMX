@@ -26,6 +26,11 @@ for path in sorted(glob.glob(os.path.join(folder, "table-*.md"))):
         n += 1
     parts.append((os.path.basename(path), f"{n} rows"))
 
+# the kind ended (Opus, 24 December): a run that ends without its verdict. The wrapper prints `RESULT <case> flow 8` for the turn
+# that ends (Interpreter\flows\ended = 8 in the kernel), and the classifier of run_cases.py gives that line the kind note; here
+# it becomes ended, so the counts keep it apart from the notes.
+rows = [(c, e, "ended", w, p) if o == "note" and re.match(r"flow 8\b", w) else (c, e, o, w, p) for (c, e, o, w, p) in rows]
+KINDS = ("same", "ended", "note", "different", "crash", "hang", "not-run")
 by = Counter(r[2] for r in rows)
 notes = Counter(r[3] for r in rows if r[2] == "note")
 with open(out + ".tsv", "w", encoding="utf-8", newline="\n") as f:
@@ -35,9 +40,9 @@ with open(out + ".tsv", "w", encoding="utf-8", newline="\n") as f:
 with open(out + ".md", "w", encoding="utf-8", newline="\n") as f:
     label = sys.argv[3] if len(sys.argv) > 3 else "label not given"
     f.write(f"# Counts of the interpreted count ({label}): {len(rows)} rows\n\n")
-    for k in ("same", "note", "different", "crash", "hang", "not-run"):
+    for k in KINDS:
         f.write(f"- {k}: {by.get(k, 0)}\n")
-    other = {k: v for k, v in by.items() if k not in ("same", "note", "different", "crash", "hang", "not-run")}
+    other = {k: v for k, v in by.items() if k not in KINDS}
     if other:
         f.write(f"- other: {other}\n")
     f.write("\n## Note words, most frequent first\n\n")
@@ -50,4 +55,4 @@ with open(out + ".md", "w", encoding="utf-8", newline="\n") as f:
     f.write("\n## Parts\n\n")
     for name, what in parts:
         f.write(f"- {name}: {what}\n")
-print(f"rows {len(rows)}: " + ", ".join(f"{k} {by.get(k, 0)}" for k in ("same", "note", "different", "crash", "hang", "not-run")))
+print(f"rows {len(rows)}: " + ", ".join(f"{k} {by.get(k, 0)}" for k in KINDS))

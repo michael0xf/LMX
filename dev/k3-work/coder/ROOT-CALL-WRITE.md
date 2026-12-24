@@ -53,3 +53,8 @@ The rule therefore needs the Structure's (or signature's) TYPE at settle: either
 `kernel-3/kernel/builder.lm2` here = join200's plus: `aimed` makes the record also where the TYPE word names a signature `::` and the path reaches a method (new group `arena_level_alias_to_int`; `arena_level_name_to_int` exists already, the same name twice gave «a cast TYPE that is not one system TYPE name»).
 Built on join200's working files with t199, generations equal. Run: root_call and root_call_write 15 `record_text` (in the code of the root: the walk does not write such a record), pair FAIL (before the change 3 of 3).
 Next: the reader of that record in the walk (`record_text`), then why pair differs; the ready C before and after.
+
+## HOLD on part 1 (fable_pc, 24 December, evening)
+
+The author, verbatim (as fable_pc relayed): «Ты же не собираешься построителем графа выполнять операторы. Операторы выражений там где вычислянтся заранее -- ок, но граф ты даже не знаешь какрй будет runtime»; and on `copy`: «Граф лежит как написан только бещ форматирования».
+Whether the builder may put a record in place of a written `@(path)` (`aimed`, `owed`) is the author's to say; fable_pc asks. Part 1 (the extension of `aimed`, shared as de82ed855, NOT to lay) waits. The call by row (one method) and the cases go on. If the answer is «the frame»: the place's value is computed in the frame from the written initializer, and only an explicit store `\sumPtr := …` puts a record into the graph.

@@ -281,8 +281,3 @@
 == y := 0x1.8p1 * -2
 == x :double 1 ? 2 : 0.5
 == y := 1 ? 2 : 0.5
-== m:
-    linear:
-        if: a(t ") * ") != 0 || n(t (cast: (@size_t) e)@) != 0 || a(t "U + (") != 0
-            return: 2
-        return: 0

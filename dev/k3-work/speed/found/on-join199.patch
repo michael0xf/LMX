@@ -1,0 +1,86 @@
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -48,6 +48,9 @@
+                     Memory\address\free(state)
+                     return: 0
+                 state\arena := arena
++                state\library_root := 0
++                state\owner_index_slot := 0
++                state\owner_above_slot := 0
+                 # a pointer to a Structure of the source is a TYPE everywhere: S92 (the shadow of kernel/ on the pinned TinyCC) found no TYPE that differs from the old path's and no crash with it, 4 887 more expressions written
+                 state\flow := 1
+                 state\written_groups := 0
+@@ -13896,6 +13899,41 @@
+                 LowerOut\text_to_int\release(made)
+                 return: failed
+         ---
++        # A method of Records that the owner paths call, asked at every such path of a translation: the slot found at the first ask is kept and taken while it
++        # still holds that group under the same root (to find the module means looking through the whole root)
++        state_text_to_ref_lmx:
++            state :@WalkState
++            group_word :@char
++            kept :@@
++            return: @KernelLmx
++            owner_step:
++                arena :@KernelArena state\arena
++                top :@KernelLmx state\method
++                if: top = 0
++                    return: 0
++                while: top\parent != 0
++                    top := top\parent
++                if: state\library_root != top
++                    state\library_root := top
++                    state\owner_index_slot := 0
++                    state\owner_above_slot := 0
++                there :@@ (cast: (@@) kept@)
++                if: there != 0
++                    if: Printer\arena_place\field(arena there) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena there) group_word) != 0
++                        return: Unit\arena_state_slot_to_ref_lmx\method_of(arena state there)
++                slot_here :@@ Walk\arena_named_to_ref_ref\found(arena top Names\arena_bytes_count\intern(arena "Records" 7U))
++                if: slot_here != 0
++                    if: Printer\arena_place\field(arena slot_here) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot_here) "Records") != 0
++                        module :@KernelLmx (cast: (@KernelLmx) slot_here@)
++                        members :@@ (cast: (@@) module\storage)
++                        member :size_t 0U
++                        while: member < length(module)
++                            if: Printer\arena_place\field(arena members + member) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena members + member) group_word) != 0
++                                kept@ := (cast: (@) (members + member))
++                                return: Unit\arena_state_slot_to_ref_lmx\method_of(arena state members + member)
++                            member := member + 1U
++                return: 0
++        ---
+         state_text_text_to_ref_lmx:
+             state :@WalkState
+             module_word :@char
+@@ -19273,7 +19311,7 @@
+                     kept_reached :size_t state\reached_number
+                     if: state\method = 0
+                         state\method := owner
+-                    above_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_above_to_ref")
++                    above_call :@KernelLmx Walk\state_text_to_ref_lmx\owner_step(state "owner_above_to_ref" @state\owner_above_slot)
+                     state\method := kept_method
+                     if: above_call = 0
+                         return: Walk\state_form_to_int\note(state "graph_place_read")
+@@ -19361,7 +19399,7 @@
+                 kept_method :@KernelLmx state\method
+                 if: state\method = 0
+                     state\method := owner
+-                step :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_to_ref")
++                step :@KernelLmx Walk\state_text_to_ref_lmx\owner_step(state "owner_index_to_ref" @state\owner_index_slot)
+                 state\method := kept_method
+                 if: step != 0 && block != 0
+                     if: LowerOut\text_word_to_int\add(text "(cast: (@KernelLmx) ") != 0
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -1035,6 +1035,11 @@
+             common :@KernelLmx, other :@KernelLmx
+         WalkState:
+             arena :@KernelArena
++            # the two methods of the kernel's library that a path through the graph calls (walk.lm2 state_text_to_ref_lmx owner_step): the root they were
++            # found under and the slot of each, 0 until the first ask; another root drops both
++            library_root :@KernelLmx
++            owner_index_slot :@
++            owner_above_slot :@
+             # 1 while the `until:` of a whole body writes the statements of that body
+             looping :int
+             # 1 while the working place of a declaration of the root is filled from its cell

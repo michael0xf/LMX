@@ -1,1 +1,1 @@
-type_from_actual	type_from_actual.lm2	TypeFromActual\run	0	T :lmx taken from the actual: a written 0.5 is double, a Structure address, a field of DATA; a method for each TYPE (:607)
+type_from_actual	type_from_actual.lm2	TypeFromActual\run	0	packages: numbers; T :lmx taken from the actual: 0.5 is decimal (:181), a Structure address, a field of DATA, an Array, a text; a method for each TYPE (:607)

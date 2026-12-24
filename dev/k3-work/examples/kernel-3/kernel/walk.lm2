@@ -3450,6 +3450,17 @@ immutable:
                 taken_head :@KernelLmx head
                 if: state\auto_name != 0
                     taken_head := Walk\state_auto_word_to_ref_lmx\spelled(state head)
+                # T bound to an Array is the word `[]<element>`, which no head writes as a word: the open Array of that element
+                if: taken_head != head && taken_head != 0 && length(taken_head) > 2U && ((cast: (@char) taken_head\storage))[0] = '[' && ((cast: (@char) taken_head\storage))[1] = ']'
+                    bound_element :@KernelLmx Types\arena_to_ref_lmx\character(arena)
+                    if: length(taken_head) = 5U
+                        bound_element := Types\arena_to_ref_lmx\integer(arena)
+                    if: length(taken_head) = 8U
+                        bound_element := Literal\arena_spelled\system(arena "double")
+                    listed_fields :@KernelTypeFields (cast: (@KernelTypeFields) Types\arena_to_ref_lmx\characters(arena)\storage)
+                    if: status != 0
+                        status@ := 0
+                    return: Types\arena_element_axes\intern(arena bound_element (cast: (@KernelLmx) (listed_fields\axes)@))
                 read :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena taken_head status marker template structure)
                 if: read != 0 && Walk\arena_type_to_int\pointer(arena read) != 0
                     target :@KernelLmx Walk\arena_type_to_ref_lmx\target(arena read)
@@ -4114,6 +4125,11 @@ immutable:
                             return: 1
                         at := at + 1U
                     while: at < length(state\auto_type)
+                        if: spelled_chars[at] = '['
+                            if: LowerOut\text_word_to_int\add(text "array_") != 0
+                                return: 1
+                            at := at + 2U
+                            continue
                         if: LowerOut\text_char_to_int\put(text spelled_chars[at]) != 0
                             return: 1
                         at := at + 1U
@@ -10114,6 +10130,24 @@ immutable:
                     depth := depth + 1U
                 if: taken = 0
                     return: 0
+                # an Array of one axis is taken as `[]` and its element, not as each length (`[]char`): the formal is the record, its elements copied (:1501)
+                if: depth = 0U && Walk\arena_type_to_int\array(arena taken) != 0
+                    array_fields :@KernelTypeFields (cast: (@KernelTypeFields) taken\storage)
+                    element :@KernelLmx (cast: (@KernelLmx) (array_fields\target)@)
+                    shape :@KernelLmx (cast: (@KernelLmx) (array_fields\axes)@)
+                    if: element = 0 || shape = 0 || length(shape) != 1U
+                        return: 0
+                    element_word :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena element)
+                    if: element_word = 0 || (Printer\arena_name_word\equals(arena element_word "char") = 0 && Printer\arena_name_word\equals(arena element_word "int") = 0 && Printer\arena_name_word\equals(arena element_word "double") = 0)
+                        return: 0
+                    listed_word :@LowerText LowerOut\to_ref_text\new()
+                    if: listed_word = 0
+                        return: 0
+                    LowerOut\text_word_to_int\add(listed_word "[]")
+                    LowerOut\text_lmx_to_int\add(listed_word element_word)
+                    bound_word :@KernelLmx Names\arena_bytes_count\intern(arena listed_word\bytes listed_word\used)
+                    LowerOut\text_to_int\release(listed_word)
+                    return: bound_word
                 # a pointer to a Structure of the source is the address of its header in the C of the unit
                 if: depth != 0U && (cast: (@KernelTypeFields) taken\storage)\family = Types\arena_to_ref_lmx\structure(arena)
                     held_header :@LowerText LowerOut\to_ref_text\new()
@@ -10128,7 +10162,7 @@ immutable:
                     LowerOut\text_to_int\release(held_header)
                     return: header_word
                 word :@KernelLmx Types\arena_type_to_ref_lmx\system_name(arena taken)
-                if: word = 0 || Printer\arena_name_word\equals(arena word "decimal") != 0 || Printer\arena_name_word\equals(arena word "real") != 0 || Printer\arena_name_word\equals(arena word "bigint") != 0
+                if: word = 0 || Printer\arena_name_word\equals(arena word "real") != 0 || Printer\arena_name_word\equals(arena word "bigint") != 0
                     return: 0
                 made :@LowerText LowerOut\to_ref_text\new()
                 if: made = 0
@@ -11876,9 +11910,9 @@ immutable:
                         typed_actuals := Walk\state_auto_call_to_ref_lmx\from_caller(state group generic)
                     taken :@KernelLmx typed_actuals
                     if: taken = 0 && bare_actuals != 0
-                        # a written number with no suffix that no place gives a TYPE goes by its digits, as in a letter: a double
+                        # a written decimal fraction or exponent form that no place gives a TYPE is decimal, the exact value (LMX_semantics :181, :656-664; numbers.lm2, row 4)
                         if: open_actuals != 0
-                            taken := Literal\arena_spelled\system(arena "double")
+                            taken := Literal\arena_spelled\system(arena "decimal")
                         else:
                             taken := bare_actuals
                     if: taken != 0
@@ -14411,7 +14445,15 @@ immutable:
                         state\wanted := formal_name
                         return: Walk\state_rule_to_int\refuse(state "the call does not supply a required input")
                     if: values[at] != 0
+                        # the formal of a method with an automatic TYPE is read with this call's T bound: T may be an Array
+                        array_auto_name :@KernelLmx state\auto_name
+                        array_auto_type :@KernelLmx state\auto_type
+                        if: call_auto != 0
+                            state\auto_name := call_auto
+                            state\auto_type := call_type
                         wanted_array :@KernelLmx Walk\state_formal_to_ref_lmx\declared(state formal_cell)
+                        state\auto_name := array_auto_name
+                        state\auto_type := array_auto_type
                         if: wanted_array != 0 && Walk\arena_type_to_int\array(arena wanted_array) != 0 && Walk\arena_type_to_int\pointer(arena wanted_array) = 0
                             given_slot :@@ (cast: (@@) values[at])
                             had_array :@KernelLmx 0

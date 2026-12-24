@@ -55,6 +55,82 @@ immutable:
                 answer\magnitude := (cast: (ulonglong) (cast: (uintptr_t) thread))
                 return: Interpreter\flows\next
         ---
+        state_group_slot_to_int:
+            state :@InterpreterState
+            group :@KernelLmx
+            slot :@@
+            return: int
+            # whether the cell of the group declares a Structure and is no statement (Walk declares, the rule of a root)
+            declares:
+                arena :@KernelArena state\arena
+                if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                    return: 0
+                walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
+                if: walking = 0
+                    return: 0
+                return: Walk\state_holder_name_body_to_int\declares(walking group Names\arena_slot\lookup(arena slot) (cast: (@KernelLmx) slot@))
+        ---
+        arena_graph_to_int:
+            arena :@KernelArena
+            graph :@KernelLmx
+            return: int
+            # 1 where the Structure of a Thread has CODE of its own: a statement among its cells. `return: T` describes a result, and is none
+            main:
+                walking :@WalkState Walk\arena_to_ref_state\open(arena)
+                if: walking = 0
+                    return: 0
+                cells :@@ (cast: (@@) graph\storage)
+                found :int 0
+                at :size_t 0U
+                while: found = 0 && at < length(graph)
+                    field :int Printer\arena_place\field(arena cells + at)
+                    name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: field = Printer\field\group && name = 0
+                        found := 1
+                    if: field = Printer\field\frame && name != 0
+                        if: Walk\arena_name_to_int\heads_statement(arena name) != 0
+                            found := (cast: (int) (Walk\lmx_text_to_int\among(name "return throws catch") = 0))
+                        else:
+                            if: Walk\lmx_text_to_int\among(name "import include end os layout test") = 0 && Modifiers\arena_name_to_int\modifier(arena name) = 0
+                                found := (cast: (int) (Walk\state_holder_name_body_to_int\declares(walking graph name (cast: (@KernelLmx) cells[at])) = 0))
+                    at := at + 1U
+                Walk\state_to_int\release(walking)
+                return: found
+        ---
+        arena_item_to_int:
+            arena :@KernelArena
+            item :@KernelLmx
+            return: int
+            # ONE TURN OF THE MAIN ALGORITHM, from its first line, its locals anew: after `sys.endturn()` another is due, when the letters have had theirs; once it returns there is none, and the Thread lives for its letters. A failure that nobody
+            # catches stops the Thread (:1707). 0 the turn is over; 2 it failed
+            turned:
+                graph :@KernelLmx Thread\item_to_ref_lmx\graph(item)
+                value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+                if: graph = 0 || value = 0
+                    Memory\address\free(value)
+                    return: 2
+                arena\main_due := 0
+                arena\turn_ended := 0
+                words :@char 0
+                flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena graph graph 0 value @words 0 0)
+                if: flow = Interpreter\flows\returned
+                    if: arena\turn_ended != 0
+                        arena\main_due := 2
+                    Memory\address\free(value\rule)
+                    Memory\address\free(value)
+                    return: 0
+                Platform\text\warn("a Thread stops: its main algorithm did not come to its end:")
+                if: value\rule != 0
+                    Platform\text\warn(value\rule)
+                if: words != 0
+                    Platform\text\warn(words)
+                Memory\address\free(value\rule)
+                Memory\address\free(value)
+                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(item)
+                if: fields != 0
+                    Memory\flag_value\store(fields\running 0)
+                return: 2
+        ---
         lmx:
             part :@KernelLmx
             return: int

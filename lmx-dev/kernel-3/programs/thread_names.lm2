@@ -1,0 +1,57 @@
+# thread_names.lm2 (mac, 24 December 2026): `Thread` and `Message` are names that the language gives a program, looked for after its own names (KERNEL-NAMES-AND-PROGRAM-NAMES,
+# slice 1a). A field, a local, an input and a result of `@Thread`, `sys.thread` answers it, a Thread goes where a Message is asked (LMX_semantics 15.5). Each failed check returns its own number; 0 on pass.
+include: "<stddef.h>"
+
+Counter:
+    n :int 0
+
+Keeper:
+    worker :@Thread 0
+    letter :@Message 0
+    inner:
+        kept :@Thread 0
+
+ThreadNames:
+    import: @layout
+    return: int
+    Taker:
+        w :@Thread
+        return: @Thread
+        take:
+            return: w
+    ---
+    Mail:
+        m :@Message
+        return: int
+        see:
+            if: m = 0
+                return: 1
+            return: 0
+    ---
+    run:
+        one :@Thread sys.thread(@Counter)
+        if: one = 0
+            return: 1
+        got :@Thread ThreadNames\Taker\take(one)
+        if: got != one
+            return: 2
+        seen :int ThreadNames\Mail\see(got)
+        if: seen != 0
+            return: 3
+        later :@Thread 0
+        if: later != 0
+            return: 4
+        later := got
+        msg :@Message 0
+        msg := later
+        if: msg = 0
+            return: 5
+        if: Keeper\worker != 0 || Keeper\letter != 0 || Keeper\inner\kept != 0
+            return: 6
+        Keeper\worker := one
+        Keeper\letter := Keeper\worker
+        Keeper\inner\kept := Keeper\worker
+        if: Keeper\letter = 0 || Keeper\inner\kept != one
+            return: 7
+        return: 0
+    ---

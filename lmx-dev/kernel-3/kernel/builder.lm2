@@ -235,12 +235,24 @@ immutable:
                     if: target = 0 && Builder\arena_level_name_to_int\imported(arena level word) != 0
                         return: 0
                     level := level\parent
+                type :@KernelLmx 0
                 if: target = 0
-                    return: 0
-                row :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\structure(arena) sizeof(KernelLmx) sys.alignof(KernelLmx) target 0 0 0 0)
-                if: row = 0
-                    return: 1
-                type :@KernelLmx Builder\arena_type_count\pointers(arena row marks 0)
+                    # no Structure of the levels bears the name: `Thread` and `Message` then denote the language's description of their records
+                    # (KERNEL-NAMES-AND-PROGRAM-NAMES-20261223.md, slice 1a), and the declaration takes the null pointer of it
+                    named :@KernelLmx 0
+                    if: Printer\arena_name_word\equals(arena word "Thread") != 0
+                        named := Types\arena_to_ref_lmx\thread_pointer(arena)
+                    if: Printer\arena_name_word\equals(arena word "Message") != 0
+                        named := Types\arena_to_ref_lmx\message_pointer(arena)
+                    if: named = 0
+                        return: 0
+                    named_fields :@KernelTypeFields (cast: (@KernelTypeFields) named\storage)
+                    type := Builder\arena_type_count\pointers(arena (cast: (@KernelLmx) (named_fields\target)@) marks 0)
+                else:
+                    row :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\structure(arena) sizeof(KernelLmx) sys.alignof(KernelLmx) target 0 0 0 0)
+                    if: row = 0
+                        return: 1
+                    type := Builder\arena_type_count\pointers(arena row marks 0)
                 if: type = 0
                     return: 1
                 record :@byte Admission\arena_type_literal_negate\record(arena type (cast: (@byte) cells[2]) 0)

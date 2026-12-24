@@ -1,0 +1,67 @@
+# THE MAIN ALGORITHM FAILS, and nobody catches it: the Thread stops (html/LMX_semantics :1707), and the program that made it goes on. The rest is post_main's
+# A THREAD WHOSE STRUCTURE HAS CODE OF ITS OWN (fable_pc, THREAD-OF-A-PROGRAM-20261223; html/LMX_semantics 17.1: the R0 of every Thread «runs from its beginning as CODE»; 17.7; 15.5.1): the CODE is the main algorithm of the Thread. It runs at the first
+# turn, and again from its first line after `sys.endturn()`, its locals anew, the Structures as they were left; a letter has a turn of its own between; when it returns, the Thread lives for its letters. A method in it is no entry
+MainCounter:
+    Box:
+        turns :int 0
+        locals :int 0
+        letters :int 0
+        strange :int 0
+    never:
+        MainCounter\Box\strange := 1
+    bad:
+        go:
+            throws: Bad
+            throw: Bad()
+    ask:
+        return: int
+        state:
+            MainCounter\Box\letters := MainCounter\Box\letters + 1
+            return: MainCounter\Box\turns * 100 + MainCounter\Box\locals * 10 + MainCounter\Box\strange
+    k :int 4
+    Box\turns := Box\turns + 1
+    k := k + 1
+    Box\locals := k
+    if: Box\turns < 3
+        sys.endturn()
+    MainCounter\bad\go()
+MainSeen:
+    said :int 0
+    same :int 0
+    take:
+        value :int
+        state:
+            if: value = MainSeen\said
+                MainSeen\same := MainSeen\same + 1
+            MainSeen\said := value
+PostMainFails:
+    import: @layout
+    turns :int 0
+    worker :@ 0
+    return: int
+    turn:
+        PostMainFails\turns := PostMainFails\turns + 1
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        if: PostMainFails\turns > 4000
+            return: 9
+        if: PostMainFails\turns = 1
+            PostMainFails\worker := sys.thread(@MainCounter)
+        if: PostMainFails\turns < 200
+            sys.endturn()
+        # the Thread has stopped by the failure of its main algorithm: a call of it is refused, and the program goes on
+        if: PostMainFails\turns = 200
+            asked :@ PostMainFails\worker
+            post:
+                ask:
+                    asked\ask\state()
+                answer:
+                    MainSeen\take\state
+                undelivered:
+                    MainSeen\same := MainSeen\same + 1
+            sys.endturn()
+        if: arena\waits != 0
+            sys.endturn()
+        if: MainSeen\same != 1 || MainSeen\said != 0
+            return: 2
+        return: 0
+end: PostMainFails

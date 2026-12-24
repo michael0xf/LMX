@@ -113,6 +113,13 @@ immutable:
                         if: LowerOut\text_word_to_int\add(text "@KernelLmx") != 0
                             return: 1
                         return: 0
+                    # a Thread or a message, the description its record carries: the C of a pointer to it is `@KernelLmx`
+                    thread_of :@KernelTypeFields (cast: (@KernelTypeFields) (Types\arena_to_ref_lmx\thread_pointer(arena))\storage)
+                    message_of :@KernelTypeFields (cast: (@KernelTypeFields) (Types\arena_to_ref_lmx\message_pointer(arena))\storage)
+                    if: pointers > 0 && ((cast: (@byte) current) = (cast: (@byte) (thread_of\target)@) || (cast: (@byte) current) = (cast: (@byte) (message_of\target)@))
+                        if: LowerOut\text_word_to_int\add(text "KernelLmx") != 0
+                            return: 1
+                        return: 0
                     if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
                         if: LowerOut\text_char_to_int\put(text '@') != 0
                             return: 1

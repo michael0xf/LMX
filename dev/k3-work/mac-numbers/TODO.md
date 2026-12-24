@@ -105,3 +105,6 @@ length and index refused). Order: (1) return of a run-time-length Array (`out :[
 
 haiku, 24 December: LibBF under TinyCC on Linux and Windows lacks __builtin_clz, clzll, ctz (cutils.h); with a shim of the three (dev/k3-work/haiku/libbf/shim.h,
 2075370de; RESULT.md) both give libbf_probe.expected. The module's C wrapper holds the shim (third_party is not changed).
+
+mac-opus, 24 December: a field of a data Structure with a written value, `sum :decimal 0.0`, stays a declaration and its use is 15 («a declaration that is not one record»).
+Mine (decimal): the graph needs the record, so the kernel encodes the decimal128 bytes from the spelling itself (no decNumber in the kernel), or the value is made at run time.

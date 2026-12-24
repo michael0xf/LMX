@@ -1089,7 +1089,7 @@ immutable:
                 while: n < count
                     method :@KernelLmx (cast: (@KernelLmx) state\reach[n - 1U])
                     g := 0U
-                    while: g < groups && (entry_kind[g] != 0 || (cast: (@byte) gnodes[g]) != (cast: (@byte) method\parent) || (cast: (@byte) gbound[g]) != (cast: (@byte) state\reach_bound[n - 1U]))
+                    while: g < groups && (entry_kind[g] != 0 || (cast: (@byte) gnodes[g]) != (cast: (@byte) Walk\method_group_to_ref_lmx\of(state method)) || (cast: (@byte) gbound[g]) != (cast: (@byte) state\reach_bound[n - 1U]))
                         g := g + 1U
                     group_of[n] := g
                     if: g < groups && n < state\reads_graph_room && state\reads_graph[n] != 0
@@ -1822,12 +1822,12 @@ immutable:
                     return: 1
                 # the Array formals of the group are the method's own Arrays, the given elements copied into them
                 arrayed :int 0
-                if: state\group != 0 && state\method != 0 && state\method\parent = state\group
+                if: state\group != 0 && state\method != 0 && Walk\method_group_to_ref_lmx\of(state state\method) = state\group
                     state\list := state\method
                     arrayed := Walk\state_array_inputs_text_to_int\copies(state state\group body_text 4U)
                 # the inputs left out whose declared values are computed get them first
                 prologued :int 0
-                if: arrayed = 0 && state\group != 0 && state\method != 0 && state\method\parent = state\group && Walk\state_default_to_int\any(state state\group) != 0
+                if: arrayed = 0 && state\group != 0 && state\method != 0 && Walk\method_group_to_ref_lmx\of(state state\method) = state\group && Walk\state_default_to_int\any(state state\group) != 0
                     state\list := state\method
                     prologued := Walk\state_default_text_to_int\prologue(state state\group body_text 4U)
                 # what is refused before the body stops it: the body's writing forgets the note of the form (every expression starts with none)
@@ -1837,7 +1837,7 @@ immutable:
                 if: outcome = 0
                     outcome := Walk\state_slot_indent_text_to_int\cells(state slot 4U body_text)
                 # a method with a result whose body does not end in `return` ends without a value
-                if: outcome = 0 && state\group != 0 && state\method != 0 && state\method\parent = state\group
+                if: outcome = 0 && state\group != 0 && state\method != 0 && Walk\method_group_to_ref_lmx\of(state state\method) = state\group
                     stepped_end :int state\stepped
                     owed :@KernelLmx Walk\state_group_to_ref_lmx\result(state state\group)
                     state\stepped := stepped_end
@@ -1848,7 +1848,7 @@ immutable:
                     if: owed != 0 && (final_word = 0 || Printer\arena_name_word\equals(arena final_word "return") = 0)
                         outcome := Walk\state_type_indent_text_to_int\returned(state owed 4U body_text)
                 # an input that a local of a nested block hides, and that a call of this body leaves out, has its place taken at the head of the method
-                if: outcome = 0 && state\group != 0 && state\method != 0 && state\method\parent = state\group
+                if: outcome = 0 && state\group != 0 && state\method != 0 && Walk\method_group_to_ref_lmx\of(state state\method) = state\group
                     outcome := Walk\state_own_inputs_text_to_int\taken(state state\group body_text 4U)
                 if: state\heads != 0
                     LowerOut\text_bytes_count_to_int\add(made state\heads\bytes state\heads\used)

@@ -7,6 +7,13 @@ immutable:
         # result, the place of a failure, the entry and the graph, which the thunk passes on where the method takes it; it answers 0. The writer of a unit makes
         # one such thunk for each distinct C signature
         Thunk :: @(Calls\thunk_data)
+        # A PIECE handed to a method (`iterate`, dev/k3-actors/fable/ITERATE-SUPPLIED-CODE-20261224.md): its record is {entry, context} in the caller's frame, the entry of the one
+        # signature below; context is the caller's C places, failure the number of the name among the receiver's `catch:`. The status says how the piece ended: 0 to its end
+        Piece :: @(Calls\piece_data)
+        piece_data:
+            context :@
+            failure :@size_t
+            return: int
         thunk_data:
             actuals :@@
             result :@
@@ -59,6 +66,16 @@ immutable:
                     return: 1
                 thunk :@Thunk (cast: (@Thunk) thunks[row\shape])
                 return: thunk(actuals result failure (row\entry) graph)
+        ---
+        # the call of a piece through its record, which the receiver was handed as an input `@:`
+        piece_record_failure:
+            record :@
+            failure :@size_t
+            return: int
+            call:
+                cells :@@ (cast: (@@) record)
+                entry :@Piece (cast: (@Piece) cells[0])
+                return: entry(cells[1] failure)
         ---
         arena_graph_body:
             arena :@KernelArena

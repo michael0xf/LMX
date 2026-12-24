@@ -1772,7 +1772,34 @@ immutable:
                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
                 if: length(holder) != 1U
                     return: Interpreter\state_rule_to_int\refuse(state "a sizeof of this form is not interpreted yet")
-                kind :@KernelLmx Interpreter\state_slot_to_ref_lmx\spelled(state (cast: (@@) holder\storage))
+                # an Array, a value or a written Array TYPE: the size of its elements (LMX_semantics :105), as the translator writes it
+                cells :@@ (cast: (@@) holder\storage)
+                arrayed_type :@KernelLmx 0
+                counted :size_t 0U
+                measured :@byte Interpreter\state_slot_to_ref_byte\arrayed(state cells)
+                if: measured != 0
+                    arrayed_type := Records\value\type_of(measured)
+                    counted := length((cast: (@KernelLmx) measured))
+                else:
+                    if: Printer\arena_place\field(arena cells) != Printer\field\atom
+                        arrayed_type := Interpreter\state_word_to_ref_lmx\typed(state (cast: (@KernelLmx) cells[0]))
+                        if: arrayed_type != 0 && Interpreter\state_type_to_ref_lmx\element(state arrayed_type) = 0
+                            arrayed_type := 0
+                        if: arrayed_type != 0
+                            shape :@KernelLmx Interpreter\state_type_to_ref_lmx\shape(state arrayed_type)
+                            counted := 1U
+                            axis :size_t 0U
+                            while: shape != 0 && axis < length(shape)
+                                extent :@byte (cast: (@byte) Records\owner_index_to_ref\read(shape axis))
+                                if: extent = 0 || Records\value\type_of(extent) != Types\arena_to_ref_lmx\size(arena)
+                                    return: Interpreter\state_rule_to_int\refuse(state "the size of an Array TYPE of an open extent is not known")
+                                counted := counted * (cast: (@size_t) extent)@
+                                axis := axis + 1U
+                kind :@KernelLmx 0
+                if: arrayed_type != 0
+                    kind := Interpreter\state_type_to_ref_lmx\element(state arrayed_type)
+                else:
+                    kind := Interpreter\state_slot_to_ref_lmx\spelled(state cells)
                 width :size_t 0U
                 if: kind != 0
                     if: Interpreter\state_type_to_int\pointered(state kind) != 0
@@ -1784,6 +1811,8 @@ immutable:
                     ---
                 if: width = 0U
                     return: Interpreter\state_rule_to_int\refuse(state "a sizeof of what is no system TYPE and no pointer is not interpreted yet")
+                if: arrayed_type != 0
+                    width := width * counted
                 answer :@StaticValue state\answer
                 answer\state := Static\states\known
                 answer\negative := 0

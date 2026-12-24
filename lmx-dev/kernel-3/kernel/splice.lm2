@@ -96,33 +96,85 @@ immutable:
                     i := i + 1U
                 return: 0U
         ---
+        text_value_to_int:
+            out :@LowerText
+            value :uint64_t
+            return: int
+            # the sixteen hexadecimal digits of value at the end of out; 0, or 1 where memory is short
+            hexed:
+                k :size_t 0U
+                while: k < 16U
+                    nibble :int (cast: (int) ((value >> (60U - 4U * (cast: (uint) k))) & 15ULL))
+                    digit :char (cast: (char) (48 + nibble))
+                    if: nibble > 9
+                        digit := (cast: (char) (87 + nibble))
+                    if: LowerOut\text_char_to_int\put(out digit) != 0
+                        return: 1
+                    k := k + 1U
+                return: 0
+        ---
+        text_count_items_to_uint64_t:
+            text :@char
+            size_t: count items
+            return: uint64_t
+            # the FNV-1a of the first `items` items of the text of a graph, the kernel of a product; 0 where the text has fewer or items is 0
+            kernel:
+                at :size_t 0U
+                i :size_t 0U
+                while: i < items && at < count
+                    at := Splice\text_count_start_to_size_t_item\item(text count at)
+                    i := i + 1U
+                if: i < items || items = 0U
+                    return: 0
+                return: L1CName\fnv\hash(text at)
+        ---
         text_count_items_to_ref_char:
             text :@char
             size_t: count items
+            writer :uint64_t
             return: @char
-            # the first line a tool writes into the C of a product: the length and the FNV-1a of the text of the product's graph, written beside it, and how many items of its root
-            # are not the program file's; a piece of text with its mark. A new C text, or 0 where memory is short
+            # the first line a tool writes into the C of a product: the length and the FNV-1a of the text of the product's graph, written beside it, how many items of its
+            # root are not the program file's, and `writer`, the FNV-1a of the kernel of the tool that wrote the C; a piece of text with its mark. The C is as that
+            # kernel prints it, so only where it is the product's own kernel may its methods be taken as written. A new C text, or 0 where memory is short
             headline:
                 out :@LowerText LowerOut\to_ref_text\new()
                 if: out = 0
                     return: 0
                 made :@char 0
                 hashed :uint64_t L1CName\fnv\hash(text count)
-                k :size_t 0U
-                if: LowerOut\text_word_to_int\add(out Splice\kind_to_ref_char\textual()) = 0 && LowerOut\text_word_to_int\add(out "/* text ") = 0 && LowerOut\text_number_to_int\write(out count) = 0 && LowerOut\text_char_to_int\put(out ' ') = 0
-                    while: k < 16U
-                        nibble :int (cast: (int) ((hashed >> (60U - 4U * (cast: (uint) k))) & 15ULL))
-                        digit :char (cast: (char) (48 + nibble))
-                        if: nibble > 9
-                            digit := (cast: (char) (87 + nibble))
-                        if: LowerOut\text_char_to_int\put(out digit) != 0
-                            break
-                        k := k + 1U
-                if: k = 16U && LowerOut\text_char_to_int\put(out ' ') = 0 && LowerOut\text_number_to_int\write(out items) = 0 && LowerOut\text_word_to_int\add(out " */\n") = 0
+                if: LowerOut\text_word_to_int\add(out Splice\kind_to_ref_char\textual()) = 0 && LowerOut\text_word_to_int\add(out "/* text ") = 0 && LowerOut\text_number_to_int\write(out count) = 0 && LowerOut\text_char_to_int\put(out ' ') = 0 && Splice\text_value_to_int\hexed(out hashed) = 0 && LowerOut\text_char_to_int\put(out ' ') = 0 && LowerOut\text_number_to_int\write(out items) = 0 && LowerOut\text_char_to_int\put(out ' ') = 0 && Splice\text_value_to_int\hexed(out writer) = 0 && LowerOut\text_word_to_int\add(out " */\n") = 0
                     made := (cast: (@char) Memory\count_size\allocate(out\used + 1U 1U))
                     if: made != 0
                         Memory\destination_source_count\copy(made out\bytes out\used)
                 LowerOut\text_to_int\release(out)
+                return: made
+        ---
+        arena_to_uint64_t:
+            arena :@KernelArena
+            return: uint64_t
+            # the hash of the kernel of the running program, read in the text beside its binary: what it writes into the C of its products as their writer; 0 where
+            # it cannot be told, and then no tool takes that C
+            own_kernel:
+                items :size_t Splice\arena_to_size_t\own_items(arena)
+                if: items = 0U
+                    return: 0
+                path :@char (cast: (@char) Memory\count_size\allocate(4096U 1U))
+                if: path = 0
+                    return: 0
+                if: Platform\buffer_size\binary(path 4096U) = 0
+                    Memory\address\free(path)
+                    return: 0
+                named :@char Stub\program_bytes_count\name(path Memory\text\measure(path))
+                Memory\address\free(path)
+                if: named = 0
+                    return: 0
+                count :size_t 0U
+                text :@char Platform\path_out_count\read(named @count)
+                Memory\address\free(named)
+                if: text = 0
+                    return: 0
+                made :uint64_t Splice\text_count_items_to_uint64_t\kernel(text count items)
+                Memory\address\free(text)
                 return: made
         ---
         arena_to_size_t:
@@ -312,13 +364,18 @@ immutable:
                     while: at + 1U < c_size && c[at + 1U] >= '0' && c[at + 1U] <= '9'
                         items := items * 10U + (cast: (size_t) (c[at + 1U] - '0'))
                         at := at + 1U
-                    head :@char Splice\text_count_items_to_ref_char\headline(stored stored_size items)
+                    head :@char Splice\text_count_items_to_ref_char\headline(stored stored_size items Splice\text_count_items_to_uint64_t\kernel(stored stored_size items))
                     if: head = 0
                         Memory\address\free(c)
                         Memory\address\free(stored)
                         return: 1
                     if: Splice\text_count_start_word_to_int\begins(c c_size 0U head) = 0
-                        why := "the C beside the program is not of its text"
+                        # without its last 20 bytes, the writer and the close of the comment, the line says only whose text it is
+                        head[Memory\text\measure(head) - 20U] := 0
+                        if: Splice\text_count_start_word_to_int\begins(c c_size 0U head) = 0
+                            why := "the C beside the program is not of its text"
+                        else:
+                            why := "the C beside the program was written by another kernel"
                     Memory\address\free(head)
                 if: why = 0
                     # where the first `unchanged` items of the root are the running program's own, their text is the stored one and only the rest is written

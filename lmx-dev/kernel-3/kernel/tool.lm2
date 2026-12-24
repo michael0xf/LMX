@@ -724,7 +724,7 @@ immutable:
                             LowerOut\text_to_int\release(traced)
                     head :@char 0
                     if: said != 0
-                        head := Splice\text_count_items_to_ref_char\headline((cast: (@char) said\storage) length(said) before)
+                        head := Splice\text_count_items_to_ref_char\headline((cast: (@char) said\storage) length(said) before Splice\arena_to_uint64_t\own_kernel(home))
                         if: head = 0
                             result := 3
                     headed :@LowerText LowerOut\to_ref_text\new()

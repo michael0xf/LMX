@@ -12,8 +12,8 @@ Counter:
         by :int
         return: int
         to:
-            count := count + by
-            return: count
+            \count := \count + by
+            return: \count
 Shown:
     last :int 0
     take:
@@ -88,7 +88,7 @@ answered out of order; a reply to a wait that is gone changes nothing; no such m
 - **The boundary.** A letter is laid in a list of its Thread, with the arena it stands in, and leaves in `Turn finish`: into the box where the turn ends well; dropped, and the waits made in that turn with it, where it fails (15.8.2; agreed with fifth). A lent turn posts its own letter at the boundary, as before.
 - The answers get the graph of the sender as their first input: a method that reads the program's graph must be handed it, and its address could not be taken otherwise.
 - NOT YET: the native row (the call goes by the interpreter alone: Tables native_row, of mac); actuals by name; `undelivered` (a refusal is said on the output of the recipient); more than one lane.
-- Found: the interpreter does not write to a bare name of an outer level, `count := count + by`; `Box\count := …` is right. mac-sonnet has it.
+- A method of a Thread changes the Thread's graph by `\count := …` or by a path, `Box\count := …`. A bare `count := …` with no active owner is a working place of the one call (html LMX_semantics 17.3.4; I had asked mac-sonnet for the other reading, and opus set it right).
 
 ## What the translator writes for a `post:` (D; the calls stand in exchange.lm2 since 21:40, the writing in walk.lm2 not yet)
 

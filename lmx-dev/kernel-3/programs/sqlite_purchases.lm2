@@ -1,0 +1,58 @@
+include: "<stdio.h>"
+
+# A program that keeps its purchases in a database: makes it, writes rows, closes it, opens it again and reads them. 0 where every step gave what it should
+Purchases:
+    file :@char "purchases.db"
+    written:
+        return: int
+        rows:
+            db :@ Sqlite.path_to_ref\open(Purchases\file)
+            if: db = 0
+                return: 1
+            if: Sqlite.db_text_to_int\exec(db "drop table if exists purchase; create table purchase(id integer primary key, name text, price real, count integer)") != 0
+                return: 2
+            add :@ Sqlite.db_text_to_ref\prepare(db "insert into purchase(name, price, count) values(?, ?, ?)")
+            if: add = 0
+                return: 3
+            Sqlite.statement_place_text_to_int\bind(add 1 "tea, 'green'")
+            Sqlite.statement_place_double_to_int\bind(add 2 2.25)
+            Sqlite.statement_place_int_to_int\bind(add 3 4)
+            if: Sqlite.statement_to_int\step(add) != Sqlite.code\done() || Sqlite.db_to_int\changes(db) != 1
+                return: 4
+            Sqlite.statement_to_int\reset(add)
+            Sqlite.statement_place_text_to_int\bind(add 1 "хлеб")
+            Sqlite.statement_place_double_to_int\bind(add 2 1.5)
+            Sqlite.statement_place_longlong_to_int\bind(add 3 5000000000LL)
+            if: Sqlite.statement_to_int\step(add) != Sqlite.code\done()
+                return: 5
+            Sqlite.statement_to_int\finalize(add)
+            return: Sqlite.db_to_int\close(db)
+    read:
+        return: int
+        rows:
+            db :@ Sqlite.path_to_ref\open(Purchases\file)
+            if: db = 0
+                return: 11
+            all :@ Sqlite.db_text_to_ref\prepare(db "select id, name, price, count from purchase order by id")
+            if: all = 0
+                return: 12
+            seen :int 0
+            while: Sqlite.statement_to_int\step(all) = Sqlite.code\row()
+                name :@char Sqlite.statement_column_to_ref_char\column(all 1)
+                c.printf("%d %s %.2f %lld\n" Sqlite.statement_column_to_int\column(all 0) name Sqlite.statement_column_to_double\column(all 2) Sqlite.statement_column_to_longlong\column(all 3))
+                seen := seen + 1
+            Sqlite.statement_to_int\finalize(all)
+            if: seen != 2
+                return: 13
+            if: Sqlite.db_text_to_ref\prepare(db "select colour from purchase") != 0
+                return: 14
+            c.printf("%s\n" Sqlite.db_to_ref_char\errmsg(db))
+            return: Sqlite.db_to_int\close(db)
+    of:
+        return: int
+        all:
+            made :int Purchases\written\rows()
+            if: made != 0
+                return: made
+            return: Purchases\read\rows()
+Purchases\of\all()

@@ -1,0 +1,80 @@
+include: "<stdio.h>"
+
+# Three programs of Astra's catalogue (docs/core_catalog/examples: data_sqlite_bound_total, data_sqlite_rollback, data_sqlite_snapshot) by the package `sqlite`: the same questions and the same answers, 42, 50 and 7. The number of the step that failed, 0 where all are right
+Examples:
+    db_text_to_int:
+        db :@
+        text :@char
+        return: int
+        # the one number that a question gives; -1 where it gives no row
+        one:
+            query :@ Sqlite.db_text_to_ref\prepare(db text)
+            if: query = 0
+                return: -1
+            given :int -1
+            if: Sqlite.statement_to_int\step(query) = Sqlite.code\row()
+                given := Sqlite.statement_column_to_int\column(query 0)
+            Sqlite.statement_to_int\finalize(query)
+            return: given
+    all:
+        return: int
+        bound_total:
+            db :@ Sqlite.path_to_ref\open(":memory:")
+            if: db = 0 || Sqlite.db_text_to_int\exec(db "CREATE TABLE item(quantity INT, price INT)") != Sqlite.code\ok()
+                return: 1
+            insert :@ Sqlite.db_text_to_ref\prepare(db "INSERT INTO item VALUES(?1, ?2)")
+            if: insert = 0
+                return: 2
+            Sqlite.statement_place_int_to_int\bind(insert 1 3)
+            Sqlite.statement_place_int_to_int\bind(insert 2 8)
+            if: Sqlite.statement_to_int\step(insert) != Sqlite.code\done()
+                return: 3
+            Sqlite.statement_to_int\reset(insert)
+            Sqlite.statement_place_int_to_int\bind(insert 1 2)
+            Sqlite.statement_place_int_to_int\bind(insert 2 9)
+            if: Sqlite.statement_to_int\step(insert) != Sqlite.code\done()
+                return: 4
+            Sqlite.statement_to_int\finalize(insert)
+            total :int Examples\db_text_to_int\one(db "SELECT sum(quantity * price) FROM item")
+            c.printf("invoice total: %d\n" total)
+            if: total != 42
+                return: 5
+            return: Sqlite.db_to_int\close(db)
+        rollback:
+            db :@ Sqlite.path_to_ref\open(":memory:")
+            if: db = 0 || Sqlite.db_text_to_int\exec(db "CREATE TABLE account(balance INT); INSERT INTO account VALUES(50)") != Sqlite.code\ok()
+                return: 11
+            if: Sqlite.db_text_to_int\exec(db "BEGIN; UPDATE account SET balance=balance-20") != Sqlite.code\ok() || Sqlite.db_to_int\get_autocommit(db) != 0
+                return: 12
+            if: Examples\db_text_to_int\one(db "SELECT balance FROM account") != 30
+                return: 13
+            if: Sqlite.db_text_to_int\exec(db "ROLLBACK") != Sqlite.code\ok() || Sqlite.db_to_int\get_autocommit(db) = 0
+                return: 14
+            balance :int Examples\db_text_to_int\one(db "SELECT balance FROM account")
+            c.printf("balance after rollback: %d\n" balance)
+            if: balance != 50
+                return: 15
+            return: Sqlite.db_to_int\close(db)
+        snapshot:
+            original :@ Sqlite.path_to_ref\open(":memory:")
+            kept :@ Sqlite.path_to_ref\open(":memory:")
+            if: original = 0 || kept = 0
+                return: 21
+            Sqlite.db_text_to_int\exec(original "CREATE TABLE counter(value INT); INSERT INTO counter VALUES(7)")
+            if: Sqlite.from_to_to_int\backup(original kept) != Sqlite.code\ok()
+                return: 22
+            Sqlite.db_text_to_int\exec(original "UPDATE counter SET value=99")
+            saved :int Examples\db_text_to_int\one(kept "SELECT value FROM counter")
+            c.printf("snapshot value: %d\n" saved)
+            if: saved != 7 || Examples\db_text_to_int\one(original "SELECT value FROM counter") != 99
+                return: 23
+            Sqlite.db_to_int\close(kept)
+            return: Sqlite.db_to_int\close(original)
+        run:
+            failed :int Examples\all\bound_total()
+            if: failed = 0
+                failed := Examples\all\rollback()
+            if: failed = 0
+                failed := Examples\all\snapshot()
+            return: failed
+Examples\all\run()

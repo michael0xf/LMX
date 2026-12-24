@@ -1,0 +1,76 @@
+include: "<stdio.h>"
+
+# TWO THREADS, EACH ITS OWN CONNECTION to one file: the Thread `Clerk` puts a purchase in for each letter, the root counts them by a connection of its own. 0 where all of them are there
+Clerk:
+    add:
+        const: path :@char
+        price :int
+        return: int
+        of:
+            db :@ Sqlite.path_to_ref\open(path)
+            if: db = 0
+                return: -1
+            Sqlite.db_text_to_int\exec(db "pragma busy_timeout = 5000")
+            put :@ Sqlite.db_text_to_ref\prepare(db "insert into purchase values(?)")
+            done :int -2
+            if: put != 0
+                Sqlite.statement_place_int_to_int\bind(put 1 price)
+                done := Sqlite.statement_to_int\step(put) - Sqlite.code\done()
+                Sqlite.statement_to_int\finalize(put)
+            Sqlite.db_to_int\close(db)
+            if: done != 0
+                return: done
+            return: price
+Shop:
+    file :@char "two_threads.db"
+    db :@ 0
+    turn :int 0
+    answered :int 0
+    failed :int 0
+    counted :int 0
+    done:
+        price :int
+        one:
+            Shop\answered := Shop\answered + 1
+            if: price <= 0
+                Shop\failed := Shop\failed + 1
+    sum:
+        return: int
+        of:
+            all :@ Sqlite.db_text_to_ref\prepare(Shop\db "select sum(price) from purchase")
+            if: all = 0
+                return: -1
+            given :int -2
+            if: Sqlite.statement_to_int\step(all) = Sqlite.code\row()
+                given := Sqlite.statement_column_to_int\column(all 0)
+            Sqlite.statement_to_int\finalize(all)
+            return: given
+    return: int
+    of:
+        Shop\turn := Shop\turn + 1
+        if: Shop\turn = 1
+            Shop\db := Sqlite.path_to_ref\open(Shop\file)
+            if: Shop\db = 0 || Sqlite.db_text_to_int\exec(Shop\db "pragma busy_timeout = 5000; drop table if exists purchase; create table purchase(price integer)") != 0
+                return: 2
+            asked :@ sys.thread(@Clerk)
+            i :int 1
+            while: i <= 60
+                post:
+                    ask:
+                        asked\add\of("two_threads.db" i)
+                    answer:
+                        Shop\done\one
+                i := i + 1
+            sys.endturn()
+        # the root reads while the other writes
+        if: Shop\sum\of() >= 0
+            Shop\counted := Shop\counted + 1
+        if: Shop\answered < 60 && Shop\turn < 5000
+            sys.endturn()
+        total :int Shop\sum\of()
+        c.printf("%d answers, %d failed, %d in all\n" Shop\answered Shop\failed total)
+        Sqlite.db_to_int\close(Shop\db)
+        if: total != 1830 || Shop\failed != 0 || Shop\counted < 2
+            return: 1
+        return: 0
+Shop\of()

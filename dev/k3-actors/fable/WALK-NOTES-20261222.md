@@ -1064,3 +1064,23 @@ result: a lookup through the cell at use).
   written and e112, e114 stay «not written yet».
 - Either way: `Copied\x := v` is a store into the shared record, seen through Original too; only a replacement of the
   slot «affects only it» (14.3.1).
+
+## 25. `context:` in the CODE of a method (the book's e121; 24 Dec, evening; asked by Opus for sonnet; nothing run)
+
+sonnet's form: a hidden formal of the METHOD's level, after the group's, filled by the call through the same
+`context_source`. The question: is a hidden formal right for a line that may be reached late or never, or is the
+value taken from the caller where the line is reached?
+**The sentences** (html/LMX_semantics.en.md): 17.3.1 «In DATA it occupies an argument position. In CODE it creates a
+local»; 17.3.2, the sources of an own place in order, the fourth «A matching caller value if contextual lookup is
+permitted», the fifth the uninitialized state; 17.3.5 «Translation binds each name to a place or call input. Native
+L2 receives addresses»; :3671 «A future declaration is not hoisted before its source position».
+**Both, fitted together (D):** the hidden input is the mechanism for native code, and it carries the ADDRESS of the
+caller's selected place, not its value. The local is created and filled where its line is reached, by a read through
+that address; a line never reached reads nothing; a caller with no matching place hands 0 and the local is
+uninitialized, no error at the call. An input in DATA keeps the value at the call (an input is filled at the call).
+One mechanism: `context_source` finds the caller's place; a DATA input reads it at the entry, a CODE local at its
+line, an outer declaration (17.3.3, e120) uses it as the place. With `context: x :int 5` the own default wins and
+nothing is read from the caller.
+**Cases, native and interpreted equal:** e121 gives 31; `x := 9` after the line leaves the caller's x; the line in an
+`if:` not taken with no `x` in the caller gives no error; the caller's place changed between the call and the line
+(17.3.3) and the local receives the changed value.

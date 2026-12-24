@@ -435,3 +435,22 @@ references.» :1700; :3208 «Endturn runs cleanups, does not return»; :2943 (th
 then the turn's end collects; pinned by interpreter_turns_hold (dev/k3-work/texts/standing): 60 Arrays a turn, 42276
 bytes held after turn 2 and after turn 40; a control whose run is never counted out holds 56912, then 232012, and
 fails. The continuation is in his README as owed; its row of NOT-WRITTEN-YET goes to finder.
+
+**The hole, second answer (24 Dec, evening; fifth's try 34e6aaa93, his runs; D).** With S as the input of the
+translated R0 and «a path above S through a lent parent is an error by words», both cases pass (owner_lent by the
+words, owner_given with its l1), but 8 of 73 named turn red by the new words alone (refused_rows_a…g,
+translate_asked). His unchecked inference: the paths climb to hand KERNEL callees their owners.
+- First the fact: the words name the place and the Structure that holds it; the list of what the 8 climb to decides.
+- If it is the kernel: a kernel callee's owner or a kernel place is not «above S». The l1 has two bases, for a
+  product and for S alike: the owner chain (S handed in), and the KERNEL'S ROOT for every path that ends in a kernel
+  Structure (section 2 above: one address for the process). Until the kernel has its own root (KERNEL-NAMES slice
+  5) that base is the root of the running Thread's graph, which has the kernel's cells in front; for that one
+  purpose the l1 of S may ask the Thread for it. This narrows my morning's «only a product's main asks it».
+- A place of the program through a lent parent stays the error.
+**The hole, closed in substance (fifth, ac2be1a22 over join200; his runs).** 72 of 73 named: refused_rows ×7 and
+translate_asked green, owner_lent red by its words, owner_given green with its l1. The paths seen above S under
+translation end in kernel holders only (Records, Thread, Types, Arena, Arrays, Names); a program place above S only
+in owner_lent; no third kind. Owed before Opus takes it: sljit_int (the one red) shown red on the same tree without
+his files; the kernel's ready C and one product's compared byte for byte. **A fact for the lent parent:** the
+lending serves only to reach the kernel; when kernel names are found without the program's root in between
+(KERNEL-NAMES slices 2 to 5) it has no use left.

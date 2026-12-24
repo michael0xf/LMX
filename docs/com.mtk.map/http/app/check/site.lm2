@@ -1,0 +1,65 @@
+include: "<stdio.h>"
+Site:
+    import: @http
+    import: @layout
+    raw :@
+    return: int
+    handle:
+        req :@Request http.request\read(raw)
+        if: http.route\get(req "/hello")
+            name :[96]char
+            found :int http.query\get(req "name" @name[0] 96U)
+            if: found < 0
+                return: http.reply\text(req 400 "bad name")
+            http.response\header(req "X-Service" "LMX")
+            if: found = 0
+                return: http.reply\text(req 200 "hello")
+            return: http.reply\text(req 200 @name[0])
+        user :@char http.route\getUnder(req "/user/")
+        if: user != 0
+            return: http.reply\text(req 200 user)
+        if: http.route\post(req "/form")
+            field :[96]char
+            result :int http.form\get(req "name" @field[0] 96U)
+            if: result = -3
+                return: http.reply\text(req 415 "form expected")
+            if: result != 1
+                return: http.reply\text(req 400 "bad form")
+            return: http.reply\text(req 200 @field[0])
+        if: http.route\post(req "/echo")
+            return: http.bytes\send(req 200 "application/octet-stream" req\body req\size)
+        if: http.route\get(req "/sample")
+            tag :@char http.header\get(req "X-Sample")
+            if: tag = 0
+                return: http.reply\text(req 400 "missing X-Sample")
+            return: http.reply\text(req 200 tag)
+        if: http.route\get(req "/raw/%2Fcell")
+            return: http.reply\document(req 200 "cell: 2\n")
+        if: http.route\put(req "/entry") || http.route\patch(req "/entry")
+            return: http.reply\json(req 200 "{\"ok\":true}")
+        if: http.route\delete(req "/entry")
+            return: http.bytes\send(req 204 "" 0 0U)
+        if: http.route\get(req "/check")
+            if: http.response\header(req "X-Demo" "bad\r\nline") || http.response\header(req "Content-Length" "42")
+                return: 1
+            http.reply\text(req 200 "once")
+            return: http.reply\text(req 200 "twice")
+        if: http.route\post(req "/finish")
+            http.control\drain(req)
+            return: http.reply\text(req 200 "finished")
+        return: 0
+
+WebTest:
+    start:
+        return: int
+        run:
+            port :int http.server\listen(0 @(Site\handle))
+            if: port = 0
+                return: 1
+            c.printf("%d\n" port)
+            c.fflush(c.stdout)
+            while: http.loop\poll() > 0
+                continue
+            if: http.loop\close() = 0
+                return: 2
+            return: 0

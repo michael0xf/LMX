@@ -85,6 +85,21 @@ class Engine:
                 best = value
         return best
 
+    def syntax(self, text):
+        # One role per original byte, returned by the L2 scanner. Convert to
+        # Unicode indices once, before the list is split or scrolled.
+        source = text.encode('utf-8')
+        if not source:
+            return (0, 0, 0), ''
+        if len(source) > 1024 * 1024 or b'\0' in source:
+            raise ValueError('source size or NUL')
+        self.file.write_bytes(source)
+        status = tuple(map(int, self.exchange('29 ' + str(self.file))))
+        ink = self.file.read_bytes()
+        if len(ink) != len(source) or len(status) != 3:
+            raise ValueError('incomplete role map')
+        return status, ''.join(chr(role) for byte, role in zip(source, ink) if byte & 192 != 128)
+
     def read(self, raw):
         self.file.write_bytes(raw)
         self.process.stdin.write('10 ' + str(self.file) + '\n')

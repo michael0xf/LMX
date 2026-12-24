@@ -16,7 +16,9 @@ button:hover,button:focus-visible{background:#74f9ff;color:#02091d}
 .bar.grid{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr))}
 .bar.grid button{min-width:0;white-space:nowrap;padding-inline:1px;font-size:clamp(9px,2.2vw,1em)}
 .bar.grid.functions button{font-size:clamp(9px,1.26vw,1em)}
-.bar.grid.functions.portrait button{font-size:clamp(9px,2vw,1em)}
+.bar.grid.stagger{grid-template-columns:repeat(var(--halves),minmax(0,1fr))}
+.bar.grid.stagger button{grid-column:span 2;text-align:left;padding-inline:0;font-size:clamp(9px,2vw,1em)}
+.bar.grid.stagger button:first-child{grid-column:2 / span 2}
 .bar button:hover{background:#116387}
 b{color:#ffe26c;font-weight:normal}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
@@ -44,7 +46,11 @@ b{color:#ffe26c;font-weight:normal}
 .detail{color:#a7d8ec;padding:0 8px}
 .selected{background:#164886}
 .active>.list>.selected{background:#47d1dd;color:#02143b}
-.active>.list>.selected span{color:inherit}
+.active>.list>.selected>span{color:inherit}
+.active>.list>.selected.source{background:#164886;box-shadow:inset 3px 0 #55ffff;color:#d2fbff}
+.panel.light .source{background:#06245c;color:#d2fbff}
+.panel.light .source.selected{background:#164886}
+.panel.light .source .number{color:#78b3dc}
 .info{display:flex;justify-content:space-between;border-top:1px solid #236092;color:#76dbfa;gap:6px;padding:1px 6px}
 .info span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .info b,.info button{white-space:nowrap}
@@ -159,7 +165,10 @@ function row(r,where){
       bar.classList.add('grid');
       bar.style.setProperty('--columns',r.columns);
       if(r.functions)bar.classList.add('functions');
-      if(r.columns===5)bar.classList.add('portrait');
+      if(r.leading){
+        bar.classList.add('stagger');
+        bar.style.setProperty('--halves',2*r.columns+r.leading);
+      }
     }
     for(const [key,label] of r.buttons){
       const b=button('',()=>send({...where,key}));
@@ -242,6 +251,25 @@ function player(a,p){
   players.set(id,deck);
   return deck;
 }
+const roleNames={n:'name',m:'number',d:'door',f:'call',h:'head',g:'signature',
+                 c:'comment',s:'string',o:'operator',p:'punctuation'};
+function caption(r){
+  const text=node('span','caption');
+  if(!r.ink&&!r.hit){text.textContent=r.caption;return text}
+  // Code point indices, including on lines with astral characters. Search is
+  // painted over the original spelling and can span several lexical roles.
+  const chars=Array.from(r.caption), [from,count]=r.hit||[0,0], to=from+count;
+  for(let i=0;i<chars.length;){
+    const marked=i>=from&&i<to, role=roleNames[r.ink?.[i]];
+    let end=i+1;
+    if(marked)end=Math.min(to,chars.length);
+    else while(end<chars.length&&end!==from&&roleNames[r.ink?.[end]]===role)end++;
+    const piece=chars.slice(i,end).join('');
+    text.append(marked?node('mark','',piece):role?node('span','lmx-token-'+role,piece):piece);
+    i=end;
+  }
+  return text;
+}
 function panel(p,a,side){
   const where={path:a.path,side}, turn=data=>send({...where,...data});
   const el=node('section','panel'+(active===a && side===a.active?' active':''));
@@ -288,11 +316,8 @@ function panel(p,a,side){
     const line=node('div','line'+(p.focus===r.i?' selected':''));
     const number=String(r.i+1).padStart(String(p.count).length);
     line.append(node('span','number',number+(r.marked?'*':' ')));
-    const text=node('span','caption',r.caption);
-    if(r.hit && r.hit[0]>=0){
-      const [n,len]=r.hit, chars=Array.from(r.caption);
-      replace(text,chars.slice(0,n).join(''),node('mark','',chars.slice(n,n+len).join('')),chars.slice(n+len).join(''));
-    }
+    if(r.ink)line.classList.add('source');
+    const text=caption(r);
     // The DOM is rebuilt after a turn. Detect double clicks by logical row.
     line.onclick=()=>{
       const id=[a.path,side,p.at,r.i].join(':'), now=performance.now();
@@ -306,6 +331,12 @@ function panel(p,a,side){
   }
   const foot=node('div','info');
   foot.append(node('span','',p.title.split('/').pop()),node('b','',p.focus+1+' / '+p.count));
+  if(p.diagnostic[0]){
+    const [code,y,x]=p.diagnostic;
+    const warning=node('b','',y?'! '+y+':'+x:'!');
+    warning.title='LMX Reader · '+code;
+    foot.append(warning);
+  }
   if(p.canSave)foot.append(button((p.saved?'★ ':'☆ ')+a.bookmark,()=>turn({key:'BOOKMARK'})));
   if(p.expand)foot.append(button('Расширить',()=>turn({key:'EXPAND'})));
   if(a.full)foot.append(button(a.full===2?'Свернуть':'К панелям',()=>turn({key:'COLLAPSE'})));

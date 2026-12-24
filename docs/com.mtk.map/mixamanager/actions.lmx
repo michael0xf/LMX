@@ -149,6 +149,12 @@ MixaFiles:
     entry :@
     return: @
     view:
+        throws: copy(@MapThrows)
+        # A document view of an LMX data file takes precedence. Source view
+        # asks the local port for MixaSyntax\source\paint on the whole file.
+        if: port\isSourceView(entry)
+            source :@ port\paintSource(entry)
+            return: MixaSources\highlighted(builder source entry\name)
         return: port\document(entry)
     ---
     command :@

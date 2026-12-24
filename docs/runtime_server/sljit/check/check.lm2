@@ -14,7 +14,7 @@ SampleJob:
         int: a b
         return: int
         calculate:
-            return: a / b
+            return: SampleJob\original\calculate(a b)
     wrong:
         int: a
         return: int
@@ -81,7 +81,7 @@ RuntimeCheck:
                     read :int 0
                     if: RuntimeCheck\interpret\compare(before a x y @read) = 0 || read != expected
                         return: 5
-                    if: RuntimeSljit\call\invoke(slot a x y @got) = 0 || got != expected
+                    if: RuntimeSljit\call\invoke(slot a x y @got) != 1 || got != expected
                         return: 6
                     y := y + 1
                 x := x + 1
@@ -91,7 +91,7 @@ RuntimeCheck:
                 return: 7
             if: RuntimeSljit\boundary\publish(slot) != 0 || RuntimeSljit\boundary\close(slot) != 0
                 return: 8
-            if: RuntimeSljit\call\invoke(slot a 7 3 @got) = 0 || got != 25
+            if: RuntimeSljit\call\invoke(slot a 7 3 @got) != 1 || got != 25
                 return: 9
             slot\held := 0
             if: RuntimeSljit\prepare\compile(slot bad c) != 15 || RuntimeSljit\prepare\compile(slot wrong d) != 15
@@ -100,7 +100,7 @@ RuntimeCheck:
                 return: 11
             if: RuntimeSljit\call\invoke(slot a 7 3 @got) != 0
                 return: 12
-            if: RuntimeSljit\call\invoke(slot b 7 3 @got) = 0 || got != SampleJob\replacement\calculate(7 3)
+            if: RuntimeSljit\call\invoke(slot b 7 3 @got) != 1 || got != SampleJob\replacement\calculate(7 3)
                 return: 13
             if: RuntimeSljit\boundary\close(slot) != 1 || RuntimeSljit\call\invoke(slot b 7 3 @got) != 0
                 return: 14
@@ -126,9 +126,12 @@ RuntimeCheck:
                 return: 24
             if: RuntimeSljit\boundary\publish(slot) = 0
                 return: 25
-            if: RuntimeSljit\call\invoke(slot body 5 8 @got) = 0 || got != evaluated
+            if: RuntimeSljit\call\invoke(slot body 5 8 @got) != 1 || got != evaluated
                 return: 26
             if: RuntimeSljit\boundary\close(slot) = 0
                 return: 27
             c.puts("received graph: interpreter = SLJIT = -51")
-            return: 0
+            coverage :int LiveCases\start\run()
+            if: coverage != 0
+                return: coverage
+            return: CompoundCheck\start\run()

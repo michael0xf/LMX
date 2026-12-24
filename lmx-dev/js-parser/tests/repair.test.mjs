@@ -128,6 +128,16 @@ test("source nesting and highlighting preserve actual source characters", () => 
 });
 
 
+test("power assignment has one token and assignment precedence", () => {
+  const text = "a **= b ** 2";
+  assert.deepEqual(lex(text).map(token => token.text), ["a", "**=", "b", "**", "2"]);
+  const tree = expression(text);
+  assert.equal(tree.value, "**=");
+  assert.equal(tree.args[1].value, "**");
+  assert.equal(expression("a += b **= 2").args[1].value, "**=");
+  assert.equal(highlightSource(text).find(span => span.start === 2).end, 5);
+});
+
 test("power stays right associative and stronger than a leading sign", () => {
   const signed = expression("-2 ** 2");
   assert.equal(signed.kind, "unary");

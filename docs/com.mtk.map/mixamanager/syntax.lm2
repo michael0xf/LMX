@@ -1,0 +1,119 @@
+# Source view, never evaluation. Each original UTF-8 byte gets one role.
+# Reader owns the grammar and reports its first diagnostic. The clean graph
+# deliberately has no source offsets. Scan supplies the ranges, including
+# trivia and partial text that can still be useful while editing.
+MixaSyntax:
+    import: @layout
+    word:
+        text :@char
+        lengthOfText :size_t
+        start :size_t
+        stop :size_t
+        return: char
+        # Display hints from html's highlightSource. No name resolution.
+        role:
+            if: stop > start + 2U && text[start] = 'c' && text[start + 1U] = '.'
+                return: 'd'
+            if: stop > start + 3U && text[start] = 'p' && text[start + 1U] = 'y' && text[start + 2U] = '.'
+                return: 'd'
+            next :size_t stop
+            while: next < lengthOfText && Text\value\is_horizontal_space(text[next])
+                next := next + 1U
+            if: next < lengthOfText
+                if: text[next] = '(' || text[next] = '['
+                    return: 'f'
+                if: text[next] = ':'
+                    if: next + 1U < lengthOfText && text[next + 1U] = ':'
+                        return: 'g'
+                    if: next + 1U >= lengthOfText || text[next + 1U] != '='
+                        return: 'h'
+            return: 'n'
+    ---
+    range:
+        text :@char
+        count :size_t
+        ink :@char
+        mark:
+            i :size_t 0U
+            depth :int 0
+            while: i < count
+                ch :char text[i]
+                past :size_t i
+                role :char ' '
+                if: (ch = '*' || ch = '=') && Scan\text_index_to_int\index_is_line_start(text i)
+                    past := Scan\text_end_index_start_to_size_t\fence_block_end(text count i)
+                    role := 's'
+                    if: ch = '*'
+                        role := 'c'
+                if: past = i
+                    if: Text\value\is_field_space(ch)
+                        past := i + 1U
+                    else:
+                        if: Scan\text_end_index_start_to_int\comment_at(text count i)
+                            past := Scan\text_end_index_start_to_size_t\find_physical_line_end(text count i)
+                            if: depth > 0
+                                past := Scan\text_end_index_start_to_size_t\protected_end(text count i)
+                            role := 'c'
+                        else:
+                            if: ch = '"' || ch = '\'' || ch = '`' || Scan\text_end_index_start_to_int\starts_c_prefixed_quote(text count i)
+                                past := Scan\text_end_index_start_to_size_t\protected_end(text count i)
+                                role := 's'
+                                if: ch = '`'
+                                    role := MixaSyntax\word\role(text count i past)
+                            else:
+                                past := Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text count i)
+                                role := 'o'
+                                if: Scan\text_end_index_start_to_int\number_at(text count i)
+                                    role := 'm'
+                                else:
+                                    if: Scan\character\is_word_start_byte(ch)
+                                        # Glued pointer marks are part of a kernel word.
+                                        # The viewer paints the marks as operators.
+                                        if: ch = '@'
+                                            past := i + 1U
+                                            while: past < count && text[past] = '@'
+                                                past := past + 1U
+                                        else:
+                                            while: past > i && text[past - 1U] = '@'
+                                                past := past - 1U
+                                            role := MixaSyntax\word\role(text count i past)
+                                    else:
+                                        if: ch = '(' || ch = ')' || ch = '[' || ch = ']' || ch = ',' || ch = ';' || ch = '\\' || ch = '{' || ch = '}' || ((ch = ':' || ch = '.') && past = i + 1U)
+                                            role := 'p'
+                                        if: ch = '{'
+                                            depth := depth + 1
+                                        if: ch = '}' && depth > 0
+                                            depth := depth - 1
+                if: past <= i || past > count
+                    past := i + 1U
+                while: i < past
+                    ink[i] := role
+                    i := i + 1U
+    ---
+    source:
+        text :@char
+        count :size_t
+        ink :@char
+        line :@size_t
+        column :@size_t
+        return: int
+        # The caller owns count bytes for ink. Keep offsets in the original
+        # text even if Reader removes carriage returns in its own arena.
+        paint:
+            line@ := 0U
+            column@ := 0U
+            if: text = 0 || ink = 0
+                return: -1
+            MixaSyntax\range\mark(text count ink)
+            code :int -1
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena != 0
+                if: Types\arena_to_int\start(arena) = 0
+                    doc :@P0Document Reader\arena_source_count\read(arena text count)
+                    if: doc != 0
+                        code := doc\code
+                        line@ := doc\line
+                        column@ := doc\column
+                        Document\document\close(doc)
+                Arena\arena\release(arena)
+            return: code

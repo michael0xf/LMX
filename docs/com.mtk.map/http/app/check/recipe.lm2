@@ -1,0 +1,4 @@
+recipe:
+    packages: modules
+    product: "lmx.c"
+    checks:

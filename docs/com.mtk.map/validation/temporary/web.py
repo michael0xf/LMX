@@ -3,6 +3,7 @@
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 import json
+import re
 import sys
 import tempfile
 from engine import Engine, ROOT
@@ -32,8 +33,12 @@ def window():
     reader = (ROOT / 'html/reader.js').read_text()
     start = reader.index('<form class="find-bar"')
     form = reader[start:reader.index('</form>', start) + 7]
-    css = '\n'.join(line for line in (ROOT / 'html/viewer.css').read_text().splitlines()
-                    if line.startswith('.find-bar'))
+    site = (ROOT / 'html/viewer.css').read_text()
+    css = '\n'.join(line for line in site.splitlines() if line.startswith('.find-bar'))
+    # Only selector names and six-digit EGA values from the site's palette.
+    for selectors, colour in re.findall(r'([^{}]+)\{\s*color:\s*(#[0-9a-fA-F]{6});\s*\}', site):
+        for role in re.findall(r'\.lmx-token-([a-z]+)\b', selectors):
+            css += f'\n.lmx-token-{role}{{color:{colour}}}'
     return (Path(__file__).with_name('viewer.html').read_text().replace('/*site*/', css)
             .replace('<!--form-->', form)).encode()
 
@@ -91,6 +96,8 @@ class Session:
                     item = p.items[i]
                     row = dict(i=i, caption=item.caption[p.offset:], detail=item.detail,
                                marked=item.marked, kind=item.kind)
+                    if item.ink:
+                        row['ink'] = item.ink[p.offset:]
                     if item.action == 'switch':
                         row['identity'] = item.key
                     if item.action == 'key' and self.stacked:
@@ -113,7 +120,7 @@ class Session:
                                expand=p.preview and not app.full, slot=trail.slot,
                                media=p.current.payload if p.current and p.current.action == 'media' else '',
                                font=style, title=p.title, trail=labels, at=trail.at, rows=rows, focus=p.focus,
-                               count=len(p.items), query=p.query, found=p.match is not None, top=p.top))
+                               diagnostic=p.diagnostic, count=len(p.items), query=p.query, found=p.match is not None, top=p.top))
         width = self.width // (1 if self.stacked else 2 ** path.count('/')) - 32 * path.count('/')
         cols = max(12, (width - 24) // self.fonts.get(terminal, {'cw': 10})['cw'])
         if app.active_child:
@@ -195,8 +202,8 @@ class Session:
                 target = paths[row.target]
                 if self.apps[row.target].shown:
                     app = self.apps[row.target]
-                    cols, = app.engine.run(22, self.stacked, row.key == 'keys', len(row.payload))
-                    rows.append(dict(buttons=app.oriented(row.payload), path=target, columns=cols,
+                    cols, leading = app.engine.run(22, self.stacked, row.key == 'keys', len(row.payload))
+                    rows.append(dict(buttons=app.oriented(row.payload), path=target, columns=cols, leading=leading,
                                      functions=row.key == 'keys', switchKey=app.hotkeys['terminalsKey']))
             else:
                 rows.append(dict(caption=row.caption))

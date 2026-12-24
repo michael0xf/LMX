@@ -24,6 +24,27 @@ MixExercise:
             w :int 0
             k :int 0
             while: c.scanf("%d" @cmd) = 1
+                if: cmd = 29
+                    if: c.scanf("%8192s" a) != 1
+                        return: 19
+                    count :size_t 0U
+                    input :@char Platform\path_out_count\read(a @count)
+                    if: input = 0 || count > 1048576U
+                        return: 20
+                    ink :@char (cast: (@char) c.malloc(count + 1U))
+                    if: ink = 0
+                        return: 21
+                    size_t: line := 0U, column := 0U
+                    code :int MixaSyntax\source\paint(input count ink @line @column)
+                    Memory\address\free(input)
+                    output :@ c.fopen(a "wb")
+                    if: output = 0 || c.fwrite(ink 1U count output) != count
+                        return: 22
+                    c.fclose(output)
+                    c.free(ink)
+                    c.printf("%d %zu %zu\n" code line column)
+                    c.fflush(c.stdout)
+                    continue
                 if: cmd = 27
                     if: terminal = 0 || c.scanf("%d %d %d %8192s" @x @y @z a) != 4
                         return: 12
@@ -170,7 +191,7 @@ MixExercise:
                     if: cmd = 21
                         c.printf("%d\n" MixaPlaylist\position\step(x y z))
                     if: cmd = 22
-                        c.printf("%d\n" MixaTerminal\layout\columns(x y z))
+                        c.printf("%d %d\n" MixaTerminal\layout\columns(x y z) MixaTerminal\layout\leading(x y z))
                     if: cmd = 23
                         c.printf("%d\n" MixaTerminal\input\route(x y z))
                     if: cmd = 24

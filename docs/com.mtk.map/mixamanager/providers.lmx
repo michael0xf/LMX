@@ -50,6 +50,32 @@ MixaSources:
         if: start < i
             builder\line(doc text start i)
         return: doc
+    ---
+    # The source port supplies the text, its UTF-8 role bytes and the first
+    # Reader diagnostic. Slice by original bytes, then map to glyphs once.
+    # Ordinary paragraphs, numbering, search and copy still see the same text.
+    builder :@
+    source :@
+    title :[]char
+    return: @
+    highlighted:
+        throws: copy(@MapThrows)
+        doc :@ MixaSources\paragraphs(builder source\text title)
+        start :int 0
+        index :int 0
+        while: start < length(source\text)
+            stop :int start
+            while: stop < length(source\text) && source\text[stop] != '\n'
+                stop += 1
+            limit :int stop
+            if: stop < length(source\text) && limit > start && source\text[limit - 1] = '\r'
+                limit -= 1
+            builder\lineInk(doc index source\ink start limit)
+            index += 1
+            start := stop + 1
+        if: source\code != 0
+            builder\diagnostic(doc source\code source\line source\column)
+        return: doc
 
 # Bind a new document to exactly one history. Pressing a history button
 # passes follow=0 to visit. Menus follow the same path as ordinary links.

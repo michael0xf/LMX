@@ -1,0 +1,403 @@
+# Sources are the application graph itself. The native compiler receives no text.
+LiveJob:
+    branches:
+        int: a b
+        return: int
+        run:
+            s :int a
+            if: a = b || (a < b && b != 0)
+                s := s - b
+            else:
+                if: a >= b && !(a <= b)
+                    s := s + b
+            return: s + (a > b)
+    loops:
+        int: a b
+        return: int
+        run:
+            i :int 0
+            sum :int 0
+            while: i < a
+                i := i + 1
+                if: i = b
+                    continue
+                k :int 0
+                while: k < i
+                    k := k + 1
+                    if: k > 3
+                        break
+                    sum := sum + k
+                if: sum > 32
+                    return: -sum
+            return: sum
+    empty:
+        return: int
+        run:
+            return: 17
+    unary:
+        a :int
+        return: long
+        run:
+            n :int a - 10
+            w :long n
+            return: w * 1000L
+    ternary:
+        int: a b c
+        return: int
+        run:
+            return: a - b - c
+    four:
+        int: a b c d
+        return: int
+        run:
+            return: (a - b) * c + d - a
+    five:
+        int: a b c d e
+        return: int
+        run:
+            e := e + d
+            value :int e
+            return: a + b + c + value
+    mixed:
+        long: a
+        int: b
+        return: long
+        run:
+            return: a * 3L + b - a
+    narrowed:
+        long: a
+        return: int
+        run:
+            x :int a
+            return: x + 1
+    indexed:
+        @int: values
+        int: n
+        return: long
+        run:
+            p :@int values
+            sum :long 0
+            i :int 0
+            if: p != 0 && p = values
+                while: i < n
+                    sum := sum + p[i] * 100000L
+                    i := i + 1
+                p[1] := p[0] + p[2]
+            return: sum
+    identity:
+        p :@int
+        return: @int
+        run:
+            return: p
+    rows:
+        @@long: table
+        int: i
+        return: long
+        run:
+            table[i][0] := table[0][0] * 2L + 1L
+            return: table[i][0] + table[1][0]
+    procedure:
+        @int: p
+        int: n
+        run:
+            p[1] := p[0] + n
+    guarded:
+        @int: p
+        int: n
+        return: int
+        run:
+            p[0] := p[0] + 1
+            while: n > 0
+                continue
+            return: n
+    quot:
+        int: a b
+        return: int
+        run:
+            return: a / b
+    rem:
+        int: a b
+        return: int
+        run:
+            return: a % b
+    leftShift:
+        int: a b
+        return: int
+        run:
+            return: a << b
+    rightShift:
+        int: a b
+        return: int
+        run:
+            return: a >> b
+    shifted:
+        int: value
+        long: amount
+        return: int
+        run:
+            return: value << amount
+    bits:
+        int: a b
+        return: int
+        run:
+            return: (~a & b) | (a ^ b)
+    power:
+        int: a b
+        return: int
+        run:
+            return: a ** b
+    choice:
+        int: a b
+        return: int
+        run:
+            return: b = 0 ? (+a) : (a / b)
+    lazy:
+        int: a b
+        return: int
+        run:
+            return: (b != 0 && a / b) || (a = 0 || b / a)
+end: LiveJob
+
+LiveCases:
+    import: @layout
+    import: @RuntimeSljit
+    load:
+        slot :@Slot
+        job :@KernelLmx
+        name :@char
+        return: int
+        select:
+            group :@KernelLmx SljitEmit\node_word\named(job name)
+            if: group = 0
+                return: 0
+            body :@KernelLmx SljitEmit\node_word\named(group "run")
+            if: RuntimeSljit\prepare\extended(slot group body) != 0
+                return: 0
+            return: RuntimeSljit\boundary\publish(slot)
+    ---
+    pair:
+        slot :@Slot
+        job :@KernelLmx
+        name :@char
+        int: x y expected status
+        return: int
+        test:
+            if: LiveCases\load\select(slot job name) != 1
+                c.printf("failed to compile %s\n" name)
+                return: 0
+            got :int 971
+            body :@KernelLmx (cast: (@KernelLmx) slot\body)
+            code :int RuntimeSljit\call\invoke(slot body x y @got)
+            if: status < 0
+                expected := 971
+            if: status != code || expected != got
+                c.printf("%s(%d,%d) status %d value %d, expected %d and %d\n" name x y code got status expected)
+                return: 0
+            return: 1
+    ---
+    runFrame:
+        slot :@Slot
+        count :int
+        types :@@
+        places :@@
+        resultType :@KernelLmx
+        result :@
+        budget :int
+        return: int
+        run:
+            return: RuntimeSljit\frame\invoke(slot (cast: (@KernelLmx) slot\body) count types places resultType result budget)
+    ---
+    capacity:
+        slot :@Slot
+        return: int
+        test:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            source :@char "AtLimit:\n    int: a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41 a42 a43 a44 a45 a46 a47 a48 a49 a50 a51 a52 a53 a54 a55 a56 a57 a58 a59 a60 a61 a62 a63 a64 a65 a66 a67 a68\n    return: int\n    run:\n        return: a1 - a5 + a68\nBeyond:\n    int: a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41 a42 a43 a44 a45 a46 a47 a48 a49 a50 a51 a52 a53 a54 a55 a56 a57 a58 a59 a60 a61 a62 a63 a64 a65 a66 a67 a68 a69\n    return: int\n    run:\n        return: a69\nNoRoom:\n    int: a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30 a31 a32 a33 a34 a35 a36 a37 a38 a39 a40 a41 a42 a43 a44 a45 a46 a47 a48 a49 a50 a51 a52 a53 a54 a55 a56 a57 a58 a59 a60 a61 a62 a63 a64 a65 a66 a67 a68\n    return: int\n    run:\n        t :int a1\n        return: t\n"
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            incoming :@KernelLmx sys.fromLmx(arena text)
+            if: incoming = 0 || LiveCases\load\select(slot incoming "AtLimit") != 1
+                return: 0
+            if: LiveCases\load\select(slot incoming "Beyond") != 0 || LiveCases\load\select(slot incoming "NoRoom") != 0
+                return: 0
+            types :[68]@
+            places :[68]@
+            data :[68]int
+            integer :@KernelLmx Types\arena_to_ref_lmx\integer(arena)
+            i :int 0
+            while: i < 68
+                data[i] := i + 1
+                types[i] := integer
+                places[i] := @data[i]
+                i := i + 1
+            got :int 999
+            if: LiveCases\runFrame\run(slot 68 @types[0] @places[0] integer @got 0) != 1 || got != 64
+                return: 0
+            places[67] := 0
+            if: LiveCases\runFrame\run(slot 68 @types[0] @places[0] integer @got 0) != 0 || got != 64
+                return: 0
+            if: LiveCases\runFrame\run(slot -1 0 0 integer @got 0) != 0 || got != 64
+                return: 0
+            # Inject a raw input that lacks the normal admission guarantee.
+            gap :@char "Missing:\n    return: int\n    run:\n        x :int 2\n"
+            raw :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena gap Memory\text\measure(gap)))
+            broken :@KernelLmx sys.fromLmx(arena raw)
+            if: broken = 0 || LiveCases\load\select(slot broken "Missing") != 1
+                return: 0
+            if: LiveCases\runFrame\run(slot 0 0 0 integer @got 0) != -4 || got != 64
+                return: 0
+            return: 1
+    ---
+    start:
+        return: int
+        run:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            live :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            job :@KernelLmx SljitEmit\node_word\named(live "LiveJob")
+            if: job = 0
+                return: 30
+            slot :@Slot @Slot
+            integer :@KernelLmx Literal\arena_spelled\system(arena "int")
+            longer :@KernelLmx Literal\arena_spelled\system(arena "long")
+            pointer :@KernelLmx Types\arena_item\pointer(arena integer)
+            types :[5]@
+            places :[5]@
+            ts :@@ @types[0]
+            ps :@@ @places[0]
+            a :int 7
+            b :int 3
+            c :int 5
+            d :int 2
+            got :int 0
+            wide :long 0L
+            intValue :long 2000000000L
+            if: LiveCases\load\select(slot job "empty") != 1 || LiveCases\runFrame\run(slot 0 0 0 integer @got 0) != 1 || got != 17
+                return: 31
+            types[0] := integer
+            types[1] := integer
+            types[2] := integer
+            types[3] := integer
+            places[0] := @a
+            places[1] := @b
+            places[2] := @c
+            places[3] := @d
+            if: LiveCases\load\select(slot job "unary") != 1 || LiveCases\runFrame\run(slot 1 ts ps longer @wide 0) != 1 || wide != LiveJob\unary\run(a)
+                return: 32
+            if: LiveCases\load\select(slot job "ternary") != 1 || LiveCases\runFrame\run(slot 3 ts ps integer @got 0) != 1 || got != LiveJob\ternary\run(a b c)
+                return: 33
+            if: LiveCases\load\select(slot job "four") != 1 || LiveCases\runFrame\run(slot 4 ts ps integer @got 0) != 1 || got != LiveJob\four\run(a b c d)
+                return: 34
+            types[4] := integer
+            places[4] := @a
+            if: LiveCases\load\select(slot job "five") != 1 || LiveCases\runFrame\run(slot 5 ts ps integer @got 0) != 1 || got != 24 || a != 7
+                return: 59
+            if: LiveCases\runFrame\run(slot 3 ts ps integer @got 0) != 0 || got != 24
+                return: 35
+            if: LiveCases\load\select(slot job "mixed") != 1 || LiveCases\runFrame\run(slot 2 ts ps longer @wide 0) != 0 || wide != -3000L
+                return: 36
+            types[0] := longer
+            places[0] := @intValue
+            if: LiveCases\runFrame\run(slot 2 ts ps longer @wide 0) != 1 || wide != LiveJob\mixed\run(intValue b)
+                return: 37
+            if: LiveCases\load\select(slot job "narrowed") != 1 || LiveCases\runFrame\run(slot 1 ts ps integer @got 0) != 1 || got != LiveJob\narrowed\run(intValue)
+                return: 38
+            if: LiveCases\capacity\test(slot) != 1
+                return: 60
+            c.puts("arities 0..5, 68, refusal at 69, register and stack arguments, int/long, ABI mismatch OK")
+            k :int 0
+            while: k < 2
+                name :@char "branches"
+                if: k = 1
+                    name := "loops"
+                if: LiveCases\load\select(slot job name) != 1
+                    return: 39
+                group :@KernelLmx SljitEmit\node_word\named(job name)
+                body :@KernelLmx (cast: (@KernelLmx) slot\body)
+                x :int 0
+                while: x < 9
+                    y :int 0
+                    while: y < 9
+                        expected :int LiveJob\branches\run(x y)
+                        if: k = 1
+                            expected := LiveJob\loops\run(x y)
+                        interpreted :int 0
+                        if: RuntimeCheck\interpret\compare(group body x y @interpreted) = 0 || interpreted != expected
+                            return: 40
+                        if: RuntimeSljit\call\invoke(slot body x y @got) != 1 || got != expected
+                            return: 41
+                        y := y + 1
+                    x := x + 1
+                k := k + 1
+            c.puts("162 live graph calls: branches and nested loops, interpreter = AOT = SLJIT")
+            array :[3]int [3 9 8]
+            first :@int @array[0]
+            types[0] := pointer
+            places[0] := @first
+            if: LiveCases\load\select(slot job "indexed") != 1 || LiveCases\runFrame\run(slot 2 ts ps longer @wide 4) != 1 || wide != 2000000L || array[1] != 11
+                return: 42
+            output :@ 0
+            if: LiveCases\load\select(slot job "identity") != 1 || LiveCases\runFrame\run(slot 1 ts ps pointer @output 0) != 1 || output != first
+                return: 43
+            rows :[2]@long
+            firstRow :long 400L
+            secondRow :long 7L
+            rows[0] := @firstRow
+            rows[1] := @secondRow
+            address :@@long @rows[0]
+            index :int 1
+            types[0] := Types\arena_item\pointer(arena Types\arena_item\pointer(arena longer))
+            places[0] := @address
+            places[1] := @index
+            if: LiveCases\load\select(slot job "rows") != 1
+                return: 144
+            if: LiveCases\runFrame\run(slot 2 ts ps longer @wide 0) != 1
+                return: 145
+            if: wide != 1602L || secondRow != 801L
+                c.printf("rows %ld %ld\n" wide secondRow)
+                return: 44
+            types[0] := pointer
+            places[0] := @first
+            got := 71
+            if: LiveCases\load\select(slot job "guarded") != 1 || LiveCases\runFrame\run(slot 2 ts ps integer @got 3) != -1 || got != 71 || array[0] != 4
+                return: 45
+            if: LiveCases\load\select(slot job "procedure") != 1
+                return: 61
+            if: LiveCases\runFrame\run(slot 2 ts ps integer @got 0) != 0 || got != 71 || array[1] != 11
+                return: 62
+            if: LiveCases\runFrame\run(slot 2 ts ps 0 0 0) != 1 || array[1] != 5
+                return: 63
+            c.puts("typed pointers, two levels, procedure, bounded continue and no replay OK")
+            if: LiveCases\pair\test(slot job "quot" 7 -3 -2 1) = 0
+                return: 46
+            if: LiveCases\pair\test(slot job "rem" -7 3 -1 1) = 0
+                return: 47
+            if: LiveCases\pair\test(slot job "quot" 7 0 0 -3) = 0 || LiveCases\pair\test(slot job "rem" 7 0 0 -3) = 0
+                return: 48
+            minimum :int 0 - 2147483647 - 1
+            if: LiveCases\pair\test(slot job "quot" minimum -1 minimum 1) = 0 || LiveCases\pair\test(slot job "rem" minimum -1 0 1) = 0
+                return: 49
+            if: LiveCases\pair\test(slot job "leftShift" 7 3 56 1) = 0 || LiveCases\pair\test(slot job "rightShift" -7 3 -1 1) = 0
+                return: 50
+            if: LiveCases\pair\test(slot job "leftShift" 7 -1 0 -2) = 0 || LiveCases\pair\test(slot job "rightShift" 7 32 0 -2) = 0
+                return: 51
+            count :long 2L
+            types[0] := integer
+            types[1] := longer
+            places[0] := @a
+            places[1] := @count
+            if: LiveCases\load\select(slot job "shifted") != 1 || LiveCases\runFrame\run(slot 2 ts ps integer @got 0) != 1 || got != 28
+                return: 52
+            count := 32L
+            if: LiveCases\runFrame\run(slot 2 ts ps integer @got 0) != -2 || got != 28
+                return: 53
+            if: LiveCases\pair\test(slot job "bits" a b LiveJob\bits\run(a b) 1) = 0 || LiveCases\pair\test(slot job "lazy" 0 0 1 1) = 0
+                return: 54
+            if: LiveCases\pair\test(slot job "choice" 17 0 17 1) = 0 || LiveCases\pair\test(slot job "choice" 17 3 5 1) = 0
+                return: 56
+            if: LiveCases\pair\test(slot job "power" -3 3 -27 1) = 0 || LiveCases\pair\test(slot job "power" 0 -1 0 -3) = 0
+                return: 57
+            if: LiveCases\pair\test(slot job "power" 2 -2 0 1) = 0 || LiveCases\pair\test(slot job "power" 0 0 1 1) = 0
+                return: 58
+            if: RuntimeSljit\boundary\close(slot) != 1
+                return: 55
+            c.puts("bitwise, signed shifts, quotient, remainder, power, guards, conditional and short circuit OK")
+            return: 0

@@ -4,6 +4,7 @@ MixaItem:
     key :[]char ""
     caption :[]char ""
     detail :[]char ""
+    ink :[]char ""
     payload :lmx
     action :@ 0
     child :@ 0
@@ -142,9 +143,10 @@ MixaPages:
                 if: item\buttons != 0
                     vertical :int MixaShell\geometry\stacked(canvas\screenWidth(), canvas\screenHeight())
                     columns :int MixaTerminal\layout\columns(vertical, canvas\isFunctionBar(item), canvas\keyCount(item))
-                    canvas\bar(item\buttons columns vertical)
+                    gap :int MixaTerminal\layout\leading(vertical, canvas\isFunctionBar(item), canvas\keyCount(item))
+                    canvas\bar(item\buttons columns vertical, firstHalfCells := gap, nextHalfCells := 0)
                 else:
-                    canvas\row(number := i + 1, focus := i = page\focus, marked := item\marked, caption := item\caption, detail := item\detail, offset := page\offset)
+                    canvas\row(number := i + 1, focus := i = page\focus, marked := item\marked, caption := item\caption, ink := item\ink, detail := item\detail, offset := page\offset)
             i += 1
     ---
     trail :@

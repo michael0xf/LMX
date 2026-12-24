@@ -98,6 +98,19 @@ MixaCheck:
                 Arena\arena\release(arena)
             Memory\address\free(text)
             return: result
+    syntax:
+        return: int
+        test:
+            text :@char "Value:\n    x :int 42 # note\n"
+            ink :@char (cast: (@char) Memory\count_size\allocate(64U 1U))
+            if: ink = 0
+                return: 54
+            size_t: line := 0U, column := 0U
+            result :int MixaSyntax\source\paint(text, Memory\text\measure(text), ink, @line, @column)
+            if: result != 0 || line != 0U || column != 0U || ink[0] != 'h' || ink[5] != 'p' || ink[14] != 'n' || ink[18] != 'm' || ink[21] != 'c'
+                result := 55
+            Memory\address\free(ink)
+            return: result
     start:
         return: int
         run:
@@ -136,5 +149,10 @@ MixaCheck:
                 return: 52
             if: MixaTerminal\command\take(9 4) != 4 || MixaTerminal\command\take(9 10) != -1
                 return: 53
+            if: MixaTerminal\layout\leading(1 1 10) != 1 || MixaTerminal\layout\leading(0 1 10) != 0 || MixaTerminal\layout\leading(1 0 6) != 0
+                return: 56
+            result := MixaCheck\syntax\test()
+            if: result != 0
+                return: result
             c.puts("Mix + MixaManager OK")
             return: 0

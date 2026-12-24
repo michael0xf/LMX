@@ -1,0 +1,244 @@
+# Live scalar and indirect places. Make the old/new values of steps observable.
+CompoundJob:
+    arith:
+        int: a b
+        return: int
+        run:
+            v :int a
+            v += b
+            v *= 5
+            v -= b
+            v /= 2
+            v %= 11
+            return: v
+    shifts:
+        int: a b
+        return: int
+        run:
+            a <<= b
+            a |= 5
+            a ^= 12
+            a &= 31
+            a >>= 1
+            return: a
+    power:
+        int: a b
+        return: int
+        run:
+            a **= b
+            return: a
+    steps:
+        int: a b
+        return: int
+        run:
+            x :int a++
+            y :int --b
+            z :int ++a
+            w :int b--
+            return: x * 1000 + y * 100 + z * 10 + w + a - b
+    skip:
+        int: a b
+        return: int
+        run:
+            if: a && b++
+                b--
+            return: b
+    indirect:
+        @int: p
+        int: i
+        return: int
+        run:
+            p[i++] += 3
+            p@ *= 2
+            p[i]--
+            return: p@ + p[i]
+    deref:
+        p :@int
+        return: int
+        run:
+            p@ := 18
+            return: p@
+    stepsOfPointer:
+        @int: p
+        int: n
+        return: int
+        run:
+            q :@int n + p
+            v :@int @p[n]
+            previous :@int p++
+            p += n
+            p -= 1
+            --q
+            return: previous@ + p@ + q@ + v@ + (p - previous) + (previous - p)
+    signedOffset:
+        @int: p
+        int: n
+        return: int
+        run:
+            q :@int p + n
+            r :@int q - n
+            return: q@ + r@
+    counts:
+        int: a b
+        return: int
+        run:
+            total :int 0
+            for: ((i :int 0)) ((i < a)) (i++)
+                if: i = b
+                    continue
+                if: i = 5
+                    break
+                total += i
+            for: (i :int 0) (i < 2) i++
+                total += 10
+            return: total
+    repeat:
+        int: a b
+        return: int
+        run:
+            n :int 0
+            rows:
+                n += 1
+                if: n = b
+                    continue
+                if: n = 5
+                    break
+            until: n >= a
+            return: n
+    mixed:
+        int: a b
+        return: int
+        run:
+            total :int 0
+            for: (i :int 0) (i < a) i++
+                k :int 0
+                cols:
+                    k++
+                    if: k > 3
+                        break
+                    total += i + 1
+                until: k = b
+            return: total
+    widen:
+        int: a b
+        return: int
+        run:
+            x :long (cast: (long) a)
+            x *= b
+            return: (cast: (int) x)
+
+CompoundCheck:
+    import: @layout
+    import: @RuntimeSljit
+    start:
+        return: int
+        run:
+            live :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            job :@KernelLmx SljitEmit\node_word\named(live "CompoundJob")
+            if: job = 0
+                return: 70
+            slot :@Slot @Slot
+            if: LiveCases\pair\test(slot job "arith" 7 3 1 1) = 0
+                return: 71
+            if: LiveCases\pair\test(slot job "shifts" 3 3 8 1) = 0
+                return: 72
+            if: LiveCases\pair\test(slot job "shifts" 3 32 0 -2) = 0
+                return: 73
+            if: LiveCases\pair\test(slot job "power" 3 4 81 1) = 0
+                return: 74
+            if: LiveCases\pair\test(slot job "steps" 3 6 3556 1) = 0
+                return: 75
+            if: LiveCases\pair\test(slot job "skip" 0 7 7 1) = 0 || LiveCases\pair\test(slot job "skip" 1 7 7 1) = 0
+                return: 76
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            integer :@KernelLmx Types\arena_to_ref_lmx\integer(arena)
+            cells :[3]int [4 9 11]
+            first :@int @cells[0]
+            index :int 0
+            types :[2]@
+            places :[2]@
+            types[0] := Types\arena_item\pointer(arena integer)
+            types[1] := integer
+            places[0] := @first
+            places[1] := @index
+            result :int 99
+            if: LiveCases\load\select(slot job "indirect") != 1
+                return: 77
+            if: LiveCases\runFrame\run(slot 2 @types[0] @places[0] integer @result 2) != 1
+                return: 78
+            if: result != 22 || cells[0] != 14 || cells[1] != 8 || cells[2] != 11
+                return: 79
+            first := 0
+            index := 1
+            if: LiveCases\runFrame\run(slot 2 @types[0] @places[0] integer @result 2) != -5 || result != 22
+                return: 80
+            if: LiveCases\load\select(slot job "deref") != 1
+                return: 81
+            if: LiveCases\runFrame\run(slot 1 @types[0] @places[0] integer @result 2) != -5 || result != 22
+                return: 82
+            first := @cells[2]
+            if: LiveCases\runFrame\run(slot 1 @types[0] @places[0] integer @result 2) != 1 || cells[2] != 18 || result != 18
+                return: 83
+            # cells = [14 8 18]. Address, steps, both differences, negative offset.
+            first := @cells[0]
+            if: LiveCases\load\select(slot job "stepsOfPointer") != 1
+                return: 85
+            if: LiveCases\runFrame\run(slot 2 @types[0] @places[0] integer @result 2) != 1 || result != 44
+                return: 86
+            first := @cells[2]
+            index := -1
+            if: LiveCases\load\select(slot job "signedOffset") != 1
+                return: 87
+            if: LiveCases\runFrame\run(slot 2 @types[0] @places[0] integer @result 2) != 1 || result != 26
+                return: 88
+            if: LiveCases\pair\test(slot job "widen" -32 2 -64 1) = 0
+                return: 89
+            if: LiveCases\pair\test(slot job "counts" 8 2 28 1) = 0 || LiveCases\pair\test(slot job "counts" 0 3 20 1) = 0
+                return: 90
+            if: LiveCases\pair\test(slot job "repeat" 0 1 1 1) = 0 || LiveCases\pair\test(slot job "repeat" 7 2 5 1) = 0
+                return: 91
+            if: LiveCases\pair\test(slot job "mixed" 4 9 30 1) = 0 || LiveCases\pair\test(slot job "mixed" 3 2 12 1) = 0
+                return: 92
+            # Compare with the same bodies compiled in the test program.
+            which :int 0
+            while: which < 3
+                method :@char "counts"
+                if: which = 1
+                    method := "repeat"
+                if: which = 2
+                    method := "mixed"
+                if: LiveCases\load\select(slot job method) != 1
+                    return: 93
+                body :@KernelLmx (cast: (@KernelLmx) slot\body)
+                group :@KernelLmx SljitEmit\node_word\named(job method)
+                x :int 0
+                while: x < 9
+                    y :int 0
+                    while: y < 9
+                        expected :int 0
+                        if: which = 0
+                            expected := CompoundJob\counts\run(x y)
+                        if: which = 1
+                            expected := CompoundJob\repeat\run(x y)
+                        if: which = 2
+                            expected := CompoundJob\mixed\run(x y)
+                        interpreted :int 0
+                        if: RuntimeCheck\interpret\compare(group body x y @interpreted) = 0 || interpreted != expected
+                            c.printf("interpreter gap %s(%d %d) = %d expected %d\n" method x y interpreted expected)
+                            return: 96
+                        if: RuntimeSljit\call\invoke(slot body x y @result) != 1 || result != expected
+                            return: 94
+                        y += 1
+                    x += 1
+                which += 1
+            types[0] := integer
+            places[0] := @which
+            index := 2
+            result := 91
+            if: LiveCases\runFrame\run(slot 2 @types[0] @places[0] integer @result 3) != -1 || result != 91
+                return: 95
+            c.puts("243 more live graph calls: for, until and nested loops, interpreter = AOT = SLJIT, shared budget OK")
+            if: RuntimeSljit\boundary\close(slot) != 1
+                return: 84
+            c.puts("11 compound operators, prefix/postfix, indexed single evaluation and null base OK")
+            return: 0

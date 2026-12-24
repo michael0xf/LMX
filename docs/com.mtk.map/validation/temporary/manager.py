@@ -48,6 +48,7 @@ class Item:
     marked: bool = False
     kind: str = 'text'
     target: str = ''
+    ink: str = ''
 
 
 @dataclass
@@ -75,6 +76,7 @@ class Page:
     panel_key: str = ""
     original: list | None = None
     pending: object = None
+    diagnostic: tuple = ()
 
     @property
     def current(self):
@@ -101,14 +103,27 @@ def paragraphs(title, text):
     return Page(title, [Item(i, line, (i, line), 'quote') for i, line in enumerate(lines(text))])
 
 
-def listing(path):
+def highlight(engine, page, text):
+    page.diagnostic, ink = engine.syntax(text)
+    start = 0
+    for row in page.items:
+        end = start + len(row.caption)
+        row.ink = ink[start:end]
+        start = end + (2 if text.startswith('\r\n', end) else 1)
+
+
+def listing(engine, path):
     if not path.is_file():
         raise ValueError('Нужен обычный файл')
     with path.open('rb') as f:
         data = f.read(MAX_TEXT + 1)
     if len(data) > MAX_TEXT or b'\0' in data:
         raise ValueError('Просмотр только текста до 1 МиБ')
-    return paragraphs(path.name, data.decode('utf-8-sig'))
+    text = data.decode('utf-8-sig')
+    page = paragraphs(path.name, text)
+    if path.suffix.lower() in ('.lm2', '.lm3', '.lmx'):
+        highlight(engine, page, text)
+    return page
 
 
 @dataclass
@@ -230,7 +245,7 @@ class Manager:
                     row = next((r for r in instance.page.items
                                 if r.action == 'view' and r.caption == part['initial']), None)
                     if row:
-                        instance.push(listing(instance.checked(row.payload)))
+                        instance.push(listing(engine, instance.checked(row.payload)))
                         instance.page.location = row.payload
                 if 'find' in part:
                     instance.find(part['find'])
@@ -451,7 +466,7 @@ class Manager:
                 except (ValueError, KeyError, TypeError, IndexError, AttributeError, SyntaxError):
                     pass
         if page is None:
-            page = doc.publish(self.engine, listing(path))
+            page = doc.publish(self.engine, listing(self.engine, path))
         page.preview = True
         page.return_across = target != self.side
         page.location = path
@@ -734,6 +749,8 @@ class Manager:
             data.payload = data.key, text
             data.detail = 'изменено в памяти'
             self.page.revision += 1
+            if self.page.diagnostic:
+                highlight(self.engine, self.page, '\n'.join(row.caption for row in self.page.items))
             self.page.raw = doc.document(self.page)
         elif act == 'commit':
             self.commit(data)

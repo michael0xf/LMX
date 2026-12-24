@@ -22,7 +22,7 @@ def document(page):
     for slot, item in enumerate(page.items):
         out.extend(['    item:', '        key: ' + literal(item.key),
                     '        caption: ' + literal(item.caption)])
-        for key, value in [('detail', item.detail), ('action', item.action),
+        for key, value in [('ink', item.ink), ('detail', item.detail), ('action', item.action),
                            ('selectable', 'yes' if item.selectable else '')]:
             if value:
                 out.append('        ' + key + ': ' + literal(value))
@@ -94,10 +94,10 @@ def publish(engine, provider):
         else:
             value = provider.items[int(payload['local'])].payload
         items.append(Item(row['key'], row['caption'], value, action, row.get('detail', ''),
-                          row.get('selectable') == 'yes'))
+                          row.get('selectable') == 'yes', ink=row.get('ink', '')))
     folder = Path(data['location']) if 'location' in data else None
     return Page(data['title'], items, folder, revision=int(data['revision']),
-                editor=provider.editor, menu=provider.menu, raw=raw)
+                editor=provider.editor, menu=provider.menu, raw=raw, diagnostic=provider.diagnostic)
 
 
 def external(engine, raw):

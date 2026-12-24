@@ -5,7 +5,7 @@ import sys
 import tempfile
 from engine import Engine
 import document as doc
-from manager import Manager, paragraphs, lines, Console
+from manager import Manager, paragraphs, lines, Console, listing
 from web import Session, choose_font, window
 
 
@@ -197,6 +197,34 @@ def window_check(e, root):
     print('document-owned fonts, nested left/right workspaces, terminal and branching OK')
 
 
+def source_view(e, root):
+    raw = 'Глава:\r\n    ёж :int 42 # comment\r\n    note: "😀" # text\r\n'
+    for suffix in ('.lm2', '.lm3', '.lmx', '.txt'):
+        f = root / ('view' + suffix)
+        f.write_bytes(raw.encode('utf-8-sig'))
+        page = doc.publish(e, listing(e, f))
+        assert [row.caption for row in page.items] == lines(raw)
+        if suffix == '.txt':
+            assert not page.diagnostic and all(not row.ink for row in page.items)
+            continue
+        assert page.diagnostic == (0, 0, 0)
+        for row in page.items:
+            assert len(row.ink) == len(row.caption)
+        assert page.items[0].ink == 'hhhhhp'
+        assert page.items[1].ink == '    hh pnnn mm ccccccccc'
+        assert page.items[2].ink == '    hhhhp sss cccccc'
+    status, ink = e.syntax('input:\n    value := call(42\n')
+    assert status[0] and status[1] and 'ffffpmm' in ink
+    status, ink = e.syntax('input:\n    ⛳ :int 5\n')
+    assert not status[0] and ink[11] == 'h'
+    status, ink = e.syntax('row:\n    a :: @Row\n    x := c.sqrt(4)\n')
+    assert 'g oo onnn' in ink and 'ddddddpmp' in ink
+    html = window().decode()
+    for role in ('signature', 'number', 'name', 'call', 'door', 'head', 'operator', 'string', 'comment', 'punctuation'):
+        assert '.lmx-token-' + role + '{color:#' in html
+    print('Reader diagnostics, original Unicode ranges, CRLF, plain text and EGA roles OK')
+
+
 def collections(e, root):
     left, right = root/'left', root/'right'
     tree, dest = left/'tree', left/'dest'
@@ -358,6 +386,8 @@ def screens(e, root):
         rows = state(w,h)
         ws = rows[1]['child']
         assert len(rows[0]['buttons']) == 6 and len(rows[2]['buttons']) == 10
+        assert rows[2]['leading'] == int(h > w) and rows[0]['leading'] == 0
+        assert rows[2]['columns'] == (5 if h > w else 10)
         assert ws['stacked'] == (h>w) and [p['side'] for p in ws['panels']] == [0,1]
         assert session.targets['0/0.2'].side == 0 and app.trail.at == 2
     assert turn('PICKFILES')['full'] == 1
@@ -531,6 +561,6 @@ if __name__ == '__main__':
         with tempfile.TemporaryDirectory() as tmp:
             window_check(engine, Path(tmp))
         vt_screen(engine)
-        for test in (collections, relative_paths, screens, terminals):
+        for test in (source_view, collections, relative_paths, screens, terminals):
             with tempfile.TemporaryDirectory() as tmp:
                 test(engine, Path(tmp))

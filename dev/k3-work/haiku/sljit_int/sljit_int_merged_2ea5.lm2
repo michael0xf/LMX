@@ -163,6 +163,60 @@ SljitInt:
             return: 1
     ---
     return: int
+    walked_n:
+        group :@KernelLmx
+        method :@KernelLmx
+        count :size_t
+        a :int
+        b :int
+        c :int
+        d :int
+        answer :@longlong
+        return: int
+        asked:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            result :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            arguments :@KernelLmx Graph\arena_parent_count\create(arena 0 count)
+            if: result = 0 || arguments = 0
+                return: 0
+            slots :@@ (cast: (@@) arguments\storage)
+            number :@KernelLmx Literal\arena_spelled\system(arena "int")
+            negative_a :int 0
+            magnitude_a :longlong (cast: (longlong) a)
+            if: a < 0
+                negative_a := 1
+                magnitude_a := 0 - magnitude_a
+            negative_b :int 0
+            magnitude_b :longlong (cast: (longlong) b)
+            if: b < 0
+                negative_b := 1
+                magnitude_b := 0 - magnitude_b
+            negative_c :int 0
+            magnitude_c :longlong (cast: (longlong) c)
+            if: c < 0
+                negative_c := 1
+                magnitude_c := 0 - magnitude_c
+            negative_d :int 0
+            magnitude_d :longlong (cast: (longlong) d)
+            if: d < 0
+                negative_d := 1
+                magnitude_d := 0 - magnitude_d
+            if: count > 0U
+                slots[0] := Types\arena_type_negative_magnitude_to_ref_byte\kept(arena number negative_a (cast: (ulonglong) magnitude_a))
+            if: count > 1U
+                slots[1] := Types\arena_type_negative_magnitude_to_ref_byte\kept(arena number negative_b (cast: (ulonglong) magnitude_b))
+            if: count > 2U
+                slots[2] := Types\arena_type_negative_magnitude_to_ref_byte\kept(arena number negative_c (cast: (ulonglong) magnitude_c))
+            if: count > 3U
+                slots[3] := Types\arena_type_negative_magnitude_to_ref_byte\kept(arena number negative_d (cast: (ulonglong) magnitude_d))
+            said :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method arguments result @said)
+            if: flow != Interpreter\flows\returned
+                return: 0
+            answer@ := (cast: (longlong) result\magnitude)
+            if: result\negative != 0
+                answer@ := 0 - answer@
+            return: 1
     run:
         arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
         source :@char "Probe:\n    g_plain:\n        int: a b\n        return: int\n        plain:\n            return: a * b + a - b\n    ---\n    g_grouped:\n        int: a b\n        return: int\n        grouped:\n            return: (a + b) * 2 - -a\n    ---\n    g_literal:\n        int: a b\n        return: int\n        literal:\n            return: 7\n    ---\n    g_divided:\n        int: a b\n        return: int\n        divided:\n            return: a / b\n    ---\n    g_compared:\n        int: a b\n        return: int\n        compared:\n            return: a < b\n    ---\n    g_local:\n        int: a b\n        return: int\n        local:\n            c :int a\n            return: c + b\nProbe\\g_plain\\plain(1, 2)\nProbe\\g_grouped\\grouped(1, 2)\nProbe\\g_literal\\literal(1, 2)\nProbe\\g_divided\\divided(1, 2)\nProbe\\g_compared\\compared(1, 2)\nProbe\\g_local\\local(1, 2)\n"

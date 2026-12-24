@@ -1,6 +1,2 @@
-decimal_case_array	decimal_case_array.lm2	DecimalCaseArray\run	0	packages: numbers; decimal as a case: branch chosen by the TYPE and as the element of an Array: signs and comparisons of elements, a list, a loop, a []decimal input, a copy
-decimal_from_int	decimal_from_int.lm2	DecimalFromInt\run	0	packages: numbers; an int into a decimal place: initial value, assignment, actual, result, element
-decimal_from_double_refused	decimal_from_double_refused.lm2	DecimalFromDoubleRefused\run	refused:11	a double has no route into a decimal place
-decimal_written_refused	decimal_written_refused.lm2	DecimalWrittenRefused\run	refused:11	a written number of more than 34 significant digits is not taken by a decimal
 power_signs	power_signs.lm2	PowerSigns\run	0	packages: numbers; ** with an int exponent of every machine number and of decimal
 power_exponent_refused	power_exponent_refused.lm2	PowerExponentRefused\run	refused:15	an exponent that is no int is not written yet

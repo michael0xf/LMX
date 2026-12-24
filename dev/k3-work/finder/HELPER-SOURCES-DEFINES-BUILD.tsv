@@ -1,0 +1,84 @@
+path	lines	keys (values shown when shorter than 80 characters)	note
+dev/k3-work/helper/daily-fp/evidence/laid1/lmx.build	6	default.switches=(value 110 chars); default.libraries=atomic m; win.switches=(value 106 chars); win.libraries=; mac.switches=(value 149 chars); mac.libraries=	
+dev/k3-work/helper/daily-fp/evidence/laid2/lmx.build	6	default.switches=(value 110 chars); default.libraries=atomic m; win.switches=(value 106 chars); win.libraries=; mac.switches=(value 149 chars); mac.libraries=	
+dev/k3-work/helper/daily-fp/harness/laid2/lmx.build	6	default.switches=(value 110 chars); default.libraries=atomic m; win.switches=(value 106 chars); win.libraries=; mac.switches=(value 149 chars); mac.libraries=	
+dev/k3-work/helper/daily-fp/harness/laid3/lmx.build	6	default.switches=(value 110 chars); default.libraries=atomic m; win.switches=(value 106 chars); win.libraries=; mac.switches=(value 149 chars); mac.libraries=	
+dev/k3-work/helper/run/limits/base/seed/linux/lmx.build	6	default.switches=-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror; default.libraries=atomic; win.switches=-Wimplicit-function-declaration -Werror; win.libraries=; mac.switches=-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror; mac.libraries=	
+dev/k3-work/helper/run/proof/base88/seed/linux/lmx.build	6	default.switches=-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror; default.libraries=atomic; win.switches=-Wimplicit-function-declaration -Werror; win.libraries=; mac.switches=-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror; mac.libraries=	
+dev/k3-work/helper/run/proof/main73681/seed/linux/lmx.build	6	default.switches=-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror; default.libraries=atomic; win.switches=-Wimplicit-function-declaration -Werror; win.libraries=; mac.switches=-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror; mac.libraries=	
+dev/k3-work/helper/run/proof/next/seed/linux/lmx.build	6	default.switches=-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror; default.libraries=atomic; win.switches=-Wimplicit-function-declaration -Werror; win.libraries=; mac.switches=-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror; mac.libraries=	
+dev/k3-work/helper/run/proof/next2/seed/linux/lmx.build	6	default.switches=-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror; default.libraries=atomic; win.switches=-Wimplicit-function-declaration -Werror; win.libraries=; mac.switches=-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror; mac.libraries=	
+dev/k3-work/helper/run/strict88/checkout31/seed/linux/lmx.build	6	default.switches=-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror; default.libraries=atomic; win.switches=-Wimplicit-function-declaration -Werror; win.libraries=; mac.switches=-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror; mac.libraries=	
+dev/k3-work/helper/run/strict88/checkout46/seed/linux/lmx.build	6	default.switches=-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror; default.libraries=atomic; win.switches=-Wimplicit-function-declaration -Werror; win.libraries=; mac.switches=-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror; mac.libraries=	
+dev/k3-work/helper/run/trial2/checkout/seed/linux/lmx.build	6	default.switches=-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror; default.libraries=atomic; win.switches=-Wimplicit-function-declaration -Werror; win.libraries=; mac.switches=-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror; mac.libraries=	
+dev/k3-work/helper/run/trial3/checkout/seed/linux/lmx.build	6	default.switches=-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror; default.libraries=atomic; win.switches=-Wimplicit-function-declaration -Werror; win.libraries=; mac.switches=-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror; mac.libraries=	
+dev/k3-work/mac-haiku/decimal-library/lmx-dev/libraries/numbers/tests/decimal_ops.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/decimal_add.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/decimal_input.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/decimal_local.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/decimal_result.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/decimal_sum.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/control_assign.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/control_pointer.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/control_return.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_add.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_add_assign.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_and.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_and_assign.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_assign_from_double.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_assign_from_int.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_assign_int.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_assign_literal.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_bit_and.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_bit_not.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_bit_or.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_bit_xor.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_cast_decimal.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_cast_double.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_cast_int.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_decl_decimal_int.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_decl_decimal_literal.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_decl_from_int.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_div.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_div_assign.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_eq.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_ge.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_gt.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_if_decimal.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_le.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_lt.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_mul.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_mul_assign.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_ne.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_neg.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_not.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_or.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_or_assign.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_pass_as_int.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_plus.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_post_dec.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_post_inc.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_pow.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_pre_dec.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_pre_inc.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_rem.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_rem_assign.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_return_as_int.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_shl.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_shl_assign.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_shr.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_shr_assign.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_sub.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_sub_assign.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_ternary.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_while_decimal.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/decimal-type/refused/refused_xor_assign.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/libraries/sodium/programs/sodium_vectors.sources	56	(one name per line: 46 names; no keys)	plain names 46
+dev/k3-work/mac-haiku/libraries/sodium/sodium.defines	9	default.defines=-DCONFIGURED=1; win.defines=-DCONFIGURED=1; mac.defines=(value 139 chars); linux.defines=(value 156 chars)	
+dev/k3-work/mac-haiku/libraries/sodium/sodium.sources	56	(one name per line: 46 names; no keys)	plain names 46
+dev/k3-work/mac-haiku/numbers/decimal_compare.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/refusal-results/batches2/batch1.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/refusal-results/batches2/batch2.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/refusal-results/batches2/batch3.sources	2	(one name per line: 2 names; no keys)	plain names 2
+dev/k3-work/mac-haiku/refusal-results/batches2/check.sources	2	(one name per line: 2 names; no keys)	plain names 2
+seed/linux/lmx.build	6	default.switches=(value 110 chars); default.libraries=atomic m; win.switches=(value 106 chars); win.libraries=; mac.switches=(value 149 chars); mac.libraries=	

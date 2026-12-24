@@ -1,0 +1,6 @@
+tools/lmx_dev/acceptance_by_tool_wsl.sh:96:[ -d "$CHECKOUT/third_party/sljit/sljit_src" ] && CFLAGS="$CFLAGS -I$CHECKOUT/third_party/sljit/sljit_src"
+tools/lmx_dev/acceptance_by_tool_wsl.sh:97:[ -d "$LMX_LIBRARIES/decnumber" ] && CFLAGS="$CFLAGS -I$LMX_LIBRARIES/decnumber"
+tools/lmx_dev/acceptance_by_tool_wsl.sh:98:[ -d "$LMX_LIBRARIES/sqlite3" ] && CFLAGS="$CFLAGS -I$LMX_LIBRARIES/sqlite3"
+tools/lmx_dev/target_row.sh:5:# as the folder of the components is. LMX_CSOURCES gets their paths, to be built beside the product's C; CFLAGS gets -I of each of
+tools/lmx_dev/target_row.sh:33:        case " $CFLAGS " in *" -I$lmx_folder "*) ;; *) CFLAGS="$CFLAGS -I$lmx_folder" ;; esac
+tools/lmx_dev/win32_check.sh:29:    if ! "$W32/x86_64-win32-tcc" -B"$W32/rt" -I"$W32/include-tcc" -I"$W32/rt/include" -I"$W32/rt/include/winapi" -L"$W32/rt" -L"

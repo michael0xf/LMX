@@ -1,0 +1,116 @@
+tools/lmx_dev/acceptance_by_tool_wsl.sh:54:export LMX_LIBRARIES="${LMX_LIBRARIES:-$CHECKOUT/third_party/lmx_c99_compact/vendor}"
+tools/lmx_dev/acceptance_by_tool_wsl.sh:85:PREPARE=$HERE/prepare_case.sh
+tools/lmx_dev/acceptance_by_tool_wsl.sh:86:[ -f "$PREPARE" ] || { echo "prepare_case.sh is not beside this script" >&2; exit 2; }
+tools/lmx_dev/acceptance_by_tool_wsl.sh:92:. "$HERE/target_row.sh"
+tools/lmx_dev/acceptance_by_tool_wsl.sh:93:lmx_target "$(dirname "$TOOL")/lmx.build" "$ATOMIC"
+tools/lmx_dev/acceptance_by_tool_wsl.sh:94:export CFLAGS LIBS LMX_CSOURCES HERE
+tools/lmx_dev/acceptance_by_tool_wsl.sh:96:[ -d "$CHECKOUT/third_party/sljit/sljit_src" ] && CFLAGS="$CFLAGS -I$CHECKOUT/third_party/sljit/sljit_src"
+tools/lmx_dev/acceptance_by_tool_wsl.sh:97:[ -d "$LMX_LIBRARIES/decnumber" ] && CFLAGS="$CFLAGS -I$LMX_LIBRARIES/decnumber"
+tools/lmx_dev/acceptance_by_tool_wsl.sh:98:[ -d "$LMX_LIBRARIES/sqlite3" ] && CFLAGS="$CFLAGS -I$LMX_LIBRARIES/sqlite3"
+tools/lmx_dev/acceptance_by_tool_wsl.sh:99:export CFLAGS LIBS
+tools/lmx_dev/acceptance_by_tool_wsl.sh:105:# a row whose note begins `packages: numbers;` builds the case with those packages (prepare_case.sh)
+tools/lmx_dev/acceptance_by_tool_wsl.sh:106:LMX_CASE_PACKAGES=
+tools/lmx_dev/acceptance_by_tool_wsl.sh:107:case "${5:-}" in "packages: "*";"*) LMX_CASE_PACKAGES=${5#packages: }; LMX_CASE_PACKAGES=${LMX_CASE_PACKAGES%%;*} ;;
+tools/lmx_dev/acceptance_by_tool_wsl.sh:108:export LMX_CASE_PACKAGES
+tools/lmx_dev/acceptance_by_tool_wsl.sh:113:own_row() {
+tools/lmx_dev/acceptance_by_tool_wsl.sh:115:    . "$HERE/target_row.sh"
+tools/lmx_dev/acceptance_by_tool_wsl.sh:116:    lmx_target "$1/lmx.build" "$ATOMIC"
+tools/lmx_dev/acceptance_by_tool_wsl.sh:125:# the folder the tool translates: the one preparation of this table and of the service's static and translate (prepa
+tools/lmx_dev/acceptance_by_tool_wsl.sh:174:own_row "$folder/product"
+tools/lmx_dev/acceptance_by_tool_wsl.sh:175:( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/product/lmx" "$folder/pr
+tools/lmx_dev/acceptance_by_tool_wsl.sh:219:        own_row "$folder/second/product"
+tools/lmx_dev/acceptance_by_tool_wsl.sh:220:        ( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/second/product/l
+tools/lmx_dev/acceptance_cases.tsv:4:# Two folders: a case of tests/ with an entry is kernel code (built by `packages: test`, names of the kernel bare); a row `
+tools/lmx_dev/acceptance_cases.tsv:481:decimal_signs	decimal_signs.lm2	DecimalSigns\run	0	packages: numbers; + - * / of two decimals by the library's methods; 1
+tools/lmx_dev/acceptance_cases.tsv:482:decimal_ops	../../libraries/numbers/tests/decimal_ops.lm2	NumbersDecimalOps\run	0	packages: numbers; the library of decim
+tools/lmx_dev/acceptance_cases.tsv:485:power_check	../../libraries/numbers/tests/power_check.lm2	NumbersPowerCheck\run	0	packages: numbers; ** of a machine TYPE
+tools/lmx_dev/acceptance_cases.tsv:486:operator_branches	../../libraries/numbers/tests/operator_branches.lm2	NumbersOperatorBranches\run	0	packages: numbers; th
+tools/lmx_dev/acceptance_cases.tsv:490:decimal_compare_signs	decimal_compare_signs.lm2	DecimalCompareSigns\run	0	packages: numbers; comparisons of two decimals 
+tools/lmx_dev/acceptance_cases.tsv:504:decimal_beside_int	decimal_beside_int.lm2	DecimalBesideInt\run	0	packages: numbers; a decimal beside an int: the int to d
+tools/lmx_dev/acceptance_cases.tsv:532:decimal_places	decimal_places.lm2	DecimalPlaces\run	0	packages: numbers; op=, ++ and -- of a decimal place, the place com
+tools/lmx_dev/acceptance_cases.tsv:534:decimal_case_array	decimal_case_array.lm2	DecimalCaseArray\run	0	packages: numbers; decimal as a case: branch chosen by t
+tools/lmx_dev/acceptance_cases.tsv:546:decimal_from_int	decimal_from_int.lm2	DecimalFromInt\run	0	packages: numbers; an int into a decimal place: initial value,
+tools/lmx_dev/acceptance_cases.tsv:552:decimal_int_sign	decimal_int_sign.lm2	DecimalIntSign\run	0	packages: numbers; a sign of an int and of a double stays C's 
+tools/lmx_dev/acceptance_cases.tsv:553:power_signs	power_signs.lm2	PowerSigns\run	0	packages: numbers; ** with an int exponent of every machine number and of de
+tools/lmx_dev/acceptance_cases.tsv:563:power_fold	power_fold.lm2	PowerFold\run	0	packages: numbers; ** of written numbers folded, the fold and the run agree; **
+tools/lmx_dev/acceptance_cases.tsv:565:power_real	power_real.lm2	PowerReal\run	0	packages: numbers; ** with a floating exponent: C pow, powf, powl
+tools/lmx_dev/acceptance_cases.tsv:569:double_pow	single/double_dpow_L.lm2	Cell\run	refused:11	** of doubles in a program without packages: numbers: the library
+tools/lmx_dev/acceptance_cases.tsv:573:decimal_bare_operands	decimal_bare_operands.lm2	DecimalBareOperands\run	0	packages: numbers; a number as written beside a
+tools/lmx_dev/acceptance_cases.tsv:574:power_exponent_refused	power_exponent_refused.lm2	PowerExponentRefused\run	refused:15	packages: numbers; ** with a decima
+tools/lmx_dev/acceptance_cases.tsv:580:type_from_actual	type_from_actual.lm2	TypeFromActual\run	0	packages: numbers; T :lmx taken from the actual: 0.5 is decima
+tools/lmx_dev/acceptance_cases.tsv:587:decimal_text	decimal_text.lm2	DecimalText\run	0	packages: numbers; a decimal to its text by the library
+tools/lmx_dev/acceptance_cases.tsv:588:decimal_field	decimal_field.lm2	DecimalField\run	0	packages: numbers; a written value of a decimal field is a record of t
+tools/lmx_dev/acceptance_cases.tsv:590:interpreter_decimal	../programs/interpreter_decimal.lm2	-	0	packages: numbers; decimal in the interpreter: locals, an inp
+tools/lmx_dev/acceptance_cases.tsv:591:interpreter_decimal_refused	../programs/interpreter_decimal_refused.lm2	-	0	packages: numbers; what a decimal does not ta
+tools/lmx_dev/acceptance_cases.tsv:597:decimal_fold_quantum	decimal_fold_quantum.lm2	FoldQuantum\run	0	packages: numbers; a folded subexpression of written numb
+tools/lmx_dev/acceptance_cases.tsv:598:decimal_field_minus	decimal_field_minus.lm2	DecimalField\run	0	packages: numbers; negative numerals at decimal fields: th
+tools/lmx_dev/acceptance_cases.tsv:603:type_of_value	type_of_value.lm2	TypeOfValue\run	0	packages: numbers; T read in the body is an input the caller fills (:60
+tools/lmx_dev/acceptance_cases.tsv:608:sqlite_purchases	../programs/sqlite_purchases.lm2	-	0	packages: sqlite; a database made, rows written, closed, opened aga
+tools/lmx_dev/acceptance_cases.tsv:609:sqlite_examples	../programs/sqlite_examples.lm2	-	0	packages: sqlite; three programs of the catalogue (docs/core_catalog/
+tools/lmx_dev/acceptance_cases.tsv:610:sqlite_two_threads	../programs/sqlite_two_threads.lm2	-	0	packages: sqlite; a made Thread writes by a connection of its o
+tools/lmx_dev/acceptance_cases.tsv:611:decimal_local	decimal_local.lm2	NumbersDecimalLocal\check\run	0	packages: numbers; a place of the system TYPE decimal: 16
+tools/lmx_dev/acceptance_cases.tsv:612:decimal_input	decimal_input.lm2	NumbersDecimalInput\check\run	0	packages: numbers; a decimal as an input by value
+tools/lmx_dev/acceptance_cases.tsv:613:decimal_result	decimal_result.lm2	NumbersDecimalResult\check\run	0	packages: numbers; a decimal as a result, received by 
+tools/lmx_dev/acceptance_cases.tsv:614:decimal_add	decimal_add.lm2	NumbersDecimalAdd\check\run	0	packages: numbers; two decimal inputs and a decimal result: 0.1
+tools/lmx_dev/acceptance_cases.tsv:615:decimal_type_array	decimal_type_array.lm2	DecimalTypeArray\run	0	packages: numbers; decimal values and decNumber called b
+tools/lmx_dev/acceptance_cases.tsv:616:decimal_type_keep	decimal_type_keep.lm2	DecimalTypeKeep\run	0	packages: numbers; the same with a decimal returned through
+tools/lmx_dev/acceptance_cases.tsv:623:sqlite_methods	../programs/sqlite_methods.lm2	SqliteMethods\run	0	packages: sqlite; one case for each method of the packa
+tools/lmx_dev/acceptance_cases.tsv:635:sqlite_backup_busy	../programs/backup_busy.lm2	-	0	packages: sqlite; a copy of a database that another connection holds c
+tools/lmx_dev/bounds_check_wsl.sh:6:. "$(cd "$(dirname "$0")" && pwd)/target_row.sh"
+tools/lmx_dev/bounds_check_wsl.sh:11:    lmx_target $ACC/$c/product/lmx.build /usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0
+tools/lmx_dev/bounds_check_wsl.sh:12:    $TC/bin/tcc -B$TC/lib/x86_64-linux-gnu/tcc -g -b $CFLAGS -o $d/lmx $d/lmx.c $LIBS > $d/compile.out 2>&1 || { echo "$c: 
+tools/lmx_dev/daily_wsl.sh:98:    # the trees the acceptance reads: the kernel, its tools and tests; lmx-dev/libraries, the sources of the packages (`packages:`
+tools/lmx_dev/daily_wsl.sh:100:    # SQLite headers, the driver's LMX_LIBRARIES). Until 24 December the cycle copied neither: 23 cases wrote no result line and 
+tools/lmx_dev/daily_wsl.sh:149:                    . "$W/tree/tools/lmx_dev/target_row.sh"
+tools/lmx_dev/daily_wsl.sh:150:                    lmx_target "$W/laid$i/lmx.build" "$ATOMIC"
+tools/lmx_dev/daily_wsl.sh:151:                    $CC $CFLAGS -o "$W/laid$i/lmx" "$W/laid$i/lmx.c" $LIBS > "$run/laid$i.cc.log" 2>&1 || { red "the self-build o
+tools/lmx_dev/daily_wsl.sh:286:        . "$W/tree/tools/lmx_dev/target_row.sh"
+tools/lmx_dev/daily_wsl.sh:287:        lmx_target "$W/gens/b/3/lmx.build" "$ATOMIC"
+tools/lmx_dev/daily_wsl.sh:299:            echo "cflags=$CFLAGS"
+tools/lmx_dev/form_gate_wsl.sh:43:. "$(cd "$(dirname "$0")" && pwd)/target_row.sh"
+tools/lmx_dev/form_gate_wsl.sh:58:    lmx_target "$CHECKOUT/seed/linux/lmx.build" "$ATOMIC"
+tools/lmx_dev/form_gate_wsl.sh:59:    "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$BUILD/tool/lmx" "$CHECKOUT/seed/linux/lmx.c" $LIBS > "$OUT/tool.out" 2>&1 \
+tools/lmx_dev/form_gate_wsl.sh:81:lmx_target "$BUILD/product/lmx.build" "$ATOMIC"
+tools/lmx_dev/form_gate_wsl.sh:82:( ulimit -v $((1212 * 1024)) && exec /usr/bin/time -f "%M %e" -o "$OUT/compile.time" timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAG
+tools/lmx_dev/generations_wsl.sh:66:    lmx_target "$(dirname "$1")/lmx.build" "$ATOMIC"
+tools/lmx_dev/generations_wsl.sh:67:    ( ulimit -v $((1212 * 1024)) && exec /usr/bin/time -f "%M %e" -o "$3/compile.time" timeout 300 "$TCC" -B"$TCC_LIBDIR" $C
+tools/lmx_dev/generations_wsl.sh:90:. "$CHECKOUT/tools/lmx_dev/target_row.sh"
+tools/lmx_dev/natives_by_tool_wsl.sh:35:. "$(cd "$(dirname "$0")" && pwd)/target_row.sh"
+tools/lmx_dev/natives_by_tool_wsl.sh:101:        lmx_target "$folder/product/lmx.build" "$ATOMIC"
+tools/lmx_dev/natives_by_tool_wsl.sh:102:        ( ulimit -v $((1212 * 1024)) && exec timeout 300 "$TCC" -B"$TCC_LIBDIR" $CFLAGS -o "$folder/product/lmx" "$fold
+tools/lmx_dev/native_syntax.py:72:CFLAGS = "-DLMX_USE_PTHREAD_TLS=1 -DLMX_USE_LIBATOMIC=1"
+tools/lmx_dev/native_syntax.py:381:           "libatomic_sha256": LIBATOMIC_SHA256, "cflags": CFLAGS, "ldflags": LDFLAGS}
+tools/lmx_dev/native_syntax.py:442:           "libatomic": LIBATOMIC, "libatomicSha256": LIBATOMIC_SHA256, "flags": {"cflags": CFLAGS, "ldflags": LDFLAGS},
+tools/lmx_dev/prepare_case.sh:4:#   sh prepare_case.sh <the kernel-3 folder> <the folder of sources, to make> <the source file> [<entry>]
+tools/lmx_dev/prepare_case.sh:12:# PACKAGES: a case of the table whose note begins `packages: numbers;` names them in LMX_CASE_PACKAGES; each is a folder of LMX
+tools/lmx_dev/prepare_case.sh:13:# whose modules (not its tests/) are copied beside the components, and the recipe says `packages:`, by both ways. A second name
+tools/lmx_dev/prepare_case.sh:33:packages=${LMX_CASE_PACKAGES:-}
+tools/lmx_dev/prepare_case.sh:35:    from=${LMX_PACKAGES:-$KERNEL3/../libraries}/$package
+tools/lmx_dev/prepare_case.sh:56:# `packages:`, beside the case's other packages, and the program is one root line that reaches the entry by the dot, `Entry.run
+tools/lmx_dev/prepare_case.sh:59:# A library's own test is library code, built by `packages:` with the library. LMX_CASE_KERNEL: the second build of a `two:` ca
+tools/lmx_dev/prepare_case.sh:79:    if [ -n "$packages" ]; then printf '    packages: %s\n' "$packages"; fi &&
+tools/lmx_dev/README.md:54:`static`/`translate` для источника под `src/` или `lmx-dev/` — один прогон инструмента яд�
+tools/lmx_dev/syntax_build_wsl.sh:48:printf 'recipe:\n    components: kernel\n    packages: test\n    product: "lmx.c"\n    checks:\n' > "$W/sources/recipe.lm2"
+tools/lmx_dev/target_row.sh:1:# tools/lmx_dev/target_row.sh — what a C compiler needs beside a product's C, from the lmx.build the tool writes next to it
+tools/lmx_dev/target_row.sh:2:# (the recipe's `targets`). Sourced: `lmx_target <lmx.build> [<the file of the pinned libatomic>]` sets CFLAGS and LIBS from the
+tools/lmx_dev/target_row.sh:4:# The row's `sources:` are C files of libraries, named from the folder of the libraries (`decnumber/decQuad.c`); that folder is th
+tools/lmx_dev/target_row.sh:5:# as the folder of the components is. LMX_CSOURCES gets their paths, to be built beside the product's C; CFLAGS gets -I of each of
+tools/lmx_dev/target_row.sh:6:lmx_target() {
+tools/lmx_dev/target_row.sh:7:    LMX_CSOURCES=
+tools/lmx_dev/target_row.sh:10:        CFLAGS="-pthread -D_GNU_SOURCE"
+tools/lmx_dev/target_row.sh:20:    CFLAGS=$(sed -n "s/^$lmx_row\.switches=//p" "$1" | tr -d '\r')
+tools/lmx_dev/target_row.sh:29:        [ -n "${LMX_LIBRARIES:-}" ] || { echo "$1 names $lmx_source and LMX_LIBRARIES, the folder of the libraries, is not set" >
+tools/lmx_dev/target_row.sh:30:        LMX_CSOURCES="$LMX_CSOURCES $LMX_LIBRARIES/$lmx_source"
+tools/lmx_dev/target_row.sh:31:        lmx_folder=$LMX_LIBRARIES
+tools/lmx_dev/target_row.sh:32:        case $lmx_source in */*) lmx_folder=$LMX_LIBRARIES/${lmx_source%/*} ;; esac
+tools/lmx_dev/target_row.sh:33:        case " $CFLAGS " in *" -I$lmx_folder "*) ;; *) CFLAGS="$CFLAGS -I$lmx_folder" ;; esac
+tools/lmx_dev/tests/test_native_syntax.py:377:        flags = ns.CFLAGS.split()
+tools/lmx_dev/tool_checks.py:5:prepare_case.sh makes; nothing of the checked source is compiled or run. Static and translate are one run, because the tool calls
+tools/lmx_dev/tool_checks.py:27:SCRIPTS = ("tools/lmx_dev/tool_check_wsl.sh", "tools/lmx_dev/prepare_case.sh", "tools/lmx_dev/case_closure.py",
+tools/lmx_dev/tool_check_wsl.sh:2:# check:static and check:translate of the service: the kernel's own tool on the folder prepare_case.sh makes; nothing is compi
+tools/lmx_dev/tool_check_wsl.sh:35:        . "$here/target_row.sh"
+tools/lmx_dev/tool_check_wsl.sh:36:        lmx_target "$(dirname "$seed")/lmx.build" "$ATOMIC"
+tools/lmx_dev/tool_check_wsl.sh:37:        lmx_cc "$TCC" "$TCC_LIBDIR" "$seed" "$W/lmx" "$CFLAGS" $LIBS || { echo "the seed does not compile"; exit 3; }
+tools/lmx_dev/tool_check_wsl.sh:46:sh "$here/prepare_case.sh" "$CHECKOUT/lmx-dev/kernel-3" "$W/sources" "$FILE" "$ENTRY"
+Binary file tools/lmx_dev/__pycache__/native_syntax.cpython-314.pyc matches
+Binary file tools/lmx_dev/__pycache__/tool_checks.cpython-314.pyc matches

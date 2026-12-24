@@ -1,0 +1,121 @@
+include: "<stddef.h>"
+include: "<string.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+include: "<lmx_decquad.c>"
+
+# The library's operations of `decimal`, by direct calls: the values are known beforehand.
+# Check 1 is the one that stood here: 0.10 + 0.20 is 0.30. Then the checks through the wrappers of the model, each with a value
+# known beforehand, each returning its own number where it fails (mac-haiku, 23 December 2026, for mac-numbers):
+#   2: 1 / 3 is 0.3333333333333333333333333333333333 (34 digits, the precision of decimal);
+#   3: 0.1 * 3 is equal to 0.3, so Decimal\left_right_to_int\equal answers 1;
+#   4: 1 / 0 is Infinity (no trap is set: the special value);
+#   5: NaN = NaN is false, so Decimal\left_right_to_int\equal answers 0 for a NaN operand;
+#   6: subtract, 0.30 - 0.10 is 0.20;
+#   7: negate, -(0.10) is -0.10;
+#   8 to 11: less, with the cases 0.10 < 0.20 (1), 0.10 = 0.10 (0), 0.20 < 0.10 (0) and a NaN operand (0), one number each;
+#   12 to 15: less_or_equal, the same four cases (1, 1, 0, 0);
+#   16 to 19: greater, the same four cases (1, 0, 0, 0);
+#   20 to 23: greater_or_equal, the same four cases (1, 1, 0, 0);
+#   24 to 27: not_equal, the same four cases (1, 0, 1, 1: a NaN operand answers 1, as C's != of two doubles does).
+NumbersDecimalOps:
+    return: int
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @b) "0.20" @set)
+        sum :decimal Decimal.left_right_to_decimal\add(a b)
+        text :[64]char
+        c.decQuadToString((cast: (@c.decQuad) @sum) @text[0])
+        if: c.strcmp(@text[0] "0.30") != 0
+            return: 1
+        oneValue :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @oneValue) "1" @set)
+        threeValue :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @threeValue) "3" @set)
+        third :decimal Decimal.left_right_to_decimal\divide(oneValue threeValue)
+        c.decQuadToString((cast: (@c.decQuad) @third) @text[0])
+        if: c.strcmp(@text[0] "0.3333333333333333333333333333333333") != 0
+            return: 2
+        tenth :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @tenth) "0.1" @set)
+        point :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @point) "0.3" @set)
+        product :decimal Decimal.left_right_to_decimal\multiply(tenth threeValue)
+        if: Decimal.left_right_to_int\equal(product point) != 1
+            return: 3
+        zeroValue :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @zeroValue) "0" @set)
+        infinite :decimal Decimal.left_right_to_decimal\divide(oneValue zeroValue)
+        c.decQuadToString((cast: (@c.decQuad) @infinite) @text[0])
+        if: c.strcmp(@text[0] "Infinity") != 0
+            return: 4
+        nanValue :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @nanValue) "NaN" @set)
+        if: Decimal.left_right_to_int\equal(nanValue nanValue) != 0
+            return: 5
+        # 6: subtract, 0.30 - 0.10 is 0.20
+        thirty :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @thirty) "0.30" @set)
+        ten :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @ten) "0.10" @set)
+        twenty :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @twenty) "0.20" @set)
+        difference :decimal Decimal.left_right_to_decimal\subtract(thirty ten)
+        c.decQuadToString((cast: (@c.decQuad) @difference) @text[0])
+        if: c.strcmp(@text[0] "0.20") != 0
+            return: 6
+        # 7: negate, -(0.10) is -0.10
+        negated :decimal Decimal.value_to_decimal\negate(ten)
+        c.decQuadToString((cast: (@c.decQuad) @negated) @text[0])
+        if: c.strcmp(@text[0] "-0.10") != 0
+            return: 7
+        # 8 to 11: less; the cases are less, equal, greater and a NaN operand
+        if: Decimal.left_right_to_int\less(ten twenty) != 1
+            return: 8
+        if: Decimal.left_right_to_int\less(ten ten) != 0
+            return: 9
+        if: Decimal.left_right_to_int\less(twenty ten) != 0
+            return: 10
+        if: Decimal.left_right_to_int\less(nanValue ten) != 0
+            return: 11
+        # 12 to 15: less_or_equal, the same four cases
+        if: Decimal.left_right_to_int\less_or_equal(ten twenty) != 1
+            return: 12
+        if: Decimal.left_right_to_int\less_or_equal(ten ten) != 1
+            return: 13
+        if: Decimal.left_right_to_int\less_or_equal(twenty ten) != 0
+            return: 14
+        if: Decimal.left_right_to_int\less_or_equal(nanValue ten) != 0
+            return: 15
+        # 16 to 19: greater, the same four cases
+        if: Decimal.left_right_to_int\greater(twenty ten) != 1
+            return: 16
+        if: Decimal.left_right_to_int\greater(ten ten) != 0
+            return: 17
+        if: Decimal.left_right_to_int\greater(ten twenty) != 0
+            return: 18
+        if: Decimal.left_right_to_int\greater(nanValue ten) != 0
+            return: 19
+        # 20 to 23: greater_or_equal, the same four cases
+        if: Decimal.left_right_to_int\greater_or_equal(twenty ten) != 1
+            return: 20
+        if: Decimal.left_right_to_int\greater_or_equal(ten ten) != 1
+            return: 21
+        if: Decimal.left_right_to_int\greater_or_equal(ten twenty) != 0
+            return: 22
+        if: Decimal.left_right_to_int\greater_or_equal(nanValue ten) != 0
+            return: 23
+        # 24 to 27: not_equal, the same four cases; a NaN operand answers 1, as C's != of two doubles does
+        if: Decimal.left_right_to_int\not_equal(ten twenty) != 1
+            return: 24
+        if: Decimal.left_right_to_int\not_equal(ten ten) != 0
+            return: 25
+        if: Decimal.left_right_to_int\not_equal(twenty ten) != 1
+            return: 26
+        if: Decimal.left_right_to_int\not_equal(nanValue ten) != 1
+            return: 27
+        return: 0

@@ -1,0 +1,10 @@
+# slice 4: import: @layout goes on working; the kernel by the dot
+LayoutImport:
+    import: @layout
+    return: int
+    run:
+        x :@KernelLmx 0
+        if: x != 0
+            return: 1
+        Platform.text\line("by the dot")
+        return: 0

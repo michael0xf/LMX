@@ -37,7 +37,7 @@ def main():
         names = sorted(kernel - own, key=len, reverse=True)
         if not names:
             continue
-        step = re.compile(r'(?<![A-Za-z0-9_.\\])(' + '|'.join(names) + r')\\')
+        step = re.compile(r'(?<![A-Za-z0-9_.\\])(' + '|'.join(names) + r')\\(?=[A-Za-z_`])')
         lines = text.split('\n')
         total = 0
         for i, line in enumerate(lines):

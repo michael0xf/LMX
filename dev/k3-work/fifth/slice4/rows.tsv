@@ -1,0 +1,4 @@
+bare_call	../programs/bare_call.lm2	BareCall\run	refused:11	a program names the kernel bare: not declared
+bare_path	../programs/bare_path.lm2	BarePath\run	refused:11	the same in a path
+bare_type	../programs/bare_type.lm2	BareType\run	refused:11	the same in a TYPE
+layout_import	../programs/layout_import.lm2	LayoutImport\run	0	import: @layout and the dot

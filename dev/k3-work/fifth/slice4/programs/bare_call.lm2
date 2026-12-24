@@ -1,0 +1,6 @@
+# slice 4: a bare kernel call is not declared
+BareCall:
+    return: int
+    run:
+        Platform\text\line("bare")
+        return: 0

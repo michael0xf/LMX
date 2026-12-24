@@ -2,3 +2,5 @@ decimal_bare_operands	decimal_bare_operands.lm2	DecimalBareOperands\run	0	packag
 decimal_text	decimal_text.lm2	DecimalText\run	0	packages: numbers; a decimal to its text by the library
 decimal_field	decimal_field.lm2	DecimalField\run	0	packages: numbers; a written value of a decimal field is a record of the bytes decNumber makes, 60 spellings
 decimal_print	decimal_print.lm2	DecimalPrintCheck\run	0	a graph with decimal fields printed and read back to the same bytes, no library
+decimal_fold_quantum	decimal_fold_quantum.lm2	FoldQuantum\run	0	packages: numbers; a folded subexpression of written numbers keeps the quantum decimal arithmetic gives; other TYPEs see no difference
+decimal_field_minus	decimal_field_minus.lm2	DecimalField\run	0	packages: numbers; negative numerals at decimal fields: the bytes decNumber makes of the spelling

@@ -4,8 +4,7 @@ include: "<decQuad.h>"
 include: "<string.h>"
 include: "<stdio.h>"
 
-# KNOWN RED (no row yet): a negative numeral is the unary minus of the numeral, folded at the reading to its canonical name, so `-1.50` reaches the place as `-1.5`: the trailing
-# noughts and the exponent are lost (the same on main before the encoder). Expected: the bytes decNumber makes of the spelling (packages: numbers)
+# A NEGATIVE NUMERAL AT A decimal PLACE is the fold of the minus over the numeral: it keeps the quantum, so the bytes are those decNumber makes of the spelling (packages: numbers)
 Amounts:
     f0 :decimal -0.10
     f1 :decimal -1.50

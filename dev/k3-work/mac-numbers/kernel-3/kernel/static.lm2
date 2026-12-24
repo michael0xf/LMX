@@ -1140,14 +1140,15 @@ immutable:
         value_to_int:
             value :@StaticValue
             return: int
-            # an integer that no TYPE has chosen, as a floating number: the same sign and magnitude, an exponent of 0, then the coefficient without its trailing zeros; a number that is floating already stays. 0
+            # an integer that no TYPE has chosen, as a floating number: the same sign and magnitude and an exponent of 0, the quantum of an integer in decimal arithmetic; a number that is floating already
+            # stays. 0
             base_ten:
                 if: value\floating != 0
                     return: 0
                 value\floating := 1
                 value\exponent := 0
-                return: normalized()
-            # the coefficient without its trailing zeros, which are the exponent's; zero is coefficient 0 and exponent 0, with no sign. 0
+                return: 0
+            # the coefficient without its trailing zeros, which are the exponent's; zero is coefficient 0 and exponent 0, with no sign: the form of a number where only its value counts. 0
             normalized:
                 if: value\magnitude = 0ULL
                     value\exponent := 0
@@ -1209,26 +1210,15 @@ immutable:
                     result\state := Static\states\known
                     return: result\state
                 return: result\state
-            # + and -: the number of the smaller exponent keeps its coefficient, the other is scaled to it, and the coefficients are added or taken from one another
+            # THE RESULT IS THE ONE DECIMAL ARITHMETIC GIVES (LMX_semantics :181: the builder's result is the one the same expression gives after translation; in a decimal the exponent is part of the
+            # value): no trailing zero is dropped. + and -: the lesser exponent of the two (1.25 + 0.25 is 1.50), the other number scaled to it
             sum:
                 one :ulonglong left\magnitude
                 other :ulonglong right\magnitude
                 one_negative :int left\negative
                 other_negative :int right\negative
-                if: code = Static\operators\subtract && other != 0ULL
+                if: code = Static\operators\subtract
                     other_negative := 1 - other_negative
-                if: one = 0ULL
-                    result\magnitude := other
-                    result\negative := other_negative
-                    result\exponent := right\exponent
-                    result\state := Static\states\known
-                    return: result\state
-                if: other = 0ULL
-                    result\magnitude := one
-                    result\negative := one_negative
-                    result\exponent := left\exponent
-                    result\state := Static\states\known
-                    return: result\state
                 exponent :int left\exponent
                 if: right\exponent < exponent
                     exponent := right\exponent
@@ -1246,29 +1236,31 @@ immutable:
                     else:
                         result\magnitude := other - one
                         result\negative := other_negative
+                    # x + (-x) is +0
+                    if: result\magnitude = 0ULL
+                        result\negative := 0
                 result\exponent := exponent
-                Static\value_to_int\normalized(result)
                 result\state := Static\states\known
                 return: result\state
-            # *: the coefficients are multiplied, the exponents added
+            # *: the coefficients are multiplied, the exponents added (1.5 * 1.0 is 1.50)
             product:
-                if: left\magnitude = 0ULL || right\magnitude = 0ULL
-                    result\state := Static\states\known
-                    return: result\state
-                if: left\magnitude > (cast: (ulonglong) -1) / right\magnitude
+                if: right\magnitude != 0ULL && left\magnitude > (cast: (ulonglong) -1) / right\magnitude
                     return: result\state
                 result\magnitude := left\magnitude * right\magnitude
                 result\negative := (cast: (int) (left\negative != right\negative))
                 result\exponent := left\exponent + right\exponent
-                Static\value_to_int\normalized(result)
                 result\state := Static\states\known
                 return: result\state
-            # /: the quotient of the coefficients, with the common factor gone, is a finite decimal where what is left of the divisor is made of 2 and 5 only; its digits are those of the dividend times 2 and 5 to the
-            # powers that make the divisor a power of 10 (a quotient that is none, such as 1 / 3.0, stays as read)
+            # /: the quotient of the coefficients, with the common factor gone, is a finite decimal where what is left of the divisor is made of 2 and 5 only; its digits are those of the dividend times
+            # the powers that make the divisor a power of 10 (a quotient that is none, such as 1 / 3.0, stays as read). Its exponent is the ideal one, the dividend's less the divisor's, or, where that
+            # one cannot hold the value exactly, the nearest below it that does
             quotient:
                 if: right\magnitude = 0ULL
                     return: result\state
+                ideal :int left\exponent - right\exponent
+                result\negative := (cast: (int) (left\negative != right\negative))
                 if: left\magnitude = 0ULL
+                    result\exponent := ideal
                     result\state := Static\states\known
                     return: result\state
                 numerator :ulonglong left\magnitude
@@ -1307,10 +1299,16 @@ immutable:
                         return: result\state
                     made := made * 5ULL
                     more := more - 1
+                exponent :int ideal - powers
+                while: exponent < ideal && made % 10ULL = 0ULL
+                    made := made / 10ULL
+                    exponent := exponent + 1
+                if: exponent > ideal
+                    if: Static\magnitude_count_to_int\scaled(@made exponent - ideal) != 0
+                        return: result\state
+                    exponent := ideal
                 result\magnitude := made
-                result\negative := (cast: (int) (left\negative != right\negative))
-                result\exponent := left\exponent - right\exponent - powers
-                Static\value_to_int\normalized(result)
+                result\exponent := exponent
                 result\state := Static\states\known
                 return: result\state
             # the order of the two numbers, -1, 0 or 1; 2 where it is not told, because the coefficients scaled to one exponent do not fit 64 bits

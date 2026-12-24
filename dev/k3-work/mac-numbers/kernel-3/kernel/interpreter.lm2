@@ -619,7 +619,13 @@ immutable:
                 return: (cast: (int) (Interpreter\state_value_type_to_int\converted(state value type) = 0))
             # 1 where a floating value is a whole number that an integer place takes as it is: an exact literal with no fraction, made that integer
             whole:
-                if: value\floating != 1 || value\exponent < 0
+                if: value\floating != 1
+                    return: 0
+                # its quantum is not part of an integer's value: `2.0` is 2
+                while: value\exponent < 0 && value\magnitude != 0ULL && value\magnitude % 10ULL = 0ULL
+                    value\magnitude := value\magnitude / 10ULL
+                    value\exponent := value\exponent + 1
+                if: value\exponent < 0 && value\magnitude != 0ULL
                     return: 0
                 left :int value\exponent
                 while: left > 0

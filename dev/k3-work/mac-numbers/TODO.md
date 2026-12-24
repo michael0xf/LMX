@@ -84,3 +84,6 @@ decimal by strtod; prove on the Mac against its strtod; haiku runs dev/k3-work/h
 DEBT of the walk (opus, 24 December): LMX_semantics :1920, «`p :@[]int` | A pointer place and its type descriptions, without constructing the pointed Array». The walk reads
 `@[]T` and `@[N]T` as the Array TYPE (walk.lm2, classify of a head), so a pointer to an Array and the Array are one TYPE there: wider than sizeof (which places tell the two apart,
 what a pointer to a pointer to an Array is). Until then sizeof refuses by name («sizeof of a pointer to an Array»); a field path `s\p` declared so is not asked yet.
+
+24 December: int into a decimal place (`d := n`, `d :decimal 5`, an actual) is refused by name today («no route», 11); opus first named it with the signs, not done yet.
+A written list of ints into `[N]decimal` is refused as «square [» (15). The debt of `@[]T`: the places are being listed by mac-finder (POINTER-TO-ARRAY.md).

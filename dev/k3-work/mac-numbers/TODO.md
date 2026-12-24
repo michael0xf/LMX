@@ -47,3 +47,16 @@ opus, after j161: steps 1 and 2 are in main. Now step 3, then 6, then the rows (
 library method, int to decimal and back, ** for decimal): one hash a step, cases as rows, calls on main before and after each step.
 
 Step 3 shared (20dd1c4af). Next step 6.
+
+## The include of a module only where it is reached (opus, 23 December; mine, both halves)
+
+(1) kernel/unit.lm2, unit_declarations.lm2: a module's `include:` is written into a product only where one of its methods is reached,
+or a written declaration of it names a TYPE by its C door; a module without methods as today. A general rule. Includes are written at
+unit.lm2 about :190-215 after the methods (UnitDeclarations `includes`, `lines` at :128-152). Risk: a reached method leaning on another
+module's header loses it: -Werror catches it, so this one asks the whole table. Proof: the kernel's C by bytes or the differing lines and
+why; the C of a small program before and after. coder told (they touch the root).
+(2) After (1): decNumber is in neither the kernel nor the seed. The kernel brings the ROWS, which name the methods by path; the library's
+module stays in lmx-dev/libraries/numbers and the build takes it when the unit reaches such a method; where the file is looked for is the
+recipe's fact; a program without the library at hand is refused 15 or 11 with the method's name, never a C error. If fable_pc's page
+(NUMBERS-LIBRARY-20261223.md) leaves open how the tool finds the folder, one letter to fable_pc.
+Facts: dev/k3-work/mac-finder/LIBRARY-INCLUDE.md.

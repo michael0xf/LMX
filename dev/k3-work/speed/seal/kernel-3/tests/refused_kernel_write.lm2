@@ -1,0 +1,8 @@
+# A program writes a place of the kernel, whose modules stand under `immutable:`: it must be refused at translation (fable_pc, 23 December: the sealing of the
+# kernel rests on it).
+WriteKernel:
+    import: @layout
+    return: int
+    run:
+        Platform\thread_stack\bytes := 1U
+        return: 0

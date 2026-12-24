@@ -22,7 +22,7 @@ trap 'rm -rf "$W"' EXIT
 ulimit -s 524288
 # the modules of the kernel by name: a written record under one of them is the finding; under a module of the case itself it is the program's own data
 grep -h -E '^    [A-Za-z_][A-Za-z0-9_]*:[[:space:]]*$' "$ROOT"/lmx-dev/kernel-3/kernel/*.lm2 | sed 's/[: \t\r]//g' | sort -u > "$W/kernel.names"
-: > "$W/clean"; : > "$W/own"; : > "$W/found"; : > "$W/unproved"
+: > "$W/clean"; : > "$W/own"; : > "$W/found"; : > "$W/unproved"; : > "$W/binds"
 for c in "$@"; do
     P=$A/$c/product
     [ -f "$P/lmx.c" ] && [ -f "$P/lmx.lmx" ] || continue
@@ -34,6 +34,7 @@ for c in "$@"; do
     ( cd "$W" && WC_OUT="$W/$c.txt" timeout 120 "./$c" > /dev/null 2>&1 )
     status=$?
     if [ ! -f "$W/$c.txt" ]; then echo "$c(exit-$status)" >> "$W/unproved"; continue; fi
+    awk -v c="$c" '/^bind-by / { print c, $2, $3 }' "$W/$c.txt" >> "$W/binds"
     if head -1 "$W/$c.txt" | grep -q "written 0$"; then echo "$c" >> "$W/clean"; continue; fi
     sed -n 's/^item [0-9]*: \\\([^\\ ]*\).*/\1/p' "$W/$c.txt" | sort -u > "$W/tops"
     if grep -qxF -f "$W/kernel.names" "$W/tops" && ! grep -qF "$c" "$W/clean"; then
@@ -44,5 +45,7 @@ for c in "$@"; do
 done
 echo "written_cells: $(wc -l < "$W/clean") programs write nothing, $(wc -l < "$W/own") only their own modules, $(wc -l < "$W/found") writes of the kernel's records"
 cat "$W/found"
+awk '{ n[$2] += $3; p[$2 " " $1] = 1 } END { for (k in p) { split(k, a, " "); progs[a[1]]++ } t = 0; for (w in n) { t += n[w]; printf "  bind of a kernel address by %s: %d times in %d programs\n", w, n[w], progs[w] } printf "binds of a kernel address after the start: %d\n", t }' "$W/binds"
+[ ! -s "$W/binds" ] || echo "in: $(awk '{ print $1 }' "$W/binds" | sort -u | tr '\n' ' ')"
 [ ! -s "$W/unproved" ] || echo "NOT PROVED (no report): $(tr '\n' ' ' < "$W/unproved")"
 [ ! -s "$W/found" ]

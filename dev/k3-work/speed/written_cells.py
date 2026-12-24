@@ -59,6 +59,17 @@ static void wc_say(FILE * f, unsigned i) {
     if (name != 0 && name->storage != 0 && TYPE_OF((unsigned char *) name) == CHARACTERS(wc_arena)) fprintf(f, "\\%.*s", (int) name->length, (char *) name->storage);
     else fprintf(f, "\\?");
 }
+/* A NAME BOUND AGAIN AT RUN to an address of the kernel (a row that the seal would hold), by the caller */
+static const char * wc_who[64]; static unsigned long wc_times[64]; static unsigned long wc_binds; static int wc_ready;
+static int wc_has(void * r) {
+    size_t at = (size_t) (((unsigned long long) (size_t) r >> 3) * 0x9E3779B97F4A7C15ULL >> 40) & (WC_SET - 1);
+    while (wc_set[at] != 0) { if ((void *) wc_all[wc_set[at] - 1].r == r) return 1; at = (at + 1) & (WC_SET - 1); }
+    return 0;
+}
+static int wc_bind(const char * who, void * arena, void * address, void * record) {
+    if (wc_ready && wc_has(ADDRESS)) { int i; wc_binds++; for (i = 0; i < 63 && wc_who[i] != 0 && strcmp(wc_who[i], who) != 0; i++) { } wc_who[i] = who; wc_times[i]++; }
+    return BIND(arena, address, record);
+}
 static void wc_compare(void) {
     const char * path = getenv("WC_OUT"); FILE * f; unsigned i, written = 0;
     if (wc_done || wc_all == 0) return;
@@ -68,6 +79,8 @@ static void wc_compare(void) {
     for (i = 0; i < wc_count; i++) if (wc_hash(wc_all[i].r) != wc_all[i].h) written++;
     f = fopen(path ? path : "written_cells.txt", "w"); if (f == 0) return;
     fprintf(f, "records %u written %u\n", wc_count, written);
+    fprintf(f, "binds %lu\n", wc_binds);
+    for (i = 0; i < 64 && wc_who[i] != 0; i++) fprintf(f, "bind-by %s %lu\n", wc_who[i], wc_times[i]);
     for (i = 0, written = 0; i < wc_count && written < 60; i++) if (wc_hash(wc_all[i].r) != wc_all[i].h) { fprintf(f, "item %u: ", wc_all[i].item); wc_say(f, i); fprintf(f, "  (a %s)\n", TYPE_OF((unsigned char *) wc_all[i].r) == STRUCTURE(wc_arena) ? "Structure" : TYPE_OF((unsigned char *) wc_all[i].r) == CHARACTERS(wc_arena) ? "text" : "value"); written++; }
     fclose(f);
 }
@@ -85,11 +98,27 @@ static void wc_take(KernelArena * arena, KernelLmx * graph) {
     }
     for (k = 0; k < wc_count; k++) wc_all[k].h = wc_hash(wc_all[k].r);
     atexit(wc_compare);
+    wc_ready = 1;
     signal(SIGABRT, wc_abort);
 }
 '''
+import os
+BY_SLOT = os.environ.get("WC_LEVEL") == "slot"
+BIND = fn("Names_arena_slot_record_bind" if BY_SLOT else "Names_arena_address_record_bind")
+lines = src.split("\n")
+current = None
+for k, line in enumerate(lines):
+    d = re.match(r"^static\s+[^=;(]*?\b(l_[A-Za-z0-9_]+)\(.*\)\s*$", line)
+    if d:
+        current = d.group(1)
+        continue
+    if current and BIND + "(" in line:
+        lines[k] = line.replace(BIND + "(", 'wc_bind("%s", ' % current[2:-17])
+last = max(k for k, l in enumerate(lines) if l.startswith("#include"))
+lines.insert(last + 1, "static int wc_bind(const char * who, void * arena, void * address, void * record);")
+src = "\n".join(lines)
 code = CODE.replace("TYPE_OF", TYPE_OF).replace("STRUCTURE(", STRUCTURE + "(").replace("CHARACTERS(", CHARACTERS + "(") \
-    .replace("BYTES(", BYTES + "(").replace("NAME(", NAME + "(").replace("ITEMS", "%uu" % items)
+    .replace("BYTES(", BYTES + "(").replace("NAME(", NAME + "(").replace("ITEMS", "%uu" % items).replace("BIND(", BIND + "(").replace("ADDRESS", "(*(void **) address)" if BY_SLOT else "address")
 main = src.rindex("\nint main(int argc, char ** argv)\n{")
 body = src[main:]
 begin = re.search(r"\n    KernelLmx \* thread = %s\([^;]*\);\n    if \(thread == 0\) \{\n    return 70;\n    \}\n" % BEGIN, body)

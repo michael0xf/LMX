@@ -37,6 +37,8 @@ sed -E -e 's/^void __atomic_(load|store|exchange)\((size_t size[^;]*)\);/void lm
        -e 's/__atomic_(load|store|exchange)\(sizeof/lmx_seed_\1(sizeof/g' "$SEED/lmx.c" > "$OUT/1/seed-copy.c" || exit 2
 build "$OUT/1/seed-copy.c" "$OUT/1/lmx"
 [ ! -f "$SEED/lmx.lmx" ] || cp "$SEED/lmx.lmx" "$OUT/1/lmx.lmx" || exit 2
+# the tool knows its own kernel by the C beside it
+cp "$SEED/lmx.c" "$OUT/1/lmx.c" || exit 2
 for n in 2 3 4; do
     p=$((n - 1))
     translate "$OUT/$p/lmx" "$OUT/sources" "$OUT/sources/tool-program.lm2" "$OUT/$n" "product $p"

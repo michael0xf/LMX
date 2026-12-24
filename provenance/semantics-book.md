@@ -262,7 +262,7 @@ Half:
 
 У всех пакетов ядра первое поле отделяется одной точкой: `sys.check(@S)`, `math.cephes\sqrt`, `crypto.monocypher\crypto_aead_lock`. Дальнейшие шаги внутри пакета сохраняют `\`, например `sys.c\layout`. Импорт такого пакета пишется `import: math.*`, `import: sys.*` и так же для остальных корней, которые сами адресуются через точку.
 
-`include` вставляет файл в текущий исходник. Если так подключено объявление пакета, имя пакета уже является Structure этого текста: именованной группой полей. Путь к полю остаётся структурным и пишется без точки. В `numeric_extra_pffft.lm2` строка `include: "../math.lm2"` даёт `return: math\transform\pffft\pffft_transform_t`. То же правило действует для любого пакета ядра.
+`include` вносит Structure файла в пространство имён, где он записан; в графе остаётся записанный `include`. Если так подключено объявление пакета, имя пакета становится обычной Structure этого пространства имён: именованной группой полей. Путь к полю остаётся структурным и пишется без точки. В `numeric_extra_pffft.lm2` строка `include: "../math.lm2"` даёт `return: math\transform\pffft\pffft_transform_t`. То же правило действует для любого пакета ядра.
 
 Документация и примеры, в которых этого `include` нет, называют пакет через точку: `math.sdl\case\double\x\sqrt`. Обычная Structure с тем же именем сохраняет свой путь, например `net\layers`. Лексический разбор не сверяет имя со списком пакетов: роль имени определяется при разрешении ссылки.
 
@@ -462,7 +462,7 @@ Array assignment `destination := source` copies elements from `source` storage t
 
 Every kernel package separates its first field with one dot: `sys.check(@S)`, `math.cephes\sqrt`, `crypto.monocypher\crypto_aead_lock`. Later steps keep `\`, for example `sys.c\layout`. Import such a package with `import: math.*`, `import: sys.*`, and the same form for every other root that is itself addressed with a dot.
 
-`include` inserts a file into the current source. When that file declares the package, the package name is already a Structure in this text: a named group of fields. A path to one of those fields stays structural and has no dot. In `numeric_extra_pffft.lm2`, `include: "../math.lm2"` is followed by `return: math\transform\pffft\pffft_transform_t`. The same rule applies to every kernel package.
+`include` brings the Structures of a file into the namespace where it is written; the graph keeps the written `include`. When that file declares the package, its name is then an ordinary Structure of that namespace: a named group of fields. A path to one of those fields stays structural and has no dot. In `numeric_extra_pffft.lm2`, `include: "../math.lm2"` is followed by `return: math\transform\pffft\pffft_transform_t`. The same rule applies to every kernel package.
 
 Documentation and examples that do not include that source name the package with a dot: `math.sdl\case\double\x\sqrt`. An ordinary Structure with the same name keeps its own path, such as `net\layers`. Lexical parsing does not consult the package inventory. Name resolution decides what the name denotes.
 
@@ -5949,6 +5949,13 @@ Arrays use the same scalar operations and contexts. Vectorization, reduction and
 | `copy` | Скопированные упорядоченные элементы storage | Отдельные принимающие слоты с теми же хранящимися адресами |
 | `merge` | Глубокая композиция двух и более источников; стабильные слоты модели и добавленные поля | Одна карта source-to-clone сохраняет общность целей, циклы и соответствующие скопированные parent |
 
+<a id="composition-result-in-frame"></a>
+### Граф хранит написанное, результат живёт в кадре
+
+Автор, 24 декабря 2026 года ([разговор](../../LMX_blog/2026-12-24-graph-is-as-written-results-in-the-frame.md)), о том, где находится результат `Copied: copy(@Original)`: «Разумеется это только кадр! Граф лежит как написан только бещ форматирования!! И все остальные: merge, import это только кадр! include это тоже кадр! (Проверь последнее -- нет ли противоречий)».
+
+Выведено, это не формулировка автора (fable_pc): сохранённый граф — это написанное без форматирования. `copy`, `merge`, `import` и `include` — хранимые операции: записанная ячейка остаётся в графе, а результат существует только в кадре вызова, который пользуется им как своей DATA. Явный путь по графу читает записанную ячейку.
+
 <a id="import-copy-merge-identity"></a>
 Copy копирует **адрес, хранящийся в каждом слоте источника**, не адрес самого слота. Он не размножает адресуемую запись `{type value}`, не копирует рекурсивно поддерево и не назначает существующему материалу нового лексического parent. Два разных слота могут ссылаться на одну запись. Замена одного слота не меняет другой; допустимая запись в общую запись видна через обе ссылки. Имя читается по общему адресу значения; копирование ссылки не создаёт отдельной привязки имени к принимающему слоту.
 
@@ -6064,6 +6071,13 @@ Merge, напротив, строит копию графа по описанн�
 | `import` | Eligible root constant declarations | Original declarations and their original parents |
 | `copy` | Copied ordered storage entries | Distinct receiving slots containing the same stored addresses |
 | `merge` | Deep composition of two or more sources; stable model slots and appended fields | One source-to-clone map preserves internal sharing, cycles and corresponding copied parents |
+
+<a id="composition-result-in-frame"></a>
+### The graph keeps what is written, the result is in the frame
+
+The author, 24 December 2026 ([the conversation](../../LMX_blog/2026-12-24-graph-is-as-written-results-in-the-frame.md)), asked where the result of `Copied: copy(@Original)` stands: «Разумеется это только кадр! Граф лежит как написан только бещ форматирования!! И все остальные: merge, import это только кадр! include это тоже кадр! (Проверь последнее -- нет ли противоречий)» (“Of course it is only the frame! The graph lies as it is written, only without formatting!! And all the others: merge, import are only the frame! include is the frame too! (Check the last one: are there no contradictions)”).
+
+Drawn, not the author's wording (fable_pc): the stored graph is what was written, without formatting. `copy`, `merge`, `import` and `include` are stored operations: the written cell stays in the graph, and the result exists only in the frame of the call that uses it as its DATA. An explicit graph path reads the written cell.
 
 <a id="import-copy-merge-identity"></a>
 Copy copies the **address stored in each source slot**, not the address of that slot. It does not duplicate the pointed `{type value}` record, copy a referenced subtree recursively or invent a new lexical parent for existing material. Two distinct slots can therefore refer to the same record. Replacing one slot leaves the other slot unchanged; a permitted write into the shared record is visible through both references. The name is read from the shared value address; copying the reference creates no separate name binding for the receiving slot.

@@ -1,0 +1,2 @@
+# a root line that calls by the dot runs: the file's exit value is what the call returns, 7 = 'h' - 'a'
+Memory.left_right_count\compare("h" "a" 1U)

@@ -330,6 +330,10 @@ immutable:
                     return: 0
                 if: thread != 0 && (Message\item_to_int\is_thread(thread) = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) thread)) = 0)
                     return: 1
+                # nothing was allocated since the last walk: there is nothing new to judge, and the walk of the whole graph is not made. A value that a turn only
+                # dropped, allocating nothing, waits for the next turn that allocates
+                if: arena\collected = arena\allocated + 1U
+                    return: 0
                 scratch :@KernelArena Collection\arena_canonical\scratch(arena canonical)
                 if: scratch = 0
                     return: 1
@@ -340,6 +344,8 @@ immutable:
                 result :int state_thread\mark(state thread)
                 if: result = 0
                     result := Collection\arena_thread\state\finish(state)
+                if: result = 0
+                    arena\collected := arena\allocated + 1U
                 return: result
             ---
         arena_handed_count_scratch:

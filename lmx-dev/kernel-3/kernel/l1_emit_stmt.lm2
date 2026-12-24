@@ -400,7 +400,7 @@ immutable:
             is:
                 if: unit_declarations = 0 || name = 0
                     return: 0
-                return: L1Headers\declared\named(arena unit_declarations (cast: (@char) name\storage) length(name))
+                return: L1Headers\declared\named(arena unit_declarations (cast: (@char) name\storage) length(name) 0)
         ---
         # a target with a part that has no name, such as the dereferenced group of \ (f\p), is a place written by the expression printer (H5)
         nameless_target:

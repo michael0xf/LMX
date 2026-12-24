@@ -62,7 +62,7 @@ CatalogueCalls:
             root_read :@ 0
             settled :size_t 0U
             before :size_t 0U
-            result :int Tool\arena_components_folder_path_whole_index_root\read(arena arena components sources_folder program_path whole index 0 @settled @before @root_read)
+            result :int Tool\arena_components_folder_path_whole_index_root\read(arena arena components 0 0 sources_folder program_path whole index 0 @settled @before @root_read)
             if: result != 0
                 return: result
             root :@KernelLmx (cast: (@KernelLmx) root_read)

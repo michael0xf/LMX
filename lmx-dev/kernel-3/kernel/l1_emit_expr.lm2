@@ -1203,7 +1203,7 @@ immutable:
                         # a pointer to a record the unit declares is spelled with the record's own name (its typedef in the header); it is
                         # written by its bytes, since the storage of a name has no terminator (H3)
                         declared_record :int 0
-                        if: spelled = 0 && stars > 0U && L1Headers\declared\named(arena unit_declarations base_text base_size) != 0
+                        if: spelled = 0 && stars > 0U && L1Headers\declared\named(arena unit_declarations base_text base_size 0) != 0
                             declared_record := 1
                         # a function pointer type the unit declares is cast to by its name: by value, the cast of a raw address to a callable (H10), and with stars over it as over any declared TYPE, `ThreadCheck_Host **` (a TYPE is
                         # one form at any place: the lead, 21 December), which the walk writes for the record of a place that holds a callable

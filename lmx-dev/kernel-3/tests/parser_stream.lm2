@@ -29,7 +29,7 @@ ParserStreamCheck:
         return: int
         # each case: `== name source-bytes tree-bytes comments`, then the source and the expected text
         cases:
-            size_t: at := 0U, found := 0U, unwritten := 0U, operations := 0U
+            size_t: at := 0U, found := 0U, unwritten := 0U
             while: at < count
                 space :size_t (at + 3U)
                 while: reference[space] != ' '
@@ -48,9 +48,6 @@ ParserStreamCheck:
                 if: result = 8
                     unwritten := unwritten + 1U
                     result := 0
-                if: result = 9
-                    operations := operations + 1U
-                    result := 0
                 if: result != 0
                     reference[space] := 0
                     Platform\text\line("failed case:")
@@ -61,7 +58,6 @@ ParserStreamCheck:
             if: found < 80U
                 return: 9
             Platform\text_code\line("not yet written" (cast: (int) unwritten))
-            Platform\text_code\line("operations not compared" (cast: (int) operations))
             Platform\text_code\line("records read" (cast: (int) found))
             return: 0
         place:
@@ -103,41 +99,6 @@ ParserStreamCheck:
                     i := i + 1U
                 return: made
     ---
-    source_size_to_int:
-        source :@char
-        size :size_t
-        return: int
-        # a source that holds a sign, by the reader check's rule: a run of - = * of fewer than three, one of the signs + / % < > ! & | ^ ~ ? @ \, a :: or .:, an index glued
-        # to a closer, and a colon inside an index. A mismatch of such a source is an operation the reader builds, counted apart (the references are written from the rules)
-        signed:
-            signs :int 0
-            size_t: i := 0U
-            size_t: square_depth := 0U
-            while: signs = 0 && i < size
-                c :char source[i]
-                if: c = '-' || c = '=' || c = '*'
-                    size_t: repeats := 0U
-                    while: i + repeats < size && source[i + repeats] = c
-                        repeats := repeats + 1U
-                    if: repeats < 3U
-                        signs := 1
-                    i := i + repeats
-                    continue
-                if: c = '+' || c = '/' || c = '%' || c = '<' || c = '>' || c = '!' || c = '&' || c = '|' || c = '^' || c = '~' || c = '?' || c = '@' || c = '\\'
-                    signs := 1
-                if: (c = ':' || c = '.') && i + 1U < size && source[i + 1U] = ':'
-                    signs := 1
-                if: c = '[' && i > 0U && (source[i - 1U] = ')' || source[i - 1U] = ']')
-                    signs := 1
-                if: c = '['
-                    square_depth := square_depth + 1U
-                if: c = ']' && square_depth > 0U
-                    square_depth := square_depth - 1U
-                if: c = ':' && square_depth > 0U
-                    signs := 1
-                i := i + 1U
-            return: signs
-        ---
     source_size_comments_expected_bytes:
         source :@char
         size :size_t
@@ -164,13 +125,16 @@ ParserStreamCheck:
                 if: printed = 0
                     return: 6
                 result :int 0
-                if: Memory\text\measure(printed) != expected_bytes || Memory\left_right_count\compare(printed expected expected_bytes) != 0
+                # a refusal stands in the reference with its message, or short, `REFUSED <code> <line>:<column>`, the Reader's message after a space then left out (the
+                # rule of parser_set)
+                same :int (cast: (int) (Memory\text\measure(printed) = expected_bytes && Memory\left_right_count\compare(printed expected expected_bytes) = 0))
+                if: same = 0 && expected_bytes > 8U && Memory\left_right_count\compare(expected "REFUSED " 8U) = 0
+                    same := (cast: (int) (Memory\text\measure(printed) >= expected_bytes && Memory\left_right_count\compare(printed expected expected_bytes - 1U) = 0 && printed[expected_bytes - 1U] = ' '))
+                if: same = 0
                     result := 7
-                    # a refusal of the Reader as not written yet (code 99) is counted apart; a source that holds a sign is an operation, counted apart too (as parser_set does)
+                    # a refusal of the Reader as not written yet (code 99) is counted apart
                     if: code = 99
                         result := 8
-                    if: code != 99 && ParserStreamCheck\source_size_to_int\signed(source, size) != 0
-                        result := 9
                     if: result = 7
                         Platform\text\line(printed)
                 Memory\address\free(printed)

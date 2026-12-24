@@ -58,7 +58,10 @@ PostAddress:
                 ask:
                     worker\first\nobody("xyz", worker)
                 undelivered:
-                    AddressSeen\why\told
+                    asked :@
+                    name :@char
+                    who :@
+                    AddressSeen\why\told(asked, name, who)
         if: AddressSeen\calls < 3 || AddressSeen\lost = 0
             sys.endturn()
         # 'a' + 10 = 107; the empty text, its NUL + 20 = 20; 1; and 'x' = 120

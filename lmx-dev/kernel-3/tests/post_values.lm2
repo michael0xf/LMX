@@ -58,7 +58,10 @@ PostValues:
                 ask:
                     worker\first\nobody("xyz", worker)
                 undelivered:
-                    ValueSeen\why\told
+                    asked :@
+                    name :@char
+                    who :@
+                    ValueSeen\why\told(asked, name, who)
         if: ValueSeen\calls < 3 || ValueSeen\lost = 0
             sys.endturn()
         # 'a' + 10 = 107; the empty text, its NUL + 20 = 20; 1; and 'x' = 120

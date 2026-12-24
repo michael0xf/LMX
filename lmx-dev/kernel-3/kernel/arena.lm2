@@ -31,6 +31,8 @@ immutable:
                 arena\mark_owned := 0U
                 arena\pages := 0
                 arena\grown := 0U
+                arena\allocated := 0U
+                arena\collected := 0U
                 return: arena
         ---
         # the most a chunk grows to by doubling: a chain of a few hundred MiB, as a translation holds, then has some dozens of chunks; what stands unused at the end of
@@ -65,6 +67,7 @@ immutable:
                     return: 0
                 # what does not fit a chunk of the arena's own size has a chunk of its own, of exactly its size: it goes back to the heap with it when it is garbage,
                 # and it is not put into the room of a grown chunk, which lives as long as anything else in it
+                arena\allocated := arena\allocated + 1U
                 large :int (cast: (int) (count + extra > arena\chunk_size))
                 tail :@KernelChunk arena\last
                 if: arena\run != 0

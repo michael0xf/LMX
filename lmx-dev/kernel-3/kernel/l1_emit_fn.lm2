@@ -259,7 +259,7 @@ immutable:
         ---
         # the C name of function_path, as a new text (section 7n)
         c_name_of:
-            return: L1CName\name(path := function_path, path_count := Memory\text\measure(function_path))
+            return: L1CName\name(0, 0U, 0U, function_path, Memory\text\measure(function_path))
         ---
         # one CODE method as its C function text (section 7n): function_data is its DATA parent, function_code its own Structure,
         # function_method its written name and function_path its path. An exported method (function_exported not 0) keeps its
@@ -267,7 +267,7 @@ immutable:
         function_text:
             if: function_exported != 0
                 return: method_text\text(arena := arena, data := function_data, code := function_code, name := function_method, exported := 1)
-            c_text :@char L1CName\name(path := function_path, path_count := Memory\text\measure(function_path))
+            c_text :@char L1CName\name(0, 0U, 0U, function_path, Memory\text\measure(function_path))
             if: c_text = 0
                 return: 0
             interned :@KernelLmx Names\arena_bytes_count\intern(arena c_text Memory\text\measure(c_text))
@@ -473,7 +473,7 @@ immutable:
                         path_size :size_t Memory\text\measure(path)
                         held_out :@char out
                         size_t: held_used := used, held_room := room
-                        c_text :@char L1CName\name(path := path, path_count := path_size)
+                        c_text :@char L1CName\name(0, 0U, 0U, path, path_size)
                         out := held_out
                         used := held_used
                         room := held_room

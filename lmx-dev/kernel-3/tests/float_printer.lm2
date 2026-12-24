@@ -83,6 +83,7 @@ FloatPrinterCheck:
                     else:
                         found := (cast: (int) (Measure\as_ldouble\parse(theirs 0) = value))
                 precision := precision + 1
+            FloatPrinterCheck\c99_exponent\fix(theirs)
             wrong :int 0
             if: c.strcmp(ours theirs) != 0
                 c.printf("%d bits: ours %s, printf %s\n", bits, ours, theirs)
@@ -90,7 +91,11 @@ FloatPrinterCheck:
             Numbers\buffer_value_to_int\hexadecimal(ours value)
             c.snprintf(theirs 96U "%La" value)
             # The kernel writes the x87 form of %La on every machine. C99 leaves the digit before the point to the
-            # platform, so the texts are compared where ldouble is that format; elsewhere the text must read back
+            # platform, so the texts are compared where ldouble is that format. Elsewhere (win32: ldouble is double, digits
+            # 53) msvcrt's %La writes six digits after the point when no precision is given, which is not an exact
+            # representation (C99 7.19.6.1), so the kernel's text must read back to the same value through Measure's
+            # ldouble reader. On win32 that reader is msvcrt's strtod, which reads no hexadecimal float: the check
+            # fails there until a reader of hexadecimal text exists on win32; the text itself is exact.
             differs :int (cast: (int) (c.strcmp(ours theirs) != 0))
             if: Memory\ldouble_format\digits() != 64
                 differs := (cast: (int) (Measure\as_ldouble\parse(ours 0) != value))
@@ -100,6 +105,20 @@ FloatPrinterCheck:
             Memory\address\free(ours)
             Memory\address\free(theirs)
             return: wrong
+        ---
+    c99_exponent:
+        text :@char
+        return: int
+        fix:
+            at :int 0
+            while: text[at] != '\0'
+                if: (text[at] = 'e' || text[at] = 'E') && (text[at + 1] = '+' || text[at + 1] = '-') && text[at + 2] = '0' && text[at + 3] != '\0' && text[at + 4] != '\0' && text[at + 5] = '\0'
+                    k :int at + 2
+                    while: text[k] != '\0'
+                        text[k] := text[k + 1]
+                        k := k + 1
+                at := at + 1
+            return: 0
         ---
     seed_to_ulonglong:
         seed :@ulonglong
@@ -166,6 +185,9 @@ FloatPrinterCheck:
             end :@char 0
             while: at@ != '\0'
                 value :ldouble Measure\as_ldouble\parse(at @end)
+                if: end = at
+                    # no text taken: msvcrt's strtod reads no hexadecimal float, so `at` would not move; a refusal
+                    return: wrong + 1
                 if: bits = 24
                     value := (cast: (ldouble) Measure\as_float\parse(at 0))
                 if: bits = 53

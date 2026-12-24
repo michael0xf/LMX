@@ -2,8 +2,10 @@
 # dev/k3-work/examples/programs_by_kernel.py (mac-haiku, for examples, 23 December 2026): the table PROGRAMS-BY-KERNEL.md, written from the
 # run outputs and not typed: one row a program, one column a kernel, its commit at the head. A cell is VALUE, or the code and the words of a
 # refusal (`15 <words>`, `11 <words>`), or the outcome word and its rest for any other line; blank where the program is not in that run.
-# The last column, judgement, is read for a program that has an 11 in some column, from judgements.tsv beside this file (program TAB
-# judgement); a program without a line there says `no judgement yet`. A run output that is not there yet gives an empty column, marked so.
+# The last column, judgement, is read for a program that has an 11 in some column or has a line there, from judgements.tsv beside this file
+# (program TAB judgement); a program with an 11 and no line there says `no judgement yet`. A refusal (15 or 11) of a program whose judgement
+# starts with BOOK is counted apart, as `book`, in the counts: the reachable aim is the programs minus those. A run output that is not there
+# yet gives an empty column, marked so.
 #   python3 -B dev/k3-work/examples/programs_by_kernel.py [--run RUN_OUT ...] [--out PATH] [--judgements PATH]
 # From the root of the checkout. The default runs are the columns of the table, in this order: d91c2a732, then c51e2fbb9 (the rerun
 # on a commit that contains cd3ae8d89), then f472c8b6b (the accepted kernel, for coder; a column that is not run yet stays empty).
@@ -14,6 +16,8 @@ import re
 HERE = pathlib.Path(__file__).resolve().parent
 DEFAULT_RUNS = ["build/mac-haiku/examples-d91c2a732/run.out", "build/mac-haiku/examples-c51e2fbb9/run.out",
                 "build/mac-haiku/examples-f472c8b6b/run.out", "build/mac-haiku/examples-2716ce893/run.out"]
+# the judgement of a refusal that the book itself states (judgements.tsv): counted apart from 15 and 11
+BOOK = "refused, as the book says"
 HEADER = re.compile(r"^examples on commit (\S+)")
 VALUE = re.compile(r"^([A-Za-z0-9_]+) VALUE\b")
 REFUSED = re.compile(r"^([A-Za-z0-9_]+) REFUSED (\d+): (.*)$")
@@ -93,7 +97,8 @@ def main():
         "(`build/mac-haiku/examples-<tag>/run.out`), not typed.",
         "One row a program, one column a kernel, its commit at the head. A cell is `VALUE`, or the code and the words of a refusal "
         "(`15 <words>`, `11 <words>`), or blank where the program is not in that run. The judgement is read from `judgements.tsv` "
-        "for a program that has an 11.",
+        "for a program that has an 11 or is listed there. A refusal whose judgement is `refused, as the book says` is counted apart, "
+        "as `book`, in the counts.",
         "",
         "| program | " + " | ".join(heads) + " | judgement |",
         "|---|" + "---|" * len(heads) + "---|",
@@ -101,17 +106,22 @@ def main():
     for program in programs:
         cells = [cells_of.get(program, "") for _, cells_of in columns]
         judgement = ""
-        if any(kind(cell) == "11" for cell in cells):
+        if any(kind(cell) == "11" for cell in cells) or program in judgements:
             judgement = judgements.get(program, "no judgement yet")
         out.append("| " + " | ".join([program] + [cell_text(cell) for cell in cells] + [cell_text(judgement)]) + " |")
     out += ["", "## Counts", ""]
+    book = {program for program in programs if judgements.get(program, "").startswith(BOOK)}
     for label, cells_of in columns:
         tally = {}
         for program in programs:
             k = kind(cells_of.get(program, ""))
+            if k in ("15", "11") and program in book:
+                k = "book"
             tally[k] = tally.get(k, 0) + 1
-        out.append(f"- {label}: " + ", ".join(f"{k} {tally[k]}" for k in ("VALUE", "15", "11", "other", "blank") if k in tally)
+        out.append(f"- {label}: " + ", ".join(f"{k} {tally[k]}" for k in ("VALUE", "15", "11", "book", "other", "blank") if k in tally)
                    + (" (run output not there yet)" if not cells_of else ""))
+    out.append(f"- reachable aim: {len(programs) - len(book)} of {len(programs)} programs; the {len(book)} refused as the book says "
+               "are counted apart, as book")
     out.append("")
     pathlib.Path(args.out).write_text("\n".join(out), encoding="utf-8")
     print(f"programs: {len(programs)}; columns: " + ", ".join(heads) + f"; wrote {args.out}")

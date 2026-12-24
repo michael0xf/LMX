@@ -1,13 +1,15 @@
 e079_path	right by the book (:877, «ambiguous»)
-r081	right by the book (:938)
-r106_short	right by the book (:2126: the path names the modifier)
-r122	right by the book (:3637)
-r124_again	right by the book
-r124_f	right by the book (:3703)
+r081	refused, as the book says
+r106_short	refused, as the book says
+r122	refused, as the book says
+r124_again	refused, as the book says
+r124_f	refused, as the book says
 g042	right by the book (grammar :791: the registration is missing)
-p_e122_given	right by the book (:3637: the group's new name has no value)
+p_e122_given	refused, as the book says
 e085	ours (:1015)
 e087	ours (:1061)
 e074	wrong class: 15, not 11 (`nil`)
 e099	wrong class: 15, not 11 (group `return:`)
 g044	wrong class: 15, not 11 (pointer to an Array with no value)
+p_e099_inside	refused, as the book says
+g001	my program's fault: `\place` names no field of the lexical scope (LMX_semantics :420), the refusal is right

@@ -22,8 +22,19 @@ static inline int lmx_bigint_ctz(unsigned int x) { int n = 0; if (!x) return 32;
 #undef TRUE
 #define FALSE 0
 #define TRUE 1
+/* a program may hold sljitLir.c before this file, whose backends leave macros of short names that LibBF uses for its own: `B` (ARM, MIPS, LoongArch), `T`
+ * (MIPS), `flags` (RISC-V). They are set aside here and given back below */
+#pragma push_macro("B")
+#pragma push_macro("T")
+#pragma push_macro("flags")
+#undef B
+#undef T
+#undef flags
 #include "cutils.c"
 #include "libbf.c"
+#pragma pop_macro("B")
+#pragma pop_macro("T")
+#pragma pop_macro("flags")
 /* libbf.c forbids the three by macros, so that all of its memory goes through the context's callback; the callback and the results below are those three */
 #undef malloc
 #undef free

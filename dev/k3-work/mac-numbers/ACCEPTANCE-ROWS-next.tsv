@@ -5,3 +5,7 @@ decimal_print	decimal_print.lm2	DecimalPrintCheck\run	0	a graph with decimal fie
 decimal_fold_quantum	decimal_fold_quantum.lm2	FoldQuantum\run	0	packages: numbers; a folded subexpression of written numbers keeps the quantum decimal arithmetic gives; other TYPEs see no difference
 decimal_field_minus	decimal_field_minus.lm2	DecimalField\run	0	packages: numbers; negative numerals at decimal fields: the bytes decNumber makes of the spelling
 bigint_print	bigint_print.lm2	BigintPrintCheck\run	0	bigint fields of any length printed as their digits, read back the same
+bigint_method_local	bigint_method_local.lm2	BigintMethodLocal\run	0	packages: numbers; a method declares x :bigint 5 (step 3)
+bigint_into_int	bigint_into_int.lm2	BigintIntoInt\run	refused:11	a data field of type bigint read into an int place: the conversion table has no route
+bigint_into_pointer	bigint_into_pointer.lm2	BigintIntoPointer\run	refused:15	a data field of type bigint read into a pointer place of uint32_t Arrays (p :@[]uint32_t Amounts\big): refused; no row of the conversion table for these TYPEs
+bigint_signs	bigint_signs.lm2	BigintSigns\run	0	packages: numbers; the signs of bigint, op=, ++ and --, **, numerals of any length, an int beside

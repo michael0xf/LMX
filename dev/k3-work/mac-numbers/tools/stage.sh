@@ -1,0 +1,20 @@
+#!/bin/sh
+# A tree to run the acceptance from, with mac-numbers' libraries, C wrapper and tools laid over main; main itself is not touched:
+#   sh dev/k3-work/mac-numbers/tools/stage.sh <folder, not there yet>      then, inside it: sh dev/k3-work/mac/mac_acceptance.sh ...
+set -eu
+S=$1
+R=$(pwd)
+M=$R/dev/k3-work/mac-numbers
+[ ! -e "$S" ] || { echo "there already: $S"; exit 2; }
+mkdir -p "$S/lmx-dev" "$S/third_party/lmx_c99_compact/vendor"
+for d in tests html docs dev build seed; do ln -s "$R/$d" "$S/$d"; done
+cp -R "$R/tools" "$S/tools"
+cp -R "$M/tools/lmx_dev/." "$S/tools/lmx_dev/"
+cp -R "$R/lmx-dev/libraries" "$S/lmx-dev/libraries"
+cp -R "$M/libraries/." "$S/lmx-dev/libraries/"
+ln -s "$R/third_party/sljit" "$S/third_party/sljit"
+for d in "$R"/third_party/lmx_c99_compact/vendor/*; do
+    [ "${d##*/}" = libbf ] || ln -s "$d" "$S/third_party/lmx_c99_compact/vendor/${d##*/}"
+done
+cp -R "$R/third_party/lmx_c99_compact/vendor/libbf" "$S/third_party/lmx_c99_compact/vendor/libbf"
+cp "$M/third_party/lmx_c99_compact/vendor/libbf/"*.c "$S/third_party/lmx_c99_compact/vendor/libbf/"

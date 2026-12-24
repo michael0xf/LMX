@@ -1,0 +1,386 @@
+case	expected	build	exit	status	last
+base	0	ok	0	PASS	kernel base: PASS
+physical	0	fail	-	NOT BUILT	build: fail
+names	0	ok	0	PASS	
+conversions	0	ok	0	PASS	
+lexer	0	ok	0	PASS	
+literal_typed	0	ok	20	FAIL	
+p0_right_tail	0	ok	0	PASS	p0 right tail: PASS
+p0_square_terminal	0	ok	0	PASS	square TYPE heads: PASS
+builder_pair	0	ok	0	PASS	
+parser_stream	0	ok	0	PASS	records read 149
+parser_set	0	ok	0	PASS	records read 1081
+parser_service	0	ok	0	PASS	kernel parser service: PASS
+parser_parallel	0	ok	0	PASS	
+printer	0	ok	0	PASS	kernel printer: PASS
+parser_random	0	ok	0	PASS	kernel parser random: PASS
+static_rules	0	ok	0	PASS	kernel static_rules: PASS
+graph_tables	0	ok	0	PASS	
+arrays	0	ok	0	PASS	
+array_commit	0	ok	0	PASS	
+array_snapshot	0	ok	0	PASS	
+array_snapshot_reason	0	ok	0	PASS	
+array_snapshot_oom	0	ok	0	PASS	
+mark_byte	0	ok	0	PASS	
+places	0	ok	0	PASS	DATA places: PASS
+places_context	0	ok	0	PASS	DATA places context: PASS
+places_graph	0	ok	0	PASS	graph places: PASS
+mail	0	ok	0	PASS	kernel mail: PASS
+memory	0	ok	0	PASS	kernel memory: PASS
+ownership	0	ok	0	PASS	ownership: PASS
+name_identity	0	ok	0	PASS	name_identity: PASS
+names_index	0	ok	0	PASS	kernel names_index: PASS
+child	0	ok	0	PASS	
+callback	0	ok	0	PASS	kernel callback: PASS
+running_message	0	ok	0	PASS	
+thread_leave	0	ok	0	PASS	
+collect_current	0	ok	0	PASS	
+forms	0	ok	0	PASS	kernel forms: PASS
+thread	0	ok	0	PASS	kernel thread: PASS
+running	0	ok	0	PASS	kernel running lanes, TLS, clocks and deadline disarm: PASS
+executor	0	ok	0	PASS	kernel executor: PASS
+watchdog_past	abort	ok	3	PASS	lmx: the overall close deadline expired with the close still running; aborting rather than returning a partially closed runtime
+watchdog_deferred	0	ok	0	PASS	
+executor_mail	0	ok	0	PASS	kernel executor mail: settings, typed exit, output bytes and receipt PASS
+deadline_expiry	abort	ok	3	PASS	lmx: the overall close deadline expired with the close still running; aborting rather than returning a partially closed runtime
+c_call_one_actual	7	ok	7	PASS	
+l1_graph	0	ok	0	PASS	kernel l1_graph: PASS
+l1_text	0	ok	0	PASS	kernel l1_text: PASS
+l1_state	0	ok	0	PASS	kernel l1_state: PASS
+l1_emit_expr	0	ok	0	PASS	kernel l1_emit_expr: PASS
+l1_emit_stmt	0	ok	0	PASS	kernel l1_emit_stmt: PASS
+l1_emit_decl	0	ok	0	PASS	kernel l1_emit_decl: PASS
+l1_emit_header	0	ok	0	PASS	kernel l1_emit_header: PASS
+l1_receivers	0	ok	0	PASS	kernel l1_receivers: PASS
+l1_emit_fn	0	ok	0	PASS	kernel l1_emit_fn: PASS
+l1_platform	0	ok	0	PASS	kernel l1_platform: PASS
+l1_unit	0	ok	0	PASS	kernel l1_unit: PASS
+reader_check	0	ok	0	PASS	wrong 0
+kernel_lines	0	ok	1	FAIL	
+fold	0	ok	0	PASS	kernel fold: PASS
+l1_two_routes	0	ok	0	PASS	kernel l1_two_routes: PASS
+definition_collision_check	0	ok	0	PASS	
+graph_tool_types	0	fail	-	NOT BUILT	build: fail
+walk_check	0	ok	0	PASS	texts compared, different 0
+extents	0	ok	0	PASS	extents: PASS
+skip_read	abort	ok	3	PASS	the graph holds a skipped position where a value is read, for the input y of the method SkipRead\run
+types_arenas	0	ok	0	PASS	
+test_uncalled	0	ok	0	PASS	
+test_data_group	0	ok	0	PASS	
+named_through	0	ok	0	PASS	
+deep_pointer	0	ok	0	PASS	
+stored_no_operand	0	ok	0	PASS	
+absent_places	0	fail	-	NOT BUILT	build: fail
+c_words	0	ok	0	PASS	
+shape_input	0	ok	0	PASS	
+pair	0	ok	0	PASS	kernel pair: PASS
+pointer_model	0	ok	0	PASS	
+disabled_places	0	ok	0	PASS	
+occurrences	0	ok	0	PASS	
+doc_examples	0	ok	0	PASS	doc_examples: refused (red) 0
+counted_calls	0	ok	0	PASS	
+struct_occurrence	0	ok	0	PASS	
+numbers_pairs	0	ok	0	PASS	numbers pairs: 7 pairs, every verdict as expected
+pointer_return	0	ok	0	PASS	
+folded_field	0	ok	0	PASS	
+view_slots	0	ok	0	PASS	
+routed_actuals	0	ok	0	PASS	
+executor_close_deferred	0	ok	0	PASS	
+fold_random_gen	0	ok	0	PASS	            return: out
+fold_random	0	ok	0	PASS	fold random: every valid pair gives the same value, width and signedness in its four forms; every bare number gives its exact value; every undefined source stays an operation
+float_midpoint	0	fail	-	NOT BUILT	build: fail
+conditional	0	ok	0	PASS	
+local_array_init	0	ok	0	PASS	
+postfix_update	0	ok	0	PASS	
+walk_random_gen	0	ok	0	PASS	
+walk_random_s1	0	ok	0	PASS	walk random, seed 1: 10 methods; every result and final place is its builder value
+walk_random_s2	0	ok	0	PASS	walk random, seed 2: 10 methods; every result and final place is its builder value
+walk_random_s3	0	ok	0	PASS	walk random, seed 3: 10 methods; every result and final place is its builder value
+walk_random_c1	0	ok	0	PASS	walk random, seed 1: 10 methods; every result and final place is its builder value
+walk_random_c2	0	ok	0	PASS	walk random, seed 2: 10 methods; every result and final place is its builder value
+walk_random_c3	0	ok	0	PASS	walk random, seed 3: 10 methods; every result and final place is its builder value
+walk_random_s1_negative_control	1	ok	1	PASS	walk random: methods that differ 1
+walk_random_s2_negative_control	1	ok	1	PASS	walk random: methods that differ 1
+walk_random_s3_negative_control	1	ok	1	PASS	walk random: methods that differ 1
+walk_random_c1_negative_control	1	ok	1	PASS	walk random: methods that differ 1
+walk_random_c2_negative_control	1	ok	1	PASS	walk random: methods that differ 1
+walk_random_c3_negative_control	1	ok	1	PASS	walk random: methods that differ 1
+walk_random_s1_branch_control	1	ok	1	PASS	walk random: methods that differ 2
+walk_random_s2_branch_control	1	ok	1	PASS	walk random: methods that differ 1
+walk_random_s3_branch_control	1	ok	1	PASS	walk random: methods that differ 1
+walk_random_c1_branch_control	1	ok	1	PASS	walk random: methods that differ 1
+walk_random_c2_branch_control	1	ok	1	PASS	walk random: methods that differ 2
+walk_random_c3_branch_control	1	ok	1	PASS	walk random: methods that differ 1
+pointer_field	0	ok	0	PASS	
+pointer_field_zero	0	ok	0	PASS	
+held_bytes	0	ok	0	PASS	
+float_printer	0	ok	timeout	TIMEOUT	
+walk_v3_hand9	0	ok	0	PASS	
+walk_v3_hand9_negative_control	1	ok	1	PASS	
+walk_v3_refused_p2_pointer	0	ok	0	PASS	
+walk_v3_p5_slots	0	ok	0	PASS	
+walk_v3_p5_slots_negative_control	1	ok	1	PASS	
+walk_v3_s1	0	ok	0	PASS	
+walk_v3_s1_negative_control	1	ok	1	PASS	
+walk_v3_s2	0	ok	0	PASS	
+walk_v3_s2_negative_control	1	ok	1	PASS	
+walk_v3_s3	0	ok	0	PASS	
+walk_v3_s3_negative_control	1	ok	1	PASS	
+walk_random_gen3	0	ok	0	PASS	
+routed_places	0	ok	0	PASS	
+zeroed_object	0	fail	-	NOT BUILT	build: fail
+data_rows	0	ok	0	PASS	
+pointer_deref_field	0	ok	0	PASS	
+interpreter_check	0	ok	1	FAIL	interpreter check: failed  1
+walk_v3_p1_explicit	0	ok	0	PASS	
+walk_v3_p1_explicit_negative_control	1	ok	1	PASS	
+holder_field	0	ok	0	PASS	
+signed_numbers	0	ok	0	PASS	
+modified_name	0	ok	0	PASS	
+step_names_modifier	0	ok	0	PASS	
+modified_row_direct	0	ok	0	PASS	
+immutable_read	0	ok	0	PASS	
+returned_cell	0	ok	0	PASS	
+test_in_data	3	ok	3	PASS	
+collision_assertions	0	ok	0	PASS	kernel l1_emit_fn: PASS
+deliver_letter	0	ok	0	PASS	deliver letter: PASS
+enter_array_probe	0	ok	0	PASS	EnterArrayProbe: a local Array of the language in R0: PASS
+enter_probe	0	ok	0	PASS	EnterProbe: a Thread is current in R0 and answers its arena: PASS
+losses_return_element	0	ok	0	PASS	returned element: PASS
+losses	0	ok	0	PASS	losses: PASS
+recipe	0	ok	0	PASS	kernel recipe: PASS
+squares	0	ok	0	PASS	squares: PASS
+thread_methods	0	ok	0	PASS	thread methods: PASS
+repair_graph	0	ok	0	PASS	
+terra_arena_page_index	0	ok	0	PASS	
+returned_local	0	ok	0	PASS	
+losses_return_local	0	ok	0	PASS	
+losses_return_input	0	ok	0	PASS	
+stack_left	0	ok	0	PASS	
+returned_value	0	ok	0	PASS	
+losses_return_expression	0	ok	0	PASS	
+losses_return_local_array	0	ok	0	PASS	returned local array: PASS
+platform_file	0	ok	0	PASS	kernel platform_file: PASS
+interpreter_random_s1	0	ok	0	PASS	interpreter check: failed  0
+interpreter_random_s2	0	ok	0	PASS	interpreter check: failed  0
+interpreter_random_s3	0	ok	0	PASS	interpreter check: failed  0
+losses_type_groups	0	ok	0	PASS	type groups: PASS
+layout_scalar	0	fail	-	NOT BUILT	build: fail
+layout_scalar_wrong	cc:refused	fail	-	CC PASS	not built: fail
+path_store	0	ok	0	PASS	
+walk_v3_p1_decl_paren	0	ok	0	PASS	
+walk_v3_p1_decl_paren_negative_control	1	ok	1	PASS	
+path_into_literals	0	ok	0	PASS	
+path_group_address	0	ok	0	PASS	
+return_of_address	0	ok	0	PASS	
+signs_table	0	ok	0	PASS	signs table: failed  0
+array_of_model_pointers	0	ok	0	PASS	
+array_of_structures	0	ok	0	PASS	
+prefix_address_path	0	ok	0	PASS	
+climbed_parent	0	ok	0	PASS	
+writer_marks	0	ok	0	PASS	writer_marks: 163 records with a mark node: 163 equal, 0 refused, 0 different
+family_types	0	ok	0	PASS	
+family_types_control	1	ok	1	PASS	differs type_char_add_V 10
+layout_alias	0	ok	0	PASS	
+branch_copy	0	ok	0	PASS	branch copy: PASS
+test_of_requirement	3	ok	3	PASS	
+pointer_part	0	ok	0	PASS	
+splice_check	0	ok	0	PASS	splice: PASS
+nested_same_name	0	ok	0	PASS	
+element_copy	0	ok	0	PASS	
+int_family	0	ok	0	PASS	
+int_control	1	ok	1	PASS	differs int_return_L 6
+pointer_family	0	ok	0	PASS	
+pointer_control	1	ok	1	PASS	differs pointer_pread_V 6
+double_family	0	ok	0	PASS	
+double_control	1	ok	1	PASS	differs d_dvalue_L 6
+element_list	0	ok	0	PASS	
+join_index	0	ok	0	PASS	kernel join index: PASS
+copy_address	0	ok	0	PASS	kernel copy address: PASS
+index_paths	0	ok	0	PASS	
+array_assign	0	ok	0	PASS	
+computed_default	0	ok	0	PASS	
+default_of_sibling	0	ok	0	PASS	
+arrays_family	0	ok	0	PASS	
+arrays_control	1	ok	1	PASS	differs arrays_declaration_int 3
+prototype_result	0	fail	-	NOT BUILT	build: fail
+thread_stack	0	ok	1	FAIL	
+service_text	0	ok	timeout	TIMEOUT	
+control_calls_family	0	ok	0	PASS	
+control_calls_control	1	ok	1	PASS	differs control_calls_if_else 2
+char_array_text	0	ok	0	PASS	
+control_calls_c23	0	ok	0	PASS	matrix value 45
+control_calls_c24	0	ok	0	PASS	matrix value 0
+context_input	0	ok	0	PASS	
+target_branches	0	ok	0	PASS	
+implicit_declaration	cc:refused	fail	-	CC PASS	not built: fail
+unread_default	0	ok	0	PASS	
+cast_places	0	ok	0	PASS	
+lexical_path	0	ok	0	PASS	
+choose_type	0	ok	0	PASS	
+fold_bases	0	ok	0	PASS	
+left_out_unread	0	ok	0	PASS	
+array_declared_from_array	0	ok	0	PASS	
+signature_aliases	0	ok	0	PASS	
+end_without_value	0	ok	0	PASS	
+left_out_from_frame	0	ok	0	PASS	
+group_assign	0	ok	0	PASS	
+group_structure	0	ok	0	PASS	
+type_of_name	0	ok	0	PASS	
+number_to_pointer	0	ok	0	PASS	
+sized_literals	0	ok	0	PASS	
+lmx_places	0	ok	0	PASS	
+group_pointer	0	ok	0	PASS	
+throws_depth	0	ok	0	PASS	
+throws_depth_control	0	ok	0	PASS	
+throws_propagate	0	ok	0	PASS	
+throws_propagate_control	0	ok	0	PASS	
+catch_after_call	0	ok	0	PASS	
+catch_after_call_control	0	ok	0	PASS	
+catch_before_call	0	ok	0	PASS	
+catch_before_call_control	0	ok	0	PASS	
+catch_break	0	ok	0	PASS	
+catch_break_control	0	ok	0	PASS	
+catch_nested_blocks	0	ok	0	PASS	
+catch_nested_blocks_control	0	ok	0	PASS	
+catch_rethrow	0	ok	0	PASS	
+catch_rethrow_control	0	ok	0	PASS	
+context_type_block	0	ok	0	PASS	
+number_in_record	0	ok	0	PASS	
+unset_then_written	0	ok	0	PASS	
+conversion_rule	0	ok	0	PASS	
+group_occurrence	0	ok	0	PASS	
+group_occurrence_written	0	ok	0	PASS	
+fold_quotient	0	ok	0	PASS	
+long_numerals	0	ok	0	PASS	
+throws_value	0	ok	0	PASS	
+throws_value_control	0	ok	0	PASS	
+throws_value_taken	0	ok	0	PASS	
+throws_value_taken_control	0	ok	0	PASS	
+throws_value_two	0	ok	0	PASS	
+throws_value_two_control	0	ok	0	PASS	
+throws_value_before_exit	0	ok	0	PASS	
+throws_value_before_exit_control	0	ok	0	PASS	
+throws_value_depth	0	ok	0	PASS	
+throws_value_depth_control	0	ok	0	PASS	
+throws_value_rethrow	0	ok	0	PASS	
+throws_value_rethrow_control	0	ok	0	PASS	
+throws_value_shared	0	ok	0	PASS	
+throws_value_shared_control	0	ok	0	PASS	
+throws_value_rethrow_nested	0	ok	0	PASS	
+throws_value_rethrow_control_nested	0	ok	0	PASS	
+throws_values	0	ok	0	PASS	
+c_type_result	0	ok	0	PASS	
+unset_shadowed	0	ok	0	PASS	
+builder_continue	0	ok	0	PASS	
+throws_in_sum	0	ok	0	PASS	
+throws_in_sum_control	0	ok	0	PASS	
+throws_in_argument	0	ok	0	PASS	
+throws_in_argument_control	0	ok	0	PASS	
+throws_in_two	0	ok	0	PASS	
+throws_in_two_control	0	ok	0	PASS	
+throws_in_condition	0	ok	0	PASS	
+throws_in_condition_control	0	ok	0	PASS	
+call_result	0	ok	0	PASS	
+call_result_more	0	ok	0	PASS	
+context_type	0	ok	0	PASS	
+array_input	0	ok	0	PASS	
+group_arrays	0	ok	0	PASS	
+group_arrays_mixed	0	ok	0	PASS	
+throws_chain	0	ok	0	PASS	
+test_in_code	3	ok	3	PASS	
+test_unknown_candidate	3	ok	3	PASS	
+array_resized	0	ok	0	PASS	
+array_flat_six	0	ok	0	PASS	
+array_run_length_same	0	ok	0	PASS	
+array_run_length_short	134	ok	3	FAIL	lmx: the failure interpreter: an Array assignment of a length the receiver does not admit
+array_grown	0	ok	0	PASS	
+group_elements	0	ok	0	PASS	
+array_shape_parted	0	ok	0	PASS	
+group_run_length	134	ok	3	FAIL	lmx: the failure interpreter: an Array assignment of a length the receiver does not admit
+array_result	0	ok	0	PASS	
+unset_void_written	0	ok	0	PASS	
+unset_locals_63	0	ok	0	PASS	
+unset_locals_64	0	ok	0	PASS	
+unset_locals_65	0	ok	0	PASS	
+unset_locals_96	0	ok	0	PASS	
+test_override_rev	3	ok	3	PASS	
+valued_path_read	0	ok	0	PASS	
+endturn_deep	0	ok	0	PASS	
+endturn_past_catch	0	ok	0	PASS	
+endturn_not_reached	9	ok	9	PASS	
+array_other_type	0	ok	0	PASS	
+running_endless	0	ok	0	PASS	
+running_continue	0	ok	0	PASS	
+running_nested	0	ok	0	PASS	
+running_operation	0	ok	0	PASS	
+running_answer	0	ok	0	PASS	
+array_fill	0	ok	0	PASS	
+array_block_copy	0	ok	0	PASS	
+mail_admit_ends	0	ok	0	PASS	
+mail_admit_posts	0	ok	0	PASS	
+mail_admit_takes	0	ok	0	PASS	
+mail_admit_skips	0	ok	0	PASS	
+turn_lent	0	ok	0	PASS	turn lent: PASS the runner answered by letter, the turn came back, and the body ran after it
+translate_asked	0	ok	0	PASS	
+array_longlong_from_long	0	ok	0	PASS	
+group_pointer_takes_array	0	ok	0	PASS	
+choose_uint_or_ulong	0	ok	0	PASS	
+platforms_same	0	ok	0	PASS	
+omitted_under_shadow	0	ok	0	PASS	
+turn_lent_root	0	ok	0	PASS	turn lent root: PASS the second turn stands after the lend, with the mark and the answer in its inbox
+platforms_operation	0	ok	0	PASS	
+choose_operation	0	ok	0	PASS	
+dl_07_dyn_longer	0	ok	0	PASS	
+dl_08_dyn_shorter	0	ok	0	PASS	
+dl_09_dyn_empty	0	ok	0	PASS	
+dl_10_2d_open_six	0	ok	0	PASS	
+dl_13_2d_flat_six	0	ok	0	PASS	
+in_08_2d_flat_six	0	ok	0	PASS	
+in_15_open_2d_from_six	0	ok	0	PASS	
+dl_12_2d_same	0	ok	0	PASS	
+dl_17_dyn_assign_two	0	ok	0	PASS	
+dl_18_dyn_assign_five	0	ok	0	PASS	
+in_07_2d_same	0	ok	0	PASS	
+decimal_local	0	ok	0	PASS	
+decimal_input	0	ok	0	PASS	
+decimal_result	0	ok	0	PASS	
+decimal_add	0	ok	0	PASS	
+type_word_names	0	ok	0	PASS	
+array_list_self	0	ok	0	PASS	
+sljit_int	0	ok	102	FAIL	
+nested_whole	0	ok	0	PASS	
+door_text	0	ok	0	PASS	door_text: PASS
+platforms_asked	0	ok	0	PASS	
+const_table_call	0	ok	0	PASS	kernel const_table_call: PASS
+const_table_refused	15	ok	15	PASS	kernel const_table_refused: refused 15 by name
+const_table_sum	0	ok	0	PASS	kernel const_table_sum: PASS
+refused_rows_a	0	ok	0	PASS	
+refused_rows_b	0	ok	0	PASS	
+refused_rows_c	0	ok	0	PASS	
+refused_rows_d	0	ok	0	PASS	
+refused_rows_e	0	ok	0	PASS	
+refused_rows_f	0	ok	0	PASS	
+refused_rows_g	0	ok	0	PASS	
+native_row	0	ok	0	PASS	
+axes_63_declared	0	ok	0	PASS	
+zero_last_declared	0	ok	0	PASS	
+zero_first_declared	0	ok	0	PASS	
+at_limit_declared	134	ok	3	FAIL	lmx: the arena of this Thread cannot give a local place its memory
+zero_last_value	0	ok	0	PASS	
+zero_first_value	0	ok	0	PASS	
+b4_array_input_emitter	0	ok	0	PASS	audit value 1
+c4_unit_reader_refused	0	ok	0	PASS	audit value 2
+conversion_memory	0	ok	0	PASS	arena bytes used after start 64464
+orphan_carry	0	ok	0	PASS	orphan carry: before the adoption retired
+orphan_print_after_adopt	0	ok	0	PASS	orphan print after adoption: one line
+p6_address_dump	0	ok	0	PASS	
+immutable_frame_copy	83	ok	83	PASS	
+group_fill	0	ok	0	PASS	
+mail_own_word	0	ok	0	PASS	
+root_turns_three	3	ok	3	PASS	
+success_write	0	ok	0	PASS	
+success_local	5	ok	5	PASS	
+door_input	0	ok	0	PASS	door_input: PASS
+signature_inline	0	ok	0	PASS	
+exchange	0	ok	0	PASS	exchange: PASS

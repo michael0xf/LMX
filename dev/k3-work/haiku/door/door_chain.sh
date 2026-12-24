@@ -4,7 +4,7 @@
 # generation-3 tool of j161 (binary and text, without its C beside it); then the generation chain on that tree under the name haiku-door.
 # Its generation-3 tool: /tmp/k3-coder-fast-haiku-door/generations/b/3/lmx. Runs through the room: bash tools/lmx_dev/room_wsl.sh bash <this>.
 set -u
-TAR=/mnt/c/Users/mtkra/AppData/Local/Temp/claude/6d92abb4660ab27f/036f2e31-6780-4712-923b-0ed525b978e4/scratchpad/door.tar
+TAR=${HAIKU_SCRATCH:?set HAIKU_SCRATCH to the scratch folder, a WSL path}/door.tar
 TREE=/tmp/k3-haiku-door/tree
 TOOL1=/tmp/k3-haiku-door-tool1
 NAME=haiku-door

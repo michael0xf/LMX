@@ -41,4 +41,4 @@ B-new	interpreter_sizeof	interpreter_sizeof.lm2	InterpreterSizeof\run	0	new sinc
 # SUMMARY by block (rows, expected 0): {'A-interpreter': 26, 'A-native': 5, 'B-new': 7}
 # block A-native: 5; A-interpreter: 26; B-new: 7
 # requested names with NO row in tools/lmx_dev/acceptance_cases.tsv at 1df1a8fcc: os_native_rows, root_group_, refused_named_group, array_two_axes_index, interpreter_kept, interpreter_through, interpreter_owner, root_book_p_e099
-# program files missing from the 1df1a8fcc tree: 3 — A-interpreter interpreter_decimal (../programs/interpreter_decimal.lm2); A-interpreter interpreter_decimal_refused (../programs/interpreter_decimal_refused.lm2); A-interpreter interpreter_decimal_no_package (../programs/interpreter_decimal_no_package.lm2)
+# program files missing from the 1df1a8fcc tree: 0

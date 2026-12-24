@@ -34,3 +34,4 @@ root_call	root_call.lm2	SignatureRootCall\run	0	a call through a pointer to a me
 root_call_write	root_call_write.lm2	SignatureRootCall\run	refused:15	a write to a pointer of the root is not written yet
 book_e085	book_e085.lm2	E085\run	0	book e085
 book_e087	book_e087.lm2	E087\run	0	book e087
+root_kernel_name	root_kernel_name.lm2	RootKernelName\run	0	a root name that a kernel method uses for itself

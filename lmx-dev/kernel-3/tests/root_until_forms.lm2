@@ -1,0 +1,40 @@
+# `until: condition` takes the block before it: the body runs at least once, `break`, `continue`, a loop inside a loop
+RootUntil:
+    import: @layout
+    return: int
+    run:
+        once :int 0
+        first:
+            once += 1
+        until: once >= 1
+        if: once != 1
+            return: 1
+        n :int 0
+        count:
+            n += 1
+            if: n = 2
+                continue
+        until: n >= 4
+        if: n != 4
+            return: 2
+        stop :int 0
+        halt:
+            stop += 1
+            if: stop = 3
+                break
+        until: stop = 100
+        if: stop != 3
+            return: 3
+        outer :int 0
+        total :int 0
+        rows:
+            outer += 1
+            inner :int 0
+            cols:
+                inner += 1
+                total += 1
+            until: inner = 3
+        until: outer = 2
+        if: total != 6
+            return: 4
+        return: 0

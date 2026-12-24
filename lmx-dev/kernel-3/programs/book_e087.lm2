@@ -19,10 +19,10 @@ E087:
         differs :int 0
         byLabel :int chosen(text := "x", count := 3)
         if: byLabel != 3
-            Platform\text_code\line("e087 chosen by public labels, book 3" (cast: (int) (byLabel)))
+            Platform.text_code\line("e087 chosen by public labels, book 3" (cast: (int) (byLabel)))
             differs := 1
         direct :int First\select(s := "x", n := 3)
         if: direct != 3
-            Platform\text_code\line("e087 direct by its own names, book 3" (cast: (int) (direct)))
+            Platform.text_code\line("e087 direct by its own names, book 3" (cast: (int) (direct)))
             differs := 1
         return: differs

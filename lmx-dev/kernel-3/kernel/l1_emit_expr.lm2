@@ -1179,9 +1179,14 @@ immutable:
                                 if: base_count >= 2U && chars[0] = '`' && chars[n - 2U] = '`'
                                     base_start := 1U
                                     base_count := n - 3U
-                                index_prefix :@char L1Text\words\spelled_prefix\of(chars + base_start, base_count, 1, 1)
-                                word\add(index_prefix)
-                                bytes\add(chars + base_start base_count)
+                                # a base that stands in a cell of the arena (`lm_cells:`) is indexed through it: `p@ := v` of a pointer in a cell
+                                if: operations != 0 && operations\cells != 0 && L1EmitExpr\arena_list_chars_count_to_int\celled(arena operations\cells chars + base_start base_count) != 0
+                                    if: word\add("(*lm_rc_") != 0 || bytes\add(chars + base_start base_count) != 0 || word\add(")") != 0
+                                        return: 1
+                                else:
+                                    index_prefix :@char L1Text\words\spelled_prefix\of(chars + base_start, base_count, 1, 1)
+                                    word\add(index_prefix)
+                                    bytes\add(chars + base_start base_count)
                         word\add("[")
                         return: push\body(2 value 0)
                     # sizeof of a TYPE is written as its C spelling (section 7r); a value argument is written as any call

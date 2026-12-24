@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+# an exponent that is no int is not written yet: refused by name
+PowerExponentRefused:
+    return: int
+    run:
+        d :double 4.0
+        e :double d ** 0.5
+        return: 0

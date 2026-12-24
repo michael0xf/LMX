@@ -1,0 +1,9 @@
+# `until:` with no block before it at its level: refused, nothing is swallowed
+RootNone:
+    import: @layout
+    return: int
+    run:
+        n :int 0
+        n += 1
+        until: n >= 4
+        return: n

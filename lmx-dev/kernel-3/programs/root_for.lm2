@@ -6,6 +6,6 @@ Give:
     return: int
     of:
         return: x
-for: i :int 0; i < 6; i++
+for: (i :int 0) (i < 6) i++
     Box\a := Box\a + 1
 Give\of(Box\a)

@@ -18,6 +18,6 @@ E085:
         differs :int 0
         got :int sumPtr(a := 2, b := 3)
         if: got != 5
-            Platform\text_code\line("e085 sumPtr, book 5" (cast: (int) (got)))
+            Platform.text_code\line("e085 sumPtr, book 5" (cast: (int) (got)))
             differs := 1
         return: differs

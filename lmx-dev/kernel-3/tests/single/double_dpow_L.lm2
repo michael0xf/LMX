@@ -39,5 +39,5 @@ Cell:
         return: 112
     run:
         value :int Cell\calc()
-        Platform\text_code\line("matrix value" value)
+        Platform.text_code\line("matrix value" value)
         return: 0

@@ -21,6 +21,6 @@ E105:
         differs :int 0
         got :int light\(choose(type(pixel)))\white()
         if: got != 255
-            Platform\text_code\line("e105 int branch, 255" (cast: (int) (got)))
+            Platform.text_code\line("e105 int branch, 255" (cast: (int) (got)))
             differs := 1
         return: differs

@@ -1,0 +1,11 @@
+# a call before `until:` is no block of it: refused, not run as a loop
+RootCall:
+    import: @layout
+    return: int
+    bump:
+        return: 1
+    run:
+        n :int 0
+        bump()
+        until: n >= 4
+        return: n

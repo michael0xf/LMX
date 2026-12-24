@@ -1,0 +1,33 @@
+# `for: (init) (condition) step`: the step runs after `continue`, the body may run no time, `break`, a loop inside a loop
+RootFor:
+    import: @layout
+    return: int
+    run:
+        sum :int 0
+        for: (i :int 0) (i < 6) i++
+            if: i = 2
+                continue
+            if: i = 5
+                break
+            sum += i
+        if: sum != 8
+            return: 1
+        none :int 0
+        for: (k :int 9) (k < 9) k++
+            none += 1
+        if: none != 0
+            return: 2
+        total :int 0
+        for: (a :int 0) (a < 2) a++
+            for: (b :int 0) (b < 3) b++
+                total += 1
+        if: total != 6
+            return: 3
+        again :int 0
+        for: (i :int 0) (i < 2) i++
+            again += 1
+        for: (i :int 0) (i < 3) i++
+            again += 1
+        if: again != 5
+            return: 4
+        return: 0

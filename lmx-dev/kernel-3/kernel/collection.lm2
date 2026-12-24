@@ -137,6 +137,11 @@ immutable:
                         left :size_t (context\budget)@
                         item :@KernelLmx (cast: (@KernelLmx) head@)
                         while: item != 0
+                            # the kernel's rows, sealed as one segment of the chain: jumped
+                            arena_of :@KernelArena (cast: (@KernelArena) (context\arena)@)
+                            if: (cast: (@) item) = arena_of\rows_sealed
+                                item := (cast: (@KernelLmx) arena_of\rows_older)
+                                continue
                             # a sealed row is not the collector's: it is passed and nothing of it is kept or judged (older rows of the mutable chain may stand behind it)
                             if: state_address\sealed(state (cast: (@) item)) != 0
                                 passed :@KernelAssociationFields (cast: (@KernelAssociationFields) item\storage)
@@ -161,6 +166,11 @@ immutable:
                         left :size_t (context\budget)@
                         item :@KernelLmx (cast: (@KernelLmx) head@)
                         while: item != 0
+                            # the kernel's rows, sealed as one segment of the chain: jumped
+                            arena_of :@KernelArena (cast: (@KernelArena) (context\arena)@)
+                            if: (cast: (@) item) = arena_of\rows_sealed
+                                item := (cast: (@KernelLmx) arena_of\rows_older)
+                                continue
                             # a sealed row is not the collector's: it is passed and nothing of it is kept or judged (older rows of the mutable chain may stand behind it)
                             if: state_address\sealed(state (cast: (@) item)) != 0
                                 passed :@KernelAssociationFields (cast: (@KernelAssociationFields) item\storage)
@@ -185,6 +195,11 @@ immutable:
                         left :size_t (context\budget)@
                         item :@KernelLmx (cast: (@KernelLmx) head@)
                         while: item != 0
+                            # the kernel's rows, sealed as one segment of the chain: jumped
+                            arena_of :@KernelArena (cast: (@KernelArena) (context\arena)@)
+                            if: (cast: (@) item) = arena_of\rows_sealed
+                                item := (cast: (@KernelLmx) arena_of\rows_older)
+                                continue
                             # a sealed row is not the collector's: it is passed and nothing of it is kept or judged (older rows of the mutable chain may stand behind it)
                             if: state_address\sealed(state (cast: (@) item)) != 0
                                 passed :@KernelReserveFields (cast: (@KernelReserveFields) item\storage)
@@ -233,7 +248,19 @@ immutable:
                         item :@KernelLmx (cast: (@KernelLmx) head@)
                         tail :@KernelAssociationFields 0
                         head@ := 0
+                        context :@CollectionFields (cast: (@CollectionFields) state\storage)
+                        arena_of :@KernelArena (cast: (@KernelArena) (context\arena)@)
                         while: item != 0
+                            # the kernel's sealed rows: the chain is linked up to them and left as it is from there; what stands behind them was made before the run
+                            # was opened and is kept whole (the marking walk holds it)
+                            if: (cast: (@) item) = arena_of\rows_sealed
+                                if: tail = 0
+                                    head@ := item
+                                else:
+                                    (tail\next)@ := item
+                                tail := 0
+                                item := 0
+                                continue
                             fields :@KernelAssociationFields (cast: (@KernelAssociationFields) item\storage)
                             next :@KernelLmx (cast: (@KernelLmx) (fields\next)@)
                             if: state_address\live(state, (fields\key)@) != 0

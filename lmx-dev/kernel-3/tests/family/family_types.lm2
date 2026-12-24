@@ -1252,1491 +1252,1491 @@ TypesFamilyVL:
         failed :int 0
         value := TypesFamilyVL\c001()
         if: value != 10
-            Platform\text_code\line("differs type_char_add_V", value)
+            Platform.text_code\line("differs type_char_add_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c002()
         if: value != 10
-            Platform\text_code\line("differs type_char_add_L", value)
+            Platform.text_code\line("differs type_char_add_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c003()
         if: value != 10
-            Platform\text_code\line("differs type_char_add_F", value)
+            Platform.text_code\line("differs type_char_add_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c004()
         if: value != 2
-            Platform\text_code\line("differs type_char_sub_V", value)
+            Platform.text_code\line("differs type_char_sub_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c005()
         if: value != 2
-            Platform\text_code\line("differs type_char_sub_L", value)
+            Platform.text_code\line("differs type_char_sub_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c006()
         if: value != 2
-            Platform\text_code\line("differs type_char_sub_F", value)
+            Platform.text_code\line("differs type_char_sub_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c007()
         if: value != 24
-            Platform\text_code\line("differs type_char_mul_V", value)
+            Platform.text_code\line("differs type_char_mul_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c008()
         if: value != 24
-            Platform\text_code\line("differs type_char_mul_L", value)
+            Platform.text_code\line("differs type_char_mul_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c009()
         if: value != 24
-            Platform\text_code\line("differs type_char_mul_F", value)
+            Platform.text_code\line("differs type_char_mul_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c010()
         if: value != 1
-            Platform\text_code\line("differs type_char_div_V", value)
+            Platform.text_code\line("differs type_char_div_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c011()
         if: value != 1
-            Platform\text_code\line("differs type_char_div_L", value)
+            Platform.text_code\line("differs type_char_div_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c012()
         if: value != 1
-            Platform\text_code\line("differs type_char_div_F", value)
+            Platform.text_code\line("differs type_char_div_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c013()
         if: value != 2
-            Platform\text_code\line("differs type_char_mod_V", value)
+            Platform.text_code\line("differs type_char_mod_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c014()
         if: value != 2
-            Platform\text_code\line("differs type_char_mod_L", value)
+            Platform.text_code\line("differs type_char_mod_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c015()
         if: value != 2
-            Platform\text_code\line("differs type_char_mod_F", value)
+            Platform.text_code\line("differs type_char_mod_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c016()
         if: value != 0
-            Platform\text_code\line("differs type_char_lt_V", value)
+            Platform.text_code\line("differs type_char_lt_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c017()
         if: value != 0
-            Platform\text_code\line("differs type_char_lt_L", value)
+            Platform.text_code\line("differs type_char_lt_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c018()
         if: value != 0
-            Platform\text_code\line("differs type_char_lt_F", value)
+            Platform.text_code\line("differs type_char_lt_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c019()
         if: value != 0
-            Platform\text_code\line("differs type_char_eq_V", value)
+            Platform.text_code\line("differs type_char_eq_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c020()
         if: value != 0
-            Platform\text_code\line("differs type_char_eq_L", value)
+            Platform.text_code\line("differs type_char_eq_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c021()
         if: value != 0
-            Platform\text_code\line("differs type_char_eq_F", value)
+            Platform.text_code\line("differs type_char_eq_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c022()
         if: value != 4
-            Platform\text_code\line("differs type_char_and_V", value)
+            Platform.text_code\line("differs type_char_and_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c023()
         if: value != 4
-            Platform\text_code\line("differs type_char_and_L", value)
+            Platform.text_code\line("differs type_char_and_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c024()
         if: value != 4
-            Platform\text_code\line("differs type_char_and_F", value)
+            Platform.text_code\line("differs type_char_and_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c025()
         if: value != 96
-            Platform\text_code\line("differs type_char_shl_V", value)
+            Platform.text_code\line("differs type_char_shl_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c026()
         if: value != 96
-            Platform\text_code\line("differs type_char_shl_L", value)
+            Platform.text_code\line("differs type_char_shl_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c027()
         if: value != 96
-            Platform\text_code\line("differs type_char_shl_F", value)
+            Platform.text_code\line("differs type_char_shl_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c028()
         if: value != 6
-            Platform\text_code\line("differs type_char_cond_V", value)
+            Platform.text_code\line("differs type_char_cond_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c029()
         if: value != 6
-            Platform\text_code\line("differs type_char_cond_L", value)
+            Platform.text_code\line("differs type_char_cond_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c030()
         if: value != 6
-            Platform\text_code\line("differs type_char_cond_F", value)
+            Platform.text_code\line("differs type_char_cond_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c031()
         if: value != 10
-            Platform\text_code\line("differs type_uchar_add_V", value)
+            Platform.text_code\line("differs type_uchar_add_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c032()
         if: value != 10
-            Platform\text_code\line("differs type_uchar_add_L", value)
+            Platform.text_code\line("differs type_uchar_add_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c033()
         if: value != 10
-            Platform\text_code\line("differs type_uchar_add_F", value)
+            Platform.text_code\line("differs type_uchar_add_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c034()
         if: value != 2
-            Platform\text_code\line("differs type_uchar_sub_V", value)
+            Platform.text_code\line("differs type_uchar_sub_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c035()
         if: value != 2
-            Platform\text_code\line("differs type_uchar_sub_L", value)
+            Platform.text_code\line("differs type_uchar_sub_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c036()
         if: value != 2
-            Platform\text_code\line("differs type_uchar_sub_F", value)
+            Platform.text_code\line("differs type_uchar_sub_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c037()
         if: value != 24
-            Platform\text_code\line("differs type_uchar_mul_V", value)
+            Platform.text_code\line("differs type_uchar_mul_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c038()
         if: value != 24
-            Platform\text_code\line("differs type_uchar_mul_L", value)
+            Platform.text_code\line("differs type_uchar_mul_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c039()
         if: value != 24
-            Platform\text_code\line("differs type_uchar_mul_F", value)
+            Platform.text_code\line("differs type_uchar_mul_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c040()
         if: value != 1
-            Platform\text_code\line("differs type_uchar_div_V", value)
+            Platform.text_code\line("differs type_uchar_div_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c041()
         if: value != 1
-            Platform\text_code\line("differs type_uchar_div_L", value)
+            Platform.text_code\line("differs type_uchar_div_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c042()
         if: value != 1
-            Platform\text_code\line("differs type_uchar_div_F", value)
+            Platform.text_code\line("differs type_uchar_div_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c043()
         if: value != 2
-            Platform\text_code\line("differs type_uchar_mod_V", value)
+            Platform.text_code\line("differs type_uchar_mod_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c044()
         if: value != 2
-            Platform\text_code\line("differs type_uchar_mod_L", value)
+            Platform.text_code\line("differs type_uchar_mod_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c045()
         if: value != 2
-            Platform\text_code\line("differs type_uchar_mod_F", value)
+            Platform.text_code\line("differs type_uchar_mod_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c046()
         if: value != 0
-            Platform\text_code\line("differs type_uchar_lt_V", value)
+            Platform.text_code\line("differs type_uchar_lt_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c047()
         if: value != 0
-            Platform\text_code\line("differs type_uchar_lt_L", value)
+            Platform.text_code\line("differs type_uchar_lt_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c048()
         if: value != 0
-            Platform\text_code\line("differs type_uchar_lt_F", value)
+            Platform.text_code\line("differs type_uchar_lt_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c049()
         if: value != 0
-            Platform\text_code\line("differs type_uchar_eq_V", value)
+            Platform.text_code\line("differs type_uchar_eq_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c050()
         if: value != 0
-            Platform\text_code\line("differs type_uchar_eq_L", value)
+            Platform.text_code\line("differs type_uchar_eq_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c051()
         if: value != 0
-            Platform\text_code\line("differs type_uchar_eq_F", value)
+            Platform.text_code\line("differs type_uchar_eq_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c052()
         if: value != 4
-            Platform\text_code\line("differs type_uchar_and_V", value)
+            Platform.text_code\line("differs type_uchar_and_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c053()
         if: value != 4
-            Platform\text_code\line("differs type_uchar_and_L", value)
+            Platform.text_code\line("differs type_uchar_and_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c054()
         if: value != 4
-            Platform\text_code\line("differs type_uchar_and_F", value)
+            Platform.text_code\line("differs type_uchar_and_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c055()
         if: value != 96
-            Platform\text_code\line("differs type_uchar_shl_V", value)
+            Platform.text_code\line("differs type_uchar_shl_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c056()
         if: value != 96
-            Platform\text_code\line("differs type_uchar_shl_L", value)
+            Platform.text_code\line("differs type_uchar_shl_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c057()
         if: value != 96
-            Platform\text_code\line("differs type_uchar_shl_F", value)
+            Platform.text_code\line("differs type_uchar_shl_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c058()
         if: value != 6
-            Platform\text_code\line("differs type_uchar_cond_V", value)
+            Platform.text_code\line("differs type_uchar_cond_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c059()
         if: value != 6
-            Platform\text_code\line("differs type_uchar_cond_L", value)
+            Platform.text_code\line("differs type_uchar_cond_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c060()
         if: value != 6
-            Platform\text_code\line("differs type_uchar_cond_F", value)
+            Platform.text_code\line("differs type_uchar_cond_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c061()
         if: value != 10
-            Platform\text_code\line("differs type_short_add_V", value)
+            Platform.text_code\line("differs type_short_add_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c062()
         if: value != 10
-            Platform\text_code\line("differs type_short_add_L", value)
+            Platform.text_code\line("differs type_short_add_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c063()
         if: value != 10
-            Platform\text_code\line("differs type_short_add_F", value)
+            Platform.text_code\line("differs type_short_add_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c064()
         if: value != 2
-            Platform\text_code\line("differs type_short_sub_V", value)
+            Platform.text_code\line("differs type_short_sub_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c065()
         if: value != 2
-            Platform\text_code\line("differs type_short_sub_L", value)
+            Platform.text_code\line("differs type_short_sub_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c066()
         if: value != 2
-            Platform\text_code\line("differs type_short_sub_F", value)
+            Platform.text_code\line("differs type_short_sub_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c067()
         if: value != 24
-            Platform\text_code\line("differs type_short_mul_V", value)
+            Platform.text_code\line("differs type_short_mul_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c068()
         if: value != 24
-            Platform\text_code\line("differs type_short_mul_L", value)
+            Platform.text_code\line("differs type_short_mul_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c069()
         if: value != 24
-            Platform\text_code\line("differs type_short_mul_F", value)
+            Platform.text_code\line("differs type_short_mul_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c070()
         if: value != 1
-            Platform\text_code\line("differs type_short_div_V", value)
+            Platform.text_code\line("differs type_short_div_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c071()
         if: value != 1
-            Platform\text_code\line("differs type_short_div_L", value)
+            Platform.text_code\line("differs type_short_div_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c072()
         if: value != 1
-            Platform\text_code\line("differs type_short_div_F", value)
+            Platform.text_code\line("differs type_short_div_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c073()
         if: value != 2
-            Platform\text_code\line("differs type_short_mod_V", value)
+            Platform.text_code\line("differs type_short_mod_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c074()
         if: value != 2
-            Platform\text_code\line("differs type_short_mod_L", value)
+            Platform.text_code\line("differs type_short_mod_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c075()
         if: value != 2
-            Platform\text_code\line("differs type_short_mod_F", value)
+            Platform.text_code\line("differs type_short_mod_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c076()
         if: value != 0
-            Platform\text_code\line("differs type_short_lt_V", value)
+            Platform.text_code\line("differs type_short_lt_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c077()
         if: value != 0
-            Platform\text_code\line("differs type_short_lt_L", value)
+            Platform.text_code\line("differs type_short_lt_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c078()
         if: value != 0
-            Platform\text_code\line("differs type_short_lt_F", value)
+            Platform.text_code\line("differs type_short_lt_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c079()
         if: value != 0
-            Platform\text_code\line("differs type_short_eq_V", value)
+            Platform.text_code\line("differs type_short_eq_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c080()
         if: value != 0
-            Platform\text_code\line("differs type_short_eq_L", value)
+            Platform.text_code\line("differs type_short_eq_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c081()
         if: value != 0
-            Platform\text_code\line("differs type_short_eq_F", value)
+            Platform.text_code\line("differs type_short_eq_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c082()
         if: value != 4
-            Platform\text_code\line("differs type_short_and_V", value)
+            Platform.text_code\line("differs type_short_and_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c083()
         if: value != 4
-            Platform\text_code\line("differs type_short_and_L", value)
+            Platform.text_code\line("differs type_short_and_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c084()
         if: value != 4
-            Platform\text_code\line("differs type_short_and_F", value)
+            Platform.text_code\line("differs type_short_and_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c085()
         if: value != 96
-            Platform\text_code\line("differs type_short_shl_V", value)
+            Platform.text_code\line("differs type_short_shl_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c086()
         if: value != 96
-            Platform\text_code\line("differs type_short_shl_L", value)
+            Platform.text_code\line("differs type_short_shl_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c087()
         if: value != 96
-            Platform\text_code\line("differs type_short_shl_F", value)
+            Platform.text_code\line("differs type_short_shl_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c088()
         if: value != 6
-            Platform\text_code\line("differs type_short_cond_V", value)
+            Platform.text_code\line("differs type_short_cond_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c089()
         if: value != 6
-            Platform\text_code\line("differs type_short_cond_L", value)
+            Platform.text_code\line("differs type_short_cond_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c090()
         if: value != 6
-            Platform\text_code\line("differs type_short_cond_F", value)
+            Platform.text_code\line("differs type_short_cond_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c091()
         if: value != 10
-            Platform\text_code\line("differs type_uint_add_V", value)
+            Platform.text_code\line("differs type_uint_add_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c092()
         if: value != 10
-            Platform\text_code\line("differs type_uint_add_L", value)
+            Platform.text_code\line("differs type_uint_add_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c093()
         if: value != 10
-            Platform\text_code\line("differs type_uint_add_F", value)
+            Platform.text_code\line("differs type_uint_add_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c094()
         if: value != 2
-            Platform\text_code\line("differs type_uint_sub_V", value)
+            Platform.text_code\line("differs type_uint_sub_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c095()
         if: value != 2
-            Platform\text_code\line("differs type_uint_sub_L", value)
+            Platform.text_code\line("differs type_uint_sub_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c096()
         if: value != 2
-            Platform\text_code\line("differs type_uint_sub_F", value)
+            Platform.text_code\line("differs type_uint_sub_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c097()
         if: value != 24
-            Platform\text_code\line("differs type_uint_mul_V", value)
+            Platform.text_code\line("differs type_uint_mul_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c098()
         if: value != 24
-            Platform\text_code\line("differs type_uint_mul_L", value)
+            Platform.text_code\line("differs type_uint_mul_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c099()
         if: value != 24
-            Platform\text_code\line("differs type_uint_mul_F", value)
+            Platform.text_code\line("differs type_uint_mul_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c100()
         if: value != 1
-            Platform\text_code\line("differs type_uint_div_V", value)
+            Platform.text_code\line("differs type_uint_div_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c101()
         if: value != 1
-            Platform\text_code\line("differs type_uint_div_L", value)
+            Platform.text_code\line("differs type_uint_div_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c102()
         if: value != 1
-            Platform\text_code\line("differs type_uint_div_F", value)
+            Platform.text_code\line("differs type_uint_div_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c103()
         if: value != 2
-            Platform\text_code\line("differs type_uint_mod_V", value)
+            Platform.text_code\line("differs type_uint_mod_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c104()
         if: value != 2
-            Platform\text_code\line("differs type_uint_mod_L", value)
+            Platform.text_code\line("differs type_uint_mod_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c105()
         if: value != 2
-            Platform\text_code\line("differs type_uint_mod_F", value)
+            Platform.text_code\line("differs type_uint_mod_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c106()
         if: value != 0
-            Platform\text_code\line("differs type_uint_lt_V", value)
+            Platform.text_code\line("differs type_uint_lt_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c107()
         if: value != 0
-            Platform\text_code\line("differs type_uint_lt_L", value)
+            Platform.text_code\line("differs type_uint_lt_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c108()
         if: value != 0
-            Platform\text_code\line("differs type_uint_lt_F", value)
+            Platform.text_code\line("differs type_uint_lt_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c109()
         if: value != 0
-            Platform\text_code\line("differs type_uint_eq_V", value)
+            Platform.text_code\line("differs type_uint_eq_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c110()
         if: value != 0
-            Platform\text_code\line("differs type_uint_eq_L", value)
+            Platform.text_code\line("differs type_uint_eq_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c111()
         if: value != 0
-            Platform\text_code\line("differs type_uint_eq_F", value)
+            Platform.text_code\line("differs type_uint_eq_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c112()
         if: value != 4
-            Platform\text_code\line("differs type_uint_and_V", value)
+            Platform.text_code\line("differs type_uint_and_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c113()
         if: value != 4
-            Platform\text_code\line("differs type_uint_and_L", value)
+            Platform.text_code\line("differs type_uint_and_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c114()
         if: value != 4
-            Platform\text_code\line("differs type_uint_and_F", value)
+            Platform.text_code\line("differs type_uint_and_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c115()
         if: value != 96
-            Platform\text_code\line("differs type_uint_shl_V", value)
+            Platform.text_code\line("differs type_uint_shl_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c116()
         if: value != 96
-            Platform\text_code\line("differs type_uint_shl_L", value)
+            Platform.text_code\line("differs type_uint_shl_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c117()
         if: value != 96
-            Platform\text_code\line("differs type_uint_shl_F", value)
+            Platform.text_code\line("differs type_uint_shl_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c118()
         if: value != 6
-            Platform\text_code\line("differs type_uint_cond_V", value)
+            Platform.text_code\line("differs type_uint_cond_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c119()
         if: value != 6
-            Platform\text_code\line("differs type_uint_cond_L", value)
+            Platform.text_code\line("differs type_uint_cond_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c120()
         if: value != 6
-            Platform\text_code\line("differs type_uint_cond_F", value)
+            Platform.text_code\line("differs type_uint_cond_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c121()
         if: value != 10
-            Platform\text_code\line("differs type_long_add_V", value)
+            Platform.text_code\line("differs type_long_add_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c122()
         if: value != 10
-            Platform\text_code\line("differs type_long_add_L", value)
+            Platform.text_code\line("differs type_long_add_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c123()
         if: value != 10
-            Platform\text_code\line("differs type_long_add_F", value)
+            Platform.text_code\line("differs type_long_add_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c124()
         if: value != 2
-            Platform\text_code\line("differs type_long_sub_V", value)
+            Platform.text_code\line("differs type_long_sub_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c125()
         if: value != 2
-            Platform\text_code\line("differs type_long_sub_L", value)
+            Platform.text_code\line("differs type_long_sub_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c126()
         if: value != 2
-            Platform\text_code\line("differs type_long_sub_F", value)
+            Platform.text_code\line("differs type_long_sub_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c127()
         if: value != 24
-            Platform\text_code\line("differs type_long_mul_V", value)
+            Platform.text_code\line("differs type_long_mul_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c128()
         if: value != 24
-            Platform\text_code\line("differs type_long_mul_L", value)
+            Platform.text_code\line("differs type_long_mul_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c129()
         if: value != 24
-            Platform\text_code\line("differs type_long_mul_F", value)
+            Platform.text_code\line("differs type_long_mul_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c130()
         if: value != 1
-            Platform\text_code\line("differs type_long_div_V", value)
+            Platform.text_code\line("differs type_long_div_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c131()
         if: value != 1
-            Platform\text_code\line("differs type_long_div_L", value)
+            Platform.text_code\line("differs type_long_div_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c132()
         if: value != 1
-            Platform\text_code\line("differs type_long_div_F", value)
+            Platform.text_code\line("differs type_long_div_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c133()
         if: value != 2
-            Platform\text_code\line("differs type_long_mod_V", value)
+            Platform.text_code\line("differs type_long_mod_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c134()
         if: value != 2
-            Platform\text_code\line("differs type_long_mod_L", value)
+            Platform.text_code\line("differs type_long_mod_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c135()
         if: value != 2
-            Platform\text_code\line("differs type_long_mod_F", value)
+            Platform.text_code\line("differs type_long_mod_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c136()
         if: value != 0
-            Platform\text_code\line("differs type_long_lt_V", value)
+            Platform.text_code\line("differs type_long_lt_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c137()
         if: value != 0
-            Platform\text_code\line("differs type_long_lt_L", value)
+            Platform.text_code\line("differs type_long_lt_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c138()
         if: value != 0
-            Platform\text_code\line("differs type_long_lt_F", value)
+            Platform.text_code\line("differs type_long_lt_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c139()
         if: value != 0
-            Platform\text_code\line("differs type_long_eq_V", value)
+            Platform.text_code\line("differs type_long_eq_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c140()
         if: value != 0
-            Platform\text_code\line("differs type_long_eq_L", value)
+            Platform.text_code\line("differs type_long_eq_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c141()
         if: value != 0
-            Platform\text_code\line("differs type_long_eq_F", value)
+            Platform.text_code\line("differs type_long_eq_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c142()
         if: value != 4
-            Platform\text_code\line("differs type_long_and_V", value)
+            Platform.text_code\line("differs type_long_and_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c143()
         if: value != 4
-            Platform\text_code\line("differs type_long_and_L", value)
+            Platform.text_code\line("differs type_long_and_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c144()
         if: value != 4
-            Platform\text_code\line("differs type_long_and_F", value)
+            Platform.text_code\line("differs type_long_and_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c145()
         if: value != 96
-            Platform\text_code\line("differs type_long_shl_V", value)
+            Platform.text_code\line("differs type_long_shl_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c146()
         if: value != 96
-            Platform\text_code\line("differs type_long_shl_L", value)
+            Platform.text_code\line("differs type_long_shl_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c147()
         if: value != 96
-            Platform\text_code\line("differs type_long_shl_F", value)
+            Platform.text_code\line("differs type_long_shl_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c148()
         if: value != 6
-            Platform\text_code\line("differs type_long_cond_V", value)
+            Platform.text_code\line("differs type_long_cond_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c149()
         if: value != 6
-            Platform\text_code\line("differs type_long_cond_L", value)
+            Platform.text_code\line("differs type_long_cond_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c150()
         if: value != 6
-            Platform\text_code\line("differs type_long_cond_F", value)
+            Platform.text_code\line("differs type_long_cond_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c151()
         if: value != 10
-            Platform\text_code\line("differs type_longlong_add_V", value)
+            Platform.text_code\line("differs type_longlong_add_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c152()
         if: value != 10
-            Platform\text_code\line("differs type_longlong_add_L", value)
+            Platform.text_code\line("differs type_longlong_add_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c153()
         if: value != 10
-            Platform\text_code\line("differs type_longlong_add_F", value)
+            Platform.text_code\line("differs type_longlong_add_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c154()
         if: value != 2
-            Platform\text_code\line("differs type_longlong_sub_V", value)
+            Platform.text_code\line("differs type_longlong_sub_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c155()
         if: value != 2
-            Platform\text_code\line("differs type_longlong_sub_L", value)
+            Platform.text_code\line("differs type_longlong_sub_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c156()
         if: value != 2
-            Platform\text_code\line("differs type_longlong_sub_F", value)
+            Platform.text_code\line("differs type_longlong_sub_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c157()
         if: value != 24
-            Platform\text_code\line("differs type_longlong_mul_V", value)
+            Platform.text_code\line("differs type_longlong_mul_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c158()
         if: value != 24
-            Platform\text_code\line("differs type_longlong_mul_L", value)
+            Platform.text_code\line("differs type_longlong_mul_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c159()
         if: value != 24
-            Platform\text_code\line("differs type_longlong_mul_F", value)
+            Platform.text_code\line("differs type_longlong_mul_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c160()
         if: value != 1
-            Platform\text_code\line("differs type_longlong_div_V", value)
+            Platform.text_code\line("differs type_longlong_div_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c161()
         if: value != 1
-            Platform\text_code\line("differs type_longlong_div_L", value)
+            Platform.text_code\line("differs type_longlong_div_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c162()
         if: value != 1
-            Platform\text_code\line("differs type_longlong_div_F", value)
+            Platform.text_code\line("differs type_longlong_div_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c163()
         if: value != 2
-            Platform\text_code\line("differs type_longlong_mod_V", value)
+            Platform.text_code\line("differs type_longlong_mod_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c164()
         if: value != 2
-            Platform\text_code\line("differs type_longlong_mod_L", value)
+            Platform.text_code\line("differs type_longlong_mod_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c165()
         if: value != 2
-            Platform\text_code\line("differs type_longlong_mod_F", value)
+            Platform.text_code\line("differs type_longlong_mod_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c166()
         if: value != 0
-            Platform\text_code\line("differs type_longlong_lt_V", value)
+            Platform.text_code\line("differs type_longlong_lt_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c167()
         if: value != 0
-            Platform\text_code\line("differs type_longlong_lt_L", value)
+            Platform.text_code\line("differs type_longlong_lt_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c168()
         if: value != 0
-            Platform\text_code\line("differs type_longlong_lt_F", value)
+            Platform.text_code\line("differs type_longlong_lt_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c169()
         if: value != 0
-            Platform\text_code\line("differs type_longlong_eq_V", value)
+            Platform.text_code\line("differs type_longlong_eq_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c170()
         if: value != 0
-            Platform\text_code\line("differs type_longlong_eq_L", value)
+            Platform.text_code\line("differs type_longlong_eq_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c171()
         if: value != 0
-            Platform\text_code\line("differs type_longlong_eq_F", value)
+            Platform.text_code\line("differs type_longlong_eq_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c172()
         if: value != 4
-            Platform\text_code\line("differs type_longlong_and_V", value)
+            Platform.text_code\line("differs type_longlong_and_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c173()
         if: value != 4
-            Platform\text_code\line("differs type_longlong_and_L", value)
+            Platform.text_code\line("differs type_longlong_and_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c174()
         if: value != 4
-            Platform\text_code\line("differs type_longlong_and_F", value)
+            Platform.text_code\line("differs type_longlong_and_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c175()
         if: value != 96
-            Platform\text_code\line("differs type_longlong_shl_V", value)
+            Platform.text_code\line("differs type_longlong_shl_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c176()
         if: value != 96
-            Platform\text_code\line("differs type_longlong_shl_L", value)
+            Platform.text_code\line("differs type_longlong_shl_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c177()
         if: value != 96
-            Platform\text_code\line("differs type_longlong_shl_F", value)
+            Platform.text_code\line("differs type_longlong_shl_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c178()
         if: value != 6
-            Platform\text_code\line("differs type_longlong_cond_V", value)
+            Platform.text_code\line("differs type_longlong_cond_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c179()
         if: value != 6
-            Platform\text_code\line("differs type_longlong_cond_L", value)
+            Platform.text_code\line("differs type_longlong_cond_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c180()
         if: value != 6
-            Platform\text_code\line("differs type_longlong_cond_F", value)
+            Platform.text_code\line("differs type_longlong_cond_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c181()
         if: value != 10
-            Platform\text_code\line("differs type_ulonglong_add_V", value)
+            Platform.text_code\line("differs type_ulonglong_add_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c182()
         if: value != 10
-            Platform\text_code\line("differs type_ulonglong_add_L", value)
+            Platform.text_code\line("differs type_ulonglong_add_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c183()
         if: value != 10
-            Platform\text_code\line("differs type_ulonglong_add_F", value)
+            Platform.text_code\line("differs type_ulonglong_add_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c184()
         if: value != 2
-            Platform\text_code\line("differs type_ulonglong_sub_V", value)
+            Platform.text_code\line("differs type_ulonglong_sub_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c185()
         if: value != 2
-            Platform\text_code\line("differs type_ulonglong_sub_L", value)
+            Platform.text_code\line("differs type_ulonglong_sub_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c186()
         if: value != 2
-            Platform\text_code\line("differs type_ulonglong_sub_F", value)
+            Platform.text_code\line("differs type_ulonglong_sub_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c187()
         if: value != 24
-            Platform\text_code\line("differs type_ulonglong_mul_V", value)
+            Platform.text_code\line("differs type_ulonglong_mul_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c188()
         if: value != 24
-            Platform\text_code\line("differs type_ulonglong_mul_L", value)
+            Platform.text_code\line("differs type_ulonglong_mul_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c189()
         if: value != 24
-            Platform\text_code\line("differs type_ulonglong_mul_F", value)
+            Platform.text_code\line("differs type_ulonglong_mul_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c190()
         if: value != 1
-            Platform\text_code\line("differs type_ulonglong_div_V", value)
+            Platform.text_code\line("differs type_ulonglong_div_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c191()
         if: value != 1
-            Platform\text_code\line("differs type_ulonglong_div_L", value)
+            Platform.text_code\line("differs type_ulonglong_div_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c192()
         if: value != 1
-            Platform\text_code\line("differs type_ulonglong_div_F", value)
+            Platform.text_code\line("differs type_ulonglong_div_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c193()
         if: value != 2
-            Platform\text_code\line("differs type_ulonglong_mod_V", value)
+            Platform.text_code\line("differs type_ulonglong_mod_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c194()
         if: value != 2
-            Platform\text_code\line("differs type_ulonglong_mod_L", value)
+            Platform.text_code\line("differs type_ulonglong_mod_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c195()
         if: value != 2
-            Platform\text_code\line("differs type_ulonglong_mod_F", value)
+            Platform.text_code\line("differs type_ulonglong_mod_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c196()
         if: value != 0
-            Platform\text_code\line("differs type_ulonglong_lt_V", value)
+            Platform.text_code\line("differs type_ulonglong_lt_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c197()
         if: value != 0
-            Platform\text_code\line("differs type_ulonglong_lt_L", value)
+            Platform.text_code\line("differs type_ulonglong_lt_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c198()
         if: value != 0
-            Platform\text_code\line("differs type_ulonglong_lt_F", value)
+            Platform.text_code\line("differs type_ulonglong_lt_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c199()
         if: value != 0
-            Platform\text_code\line("differs type_ulonglong_eq_V", value)
+            Platform.text_code\line("differs type_ulonglong_eq_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c200()
         if: value != 0
-            Platform\text_code\line("differs type_ulonglong_eq_L", value)
+            Platform.text_code\line("differs type_ulonglong_eq_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c201()
         if: value != 0
-            Platform\text_code\line("differs type_ulonglong_eq_F", value)
+            Platform.text_code\line("differs type_ulonglong_eq_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c202()
         if: value != 4
-            Platform\text_code\line("differs type_ulonglong_and_V", value)
+            Platform.text_code\line("differs type_ulonglong_and_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c203()
         if: value != 4
-            Platform\text_code\line("differs type_ulonglong_and_L", value)
+            Platform.text_code\line("differs type_ulonglong_and_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c204()
         if: value != 4
-            Platform\text_code\line("differs type_ulonglong_and_F", value)
+            Platform.text_code\line("differs type_ulonglong_and_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c205()
         if: value != 96
-            Platform\text_code\line("differs type_ulonglong_shl_V", value)
+            Platform.text_code\line("differs type_ulonglong_shl_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c206()
         if: value != 96
-            Platform\text_code\line("differs type_ulonglong_shl_L", value)
+            Platform.text_code\line("differs type_ulonglong_shl_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c207()
         if: value != 96
-            Platform\text_code\line("differs type_ulonglong_shl_F", value)
+            Platform.text_code\line("differs type_ulonglong_shl_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c208()
         if: value != 6
-            Platform\text_code\line("differs type_ulonglong_cond_V", value)
+            Platform.text_code\line("differs type_ulonglong_cond_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c209()
         if: value != 6
-            Platform\text_code\line("differs type_ulonglong_cond_L", value)
+            Platform.text_code\line("differs type_ulonglong_cond_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c210()
         if: value != 6
-            Platform\text_code\line("differs type_ulonglong_cond_F", value)
+            Platform.text_code\line("differs type_ulonglong_cond_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c211()
         if: value != 10
-            Platform\text_code\line("differs type_float_add_V", value)
+            Platform.text_code\line("differs type_float_add_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c212()
         if: value != 10
-            Platform\text_code\line("differs type_float_add_L", value)
+            Platform.text_code\line("differs type_float_add_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c213()
         if: value != 10
-            Platform\text_code\line("differs type_float_add_F", value)
+            Platform.text_code\line("differs type_float_add_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c214()
         if: value != 2
-            Platform\text_code\line("differs type_float_sub_V", value)
+            Platform.text_code\line("differs type_float_sub_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c215()
         if: value != 2
-            Platform\text_code\line("differs type_float_sub_L", value)
+            Platform.text_code\line("differs type_float_sub_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c216()
         if: value != 2
-            Platform\text_code\line("differs type_float_sub_F", value)
+            Platform.text_code\line("differs type_float_sub_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c217()
         if: value != 24
-            Platform\text_code\line("differs type_float_mul_V", value)
+            Platform.text_code\line("differs type_float_mul_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c218()
         if: value != 24
-            Platform\text_code\line("differs type_float_mul_L", value)
+            Platform.text_code\line("differs type_float_mul_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c219()
         if: value != 24
-            Platform\text_code\line("differs type_float_mul_F", value)
+            Platform.text_code\line("differs type_float_mul_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c220()
         if: value != 1
-            Platform\text_code\line("differs type_float_div_V", value)
+            Platform.text_code\line("differs type_float_div_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c221()
         if: value != 1
-            Platform\text_code\line("differs type_float_div_L", value)
+            Platform.text_code\line("differs type_float_div_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c222()
         if: value != 1
-            Platform\text_code\line("differs type_float_div_F", value)
+            Platform.text_code\line("differs type_float_div_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c223()
         if: value != 0
-            Platform\text_code\line("differs type_float_lt_V", value)
+            Platform.text_code\line("differs type_float_lt_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c224()
         if: value != 0
-            Platform\text_code\line("differs type_float_lt_L", value)
+            Platform.text_code\line("differs type_float_lt_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c225()
         if: value != 0
-            Platform\text_code\line("differs type_float_lt_F", value)
+            Platform.text_code\line("differs type_float_lt_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c226()
         if: value != 0
-            Platform\text_code\line("differs type_float_eq_V", value)
+            Platform.text_code\line("differs type_float_eq_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c227()
         if: value != 0
-            Platform\text_code\line("differs type_float_eq_L", value)
+            Platform.text_code\line("differs type_float_eq_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c228()
         if: value != 0
-            Platform\text_code\line("differs type_float_eq_F", value)
+            Platform.text_code\line("differs type_float_eq_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c229()
         if: value != 6
-            Platform\text_code\line("differs type_float_cond_V", value)
+            Platform.text_code\line("differs type_float_cond_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c230()
         if: value != 6
-            Platform\text_code\line("differs type_float_cond_L", value)
+            Platform.text_code\line("differs type_float_cond_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c231()
         if: value != 6
-            Platform\text_code\line("differs type_float_cond_F", value)
+            Platform.text_code\line("differs type_float_cond_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c232()
         if: value != 10
-            Platform\text_code\line("differs pair_int_uint_add_V", value)
+            Platform.text_code\line("differs pair_int_uint_add_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c233()
         if: value != 10
-            Platform\text_code\line("differs pair_int_uint_add_L", value)
+            Platform.text_code\line("differs pair_int_uint_add_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c234()
         if: value != 10
-            Platform\text_code\line("differs pair_int_uint_add_F", value)
+            Platform.text_code\line("differs pair_int_uint_add_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c235()
         if: value != 2
-            Platform\text_code\line("differs pair_int_uint_sub_V", value)
+            Platform.text_code\line("differs pair_int_uint_sub_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c236()
         if: value != 2
-            Platform\text_code\line("differs pair_int_uint_sub_L", value)
+            Platform.text_code\line("differs pair_int_uint_sub_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c237()
         if: value != 2
-            Platform\text_code\line("differs pair_int_uint_sub_F", value)
+            Platform.text_code\line("differs pair_int_uint_sub_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c238()
         if: value != 24
-            Platform\text_code\line("differs pair_int_uint_mul_V", value)
+            Platform.text_code\line("differs pair_int_uint_mul_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c239()
         if: value != 24
-            Platform\text_code\line("differs pair_int_uint_mul_L", value)
+            Platform.text_code\line("differs pair_int_uint_mul_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c240()
         if: value != 24
-            Platform\text_code\line("differs pair_int_uint_mul_F", value)
+            Platform.text_code\line("differs pair_int_uint_mul_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c241()
         if: value != 1
-            Platform\text_code\line("differs pair_int_uint_div_V", value)
+            Platform.text_code\line("differs pair_int_uint_div_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c242()
         if: value != 1
-            Platform\text_code\line("differs pair_int_uint_div_L", value)
+            Platform.text_code\line("differs pair_int_uint_div_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c243()
         if: value != 1
-            Platform\text_code\line("differs pair_int_uint_div_F", value)
+            Platform.text_code\line("differs pair_int_uint_div_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c244()
         if: value != 2
-            Platform\text_code\line("differs pair_int_uint_mod_V", value)
+            Platform.text_code\line("differs pair_int_uint_mod_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c245()
         if: value != 2
-            Platform\text_code\line("differs pair_int_uint_mod_L", value)
+            Platform.text_code\line("differs pair_int_uint_mod_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c246()
         if: value != 2
-            Platform\text_code\line("differs pair_int_uint_mod_F", value)
+            Platform.text_code\line("differs pair_int_uint_mod_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c247()
         if: value != 0
-            Platform\text_code\line("differs pair_int_uint_lt_V", value)
+            Platform.text_code\line("differs pair_int_uint_lt_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c248()
         if: value != 0
-            Platform\text_code\line("differs pair_int_uint_lt_L", value)
+            Platform.text_code\line("differs pair_int_uint_lt_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c249()
         if: value != 0
-            Platform\text_code\line("differs pair_int_uint_lt_F", value)
+            Platform.text_code\line("differs pair_int_uint_lt_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c250()
         if: value != 0
-            Platform\text_code\line("differs pair_int_uint_eq_V", value)
+            Platform.text_code\line("differs pair_int_uint_eq_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c251()
         if: value != 0
-            Platform\text_code\line("differs pair_int_uint_eq_L", value)
+            Platform.text_code\line("differs pair_int_uint_eq_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c252()
         if: value != 0
-            Platform\text_code\line("differs pair_int_uint_eq_F", value)
+            Platform.text_code\line("differs pair_int_uint_eq_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c253()
         if: value != 4
-            Platform\text_code\line("differs pair_int_uint_and_V", value)
+            Platform.text_code\line("differs pair_int_uint_and_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c254()
         if: value != 4
-            Platform\text_code\line("differs pair_int_uint_and_L", value)
+            Platform.text_code\line("differs pair_int_uint_and_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c255()
         if: value != 4
-            Platform\text_code\line("differs pair_int_uint_and_F", value)
+            Platform.text_code\line("differs pair_int_uint_and_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c256()
         if: value != 96
-            Platform\text_code\line("differs pair_int_uint_shl_V", value)
+            Platform.text_code\line("differs pair_int_uint_shl_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c257()
         if: value != 96
-            Platform\text_code\line("differs pair_int_uint_shl_L", value)
+            Platform.text_code\line("differs pair_int_uint_shl_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c258()
         if: value != 96
-            Platform\text_code\line("differs pair_int_uint_shl_F", value)
+            Platform.text_code\line("differs pair_int_uint_shl_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c259()
         if: value != 6
-            Platform\text_code\line("differs pair_int_uint_cond_V", value)
+            Platform.text_code\line("differs pair_int_uint_cond_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c260()
         if: value != 6
-            Platform\text_code\line("differs pair_int_uint_cond_L", value)
+            Platform.text_code\line("differs pair_int_uint_cond_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c261()
         if: value != 6
-            Platform\text_code\line("differs pair_int_uint_cond_F", value)
+            Platform.text_code\line("differs pair_int_uint_cond_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c262()
         if: value != 10
-            Platform\text_code\line("differs pair_uint_longlong_add_V", value)
+            Platform.text_code\line("differs pair_uint_longlong_add_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c263()
         if: value != 10
-            Platform\text_code\line("differs pair_uint_longlong_add_L", value)
+            Platform.text_code\line("differs pair_uint_longlong_add_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c264()
         if: value != 10
-            Platform\text_code\line("differs pair_uint_longlong_add_F", value)
+            Platform.text_code\line("differs pair_uint_longlong_add_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c265()
         if: value != 2
-            Platform\text_code\line("differs pair_uint_longlong_sub_V", value)
+            Platform.text_code\line("differs pair_uint_longlong_sub_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c266()
         if: value != 2
-            Platform\text_code\line("differs pair_uint_longlong_sub_L", value)
+            Platform.text_code\line("differs pair_uint_longlong_sub_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c267()
         if: value != 2
-            Platform\text_code\line("differs pair_uint_longlong_sub_F", value)
+            Platform.text_code\line("differs pair_uint_longlong_sub_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c268()
         if: value != 24
-            Platform\text_code\line("differs pair_uint_longlong_mul_V", value)
+            Platform.text_code\line("differs pair_uint_longlong_mul_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c269()
         if: value != 24
-            Platform\text_code\line("differs pair_uint_longlong_mul_L", value)
+            Platform.text_code\line("differs pair_uint_longlong_mul_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c270()
         if: value != 24
-            Platform\text_code\line("differs pair_uint_longlong_mul_F", value)
+            Platform.text_code\line("differs pair_uint_longlong_mul_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c271()
         if: value != 1
-            Platform\text_code\line("differs pair_uint_longlong_div_V", value)
+            Platform.text_code\line("differs pair_uint_longlong_div_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c272()
         if: value != 1
-            Platform\text_code\line("differs pair_uint_longlong_div_L", value)
+            Platform.text_code\line("differs pair_uint_longlong_div_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c273()
         if: value != 1
-            Platform\text_code\line("differs pair_uint_longlong_div_F", value)
+            Platform.text_code\line("differs pair_uint_longlong_div_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c274()
         if: value != 2
-            Platform\text_code\line("differs pair_uint_longlong_mod_V", value)
+            Platform.text_code\line("differs pair_uint_longlong_mod_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c275()
         if: value != 2
-            Platform\text_code\line("differs pair_uint_longlong_mod_L", value)
+            Platform.text_code\line("differs pair_uint_longlong_mod_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c276()
         if: value != 2
-            Platform\text_code\line("differs pair_uint_longlong_mod_F", value)
+            Platform.text_code\line("differs pair_uint_longlong_mod_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c277()
         if: value != 0
-            Platform\text_code\line("differs pair_uint_longlong_lt_V", value)
+            Platform.text_code\line("differs pair_uint_longlong_lt_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c278()
         if: value != 0
-            Platform\text_code\line("differs pair_uint_longlong_lt_L", value)
+            Platform.text_code\line("differs pair_uint_longlong_lt_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c279()
         if: value != 0
-            Platform\text_code\line("differs pair_uint_longlong_lt_F", value)
+            Platform.text_code\line("differs pair_uint_longlong_lt_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c280()
         if: value != 0
-            Platform\text_code\line("differs pair_uint_longlong_eq_V", value)
+            Platform.text_code\line("differs pair_uint_longlong_eq_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c281()
         if: value != 0
-            Platform\text_code\line("differs pair_uint_longlong_eq_L", value)
+            Platform.text_code\line("differs pair_uint_longlong_eq_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c282()
         if: value != 0
-            Platform\text_code\line("differs pair_uint_longlong_eq_F", value)
+            Platform.text_code\line("differs pair_uint_longlong_eq_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c283()
         if: value != 4
-            Platform\text_code\line("differs pair_uint_longlong_and_V", value)
+            Platform.text_code\line("differs pair_uint_longlong_and_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c284()
         if: value != 4
-            Platform\text_code\line("differs pair_uint_longlong_and_L", value)
+            Platform.text_code\line("differs pair_uint_longlong_and_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c285()
         if: value != 4
-            Platform\text_code\line("differs pair_uint_longlong_and_F", value)
+            Platform.text_code\line("differs pair_uint_longlong_and_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c286()
         if: value != 96
-            Platform\text_code\line("differs pair_uint_longlong_shl_V", value)
+            Platform.text_code\line("differs pair_uint_longlong_shl_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c287()
         if: value != 96
-            Platform\text_code\line("differs pair_uint_longlong_shl_L", value)
+            Platform.text_code\line("differs pair_uint_longlong_shl_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c288()
         if: value != 96
-            Platform\text_code\line("differs pair_uint_longlong_shl_F", value)
+            Platform.text_code\line("differs pair_uint_longlong_shl_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c289()
         if: value != 6
-            Platform\text_code\line("differs pair_uint_longlong_cond_V", value)
+            Platform.text_code\line("differs pair_uint_longlong_cond_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c290()
         if: value != 6
-            Platform\text_code\line("differs pair_uint_longlong_cond_L", value)
+            Platform.text_code\line("differs pair_uint_longlong_cond_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c291()
         if: value != 6
-            Platform\text_code\line("differs pair_uint_longlong_cond_F", value)
+            Platform.text_code\line("differs pair_uint_longlong_cond_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c292()
         if: value != 10
-            Platform\text_code\line("differs pair_int_double_add_V", value)
+            Platform.text_code\line("differs pair_int_double_add_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c293()
         if: value != 10
-            Platform\text_code\line("differs pair_int_double_add_L", value)
+            Platform.text_code\line("differs pair_int_double_add_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c294()
         if: value != 10
-            Platform\text_code\line("differs pair_int_double_add_F", value)
+            Platform.text_code\line("differs pair_int_double_add_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c295()
         if: value != 2
-            Platform\text_code\line("differs pair_int_double_sub_V", value)
+            Platform.text_code\line("differs pair_int_double_sub_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c296()
         if: value != 2
-            Platform\text_code\line("differs pair_int_double_sub_L", value)
+            Platform.text_code\line("differs pair_int_double_sub_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c297()
         if: value != 2
-            Platform\text_code\line("differs pair_int_double_sub_F", value)
+            Platform.text_code\line("differs pair_int_double_sub_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c298()
         if: value != 24
-            Platform\text_code\line("differs pair_int_double_mul_V", value)
+            Platform.text_code\line("differs pair_int_double_mul_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c299()
         if: value != 24
-            Platform\text_code\line("differs pair_int_double_mul_L", value)
+            Platform.text_code\line("differs pair_int_double_mul_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c300()
         if: value != 24
-            Platform\text_code\line("differs pair_int_double_mul_F", value)
+            Platform.text_code\line("differs pair_int_double_mul_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c301()
         if: value != 1
-            Platform\text_code\line("differs pair_int_double_div_V", value)
+            Platform.text_code\line("differs pair_int_double_div_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c302()
         if: value != 1
-            Platform\text_code\line("differs pair_int_double_div_L", value)
+            Platform.text_code\line("differs pair_int_double_div_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c303()
         if: value != 1
-            Platform\text_code\line("differs pair_int_double_div_F", value)
+            Platform.text_code\line("differs pair_int_double_div_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c304()
         if: value != 0
-            Platform\text_code\line("differs pair_int_double_lt_V", value)
+            Platform.text_code\line("differs pair_int_double_lt_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c305()
         if: value != 0
-            Platform\text_code\line("differs pair_int_double_lt_L", value)
+            Platform.text_code\line("differs pair_int_double_lt_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c306()
         if: value != 0
-            Platform\text_code\line("differs pair_int_double_lt_F", value)
+            Platform.text_code\line("differs pair_int_double_lt_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c307()
         if: value != 0
-            Platform\text_code\line("differs pair_int_double_eq_V", value)
+            Platform.text_code\line("differs pair_int_double_eq_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c308()
         if: value != 0
-            Platform\text_code\line("differs pair_int_double_eq_L", value)
+            Platform.text_code\line("differs pair_int_double_eq_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c309()
         if: value != 0
-            Platform\text_code\line("differs pair_int_double_eq_F", value)
+            Platform.text_code\line("differs pair_int_double_eq_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c310()
         if: value != 6
-            Platform\text_code\line("differs pair_int_double_cond_V", value)
+            Platform.text_code\line("differs pair_int_double_cond_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c311()
         if: value != 6
-            Platform\text_code\line("differs pair_int_double_cond_L", value)
+            Platform.text_code\line("differs pair_int_double_cond_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c312()
         if: value != 6
-            Platform\text_code\line("differs pair_int_double_cond_F", value)
+            Platform.text_code\line("differs pair_int_double_cond_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c313()
         if: value != 10
-            Platform\text_code\line("differs pair_char_char_add_V", value)
+            Platform.text_code\line("differs pair_char_char_add_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c314()
         if: value != 10
-            Platform\text_code\line("differs pair_char_char_add_L", value)
+            Platform.text_code\line("differs pair_char_char_add_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c315()
         if: value != 10
-            Platform\text_code\line("differs pair_char_char_add_F", value)
+            Platform.text_code\line("differs pair_char_char_add_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c316()
         if: value != 2
-            Platform\text_code\line("differs pair_char_char_sub_V", value)
+            Platform.text_code\line("differs pair_char_char_sub_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c317()
         if: value != 2
-            Platform\text_code\line("differs pair_char_char_sub_L", value)
+            Platform.text_code\line("differs pair_char_char_sub_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c318()
         if: value != 2
-            Platform\text_code\line("differs pair_char_char_sub_F", value)
+            Platform.text_code\line("differs pair_char_char_sub_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c319()
         if: value != 24
-            Platform\text_code\line("differs pair_char_char_mul_V", value)
+            Platform.text_code\line("differs pair_char_char_mul_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c320()
         if: value != 24
-            Platform\text_code\line("differs pair_char_char_mul_L", value)
+            Platform.text_code\line("differs pair_char_char_mul_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c321()
         if: value != 24
-            Platform\text_code\line("differs pair_char_char_mul_F", value)
+            Platform.text_code\line("differs pair_char_char_mul_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c322()
         if: value != 1
-            Platform\text_code\line("differs pair_char_char_div_V", value)
+            Platform.text_code\line("differs pair_char_char_div_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c323()
         if: value != 1
-            Platform\text_code\line("differs pair_char_char_div_L", value)
+            Platform.text_code\line("differs pair_char_char_div_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c324()
         if: value != 1
-            Platform\text_code\line("differs pair_char_char_div_F", value)
+            Platform.text_code\line("differs pair_char_char_div_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c325()
         if: value != 2
-            Platform\text_code\line("differs pair_char_char_mod_V", value)
+            Platform.text_code\line("differs pair_char_char_mod_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c326()
         if: value != 2
-            Platform\text_code\line("differs pair_char_char_mod_L", value)
+            Platform.text_code\line("differs pair_char_char_mod_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c327()
         if: value != 2
-            Platform\text_code\line("differs pair_char_char_mod_F", value)
+            Platform.text_code\line("differs pair_char_char_mod_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c328()
         if: value != 0
-            Platform\text_code\line("differs pair_char_char_lt_V", value)
+            Platform.text_code\line("differs pair_char_char_lt_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c329()
         if: value != 0
-            Platform\text_code\line("differs pair_char_char_lt_L", value)
+            Platform.text_code\line("differs pair_char_char_lt_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c330()
         if: value != 0
-            Platform\text_code\line("differs pair_char_char_lt_F", value)
+            Platform.text_code\line("differs pair_char_char_lt_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c331()
         if: value != 0
-            Platform\text_code\line("differs pair_char_char_eq_V", value)
+            Platform.text_code\line("differs pair_char_char_eq_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c332()
         if: value != 0
-            Platform\text_code\line("differs pair_char_char_eq_L", value)
+            Platform.text_code\line("differs pair_char_char_eq_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c333()
         if: value != 0
-            Platform\text_code\line("differs pair_char_char_eq_F", value)
+            Platform.text_code\line("differs pair_char_char_eq_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c334()
         if: value != 4
-            Platform\text_code\line("differs pair_char_char_and_V", value)
+            Platform.text_code\line("differs pair_char_char_and_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c335()
         if: value != 4
-            Platform\text_code\line("differs pair_char_char_and_L", value)
+            Platform.text_code\line("differs pair_char_char_and_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c336()
         if: value != 4
-            Platform\text_code\line("differs pair_char_char_and_F", value)
+            Platform.text_code\line("differs pair_char_char_and_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c337()
         if: value != 96
-            Platform\text_code\line("differs pair_char_char_shl_V", value)
+            Platform.text_code\line("differs pair_char_char_shl_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c338()
         if: value != 96
-            Platform\text_code\line("differs pair_char_char_shl_L", value)
+            Platform.text_code\line("differs pair_char_char_shl_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c339()
         if: value != 96
-            Platform\text_code\line("differs pair_char_char_shl_F", value)
+            Platform.text_code\line("differs pair_char_char_shl_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c340()
         if: value != 6
-            Platform\text_code\line("differs pair_char_char_cond_V", value)
+            Platform.text_code\line("differs pair_char_char_cond_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c341()
         if: value != 6
-            Platform\text_code\line("differs pair_char_char_cond_L", value)
+            Platform.text_code\line("differs pair_char_char_cond_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c342()
         if: value != 6
-            Platform\text_code\line("differs pair_char_char_cond_F", value)
+            Platform.text_code\line("differs pair_char_char_cond_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c343()
         if: value != 10
-            Platform\text_code\line("differs pair_float_double_add_V", value)
+            Platform.text_code\line("differs pair_float_double_add_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c344()
         if: value != 10
-            Platform\text_code\line("differs pair_float_double_add_L", value)
+            Platform.text_code\line("differs pair_float_double_add_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c345()
         if: value != 10
-            Platform\text_code\line("differs pair_float_double_add_F", value)
+            Platform.text_code\line("differs pair_float_double_add_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c346()
         if: value != 2
-            Platform\text_code\line("differs pair_float_double_sub_V", value)
+            Platform.text_code\line("differs pair_float_double_sub_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c347()
         if: value != 2
-            Platform\text_code\line("differs pair_float_double_sub_L", value)
+            Platform.text_code\line("differs pair_float_double_sub_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c348()
         if: value != 2
-            Platform\text_code\line("differs pair_float_double_sub_F", value)
+            Platform.text_code\line("differs pair_float_double_sub_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c349()
         if: value != 24
-            Platform\text_code\line("differs pair_float_double_mul_V", value)
+            Platform.text_code\line("differs pair_float_double_mul_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c350()
         if: value != 24
-            Platform\text_code\line("differs pair_float_double_mul_L", value)
+            Platform.text_code\line("differs pair_float_double_mul_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c351()
         if: value != 24
-            Platform\text_code\line("differs pair_float_double_mul_F", value)
+            Platform.text_code\line("differs pair_float_double_mul_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c352()
         if: value != 1
-            Platform\text_code\line("differs pair_float_double_div_V", value)
+            Platform.text_code\line("differs pair_float_double_div_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c353()
         if: value != 1
-            Platform\text_code\line("differs pair_float_double_div_L", value)
+            Platform.text_code\line("differs pair_float_double_div_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c354()
         if: value != 1
-            Platform\text_code\line("differs pair_float_double_div_F", value)
+            Platform.text_code\line("differs pair_float_double_div_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c355()
         if: value != 0
-            Platform\text_code\line("differs pair_float_double_lt_V", value)
+            Platform.text_code\line("differs pair_float_double_lt_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c356()
         if: value != 0
-            Platform\text_code\line("differs pair_float_double_lt_L", value)
+            Platform.text_code\line("differs pair_float_double_lt_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c357()
         if: value != 0
-            Platform\text_code\line("differs pair_float_double_lt_F", value)
+            Platform.text_code\line("differs pair_float_double_lt_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c358()
         if: value != 0
-            Platform\text_code\line("differs pair_float_double_eq_V", value)
+            Platform.text_code\line("differs pair_float_double_eq_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c359()
         if: value != 0
-            Platform\text_code\line("differs pair_float_double_eq_L", value)
+            Platform.text_code\line("differs pair_float_double_eq_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c360()
         if: value != 0
-            Platform\text_code\line("differs pair_float_double_eq_F", value)
+            Platform.text_code\line("differs pair_float_double_eq_F", value)
             failed := failed + 1
         value := TypesFamilyVL\c361()
         if: value != 6
-            Platform\text_code\line("differs pair_float_double_cond_V", value)
+            Platform.text_code\line("differs pair_float_double_cond_V", value)
             failed := failed + 1
         value := TypesFamilyVL\c362()
         if: value != 6
-            Platform\text_code\line("differs pair_float_double_cond_L", value)
+            Platform.text_code\line("differs pair_float_double_cond_L", value)
             failed := failed + 1
         value := TypesFamilyVL\c363()
         if: value != 6
-            Platform\text_code\line("differs pair_float_double_cond_F", value)
+            Platform.text_code\line("differs pair_float_double_cond_F", value)
             failed := failed + 1
         value := TypesFamilyVL\h01()
         if: value != 0
-            Platform\text_code\line("differs hard01", value)
+            Platform.text_code\line("differs hard01", value)
             failed := failed + 1
         value := TypesFamilyVL\h02()
         if: value != 200
-            Platform\text_code\line("differs hard02", value)
+            Platform.text_code\line("differs hard02", value)
             failed := failed + 1
         value := TypesFamilyVL\h03()
         if: value != -2
-            Platform\text_code\line("differs hard03", value)
+            Platform.text_code\line("differs hard03", value)
             failed := failed + 1
         value := TypesFamilyVL\h04()
         if: value != 0
-            Platform\text_code\line("differs hard04", value)
+            Platform.text_code\line("differs hard04", value)
             failed := failed + 1
         value := TypesFamilyVL\h05()
         if: value != 2147483644
-            Platform\text_code\line("differs hard05", value)
+            Platform.text_code\line("differs hard05", value)
             failed := failed + 1
         value := TypesFamilyVL\h06()
         if: value != 44
-            Platform\text_code\line("differs hard06", value)
+            Platform.text_code\line("differs hard06", value)
             failed := failed + 1
         value := TypesFamilyVL\h07()
         if: value != -1294967296
-            Platform\text_code\line("differs hard07", value)
+            Platform.text_code\line("differs hard07", value)
             failed := failed + 1
         value := TypesFamilyVL\h08()
         if: value != 0
-            Platform\text_code\line("differs hard08", value)
+            Platform.text_code\line("differs hard08", value)
             failed := failed + 1
         value := TypesFamilyVL\h09()
         if: value != 0
-            Platform\text_code\line("differs hard09", value)
+            Platform.text_code\line("differs hard09", value)
             failed := failed + 1
         if: failed > 0
             return: 1

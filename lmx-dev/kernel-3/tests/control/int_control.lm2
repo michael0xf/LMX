@@ -152,7 +152,7 @@ IntFamily:
         c143:
             return: IntFamily\id\form(opa)
         c148:
-            tab :@int (cast: (@int) Memory\count_size\allocate(4U, sizeof(int)))
+            tab :@int (cast: (@int) Memory.count_size\allocate(4U, sizeof(int)))
             tab[0] := 10
             tab[1] := 20
             tab[2] := 30
@@ -547,7 +547,7 @@ IntFamily:
     c145:
         return: IntFamily\id\form(IntFamily\getA\value())
     c146:
-        tab :@int (cast: (@int) Memory\count_size\allocate(4U, sizeof(int)))
+        tab :@int (cast: (@int) Memory.count_size\allocate(4U, sizeof(int)))
         tab[0] := 10
         tab[1] := 20
         tab[2] := 30
@@ -558,21 +558,21 @@ IntFamily:
         opb :int 4
         opc :int 3
         opi :int 2
-        tab :@int (cast: (@int) Memory\count_size\allocate(4U, sizeof(int)))
+        tab :@int (cast: (@int) Memory.count_size\allocate(4U, sizeof(int)))
         tab[0] := 10
         tab[1] := 20
         tab[2] := 30
         tab[3] := 40
         return: tab[opi]
     c149:
-        tab :@int (cast: (@int) Memory\count_size\allocate(4U, sizeof(int)))
+        tab :@int (cast: (@int) Memory.count_size\allocate(4U, sizeof(int)))
         tab[0] := 10
         tab[1] := 20
         tab[2] := 30
         tab[3] := 40
         return: tab[IntFamily\holder\f149i]
     c150:
-        tab :@int (cast: (@int) Memory\count_size\allocate(4U, sizeof(int)))
+        tab :@int (cast: (@int) Memory.count_size\allocate(4U, sizeof(int)))
         tab[0] := 10
         tab[1] := 20
         tab[2] := 30
@@ -617,655 +617,655 @@ IntFamily:
         failed :int 0
         value := IntFamily\c001()
         if: value != 7
-            Platform\text_code\line("differs int_return_L", value)
+            Platform.text_code\line("differs int_return_L", value)
             failed := failed + 1
         value := IntFamily\c002()
         if: value != 6
-            Platform\text_code\line("differs int_return_V", value)
+            Platform.text_code\line("differs int_return_V", value)
             failed := failed + 1
         value := IntFamily\calc\c003(6, 4, 3, 2)
         if: value != 6
-            Platform\text_code\line("differs int_return_I", value)
+            Platform.text_code\line("differs int_return_I", value)
             failed := failed + 1
         value := IntFamily\c004()
         if: value != 6
-            Platform\text_code\line("differs int_return_F", value)
+            Platform.text_code\line("differs int_return_F", value)
             failed := failed + 1
         value := IntFamily\c005()
         if: value != 6
-            Platform\text_code\line("differs int_return_C", value)
+            Platform.text_code\line("differs int_return_C", value)
             failed := failed + 1
         value := IntFamily\c006()
         if: value != 6
-            Platform\text_code\line("differs int_decl_L", value)
+            Platform.text_code\line("differs int_decl_L", value)
             failed := failed + 1
         value := IntFamily\c007()
         if: value != 6
-            Platform\text_code\line("differs int_decl_V", value)
+            Platform.text_code\line("differs int_decl_V", value)
             failed := failed + 1
         value := IntFamily\calc\c008(6, 4, 3, 2)
         if: value != 6
-            Platform\text_code\line("differs int_decl_I", value)
+            Platform.text_code\line("differs int_decl_I", value)
             failed := failed + 1
         value := IntFamily\c009()
         if: value != 6
-            Platform\text_code\line("differs int_decl_F", value)
+            Platform.text_code\line("differs int_decl_F", value)
             failed := failed + 1
         value := IntFamily\c010()
         if: value != 6
-            Platform\text_code\line("differs int_decl_C", value)
+            Platform.text_code\line("differs int_decl_C", value)
             failed := failed + 1
         value := IntFamily\c011()
         if: value != 6
-            Platform\text_code\line("differs int_assign_L", value)
+            Platform.text_code\line("differs int_assign_L", value)
             failed := failed + 1
         value := IntFamily\c012()
         if: value != 6
-            Platform\text_code\line("differs int_assign_V", value)
+            Platform.text_code\line("differs int_assign_V", value)
             failed := failed + 1
         value := IntFamily\calc\c013(6, 4, 3, 2)
         if: value != 6
-            Platform\text_code\line("differs int_assign_I", value)
+            Platform.text_code\line("differs int_assign_I", value)
             failed := failed + 1
         value := IntFamily\c014()
         if: value != 6
-            Platform\text_code\line("differs int_assign_F", value)
+            Platform.text_code\line("differs int_assign_F", value)
             failed := failed + 1
         value := IntFamily\c015()
         if: value != 6
-            Platform\text_code\line("differs int_assign_C", value)
+            Platform.text_code\line("differs int_assign_C", value)
             failed := failed + 1
         value := IntFamily\c016()
         if: value != 1
-            Platform\text_code\line("differs int_if_L", value)
+            Platform.text_code\line("differs int_if_L", value)
             failed := failed + 1
         value := IntFamily\c017()
         if: value != 1
-            Platform\text_code\line("differs int_if_V", value)
+            Platform.text_code\line("differs int_if_V", value)
             failed := failed + 1
         value := IntFamily\calc\c018(6, 4, 3, 2)
         if: value != 1
-            Platform\text_code\line("differs int_if_I", value)
+            Platform.text_code\line("differs int_if_I", value)
             failed := failed + 1
         value := IntFamily\c019()
         if: value != 1
-            Platform\text_code\line("differs int_if_F", value)
+            Platform.text_code\line("differs int_if_F", value)
             failed := failed + 1
         value := IntFamily\c020()
         if: value != 1
-            Platform\text_code\line("differs int_if_C", value)
+            Platform.text_code\line("differs int_if_C", value)
             failed := failed + 1
         value := IntFamily\c021()
         if: value != 6
-            Platform\text_code\line("differs int_while_L", value)
+            Platform.text_code\line("differs int_while_L", value)
             failed := failed + 1
         value := IntFamily\c022()
         if: value != 6
-            Platform\text_code\line("differs int_while_V", value)
+            Platform.text_code\line("differs int_while_V", value)
             failed := failed + 1
         value := IntFamily\calc\c023(6, 4, 3, 2)
         if: value != 6
-            Platform\text_code\line("differs int_while_I", value)
+            Platform.text_code\line("differs int_while_I", value)
             failed := failed + 1
         value := IntFamily\c024()
         if: value != 6
-            Platform\text_code\line("differs int_while_F", value)
+            Platform.text_code\line("differs int_while_F", value)
             failed := failed + 1
         value := IntFamily\c025()
         if: value != 6
-            Platform\text_code\line("differs int_while_C", value)
+            Platform.text_code\line("differs int_while_C", value)
             failed := failed + 1
         value := IntFamily\c026()
         if: value != -6
-            Platform\text_code\line("differs int_neg_L", value)
+            Platform.text_code\line("differs int_neg_L", value)
             failed := failed + 1
         value := IntFamily\c027()
         if: value != -6
-            Platform\text_code\line("differs int_neg_V", value)
+            Platform.text_code\line("differs int_neg_V", value)
             failed := failed + 1
         value := IntFamily\calc\c028(6, 4, 3, 2)
         if: value != -6
-            Platform\text_code\line("differs int_neg_I", value)
+            Platform.text_code\line("differs int_neg_I", value)
             failed := failed + 1
         value := IntFamily\c029()
         if: value != -6
-            Platform\text_code\line("differs int_neg_F", value)
+            Platform.text_code\line("differs int_neg_F", value)
             failed := failed + 1
         value := IntFamily\c030()
         if: value != -6
-            Platform\text_code\line("differs int_neg_C", value)
+            Platform.text_code\line("differs int_neg_C", value)
             failed := failed + 1
         value := IntFamily\c031()
         if: value != 6
-            Platform\text_code\line("differs int_pos_L", value)
+            Platform.text_code\line("differs int_pos_L", value)
             failed := failed + 1
         value := IntFamily\c032()
         if: value != 6
-            Platform\text_code\line("differs int_pos_V", value)
+            Platform.text_code\line("differs int_pos_V", value)
             failed := failed + 1
         value := IntFamily\calc\c033(6, 4, 3, 2)
         if: value != 6
-            Platform\text_code\line("differs int_pos_I", value)
+            Platform.text_code\line("differs int_pos_I", value)
             failed := failed + 1
         value := IntFamily\c034()
         if: value != 6
-            Platform\text_code\line("differs int_pos_F", value)
+            Platform.text_code\line("differs int_pos_F", value)
             failed := failed + 1
         value := IntFamily\c035()
         if: value != 6
-            Platform\text_code\line("differs int_pos_C", value)
+            Platform.text_code\line("differs int_pos_C", value)
             failed := failed + 1
         value := IntFamily\c036()
         if: value != 0
-            Platform\text_code\line("differs int_not_L", value)
+            Platform.text_code\line("differs int_not_L", value)
             failed := failed + 1
         value := IntFamily\c037()
         if: value != 0
-            Platform\text_code\line("differs int_not_V", value)
+            Platform.text_code\line("differs int_not_V", value)
             failed := failed + 1
         value := IntFamily\calc\c038(6, 4, 3, 2)
         if: value != 0
-            Platform\text_code\line("differs int_not_I", value)
+            Platform.text_code\line("differs int_not_I", value)
             failed := failed + 1
         value := IntFamily\c039()
         if: value != 0
-            Platform\text_code\line("differs int_not_F", value)
+            Platform.text_code\line("differs int_not_F", value)
             failed := failed + 1
         value := IntFamily\c040()
         if: value != 0
-            Platform\text_code\line("differs int_not_C", value)
+            Platform.text_code\line("differs int_not_C", value)
             failed := failed + 1
         value := IntFamily\c041()
         if: value != -7
-            Platform\text_code\line("differs int_bnot_L", value)
+            Platform.text_code\line("differs int_bnot_L", value)
             failed := failed + 1
         value := IntFamily\c042()
         if: value != -7
-            Platform\text_code\line("differs int_bnot_V", value)
+            Platform.text_code\line("differs int_bnot_V", value)
             failed := failed + 1
         value := IntFamily\calc\c043(6, 4, 3, 2)
         if: value != -7
-            Platform\text_code\line("differs int_bnot_I", value)
+            Platform.text_code\line("differs int_bnot_I", value)
             failed := failed + 1
         value := IntFamily\c044()
         if: value != -7
-            Platform\text_code\line("differs int_bnot_F", value)
+            Platform.text_code\line("differs int_bnot_F", value)
             failed := failed + 1
         value := IntFamily\c045()
         if: value != -7
-            Platform\text_code\line("differs int_bnot_C", value)
+            Platform.text_code\line("differs int_bnot_C", value)
             failed := failed + 1
         value := IntFamily\c046()
         if: value != 10
-            Platform\text_code\line("differs int_add_L", value)
+            Platform.text_code\line("differs int_add_L", value)
             failed := failed + 1
         value := IntFamily\c047()
         if: value != 10
-            Platform\text_code\line("differs int_add_V", value)
+            Platform.text_code\line("differs int_add_V", value)
             failed := failed + 1
         value := IntFamily\calc\c048(6, 4, 3, 2)
         if: value != 10
-            Platform\text_code\line("differs int_add_I", value)
+            Platform.text_code\line("differs int_add_I", value)
             failed := failed + 1
         value := IntFamily\c049()
         if: value != 10
-            Platform\text_code\line("differs int_add_F", value)
+            Platform.text_code\line("differs int_add_F", value)
             failed := failed + 1
         value := IntFamily\c050()
         if: value != 10
-            Platform\text_code\line("differs int_add_C", value)
+            Platform.text_code\line("differs int_add_C", value)
             failed := failed + 1
         value := IntFamily\c051()
         if: value != 2
-            Platform\text_code\line("differs int_sub_L", value)
+            Platform.text_code\line("differs int_sub_L", value)
             failed := failed + 1
         value := IntFamily\c052()
         if: value != 2
-            Platform\text_code\line("differs int_sub_V", value)
+            Platform.text_code\line("differs int_sub_V", value)
             failed := failed + 1
         value := IntFamily\calc\c053(6, 4, 3, 2)
         if: value != 2
-            Platform\text_code\line("differs int_sub_I", value)
+            Platform.text_code\line("differs int_sub_I", value)
             failed := failed + 1
         value := IntFamily\c054()
         if: value != 2
-            Platform\text_code\line("differs int_sub_F", value)
+            Platform.text_code\line("differs int_sub_F", value)
             failed := failed + 1
         value := IntFamily\c055()
         if: value != 2
-            Platform\text_code\line("differs int_sub_C", value)
+            Platform.text_code\line("differs int_sub_C", value)
             failed := failed + 1
         value := IntFamily\c056()
         if: value != 24
-            Platform\text_code\line("differs int_mul_L", value)
+            Platform.text_code\line("differs int_mul_L", value)
             failed := failed + 1
         value := IntFamily\c057()
         if: value != 24
-            Platform\text_code\line("differs int_mul_V", value)
+            Platform.text_code\line("differs int_mul_V", value)
             failed := failed + 1
         value := IntFamily\calc\c058(6, 4, 3, 2)
         if: value != 24
-            Platform\text_code\line("differs int_mul_I", value)
+            Platform.text_code\line("differs int_mul_I", value)
             failed := failed + 1
         value := IntFamily\c059()
         if: value != 24
-            Platform\text_code\line("differs int_mul_F", value)
+            Platform.text_code\line("differs int_mul_F", value)
             failed := failed + 1
         value := IntFamily\c060()
         if: value != 24
-            Platform\text_code\line("differs int_mul_C", value)
+            Platform.text_code\line("differs int_mul_C", value)
             failed := failed + 1
         value := IntFamily\c061()
         if: value != 1
-            Platform\text_code\line("differs int_div_L", value)
+            Platform.text_code\line("differs int_div_L", value)
             failed := failed + 1
         value := IntFamily\c062()
         if: value != 1
-            Platform\text_code\line("differs int_div_V", value)
+            Platform.text_code\line("differs int_div_V", value)
             failed := failed + 1
         value := IntFamily\calc\c063(6, 4, 3, 2)
         if: value != 1
-            Platform\text_code\line("differs int_div_I", value)
+            Platform.text_code\line("differs int_div_I", value)
             failed := failed + 1
         value := IntFamily\c064()
         if: value != 1
-            Platform\text_code\line("differs int_div_F", value)
+            Platform.text_code\line("differs int_div_F", value)
             failed := failed + 1
         value := IntFamily\c065()
         if: value != 1
-            Platform\text_code\line("differs int_div_C", value)
+            Platform.text_code\line("differs int_div_C", value)
             failed := failed + 1
         value := IntFamily\c066()
         if: value != 2
-            Platform\text_code\line("differs int_mod_L", value)
+            Platform.text_code\line("differs int_mod_L", value)
             failed := failed + 1
         value := IntFamily\c067()
         if: value != 2
-            Platform\text_code\line("differs int_mod_V", value)
+            Platform.text_code\line("differs int_mod_V", value)
             failed := failed + 1
         value := IntFamily\calc\c068(6, 4, 3, 2)
         if: value != 2
-            Platform\text_code\line("differs int_mod_I", value)
+            Platform.text_code\line("differs int_mod_I", value)
             failed := failed + 1
         value := IntFamily\c069()
         if: value != 2
-            Platform\text_code\line("differs int_mod_F", value)
+            Platform.text_code\line("differs int_mod_F", value)
             failed := failed + 1
         value := IntFamily\c070()
         if: value != 2
-            Platform\text_code\line("differs int_mod_C", value)
+            Platform.text_code\line("differs int_mod_C", value)
             failed := failed + 1
         value := IntFamily\c071()
         if: value != 24
-            Platform\text_code\line("differs int_shl_L", value)
+            Platform.text_code\line("differs int_shl_L", value)
             failed := failed + 1
         value := IntFamily\c072()
         if: value != 24
-            Platform\text_code\line("differs int_shl_V", value)
+            Platform.text_code\line("differs int_shl_V", value)
             failed := failed + 1
         value := IntFamily\calc\c073(6, 4, 3, 2)
         if: value != 24
-            Platform\text_code\line("differs int_shl_I", value)
+            Platform.text_code\line("differs int_shl_I", value)
             failed := failed + 1
         value := IntFamily\c074()
         if: value != 24
-            Platform\text_code\line("differs int_shl_F", value)
+            Platform.text_code\line("differs int_shl_F", value)
             failed := failed + 1
         value := IntFamily\c075()
         if: value != 24
-            Platform\text_code\line("differs int_shl_C", value)
+            Platform.text_code\line("differs int_shl_C", value)
             failed := failed + 1
         value := IntFamily\c076()
         if: value != 1
-            Platform\text_code\line("differs int_shr_L", value)
+            Platform.text_code\line("differs int_shr_L", value)
             failed := failed + 1
         value := IntFamily\c077()
         if: value != 1
-            Platform\text_code\line("differs int_shr_V", value)
+            Platform.text_code\line("differs int_shr_V", value)
             failed := failed + 1
         value := IntFamily\calc\c078(6, 4, 3, 2)
         if: value != 1
-            Platform\text_code\line("differs int_shr_I", value)
+            Platform.text_code\line("differs int_shr_I", value)
             failed := failed + 1
         value := IntFamily\c079()
         if: value != 1
-            Platform\text_code\line("differs int_shr_F", value)
+            Platform.text_code\line("differs int_shr_F", value)
             failed := failed + 1
         value := IntFamily\c080()
         if: value != 1
-            Platform\text_code\line("differs int_shr_C", value)
+            Platform.text_code\line("differs int_shr_C", value)
             failed := failed + 1
         value := IntFamily\c081()
         if: value != 4
-            Platform\text_code\line("differs int_band_L", value)
+            Platform.text_code\line("differs int_band_L", value)
             failed := failed + 1
         value := IntFamily\c082()
         if: value != 4
-            Platform\text_code\line("differs int_band_V", value)
+            Platform.text_code\line("differs int_band_V", value)
             failed := failed + 1
         value := IntFamily\calc\c083(6, 4, 3, 2)
         if: value != 4
-            Platform\text_code\line("differs int_band_I", value)
+            Platform.text_code\line("differs int_band_I", value)
             failed := failed + 1
         value := IntFamily\c084()
         if: value != 4
-            Platform\text_code\line("differs int_band_F", value)
+            Platform.text_code\line("differs int_band_F", value)
             failed := failed + 1
         value := IntFamily\c085()
         if: value != 4
-            Platform\text_code\line("differs int_band_C", value)
+            Platform.text_code\line("differs int_band_C", value)
             failed := failed + 1
         value := IntFamily\c086()
         if: value != 6
-            Platform\text_code\line("differs int_bor_L", value)
+            Platform.text_code\line("differs int_bor_L", value)
             failed := failed + 1
         value := IntFamily\c087()
         if: value != 6
-            Platform\text_code\line("differs int_bor_V", value)
+            Platform.text_code\line("differs int_bor_V", value)
             failed := failed + 1
         value := IntFamily\calc\c088(6, 4, 3, 2)
         if: value != 6
-            Platform\text_code\line("differs int_bor_I", value)
+            Platform.text_code\line("differs int_bor_I", value)
             failed := failed + 1
         value := IntFamily\c089()
         if: value != 6
-            Platform\text_code\line("differs int_bor_F", value)
+            Platform.text_code\line("differs int_bor_F", value)
             failed := failed + 1
         value := IntFamily\c090()
         if: value != 6
-            Platform\text_code\line("differs int_bor_C", value)
+            Platform.text_code\line("differs int_bor_C", value)
             failed := failed + 1
         value := IntFamily\c091()
         if: value != 2
-            Platform\text_code\line("differs int_bxor_L", value)
+            Platform.text_code\line("differs int_bxor_L", value)
             failed := failed + 1
         value := IntFamily\c092()
         if: value != 2
-            Platform\text_code\line("differs int_bxor_V", value)
+            Platform.text_code\line("differs int_bxor_V", value)
             failed := failed + 1
         value := IntFamily\calc\c093(6, 4, 3, 2)
         if: value != 2
-            Platform\text_code\line("differs int_bxor_I", value)
+            Platform.text_code\line("differs int_bxor_I", value)
             failed := failed + 1
         value := IntFamily\c094()
         if: value != 2
-            Platform\text_code\line("differs int_bxor_F", value)
+            Platform.text_code\line("differs int_bxor_F", value)
             failed := failed + 1
         value := IntFamily\c095()
         if: value != 2
-            Platform\text_code\line("differs int_bxor_C", value)
+            Platform.text_code\line("differs int_bxor_C", value)
             failed := failed + 1
         value := IntFamily\c096()
         if: value != 1
-            Platform\text_code\line("differs int_land_L", value)
+            Platform.text_code\line("differs int_land_L", value)
             failed := failed + 1
         value := IntFamily\c097()
         if: value != 1
-            Platform\text_code\line("differs int_land_V", value)
+            Platform.text_code\line("differs int_land_V", value)
             failed := failed + 1
         value := IntFamily\calc\c098(6, 4, 3, 2)
         if: value != 1
-            Platform\text_code\line("differs int_land_I", value)
+            Platform.text_code\line("differs int_land_I", value)
             failed := failed + 1
         value := IntFamily\c099()
         if: value != 1
-            Platform\text_code\line("differs int_land_F", value)
+            Platform.text_code\line("differs int_land_F", value)
             failed := failed + 1
         value := IntFamily\c100()
         if: value != 1
-            Platform\text_code\line("differs int_land_C", value)
+            Platform.text_code\line("differs int_land_C", value)
             failed := failed + 1
         value := IntFamily\c101()
         if: value != 1
-            Platform\text_code\line("differs int_lor_L", value)
+            Platform.text_code\line("differs int_lor_L", value)
             failed := failed + 1
         value := IntFamily\c102()
         if: value != 1
-            Platform\text_code\line("differs int_lor_V", value)
+            Platform.text_code\line("differs int_lor_V", value)
             failed := failed + 1
         value := IntFamily\calc\c103(6, 4, 3, 2)
         if: value != 1
-            Platform\text_code\line("differs int_lor_I", value)
+            Platform.text_code\line("differs int_lor_I", value)
             failed := failed + 1
         value := IntFamily\c104()
         if: value != 1
-            Platform\text_code\line("differs int_lor_F", value)
+            Platform.text_code\line("differs int_lor_F", value)
             failed := failed + 1
         value := IntFamily\c105()
         if: value != 1
-            Platform\text_code\line("differs int_lor_C", value)
+            Platform.text_code\line("differs int_lor_C", value)
             failed := failed + 1
         value := IntFamily\c106()
         if: value != 0
-            Platform\text_code\line("differs int_eq_L", value)
+            Platform.text_code\line("differs int_eq_L", value)
             failed := failed + 1
         value := IntFamily\c107()
         if: value != 0
-            Platform\text_code\line("differs int_eq_V", value)
+            Platform.text_code\line("differs int_eq_V", value)
             failed := failed + 1
         value := IntFamily\calc\c108(6, 4, 3, 2)
         if: value != 0
-            Platform\text_code\line("differs int_eq_I", value)
+            Platform.text_code\line("differs int_eq_I", value)
             failed := failed + 1
         value := IntFamily\c109()
         if: value != 0
-            Platform\text_code\line("differs int_eq_F", value)
+            Platform.text_code\line("differs int_eq_F", value)
             failed := failed + 1
         value := IntFamily\c110()
         if: value != 0
-            Platform\text_code\line("differs int_eq_C", value)
+            Platform.text_code\line("differs int_eq_C", value)
             failed := failed + 1
         value := IntFamily\c111()
         if: value != 1
-            Platform\text_code\line("differs int_ne_L", value)
+            Platform.text_code\line("differs int_ne_L", value)
             failed := failed + 1
         value := IntFamily\c112()
         if: value != 1
-            Platform\text_code\line("differs int_ne_V", value)
+            Platform.text_code\line("differs int_ne_V", value)
             failed := failed + 1
         value := IntFamily\calc\c113(6, 4, 3, 2)
         if: value != 1
-            Platform\text_code\line("differs int_ne_I", value)
+            Platform.text_code\line("differs int_ne_I", value)
             failed := failed + 1
         value := IntFamily\c114()
         if: value != 1
-            Platform\text_code\line("differs int_ne_F", value)
+            Platform.text_code\line("differs int_ne_F", value)
             failed := failed + 1
         value := IntFamily\c115()
         if: value != 1
-            Platform\text_code\line("differs int_ne_C", value)
+            Platform.text_code\line("differs int_ne_C", value)
             failed := failed + 1
         value := IntFamily\c116()
         if: value != 0
-            Platform\text_code\line("differs int_lt_L", value)
+            Platform.text_code\line("differs int_lt_L", value)
             failed := failed + 1
         value := IntFamily\c117()
         if: value != 0
-            Platform\text_code\line("differs int_lt_V", value)
+            Platform.text_code\line("differs int_lt_V", value)
             failed := failed + 1
         value := IntFamily\calc\c118(6, 4, 3, 2)
         if: value != 0
-            Platform\text_code\line("differs int_lt_I", value)
+            Platform.text_code\line("differs int_lt_I", value)
             failed := failed + 1
         value := IntFamily\c119()
         if: value != 0
-            Platform\text_code\line("differs int_lt_F", value)
+            Platform.text_code\line("differs int_lt_F", value)
             failed := failed + 1
         value := IntFamily\c120()
         if: value != 0
-            Platform\text_code\line("differs int_lt_C", value)
+            Platform.text_code\line("differs int_lt_C", value)
             failed := failed + 1
         value := IntFamily\c121()
         if: value != 0
-            Platform\text_code\line("differs int_le_L", value)
+            Platform.text_code\line("differs int_le_L", value)
             failed := failed + 1
         value := IntFamily\c122()
         if: value != 0
-            Platform\text_code\line("differs int_le_V", value)
+            Platform.text_code\line("differs int_le_V", value)
             failed := failed + 1
         value := IntFamily\calc\c123(6, 4, 3, 2)
         if: value != 0
-            Platform\text_code\line("differs int_le_I", value)
+            Platform.text_code\line("differs int_le_I", value)
             failed := failed + 1
         value := IntFamily\c124()
         if: value != 0
-            Platform\text_code\line("differs int_le_F", value)
+            Platform.text_code\line("differs int_le_F", value)
             failed := failed + 1
         value := IntFamily\c125()
         if: value != 0
-            Platform\text_code\line("differs int_le_C", value)
+            Platform.text_code\line("differs int_le_C", value)
             failed := failed + 1
         value := IntFamily\c126()
         if: value != 1
-            Platform\text_code\line("differs int_gt_L", value)
+            Platform.text_code\line("differs int_gt_L", value)
             failed := failed + 1
         value := IntFamily\c127()
         if: value != 1
-            Platform\text_code\line("differs int_gt_V", value)
+            Platform.text_code\line("differs int_gt_V", value)
             failed := failed + 1
         value := IntFamily\calc\c128(6, 4, 3, 2)
         if: value != 1
-            Platform\text_code\line("differs int_gt_I", value)
+            Platform.text_code\line("differs int_gt_I", value)
             failed := failed + 1
         value := IntFamily\c129()
         if: value != 1
-            Platform\text_code\line("differs int_gt_F", value)
+            Platform.text_code\line("differs int_gt_F", value)
             failed := failed + 1
         value := IntFamily\c130()
         if: value != 1
-            Platform\text_code\line("differs int_gt_C", value)
+            Platform.text_code\line("differs int_gt_C", value)
             failed := failed + 1
         value := IntFamily\c131()
         if: value != 1
-            Platform\text_code\line("differs int_ge_L", value)
+            Platform.text_code\line("differs int_ge_L", value)
             failed := failed + 1
         value := IntFamily\c132()
         if: value != 1
-            Platform\text_code\line("differs int_ge_V", value)
+            Platform.text_code\line("differs int_ge_V", value)
             failed := failed + 1
         value := IntFamily\calc\c133(6, 4, 3, 2)
         if: value != 1
-            Platform\text_code\line("differs int_ge_I", value)
+            Platform.text_code\line("differs int_ge_I", value)
             failed := failed + 1
         value := IntFamily\c134()
         if: value != 1
-            Platform\text_code\line("differs int_ge_F", value)
+            Platform.text_code\line("differs int_ge_F", value)
             failed := failed + 1
         value := IntFamily\c135()
         if: value != 1
-            Platform\text_code\line("differs int_ge_C", value)
+            Platform.text_code\line("differs int_ge_C", value)
             failed := failed + 1
         value := IntFamily\c136()
         if: value != 4
-            Platform\text_code\line("differs int_cond_L", value)
+            Platform.text_code\line("differs int_cond_L", value)
             failed := failed + 1
         value := IntFamily\c137()
         if: value != 4
-            Platform\text_code\line("differs int_cond_V", value)
+            Platform.text_code\line("differs int_cond_V", value)
             failed := failed + 1
         value := IntFamily\calc\c138(6, 4, 3, 2)
         if: value != 4
-            Platform\text_code\line("differs int_cond_I", value)
+            Platform.text_code\line("differs int_cond_I", value)
             failed := failed + 1
         value := IntFamily\c139()
         if: value != 4
-            Platform\text_code\line("differs int_cond_F", value)
+            Platform.text_code\line("differs int_cond_F", value)
             failed := failed + 1
         value := IntFamily\c140()
         if: value != 4
-            Platform\text_code\line("differs int_cond_C", value)
+            Platform.text_code\line("differs int_cond_C", value)
             failed := failed + 1
         value := IntFamily\c141()
         if: value != 6
-            Platform\text_code\line("differs int_call_L", value)
+            Platform.text_code\line("differs int_call_L", value)
             failed := failed + 1
         value := IntFamily\c142()
         if: value != 6
-            Platform\text_code\line("differs int_call_V", value)
+            Platform.text_code\line("differs int_call_V", value)
             failed := failed + 1
         value := IntFamily\calc\c143(6, 4, 3, 2)
         if: value != 6
-            Platform\text_code\line("differs int_call_I", value)
+            Platform.text_code\line("differs int_call_I", value)
             failed := failed + 1
         value := IntFamily\c144()
         if: value != 6
-            Platform\text_code\line("differs int_call_F", value)
+            Platform.text_code\line("differs int_call_F", value)
             failed := failed + 1
         value := IntFamily\c145()
         if: value != 6
-            Platform\text_code\line("differs int_call_C", value)
+            Platform.text_code\line("differs int_call_C", value)
             failed := failed + 1
         value := IntFamily\c146()
         if: value != 30
-            Platform\text_code\line("differs int_index_L", value)
+            Platform.text_code\line("differs int_index_L", value)
             failed := failed + 1
         value := IntFamily\c147()
         if: value != 30
-            Platform\text_code\line("differs int_index_V", value)
+            Platform.text_code\line("differs int_index_V", value)
             failed := failed + 1
         value := IntFamily\calc\c148(6, 4, 3, 2)
         if: value != 30
-            Platform\text_code\line("differs int_index_I", value)
+            Platform.text_code\line("differs int_index_I", value)
             failed := failed + 1
         value := IntFamily\c149()
         if: value != 30
-            Platform\text_code\line("differs int_index_F", value)
+            Platform.text_code\line("differs int_index_F", value)
             failed := failed + 1
         value := IntFamily\c150()
         if: value != 30
-            Platform\text_code\line("differs int_index_C", value)
+            Platform.text_code\line("differs int_index_C", value)
             failed := failed + 1
         value := IntFamily\c151()
         if: value != 6
-            Platform\text_code\line("differs int_path_F", value)
+            Platform.text_code\line("differs int_path_F", value)
             failed := failed + 1
         value := IntFamily\c152()
         if: value != 7
-            Platform\text_code\line("differs int_preinc_V", value)
+            Platform.text_code\line("differs int_preinc_V", value)
             failed := failed + 1
         value := IntFamily\calc\c153(6, 4, 3, 2)
         if: value != 7
-            Platform\text_code\line("differs int_preinc_I", value)
+            Platform.text_code\line("differs int_preinc_I", value)
             failed := failed + 1
         value := IntFamily\c154()
         if: value != 7
-            Platform\text_code\line("differs int_preinc_F", value)
+            Platform.text_code\line("differs int_preinc_F", value)
             failed := failed + 1
         value := IntFamily\c155()
         if: value != 5
-            Platform\text_code\line("differs int_predec_V", value)
+            Platform.text_code\line("differs int_predec_V", value)
             failed := failed + 1
         value := IntFamily\calc\c156(6, 4, 3, 2)
         if: value != 5
-            Platform\text_code\line("differs int_predec_I", value)
+            Platform.text_code\line("differs int_predec_I", value)
             failed := failed + 1
         value := IntFamily\c157()
         if: value != 5
-            Platform\text_code\line("differs int_predec_F", value)
+            Platform.text_code\line("differs int_predec_F", value)
             failed := failed + 1
         value := IntFamily\c158()
         if: value != 6
-            Platform\text_code\line("differs int_postinc_V", value)
+            Platform.text_code\line("differs int_postinc_V", value)
             failed := failed + 1
         value := IntFamily\calc\c159(6, 4, 3, 2)
         if: value != 6
-            Platform\text_code\line("differs int_postinc_I", value)
+            Platform.text_code\line("differs int_postinc_I", value)
             failed := failed + 1
         value := IntFamily\c160()
         if: value != 6
-            Platform\text_code\line("differs int_postinc_F", value)
+            Platform.text_code\line("differs int_postinc_F", value)
             failed := failed + 1
         value := IntFamily\c161()
         if: value != 6
-            Platform\text_code\line("differs int_postdec_V", value)
+            Platform.text_code\line("differs int_postdec_V", value)
             failed := failed + 1
         value := IntFamily\calc\c162(6, 4, 3, 2)
         if: value != 6
-            Platform\text_code\line("differs int_postdec_I", value)
+            Platform.text_code\line("differs int_postdec_I", value)
             failed := failed + 1
         value := IntFamily\c163()
         if: value != 6
-            Platform\text_code\line("differs int_postdec_F", value)
+            Platform.text_code\line("differs int_postdec_F", value)
             failed := failed + 1
         if: failed > 0
             return: 1

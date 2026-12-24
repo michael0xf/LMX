@@ -8,4 +8,4 @@
 # into the slot `launch` of the Thread and hands the Thread to the function of R0; the walk writes a call of
 # Thread\ref_lmx\current() in the code of the root as that formal (the unit, 20 December). The file is ONE expression: a local
 # of the root code is not found by its use in a later statement yet (Sonnet, 20 December).
-Tool\arena_launch\run(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) Thread\item_to_ref_lmx\launch(Thread\ref_lmx\current()))
+Tool.arena_launch\run(Thread.item_to_ref_KernelArena\arena(Thread.ref_lmx\current()) Thread.item_to_ref_lmx\launch(Thread.ref_lmx\current()))

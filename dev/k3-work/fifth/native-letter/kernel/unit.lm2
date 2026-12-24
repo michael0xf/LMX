@@ -96,6 +96,7 @@ immutable:
                 state\pieces_written := 0U
                 state\piece_statement := 0
                 state\piece_call_count := 0U
+                state\piece_catches := 0
                 # of the records a selected Structure's unit declares only those it spells: KernelLmx and KernelArena are written by the walk as words
                 arena\spelled_names := 0
                 arena\spelled_count := 0U
@@ -580,6 +581,10 @@ immutable:
                     if: start[at] = ';'
                         at := at + 1U
                 state\callee := 0
+                # what the interpreter of this program will call by its C: the library of a TYPE that the program writes (kernel/interpreter_numbers.lm2)
+                if: state\r0 != 0
+                    if: InterpreterNumbers\state_root_to_int\reached(state root) != 0
+                        return: 1
                 # the code of the root of the program, R0 (the lines of the program file, the last text of the one graph): the pseudo-method `R0\R0\R0` whose statements are all the cells of the root, in order, by the rule of CODE (a module, an include and a comment write nothing);
                 # its text is written first, so that the calls it makes are on the work list, and stands at the end of the unit
                 r0sink :@LowerText 0

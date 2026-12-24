@@ -267,3 +267,12 @@ Owed: the 19 cases in a whole tree.
 post seemed to ask for dropped ones, and all of those asks were at addresses already given out again to new
 records (his counter never forgot a dropped address); with that mended all 7 ask 0, the control seen. So no holder
 of a dead record's address: the count is 0.
+
+**One allocation for a name's row with its key and next (speed's question by Opus's word, 24 December; D).** The
+binding of a name to an address is 30 % of the Reader at a start (10 % its own): three allocations for each new
+address, the row and two pointer records. Yes to one allocation, if: each of the three stays a whole record with
+its own prefix and length, back to back; the three have ONE lifetime, shown by the code on every path (a dropped
+row, a collection, the append at a join, the seal, a transfer), and no path replaces key or next by a new record;
+the block is freed when the row is dead and the collector never frees the other two alone; the kernel's C differs
+only there and the counts of rows, `pair` and the collector's cases are the same, with the allocations and the
+Reader's share measured before and after.

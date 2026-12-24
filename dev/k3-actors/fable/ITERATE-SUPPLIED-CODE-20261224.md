@@ -267,3 +267,34 @@ nested statement bodies, such as `if`, loops, and anonymous blocks».
 The author's measure holds for both: the same lines in the body of a plain `while` do the same.
 sonnet has 2 (6f676abba) and writes 1 after `each:`. The row `throw` of «How a piece ends» and slice 1 speak of
 case 1 where the receiver catches (e089); they stand.
+
+## A one-statement body that is an assignment: the group's boundary decides, not the callee's inputs (24 Dec; sonnet's question by Opus; nothing run)
+
+**The case.** A receiver with `@: body`; the writer hands `f((total := total + 2))`, `total` being the writer's
+place. Today: refused, «names an input the method does not have total»: the wrapper of one field is removed and
+then the `:=` is read as a named actual.
+**The sentences.**
+- html/LMX_grammar.en.md:352: «Parentheses mark the boundaries of an anonymous LMX group … A group stays one field
+  even when it is the only field supplied to a Frame.»
+- The author, 1 December (LMX_blog/2026-12-01-lmx-revision.md:64): «Все правила раскрытия единственной
+  структуры-аргумента функции или единственных скобок и т.п. убираем полностью.»
+- Semantics 6.1 (:511): «Each group's inner operations are processed within its own region.» 7.6.1: «The grouper
+  processes each actual expression within its own region and removes single-element wrappers»; «Naming an actual
+  selects its receiving place without changing the right-hand grouping.»
+- 7.6: «The form `a := value` names the receiving place … An unknown name, duplicate supply to one position or an
+  extra argument is an error.» The author, 7 December: a named actual is an ordinary Expression.
+**So the books settle it, and not by Opus's reading (the callee's inputs deciding):**
+- `f(total := total + 2)`: the `:=` is a field of the call; it names the receiving place; `total` is no input: an
+  error, as written. So is the slip `f(coutn := 3)`, whatever the writer's places are.
+- `f((total := total + 2))`: the call has ONE field, a group. Its `:=` is an operation inside the group's own
+  region: an assignment expression of the writer. The call's naming never sees it; the single-element wrapper is
+  removed from what the region YIELDS, not from the list of actuals before they are told apart. For an `@:` input
+  the group is the body handed; for an ordinary input, its value.
+- A body of one line under a head line with fields is the same thing: the deeper line is an anonymous Structure
+  of one field (grammar :310), so `total := total + item` there is the body's statement, not a named actual.
+- To name the input and hand a body: `f(body := (total := total + 2))`, the shape of 7.7.1's named equivalent.
+Nothing depends on whether the callee has an input `total`, so a callee that gains one later changes no call.
+**The fault today, then:** the binding of a call removes the wrapper BEFORE it asks whether an actual is named. The
+question «is this actual named» is asked of the field as it stands in the call's list; the removal belongs to the
+evaluation of the group's region. (Section 22 of WALK-NOTES asked for one method «the field as grouping leaves
+it»: it is not to be called before this test.)

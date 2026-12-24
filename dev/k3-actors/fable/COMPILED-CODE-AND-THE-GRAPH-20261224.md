@@ -304,3 +304,33 @@ as the names' lookup by address answers for such an address; what that is today 
 handed is the referenced Structure's own `parent`, read at the call (:869, :2250). (3) No row in a native Thread is
 a failure told by words, never a jump. (4) The measure comes before the code: how many calls through a reference
 one translation makes and at which sites; a memo of plain words beside the lookup only if the count asks for it.
+
+## The share «a reference to a method holds its Structure's address»: the facts are in, and the rule is by the TYPE of the place (24 Dec; D; nothing run by me)
+
+**Facts.** speed (main 5c0eac765, speed/ref; 334 sites of the ready C instrumented): over one translation of the whole
+kernel compiled code makes NO call through a method reference; the control `interpreter_check` makes 8, at 3 sites.
+fifth (read, not run): the lookup of a row and the lookup of a name by address search only the arena they are given
+(tables.lm2 `native_row`, names.lm2), no other arena behind it; the kernel's rows are bound into the ROOT arena at
+the start (stub.lm2 about :200-225) and the program's after them; a graph copied to another arena carries its rows
+(graph_transfer.lm2 about :500, :543); the canonical arena gets none. finder (METHOD-ADDRESS-SITES.md): where a
+method's address becomes a value, where the kind is decided, where a call goes through it.
+**So:**
+1. **No memo, and no shortcut in the cell.** The plain lookup by address is the whole of the cost, and nothing hot
+   pays it.
+2. **The rule is by the declared TYPE of the PLACE, never by what the Structure holds.** A place whose TYPE is a
+   signature of the graph, a bare `@`, or `lmx`, holds the Structure's address (:1881, :869, :97). A place whose
+   TYPE is a function TYPE of C (a door's parameter, a function TYPE of the layout, as the kernel's callback
+   entries are) holds machine code: «Raw machine interfaces remain on the L2 side» (:830). Where a method is given
+   to a place of the second kind, the translator takes the entry from the row there, once; a method with no
+   machine code is refused there by its name. The other direction, machine code into a place of the first kind, is
+   not offered.
+3. **Which arena:** the running Thread's, and only that. A reference of the language points into the graph the
+   Thread holds, and that graph carries its rows, also after a copy. A Structure whose row the Thread's arena does
+   not hold (today: a kernel method named from a made Thread) gives a failure told by words, not a second place to
+   look in. Where the rows of the kernel's actors stand is share 4's, with their names; nothing is invented here.
+4. **The kernel's own sources:** a place that keeps an entry to be called natively or handed to C and is written
+   today as a bare `@` gets its function TYPE. How many such places there are is a count to make first (haiku,
+   from finder's list), for it is the size of the share.
+**The pieces, in order:** coder's `root_call_write` (the cell holds the Structure's address, the row, the thunk),
+which is in work; the count of 4; the translator's rule of 2 with the interpreter's twin; the kernel's places of 4;
+then `is_method`, `holds_code` and `holds_method` lose their last use as a guess of what a reference is.

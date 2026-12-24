@@ -1,0 +1,44 @@
+# WHAT A DECIMAL DOES NOT TAKE in the interpreter, each a letter of its own that is refused in words; none of them stops the program, and what is right after them is still served
+Wrong:
+    good :int 0
+    one:
+        double:
+            d :decimal 0.5
+            x :double 0.5
+            if: d = x
+                Wrong\good := 100
+        into_int:
+            d :decimal 2
+            n :int 0
+            n := d
+            Wrong\good := 100
+        truth:
+            d :decimal 1
+            if: d
+                Wrong\good := 100
+        rest:
+            d :decimal 5
+            d := d % 2
+            Wrong\good := 100
+        right:
+            d :decimal 5000000000
+            if: d + 1 = 5000000001 && d / 4 = 1250000000
+                Wrong\good := Wrong\good + 1
+Counted:
+    n :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        if: Counted\n = 1
+            post:
+                ask:
+                    me\Wrong\one\double()
+                    me\Wrong\one\into_int()
+                    me\Wrong\one\truth()
+                    me\Wrong\one\rest()
+                    me\Wrong\one\right()
+        if: Counted\n < 12
+            sys.endturn()
+        return: (cast: (int) (Wrong\good != 1))
+Counted\go()

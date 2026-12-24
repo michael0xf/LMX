@@ -163,6 +163,323 @@ immutable:
                 Memory\address\free(source)
                 return: made
         ---
+        # THE ONE PLACE THAT ENCODES a written number as a `decimal`: the 16 bytes of IEEE 754 decimal128 in the DPD form (as decNumber's decQuad holds it), so the graph holds a finished record of a
+        # `decimal` place as of any other primitive (LMX_semantics :181). The bytes are little-endian, as on every target. 0 where the text is no number that 34 digits and the exponent range hold
+        # exactly (a suffix, hexadecimal, more digits): the declaration then stays its tree
+        arena_type_text_count_to_ref_byte:
+            arena :@KernelArena
+            type :@KernelLmx
+            text :@char
+            count :size_t
+            negate :int
+            return: @byte
+            # the scratch of the encoding is plain memory: a local Array takes the Thread's arena, and the graph of a program is built before any Thread
+            encoded:
+                scratch :@int (cast: (@int) Memory\count_size\allocate(96U sizeof(int)))
+                if: scratch = 0
+                    return: 0
+                made :@byte Numbers\arena_type_text_count_scratch_to_ref_byte\made(arena type text count negate scratch)
+                Memory\address\free(scratch)
+                return: made
+        ---
+        arena_type_text_count_scratch_to_ref_byte:
+            arena :@KernelArena
+            type :@KernelLmx
+            text :@char
+            count :size_t
+            negate :int
+            scratch :@int
+            return: @byte
+            made:
+                if: arena = 0 || type = 0 || text = 0 || count = 0U
+                    return: 0
+                at :size_t 0U
+                int: minus := 0
+                if: text[0] = '-'
+                    minus := 1
+                    at := 1U
+                if: negate != 0
+                    minus := 1 - minus
+                digits :@int scratch
+                int: kept := 0, any := 0, after := 0, pointed := 0
+                while: at < count && ((text[at] >= '0' && text[at] <= '9') || (text[at] = '.' && pointed = 0))
+                    if: text[at] = '.'
+                        pointed := 1
+                    else:
+                        any := 1
+                        if: pointed != 0
+                            after := after + 1
+                        if: kept != 0 || text[at] != '0'
+                            if: kept >= 34
+                                return: 0
+                            digits[kept] := (cast: (int) text[at]) - '0'
+                            kept := kept + 1
+                    at := at + 1U
+                if: any = 0
+                    return: 0
+                power :int 0
+                if: at < count && (text[at] = 'e' || text[at] = 'E')
+                    at := at + 1U
+                    int: down := 0, seen := 0
+                    if: at < count && (text[at] = '+' || text[at] = '-')
+                        down := (cast: (int) (text[at] = '-'))
+                        at := at + 1U
+                    while: at < count && text[at] >= '0' && text[at] <= '9'
+                        seen := 1
+                        if: power < 100000
+                            power := power * 10 + (cast: (int) text[at]) - '0'
+                        at := at + 1U
+                    if: seen = 0
+                        return: 0
+                    if: down != 0
+                        power := 0 - power
+                if: at != count
+                    return: 0
+                exponent :int power - after
+                # the exponent of the coefficient's last digit is from -6176 to 6111: above it the coefficient takes noughts (the clamp), below it only noughts may be dropped
+                while: exponent > 6111 && kept != 0 && kept < 34
+                    digits[kept] := 0
+                    kept := kept + 1
+                    exponent := exponent - 1
+                if: kept = 0 && exponent > 6111
+                    exponent := 6111
+                while: exponent < -6176 && kept != 0 && digits[kept - 1] = 0
+                    kept := kept - 1
+                    exponent := exponent + 1
+                if: kept = 0 && exponent < -6176
+                    exponent := -6176
+                if: exponent > 6111 || exponent < -6176
+                    return: 0
+                # 34 digits, the most significant first
+                full :@int scratch + 40
+                i :int 0
+                while: i < 34
+                    full[i] := 0
+                    i := i + 1
+                i := 0
+                while: i < kept
+                    full[34 - kept + i] := digits[i]
+                    i := i + 1
+                uint: biased := (cast: (uint) (exponent + 6176))
+                first :uint (cast: (uint) full[0])
+                uint: combination := ((biased >> 12U) << 3U) | first
+                if: first > 7U
+                    combination := 24U | ((biased >> 12U) << 1U) | (first & 1U)
+                ulonglong:
+                    low := (cast: (ulonglong) 0)
+                    high := (cast: (ulonglong) (biased & 4095U)) << 46U
+                high := high | ((cast: (ulonglong) combination) << 58U)
+                if: minus != 0
+                    high := high | ((cast: (ulonglong) 1) << 63U)
+                # eleven declets of three digits each, the lowest ten bits the last three digits
+                declet :int 0
+                while: declet < 11
+                    place_at :int 31 - 3 * declet
+                    bits :ulonglong (cast: (ulonglong) Numbers\left_middle_right_to_uint\declet(full[place_at] full[place_at + 1] full[place_at + 2]))
+                    shift :int 10 * declet
+                    if: shift + 10 <= 64
+                        low := low | (bits << (cast: (uint) shift))
+                    else:
+                        if: shift >= 64
+                            high := high | (bits << (cast: (uint) (shift - 64)))
+                        else:
+                            low := low | (bits << (cast: (uint) shift))
+                            high := high | (bits >> (cast: (uint) (64 - shift)))
+                    declet := declet + 1
+                held :@ulonglong (cast: (@ulonglong) (scratch + 80))
+                held[0] := low
+                held[1] := high
+                return: Records\arena_description_source\write(arena type (cast: (@byte) held))
+        ---
+        # the 10 bits of three decimal digits (densely packed decimal, Cowlishaw): the digits 8 and 9 take the small forms
+        left_middle_right_to_uint:
+            left :int
+            middle :int
+            right :int
+            return: uint
+            declet:
+                uint: a := (cast: (uint) left), b := (cast: (uint) middle), c := (cast: (uint) right)
+                uint: large := (cast: (uint) (left > 7)) * 4U + (cast: (uint) (middle > 7)) * 2U + (cast: (uint) (right > 7))
+                uint: pqr := a & 7U, stu := b & 7U, wxy := c & 7U, v := 0U
+                if: large = 1U
+                    v := 1U
+                    wxy := c & 1U
+                if: large = 2U
+                    v := 1U
+                    stu := (c & 6U) | (b & 1U)
+                    wxy := 2U | (c & 1U)
+                if: large = 4U
+                    v := 1U
+                    pqr := (c & 6U) | (a & 1U)
+                    wxy := 4U | (c & 1U)
+                if: large = 6U
+                    v := 1U
+                    pqr := (c & 6U) | (a & 1U)
+                    stu := b & 1U
+                    wxy := 6U | (c & 1U)
+                if: large = 5U
+                    v := 1U
+                    pqr := (b & 6U) | (a & 1U)
+                    stu := 2U | (b & 1U)
+                    wxy := 6U | (c & 1U)
+                if: large = 3U
+                    v := 1U
+                    stu := 4U | (b & 1U)
+                    wxy := 6U | (c & 1U)
+                if: large = 7U
+                    v := 1U
+                    pqr := a & 1U
+                    stu := 6U | (b & 1U)
+                    wxy := 6U | (c & 1U)
+                return: (pqr << 7U) | (stu << 4U) | (v << 3U) | wxy
+        ---
+        # THE WAY BACK of the one encoder: the spelling of a decimal record that reads back to the same bytes, the exponent too (`0.10` stays `0.10`), as decNumber's to-scientific-string writes
+        # it; no library. The length written into out (43 bytes at least), 0 where the record holds an infinity or no number (nothing written reads as them)
+        record_text_to_int:
+            record :@byte
+            out :@char
+            return: int
+            spelled:
+                scratch :@int (cast: (@int) Memory\count_size\allocate(48U sizeof(int)))
+                if: scratch = 0
+                    return: 0
+                length_of :int Numbers\record_text_scratch_to_int\written(record out scratch)
+                Memory\address\free(scratch)
+                return: length_of
+        ---
+        record_text_scratch_to_int:
+            record :@byte
+            out :@char
+            scratch :@int
+            return: int
+            written:
+                held :@ulonglong (cast: (@ulonglong) scratch)
+                Memory\destination_source_count\copy((cast: (@byte) held) record 16U)
+                ulonglong: low := held[0], high := held[1]
+                combination :uint (cast: (uint) (high >> 58U)) & 31U
+                if: combination >= 30U
+                    return: 0
+                uint: top := combination >> 3U, first := combination & 7U
+                if: (combination >> 3U) = 3U
+                    top := (combination >> 1U) & 3U
+                    first := 8U + (combination & 1U)
+                exponent :int (cast: (int) ((top << 12U) | (cast: (uint) ((high >> 46U) & 4095ULL)))) - 6176
+                digits :@int scratch + 8
+                digits[0] := (cast: (int) first)
+                declet :int 10
+                while: declet >= 0
+                    shift :int 10 * declet
+                    bits :ulonglong 0ULL
+                    if: shift + 10 <= 64
+                        bits := low >> (cast: (uint) shift)
+                    else:
+                        if: shift >= 64
+                            bits := high >> (cast: (uint) (shift - 64))
+                        else:
+                            bits := (low >> (cast: (uint) shift)) | (high << (cast: (uint) (64 - shift)))
+                    place_at :int 31 - 3 * declet
+                    Numbers\ten_digits_to_int\declet((cast: (uint) (bits & 1023ULL)) @digits[place_at])
+                    declet := declet - 1
+                lead :int 0
+                while: lead < 33 && digits[lead] = 0
+                    lead := lead + 1
+                int: count := 34 - lead, at := 0
+                if: (high >> 63U) != 0ULL
+                    out[at] := '-'
+                    at := at + 1
+                adjusted :int exponent + count - 1
+                i :int 0
+                if: exponent <= 0 && adjusted >= -6
+                    if: exponent = 0
+                        while: i < count
+                            out[at] := (cast: (char) ('0' + digits[lead + i]))
+                            at := at + 1
+                            i := i + 1
+                    else:
+                        before :int count + exponent
+                        if: before <= 0
+                            out[at] := '0'
+                            out[at + 1] := '.'
+                            at := at + 2
+                            zeros :int 0 - before
+                            while: zeros > 0
+                                out[at] := '0'
+                                at := at + 1
+                                zeros := zeros - 1
+                        while: i < count
+                            if: i = before && before > 0
+                                out[at] := '.'
+                                at := at + 1
+                            out[at] := (cast: (char) ('0' + digits[lead + i]))
+                            at := at + 1
+                            i := i + 1
+                else:
+                    while: i < count
+                        if: i = 1
+                            out[at] := '.'
+                            at := at + 1
+                        out[at] := (cast: (char) ('0' + digits[lead + i]))
+                        at := at + 1
+                        i := i + 1
+                    out[at] := 'E'
+                    out[at + 1] := '+'
+                    if: adjusted < 0
+                        out[at + 1] := '-'
+                        adjusted := 0 - adjusted
+                    at := at + 2
+                    scale :int 1000
+                    while: scale > 1 && adjusted < scale
+                        scale := scale / 10
+                    while: scale > 0
+                        out[at] := (cast: (char) ('0' + adjusted / scale % 10))
+                        at := at + 1
+                        scale := scale / 10
+                out[at] := '\0'
+                return: at
+        ---
+        # the three decimal digits of a declet (densely packed decimal), into the three cells at three
+        ten_digits_to_int:
+            bits :uint
+            three :@int
+            return: int
+            declet:
+                uint: pqr := bits >> 7U, stu := (bits >> 4U) & 7U, v := (bits >> 3U) & 1U, wxy := bits & 7U
+                uint: left := pqr, middle := stu, right := wxy
+                if: v = 1U
+                    wx :uint wxy >> 1U
+                    y :uint wxy & 1U
+                    if: wx = 0U
+                        right := 8U + y
+                    if: wx = 1U
+                        middle := 8U + (stu & 1U)
+                        right := (stu & 6U) | y
+                    if: wx = 2U
+                        left := 8U + (pqr & 1U)
+                        right := (pqr & 6U) | y
+                    if: wx = 3U
+                        st :uint stu >> 1U
+                        u :uint stu & 1U
+                        if: st = 0U
+                            left := 8U + (pqr & 1U)
+                            middle := 8U + u
+                            right := (pqr & 6U) | y
+                        if: st = 1U
+                            left := 8U + (pqr & 1U)
+                            middle := (pqr & 6U) | u
+                            right := 8U + y
+                        if: st = 2U
+                            left := pqr
+                            middle := 8U + u
+                            right := 8U + y
+                        if: st = 3U
+                            left := 8U + (pqr & 1U)
+                            middle := 8U + u
+                            right := 8U + y
+                three[0] := (cast: (int) left)
+                three[1] := (cast: (int) middle)
+                three[2] := (cast: (int) right)
+                return: 0
+        ---
         arena_record_to_int:
             arena :@KernelArena
             record :@byte

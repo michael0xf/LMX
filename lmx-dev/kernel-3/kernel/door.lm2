@@ -225,6 +225,7 @@ immutable:
                 input\first := empty
                 input\last := empty
                 lane :@KernelLmx RunningWork\arena_entry_argument\prepare(arena @(Door\payload\listen) input)
+                input\lane := lane
                 if: lane = 0 || RunningWork\item\launch(lane) != 0
                     Memory\address\free(input)
                     Memory\address\free(empty)
@@ -519,6 +520,11 @@ immutable:
             return: @KernelLmx
             # the text of an answer: made as a graph and written by the one writer of the language, so that the reader reads it back
             document:
+                # the kernel has no text of a decimal's cell yet (mac-numbers writes it): the agent is told so, and not shown its bytes as an integer
+                if: record != 0
+                    if: Types\arena_type_to_int\decimal_cell(arena Records\value\type_of(record)) != 0
+                        record := 0
+                        words := "a value of the TYPE decimal has no text yet"
                 count :size_t 0U
                 if: record != 0
                     count := count + 1U

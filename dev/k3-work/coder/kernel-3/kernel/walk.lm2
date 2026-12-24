@@ -17197,6 +17197,42 @@ immutable:
                     at := at + 1U
                 return: 0
         ---
+        state_slot_guarded_to_int:
+            state :@WalkState
+            root :@@
+            target :@@
+            guarded :int
+            return: int
+            # whether target, found under root, stands where C decides whether or how often it is computed: the right of `&&` and `||`, a branch of `choose`, the test or the step of a loop;
+            # 1 it does, 0 it does not, -1 it is not under root
+            within:
+                arena :@KernelArena state\arena
+                if: root = 0
+                    return: -1
+                if: root = target
+                    return: guarded
+                field :int Printer\arena_place\field(arena root)
+                if: field != Printer\field\frame && field != Printer\field\group && field != Printer\field\square && field != Printer\field\declaration
+                    return: -1
+                holder :@KernelLmx (cast: (@KernelLmx) root@)
+                head :@KernelLmx Names\arena_slot\lookup(arena root)
+                cells :@@ (cast: (@@) holder\storage)
+                at :size_t 0U
+                while: at < length(holder)
+                    deeper :int guarded
+                    if: field = Printer\field\frame && head != 0
+                        if: Walk\lmx_text_to_int\among(head "&& || choose") != 0 && at != 0U
+                            deeper := 1
+                        if: Walk\lmx_text_to_int\among(head "while until") != 0 && at = 0U
+                            deeper := 1
+                        if: Printer\arena_name_word\equals(arena head "for") != 0 && (at = 1U || at = 2U)
+                            deeper := 1
+                    found :int Walk\state_slot_guarded_to_int\within(state cells + at target deeper)
+                    if: found != -1
+                        return: found
+                    at := at + 1U
+                return: -1
+        ---
         state_slot_literal_to_int:
             state :@WalkState
             slot :@@
@@ -17218,7 +17254,8 @@ immutable:
                 field :int Printer\arena_place\field(arena slot)
                 square :@@ 0
                 if: field = Printer\field\square
-                    # the local is made once, before the statement, so every element is a finished value: a written literal, a minus over one included. A call here would be computed before a `&&` that may
+                    # the local is made once, before the statement. An element that is computed (a call) may stand in it where C orders nothing (LMX_blog/2026-12-20-no-evaluation-order-beyond-c.md);
+                    # not where C itself decides whether or how often: that stays a written value only. A call here would be computed before a `&&` may
                     # not reach it, and once for a loop that reaches it at every turn
                     listed :@KernelLmx (cast: (@KernelLmx) slot@)
                     items :@@ (cast: (@@) listed\storage)
@@ -17232,7 +17269,8 @@ immutable:
                                 item := (cast: (@@) negated\storage)
                                 item_field := Printer\arena_place\field(arena item)
                         if: item_field != Printer\field\literal && item_field != Printer\field\record && item_field != Printer\field\comment && item_field != Printer\field\string_mark && item_field != Printer\field\mark && item_field != Printer\field\skip
-                            return: -1
+                            if: (item_field != Printer\field\frame && item_field != Printer\field\atom && item_field != Printer\field\group) || Walk\state_slot_guarded_to_int\within(state state\statement_cell slot 0) != 0
+                                return: -1
                         item_at := item_at + 1U
                     square := slot
                 else:

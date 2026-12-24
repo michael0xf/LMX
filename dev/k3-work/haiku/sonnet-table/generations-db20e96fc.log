@@ -1,0 +1,22 @@
+=== the generations of /tmp/k3-haiku-tree-db20b
+the commit: db20e96fc
+--- generation 1: the tool that stands, /home/mtk/k3-tool/lmx (sha256 3fd3849933de0eeabe5f95fe74dcb2ba7cf56c0bd216c9342c5c4d4fb3057e95), the kernel of main 1df1a8fcc; a tree older than that kernel may lack a method its C calls
+--- product 1, by generation 1: exit 0, the greatest resident set 395044 KiB, 77.41 s
+every method is walked, for: the program has no C and text of its own beside it
+tool: text: 0 bytes taken as stored, 4289080 written
+tool: the C and the text of the tool are not both beside it: the C of this product carries no mark of its writer, and no tool takes it as written
+--- product 1 built by TinyCC (0 warnings): exit 0, the greatest resident set 11880 KiB, 0.22 s
+--- product 2, by product 1: exit 0, the greatest resident set 394704 KiB, 49.51 s
+every method is walked, for:
+the C beside the program was written by another kernel
+tool: text: 0 bytes taken as stored, 4289080 written
+--- product 2 built by TinyCC (0 warnings): exit 0, the greatest resident set 11932 KiB, 0.12 s
+--- product 3, by product 2: exit 0, the greatest resident set 397968 KiB, 46.59 s
+every method is walked, for:
+the program is the tool itself
+tool: text: 0 bytes taken as stored, 4289080 written
+a/2: C cd05301505b969e9baf834d663bd997fea82632b29d52d99256207f3867643df (4626851 bytes), text e676abb590ceea910b4b4d10feb085364c384e6c28f278f289af8839c47cda35 (4289080 bytes)
+b/3: C df3eccb5bd6170382ad6bbc9943a99a77f83f8f01f6fe1c0e7e1f14fe0b9965c (4626851 bytes), text e676abb590ceea910b4b4d10feb085364c384e6c28f278f289af8839c47cda35 (4289080 bytes)
+b/4: C df3eccb5bd6170382ad6bbc9943a99a77f83f8f01f6fe1c0e7e1f14fe0b9965c (4626851 bytes), text e676abb590ceea910b4b4d10feb085364c384e6c28f278f289af8839c47cda35 (4289080 bytes)
+product 1 differs from product 2: the change alters what the translator writes; lines of the C that differ: 2
+=== GENERATIONS EQUAL

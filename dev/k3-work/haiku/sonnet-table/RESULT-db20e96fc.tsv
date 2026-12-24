@@ -1,0 +1,26 @@
+plain_assign	PASS
+plain_break	PASS
+plain_call_with_body	PASS
+plain_caller_array	PASS
+plain_continue	PASS
+plain_decl_init	PASS
+plain_decl_no_init	PASS
+plain_group_parens	PASS
+plain_if_else	PASS
+plain_nested_while	PASS
+plain_plus_eq	PASS
+plain_pointer	PASS
+plain_return_value	PASS
+recv_assign	REFUSED the tool's exit 11: the call names an input the method does not have total
+recv_break	PASS
+recv_call_with_body	PASS
+recv_caller_array	PASS
+recv_continue	PASS
+recv_decl_init	PASS
+recv_decl_no_init	PASS
+recv_group_parens	REFUSED the tool's exit 11: the call names an input the method does not have total
+recv_if_else	PASS
+recv_nested_while	PASS
+recv_plus_eq	PASS
+recv_pointer	PASS
+recv_return_value	PASS

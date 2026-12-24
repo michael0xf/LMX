@@ -12521,80 +12521,75 @@ immutable:
             # the operand of a `sizeof` that is an Array (a value, or a written Array TYPE): written `(N * sizeof(T))` where every extent is known, `(x\length * sizeof(T))` where one is known at run only.
             # -1 = the operand is no Array (a pointer to one is a pointer) and is written as it stands
             array_size:
-                state :@WalkState
-                slot :@@
-                text :@LowerText
-                return: int
-                measured:
-                    arena :@KernelArena state\arena
-                    written :int 0
-                    held :@KernelLmx 0
-                    if: Printer\arena_place\field(arena slot) != Printer\field\atom
-                        given_head :@KernelLmx (cast: (@KernelLmx) slot@)
-                        status :int 0
-                        held := Builder\arena_head_status_to_ref_lmx\classify(arena given_head @status 0 0 Walk\state_head_to_ref_lmx\base(state given_head))
-                        if: held != 0 && status = 0 && Walk\arena_type_to_int\array(arena held) != 0 && Walk\arena_type_to_int\pointer(arena held) = 0
-                            written := 1
-                        else:
-                            held := 0
-                    if: written = 0
-                        shown :@WalkType Walk\state_to_ref_type\cell(state)
-                        if: shown = 0
-                            return: -1
-                        kept_form :@char state\form
-                        kept_form_name :@KernelLmx state\form_name
-                        kept_form_statement :@@ state\form_statement
-                        kept_ruled :int state\ruled
-                        kept_callee :@KernelLmx state\callee
-                        kept_wanted :@KernelLmx state\wanted
-                        outcome :int Walk\state_slot_out_to_int\type(state slot shown)
-                        state\top := state\top - 1U
-                        state\form := kept_form
-                        state\form_name := kept_form_name
-                        state\form_statement := kept_form_statement
-                        state\ruled := kept_ruled
-                        state\callee := kept_callee
-                        state\wanted := kept_wanted
-                        if: outcome != 0 || shown\type = 0 || Walk\arena_type_to_int\array(arena shown\type) = 0 || Walk\arena_type_to_int\pointer(arena shown\type) != 0
-                            return: -1
-                        held := shown\type
-                    fields :@KernelTypeFields (cast: (@KernelTypeFields) held\storage)
-                    shape :@KernelLmx (cast: (@KernelLmx) (fields\axes)@)
-                    element :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
-                    if: shape = 0 || element = 0 || length(shape) = 0U
-                        return: Walk\state_form_to_int\note(state "array_form")
-                    # an element that is a Structure held by value has no C size that the walk knows
-                    if: Walk\arena_type_to_int\structure(arena element) != 0 && Walk\arena_type_to_int\pointer(arena element) = 0
-                        return: Walk\state_form_to_int\note(state "sizeof of an Array of Structures")
-                    size_t: product := 1U, at := 0U, open := 0U
-                    while: at < length(shape)
-                        extent :@byte (cast: (@byte) Records\owner_index_to_ref\read(shape at))
-                        if: extent != 0 && Records\value\type_of(extent) = Types\arena_to_ref_lmx\size(arena)
-                            product := product * (cast: (@size_t) extent)@
-                        else:
-                            open := 1U
-                        at := at + 1U
-                    if: open != 0U && written != 0
-                        return: Walk\state_rule_to_int\refuse(state "the size of an Array TYPE of an open extent is not known")
-                    if: LowerOut\text_char_to_int\put(text '(') != 0
-                        return: 2
-                    if: open = 0U
-                        if: LowerOut\text_number_to_int\write(text product) != 0 || LowerOut\text_char_to_int\put(text 'U') != 0
-                            return: 2
+                arena :@KernelArena state\arena
+                written :int 0
+                held :@KernelLmx 0
+                if: Printer\arena_place\field(arena slot) != Printer\field\atom
+                    given_head :@KernelLmx (cast: (@KernelLmx) slot@)
+                    status :int 0
+                    held := Builder\arena_head_status_to_ref_lmx\classify(arena given_head @status 0 0 Walk\state_head_to_ref_lmx\base(state given_head))
+                    if: held != 0 && status = 0 && Walk\arena_type_to_int\array(arena held) != 0 && Walk\arena_type_to_int\pointer(arena held) = 0
+                        written := 1
                     else:
-                        measured_first :int Walk\state_slot_text_to_int\node(state slot text)
-                        if: measured_first != 0
-                            return: measured_first
-                        if: LowerOut\text_word_to_int\add(text "\\length") != 0
-                            return: 2
-                    if: LowerOut\text_word_to_int\add(text " * sizeof(") != 0
+                        held := 0
+                if: written = 0
+                    shown :@WalkType Walk\state_to_ref_type\cell(state)
+                    if: shown = 0
+                        return: -1
+                    kept_form :@char state\form
+                    kept_form_name :@KernelLmx state\form_name
+                    kept_form_statement :@@ state\form_statement
+                    kept_ruled :int state\ruled
+                    kept_callee :@KernelLmx state\callee
+                    kept_wanted :@KernelLmx state\wanted
+                    outcome :int Walk\state_slot_out_to_int\type(state slot shown)
+                    state\top := state\top - 1U
+                    state\form := kept_form
+                    state\form_name := kept_form_name
+                    state\form_statement := kept_form_statement
+                    state\ruled := kept_ruled
+                    state\callee := kept_callee
+                    state\wanted := kept_wanted
+                    if: outcome != 0 || shown\type = 0 || Walk\arena_type_to_int\array(arena shown\type) = 0 || Walk\arena_type_to_int\pointer(arena shown\type) != 0
+                        return: -1
+                    held := shown\type
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) held\storage)
+                shape :@KernelLmx (cast: (@KernelLmx) (fields\axes)@)
+                element :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+                if: shape = 0 || element = 0 || length(shape) = 0U
+                    return: Walk\state_form_to_int\note(state "array_form")
+                # an element that is a Structure held by value has no C size that the walk knows
+                if: Walk\arena_type_to_int\structure(arena element) != 0 && Walk\arena_type_to_int\pointer(arena element) = 0
+                    return: Walk\state_form_to_int\note(state "sizeof of an Array of Structures")
+                size_t: product := 1U, at := 0U, open := 0U
+                while: at < length(shape)
+                    extent :@byte (cast: (@byte) Records\owner_index_to_ref\read(shape at))
+                    if: extent != 0 && Records\value\type_of(extent) = Types\arena_to_ref_lmx\size(arena)
+                        product := product * (cast: (@size_t) extent)@
+                    else:
+                        open := 1U
+                    at := at + 1U
+                if: open != 0U && written != 0
+                    return: Walk\state_rule_to_int\refuse(state "the size of an Array TYPE of an open extent is not known")
+                if: LowerOut\text_char_to_int\put(text '(') != 0
+                    return: 2
+                if: open = 0U
+                    if: LowerOut\text_number_to_int\write(text product) != 0 || LowerOut\text_char_to_int\put(text 'U') != 0
                         return: 2
-                    spelled :int Walk\state_model_text_to_int\spelled(state element text)
-                    if: spelled != 0
-                        return: Walk\state_form_to_int\note(state "sizeof of an Array: its element TYPE has no spelling")
-                    if: LowerOut\text_word_to_int\add(text "))") != 0
+                else:
+                    measured_first :int Walk\state_slot_text_to_int\node(state slot text)
+                    if: measured_first != 0
+                        return: measured_first
+                    if: LowerOut\text_word_to_int\add(text "\\length") != 0
                         return: 2
-                    return: 0
+                if: LowerOut\text_word_to_int\add(text " * sizeof(") != 0
+                    return: 2
+                spelled :int Walk\state_model_text_to_int\spelled(state element text)
+                if: spelled != 0
+                    return: Walk\state_form_to_int\note(state "sizeof of an Array: its element TYPE has no spelling")
+                if: LowerOut\text_word_to_int\add(text "))") != 0
+                    return: 2
+                return: 0
             named_path:
                 generic :@KernelLmx 0
                 if: state\callee != 0 && state\call_bound != 0

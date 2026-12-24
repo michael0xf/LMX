@@ -256,3 +256,22 @@ library's own checks: exit 0.
 Read (D): the two differences are what one more component must give: seven more records in the system's root
 before the program's, and another text to stamp. The cost is the text alone, and small beside the kernel's own
 text, which every product carries the same way. Taken.
+
+## The short recipe with components besides the tool's own (23 Dec, late; on mac-numbers' question; D; nothing run)
+
+Today a recipe with `components:` builds a system from sources, and one without is a program for the tool's own
+system (`tool.lm2:659-683`). The library needs «the tool's own, and these besides».
+**Taken: `components:` beside `program:` (mac-numbers' form), said so that the word keeps ONE meaning:**
+- `components:` are the folders the tool reads into the SYSTEM's root. Always.
+- A recipe that has `program:` (or names no component at all, as today) is a program for the tool's own system:
+  the system's root holds the tool's own already, and the named components are read into it besides. A recipe
+  without `program:` builds a system from nothing, and its components are all of it. So the fact «the base is the
+  tool's own» is said by a word that exists and means it: this is a program.
+- **No refusal of the word `kernel`:** a folder's name is no word of the recipe (in `src/` the kernel is thirteen
+  folders). A folder that brings Structures the system has already is refused by the ordinary rule, in its
+  ordinary words.
+- The added components are read BEFORE the program, and the count that tells the system's cells from the program's
+  (`before`, the first line of the C) includes them: the splice, the `running` check and the names all lean on
+  that one boundary.
+- The same form serves a test that is kernel code built as a component (KERNEL-NAMES-AND-PROGRAM-NAMES).
+The places that write recipes write the line once each, from one list.

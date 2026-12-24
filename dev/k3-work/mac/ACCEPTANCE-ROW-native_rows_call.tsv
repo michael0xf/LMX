@@ -1,0 +1,1 @@
+native_rows_call	native_rows_call.lm2	NativeRowsCall\run	0	the row of a method found by its entry in the printed table (c.lm_native_rows), called through the thunk of its shape (c.lm_native_thunks) with actuals as addresses; six shapes called directly; first, middle and last through the table; codes 1-6 direct, 11-13 not found, 21-23 thunk status, 31-33 result

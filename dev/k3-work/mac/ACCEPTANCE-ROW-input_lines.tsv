@@ -1,0 +1,1 @@
+input_lines	input_lines.lm2	InputLinesCheck\run	0	the standard input line by line through a pipe: short lines, an empty one, 100000 bytes, CR LF as LF, a NUL inside, a last line with no end of line, then the end twice

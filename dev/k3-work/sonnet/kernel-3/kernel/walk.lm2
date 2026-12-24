@@ -4022,8 +4022,8 @@ immutable:
                     if: outcome != 0 || shown\type = 0 || shown\type = into
                         return: 1
                     # an int goes into a `bigint` place exactly, by the library's conversion; no other TYPE has a route, either way
-                    if: Types\arena_type_to_int\bigint_cell(arena into) != 0 && shown\type = Types\arena_to_ref_lmx\integer(arena)
-                        if: Walk\state_text_text_text_to_ref_lmx\library(state "BigInt" "int_to_bigint" "from") = 0
+                    if: Types\arena_type_to_int\bigint_cell(arena into) != 0 && Walk\arena_type_to_int\integral(arena shown\type) != 0
+                        if: Walk\state_text_text_text_to_ref_lmx\library(state "BigInt" (cast: (@char) Walk\arena_type_to_ref_char\widening(arena shown\type)) "from") = 0
                             state\wanted := Names\arena_slot\lookup(arena value)
                             Walk\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): BigInt")
                             return: 0
@@ -4231,8 +4231,8 @@ immutable:
                 state\callee := kept_callee
                 state\wanted := kept_wanted
                 from :@KernelLmx shown\type
-                if: outcome = 0 && from = Types\arena_to_ref_lmx\integer(arena) && Types\arena_type_to_int\bigint_cell(arena into) != 0
-                    widener :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "BigInt" "int_to_bigint" "from")
+                if: outcome = 0 && from != 0 && Types\arena_type_to_int\bigint_cell(arena into) != 0 && Types\arena_type_to_int\bigint_cell(arena from) = 0 && Walk\arena_type_to_int\integral(arena from) != 0
+                    widener :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "BigInt" (cast: (@char) Walk\arena_type_to_ref_char\widening(arena from)) "from")
                     if: widener = 0
                         return: 0
                     state\callee := widener
@@ -6627,11 +6627,29 @@ immutable:
                 block :@KernelLmx (cast: (@KernelLmx) slot@)
                 if: length(block) = 0U
                     return: Walk\state_form_to_int\note(state "square")
+                children :@@ (cast: (@@) block\storage)
+                # an anonymous value, `[]int: [1 2 3]` or `[]Model: [@Model @Model]` (the book's forms: a named or anonymous square initializer): nothing
+                # reads it, so where its items are literals, names and addresses there is nothing to write
+                if: length(block) = 1U && Printer\arena_place\field(arena children) = Printer\field\square
+                    only :@KernelLmx (cast: (@KernelLmx) children@)
+                    items :@@ (cast: (@@) only\storage)
+                    item :size_t 0U
+                    while: item < length(only)
+                        if: Records\value\type_of((cast: (@byte) items[item])) = Types\arena_to_ref_lmx\structure(arena)
+                            given :@KernelLmx (cast: (@KernelLmx) items[item])
+                            if: Printer\arena_place\field(arena items + item) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena items + item) "@") = 0 || length(given) != 1U || Printer\arena_place\field(arena (cast: (@@) given\storage)) != Printer\field\atom
+                                return: Walk\state_form_to_int\note(state "square")
+                        item := item + 1U
+                    return: 0
+                # `@[]@: a := @x, b := @y`, a group whose values are no squares, declares one variable a member
+                if: Printer\arena_place\field(arena children) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena children) ":=") != 0
+                    opening_pair :@KernelLmx (cast: (@KernelLmx) children@)
+                    if: length(opening_pair) = 2U && Printer\arena_place\field(arena (cast: (@@) opening_pair\storage) + 1U) != Printer\field\square
+                        return: Walk\state_slot_indent_text_to_int\block_declares(state slot indent text)
                 status :int 0
                 kind :@KernelLmx Walk\state_view_to_ref_lmx\classify(state Names\arena_slot\lookup(arena slot) @status 0 0 0)
                 if: kind = 0 || status != 0
                     return: Walk\state_form_to_int\note(state "square")
-                children :@@ (cast: (@@) block\storage)
                 child :size_t 0U
                 while: child < length(block)
                     pair_cell :@@ children + child
@@ -7440,7 +7458,11 @@ immutable:
                     while: stars < levels
                         LowerOut\text_char_to_int\put(text '@')
                         stars := stars + 1U
-                    LowerOut\text_lmx_to_int\add(text Walk\state_name_to_ref_lmx\c_word(state head))
+                    # a pointer to an Array, `@[]@`, is held as the address of its Structure; its head is no word of C
+                    if: Printer\arena_name\composite(arena head) != 0
+                        LowerOut\text_word_to_int\add(text "@KernelLmx")
+                    else:
+                        LowerOut\text_lmx_to_int\add(text Walk\state_name_to_ref_lmx\c_word(state head))
                     if: Printer\arena_place\field(arena members + at) = Printer\field\frame
                         pair :@KernelLmx (cast: (@KernelLmx) (members + at)@)
                         LowerOut\text_char_to_int\put(text ' ')
@@ -9263,6 +9285,40 @@ immutable:
                     line := line + 1U
                 return: 0
         ---
+        # whether the code at node writes the place called name by its bare name: an assignment whose left side is the name, `++` and `--` of it
+        state_node_text_size_to_int:
+            state :@WalkState
+            node :@KernelLmx
+            name :@KernelLmx
+            depth :size_t
+            return: int
+            writes:
+                arena :@KernelArena state\arena
+                if: node = 0 || depth > 4096U || Records\value\type_of((cast: (@byte) node)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                cells :@@ (cast: (@@) node\storage)
+                at :size_t 0U
+                while: at < length(node)
+                    kind :int Printer\arena_place\field(arena cells + at)
+                    if: kind != Printer\field\frame && kind != Printer\field\group && kind != Printer\field\square
+                        at := at + 1U
+                        continue
+                    child :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+                    if: child = 0 || Records\value\type_of((cast: (@byte) child)) != Types\arena_to_ref_lmx\structure(arena)
+                        at := at + 1U
+                        continue
+                    if: kind = Printer\field\frame
+                        head :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                        if: head != 0 && Walk\lmx_text_to_int\among(head ":= += -= *= /= %= &= |= ^= <<= >>= **= ++ --") != 0 && length(child) != 0U
+                            left :@@ (cast: (@@) child\storage)
+                            if: Printer\arena_place\field(arena left) = Printer\field\atom && Names\arena_slot\lookup(arena left) = name
+                                return: 1
+                    under :int Walk\state_node_text_size_to_int\writes(state child name depth + 1U)
+                    if: under != 0
+                        return: under
+                    at := at + 1U
+                return: 0
+        ---
         # whether name stands in the list `|a|b|`
         state_listed_name_to_int:
             state :@WalkState
@@ -9857,6 +9913,35 @@ immutable:
                 if: Types\arena_type_to_int\bigint_cell(arena shown\type) != 0
                     return: 4
                 return: 0
+            # the operand beside a bigint: 4 a bigint, 2 a signed (or logical) integer, 6 an unsigned one, 0 anything else
+            bigint_side:
+                arena :@KernelArena state\arena
+                shown :@WalkType Walk\state_to_ref_type\cell(state)
+                if: shown = 0
+                    return: 0
+                kept_form :@char state\form
+                kept_form_name :@KernelLmx state\form_name
+                kept_form_statement :@@ state\form_statement
+                kept_ruled :int state\ruled
+                kept_callee :@KernelLmx state\callee
+                kept_wanted :@KernelLmx state\wanted
+                outcome :int Walk\state_slot_out_to_int\type(state slot shown)
+                state\top := state\top - 1U
+                state\form := kept_form
+                state\form_name := kept_form_name
+                state\form_statement := kept_form_statement
+                state\ruled := kept_ruled
+                state\callee := kept_callee
+                state\wanted := kept_wanted
+                if: outcome != 0 || shown\type = 0
+                    return: 0
+                if: Types\arena_type_to_int\bigint_cell(arena shown\type) != 0
+                    return: 4
+                if: Walk\arena_type_to_int\integral(arena shown\type) = 0
+                    return: 0
+                if: Types\item_to_ref_lmx\numeric(shown\type) = Types\arena_to_ref_lmx\unsigned_class(arena)
+                    return: 6
+                return: 2
             # whether the cell holds a written whole number (decimal, 0x or octal, of any length, a minus before it or not): what a `bigint` place reads by its spelling
             bigint_literal:
                 arena :@KernelArena state\arena
@@ -15983,6 +16068,16 @@ immutable:
                     return: 0
                 return: read
         ---
+        arena_type_to_ref_char:
+            arena :@KernelArena
+            type :@KernelLmx
+            return: @char
+            # the method of BigInt that takes a machine integer of the TYPE
+            widening:
+                if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\unsigned_class(arena)
+                    return: "ulonglong_to_bigint"
+                return: "longlong_to_bigint"
+        ---
         text_count_whole_to_int:
             bytes :@char
             count :size_t
@@ -16011,11 +16106,13 @@ immutable:
             side :int
             text :@LowerText
             return: int
-            # the operand of a method of BigInt: 4 the value itself, 2 an int widened, 3 a written whole number read from its spelling. 0 written, else as the writer of a node answers
+            # the operand of a method of BigInt: 4 the value itself, 2 a signed integer widened, 6 an unsigned one, 3 a written whole number read from its spelling. 0 written, else as the writer of a node answers
             written:
                 reading :@KernelLmx 0
                 if: side = 2
-                    reading := Walk\state_text_text_text_to_ref_lmx\library(state "BigInt" "int_to_bigint" "from")
+                    reading := Walk\state_text_text_text_to_ref_lmx\library(state "BigInt" "longlong_to_bigint" "from")
+                if: side = 6
+                    reading := Walk\state_text_text_text_to_ref_lmx\library(state "BigInt" "ulonglong_to_bigint" "from")
                 if: side = 3
                     reading := Walk\state_text_text_text_to_ref_lmx\library(state "BigInt" "text_to_bigint" "from")
                 if: side != 4
@@ -16050,8 +16147,8 @@ immutable:
                     known := 1
                 if: compound = 0 && known = 0
                     return: -1
-                left_side :int Walk\state_slot_to_int\decimal_value(state operands)
-                right_side :int Walk\state_slot_to_int\decimal_value(state operands + 1U)
+                left_side :int Walk\state_slot_to_int\bigint_side(state operands)
+                right_side :int Walk\state_slot_to_int\bigint_side(state operands + 1U)
                 if: left_side != 4 && right_side != 4
                     return: -1
                 if: left_side = 4 && Walk\state_slot_to_int\bigint_literal(state operands + 1U) != 0
@@ -17584,9 +17681,12 @@ immutable:
                             found_here :int Walk\state_into_to_int\find(state @met)
                             state\want_name := sought
                             if: found_here = 1 && met\owner != 0 && met\owner != above
+                                # a place declared without `context:` is read all the same; only a direct write to it is refused (LMX_semantics 17.3.3)
                                 if: Walk\state_name_to_int\contextual(state met\owner sought) = 0
-                                    state\wanted := sought
-                                    return: Walk\state_form_to_int\note(state "a context place of the callee that the caller declares without context:")
+                                    writes :int Walk\state_node_text_size_to_int\writes(state state\callee sought 0U)
+                                    if: writes != 0
+                                        state\wanted := sought
+                                        return: Walk\state_rule_to_int\refuse(state "the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3)")
                                 if: LowerOut\text_char_to_int\put(text '@') != 0 || LowerOut\text_lmx_to_int\add(text sought) != 0
                                     return: 2
                                 passed := passed + 1U

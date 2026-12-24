@@ -7,6 +7,10 @@ Context:
     Worker:
         work:
             x := 9
+    Peeker:
+        return: int
+        peek:
+            return: x
 
 Library:
     x :int 10
@@ -41,6 +45,13 @@ Caller:
         Context\Worker\work()
         return: x
 
+# a place declared without `context:` is read all the same
+Plain:
+    return: int
+    run:
+        x :int 5
+        return: Context\Peeker\peek()
+
 Run:
     return: int
     run:
@@ -70,4 +81,6 @@ ContextChain:
             return: 3
         if: Bare\run() != 5
             return: 5
+        if: Plain\run() != 5
+            return: 6
         return: 0

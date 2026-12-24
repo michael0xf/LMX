@@ -1,0 +1,63 @@
+module	group	file:line	text
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_commit.lm2:36	            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena source @snapshot @token) != 0 || snapshot = 0 || token = 0
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_commit.lm2:46	                ArraySnapshot\arena_token_to_int\release(arena token)
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_commit.lm2:52	            cleanup := cleanup + ArraySnapshot\arena_token_to_int\release(arena token)
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot.lm2:12	        if: token != 0 && ArraySnapshot\arena_token_to_int\release(arena token) != 0
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot.lm2:39	            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena source @baseline_snapshot @baseline_token) != 0 || baseline_snapshot = 0 || basel
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot.lm2:44	            if: ArraySnapshot\arena_token_to_int\release(arena baseline_token) != 0
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot.lm2:84	            outcome :int ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena source @snapshot @token)
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot.lm2:113	            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena 0 @snapshot @token) = 0 || snapshot != 0 || token != 0
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot.lm2:117	            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena parent @snapshot @token) = 0 || snapshot != 0 || token != 0
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot.lm2:121	            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(0 source @snapshot @token) = 0 || snapshot != 0 || token != 0
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot.lm2:124	            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena source @snapshot @snapshot) = 0 || snapshot != 0
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot.lm2:127	            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena source 0 @token) = 0 || token != 0
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot.lm2:130	            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena source @snapshot 0) = 0 || snapshot != 0
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot.lm2:136	            invalid_storage :int ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena source @snapshot @token)
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot.lm2:145	            short_storage :int ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena source @snapshot @token)
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot.lm2:152	            invalid_length :int ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena source @snapshot @token)
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot.lm2:165	            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena fixed_array @fixed_snapshot @fixed_token) != 0 || fixed_snapshot = 0 || fixed_tok
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot.lm2:170	            if: ArraySnapshot\arena_token_to_int\release(arena fixed_token) != 0
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot.lm2:177	            shape_refusal :int ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena fixed_array @fixed_snapshot @fixed_token)
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot.lm2:180	                ArraySnapshot\arena_token_to_int\release(arena fixed_token)
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot.lm2:192	            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena empty @empty_snapshot @empty_token) != 0 || empty_snapshot = 0 || empty_token = 0
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot.lm2:197	            if: ArraySnapshot\arena_token_to_int\release(arena empty_token) != 0
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot.lm2:203	            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena source @snapshot @token) != 0 || snapshot = 0 || token = 0
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot_oom.lm2:44	            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(owner source @control @control_token) != 0 || control = 0 || control_token = 0
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot_oom.lm2:49	            if: ArraySnapshot\arena_token_to_int\release(owner control_token) != 0
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot_oom.lm2:113	            outcome :int ArraySnapshot\arena_source_snapshot_token_to_int\capture(owner source @snapshot @token)
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot_reason.lm2:42	            invalid :int ArraySnapshot\arena_source_snapshot_token_to_int\detailed(arena not_array @snapshot @token)
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot_reason.lm2:43	            if: invalid != ArraySnapshot\status\invalid || snapshot != 0 || token != 0 || (roots\execution_roots)@ != prior
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot_reason.lm2:47	            invalid := ArraySnapshot\arena_source_snapshot_token_to_int\detailed(arena foreign @snapshot @token)
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot_reason.lm2:48	            if: invalid != ArraySnapshot\status\invalid || snapshot != 0 || token != 0 || (roots\execution_roots)@ != prior
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot_reason.lm2:54	            invalid := ArraySnapshot\arena_source_snapshot_token_to_int\detailed(arena source @snapshot @token)
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot_reason.lm2:56	            if: invalid != ArraySnapshot\status\invalid || snapshot != 0 || token != 0 || (roots\execution_roots)@ != prior
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot_reason.lm2:60	            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena not_array @snapshot @token) != 1 || snapshot != 0 || token != 0 || (roots\executi
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot_reason.lm2:62	            if: ArraySnapshot\arena_source_snapshot_token_to_int\detailed(arena source @snapshot @token) != ArraySnapshot\status\ok || snapshot = 0 || token = 0
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot_reason.lm2:65	                ArraySnapshot\arena_token_to_int\release(arena token)
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot_reason.lm2:67	            if: ArraySnapshot\arena_token_to_int\release(arena token) != 0 || (roots\execution_roots)@ != prior
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot_reason.lm2:71	            if: ArraySnapshot\arena_source_snapshot_token_to_int\detailed(arena empty @snapshot @token) != ArraySnapshot\status\ok || snapshot = 0 || token = 0
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot_reason.lm2:74	                ArraySnapshot\arena_token_to_int\release(arena token)
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot_reason.lm2:76	            if: ArraySnapshot\arena_token_to_int\release(arena token) != 0 || (roots\execution_roots)@ != prior
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot_reason.lm2:99	            outcome :int ArraySnapshot\arena_source_snapshot_token_to_int\detailed(arena source @snapshot @token)
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot_reason.lm2:102	                ArraySnapshot\arena_token_to_int\release(arena token)
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot_reason.lm2:103	            if: outcome != ArraySnapshot\status\retain_refused || snapshot != 0 || token != 0 || (roots\execution_roots)@ != prior
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot_reason.lm2:137	            outcome :int ArraySnapshot\arena_source_snapshot_token_to_int\detailed(arena source @snapshot @token)
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot_reason.lm2:139	                ArraySnapshot\arena_token_to_int\release(arena token)
+array_snapshot	ArraySnapshot	lmx-dev/kernel-3/tests/array_snapshot_reason.lm2:140	            if: outcome != ArraySnapshot\status\copy_refused || snapshot != 0 || token != 0 || (roots\execution_roots)@ != prior
+array_snapshot	array_snapshot	tools/layout_src.sh:23	        records) echo "records runtime_records record_words arrays array_commit array_snapshot" ;;
+array_snapshot	array_snapshot	tools/lmx_dev/acceptance_cases.tsv:24	array_snapshot array_snapshot.lm2 ArraySnapshotCheck\run 0 
+array_commit	ArrayCommit	lmx-dev/kernel-3/tests/array_commit.lm2:76	            if: ArrayCommit\arena_destination_snapshot_to_int\put(owner target other) = 0 || received[0] != b || received[1] != b
+array_commit	ArrayCommit	lmx-dev/kernel-3/tests/array_commit.lm2:78	            if: ArrayCommit\arena_destination_snapshot_to_int\put(owner target target) = 0 || received[0] != b || received[1] != b
+array_commit	ArrayCommit	lmx-dev/kernel-3/tests/array_commit.lm2:80	            if: ArrayCommit\arena_destination_snapshot_to_int\put(owner target expected_parent) = 0 || received[0] != b || received[1] != b
+array_commit	ArrayCommit	lmx-dev/kernel-3/tests/array_commit.lm2:89	            if: ArrayCommit\arena_destination_snapshot_to_int\put(owner target ready) != 0
+array_commit	ArrayCommit	lmx-dev/kernel-3/tests/array_commit.lm2:98	            if: empty_from = 0 || empty_into = 0 || ArrayCommit\arena_destination_snapshot_to_int\put(owner empty_into empty_from) != 0
+array_commit	array_commit	tools/layout_src.sh:23	        records) echo "records runtime_records record_words arrays array_commit array_snapshot" ;;
+array_commit	array_commit	tools/lmx_dev/acceptance_cases.tsv:23	array_commit array_commit.lm2 ArrayCommitCheck\run 0 
+frame_types	FrameTypes	lmx-dev/kernel-3/tests/repair_graph.lm2:43	            first := FrameTypes\frame_arena_element_axes\create(arena integer axes)
+frame_types	FrameTypes	lmx-dev/kernel-3/tests/repair_graph.lm2:44	            second := FrameTypes\frame_arena_element_axes\create(arena integer axes)
+frame_types	frame_types	tools/layout_src.sh:22	        types) echo "types common_table conversion_index conversion_table frame_types" ;;
+syntax_graph	SyntaxGraph	lmx-dev/kernel-3/tests/repair_graph.lm2:14	        operation :@KernelLmx SyntaxGraph\arena_parent_name_left_right_count\operation(arena 0 head left right 2U)
+syntax_graph	SyntaxGraph	lmx-dev/kernel-3/tests/repair_graph.lm2:25	        path :@KernelLmx SyntaxGraph\arena_parent_items_count\path(arena 0 values 2U)
+syntax_graph	SyntaxGraph	lmx-dev/kernel-3/tests/repair_graph.lm2:49	        if: SyntaxGraph\arena_type_name_source\single(arena integer label 0) != 0
+syntax_graph	syntax_graph	tools/layout_src.sh:26	        graph) echo "graph builder fold admission l1_graph printer writer graph_walk syntax_graph graph_put graph_tool address_table" ;;
+record_words	record_words	tools/layout_src.sh:23	        records) echo "records runtime_records record_words arrays array_commit array_snapshot" ;;

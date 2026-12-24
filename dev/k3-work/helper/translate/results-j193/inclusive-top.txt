@@ -1,0 +1,4 @@
+samples: 17226
+Names_arena_address_lookup                    own   7.84%   inclusive within three callers  27.93%
+Records_value_type_of                         own   5.00%   inclusive within three callers   5.00%
+Walk_lmx_text_to_int_among                    own   4.22%   inclusive within three callers   4.41%

@@ -1,0 +1,61 @@
+samples: 17226 at depth 12 (every share below is of these samples)
+
+l_Names_arena_slot_lookup_8783aa280e3cc2e5
+  self 0.55% (95)   inclusive 27.53% (4743)
+  callers of the innermost occurrence, share of its inclusive samples:
+     37.59%  l_Walk_state_name_to_ref_lmx_aliased_a1b370e33fcdce76
+     13.79%  l_Graph_cell_asked_fill_f862d853c2030c8b
+      9.80%  l_Walk_arena_named_to_ref_ref_found_045daf3b3c0c6553
+      8.31%  l_Walk_state_step_modified_to_int_passed_o_bc224288cf5d3cf3
+      6.05%  l_L1Graph_cell_name_lookup_3152446343fab7ca
+      3.75%  l_Builder_arena_place_named_declared_to_re_811dd203c3242aee
+  callees (what it calls on the way to the leaf), share of its inclusive samples:
+     97.43%  l_Names_arena_address_lookup_1735bcae148265ef
+      2.00%  (leaf: l_Names_arena_slot_lookup_8783aa280e3cc2e5 runs itself)
+      0.57%  l_Names_arena_address_row_find_1088f4b89df623b3
+
+l_Records_value_type_of_c049245e97768a6c
+  self 5.00% (862)   inclusive 5.00% (862)
+  callers of the innermost occurrence, share of its inclusive samples:
+     24.48%  l_Printer_arena_name_word_equals_69e47e60a5e7fc3c
+     16.94%  l_Printer_arena_place_field_3beeca4ea3bc28f8
+     16.13%  l_Walk_state_name_to_ref_lmx_inline_6131de9716765dd4
+      9.40%  l_Builder_arena_place_named_declared_to_re_811dd203c3242aee
+      4.87%  l_Admission_arena_value_number_f3b11b7a1b1fc290
+      3.83%  l_Graph_cell_asked_fill_f862d853c2030c8b
+  callees (what it calls on the way to the leaf), share of its inclusive samples:
+    100.00%  (leaf: l_Records_value_type_of_c049245e97768a6c runs itself)
+
+l_Printer_arena_name_word_equals_69e47e60a5e7fc3c
+  self 1.83% (315)   inclusive 6.69% (1153)
+  callers of the innermost occurrence, share of its inclusive samples:
+     74.67%  l_Modifiers_arena_name_to_int_modifier_0e194acf079c4717
+      8.41%  l_Operand_arena_name_to_int_suffix_c920d4401faf15e2
+      3.21%  l_Static_arena_name_to_int_operator_e635f2703367a3a8
+      2.34%  l_Builder_arena_slot_depth_to_ref_lmx_poin_58964f27d9a30129
+      1.47%  l_Graph_cell_asked_kind_05ea0ac0182e97a8
+      1.30%  l_Walk_state_step_modified_to_int_passed_o_bc224288cf5d3cf3
+  callees (what it calls on the way to the leaf), share of its inclusive samples:
+     35.13%  l_Types_arena_to_ref_lmx_characters_13acf440324a8a55
+     27.32%  (leaf: l_Printer_arena_name_word_equals_69e47e60a5e7fc3c runs itself)
+     18.30%  l_Records_value_type_of_c049245e97768a6c
+     14.48%  outside the binary
+      2.60%  l_Memory_text_measure_9e716e28d18c48d1
+      1.99%  l_Memory_left_right_count_compare_6288258f34136051
+
+l_Graph_cell_asked_fill_f862d853c2030c8b
+  self 0.37% (63)   inclusive 9.09% (1566)
+  callers of the innermost occurrence, share of its inclusive samples:
+     41.95%  l_Printer_arena_place_field_3beeca4ea3bc28f8
+     18.97%  l_Builder_arena_slot_depth_to_ref_lmx_poin_58964f27d9a30129
+     10.66%  l_Walk_state_slot_limit_into_to_int_headed_7bf78371c50f5724
+     10.54%  l_GraphWalk_walk_to_int_step_04d9ce2569ca9bfb
+      9.26%  l_Walk_state_through_to_int_pointer_e517a427696a8b16
+      3.77%  l_Walk_state_holder_at_to_int_cell_c28030421167c50a
+  callees (what it calls on the way to the leaf), share of its inclusive samples:
+     41.76%  l_Names_arena_slot_lookup_8783aa280e3cc2e5
+     26.82%  l_Builder_arena_place_named_declared_to_re_811dd203c3242aee
+     16.03%  l_Graph_cell_asked_kind_05ea0ac0182e97a8
+      5.30%  l_Types_value_to_ref_lmx_family_72d43d6ed06426a7
+      4.02%  (leaf: l_Graph_cell_asked_fill_f862d853c2030c8b runs itself)
+      3.00%  l_Types_arena_to_ref_lmx_structure_1f0adc9c4bee1842

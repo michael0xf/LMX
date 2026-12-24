@@ -20,7 +20,9 @@ import analyze  # noqa: E402  (the reader and the names of analyze.py)
 
 def main():
     binary, samples = sys.argv[1], sys.argv[2]
-    top = int(sys.argv[3]) if len(sys.argv) > 3 else 3
+    # the third argument: the number of the top self functions, or `names=A,B` for functions named by a short name (the first symbol that
+    # contains it, as in inclusive.py)
+    which = sys.argv[3] if len(sys.argv) > 3 else "3"
     k = int(sys.argv[4]) if len(sys.argv) > 4 else 5
     syms = analyze.load_symbols(binary)
     addrs = [a for a, _ in syms]
@@ -64,7 +66,19 @@ def main():
                 callees[fn][names[i - 1]] += 1
 
     print("samples: %d at depth %d (every share below is of these samples)" % (total, depth))
-    for fn, n in self_count.most_common(top):
+    if which.startswith("names="):
+        chosen = []
+        for short in which[len("names="):].split(","):
+            found = [fn for fn in inclusive if fn is not None and short in fn]
+            if not found:
+                print("")
+                print("%s: no function of this name in the samples" % short)
+                continue
+            chosen.append(max(found, key=lambda fn: inclusive[fn]))
+    else:
+        chosen = [fn for fn, _ in self_count.most_common(int(which))]
+    for fn in chosen:
+        n = self_count[fn]
         inc = inclusive[fn]
         print("")
         print("%s" % fn)

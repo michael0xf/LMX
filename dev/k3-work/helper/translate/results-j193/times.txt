@@ -1,0 +1,3 @@
+load before: 14.72 14.59 14.26 free 4975 MiB
+translation under the sampler: exit 0 ; GNU time wall user sys maxrss_KiB minflt: 89.61 88.16 1.23 352236 95871
+load after: 13.96 14.39 14.22 free 5034 MiB

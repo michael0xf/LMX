@@ -1,0 +1,38 @@
+samples: 17226 at depth 12 (every share below is of these samples)
+
+l_Names_name_index_address_find_10570ed9e81fd241
+  self 16.99% (2926)   inclusive 17.54% (3021)
+  callers of the innermost occurrence, share of its inclusive samples:
+     94.47%  l_Names_arena_address_row_find_1088f4b89df623b3
+      4.87%  l_Names_arena_address_row_held_6672dc41aff4d487
+      0.50%  l_Names_arena_address_lookup_1735bcae148265ef
+      0.17%  l_Names_arena_address_held_50b2fe541553eeea
+  callees (what it calls on the way to the leaf), share of its inclusive samples:
+     96.86%  (leaf: l_Names_name_index_address_find_10570ed9e81fd241 runs itself)
+      3.14%  l_Names_address_to_size_t_hash_2f6dfc3c084a5144
+
+l_Names_arena_address_lookup_1735bcae148265ef
+  self 7.84% (1350)   inclusive 27.93% (4812)
+  callers of the innermost occurrence, share of its inclusive samples:
+     96.03%  l_Names_arena_slot_lookup_8783aa280e3cc2e5
+      1.06%  l_Operations_list_node_to_int_usage_3a29aa9b8ffb317b
+      0.48%  l_Fold_list_values_slot_operand_to_int_fol_8db5186533b292b4
+      0.37%  l_Walk_state_frame_to_int_declaring_61c81af6f06135da
+      0.31%  l_Walk_state_name_to_ref_lmx_aliased_a1b370e33fcdce76
+  callees (what it calls on the way to the leaf), share of its inclusive samples:
+     71.24%  l_Names_arena_address_row_find_1088f4b89df623b3
+     28.05%  (leaf: l_Names_arena_address_lookup_1735bcae148265ef runs itself)
+      0.39%  l_Names_arena_to_ref_name_index_addresses_33fa1824296ec78f
+      0.31%  l_Names_name_index_address_find_10570ed9e81fd241
+
+outside the binary
+  self 6.24% (1075)   inclusive 9.21% (1587)
+  callers of the innermost occurrence, share of its inclusive samples:
+     44.86%  (no caller: the chain ends)
+     10.52%  l_Printer_arena_name_word_equals_69e47e60a5e7fc3c
+      8.51%  (chain full: deeper frames hidden)
+      4.54%  l_L1Text_words_equals_text_eec89339d046ec4b
+      4.03%  l_Records_arena_description_bytes_alignmen_e168da14e342531c
+  callees (what it calls on the way to the leaf), share of its inclusive samples:
+     67.74%  (leaf: outside the binary runs itself)
+     32.26%  main

@@ -214,7 +214,7 @@ pointer_family	family/pointer_family.lm2	PointerFamily\run	0	the matrix of point
 pointer_control	control/pointer_control.lm2	PointerFamily\run	1	its control: one expected value changed, one line that names the cell
 double_family	family/double_family.lm2	DoubleFamily\run	0	the matrix of double: every operator and place, each cell against the value the books give (haiku)
 double_control	control/double_control.lm2	DoubleFamily\run	1	its control: one expected value changed, one line that names the cell
-int_pow	single/int_pow_L.lm2	Cell\run	refused:15	the power of int waits for the author (LMX_blog/q/current)
+int_pow	single/int_pow_L.lm2	Cell\run	refused:11	** of an int in a program without packages: numbers: the library is asked for by name
 element_list	element_list.lm2	ElementList\run	0	a written list of an Array of Structures held by value
 join_index	join_index.lm2	JoinIndexCheck\run	0	a join adds its rows to the made indexes of names and TYPE rows, which are not made again
 copy_address	copy_address.lm2	CopyAddressCheck\run	0	an address the copier does not place is carried as a number
@@ -397,7 +397,7 @@ const_table_sum	const_table_sum.lm2	ConstTableSumCheck\run	0	file-scope const ta
 refused_rows_a	refused_rows_a.lm2	RefusedRowsA\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
 refused_rows_b	refused_rows_b.lm2	RefusedRowsB\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
 refused_rows_c	refused_rows_c.lm2	RefusedRowsC\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
-refused_rows_d	refused_rows_d.lm2	RefusedRowsD\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
+refused_rows_d	refused_rows_d.lm2	RefusedRowsD\run	0	10 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
 refused_rows_e	refused_rows_e.lm2	RefusedRowsE\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
 refused_rows_f	refused_rows_f.lm2	RefusedRowsF\run	0	15 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
 refused_rows_g	refused_rows_g.lm2	RefusedRowsG\run	0	10 refused rows that sys.translate answers as the tool does (number and words); the first that differs is named
@@ -550,9 +550,9 @@ root_locals	../programs/root_locals.lm2	-	56	the locals of a root, ++, +=, a poi
 root_arrays	../programs/root_arrays.lm2	-	24	an Array declared in a root, read and written
 root_return	../programs/root_return.lm2	-	0	a bare return ends the program
 root_turns	../programs/root_turns.lm2	-	35	sys.endturn() in a root: again from its first line, three turns
-root_for	../programs/root_for.lm2	-	refused:15	for: in a root, not written yet
+root_for	../programs/root_for.lm2	-	7	for: in a root
 root_each	../programs/root_each.lm2	-	refused:15	each: in a root, not written yet
-root_until	../programs/root_until.lm2	-	refused:15	until: in a root, not written yet
+root_until	../programs/root_until.lm2	-	7	until: in a root takes the block before it
 decimal_from_int	decimal_from_int.lm2	DecimalFromInt\run	0	packages: numbers; an int into a decimal place: initial value, assignment, actual, result, element
 decimal_from_double_refused	decimal_from_double_refused.lm2	DecimalFromDoubleRefused\run	refused:11	a double has no route into a decimal place
 decimal_written_refused	decimal_written_refused.lm2	DecimalWrittenRefused\run	refused:11	a written number of more than 34 significant digits is not taken by a decimal
@@ -560,3 +560,18 @@ thread_names	../programs/thread_names.lm2	ThreadNames\run	0	bare Thread and Mess
 post_main	post_main.lm2	PostMain\turn	0	a Thread whose Structure has CODE: its main algorithm, again after sys.endturn(), letters between
 post_main_fails	post_main_fails.lm2	PostMainFails\turn	0	the main algorithm of a Thread fails: the Thread stops, the program goes on
 decimal_int_sign	decimal_int_sign.lm2	DecimalIntSign\run	0	packages: numbers; a sign of an int and of a double stays C's where decimals are written, a decimal's is the library's
+power_signs	power_signs.lm2	PowerSigns\run	0	packages: numbers; ** with an int exponent of every machine number and of decimal
+power_exponent_refused	power_exponent_refused.lm2	PowerExponentRefused\run	refused:15	an exponent that is no int is not written yet
+bare_call	../programs/bare_call.lm2	BareCall\run	refused:11	a program names the kernel bare: not declared
+bare_path	../programs/bare_path.lm2	BarePath\run	refused:11	the same in a path
+bare_type	../programs/bare_type.lm2	BareType\run	refused:11	the same in a TYPE
+layout_import	../programs/layout_import.lm2	LayoutImport\run	0	import: @layout and the dot
+root_until_forms	root_until_forms.lm2	RootUntil\run	0	until: at least once, break, continue, nested, at the root
+root_for_forms	root_for_forms.lm2	RootFor\run	0	for: the step after continue, no pass, break, nested, two beside each other with an i of their own
+root_until_none	root_until_none.lm2	RootNone\run	refused:11	until closes no block
+root_until_call	root_until_call.lm2	RootCall\run	refused:11	a call is not taken as a loop body
+bare_thread_path	../programs/bare_thread_path.lm2	BareThreadPath\run	refused:15	Thread is a TYPE of the language: the bare path to the kernel group is refused
+double_pow	single/double_dpow_L.lm2	Cell\run	refused:15	** with a floating exponent is not written yet
+control_calls_c04	single/control_calls_single_c04.lm2	ControlCalls\run	0	until: after an anonymous block
+control_calls_c20	single/control_calls_single_c20.lm2	ControlCalls\run	refused:11	until: after a statement closes no block (the body of a method as the loop comes next)
+control_calls_c21	single/control_calls_single_c21.lm2	ControlCalls\run	0	until: with continue in its block

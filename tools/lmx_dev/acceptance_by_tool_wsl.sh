@@ -185,7 +185,10 @@ case "$expected" in
         rest=${expected#two:}; second_file=${rest%%:*}; rest=${rest#*:}; second_entry=${rest%%:*}; want=${rest##*:}
         mkdir -p "$folder/second/product"
         cp "$SOURCES/tests/$second_file" "$folder/built/" || exit 2
-        sh "$PREPARE" "$SOURCES" "$folder/second/sources" "$folder/built/$second_file" "$second_entry" || exit 2
+        # the second source was printed by the first program: of a case of tests/ it is kernel code, built as the first one is
+        kernel_case=
+        case "$file" in */*) ;; *) kernel_case=1 ;; esac
+        LMX_CASE_KERNEL=$kernel_case sh "$PREPARE" "$SOURCES" "$folder/second/sources" "$folder/built/$second_file" "$second_entry" || exit 2
         ( cd "$folder" && ulimit -v $((1212 * 1024)) && exec timeout 900 "$TOOL" "$folder/second/sources/recipe.lm2" "$folder/second/sources" "$folder/second/sources/program.lm2" "$folder/second/product" > "$folder/second/tool.out" 2>&1 )
         second_told=$?
         if [ "$second_told" != 0 ]; then result "REFUSED the second build: the tool's exit $second_told: $(grep -v '^[[:space:]]*$' "$folder/second/tool.out" | head -n 1 | cut -c1-160)"; exit 0; fi

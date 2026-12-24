@@ -314,7 +314,7 @@ immutable:
                         outer :@KernelLmx 0
                         if: state\group != 0
                             outer := state\group\parent
-                        while: into\hits = 0 && outer != 0
+                        while: into\hits = 0 && outer != 0 && outer\parent != 0
                             before := state\scanned_cells
                             Walk\state_container_limit_into_to_int\scan(state outer (cast: (size_t) -1) into)
                             state\cells_module := state\cells_module + (state\scanned_cells - before)
@@ -5850,14 +5850,6 @@ immutable:
                         return: many
                 # the value of an assignment is converted to the TYPE of the place
                 # `xs[k] := m` of an Array of Structures held by value copies the fields into the element
-                if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U && Printer\arena_place\field(state\arena inner) = Printer\field\atom && state\method != 0 && state\method\parent != 0
-                    written_name :@KernelLmx Names\arena_slot\lookup(state\arena inner)
-                    state\wanted := written_name
-                    state\found := 0
-                    met_left :c.NameHit sys.c\zero(c.NameHit)
-                    met_left\level := 2
-                    if: written_name != 0 && Walk\state_into_to_int\find(state @met_left) = 1 && met_left\owner != 0 && met_left\owner\parent = 0 && met_left\owner != state\group
-                        return: Walk\state_form_to_int\note(state "an assignment to a declaration of the root")
                 if: Walk\lmx_text_to_int\among(name ":=") != 0 && length(body) = 2U
                     element_copy :int Walk\state_element_text_to_int\copied(state inner indent text)
                     if: element_copy != -1
@@ -11166,23 +11158,6 @@ immutable:
                         return: 2
                     return: 0
                 # the flat route (design 13.12): the formal of the method is a C parameter and is written by the name it was declared with; a place of an outer group needs the owner as a hidden parameter, not yet
-                # a declaration of the root that a method names bare: the activation's working place takes the cell of the root (LMX_semantics :3583); read only, an assignment to it is not written yet
-                if: state\flat != 0 && owner != state\group && owner\parent = 0 && met\type != 0 && state\wanted != 0
-                    read_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Records" "owner_index_method_input_to_ref")
-                    if: read_call = 0
-                        return: Walk\state_form_to_int\note(state "graph_place_read")
-                    named :@KernelLmx state\wanted
-                    if: LowerOut\text_word_to_int\add(text "((cast: (@") != 0 || Walk\state_model_text_to_int\spelled(state met\type text) != 0 || LowerOut\text_word_to_int\add(text ") ") != 0
-                        return: 2
-                    state\callee := read_call
-                    if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
-                        return: 2
-                    state\callee := 0
-                    if: LowerOut\text_word_to_int\add(text "lm0_graph, ") != 0 || LowerOut\text_number_to_int\write(text Records\arena_list_slot_to_size_t\index(arena owner met\cell)) != 0 || LowerOut\text_word_to_int\add(text "U, \"\", \"") != 0 || LowerOut\text_lmx_to_int\add(text named) != 0 || LowerOut\text_word_to_int\add(text "\")))@") != 0
-                        return: 2
-                    if: Walk\state_reading_to_int\note(state) != 0
-                        return: 2
-                    return: 0
                 if: state\flat != 0
                     if: state\wanted = 0
                         return: Walk\state_form_to_int\note(state "flat_name")

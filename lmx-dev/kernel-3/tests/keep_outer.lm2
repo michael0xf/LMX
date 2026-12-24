@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# (opus's third case, for the rule of the bare name) `count` stands beside `run`, in the module, as in keep_count; `run` names it bare:
+# `count := count + 1`; the turns are counted by `\turns`. A bare assignment changes the activation's own place, not the graph (LMX_semantics :3583),
+# so the second turn reads 0 again and answers 1: the program should exit 1. If the translator writes the graph there or refuses, that is the find.
+KeepOuter:
+    import: @layout
+    return: int
+    count :int 0
+    turns :int 0
+    run:
+        count := count + 1
+        \turns := \turns + 1
+        if: \turns < 2
+            sys.endturn()
+        return: count
+end: KeepOuter

@@ -59,6 +59,8 @@ immutable:
             square :int 6
             alone :int 7
             shape :int 8
+            # a pointer whose target has no path in what is saved (outside it, under another arena, unnamed, or hidden by a nearer name)
+            target :int 9
             kind :int 20
         ---
         arena_head:
@@ -542,6 +544,20 @@ immutable:
                 Printer\state_word\write(state\page ".")
                 Printer\state_bytes_count\write(state\page bytes count)
             ---
+            # the value of the record at slot: a pointer with a target by the path of the target, never by the number of its address (html/LMX_semantics 15.3.3,
+            # 15.3.4); any other as its TYPE writes it
+            valued:
+                value :@byte (cast: (@byte) slot@)
+                arena :@KernelArena state\page\arena
+                of :@KernelTypeFields (cast: (@KernelTypeFields) (Records\value\type_of(value))\storage)
+                if: of\family = Types\arena_to_ref_lmx\pointer(arena) && (cast: (@@) value)@ != 0
+                    forms :@WriterForm state\forms + (state\count - 1U)
+                    found :int Writer\state_holder_slot_target_to_int\pathed(state forms\node slot (cast: (@@) value)@)
+                    if: found = 1
+                        state\page\failed := Writer\failure\target
+                    if: found != 2
+                        return
+                Printer\state_value\declared(state\page value)
             # a record: by itself the single form `name :TYPE value`, the value after a space where one is written; a typed assignment, the record inside the
             # Frame of its TYPE, is the group the source wrote, `TYPE: name := value`
             record:
@@ -555,7 +571,7 @@ immutable:
                     Printer\state_value\type(state\page, (cast: (@byte) Printer\arena_value\head(arena value)))
                     if: Printer\arena_value_to_int\written(arena value) != 0
                         Printer\state\space(state\page)
-                        Printer\state_value\declared(state\page value)
+                        Writer\state_slot\valued(state entry)
                     return
                 body :@KernelLmx (cast: (@KernelLmx) value)
                 entry := (cast: (@@) body\storage)
@@ -568,7 +584,151 @@ immutable:
                     if: entry != slot
                         Printer\state_word\write(state\page " :=")
                     Printer\state\space(state\page)
-                    Printer\state_value\declared(state\page value)
+                    Writer\state_slot\valued(state entry)
+        ---
+        state_structure_child_to_ref_lmx:
+            state :@WriterState
+            structure :@KernelLmx
+            child :@
+            return: @KernelLmx
+            # the name of the one cell of structure that holds child and no other cell bears its name; 0 where there is none
+            named:
+                arena :@KernelArena state\page\arena
+                cells :@@ (cast: (@@) structure\storage)
+                at :size_t 0U
+                label :@KernelLmx 0
+                while: at < length(structure) && label = 0
+                    if: cells[at] = child
+                        label := Names\arena_slot\lookup(arena cells + at)
+                        if: label = 0
+                            return: 0
+                    at := at + 1U
+                if: label = 0
+                    return: 0
+                seen :size_t 0U
+                at := 0U
+                while: at < length(structure)
+                    if: Names\arena_slot\lookup(arena cells + at) = label
+                        seen := seen + 1U
+                    at := at + 1U
+                if: seen != 1U
+                    return: 0
+                return: label
+        ---
+        state_holder_slot_target_to_int:
+            state :@WriterState
+            holder :@KernelLmx
+            slot :@@
+            target :@
+            return: int
+            # `@` and the path of target as a program would write it from the cell at slot of holder: a first name that is visible back and up, then steps down
+            # (html/LMX_grammar :856). 0 written; 1 where the target is of the arena and what is saved holds no such path; 2 where the value is the address of nothing
+            # the arena holds: a number that a source gave a pointer place (an address candidate, LMX_semantics 11.3), written as a number
+            pathed:
+                arena :@KernelArena state\page\arena
+                root :@KernelLmx (state\forms + 0U)\node
+                if: Arena\arena_address\held_value(arena target) = 0
+                    return: 2
+                # a pointer to what is no Structure (the characters of a string, a value's record) is written as before: the path is for a named Structure or method
+                if: Records\value\type_of((cast: (@byte) target)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 2
+                aim :@KernelLmx (cast: (@KernelLmx) target)
+                up :@@KernelLmx (cast: (@@KernelLmx) Memory\count_size\allocate(128U sizeof(@KernelLmx)))
+                if: up = 0
+                    return: 1
+                # the chains from the root down: of the target, and of the holder
+                depth :size_t 0U
+                step :@KernelLmx aim
+                while: step != 0 && step != root && depth < 64U
+                    up[depth] := step
+                    depth := depth + 1U
+                    step := step\parent
+                if: step != root
+                    Memory\address\free(up)
+                    return: 1
+                below :size_t 0U
+                step := holder
+                while: step != 0 && step != root && below < 64U
+                    up[64U + below] := step
+                    below := below + 1U
+                    step := step\parent
+                if: step != root
+                    Memory\address\free(up)
+                    return: 1
+                common :size_t 0U
+                while: common < depth && common < below && up[depth - 1U - common] = up[64U + below - 1U - common]
+                    common := common + 1U
+                # the first name of the path: an ancestor of the holder by its own name; else a branch written before the cell; else the common ancestor
+                start :size_t common
+                if: common = depth
+                    if: depth = 0U
+                        Memory\address\free(up)
+                        return: 1
+                    start := depth - 1U
+                else:
+                    shared :@KernelLmx root
+                    if: common > 0U
+                        shared := up[depth - common]
+                    first :@KernelLmx up[depth - 1U - common]
+                    mine :@@ slot
+                    if: common < below
+                        mine := 0
+                    cells :@@ (cast: (@@) shared\storage)
+                    first_at :size_t length(shared)
+                    mine_at :size_t length(shared)
+                    at :size_t 0U
+                    while: at < length(shared)
+                        if: cells[at] = (cast: (@) first)
+                            first_at := at
+                        if: common < below && cells[at] = (cast: (@) up[64U + below - 1U - common])
+                            mine_at := at
+                        if: common >= below && cells + at = mine
+                            mine_at := at
+                        at := at + 1U
+                    if: first_at >= mine_at
+                        if: common = 0U
+                            Memory\address\free(up)
+                            return: 1
+                        start := common - 1U
+                # steps from the start down to the target; each name one in its Structure, and the first one hidden by no nearer level
+                index :size_t depth - 1U - start
+                parent_of :@KernelLmx root
+                if: start > 0U
+                    parent_of := up[depth - start]
+                head :@KernelLmx Writer\state_structure_child_to_ref_lmx\named(state parent_of (cast: (@) up[index]))
+                if: head = 0
+                    Memory\address\free(up)
+                    return: 1
+                nearer :@KernelLmx holder
+                while: nearer != 0 && nearer != parent_of
+                    held :@@ (cast: (@@) nearer\storage)
+                    each :size_t 0U
+                    while: each < length(nearer)
+                        if: Names\arena_slot\lookup(arena held + each) = head && held[each] != (cast: (@) up[index])
+                            Memory\address\free(up)
+                            return: 1
+                        each := each + 1U
+                    nearer := nearer\parent
+                # one step is `@S`; the address of a whole path of several is `@(a\b)`, for a prefix `@` binds before `\` (html/LMX_grammar 6.1)
+                steps_left :size_t index
+                if: steps_left > 0U
+                    Printer\state_word\write(state\page "@(")
+                else:
+                    Printer\state_word\write(state\page "@")
+                Writer\state_name\spelled(state head)
+                while: index > 0U
+                    under :@KernelLmx up[index]
+                    index := index - 1U
+                    name :@KernelLmx Writer\state_structure_child_to_ref_lmx\named(state under (cast: (@) up[index]))
+                    if: name = 0
+                        Memory\address\free(up)
+                        return: 1
+                    Printer\state_word\write(state\page "\\")
+                    Writer\state_name\spelled(state name)
+                if: steps_left > 0U
+                    Printer\state_word\write(state\page ")")
+                Memory\address\free(up)
+                return: 0
         ---
         state_form:
             state :@WriterState

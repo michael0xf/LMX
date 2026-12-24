@@ -17,26 +17,15 @@ immutable:
             now :ulong
             body_status :int
             return: int
-            item_to_int:
-                item :@KernelLmx
-                return: int
-                successful:
-                    fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(item)
-                    if: fields = 0
-                        return: -1
-                    if: Memory\flag\load(fields\running) = 0 && Memory\flag\load(fields\success) = 0
-                        return: 0
-                    return: 1
-                ---
             finish:
                 fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(item)
                 if: fields = 0 || (fields\mail)@ = 0
                     return: 1
                 mail :@KernelLmx (cast: (@KernelLmx) (fields\mail)@)
                 arena :@KernelArena Thread\item_to_ref_KernelArena\arena(item)
-                success :int item_to_int\successful(item)
-                if: success < 0
-                    return: 1
+                # a turn failed where its body says so, and only there (every failure of a body ends it with a status that is not 0): a `running` that is 0 may be a
+                # request to stop that came while a good turn ran (LMX_semantics :2976; 15.8.2: a successful boundary publishes), and `success` is the user's
+                success :int 1
                 if: body_status != 0
                     success := 0
                 # the checks of the boundary come first and change nothing; the box is not null (checked above), so its publish and discard have nothing to refuse

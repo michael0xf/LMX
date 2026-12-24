@@ -46,6 +46,57 @@ immutable:
         ---
         # a TYPE as a head writes it: a @ for each pointer over it, then the name of the system TYPE, or the @ alone where the pointer has no
         # target (void); 0 written, 1 where memory is short, 2 where the TYPE has no spelling here (a language Array, or a TYPE that is none)
+        # a record the unit spells, noted for the declarations of a selected Structure (kernel/unit_declarations.lm2 records): the word without the signs before it
+        arena_bytes_length_to_int:
+            arena :@KernelArena
+            bytes :@char
+            length :size_t
+            return: int
+            note:
+                if: arena\spelled_names = 0
+                    return: 0
+                from :size_t 0U
+                while: from < length && (bytes[from] = '@' || bytes[from] = ' ')
+                    from := from + 1U
+                stop :size_t from
+                while: stop < length && ((bytes[stop] >= 'a' && bytes[stop] <= 'z') || (bytes[stop] >= 'A' && bytes[stop] <= 'Z') || (bytes[stop] >= '0' && bytes[stop] <= '9') || bytes[stop] = '_')
+                    stop := stop + 1U
+                if: stop = from
+                    return: 0
+                word :@KernelLmx Names\arena_bytes_count\intern(arena bytes + from stop - from)
+                if: word = 0
+                    return: 1
+                at :size_t 0U
+                while: at < arena\spelled_count
+                    if: (cast: (@KernelLmx) arena\spelled_names[at * 2U]) = word
+                        return: 0
+                    at := at + 1U
+                if: arena\spelled_count >= arena\spelled_room
+                    wider :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena, arena\spelled_room * 4U * sizeof(@), sys.alignof(@)))
+                    if: wider = 0
+                        return: 1
+                    moved :size_t 0U
+                    while: moved < arena\spelled_count * 2U
+                        wider[moved] := arena\spelled_names[moved]
+                        moved := moved + 1U
+                    arena\spelled_names := wider
+                    arena\spelled_room := arena\spelled_room * 2U
+                arena\spelled_names[arena\spelled_count * 2U] := (cast: (@) word)
+                arena\spelled_names[arena\spelled_count * 2U + 1U] := 0
+                arena\spelled_count := arena\spelled_count + 1U
+                return: 0
+            # the place of a noted name, or -1
+            place:
+                if: arena\spelled_names = 0
+                    return: 0 - 1
+                sought :@KernelLmx Names\arena_bytes_count\intern(arena bytes length)
+                seen :size_t 0U
+                while: seen < arena\spelled_count
+                    if: (cast: (@KernelLmx) arena\spelled_names[seen * 2U]) = sought
+                        return: (cast: (int) seen)
+                    seen := seen + 1U
+                return: 0 - 1
+        ---
         arena_type_text_to_int:
             arena :@KernelArena
             type :@KernelLmx
@@ -77,6 +128,8 @@ immutable:
                             spelled_structure := Names\arena_address\lookup(arena (cast: (@) held))
                         if: spelled_structure = 0
                             return: 2
+                        if: WalkText\arena_bytes_length_to_int\note(arena (cast: (@char) spelled_structure\storage) length(spelled_structure)) != 0
+                            return: 1
                         if: LowerOut\text_lmx_to_int\add(text spelled_structure) != 0
                             return: 1
                         return: 0
@@ -137,6 +190,8 @@ immutable:
                         return: 0
                     if: head = 0 || Printer\arena_name\composite(arena head) != 0
                         return: 2
+                    if: WalkText\arena_bytes_length_to_int\note(arena (cast: (@char) head\storage) length(head)) != 0
+                        return: 1
                     if: LowerOut\text_lmx_to_int\add(out head) != 0
                         return: 1
                     return: 0

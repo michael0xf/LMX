@@ -95,7 +95,7 @@ RefusedRowsF:
             if: bad = 0
                 Platform\text_code\line("the first row that differs: array_longer", 0)
             bad := bad + 1
-        if: RefusedRowsF\first\ask("# the same in a group\nGroupArraysLonger:\n    import: @layout\n    return: int\n    run:\n        a :[2]int [1 2]\n        b :[3]int [7 8 9]\n        n :int 5\n        (a n) := (b 6)\n        return: 0\nGroupArraysLonger\\run()\n", 11, "the Array does not take that shape: its written extents and the source's differ 0") != 1
+        if: RefusedRowsF\first\ask("# the same in a group\nGroupArraysLonger:\n    import: @layout\n    return: int\n    run:\n        a :[2]int [1 2]\n        b :[3]int [7 8 9]\n        n :int 5\n        (a n) := (b 6)\n        return: 0\nGroupArraysLonger\\run()\n", 11, "the Array does not take that shape: its written extents and the source's differ a") != 1
             if: bad = 0
                 Platform\text_code\line("the first row that differs: group_arrays_longer", 0)
             bad := bad + 1

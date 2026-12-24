@@ -180,10 +180,12 @@ immutable:
             return: int
             # THE ONE QUESTION ABOUT AN OPERATION (dev/k3-work/texts/forms/OPERATION-QUESTION.md; step 2: the walk's rule as it was): the sign (its name and the kind of its row), the use as
             # Operations list_node_to_int usage numbers it (1 two-sided, 2 before, 3 after, 4 the conditional) and the TYPEs of the operands (one of one operand in left) give the TYPE of the
-            # result and the rule in words. It reads no graph, no slot and no value. 0 answered; 1 refused by a rule; 2 a form that is not written yet. The result is 0 where there is none
+            # result and the rule in words. It reads no graph, no slot and no value. 0 answered; 1 refused by a rule; 2 a form that is not written yet (a pair of no common TYPE is a rule: the table has no row by choice). The result is 0 where there is none
             typed:
                 answer\result := 0
                 answer\rule := 0
+                answer\common := 0
+                answer\other := 0
                 if: use = 1
                     return: infix()
                 if: use = 2
@@ -196,8 +198,18 @@ immutable:
             # pointer and an integer, `-` two numbers, a pointer and an integer or two pointers to one TYPE; the usual arithmetic conversions of the promoted operands give the TYPE of a number, and the pointer
             # of a pointer moved by an integer, a ptrdiff_t for two pointers. An operand that C does not allow gives none, and the text of the operation is refused
             infix:
+                # the table of common TYPEs first, for every pair that a sign brings to one TYPE
+                if: kind = Operations\kinds\arithmetic || kind = Operations\kinds\bitwise || kind = Operations\kinds\comparison
+                    answer\common := CommonTable\arena_left_right_to_ref_lmx\find(arena left right)
                 if: Walk\lmx_text_to_int\among(name ":=") = 0 && (Types\arena_type_to_int\decimal_cell(arena left) != 0 || Types\arena_type_to_int\decimal_cell(arena right) != 0)
                     answer\rule := "no row for this sign and these TYPEs: decimal"
+                    if: answer\common = 0 && (kind = Operations\kinds\arithmetic || kind = Operations\kinds\bitwise || kind = Operations\kinds\comparison)
+                        answer\rule := "there is no common TYPE for these two: decimal and"
+                        if: Types\arena_type_to_int\decimal_cell(arena left) != 0
+                            answer\other := Types\arena_type_to_ref_lmx\system_name(arena right)
+                        else:
+                            answer\other := Types\arena_type_to_ref_lmx\system_name(arena left)
+                        return: 1
                     return: 2
                 if: kind = Operations\kinds\assignment
                     answer\rule := "an assignment is what its left side is"
@@ -319,8 +331,16 @@ immutable:
                     answer\rule := "a conditional is of the TYPE both branches have"
                     answer\result := left
                     return: 0
+                answer\common := CommonTable\arena_left_right_to_ref_lmx\find(arena left right)
                 if: Types\arena_type_to_int\decimal_cell(arena left) != 0 || Types\arena_type_to_int\decimal_cell(arena right) != 0
-                    answer\rule := "no common TYPE in the table: decimal"
+                    answer\rule := "no row of the conversion table for these TYPEs: decimal"
+                    if: answer\common = 0
+                        answer\rule := "there is no common TYPE for these two: decimal and"
+                        if: Types\arena_type_to_int\decimal_cell(arena left) != 0
+                            answer\other := Types\arena_type_to_ref_lmx\system_name(arena right)
+                        else:
+                            answer\other := Types\arena_type_to_ref_lmx\system_name(arena left)
+                        return: 1
                     return: 2
                 if: Walk\arena_type_to_int\number(arena left) != 0 && Walk\arena_type_to_int\number(arena right) != 0
                     answer\rule := "a conditional of two numbers is what the usual arithmetic conversions make of them"

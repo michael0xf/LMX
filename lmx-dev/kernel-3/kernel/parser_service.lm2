@@ -293,7 +293,12 @@ immutable:
                         continue
                     if: Thread\item_to_int\running(asker) = 0 || Clock\stamp_now\read(started, Clock\ulong\now()) >= (slot\limit)@
                         break
-                    Platform\ms\milliseconds(1U)
+                    # the reply is a letter into the asker's box: it wakes this wait
+                    mine :@ThreadFields Thread\item_to_ref_ThreadFields\fields(asker)
+                    if: mine != 0
+                        Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (mine\mail)@) 1U)
+                    else:
+                        Platform\ms\milliseconds(1U)
                 Post\cursor_to_int\close(cursor)
                 return: reply
             ---

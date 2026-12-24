@@ -1,0 +1,47 @@
+include: "<stddef.h>"
+
+# array_literal.lm2 (examples, 23 December 2026): a written literal given to an Array input, `f("abc")` for `s :[]char` and `f([1 2 3])` for `xs :[]int`: the
+# formal copies its elements (LMX_semantics :1501), so the literal is an Array of the formal's TYPE made before the statement, as a named one is. Direct and
+# through a variable of a signature (e087), in a condition and in a loop. Each answer is held against the same call with a named Array. run returns 0, or the
+# number of the first call that gave another value.
+LiteralSignature :: (count :int; text :[]char; return: int)
+
+LiteralWords:
+    n :int
+    s :[]char
+    return: int
+    measure:
+        return: n + (cast: (int) length(s))
+
+LiteralNumbers:
+    xs :[]int
+    return: int
+    total:
+        sum :int xs[0] + xs[1] + xs[2]
+        xs[0] := 100
+        return: sum
+
+ArrayLiteral:
+    import: @layout
+    return: int
+    run:
+        word :[]char "abc"
+        named :int LiteralWords\measure(n := 3, s := word)
+        direct :int LiteralWords\measure(n := 3, s := "abc")
+        if: direct != named
+            return: 1
+        if: LiteralWords\measure(n := 3, s := "abc") != named
+            return: 2
+        list :[]int [1 2 3]
+        if: LiteralNumbers\total(list) != 6 || LiteralNumbers\total([1 2 3]) != 6
+            return: 3
+        k :int 0
+        while: k < 3
+            if: LiteralNumbers\total([4 5 6]) != 15
+                return: 4
+            k := k + 1
+        measured :@LiteralSignature @(LiteralWords\measure)
+        through :int measured(count := 3, text := "abc")
+        if: through != named
+            return: 5
+        return: 0

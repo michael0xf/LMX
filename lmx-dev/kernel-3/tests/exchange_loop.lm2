@@ -1,0 +1,180 @@
+include: "<stddef.h>"
+
+# THE EXCHANGE LOOP (haiku's program of 23 December, on turn_lent's pattern; speed made the count travel in the letter). A (the lend body) and B (the runner)
+# are children of R0. A's turn lends the turn to B with a letter and ends with sys.endturn(); B answers with a letter in A's inbox and gives the turn back; A's next
+# turn reads the answer and lends again. The letter carries the number of the exchanges done and the time of the first: the runner sends both back, so no Thread keeps
+# state between its turns. After a thousand, A prints the milliseconds of the thousand, which are the microseconds of one exchange, and ends the program with 0.
+immutable:
+    ExchangeLoop:
+        import: @layout
+        Host :: @(ExchangeLoop\lexical)
+        bindings:
+            start :@Host @(ExchangeLoop\lexical\start)
+        return: int
+        run:
+            launch :@KernelLmx Executor\opener_chunk_size_turn_limit_close_limit\open(Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current()) 8192U 10000U 10000U)
+            if: launch = 0
+                return: 1
+            fields :@ExecutorFields Executor\item_to_ref_ExecutorFields\fields(launch)
+            arena :@KernelArena (cast: (@KernelArena) (fields\arena)@)
+            root :@KernelLmx (cast: (@KernelLmx) (fields\thread)@)
+            runner_body :@Calls\Body @(ExchangeLoop\serve_body\run)
+            lender_body :@Calls\Body @(ExchangeLoop\lend_body\run)
+            if: ExchangeLoop\spawn\run(arena root runner_body) != 0
+                return: 6
+            if: ExchangeLoop\spawn\run(arena root lender_body) != 0
+                return: 7
+            if: Executor\item_entry\run(launch ExchangeLoop\bindings\start) != Executor\status\ok
+                return: 3
+            close_result :int Executor\item_to_int\close(launch)
+            close_tries :int 0
+            while: close_result = 1 && close_tries < 5000
+                Platform\ms\milliseconds(1U)
+                close_result := Executor\item_to_int\close(launch)
+                close_tries := close_tries + 1
+            if: close_result != 0
+                Platform\text\line("exchange loop: FAIL the child did not end")
+                return: 4
+            Platform\text\line("exchange loop: FAIL the program ended without the thousand exchanges")
+            return: 5
+        lexical:
+            lexical :@KernelLmx
+            return: int
+            start:
+                return: 0
+        spawn:
+            arena :@KernelArena
+            @KernelLmx: parent
+            body :@Calls\Body
+            return: int
+            run:
+                own :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+                if: own = 0
+                    return: 1
+                graph :@KernelLmx Graph\arena_parent_count\create(own 0 0U)
+                child :@KernelLmx Thread\arena_graph_limit\create(own graph (cast: (ulong) -1))
+                if: graph = 0 || child = 0
+                    Ownership\arena\release(own)
+                    return: 2
+                if: Calls\arena_graph_body\put(own graph body) != 0 || Thread\arena_parent_child\add(arena parent child) != Thread\status\ok
+                    Ownership\arena\release(own)
+                    return: 3
+                schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(child)
+                if: Schedule\item_now\wait(schedule Clock\ulong\now()) != 0
+                    return: 4
+                return: RunningLane\arena_schedule\start(own schedule)
+        serve_body:
+            arena :@KernelArena
+            lexical :@KernelLmx
+            result :@int
+            return: int
+            # the runner: every letter in its inbox is answered in A's inbox, then the turn goes back to A (as turn_lent's runner)
+            run:
+                service :@KernelLmx Thread\ref_lmx\current()
+                while: 1
+                    letter :@KernelLmx ThreadMail\item_queue_to_ref_lmx\take(service Post\lane\inbox)
+                    if: letter = 0
+                        break
+                    asker :@KernelLmx Deliver\letter\read(letter)
+                    if: asker = 0
+                        Platform\code\exit(70)
+                    service_arena :@KernelArena Thread\item_to_ref_KernelArena\arena(service)
+                    donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(service_arena), service_arena\chunk_size)
+                    if: donor = 0
+                        Platform\code\exit(71)
+                    carried :@@ ExchangeLoop\letter_cells\read(letter)
+                    if: carried = 0
+                        Platform\code\exit(74)
+                    number :size_t ((cast: (@size_t) carried[0]))@
+                    started :ulong ((cast: (@ulong) carried[1]))@
+                    request :@KernelLmx ExchangeLoop\numbers\made(donor number started)
+                    answer :@KernelLmx Deliver\arena_destination_payload\create(donor service request)
+                    if: answer = 0 || ThreadMail\arena_item_target_donor_queue\accept(Thread\item_to_ref_KernelArena\arena(asker) asker answer donor Post\lane\inbox) != Post\status\ok
+                        Platform\code\exit(72)
+                    schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(asker)
+                    if: Schedule\item_to_int_lent\returned(schedule) != 0
+                        Platform\code\exit(73)
+                return: 0
+        numbers:
+            donor :@KernelArena
+            number :size_t
+            started :ulong
+            return: @KernelLmx
+            # the payload of a letter of this loop: the two numbers, each in a record of its own
+            made:
+                payload :@KernelLmx Graph\arena_parent_count\create(donor 0 2U)
+                if: payload = 0
+                    return: 0
+                cells :@@ (cast: (@@) payload\storage)
+                cells[0] := Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\size(donor), @number)
+                cells[1] := Records\arena_description_source\write(donor, Types\arena_to_ref_lmx\long_integer(donor), @started)
+                if: cells[0] = 0 || cells[1] = 0
+                    return: 0
+                return: payload
+            ---
+        letter_cells:
+            letter :@KernelLmx
+            return: @@
+            read:
+                message :@MessageFields Message\item_to_ref_MessageFields\fields(letter)
+                if: message = 0
+                    return: 0
+                envelope :@KernelLmx (cast: (@KernelLmx) (message\graph)@)
+                payload :@KernelLmx (cast: (@KernelLmx) Records\owner_index_to_ref\read(envelope Deliver\envelope_fields\payload))
+                if: payload = 0 || length(payload) != 2U
+                    return: 0
+                return: (cast: (@@) payload\storage)
+            ---
+        lend_body:
+            arena :@KernelArena
+            lexical :@KernelLmx
+            result :@int
+            return: int
+            # the asker: the answer of the last exchange (if any) is counted; the thousandth ends the program with the time of one exchange;
+            # otherwise the turn is lent to the runner with a letter, and this turn ends
+            run:
+                me :@KernelLmx Thread\ref_lmx\current()
+                number :size_t 0U
+                started :ulong Clock\ulong\now()
+                answer :@KernelLmx ThreadMail\item_queue_to_ref_lmx\take(me Post\lane\inbox)
+                if: answer != 0
+                    carried :@@ ExchangeLoop\letter_cells\read(answer)
+                    if: carried = 0
+                        Platform\code\exit(74)
+                    number := ((cast: (@size_t) carried[0]))@ + 1U
+                    started := ((cast: (@ulong) carried[1]))@
+                    if: number >= 1000U
+                        Platform\text_code\line("exchange loop: a thousand exchanges, microseconds per exchange:" (cast: (int) (Clock\ulong\now() - started)))
+                        Platform\code\exit(0)
+                schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(me)
+                slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
+                if: slot = 0
+                    Platform\code\exit(60)
+                if: (slot\runner)@ != 0
+                    Platform\code\exit(61)
+                parent :@KernelLmx Thread\item_to_ref_lmx\parent(me)
+                if: parent = 0 || Thread\item_to_size_t\count(parent) != 3U
+                    Platform\code\exit(62)
+                parent_arena :@KernelArena Thread\item_to_ref_KernelArena\arena(parent)
+                parent_roots :@KernelRootFields (cast: (@KernelRootFields) parent_arena\root\storage)
+                parser :@KernelLmx (cast: (@KernelLmx) (parent_roots\parser)@)
+                runner :@KernelLmx 0
+                index :size_t 0U
+                while: index < 3U
+                    candidate :@KernelLmx Thread\item_index\at(parent index)
+                    if: candidate != me && candidate != parser
+                        runner := candidate
+                    index += 1U
+                if: runner = 0
+                    Platform\code\exit(63)
+                me_arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+                donor :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(me_arena), me_arena\chunk_size)
+                if: donor = 0
+                    Platform\code\exit(64)
+                request :@KernelLmx ExchangeLoop\numbers\made(donor number started)
+                letter :@KernelLmx Deliver\arena_destination_payload\create(donor me request)
+                if: letter = 0 || Schedule\item_runner_letter_donor\lend(schedule runner letter donor) != 0
+                    Platform\code\exit(65)
+                sys.endturn()
+                return: 0
+end: ExchangeLoop

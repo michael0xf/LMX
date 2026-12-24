@@ -1,8 +1,17 @@
-# an assignment to a declaration of the root is not written yet
+# a method writes a declaration of the root it names bare: its own working place changes, the cell keeps its value (LMX_semantics :3583, :3694)
 k :int 5
 RootWrite:
     import: @layout
     return: int
     run:
-        k := 9
+        if: RootWrite\change() != 10
+            return: 1
+        if: RootWrite\seen() != 5
+            return: 2
         return: 0
+    change:
+        k := 9
+        k += 1
+        return: k
+    seen:
+        return: k

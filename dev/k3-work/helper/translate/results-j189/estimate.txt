@@ -1,0 +1,23 @@
+own-time rows read: 200 (the table's top rows; the address functions among them)
+   16.29%      3085  Names_name_index_address_find  (calls 131549284)
+    5.61%      1062  Names_arena_address_lookup  (calls 114508734)
+    1.64%       311  Names_arena_address_row_find  (calls 114508734)
+    1.62%       307  Names_name_index_text_find  (calls 24079906)
+    1.24%       234  Names_arena_to_ref_name_index_addresses  (calls 115970172)
+    0.84%       159  Names_address_to_size_t_hash  (calls 153208466)
+    0.74%       141  Names_arena_address_record_bind  (calls 1461436)
+    0.74%       140  Names_text_count_to_size_t_hash  (calls 25542595)
+    0.55%       104  Names_arena_address_held  (calls 17040550)
+    0.52%        98  Names_arena_slot_lookup  (calls 107176209)
+    0.36%        69  Names_name_index_row_put_address  (calls 1572096)
+    0.26%        49  Names_arena_to_ref_name_index_spellings  (calls 16855562)
+    0.22%        42  Names_arena_address_row_held  (calls 17040550)
+    0.10%        18  Names_name_index_spelling_put  (calls 1462689)
+    0.04%         7  Names_arena_row_to_int_spelling  (calls 1461436)
+address functions, own time: 30.77%
+total calls of the translation: 3671035959
+asks of a name by address (Names_arena_address_lookup): 114508734
+the lookups' own time (Names_arena_address_lookup, Names_arena_address_row_find, Names_name_index_address_find): 23.54%
+nodes (bindings of a record's name, Names_arena_address_record_bind): 1461436
+asks per node now: 78.4
+if each node asked once: about 23.24% of the own time saved (the binding and the rest of the table stay)

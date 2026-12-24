@@ -1,0 +1,3 @@
+samples: 18938
+Printer_arena_place_field                     own   2.32%   inclusive within three callers   6.49%
+Graph_cell_asked_fill                         own   1.37%   inclusive within three callers  27.47%

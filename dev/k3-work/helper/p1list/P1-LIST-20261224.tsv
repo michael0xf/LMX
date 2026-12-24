@@ -1,0 +1,605 @@
+case	acceptance	expected	copy_status	copy_exit	same_output	class	method	module	input	note	first_error
+absent_places	PASS	0	compile 0	134	no	omitted-input-kernel-method	g\beside	g	near		the graph holds no place for the input near of the method g\besidetimeout: the monitored command dumped core Aborted 
+absent_step	PASS	refused:11	no-product			no-product					
+absent_store	PASS	refused:11	no-product			no-product					
+array_assign	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+array_block_copy	PASS	0	compile 0	0	yes	runs-as-acceptance					
+array_commit	PASS	0	compile 0	0	yes	runs-as-acceptance					
+array_declared_from_array	PASS	0	compile 0	0	yes	runs-as-acceptance					
+array_fill	PASS	0	compile 0	0	yes	runs-as-acceptance					
+array_flat_six	PASS	0	compile 0	0	yes	runs-as-acceptance					
+array_grown	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+array_input	PASS	0	compile 0	0	yes	runs-as-acceptance					
+array_links_copy	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+array_list_self	PASS	0	compile 0	0	yes	runs-as-acceptance					
+array_literal	PASS	0	compile 0	0	yes	runs-as-acceptance					
+array_literal_call_and	PASS	refused:15	no-product			no-product					
+array_literal_call_loop	PASS	refused:15	no-product			no-product					
+array_longlong_from_long	PASS	0	compile 0	0	yes	runs-as-acceptance					
+array_of_model_pointers	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+array_of_structures	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+array_other_type	PASS	0	compile 0	0	yes	runs-as-acceptance					
+array_pointer	PASS	0	compile 0	0	yes	runs-as-acceptance					
+array_pointer_null	PASS	16	compile 0	16	yes	runs-as-acceptance					interpreter: an Array copied through a null pointer 
+array_pointer_refused	PASS	refused:11	no-product			no-product					
+array_resized	PASS	0	compile 0	0	yes	runs-as-acceptance					
+array_result	PASS	0	compile 0	0	yes	runs-as-acceptance					
+array_run_length_same	PASS	0	compile 0	0	yes	runs-as-acceptance					
+array_run_length_short	PASS	134	compile 0	134	yes	runs-as-acceptance					lmx: an assignment of an Array: the source has 2 elements, the receiver's written extents make 3 lmx: the failure interpreter: an Array assignment of a length t
+array_shape_parted	PASS	0	compile 0	0	yes	runs-as-acceptance					
+array_snapshot	PASS	0	compile 0	0	yes	runs-as-acceptance					
+array_snapshot_oom	PASS	0	compile 0	0	yes	runs-as-acceptance					
+array_snapshot_reason	PASS	0	compile 0	0	yes	runs-as-acceptance					
+arrays	PASS	0	compile 0	0	yes	runs-as-acceptance					
+arrays_control	PASS	1	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+arrays_family	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+arrays_growth_int_m07	PASS	refused:11	no-product			no-product					
+arrays_growth_pointer_m14	PASS	refused:11	no-product			no-product					
+arrays_growth_structure_m20	PASS	refused:11	no-product			no-product					
+at_group_input	PASS	0	compile 0	0	yes	runs-as-acceptance					
+at_limit_declared	PASS	134	compile 0	134	yes	runs-as-acceptance					lmx: the arena of this Thread cannot give a local place its memory timeout: the monitored command dumped core Aborted 
+axes_63_declared	PASS	0	compile 0	0	yes	runs-as-acceptance					
+axes_64_declared	PASS	refused:11	no-product			no-product					
+b4_array_input_emitter	PASS	0	compile 0	0	yes	runs-as-acceptance					
+bare_call	PASS	refused:11	no-product			no-product					
+bare_path	PASS	refused:11	no-product			no-product					
+bare_thread_path	PASS	refused:15	no-product			no-product					
+bare_type	PASS	refused:11	no-product			no-product					
+base	PASS	0	compile 0	0	yes	runs-as-acceptance					
+bell	PASS	0	compile 0	0	yes	runs-as-acceptance					
+block_defaults	PASS	0	compile 0	0	yes	runs-as-acceptance					
+book_e067	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+book_e085	PASS	0	compile 0	0	yes	runs-as-acceptance					
+book_e087	PASS	0	compile 0	0	yes	runs-as-acceptance					
+book_e105	PASS	0	compile 0	0	yes	runs-as-acceptance					
+book_example_103	PASS	0	compile 0	0	yes	runs-as-acceptance					
+book_g023	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+branch_copy	PASS	0	compile 0	134	no	omitted-input-program-method	BranchCopy\run	BranchCopy	signs		the graph holds no place for the input signs of the method BranchCopy\runtimeout: the monitored command dumped core Aborted 
+builder_continue	PASS	0	compile 0	0	yes	runs-as-acceptance					
+builder_pair	PASS	0	compile 0	0	yes	runs-as-acceptance					
+c4_unit_reader_refused	PASS	0	compile 0	0	yes	runs-as-acceptance					
+c_call_one_actual	PASS	7	compile 0	7	yes	runs-as-acceptance					
+c_type_result	PASS	0	compile 0	0	yes	runs-as-acceptance					
+c_words	PASS	0	compile 0	134	yes	omitted-input-kernel-method	holder\take	holder	signed		the graph holds no place for the input signed of the method holder\taketimeout: the monitored command dumped core Aborted 
+call_result	PASS	0	compile 0	0	yes	runs-as-acceptance					
+call_result_more	PASS	0	compile 0	0	yes	runs-as-acceptance					
+callback	PASS	0	compile 0	0	yes	runs-as-acceptance					
+cast_places	PASS	0	compile 0	0	yes	runs-as-acceptance					
+catalogue_calls_start	PASS	0	compile 0	0	yes	runs-as-acceptance					
+catalogue_text	PASS	0	compile 0	0	yes	runs-as-acceptance					
+catch_after_call	PASS	0	compile 0	0	yes	runs-as-acceptance					
+catch_after_call_control	PASS	0	compile 0	0	yes	runs-as-acceptance					
+catch_before_call	PASS	0	compile 0	0	yes	runs-as-acceptance					
+catch_before_call_control	PASS	0	compile 0	0	yes	runs-as-acceptance					
+catch_break	PASS	0	compile 0	0	yes	runs-as-acceptance					
+catch_break_control	PASS	0	compile 0	0	yes	runs-as-acceptance					
+catch_nested_blocks	PASS	0	compile 0	0	yes	runs-as-acceptance					
+catch_nested_blocks_control	PASS	0	compile 0	0	yes	runs-as-acceptance					
+catch_rethrow	PASS	0	compile 0	134	yes	omitted-input-program-method	CatchRethrow\run	CatchRethrow	calls		the graph holds no place for the input calls of the method CatchRethrow\runtimeout: the monitored command dumped core Aborted 
+catch_rethrow_control	PASS	0	compile 0	134	yes	omitted-input-program-method	CatchRethrow\run	CatchRethrow	calls		the graph holds no place for the input calls of the method CatchRethrow\runtimeout: the monitored command dumped core Aborted 
+char_array_text	PASS	0	compile 0	0	yes	runs-as-acceptance					
+child	PASS	0	compile 0	0	yes	runs-as-acceptance					
+choose_kept_type	PASS	0	compile 0	0	yes	runs-as-acceptance					
+choose_operation	PASS	0	compile 0	0	yes	runs-as-acceptance					
+choose_type	PASS	0	compile 0	0	yes	runs-as-acceptance					
+choose_uint_or_ulong	PASS	0	compile 0	0	yes	runs-as-acceptance					
+climbed_parent	PASS	0	compile 0	134	yes	omitted-input-program-method	ClimbedParent\run	ClimbedParent	Inner		the graph holds no place for the input Inner of the method ClimbedParent\runtimeout: the monitored command dumped core Aborted 
+collect_current	PASS	0	compile 0	0	yes	runs-as-acceptance					
+collect_waits	PASS	0	compile 0	2	yes	exit-differs				copy exits 2, the acceptance 0: cause not examined	
+collision_assertions	PASS	0	compile 0	134	no	omitted-input-kernel-method	L1EmitFn\unit_text	L1EmitFn	out		the graph holds no place for the input out of the method L1EmitFn\unit_texttimeout: the monitored command dumped core Aborted 
+common_table	PASS	0	compile 0	0	yes	runs-as-acceptance					
+computed_default	PASS	0	compile 0	134	yes	omitted-input-kernel-method	rows\total	rows	base		the graph holds no place for the input base of the method rows\totaltimeout: the monitored command dumped core Aborted 
+conditional	PASS	0	compile 0	0	yes	runs-as-acceptance					
+const_table_call	PASS	0	compile 0	134	no	omitted-input-kernel-method	L1Unit\write	L1Unit	refused_rule		the graph holds no place for the input refused_rule of the method L1Unit\writetimeout: the monitored command dumped core Aborted 
+const_table_refused	PASS	15	compile 0	134	no	omitted-input-kernel-method	L1Unit\write	L1Unit	every		the graph holds no place for the input every of the method L1Unit\writetimeout: the monitored command dumped core Aborted 
+const_table_sum	PASS	0	compile 0	134	no	omitted-input-kernel-method	L1Unit\write	L1Unit	refused_rule		the graph holds no place for the input refused_rule of the method L1Unit\writetimeout: the monitored command dumped core Aborted 
+context_input	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+context_type	PASS	0	compile 0	0	yes	runs-as-acceptance					
+context_type_block	PASS	0	compile 0	0	yes	runs-as-acceptance					
+control_calls_c04	PASS	0	compile 0	0	yes	runs-as-acceptance					
+control_calls_c20	PASS	0	compile 0	0	yes	runs-as-acceptance					
+control_calls_c21	PASS	0	compile 0	0	yes	runs-as-acceptance					
+control_calls_c23	PASS	0	compile 0	134	no	omitted-input-kernel-method	Order\calc	Order	a		the graph holds no place for the input a of the method Order\calctimeout: the monitored command dumped core Aborted 
+control_calls_c24	PASS	0	compile 0	0	yes	runs-as-acceptance					
+control_calls_control	PASS	1	compile 0	134	yes	omitted-input-kernel-method	Gl\calc	Gl	a		the graph holds no place for the input a of the method Gl\calctimeout: the monitored command dumped core Aborted 
+control_calls_family	PASS	0	compile 0	134	yes	omitted-input-kernel-method	Gl\calc	Gl	a		the graph holds no place for the input a of the method Gl\calctimeout: the monitored command dumped core Aborted 
+conversion_memory	PASS	0	compile 0	0	yes	runs-as-acceptance					
+conversion_rule	PASS	0	compile 0	0	yes	runs-as-acceptance					
+conversions	PASS	0	compile 0	0	yes	runs-as-acceptance					
+copy_address	PASS	0	compile 0	0	yes	runs-as-acceptance					
+counted_calls	PASS	0	compile 0	0	yes	runs-as-acceptance					
+data_rows	PASS	0	compile 0	134	yes	omitted-input-program-method	DataRows\run	DataRows	signs		the graph holds no place for the input signs of the method DataRows\runtimeout: the monitored command dumped core Aborted 
+deadline_expiry	PASS	abort	compile 0	134	yes	runs-as-acceptance					lmx: the overall close deadline expired with the close still running; aborting rather than returning a partially closed runtime timeout: the monitored command d
+decimal_add	PASS	0	compile 0	0	yes	runs-as-acceptance					
+decimal_bare_operands	PASS	0	compile 0	0	yes	runs-as-acceptance					
+decimal_beside_int	PASS	0	compile 0	0	yes	runs-as-acceptance					
+decimal_case_array	PASS	0	compile 0	0	yes	runs-as-acceptance					
+decimal_compare	PASS	0	compile 0	0	yes	runs-as-acceptance					
+decimal_compare_signs	PASS	0	compile 0	0	yes	runs-as-acceptance					
+decimal_field	PASS	0	compile 0	134	no	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+decimal_field_minus	PASS	0	compile 0	134	no	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+decimal_fold_quantum	PASS	0	compile 0	134	no	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+decimal_from_double_refused	PASS	refused:11	no-product			no-product					
+decimal_from_int	PASS	0	compile 0	0	yes	runs-as-acceptance					
+decimal_input	PASS	0	compile 0	0	yes	runs-as-acceptance					
+decimal_int_sign	PASS	0	compile 0	0	yes	runs-as-acceptance					
+decimal_local	PASS	0	compile 0	0	yes	runs-as-acceptance					
+decimal_ops	PASS	0	compile 0	0	yes	runs-as-acceptance					
+decimal_place_refused	PASS	refused:11	no-product			no-product					
+decimal_places	PASS	0	compile 0	0	yes	runs-as-acceptance					
+decimal_print	PASS	0	compile 0	0	yes	runs-as-acceptance					
+decimal_result	PASS	0	compile 0	0	yes	runs-as-acceptance					
+decimal_signs	PASS	0	compile 0	0	yes	runs-as-acceptance					
+decimal_sum	PASS	refused:11	no-product			no-product					
+decimal_text	PASS	0	compile 0	0	yes	runs-as-acceptance					
+decimal_values	PASS	0	compile 0	0	yes	runs-as-acceptance					
+decimal_written_refused	PASS	refused:11	no-product			no-product					
+deep_pointer	PASS	0	compile 0	134	yes	omitted-input-program-method	DeepPointer\run	DeepPointer	four		the graph holds no place for the input four of the method DeepPointer\runtimeout: the monitored command dumped core Aborted 
+default_of_sibling	PASS	0	compile 0	134	yes	omitted-input-kernel-method	rows\get	rows	signs		the graph holds no place for the input signs of the method rows\gettimeout: the monitored command dumped core Aborted 
+definition_collision_check	PASS	0	compile 0	134	yes	omitted-input-kernel-method	L1EmitFn\unit_text	L1EmitFn	out		the graph holds no place for the input out of the method L1EmitFn\unit_texttimeout: the monitored command dumped core Aborted 
+deliver_letter	PASS	0	compile 0	0	yes	runs-as-acceptance					
+disabled_places	PASS	0	compile 0	0	yes	runs-as-acceptance					
+dl_07_dyn_longer	PASS	0	compile 0	0	yes	runs-as-acceptance					
+dl_08_dyn_shorter	PASS	0	compile 0	0	yes	runs-as-acceptance					
+dl_09_dyn_empty	PASS	0	compile 0	0	yes	runs-as-acceptance					
+dl_10_2d_open_six	PASS	0	compile 0	0	yes	runs-as-acceptance					
+dl_12_2d_same	PASS	0	compile 0	0	yes	runs-as-acceptance					
+dl_13_2d_flat_six	PASS	0	compile 0	0	yes	runs-as-acceptance					
+dl_17_dyn_assign_two	PASS	0	compile 0	0	yes	runs-as-acceptance					
+dl_18_dyn_assign_five	PASS	0	compile 0	0	yes	runs-as-acceptance					
+doc_examples	PASS	0	compile 0	0	yes	runs-as-acceptance					
+door_input	PASS	0	compile 0	0	yes	runs-as-acceptance					
+door_text	PASS	0	compile 0	134	no	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+door_turns	PASS	0	compile 0	134	no	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+dot_call	PASS	0	compile 0	0	yes	runs-as-acceptance					
+dot_import	PASS	0	compile 0	0	yes	runs-as-acceptance					
+dot_os_member	PASS	7	compile 0	7	yes	runs-as-acceptance					
+dot_own_thread	PASS	0	compile 0	0	yes	runs-as-acceptance					
+double_control	PASS	1	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+double_family	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+double_pow	PASS	refused:11	no-product			no-product					
+element_copy	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+element_list	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+end_without_value	PASS	0	compile 0	134	yes	omitted-input-program-method	Ends\falls	Ends	done		the graph holds no place for the input done of the method Ends\fallstimeout: the monitored command dumped core Aborted 
+endturn_deep	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+endturn_not_reached	PASS	9	compile 0	9	yes	runs-as-acceptance					
+endturn_past_catch	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+enter_array_probe	PASS	0	compile 0	0	yes	runs-as-acceptance					
+enter_probe	PASS	0	compile 0	0	yes	runs-as-acceptance					
+exchange	PASS	0	compile 0	134	no	omitted-input-kernel-method	ask\posted	ask	ended		the graph holds no place for the input ended of the method ask\postedtimeout: the monitored command dumped core Aborted 
+exchange_loop	PASS	0	compile 0	0	no	timing-output				the output holds microseconds: not comparable	
+executor	PASS	0	compile 0	0	yes	runs-as-acceptance					
+executor_close_deferred	PASS	0	compile 0	0	yes	runs-as-acceptance					
+executor_mail	PASS	0	compile 0	0	yes	runs-as-acceptance					
+extents	PASS	0	compile 0	0	yes	runs-as-acceptance					
+family_types	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+family_types_control	PASS	1	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+float_midpoint	PASS	0	compile 0	0	yes	runs-as-acceptance					
+float_printer	PASS	0	compile 0	0	yes	runs-as-acceptance					
+fold	PASS	0	compile 0	0	yes	runs-as-acceptance					
+fold_bases	PASS	0	compile 0	0	yes	runs-as-acceptance					
+fold_quotient	PASS	0	compile 0	0	yes	runs-as-acceptance					
+fold_random	PASS	0	compile 0	0	yes	runs-as-acceptance					
+fold_random_gen	PASS	0	compile 0	134	no	omitted-input-kernel-method	gen\run	gen	state		the graph holds no place for the input state of the method gen\runtimeout: the monitored command dumped core Aborted 
+folded_field	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+forms	PASS	0	compile 0	134	no	omitted-input-kernel-method	L1EmitHeader\write	L1EmitHeader	out		the graph holds no place for the input out of the method L1EmitHeader\writetimeout: the monitored command dumped core Aborted 
+graph_copy_bytes	PASS	two:graph_copy_run.lm2:GraphCopyRun\run:0	compile 0	0	yes	two-build-first-only				a two-build case: the copy runs the first program only	
+graph_tables	PASS	0	compile 0	0	yes	runs-as-acceptance					
+graph_tool_types	PASS	0	compile 0	0	yes	runs-as-acceptance					
+group_arrays	PASS	0	compile 0	0	yes	runs-as-acceptance					
+group_arrays_mixed	PASS	0	compile 0	0	yes	runs-as-acceptance					
+group_assign	PASS	0	compile 0	0	yes	runs-as-acceptance					
+group_elements	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+group_fill	PASS	0	compile 0	0	yes	runs-as-acceptance					
+group_occurrence	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+group_occurrence_written	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+group_pointer	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+group_pointer_takes_array	PASS	0	compile 0	0	yes	runs-as-acceptance					
+group_return_not_written	PASS	refused:15	no-product			no-product					
+group_run_length	PASS	134	compile 0	134	yes	runs-as-acceptance					lmx: an assignment of an Array: the source has 2 elements lmx: the failure interpreter: an Array assignment of a length the receiver does not admit timeout: the
+group_structure	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+held_bytes	PASS	0	compile 0	0	yes	runs-as-acceptance					
+hex_reader	PASS	0	compile 0	0	yes	runs-as-acceptance					
+holder_field	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+immutable_frame_copy	PASS	83	compile 0	134	yes	omitted-input-no-name			value		the graph holds no place for the input value of the method timeout: the monitored command dumped core Aborted 
+immutable_read	PASS	0	compile 0	0	yes	runs-as-acceptance					
+implicit_declaration	PASS	cc:refused	compile 1		no	compile-refused-as-expected					
+in_07_2d_same	PASS	0	compile 0	0	yes	runs-as-acceptance					
+in_08_2d_flat_six	PASS	0	compile 0	0	yes	runs-as-acceptance					
+in_15_open_2d_from_six	PASS	0	compile 0	0	yes	runs-as-acceptance					
+include_inside	PASS	0	compile 0	0	yes	runs-as-acceptance					
+include_unreached	PASS	0	compile 0	0	yes	runs-as-acceptance					
+index_paths	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+int_control	PASS	1	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+int_family	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+int_pow	PASS	0	compile 0	0	yes	runs-as-acceptance					
+interpreter_check	PASS	0	compile 0	134	no	omitted-input-kernel-method	arena_group_method_arguments_result_rule_to_int\run	arena_group_method_arguments_result_rule_to_int	named		the graph holds no place for the input named of the method arena_group_method_arguments_result_rule_to_int\runtimeout: the monitored command dumped core Aborted
+interpreter_decimal	PASS	0	compile 0	134	no	omitted-input-kernel-method	Counted\go	Counted	n		the graph holds no place for the input n of the method Counted\gotimeout: the monitored command dumped core Aborted 
+interpreter_decimal_no_package	PASS	0	compile 0	134	no	omitted-input-kernel-method	Counted\go	Counted	n		the graph holds no place for the input n of the method Counted\gotimeout: the monitored command dumped core Aborted 
+interpreter_decimal_refused	PASS	0	compile 0	134	no	omitted-input-kernel-method	Counted\go	Counted	n		the graph holds no place for the input n of the method Counted\gotimeout: the monitored command dumped core Aborted 
+interpreter_inputs	PASS	0	compile 0	134	yes	omitted-input-kernel-method	text_expected\gives	text_expected	words		the graph holds no place for the input words of the method text_expected\givestimeout: the monitored command dumped core Aborted 
+interpreter_random_s1	PASS	0	compile 0	134	no	omitted-input-kernel-method	arena_group_method_arguments_result_rule_to_int\run	arena_group_method_arguments_result_rule_to_int	named		the graph holds no place for the input named of the method arena_group_method_arguments_result_rule_to_int\runtimeout: the monitored command dumped core Aborted
+interpreter_random_s2	PASS	0	compile 0	134	no	omitted-input-kernel-method	arena_group_method_arguments_result_rule_to_int\run	arena_group_method_arguments_result_rule_to_int	named		the graph holds no place for the input named of the method arena_group_method_arguments_result_rule_to_int\runtimeout: the monitored command dumped core Aborted
+interpreter_random_s3	PASS	0	compile 0	134	no	omitted-input-kernel-method	arena_group_method_arguments_result_rule_to_int\run	arena_group_method_arguments_result_rule_to_int	named		the graph holds no place for the input named of the method arena_group_method_arguments_result_rule_to_int\runtimeout: the monitored command dumped core Aborted
+iterate_book	PASS	0	compile 0	134	yes	omitted-input-program-method	numbers\demo	numbers	position		the graph holds no place for the input position of the method numbers\demotimeout: the monitored command dumped core Aborted 
+iterate_twice	PASS	0	compile 0	134	yes	omitted-input-program-method	numbers\twice	numbers	position		the graph holds no place for the input position of the method numbers\twicetimeout: the monitored command dumped core Aborted 
+join_index	PASS	0	compile 0	0	yes	runs-as-acceptance					
+keep_bare	PASS	1	compile 0	134	yes	omitted-input-program-method	KeepBare\run	KeepBare	turns		the graph holds no place for the input turns of the method KeepBare\runtimeout: the monitored command dumped core Aborted 
+keep_count	PASS	3	compile 0	134	yes	omitted-input-program-method	KeepCount\run	KeepCount	count		the graph holds no place for the input count of the method KeepCount\runtimeout: the monitored command dumped core Aborted 
+keep_outer	PASS	1	compile 0	134	yes	omitted-input-program-method	KeepOuter\run	KeepOuter	count		the graph holds no place for the input count of the method KeepOuter\runtimeout: the monitored command dumped core Aborted 
+kernel_lines	PASS	0	compile 0	134	no	omitted-input-kernel-method	arena_structure\print	arena_structure	comments		the graph holds no place for the input comments of the method arena_structure\printtimeout: the monitored command dumped core Aborted 
+kw_bare	PASS	refused:15	no-product			no-product					
+kw_bare_compound	PASS	refused:15	no-product			no-product					
+kw_dot	PASS	refused:11	no-product			no-product					
+kw_dot_compound	PASS	refused:11	no-product			no-product					
+l1_emit_decl	PASS	0	compile 0	134	no	omitted-input-kernel-method	L1EmitDecl\struct_def_text	L1EmitDecl	out		the graph holds no place for the input out of the method L1EmitDecl\struct_def_texttimeout: the monitored command dumped core Aborted 
+l1_emit_expr	PASS	0	compile 0	134	no	omitted-input-kernel-method	L1EmitExpr\expr_text	L1EmitExpr	out		the graph holds no place for the input out of the method L1EmitExpr\expr_texttimeout: the monitored command dumped core Aborted 
+l1_emit_fn	PASS	0	compile 0	134	no	omitted-input-kernel-method	L1EmitFn\unit_text	L1EmitFn	out		the graph holds no place for the input out of the method L1EmitFn\unit_texttimeout: the monitored command dumped core Aborted 
+l1_emit_header	PASS	0	compile 0	134	no	omitted-input-kernel-method	L1EmitHeader\write	L1EmitHeader	out		the graph holds no place for the input out of the method L1EmitHeader\writetimeout: the monitored command dumped core Aborted 
+l1_emit_stmt	PASS	0	compile 0	134	no	omitted-input-kernel-method	L1EmitStmt\block_text	L1EmitStmt	out		the graph holds no place for the input out of the method L1EmitStmt\block_texttimeout: the monitored command dumped core Aborted 
+l1_graph	PASS	0	compile 0	0	yes	runs-as-acceptance					
+l1_platform	PASS	0	compile 0	0	yes	runs-as-acceptance					
+l1_receivers	PASS	0	compile 0	134	no	omitted-input-kernel-method	L1Receivers\include_unit_text	L1Receivers	out		the graph holds no place for the input out of the method L1Receivers\include_unit_texttimeout: the monitored command dumped core Aborted 
+l1_state	PASS	0	compile 0	0	yes	runs-as-acceptance					
+l1_text	PASS	0	compile 0	134	no	omitted-input-kernel-method	sink\ident_job	sink	out		the graph holds no place for the input out of the method sink\ident_jobtimeout: the monitored command dumped core Aborted 
+l1_two_routes	PASS	0	compile 0	0	yes	runs-as-acceptance					
+l1_unit	PASS	0	compile 0	134	no	omitted-input-kernel-method	L1Unit\write	L1Unit	refused_rule		the graph holds no place for the input refused_rule of the method L1Unit\writetimeout: the monitored command dumped core Aborted 
+layout_alias	PASS	0	compile 0	0	yes	runs-as-acceptance					
+layout_import	PASS	0	compile 0	0	yes	runs-as-acceptance					
+layout_scalar	PASS	0	compile 0	0	yes	runs-as-acceptance					
+layout_scalar_wrong	PASS	cc:refused	compile 1		no	compile-refused-as-expected					
+left_out_from_frame	PASS	0	compile 0	0	yes	runs-as-acceptance					
+left_out_unread	PASS	0	compile 0	0	yes	runs-as-acceptance					
+lexer	PASS	0	compile 0	134	yes	omitted-input-kernel-method	repository\compare	repository	text		the graph holds no place for the input text of the method repository\comparetimeout: the monitored command dumped core Aborted 
+lexical_path	PASS	0	compile 0	134	yes	omitted-input-program-method	Area\read	Area	count		the graph holds no place for the input count of the method Area\readtimeout: the monitored command dumped core Aborted 
+linear_grouping	PASS	0	compile 0	0	yes	runs-as-acceptance					
+linear_own	PASS	0	compile 0	0	yes	runs-as-acceptance					
+literal_typed	PASS	0	compile 0	0	yes	runs-as-acceptance					
+lmx_field	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+lmx_places	PASS	0	compile 0	134	yes	omitted-input-program-method	LmxPlaces\run	LmxPlaces	S		the graph holds no place for the input S of the method LmxPlaces\runtimeout: the monitored command dumped core Aborted 
+local_array_init	PASS	0	compile 0	0	yes	runs-as-acceptance					
+local_decimal	PASS	0	compile 0	0	yes	runs-as-acceptance					
+long_numerals	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+losses	PASS	0	compile 0	134	no	omitted-input-program-method	Losses\run	Losses	take		the graph holds no place for the input take of the method Losses\runtimeout: the monitored command dumped core Aborted 
+losses_return_element	PASS	0	compile 0	0	yes	runs-as-acceptance					
+losses_return_expression	PASS	0	compile 0	0	yes	runs-as-acceptance					
+losses_return_input	PASS	0	compile 0	134	yes	omitted-input-kernel-method	keep\make	keep	n		the graph holds no place for the input n of the method keep\maketimeout: the monitored command dumped core Aborted 
+losses_return_local	PASS	0	compile 0	0	yes	runs-as-acceptance					
+losses_return_local_array	PASS	0	compile 0	0	yes	runs-as-acceptance					
+losses_type_groups	PASS	0	compile 0	134	no	omitted-input-kernel-method	ushort\set	ushort	total		the graph holds no place for the input total of the method ushort\settimeout: the monitored command dumped core Aborted 
+made_reach	PASS	0	compile 0	134	yes	omitted-input-program-method	MadeReach\run	MadeReach	MadeCounter		the graph holds no place for the input MadeCounter of the method MadeReach\runtimeout: the monitored command dumped core Aborted 
+mail	PASS	0	compile 0	0	yes	runs-as-acceptance					
+mail_admit_ends	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+mail_admit_posts	PASS	0	compile 0	0	yes	runs-as-acceptance					
+mail_admit_skips	PASS	0	compile 0	0	yes	runs-as-acceptance					
+mail_admit_takes	PASS	0	compile 0	0	yes	runs-as-acceptance					
+mail_own_word	PASS	0	compile 0	0	yes	runs-as-acceptance					
+mark_byte	PASS	0	compile 0	0	yes	runs-as-acceptance					
+memory	FAIL exit 137, expected 0	0	compile 0	137	yes	fails-as-acceptance				the acceptance also FAILs: exit 137	
+memory_returned	PASS	0	compile 0	0	yes	runs-as-acceptance					
+model_input	PASS	0	compile 0	134	no	omitted-input-program-method	ModelGo\turn	ModelGo	turns		the graph holds no place for the input turns of the method ModelGo\turntimeout: the monitored command dumped core Aborted 
+modified_name	PASS	0	compile 0	0	yes	runs-as-acceptance					
+modified_row_direct	PASS	0	compile 0	0	yes	runs-as-acceptance					
+name_identity	PASS	0	compile 0	0	yes	runs-as-acceptance					
+named_through	PASS	0	compile 0	0	yes	runs-as-acceptance					
+names	PASS	0	compile 0	0	yes	runs-as-acceptance					
+names_index	PASS	0	compile 0	0	yes	runs-as-acceptance					
+native_row	PASS	0	compile 0	0	yes	runs-as-acceptance					
+native_rows_call	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+native_rows_check	PASS	0	compile 0	0	yes	runs-as-acceptance					
+nested_count	PASS	refused:11	no-product			no-product					
+nested_same_name	PASS	0	compile 0	134	yes	omitted-input-no-name			value		the graph holds no place for the input value of the method timeout: the monitored command dumped core Aborted 
+nested_whole	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+nil_not_written	PASS	refused:15	no-product			no-product					
+number_in_record	PASS	0	compile 0	134	yes	omitted-input-program-method	FieldHolder\f	FieldHolder	p		the graph holds no place for the input p of the method FieldHolder\ftimeout: the monitored command dumped core Aborted 
+number_to_pointer	PASS	0	compile 0	0	yes	runs-as-acceptance					
+numbers_pairs	PASS	0	compile 0	0	yes	runs-as-acceptance					
+occurrences	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+omitted_under_shadow	PASS	0	compile 0	0	yes	runs-as-acceptance					
+operator_branches	PASS	0	compile 0	0	yes	runs-as-acceptance					
+orphan_carry	PASS	0	compile 0	0	yes	runs-as-acceptance					
+orphan_print_after_adopt	PASS	0	compile 0	0	yes	runs-as-acceptance					
+over_limit_declared	PASS	refused:11	no-product			no-product					
+overflow_declared	PASS	refused:11	no-product			no-product					
+own_service	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+own_thread	PASS	0	compile 0	134	yes	omitted-input-no-name			value		the graph holds no place for the input value of the method timeout: the monitored command dumped core Aborted 
+ownership	PASS	0	compile 0	0	yes	runs-as-acceptance					
+p0_right_tail	PASS	0	compile 0	0	yes	runs-as-acceptance					
+p0_square_terminal	PASS	0	compile 0	0	yes	runs-as-acceptance					
+p6_address_dump	PASS	0	compile 0	134	no	omitted-input-kernel-method	arena_structure\print	arena_structure	comments		the graph holds no place for the input comments of the method arena_structure\printtimeout: the monitored command dumped core Aborted 
+pair	FAIL exit 1, expected 0	0	compile 0	134	no	omitted-input-kernel-method	arena_structure_to_int\refusal	arena_structure_to_int	saved		the graph holds no place for the input saved of the method arena_structure_to_int\refusaltimeout: the monitored command dumped core Aborted 
+parser_parallel	PASS	0	compile 0	134	yes	omitted-input-kernel-method	arena_structure\print	arena_structure	comments		the graph holds no place for the input comments of the method arena_structure\printtimeout: the monitored command dumped core Aborted 
+parser_random	PASS	0	compile 0	134	no	omitted-input-no-name			text		the graph holds no place for the input text of the method timeout: the monitored command dumped core Aborted 
+parser_service	PASS	0	compile 0	0	yes	runs-as-acceptance					
+parser_set	PASS	0	compile 0	134	no	omitted-input-kernel-method	arena_structure\print	arena_structure	comments		the graph holds no place for the input comments of the method arena_structure\printtimeout: the monitored command dumped core Aborted 
+parser_stream	PASS	0	compile 0	134	no	omitted-input-kernel-method	arena_structure\print	arena_structure	comments		the graph holds no place for the input comments of the method arena_structure\printtimeout: the monitored command dumped core Aborted 
+path_group_address	PASS	0	compile 0	134	yes	omitted-input-program-method	PathGroupAddress\run	PathGroupAddress	g		the graph holds no place for the input g of the method PathGroupAddress\runtimeout: the monitored command dumped core Aborted 
+path_into_literals	PASS	0	compile 0	134	yes	omitted-input-kernel-method	taken\count	taken	rows		the graph holds no place for the input rows of the method taken\counttimeout: the monitored command dumped core Aborted 
+path_store	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+path_through_root	PASS	0	compile 0	134	yes	omitted-input-kernel-method	Holder\own	Holder	model		the graph holds no place for the input model of the method Holder\owntimeout: the monitored command dumped core Aborted 
+physical	PASS	0	compile 0	134	no	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+piece_call	PASS	0	compile 0	134	yes	omitted-input-kernel-method	numbers\next	numbers	position		the graph holds no place for the input position of the method numbers\nexttimeout: the monitored command dumped core Aborted 
+places	PASS	0	compile 0	134	no	omitted-input-kernel-method	a\fill	a	a		the graph holds no place for the input a of the method a\filltimeout: the monitored command dumped core Aborted 
+places_context	PASS	0	compile 0	134	no	omitted-input-kernel-method	context_callee_default\work	context_callee_default	x		the graph holds no place for the input x of the method context_callee_default\worktimeout: the monitored command dumped core Aborted 
+places_graph	PASS	0	compile 0	134	no	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+platform_file	PASS	0	compile 0	0	yes	runs-as-acceptance					
+platform_names	PASS	0	compile 0	134	yes	omitted-input-kernel-method	helper\near	helper	value		the graph holds no place for the input value of the method helper\neartimeout: the monitored command dumped core Aborted 
+platforms_asked	PASS	0	compile 0	134	yes	omitted-input-kernel-method	L1EmitDecl\signature_text	L1EmitDecl	out		the graph holds no place for the input out of the method L1EmitDecl\signature_texttimeout: the monitored command dumped core Aborted 
+platforms_operation	PASS	0	compile 0	0	yes	runs-as-acceptance					
+platforms_same	PASS	0	compile 0	0	yes	runs-as-acceptance					
+pointer_control	PASS	1	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+pointer_deref_field	PASS	0	compile 0	134	yes	omitted-input-program-method	PointerDerefField\run	PointerDerefField	Rec		the graph holds no place for the input Rec of the method PointerDerefField\runtimeout: the monitored command dumped core Aborted 
+pointer_family	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+pointer_field	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+pointer_field_initial	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+pointer_field_zero	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+pointer_model	PASS	0	compile 0	134	yes	omitted-input-program-method	PointerModel\run	PointerModel	Model		the graph holds no place for the input Model of the method PointerModel\runtimeout: the monitored command dumped core Aborted 
+pointer_part	PASS	0	compile 0	134	yes	omitted-input-program-method	PointerPart\run	PointerPart	Holder		the graph holds no place for the input Holder of the method PointerPart\runtimeout: the monitored command dumped core Aborted 
+pointer_return	PASS	0	compile 0	134	yes	omitted-input-kernel-method	g\get	g	Model		the graph holds no place for the input Model of the method g\gettimeout: the monitored command dumped core Aborted 
+post_actual_fails	PASS	0	compile 0	134	yes	omitted-input-program-method	PostActualFails\turn	PostActualFails	turns		the graph holds no place for the input turns of the method PostActualFails\turntimeout: the monitored command dumped core Aborted 
+post_address_refused	PASS	refused:11	no-product			no-product					
+post_bare_number	PASS	0	compile 0	134	yes	omitted-input-program-method	PostBareNumber\turn	PostBareNumber	turns		the graph holds no place for the input turns of the method PostBareNumber\turntimeout: the monitored command dumped core Aborted 
+post_catch	PASS	0	compile 0	134	no	omitted-input-program-method	PostCatch\turn	PostCatch	turns		the graph holds no place for the input turns of the method PostCatch\turntimeout: the monitored command dumped core Aborted 
+post_catch_values	PASS	0	compile 0	134	yes	omitted-input-program-method	PostCatchValues\turn	PostCatchValues	turns		the graph holds no place for the input turns of the method PostCatchValues\turntimeout: the monitored command dumped core Aborted 
+post_ends_native	PASS	0	compile 0	134	no	omitted-input-program-method	PostEndsNative\turn	PostEndsNative	turns		the graph holds no place for the input turns of the method PostEndsNative\turntimeout: the monitored command dumped core Aborted 
+post_ends_turn	PASS	0	compile 0	134	no	omitted-input-program-method	PostEndsTurn\turn	PostEndsTurn	turns		the graph holds no place for the input turns of the method PostEndsTurn\turntimeout: the monitored command dumped core Aborted 
+post_form	PASS	0	compile 0	134	no	omitted-input-kernel-method	turn\one	turn	take		the graph holds no place for the input take of the method turn\onetimeout: the monitored command dumped core Aborted 
+post_graphs	PASS	0	compile 0	134	yes	omitted-input-program-method	PostGraphs\turn	PostGraphs	turns		the graph holds no place for the input turns of the method PostGraphs\turntimeout: the monitored command dumped core Aborted 
+post_interpreted	PASS	0	compile 0	134	no	omitted-input-program-method	PostInterpreted\turn	PostInterpreted	turns		the graph holds no place for the input turns of the method PostInterpreted\turntimeout: the monitored command dumped core Aborted 
+post_made_inside	PASS	0	compile 0	134	yes	omitted-input-program-method	PostMadeInside\turn	PostMadeInside	turns		the graph holds no place for the input turns of the method PostMadeInside\turntimeout: the monitored command dumped core Aborted 
+post_main	PASS	0	compile 0	134	yes	omitted-input-program-method	PostMain\turn	PostMain	turns		the graph holds no place for the input turns of the method PostMain\turntimeout: the monitored command dumped core Aborted 
+post_main_fails	PASS	0	compile 0	134	no	omitted-input-program-method	PostMainFails\turn	PostMainFails	turns		the graph holds no place for the input turns of the method PostMainFails\turntimeout: the monitored command dumped core Aborted 
+post_named	PASS	0	compile 0	134	yes	omitted-input-program-method	PostNamed\turn	PostNamed	turns		the graph holds no place for the input turns of the method PostNamed\turntimeout: the monitored command dumped core Aborted 
+post_nine	PASS	0	compile 0	134	yes	omitted-input-program-method	PostNine\turn	PostNine	turns		the graph holds no place for the input turns of the method PostNine\turntimeout: the monitored command dumped core Aborted 
+post_open_wait	PASS	0	compile 0	134	yes	omitted-input-program-method	PostOpenWait\turn	PostOpenWait	turns		the graph holds no place for the input turns of the method PostOpenWait\turntimeout: the monitored command dumped core Aborted 
+post_refused	PASS	refused:11	no-product			no-product					
+post_result	PASS	0	compile 0	134	no	omitted-input-program-method	PostResult\turn	PostResult	turns		the graph holds no place for the input turns of the method PostResult\turntimeout: the monitored command dumped core Aborted 
+post_several	PASS	0	compile 0	134	no	omitted-input-program-method	PostSeveral\turn	PostSeveral	turns		the graph holds no place for the input turns of the method PostSeveral\turntimeout: the monitored command dumped core Aborted 
+post_timeout	PASS	0	compile 0	134	no	omitted-input-program-method	PostTimeout\turn	PostTimeout	turns		the graph holds no place for the input turns of the method PostTimeout\turntimeout: the monitored command dumped core Aborted 
+post_undelivered	PASS	0	compile 0	134	no	omitted-input-program-method	PostUndelivered\turn	PostUndelivered	turns		the graph holds no place for the input turns of the method PostUndelivered\turntimeout: the monitored command dumped core Aborted 
+post_values	PASS	0	compile 0	134	no	omitted-input-program-method	PostValues\turn	PostValues	turns		the graph holds no place for the input turns of the method PostValues\turntimeout: the monitored command dumped core Aborted 
+postfix_update	PASS	0	compile 0	0	yes	runs-as-acceptance					
+power_check	PASS	0	compile 0	0	yes	runs-as-acceptance					
+power_exponent_refused	PASS	refused:15	no-product			no-product					
+power_fold	PASS	0	compile 0	0	yes	runs-as-acceptance					
+power_fold_constants	PASS	0	compile 0	0	yes	runs-as-acceptance					
+power_real	PASS	0	compile 0	0	yes	runs-as-acceptance					
+power_signs	PASS	0	compile 0	0	yes	runs-as-acceptance					
+prefix_address_path	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+printer	PASS	0	compile 0	0	yes	runs-as-acceptance					
+prototype_result	PASS	0	compile 0	0	yes	runs-as-acceptance					
+reader_check	PASS	0	compile 0	134	no	omitted-input-kernel-method	arena_structure\print	arena_structure	comments		the graph holds no place for the input comments of the method arena_structure\printtimeout: the monitored command dumped core Aborted 
+recipe	PASS	0	compile 0	0	yes	runs-as-acceptance					
+refused_automatic_operation	PASS	refused:11	no-product			no-product					
+refused_call_scalar	PASS	refused:11	no-product			no-product					
+refused_choose_operation	PASS	refused:11	no-product			no-product					
+refused_eq	PASS	refused:9	no-product			no-product					
+refused_index_scalar	PASS	refused:11	no-product			no-product					
+refused_no_common_type	PASS	refused:11	no-product			no-product					
+refused_no_left	PASS	refused:11	no-product			no-product					
+refused_no_left_statement	PASS	refused:11	no-product			no-product					
+refused_no_right	PASS	refused:11	no-product			no-product					
+refused_pointer_long	PASS	refused:11	no-product			no-product					
+refused_return_values	PASS	refused:11	no-product			no-product					
+refused_rows_a	PASS	0	compile 0	0	yes	runs-as-acceptance					
+refused_rows_b	PASS	0	compile 0	0	yes	runs-as-acceptance					
+refused_rows_c	PASS	0	compile 0	3	no	needs-sys-translate				the rows are answered by sys.translate (the kernel's translator)	
+refused_rows_d	PASS	0	compile 0	6	no	needs-sys-translate				the rows are answered by sys.translate (the kernel's translator)	
+refused_rows_e	PASS	0	compile 0	2	no	needs-sys-translate				the rows are answered by sys.translate (the kernel's translator)	
+refused_rows_f	PASS	0	compile 0	8	no	needs-sys-translate				the rows are answered by sys.translate (the kernel's translator)	
+refused_rows_g	PASS	0	compile 0	5	no	needs-sys-translate				the rows are answered by sys.translate (the kernel's translator)	
+refused_test_in_code	PASS	refused:16	compile 0	134	no	omitted-input-kernel-method	counted\take	counted	value		the graph holds no place for the input value of the method counted\taketimeout: the monitored command dumped core Aborted 
+refused_test_no_input	PASS	refused:17	compile 0	134	no	omitted-input-kernel-method	counted\take	counted	value		the graph holds no place for the input value of the method counted\taketimeout: the monitored command dumped core Aborted 
+refused_test_of_requirement	PASS	refused:16	compile 0	134	no	omitted-input-program-method	TestOfRequirement\run	TestOfRequirement	Model		the graph holds no place for the input Model of the method TestOfRequirement\runtimeout: the monitored command dumped core Aborted 
+refused_test_override	PASS	refused:16	compile 0	0	no	refusal-by-kernel-check				the refusal (exit 16) is the kernel's check of a call, not in the copy	
+refused_test_requirement_minus	PASS	refused:16	compile 0	134	no	omitted-input-program-method	RequirementMinus\run	RequirementMinus	Model		the graph holds no place for the input Model of the method RequirementMinus\runtimeout: the monitored command dumped core Aborted 
+refused_test_requirement_two	PASS	refused:16	compile 0	134	no	omitted-input-program-method	RequirementTwo\run	RequirementTwo	Model		the graph holds no place for the input Model of the method RequirementTwo\runtimeout: the monitored command dumped core Aborted 
+refused_test_returns_minus	PASS	refused:16	compile 0	134	no	omitted-input-kernel-method	counted\take	counted	value		the graph holds no place for the input value of the method counted\taketimeout: the monitored command dumped core Aborted 
+refused_test_returns_two	PASS	refused:16	compile 0	134	no	omitted-input-kernel-method	counted\take	counted	value		the graph holds no place for the input value of the method counted\taketimeout: the monitored command dumped core Aborted 
+refused_test_second	PASS	refused:16	compile 0	134	no	omitted-input-kernel-method	counted\take	counted	value		the graph holds no place for the input value of the method counted\taketimeout: the monitored command dumped core Aborted 
+refused_test_throws	PASS	refused:16	compile 0	134	no	omitted-input-kernel-method	counted\take	counted	value		the graph holds no place for the input value of the method counted\taketimeout: the monitored command dumped core Aborted 
+refused_test_two_calls	PASS	refused:16	compile 0	0	no	refusal-by-kernel-check				the refusal (exit 16) is the kernel's check of a call, not in the copy	
+refused_test_zero	PASS	refused:16	compile 0	134	no	omitted-input-kernel-method	counted\take	counted	value		the graph holds no place for the input value of the method counted\taketimeout: the monitored command dumped core Aborted 
+refused_two_values	PASS	refused:11	no-product			no-product					
+refused_type_names_nothing	PASS	refused:11	no-product			no-product					
+registry_mixed	PASS	refused:15	no-product			no-product					
+repair_graph	PASS	0	compile 0	0	yes	runs-as-acceptance					
+required_missing	PASS	16	compile 0	134	yes	omitted-input-program-method	G\g	G	a		the graph holds no place for the input a of the method G\gtimeout: the monitored command dumped core Aborted 
+required_supplied	PASS	12	compile 0	134	yes	omitted-input-program-method	H\h	H	a		the graph holds no place for the input a of the method H\htimeout: the monitored command dumped core Aborted 
+return_of_address	PASS	0	compile 0	134	yes	omitted-input-kernel-method	own\table	own	rows		the graph holds no place for the input rows of the method own\tabletimeout: the monitored command dumped core Aborted 
+returned_cell	PASS	0	compile 0	0	yes	runs-as-acceptance					
+returned_local	PASS	0	compile 0	134	yes	omitted-input-kernel-method	input\make	input	n		the graph holds no place for the input n of the method input\maketimeout: the monitored command dumped core Aborted 
+returned_value	PASS	0	compile 0	134	yes	omitted-input-kernel-method	wide\make	wide	a		the graph holds no place for the input a of the method wide\maketimeout: the monitored command dumped core Aborted 
+root_arrays	PASS	24	compile 0	24	yes	runs-as-acceptance					
+root_block_length	PASS	refused:15	no-product			no-product					
+root_book_e072	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+root_call	PASS	0	compile 0	0	yes	runs-as-acceptance					
+root_call_write	PASS	refused:15	no-product			no-product					
+root_dot_seven	PASS	7	compile 0	7	yes	runs-as-acceptance					
+root_each	PASS	refused:15	no-product			no-product					
+root_for	PASS	7	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+root_for_forms	PASS	0	compile 0	0	yes	runs-as-acceptance					
+root_hidden	PASS	0	compile 0	0	yes	runs-as-acceptance					
+root_int_block	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+root_int_write	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+root_kernel_name	PASS	0	compile 0	0	yes	runs-as-acceptance					
+root_lines	PASS	57	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+root_locals	PASS	56	compile 0	56	yes	runs-as-acceptance					
+root_loops	PASS	53	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+root_once	PASS	0	compile 0	134	yes	omitted-input-no-name			k		the graph holds no place for the input k of the method timeout: the monitored command dumped core Aborted 
+root_read	PASS	0	compile 0	134	yes	omitted-input-no-name			limit		the graph holds no place for the input limit of the method timeout: the monitored command dumped core Aborted 
+root_return	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+root_service	PASS	8	compile 0	8	yes	runs-as-acceptance					
+root_slot	PASS	0	compile 0	134	yes	omitted-input-no-name			k		the graph holds no place for the input k of the method timeout: the monitored command dumped core Aborted 
+root_through	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+root_through_own	PASS	0	compile 0	134	yes	omitted-input-kernel-method	Holder\read	Holder	model		the graph holds no place for the input model of the method Holder\readtimeout: the monitored command dumped core Aborted 
+root_turns	PASS	35	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+root_turns_three	PASS	3	compile 0	134	yes	omitted-input-program-method	RootTurnsThree\run	RootTurnsThree	n		the graph holds no place for the input n of the method RootTurnsThree\runtimeout: the monitored command dumped core Aborted 
+root_until	PASS	7	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+root_until_call	PASS	refused:11	no-product			no-product					
+root_until_fence	PASS	0	compile 0	0	yes	runs-as-acceptance					
+root_until_forms	PASS	0	compile 0	0	yes	runs-as-acceptance					
+root_until_method	PASS	0	compile 0	134	yes	omitted-input-program-method	RootLoop\run	RootLoop	total		the graph holds no place for the input total of the method RootLoop\runtimeout: the monitored command dumped core Aborted 
+root_until_none	PASS	refused:11	no-product			no-product					
+root_write	PASS	0	compile 0	134	yes	omitted-input-no-name			k		the graph holds no place for the input k of the method timeout: the monitored command dumped core Aborted 
+routed_actuals	PASS	0	compile 0	0	yes	runs-as-acceptance					
+routed_places	PASS	0	compile 0	0	yes	runs-as-acceptance					
+rows_interpreted	PASS	0	compile 0	134	yes	omitted-input-kernel-method	arena_group_method_arguments_result_rule_to_int\run	arena_group_method_arguments_result_rule_to_int	named		the graph holds no place for the input named of the method arena_group_method_arguments_result_rule_to_int\runtimeout: the monitored command dumped core Aborted
+running	PASS	0	compile 0	134	no	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+running_answer	PASS	0	compile 0	0	yes	runs-as-acceptance					
+running_continue	PASS	0	compile 0	0	yes	runs-as-acceptance					
+running_endless	PASS	0	compile 0	0	yes	runs-as-acceptance					
+running_message	PASS	0	compile 0	0	yes	runs-as-acceptance					
+running_nested	PASS	0	compile 0	0	yes	runs-as-acceptance					
+running_operation	PASS	0	compile 0	0	yes	runs-as-acceptance					
+service_text	PASS	0	compile 0	0	no	reads-tree-files				the service of text reads the tree's sources by path; output differs	
+shape_input	PASS	0	compile 0	0	yes	runs-as-acceptance					
+shared_ref_1	PASS	0	compile 0	0	yes	runs-as-acceptance					
+shared_ref_2	PASS	0	compile 0	0	yes	runs-as-acceptance					
+shared_ref_3	PASS	0	compile 0	0	yes	runs-as-acceptance					
+shared_ref_4	PASS	0	compile 0	0	yes	runs-as-acceptance					
+shared_ref_5	PASS	0	compile 0	134	yes	omitted-input-kernel-method	arena_structure_to_int\refusal	arena_structure_to_int	saved		the graph holds no place for the input saved of the method arena_structure_to_int\refusaltimeout: the monitored command dumped core Aborted 
+signature_aliases	PASS	0	compile 0	0	yes	runs-as-acceptance					
+signature_inline	PASS	0	compile 0	0	yes	runs-as-acceptance					
+signature_literal	PASS	0	compile 0	0	yes	runs-as-acceptance					
+signed_numbers	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+signs_table	PASS	0	compile 0	0	yes	runs-as-acceptance					
+sized_literals	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+sizeof_array	PASS	0	compile 0	0	yes	runs-as-acceptance					
+sizeof_pointed	PASS	8	compile 0	8	yes	runs-as-acceptance					
+skip_read	PASS	abort	compile 0	134	yes	runs-as-acceptance					the graph holds a skipped position where a value is read, for the input y of the method SkipRead\runtimeout: the monitored command dumped core Aborted 
+sljit_int	PASS	0	compile 0	134	yes	omitted-input-kernel-method	L1EmitDecl\signature_text	L1EmitDecl	out		the graph holds no place for the input out of the method L1EmitDecl\signature_texttimeout: the monitored command dumped core Aborted 
+sljit_wide	PASS	0	compile 0	134	yes	omitted-input-kernel-method	L1EmitDecl\signature_text	L1EmitDecl	out		the graph holds no place for the input out of the method L1EmitDecl\signature_texttimeout: the monitored command dumped core Aborted 
+splice_check	PASS	0	compile 0	0	yes	runs-as-acceptance					
+squares	PASS	0	compile 0	0	yes	runs-as-acceptance					
+stack_left	PASS	0	compile 0	0	yes	runs-as-acceptance					
+start_by_path	PASS	path:0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+static_rules	PASS	0	compile 0	0	yes	runs-as-acceptance					
+step_names_modifier	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+stored_no_operand	PASS	0	compile 0	0	yes	runs-as-acceptance					
+struct_occurrence	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+success_local	PASS	5	compile 0	5	yes	runs-as-acceptance					
+success_write	PASS	0	compile 0	0	yes	runs-as-acceptance					
+sys_thread	PASS	0	compile 0	134	yes	omitted-input-program-method	SysThreadCheck\run	SysThreadCheck	SysThreadCounter		the graph holds no place for the input SysThreadCounter of the method SysThreadCheck\runtimeout: the monitored command dumped core Aborted 
+sys_thread_two	PASS	7	compile 0	134	yes	omitted-input-program-method	SysThreadTwo\run	SysThreadTwo	SysThreadTwoCounter		the graph holds no place for the input SysThreadTwoCounter of the method SysThreadTwo\runtimeout: the monitored command dumped core Aborted 
+target_branches	PASS	0	compile 0	0	yes	runs-as-acceptance					
+terra_arena_page_index	REFUSED the tool's exit 15: a form is not written yet: path_level page_mask_to_size_t	0	no-product			no-product					
+test_data_group	PASS	0	compile 0	134	yes	omitted-input-kernel-method	counted\take	counted	value		the graph holds no place for the input value of the method counted\taketimeout: the monitored command dumped core Aborted 
+test_expression	PASS	refused:15	no-product			no-product					
+test_in_code	PASS	3	compile 0	134	yes	omitted-input-kernel-method	counted\take	counted	value		the graph holds no place for the input value of the method counted\taketimeout: the monitored command dumped core Aborted 
+test_in_data	PASS	3	compile 0	134	yes	omitted-input-kernel-method	counted\take	counted	value		the graph holds no place for the input value of the method counted\taketimeout: the monitored command dumped core Aborted 
+test_of_requirement	PASS	3	compile 0	134	yes	omitted-input-program-method	TestOfRequirement\run	TestOfRequirement	Model		the graph holds no place for the input Model of the method TestOfRequirement\runtimeout: the monitored command dumped core Aborted 
+test_override_rev	PASS	3	compile 0	3	yes	runs-as-acceptance					
+test_uncalled	PASS	0	compile 0	0	yes	runs-as-acceptance					
+test_unknown_candidate	PASS	3	compile 0	3	yes	runs-as-acceptance					
+test_unreadable	PASS	refused:15	no-product			no-product					
+thread	PASS	0	compile 0	0	yes	runs-as-acceptance					
+thread_leave	PASS	0	compile 0	0	yes	runs-as-acceptance					
+thread_methods	PASS	0	compile 0	0	yes	runs-as-acceptance					
+thread_names	PASS	0	compile 0	134	yes	omitted-input-kernel-method	ThreadNames\run	ThreadNames	Counter		the graph holds no place for the input Counter of the method ThreadNames\runtimeout: the monitored command dumped core Aborted 
+thread_stack	PASS	0	compile 0	0	yes	runs-as-acceptance					
+throws_chain	PASS	0	compile 0	0	yes	runs-as-acceptance					
+throws_copy_operator	PASS	21	compile 0	21	yes	runs-as-acceptance					
+throws_depth	PASS	0	compile 0	0	yes	runs-as-acceptance					
+throws_depth_control	PASS	0	compile 0	0	yes	runs-as-acceptance					
+throws_in_argument	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+throws_in_argument_control	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+throws_in_condition	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+throws_in_condition_control	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+throws_in_sum	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+throws_in_sum_control	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+throws_in_two	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+throws_in_two_control	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+throws_propagate	PASS	0	compile 0	0	yes	runs-as-acceptance					
+throws_propagate_control	PASS	0	compile 0	0	yes	runs-as-acceptance					
+throws_value	PASS	0	compile 0	0	yes	runs-as-acceptance					
+throws_value_before_exit	PASS	0	compile 0	0	yes	runs-as-acceptance					
+throws_value_before_exit_control	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+throws_value_control	PASS	0	compile 0	134	yes	omitted-input-program-method	Block98GreetingControl\checkedGreeting	Block98GreetingControl	failValue		the graph holds no place for the input failValue of the method Block98GreetingControl\checkedGreetingtimeout: the monitored command dumped core Aborted 
+throws_value_depth	PASS	0	compile 0	134	yes	omitted-input-program-method	Below\below	Below	value		the graph holds no place for the input value of the method Below\belowtimeout: the monitored command dumped core Aborted 
+throws_value_depth_control	PASS	0	compile 0	134	yes	omitted-input-program-method	BelowControl\below	BelowControl	value		the graph holds no place for the input value of the method BelowControl\belowtimeout: the monitored command dumped core Aborted 
+throws_value_rethrow	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+throws_value_rethrow_control	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+throws_value_rethrow_control_nested	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+throws_value_rethrow_nested	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+throws_value_shared	PASS	0	compile 0	0	yes	runs-as-acceptance					
+throws_value_shared_control	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+throws_value_taken	PASS	0	compile 0	134	yes	omitted-input-no-name			value		the graph holds no place for the input value of the method timeout: the monitored command dumped core Aborted 
+throws_value_taken_control	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+throws_value_two	PASS	0	compile 0	134	yes	omitted-input-program-method	TwoValuesSource\fail	TwoValuesSource	value		the graph holds no place for the input value of the method TwoValuesSource\failtimeout: the monitored command dumped core Aborted 
+throws_value_two_control	PASS	0	compile 0	134	yes	omitted-input-program-method	TwoValuesSourceControl\fail	TwoValuesSourceControl	value		the graph holds no place for the input value of the method TwoValuesSourceControl\failtimeout: the monitored command dumped core Aborted 
+throws_values	PASS	0	compile 0	0	yes	runs-as-acceptance					
+translate_asked	PASS	0	compile 0	1	yes	needs-sys-translate				sys.translate asked by a running program; exit 1 against 0	
+turn_lent	PASS	0	compile 0	0	yes	runs-as-acceptance					
+turn_lent_root	PASS	0	compile 0	0	yes	runs-as-acceptance					
+two_threads	PASS	0	compile 0	134	yes	omitted-input-program-method	TwoThreads\turn	TwoThreads	turns		the graph holds no place for the input turns of the method TwoThreads\turntimeout: the monitored command dumped core Aborted 
+type_array_element	PASS	0	compile 0	0	yes	runs-as-acceptance					
+type_array_formal	PASS	0	compile 0	0	yes	runs-as-acceptance					
+type_body_reads	PASS	0	compile 0	0	yes	runs-as-acceptance					
+type_formal_argument	PASS	0	compile 0	0	yes	runs-as-acceptance					
+type_formal_condition	PASS	0	compile 0	0	yes	runs-as-acceptance					
+type_formal_local	PASS	0	compile 0	0	yes	runs-as-acceptance					
+type_from_actual	PASS	0	compile 0	134	yes	omitted-input-program-method	Same\given	Same	value		the graph holds no place for the input value of the method Same\giventimeout: the monitored command dumped core Aborted 
+type_given_back	PASS	0	compile 0	134	yes	omitted-input-program-method	TypeGivenBack\run	TypeGivenBack	Model		the graph holds no place for the input Model of the method TypeGivenBack\runtimeout: the monitored command dumped core Aborted 
+type_of_array	PASS	0	compile 0	0	yes	runs-as-acceptance					
+type_of_name	PASS	0	compile 0	0	yes	runs-as-acceptance					
+type_of_primitive	PASS	0	compile 0	134	yes	omitted-input-program-method	TypeOfPrimitive\run	TypeOfPrimitive	held		the graph holds no place for the input held of the method TypeOfPrimitive\runtimeout: the monitored command dumped core Aborted 
+type_return_and_named	PASS	0	compile 0	0	yes	runs-as-acceptance					
+type_word_input	PASS	0	compile 0	0	yes	runs-as-acceptance					
+type_word_names	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+type_word_places	PASS	0	compile 0	0	yes	runs-as-acceptance					
+types_arenas	PASS	0	compile 0	134	yes	omitted-input-kernel-method	arena_structure\print	arena_structure	comments		the graph holds no place for the input comments of the method arena_structure\printtimeout: the monitored command dumped core Aborted 
+unread_default	PASS	0	compile 0	0	yes	runs-as-acceptance					
+unset_locals_63	PASS	0	compile 0	0	yes	runs-as-acceptance					
+unset_locals_64	PASS	0	compile 0	0	yes	runs-as-acceptance					
+unset_locals_65	PASS	0	compile 0	0	yes	runs-as-acceptance					
+unset_locals_96	PASS	0	compile 0	0	yes	runs-as-acceptance					
+unset_shadowed	PASS	0	compile 0	0	yes	runs-as-acceptance					
+unset_then_written	PASS	0	compile 0	0	yes	runs-as-acceptance					
+unset_void_written	PASS	0	compile 0	0	yes	runs-as-acceptance					
+valued_path_read	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+view_slots	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+walk_check	PASS	0	compile 0	0	yes	runs-as-acceptance					
+walk_random_c1	PASS	0	compile 0	0	yes	runs-as-acceptance					
+walk_random_c1_branch_control	PASS	1	compile 0	1	yes	runs-as-acceptance					
+walk_random_c1_negative_control	PASS	1	compile 0	1	yes	runs-as-acceptance					
+walk_random_c2	PASS	0	compile 0	0	yes	runs-as-acceptance					
+walk_random_c2_branch_control	PASS	1	compile 0	1	yes	runs-as-acceptance					
+walk_random_c2_negative_control	PASS	1	compile 0	1	yes	runs-as-acceptance					
+walk_random_c3	PASS	0	compile 0	0	yes	runs-as-acceptance					
+walk_random_c3_branch_control	PASS	1	compile 0	1	yes	runs-as-acceptance					
+walk_random_c3_negative_control	PASS	1	compile 0	1	yes	runs-as-acceptance					
+walk_random_gen	PASS	0	compile 0	134	no	omitted-input-kernel-method	gen\run	gen	state		the graph holds no place for the input state of the method gen\runtimeout: the monitored command dumped core Aborted 
+walk_random_gen3	PASS	0	compile 0	134	no	omitted-input-kernel-method	gen\run	gen	state		the graph holds no place for the input state of the method gen\runtimeout: the monitored command dumped core Aborted 
+walk_random_s1	PASS	0	compile 0	0	yes	runs-as-acceptance					
+walk_random_s1_branch_control	PASS	1	compile 0	1	yes	runs-as-acceptance					
+walk_random_s1_negative_control	PASS	1	compile 0	1	yes	runs-as-acceptance					
+walk_random_s2	PASS	0	compile 0	0	yes	runs-as-acceptance					
+walk_random_s2_branch_control	PASS	1	compile 0	1	yes	runs-as-acceptance					
+walk_random_s2_negative_control	PASS	1	compile 0	1	yes	runs-as-acceptance					
+walk_random_s3	PASS	0	compile 0	0	yes	runs-as-acceptance					
+walk_random_s3_branch_control	PASS	1	compile 0	1	yes	runs-as-acceptance					
+walk_random_s3_negative_control	PASS	1	compile 0	1	yes	runs-as-acceptance					
+walk_v3_hand9	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+walk_v3_hand9_negative_control	PASS	1	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+walk_v3_p1_decl_paren	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+walk_v3_p1_decl_paren_negative_control	PASS	1	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+walk_v3_p1_explicit	PASS	0	compile 0	134	yes	omitted-input-program-method	WalkV3P1Explicit\run	WalkV3P1Explicit	V3Rec		the graph holds no place for the input V3Rec of the method WalkV3P1Explicit\runtimeout: the monitored command dumped core Aborted 
+walk_v3_p1_explicit_negative_control	PASS	1	compile 0	134	yes	omitted-input-program-method	WalkV3P1ExplicitControl\run	WalkV3P1ExplicitControl	V3Rec		the graph holds no place for the input V3Rec of the method WalkV3P1ExplicitControl\runtimeout: the monitored command dumped core Aborted 
+walk_v3_p5_slots	PASS	0	compile 0	0	yes	runs-as-acceptance					
+walk_v3_p5_slots_negative_control	PASS	1	compile 0	1	yes	runs-as-acceptance					
+walk_v3_refused_p2_pointer	PASS	0	compile 0	134	yes	omitted-input-program-method	WalkV3RefusedP2Pointer\run	WalkV3RefusedP2Pointer	V3Rec		the graph holds no place for the input V3Rec of the method WalkV3RefusedP2Pointer\runtimeout: the monitored command dumped core Aborted 
+walk_v3_s1	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+walk_v3_s1_negative_control	PASS	1	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+walk_v3_s2	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+walk_v3_s2_negative_control	PASS	1	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+walk_v3_s3	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+walk_v3_s3_negative_control	PASS	1	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 
+watchdog_deferred	PASS	0	compile 0	0	yes	runs-as-acceptance					
+watchdog_past	PASS	abort	compile 0	134	yes	runs-as-acceptance					lmx: the overall close deadline expired with the close still running; aborting rather than returning a partially closed runtime timeout: the monitored command d
+writer_marks	PASS	0	compile 0	134	yes	omitted-input-kernel-method	arena_structure_to_int\refusal	arena_structure_to_int	saved		the graph holds no place for the input saved of the method arena_structure_to_int\refusaltimeout: the monitored command dumped core Aborted 
+zero_first_declared	PASS	0	compile 0	0	yes	runs-as-acceptance					
+zero_first_value	PASS	0	compile 0	0	yes	runs-as-acceptance					
+zero_last_declared	PASS	0	compile 0	0	yes	runs-as-acceptance					
+zero_last_value	PASS	0	compile 0	0	yes	runs-as-acceptance					
+zeroed_object	PASS	0	compile 0	134	yes	omitted-input-no-name					the graph holds no place for the input  of the method timeout: the monitored command dumped core Aborted 

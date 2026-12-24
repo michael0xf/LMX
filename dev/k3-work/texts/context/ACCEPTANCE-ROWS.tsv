@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_context	interpreter_context.lm2	InterpreterContext\run	0	context: in the interpreter: the caller's place read, taken over, written, and refused where its declaration does not permit it

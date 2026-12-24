@@ -1,0 +1,19 @@
+include: "<stddef.h>"
+
+# type_of_array.lm2 (examples, 23 December 2026): `type(x)` of an Array is the description its record holds (LMX_semantics :295, e103): two `[]int` of other
+# lengths share one, an Array of another element has another. run returns 0, or the number of the check that failed.
+TypeOfArray:
+    import: @layout
+    return: int
+    run:
+        first :[]int [1 2]
+        longer :[]int [1 2 3]
+        letters :[]char "ab"
+        one :lmx type(first)
+        other :lmx type(longer)
+        third :lmx type(letters)
+        if: one != other
+            return: 1
+        if: one = third
+            return: 2
+        return: 0

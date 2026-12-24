@@ -5,6 +5,8 @@ include: "<stddef.h>"
 # is 1 divided by the power of -n with the TYPE's own `/`, so `2 ** -2` is 0 for `int`; `0 ** 0` is 1, no factors.
 # The magnitude of n is held unsigned: the lowest `int` has one too. A branch of `case` for each TYPE.
 Power:
+    # written into a product only where a method here is reached
+    include: "<math.h>"
     case:
         int:
             x :int
@@ -198,3 +200,114 @@ Power:
                 return: product
         ---
     ---
+    # `x **= n` of a place: its address, so an index or a path is computed once; the answer is the new value
+    int_into:
+        at :@int
+        n :int
+        return: int
+        run:
+            at@ := Power\case\int\by(at@ n)
+            return: at@
+    uint_into:
+        at :@uint
+        n :int
+        return: uint
+        run:
+            at@ := Power\case\uint\by(at@ n)
+            return: at@
+    long_into:
+        at :@long
+        n :int
+        return: long
+        run:
+            at@ := Power\case\long\by(at@ n)
+            return: at@
+    ulong_into:
+        at :@ulong
+        n :int
+        return: ulong
+        run:
+            at@ := Power\case\ulong\by(at@ n)
+            return: at@
+    longlong_into:
+        at :@longlong
+        n :int
+        return: longlong
+        run:
+            at@ := Power\case\longlong\by(at@ n)
+            return: at@
+    ulonglong_into:
+        at :@ulonglong
+        n :int
+        return: ulonglong
+        run:
+            at@ := Power\case\ulonglong\by(at@ n)
+            return: at@
+    float_into:
+        at :@float
+        n :int
+        return: float
+        run:
+            at@ := Power\case\float\by(at@ n)
+            return: at@
+    double_into:
+        at :@double
+        n :int
+        return: double
+        run:
+            at@ := Power\case\double\by(at@ n)
+            return: at@
+    ldouble_into:
+        at :@ldouble
+        n :int
+        return: ldouble
+        run:
+            at@ := Power\case\ldouble\by(at@ n)
+            return: at@
+    decimal_into:
+        at :@decimal
+        n :int
+        return: decimal
+        run:
+            at@ := Power\case\decimal\by(at@ n)
+            return: at@
+    # a floating exponent is C's pow, in the TYPE of the expression
+    float_real:
+        x :float
+        e :float
+        return: float
+        run:
+            return: c.powf(x e)
+    float_real_into:
+        at :@float
+        e :float
+        return: float
+        run:
+            at@ := c.powf(at@ e)
+            return: at@
+    double_real:
+        x :double
+        e :double
+        return: double
+        run:
+            return: c.pow(x e)
+    double_real_into:
+        at :@double
+        e :double
+        return: double
+        run:
+            at@ := c.pow(at@ e)
+            return: at@
+    ldouble_real:
+        x :ldouble
+        e :ldouble
+        return: ldouble
+        run:
+            return: c.powl(x e)
+    ldouble_real_into:
+        at :@ldouble
+        e :ldouble
+        return: ldouble
+        run:
+            at@ := c.powl(at@ e)
+            return: at@

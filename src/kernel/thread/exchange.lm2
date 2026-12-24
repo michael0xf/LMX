@@ -165,6 +165,8 @@ immutable:
                 arena\waits := 0
                 while: wait != 0
                     next :@ExchangeWait wait\next
+                    if: wait\door != 0
+                        Exchange\arena_wait_words\told(arena wait "the program ended before the answer came")
                     Exchange\wait_to_int\released(wait)
                     wait := next
                 return: lost
@@ -330,6 +332,23 @@ immutable:
                     return: 1
                 slots :@@ (cast: (@@) ask\inputs\storage)
                 slots[ask\given] := (cast: (@) Records\arena_description_source\write(ask\donor, Literal\arena_spelled\system(ask\donor type), place))
+                if: slots[ask\given] = 0
+                    ask\failed := 1
+                ask\given := ask\given + 1U
+                return: ask\failed
+        ---
+        ask_negative_magnitude_exponent:
+            ask :@ExchangeAsk
+            negative :int
+            magnitude :ulonglong
+            exponent :int
+            return: int
+            # a fraction as written, the next actual: its exact decimal, magnitude times ten to the exponent (kernel/numbers.lm2, rows 4 to 6)
+            given:
+                if: ask = 0 || ask\failed != 0
+                    return: 1
+                slots :@@ (cast: (@@) ask\inputs\storage)
+                slots[ask\given] := (cast: (@) Numbers\arena_family_negative_magnitude_exponent_to_ref_byte\exact(ask\donor Types\arena_to_ref_lmx\written_decimal(ask\donor) negative magnitude exponent))
                 if: slots[ask\given] = 0
                     ask\failed := 1
                 ask\given := ask\given + 1U
@@ -619,7 +638,20 @@ immutable:
                     Exchange\ask\released(at)
                     at := behind
                 Exchange\ask\released((cast: (@ExchangeAsk) wait\late))
+                Memory\address\free(wait\document)
                 Memory\address\free(wait)
+                return: 0
+        ---
+        arena_wait_words:
+            arena :@KernelArena
+            wait :@ExchangeWait
+            const: words :@char
+            return: int
+            # why a call was not made or gives no value: to the agent whose document asked, or on the side of the program
+            told:
+                if: wait\door != 0 && wait\document != 0
+                    return: Door\arena_name_record_words\later(arena wait\document 0 words)
+                Exchange\words\said(words)
                 return: 0
         ---
         arena_ask_wait:
@@ -704,6 +736,11 @@ immutable:
                 scarce :int 0
                 made\caught := wait\caught
                 made\limit := wait\limit
+                made\door := wait\door
+                if: wait\document != 0
+                    made\document := Door\name_count_to_ref_char\copied(wait\document Memory\text\measure(wait\document))
+                    if: made\document = 0
+                        scarce := 1
                 made\answers := Exchange\ask_scarce_to_ref_ExchangeAsk\twins((cast: (@ExchangeAsk) wait\answers) @scarce)
                 made\lost := Exchange\ask_scarce_to_ref_ExchangeAsk\twins((cast: (@ExchangeAsk) wait\lost) @scarce)
                 made\late := Exchange\ask_scarce_to_ref_ExchangeAsk\twins((cast: (@ExchangeAsk) wait\late) @scarce)
@@ -1073,9 +1110,10 @@ immutable:
             # A VALUE THAT LEAVES ITS THREAD, a result or one that was thrown, as a record in the arena of state, which is the letter's: a number as it is; an Array, a text among them, by a copy, for the value holds the address of
             # its header; the address of a Structure as a copy of it, and that of a Thread as it is. Any other address of this Thread is nothing in another one: 0
             travelled:
-                # a number as written has no TYPE until a place gives it one, and a letter has no place: the TYPE of its digits then, as in C (C99 6.4.4.1, 6.4.4.2)
-                if: value\type = 0 && value\floating != 0
-                    Interpreter\state_value_type_to_int\converted(state value Literal\arena_spelled\system(state\arena "double"))
+                # a number as written has no TYPE until a place gives it one, and a letter has no place: it leaves as the table of bare numbers has it (kernel/numbers.lm2), a fraction as its exact decimal and an integer
+                # of the first TYPE that holds it; the input that receives it gives it its own
+                if: value\type = 0 && value\floating = 1
+                    return: Numbers\arena_family_negative_magnitude_exponent_to_ref_byte\exact(state\arena Types\arena_to_ref_lmx\written_decimal(state\arena) value\negative value\magnitude value\exponent)
                 if: value\type = 0
                     value\type := Static\arena_negative_magnitude_to_ref_lmx\holding(state\arena value\negative value\magnitude)
                 if: value\type = 0
@@ -1207,8 +1245,10 @@ immutable:
                                 else:
                                     held :@ExchangeWait Exchange\arena_number\taken(arena number@)
                                     if: held != 0
+                                        Exchange\arena_wait_words\told(arena held away)
                                         Exchange\wait_to_int\released(held)
-                                    Exchange\words\said(away)
+                                    else:
+                                        Exchange\words\said(away)
                             else:
                                 Platform\text\line("the outcome of a call has no way to its asker")
                     if: gone = 0
@@ -1264,13 +1304,22 @@ immutable:
                 came_value :@byte Exchange\letter_index\cell(letter Exchange\fields\value)
                 # the call was not made: no answer of the program is called, its wait is closed, and the asker says why
                 if: Exchange\letter_to_int\kind(letter) = Exchange\kinds\refusal && came_value != 0
-                    Exchange\words\said((cast: (@char) ((cast: (@KernelLmx) came_value))\storage))
+                    if: held\door = 0
+                        Exchange\words\said((cast: (@char) ((cast: (@KernelLmx) came_value))\storage))
+                    Door\arena_wait_to_int\begins(arena held)
                     told :int Exchange\arena_wait\undelivered(arena held)
+                    # what the document's own `undelivered:` has told stands for the answer
+                    if: Door\arena_wait_to_int\ends(arena held) = 0 && held\door != 0
+                        Exchange\arena_wait_words\told(arena held (cast: (@char) ((cast: (@KernelLmx) came_value))\storage))
                     Exchange\wait_to_int\released(held)
                     return: told
                 # the call was begun and its Thread stopped (:1707): nothing of the program is called, for no time has run out; the state of the delivery is written, and the wait is closed
                 if: Exchange\letter_to_int\kind(letter) = Exchange\kinds\stopped && came_value != 0
                     held\state := Exchange\delivery\stopped
+                    if: held\door != 0
+                        Exchange\arena_wait_words\told(arena held "the call was begun and its Thread stopped, for a failure that nobody catches")
+                        # its `unanswered:` may still be called; the agent has its answer
+                        held\door := 0
                     Platform\text\line("a call of a post was begun and its Thread stopped, for a failure that nobody catches:")
                     Platform\text\line((cast: (@char) ((cast: (@KernelLmx) came_value))\storage))
                     # its `unanswered:` learns it at the expiry; without one nothing is left to come, and the wait is closed
@@ -1281,9 +1330,20 @@ immutable:
                     Exchange\wait_to_int\released(held)
                     return: Exchange\served\done
                 if: Exchange\letter_to_int\kind(letter) = Exchange\kinds\failure && came_value != 0
+                    Door\arena_wait_to_int\begins(arena held)
                     thrown :int Exchange\arena_wait_pair\caught(arena held (cast: (@KernelLmx) came_value))
+                    if: Door\arena_wait_to_int\ends(arena held) = 0 && held\door != 0
+                        failure :@LowerText LowerOut\to_ref_text\new()
+                        if: failure != 0
+                            LowerOut\text_word_to_int\add(failure "the method threw ")
+                            LowerOut\text_lmx_to_int\add(failure (cast: (@KernelLmx) ((cast: (@@) ((cast: (@KernelLmx) came_value))\storage))[0]))
+                            if: LowerOut\text_char_to_int\put(failure '\0') = 0
+                                Exchange\arena_wait_words\told(arena held failure\bytes)
+                            LowerOut\text_to_int\release(failure)
                     Exchange\wait_to_int\released(held)
                     return: thrown
+                if: held\door != 0 && held\document != 0
+                    Door\arena_name_record_words\later(arena held\document came_value 0)
                 if: came_value = 0
                     Exchange\wait_to_int\released(held)
                     return: Exchange\served\done
@@ -1412,7 +1472,9 @@ immutable:
                             slots[put] := (cast: (@) Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\integer(arena), @(wait\state)))
                             Names\arena_slot_record\rename(arena slots + put stated)
                         words :@char 0
+                        Door\arena_wait_to_int\begins(arena wait)
                         result := Exchange\arena_method_inputs_value_words_thrown\called(arena ask\handler whole value 0 1 @words 0)
+                        Door\arena_wait_to_int\ends(arena wait)
                         if: result = Exchange\served\thrown
                             Memory\address\free(value\rule)
                             result := Exchange\served\refused

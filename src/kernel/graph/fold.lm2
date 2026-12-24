@@ -97,7 +97,7 @@ immutable:
                 if: Operations\list_name_to_ref_sign\row(list name) = 0
                     return: 0
                 # the operands of any operation of the table are done from their leaves, whatever the sign is (`x := 2 + 2`, `a ? 1 + 1 : 2`, `n += 2 * 3`); the operation itself is folded where Static knows its sign
-                use :int Operations\list_node_to_int\usage(list holder)
+                use :int Operations\list_named_to_int\usage(list holder name)
                 count :size_t length(holder)
                 cells :@@ (cast: (@@) holder\storage)
                 at :size_t 0U

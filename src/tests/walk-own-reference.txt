@@ -3916,7 +3916,7 @@ probe:
 list code
   (+= n<size_t> p<@int>)<?>
 text nyw an operation whose operands only a conversion joins
-== compound_power_is_not_written_yet 643 21
+== compound_power_of_an_int 643 37
 Rec:
     m :int 1
     wide :long 2L
@@ -3961,7 +3961,7 @@ probe:
     run:
         a **= 2
 list code
-  nyw sign
+  (**= a<int> 2<int>)<int>
 == add_literals 642 29
 Rec:
     m :int 1

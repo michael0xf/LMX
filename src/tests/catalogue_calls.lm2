@@ -2,15 +2,11 @@ include: "<stddef.h>"
 include: "<stdio.h>"
 
 # The calls of the catalogue (tools/lmx_dev/catalogue.py, queries callers and callees): what the walk of the kernel learns from the entries of a program. The sources are
-# read as the tool reads them (Tool\arena_components_folder_path_whole_index_root\read), the walk is opened and set as for a unit (Unit ... \ready, lines 1) and run by
+# read as the tool reads them (Tool\arena_components_folder_path_whole_index_root\read), the walk is opened and set as for a unit (Unit ... \ready) and run by
 # reach (Unit\state_root_key_to_int\from); nothing is translated to C and nothing here reads LMX a second time. The launch values after the name of the program: the
 # recipe, the folder of the components, the program file, then entries beyond the root of the program, each the names of a method from the root (`Group\method`).
-# Beside the lines the walk prints of itself (of them `B|module|group|method|name|kind|place|index;...` are the resolved names), the rows here are tabbed:
-#   Q <number> <path>                                   a method the walk reached; number from 1, path the names from the root joined by `\`, modifiers left out
-#   C <from> <to>                                       a call: the numbers of the caller and the called. The walk records none made by the code of the root or by an
-#                                                       entry's own stub, and records an address taken as a call
+# The rows are those of kernel/catalogue.lm2 (B, Q, C, R), and one more here:
 #   E <name>                                            an entry named at launch that is no method of the program
-#   R <outcome> <errors> <unwritten> <methods> <calls>  one row at the end: 0 the walk went over everything, and what it refused
 CatalogueCalls:
     import: @layout
     return: int
@@ -128,66 +124,28 @@ CatalogueCalls:
         entries :@KernelLmx
         return: int
         walk:
-            methods :@LowerText LowerOut\to_ref_text\new()
-            if: methods = 0
+            @LowerText: methods := LowerOut\to_ref_text\new(), sink := LowerOut\to_ref_text\new()
+            if: methods = 0 || sink = 0
                 return: 3
+            arena\catalogue := sink
+            arena\catalogue_whole := 1
             key :@LowerText 0
             root :@KernelLmx 0
             main_text :@LowerText 0
             checks :@KernelLmx 0
             outcome :int 0
-            state :@WalkState Unit\arena_entries_methods_tests_lines_to_ref_state\ready(arena entries methods @checks 1 0U @key @root @main_text @outcome)
+            state :@WalkState Unit\arena_entries_methods_tests_lines_to_ref_state\ready(arena entries methods @checks 0 0U @key @root @main_text @outcome)
             if: state = 0
                 return: 3
             if: outcome = 0
                 outcome := Unit\state_root_key_to_int\from(state root key 0)
-            number :size_t 1U
-            while: number <= state\reach_count
-                CatalogueCalls\state_number_to_int\method(state number)
-                number := number + 1U
-            call :size_t 0U
-            while: call < state\call_count
-                c.printf("C\t%zu\t%zu\n" state\call_from[call] state\call_to[call])
-                call := call + 1U
-            c.printf("R\t%d\t%zu\t%zu\t%zu\t%zu\n" outcome (cast: (size_t) length(state\refused)) (cast: (size_t) length(state\unwritten)) state\reach_count state\call_count)
+            Catalogue\state_outcome_text\walked(state outcome sink)
+            Platform\text_count\line(sink\bytes sink\used - 1U)
             if: main_text != 0
                 LowerOut\text_to_int\release(main_text)
             LowerOut\text_to_int\release(key)
             LowerOut\text_to_int\release(methods)
+            arena\catalogue := 0
+            LowerOut\text_to_int\release(sink)
             Walk\state_to_int\release(state)
-            return: 0
-    state_number_to_int:
-        state :@WalkState
-        number :size_t
-        return: int
-        method:
-            arena :@KernelArena state\arena
-            line :@LowerText LowerOut\to_ref_text\new()
-            if: line = 0
-                return: 1
-            chain :@@KernelLmx (cast: (@@KernelLmx) Memory\count_size\allocate(64U, sizeof(@)))
-            if: chain = 0
-                LowerOut\text_to_int\release(line)
-                return: 1
-            node :@KernelLmx (cast: (@KernelLmx) state\reach[number - 1U])
-            depth :size_t 0U
-            while: node != 0 && node\parent != 0 && depth < 64U
-                chain[depth] := node
-                depth := depth + 1U
-                node := node\parent
-            LowerOut\text_word_to_int\add(line "Q\t")
-            LowerOut\text_number_to_int\write(line number)
-            LowerOut\text_char_to_int\put(line '\t')
-            written :int 0
-            while: depth != 0U
-                depth := depth - 1U
-                name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) chain[depth]))
-                if: name != 0 && Modifiers\arena_name_to_int\modifier(arena name) = 0
-                    if: written != 0
-                        LowerOut\text_char_to_int\put(line '\\')
-                    LowerOut\text_lmx_to_int\add(line name)
-                    written := 1
-            Platform\text\line(line\bytes)
-            Memory\address\free(chain)
-            LowerOut\text_to_int\release(line)
             return: 0

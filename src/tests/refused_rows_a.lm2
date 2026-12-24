@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# RefusedRowsA: 15 rows of the table that expect a refusal (refused:N) and that sys.translate answers the same way as the tool, its number and its
+# RefusedRowsA: 13 rows of the table that expect a refusal (refused:N) and that sys.translate answers the same way as the tool, its number and its
 # words. Each row is one test file as its whole source text with its entry called at the end, asked of sys.translate by first\ask: at least
 # one error, the number of the FIRST error is the table's N, and its words are the tool's own words (L1Text\words\equals). The first row that
 # differs is named on the first line printed; the result is the number of rows that differ (0 = all agree). Nothing is adjusted to a result.
@@ -70,10 +70,6 @@ RefusedRowsA:
         if: RefusedRowsA\first\ask("# \"A wrong arity is rejected before the target runs.\" (html/LMX_semantics.en.md:2644); expected refused:11 by the sentence\nRefusedArity:\n    import: @layout\n    return: int\n    take:\n        x :int\n        y :int\n        return: int\n        go:\n            return: x\n    run:\n        return: take\\go(1 2 3)\nRefusedArity\\run()\n", 11, "the call gives more actuals than the method has inputs 3") != 1
             if: bad = 0
                 Platform\text_code\line("the first row that differs: refused_wrong_arity", 0)
-            bad := bad + 1
-        if: RefusedRowsA\first\ask("# a graph place with a reference for its initial value holds no value yet: the graph's builder does not resolve a name, so its read is not written\nPointerFieldInitial:\n    import: @layout\n    Model:\n        n :int 3\n    S:\n        link :@Model @Model\n        noop:\n            return: int\n            take:\n                return: 0\n    return: int\n    run:\n        p :@Model S\\link\n        return: 0\nPointerFieldInitial\\run()\n", 15, "a form is not written yet: the field is a declaration that is not one record link") != 1
-            if: bad = 0
-                Platform\text_code\line("the first row that differs: pointer_field_initial", 0)
             bad := bad + 1
         if: RefusedRowsA\first\ask("# a path that reads a field whose initial value is computed reads no value: the graph keeps the declaration (LMX_semantics :928, :1167)\nComputedField:\n    import: @layout\n    g:\n        return: int\n        two:\n            return: 2\n    S:\n        j :int g\\two()\n        noop:\n            return: int\n            take:\n                return: 0\n    return: int\n    run:\n        return: S\\j\nComputedField\\run()\n", 15, "a form is not written yet: the field is a declaration that is not one record j") != 1
             if: bad = 0

@@ -912,6 +912,12 @@ immutable:
                     value\real := ((cast: (@ldouble) record))@
                     return: Interpreter\flows\next
                 if: Records\value\type_of(record) = type
+                    # a fraction as written, which a letter or a graph holds: its exact decimal, with no TYPE till a place gives it one (kernel/numbers.lm2)
+                    if: Numbers\arena_record_to_int\exact(arena record @(value\negative) @(value\magnitude) @(value\exponent)) != 0
+                        value\state := Static\states\known
+                        value\floating := 1
+                        value\type := 0
+                        return: Interpreter\flows\next
                     Static\arena_record_result_to_int\literal(arena record value)
                 else:
                     # an element of an Array has no TYPE before it: the number is asked of a record of this method's own, the TYPE and then its bytes
@@ -1663,6 +1669,9 @@ immutable:
                     return: sized()
                 if: Printer\arena_name_word\equals(arena word "sys.thread") != 0 && length(holder) = 1U
                     return: InterpreterPost\state_holder_to_int\made(state holder)
+                # the one word of a document to the agent that sent it (kernel/door.lm2)
+                if: InterpreterPost\arena_slot_to_int\tells(arena slot) != 0
+                    return: InterpreterPost\state_actuals_to_int\told(state holder)
                 if: Printer\arena_name_word\equals(arena word "sys.endturn") != 0 && length(holder) = 0U
                     arena\turn_ended := 1
                     return: Interpreter\flows\ended

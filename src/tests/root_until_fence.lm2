@@ -1,0 +1,15 @@
+# the block before `until:` without a name, behind a fence: one anonymous Structure
+RootFence:
+    import: @layout
+    return: int
+    run:
+        n :int 0
+        ---
+            n += 1
+            if: n = 2
+                continue
+        ---
+        until: n >= 4
+        if: n != 4
+            return: 1
+        return: 0

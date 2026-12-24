@@ -36,6 +36,10 @@ immutable:
                 arena\kernel_end := 0U
                 arena\rows_sealed := 0
                 arena\rows_older := 0
+                arena\natives_sealed := 0
+                arena\natives_older := 0
+                arena\kernel_names := 0
+                arena\kernel_spellings := 0
                 return: arena
         ---
         # the most a chunk grows to by doubling: a chain of a few hundred MiB, as a translation holds, then has some dozens of chunks; what stands unused at the end of

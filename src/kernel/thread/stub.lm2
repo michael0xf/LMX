@@ -79,9 +79,16 @@ immutable:
                 turned :@Exchange\Turned 0
                 if: arena != 0
                     turned := (cast: (@Exchange\Turned) arena\exchange)
-                # the letters of the turn that is over leave, whatever comes next
-                if: turned != 0
-                    turned(thread, 1)
+                # the turn of the root ends as every Thread's does (kernel/turn.lm2; the author, 21 December: «в арене на endturn в любом случае должен запускаться сборщик
+                # мусора»): what it staged leaves or is dropped, its letters are sent, its children are polled and its arena is collected. The kernel's items are sealed
+                # and the collector does not judge them (kernel/stub.lm2 program_to_ref_lmx read)
+                if: (fields\mail)@ != 0
+                    if: Turn\item_now_body_status\finish(thread Clock\ulong\now() (fields\body_status)@) != 0
+                        Platform\text\line("the boundary of the turn of the program refused: the program ends")
+                        return: 0
+                else:
+                    if: turned != 0
+                        turned(thread, 1)
                 if: Memory\flag\load(fields\success) != 0 || Thread\item_to_int\running(thread) = 0
                     return: 0
                 # one letter of the box, one turn, then the CODE at its entry, so that neither starves the other
@@ -89,7 +96,11 @@ immutable:
                     if: turned(thread, 0) != 0
                         if: Memory\flag\load(fields\success) != 0 || Thread\item_to_int\running(thread) = 0
                             return: 0
+                        Door\item_to_int\turned(thread)
                         return: 1
+                # a document of an agent has a turn of its own as a letter has
+                if: Door\item_to_int\turned(thread) != 0
+                    return: 1
                 # «на endturn он засыпает но не на долго» (the author, 17 December: LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md): look and sleep shortly; a letter that comes wakes it (the bell of the box)
                 Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (fields\mail)@) 1U)
                 return: 1
@@ -106,6 +117,8 @@ immutable:
                 arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
                 # a root that returns has ended its last turn well: what it laid leaves before the program ends
                 if: arena != 0
+                    # a document of an agent that came too late is refused, and not run
+                    Door\arena_to_size_t\ended(arena)
                     if: arena\exchange != 0
                         turned :@Exchange\Turned (cast: (@Exchange\Turned) arena\exchange)
                         turned(thread, 2)
@@ -186,11 +199,28 @@ immutable:
                 if: sealing != 0
                     roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
                     older :@ (roots\names)@
+                    older_native :@ (roots\native)@
+                    # the tables are made again inside the run, so that they lie in the sealed chain with the kernel's rows
+                    (roots\names_index)@ := 0
+                    (roots\spellings_index)@ := 0
                     kernel :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text split @refusal)
+                    # the native rows of the kernel's methods, by the kernel's own list; the program's are bound at `begin`
+                    if: kernel != 0
+                        NativeRows\arena_root_from_to_to_int\bound(arena kernel 0U length(kernel) arena\system_end)
+                    made_names :@KernelNameIndex Names\arena_to_ref_name_index\addresses(arena)
+                    made_spellings :@KernelNameIndex Names\arena_to_ref_name_index\spellings(arena)
                     Retention\arena_to_int\close(arena)
                     if: (roots\names)@ != older
                         arena\rows_sealed := (roots\names)@
                         arena\rows_older := older
+                        if: (roots\native)@ != older_native
+                            arena\natives_sealed := (roots\native)@
+                            arena\natives_older := older_native
+                            (roots\native_index)@ := 0
+                        arena\kernel_names := (cast: (@) made_names)
+                        arena\kernel_spellings := (cast: (@) made_spellings)
+                        (roots\names_index)@ := 0
+                        (roots\spellings_index)@ := 0
                     if: kernel != 0
                         root := Graph\arena_parent_count\create(arena 0 length(kernel))
                     if: root != 0
@@ -282,10 +312,17 @@ immutable:
                 # THE ROOT IS AN ORDINARY THREAD (THREAD-OF-A-PROGRAM-20261223.md, slice 2): made by the method that makes every Thread, with its box, its schedule and
                 # its Thread.children, so a turn of it may be lent, letters may come to it and finish settles what it started
                 thread :@KernelLmx Thread\arena_graph_limit\create(arena root 3600000U)
+                # THE LAUNCH TEXT: what a start is given is LMX (the author, 18 December: «аргументы запуска -- тоже LMX»). Read in general it is not yet: one text is known, the line by which a program itself opens its door to an agent
+                # (kernel/door.lm2); it is the first word after the name of the program, and the program does not see it
+                doored :int 0
+                if: argc > 1
+                    word :@char argv[1]
+                    if: Memory\text\measure(word) = 15U
+                        doored := (cast: (int) (Memory\left_right_count\compare(word "Door.answered()" 15U) = 0))
                 # the launch record: the arguments of the program and its environment
                 record :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena 0 sizeof(ExecutorSettingsFields) / sizeof(@))
                 @KernelLmx:
-                    arguments := RuntimeRecords\arena_parent_count\create_array(arena record (cast: (size_t) argc))
+                    arguments := RuntimeRecords\arena_parent_count\create_array(arena record (cast: (size_t) (argc - doored)))
                     environment := ExecutorMail\arena\create(arena)
                 if: thread = 0 || record = 0 || arguments = 0 || environment = 0
                     Ownership\arena\release(arena)
@@ -303,8 +340,11 @@ immutable:
                 # one entry of the record for each argument of the program
                 slots :@@ (cast: (@@) arguments\storage)
                 index :int 0
-                while: index < argc
-                    bytes :@char argv[index]
+                while: index < argc - doored
+                    from :int index
+                    if: index > 0
+                        from := index + doored
+                    bytes :@char argv[from]
                     argument :@KernelLmx ExecutorMail\arena_parent_bytes_count\create(arena arguments bytes Memory\text\measure(bytes))
                     if: argument = 0
                         Ownership\arena\release(arena)
@@ -331,7 +371,13 @@ immutable:
                 system_items :size_t arena\system_end
                 # main said it for the binding alone: a source translated in this arena later has no system cells (sys.translate, walk.lm2)
                 arena\system_end := 0U
-                NativeRows\arena_root_from_to_to_int\bound(arena root 0U length(root) system_items)
+                bound_already :size_t 0U
+                if: arena\natives_sealed != 0
+                    bound_already := arena\kernel_end
+                NativeRows\arena_root_from_to_to_int\bound(arena root bound_already length(root) system_items)
+                if: doored != 0
+                    if: Door\arena_to_int\opened(arena) != 0
+                        Platform\text\warn("the door is not opened: memory is short, or no lane can be made")
                 return: thread
             ---
     end: Stub

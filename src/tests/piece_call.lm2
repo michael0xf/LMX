@@ -19,6 +19,21 @@ PieceCall:
                 total += start
             return: total
     ---
+    pair:
+        @: iteration body
+        three:
+            iteration()
+            body()
+            iteration()
+            body()
+    ---
+    numbers:
+        position :int 0
+        return: int
+        next:
+            \position := \position + 1
+            return: \position
+    ---
     return: int
     run:
         counter :int 5
@@ -39,5 +54,18 @@ PieceCall:
             return: 3
         if: PieceCall\outer\run(7) != 114
             return: 4
+        a :int 0
+        b :int 0
+        PieceCall\pair\three(a += 1, b += a)
+        if: a != 2 || b != 3
+            return: 5
+        sum :int 0
+        PieceCall\pair\three: item :int PieceCall\numbers\next()
+            item *= 2
+            sum += item
+        if: sum != 6
+            return: 6
+        if: PieceCall\numbers\position != 2
+            return: 7
         return: 0
 end: PieceCall

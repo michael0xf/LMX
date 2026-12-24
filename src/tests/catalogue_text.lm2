@@ -1,0 +1,56 @@
+# THE ROWS OF THE CATALOGUE as the tool writes them (kernel/catalogue.lm2; tools/lmx_dev/catalogue.py reads them): the cells of a graph, and the methods and calls that the walk by reach learnt from an entry, where the arena asks for them
+CatalogueText:
+    import: @layout
+    return: int
+    run:
+        me :@KernelLmx Thread\ref_lmx\current()
+        above :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        arena :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(above), above\chunk_size)
+        @LowerText: sink := LowerOut\to_ref_text\new(), methods := LowerOut\to_ref_text\new()
+        if: arena = 0 || sink = 0 || methods = 0
+            return: 1
+        text :@char "Small:\n    n :int 5\n    return: int\n    one:\n        return: 1\n    two:\n        return: Small\\one() + 1\n"
+        refusal :@P0Document 0
+        root :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refusal)
+        if: root = 0
+            return: 2
+        Catalogue\arena_number_structure_text\rows(arena 1U root sink)
+        LowerOut\text_char_to_int\put(sink '\0')
+        begun :@char "N\t1\t1\t0\t0\tframe\t1\t0\tSmall\t\t\nN\t1\t2\t1\t0\trecord\t2\t0\tn\tint\t5\nN\t1\t3\t1\t1\tframe\t3\t0\treturn\t\t\n"
+        if: Memory\left_right_count\compare(sink\bytes begun Memory\text\measure(begun)) != 0
+            Platform\text\line(sink\bytes)
+            return: 3
+        sink\used := 0U
+        # the entry: the last member of Small
+        small :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) root\storage))[0])
+        entries :@KernelLmx RuntimeRecords\arena_parent_count\create_array(arena 0 1U)
+        if: entries = 0
+            return: 4
+        ((cast: (@@) entries\storage))[0] := ((cast: (@@) small\storage))[length(small) - 1U]
+        arena\catalogue := sink
+        key :@LowerText 0
+        top :@KernelLmx 0
+        main_text :@LowerText 0
+        outcome :int 0
+        state :@WalkState Unit\arena_entries_methods_tests_lines_to_ref_state\ready(arena entries methods 0 0 0U @key @top @main_text @outcome)
+        if: state = 0 || outcome != 0
+            return: 5
+        outcome := Unit\state_root_key_to_int\from(state top key 0)
+        # only what the walk itself knows: the rows of the names stand before
+        sink\used := 0U
+        Catalogue\state_outcome_text\walked(state outcome sink)
+        arena\catalogue := 0
+        LowerOut\text_char_to_int\put(sink '\0')
+        walked :@char "Q\t1\tSmall\\two\nQ\t2\tSmall\\one\nC\t1\t2\nR\t0\t0\t0\t2\t1\n"
+        if: Memory\left_right_count\compare(sink\bytes walked Memory\text\measure(walked) + 1U) != 0
+            Platform\text\line(sink\bytes)
+            return: 6
+        LowerOut\text_to_int\release(key)
+        LowerOut\text_to_int\release(main_text)
+        LowerOut\text_to_int\release(methods)
+        LowerOut\text_to_int\release(sink)
+        Walk\state_to_int\release(state)
+        Ownership\arena\release(arena)
+        Platform\text\line("catalogue_text: PASS")
+        return: 0
+end: CatalogueText

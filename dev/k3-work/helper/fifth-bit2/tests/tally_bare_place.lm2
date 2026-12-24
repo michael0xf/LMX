@@ -1,7 +1,7 @@
-# FIFTH'S BIT 2, VARIANT WITH A BARE PLACE: the method writes `n` by its bare name (a hidden place of its own Structure) instead of `Tally\n`.
-# The three callings and the expected values are those of tally_three_ways.lm2: (a) directly, (b) by a letter to the root's own graph,
-# (c) by a letter to a Thread made of Tally. Each answer is 3; the maker's n stays 3 after (c). Entry TallyGo\turn, exit 0 (9 when the
-# answers do not come in 400 turns).
+# FIFTH'S BIT 2, VARIANT WITH A BARE PLACE: the method writes `n` by its bare name instead of `Tally\n`. The rule (LMX_semantics 17.2, "the
+# declaration determines the write target"): a bare write stays in the call's own place; only an explicit `Tally\n` writes the graph. So the
+# three callings (a) directly, (b) by a letter to the root's own graph, (c) by a letter to a Thread made of Tally each answer 3, and the
+# graph's Tally n stays 0 at the end. Entry TallyGo\turn, exit 0 (9 when the answers do not come in 400 turns).
 Tally:
     n :int 0
     add:
@@ -64,7 +64,7 @@ TallyGo:
         Platform\text_code\line("maker", Tally\n)
         if: TallyGo\direct != 3 || TallySeen\byroot_value != 3 || TallySeen\bymade_value != 3
             return: 2
-        if: Tally\n != 3
+        if: Tally\n != 0
             return: 3
         return: 0
 end: TallyGo

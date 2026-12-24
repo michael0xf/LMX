@@ -14738,19 +14738,28 @@ immutable:
                 if: actuals != 0
                     values := (cast: (@@) actuals\storage)
                 types :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena, (given + 1U) * sizeof(@), sys.alignof(@)))
-                if: types = 0
+                labels :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena, (given + 1U) * sizeof(@), sys.alignof(@)))
+                if: types = 0 || labels = 0
                     return: 2
                 at :size_t 0U
                 while: at < given
+                    # `by := 6`: the value is the second cell, and its name goes with it
+                    valued :@@ values + at
+                    labels[at] := 0
+                    if: Printer\arena_place\field(arena valued) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena valued) ":=") != 0
+                        pair :@KernelLmx (cast: (@KernelLmx) valued@)
+                        halves :@@ (cast: (@@) pair\storage)
+                        if: length(pair) != 2U || Printer\arena_place\field(arena halves) != Printer\field\atom
+                            return: Walk\state_form_to_int\note(state "post (a named actual of this form)")
+                        labels[at] := (cast: (@) Names\arena_slot\lookup(arena halves))
+                        valued := halves + 1U
                     shown :@WalkType Walk\state_to_ref_type\cell(state)
                     if: shown = 0
                         return: 2
-                    typed :int Walk\state_slot_out_to_int\type(state values + at shown)
+                    typed :int Walk\state_slot_out_to_int\type(state valued shown)
                     kind :@KernelLmx shown\type
                     several :int shown\several
                     state\top := state\top - 1U
-                    if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena values + at) ":=") != 0 && Printer\arena_place\field(arena values + at) = Printer\field\frame
-                        return: Walk\state_form_to_int\note(state "post (an actual by its name)")
                     if: typed != 0
                         return: typed
                     word :@KernelLmx 0
@@ -14768,7 +14777,7 @@ immutable:
                     LowerOut\text_lmx_to_int\add(text word)
                     if: LowerOut\text_char_to_int\put(text ' ') != 0
                         return: 2
-                    part :int Walk\state_slot_indent_text_to_int\expression(state values + at indent text)
+                    part :int Walk\state_slot_indent_text_to_int\expression(state valued indent text)
                     if: part != 0
                         return: part
                     if: LowerOut\text_char_to_int\put(text '\n') != 0
@@ -14813,6 +14822,15 @@ immutable:
                     LowerOut\text_number_to_int\write(text places + at)
                     if: LowerOut\text_word_to_int\add(text ")\n") != 0
                         return: 2
+                    if: labels[at] != 0
+                        outcome := Walk\state_word_number_indent_text_to_int\opened(state "ask_label" number indent text)
+                        if: outcome != 0
+                            return: outcome
+                        Walk\state_word_number_indent_text_to_int\ask(state "" number indent text)
+                        LowerOut\text_word_to_int\add(text ", \"")
+                        LowerOut\text_lmx_to_int\add(text (cast: (@KernelLmx) labels[at]))
+                        if: LowerOut\text_word_to_int\add(text "\")\n") != 0
+                            return: 2
                     at := at + 1U
                 if: answer != 0
                     outcome := Walk\state_word_number_indent_text_to_int\opened(state "wait_ask" number indent text)

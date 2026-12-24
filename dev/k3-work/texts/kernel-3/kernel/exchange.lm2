@@ -197,6 +197,20 @@ immutable:
                 ask\given := ask\given + 1U
                 return: ask\failed
         ---
+        ask_label:
+            ask :@ExchangeAsk
+            const: label :@char
+            return: int
+            # the last actual goes to the input of that name: its cell bears it, and the letter carries it; the recipient, who has the method, finds the input
+            named:
+                if: ask = 0 || ask\failed != 0 || ask\given = 0U
+                    return: 1
+                slots :@@ (cast: (@@) ask\inputs\storage)
+                name :@KernelLmx Names\arena_bytes_count\intern(ask\donor label Memory\text\measure(label))
+                if: name = 0 || Names\arena_slot_record\rename(ask\donor slots + (ask\given - 1U) name) != 0
+                    ask\failed := 1
+                return: ask\failed
+        ---
         ask:
             ask :@ExchangeAsk
             return: int
@@ -630,11 +644,22 @@ immutable:
             return: int
             # one answer: the call as it was bound, the value of the reply its first actual; without it where the destination takes nothing (15.11.3)
             answered:
+                # the prepared call goes over to the Thread as a letter that has come does, with its names, on which the actuals by name stand
+                both :@KernelLmx Graph\arena_parent_count\create(ask\donor 0 2U)
+                if: both = 0
+                    return: Exchange\served\memory
+                ((cast: (@@) both\storage))[0] := (cast: (@) ask\path)
+                ((cast: (@@) both\storage))[1] := (cast: (@) ask\inputs)
+                handed :@ (cast: (@) both)
+                if: Ownership\destination_source_handed_count_to_int\attach(arena ask\donor @handed 1U) != 0
+                    return: Exchange\served\memory
+                Ownership\arena\release(ask\donor)
+                ask\donor := 0
                 inputs :@KernelLmx ask\inputs
                 slots :@@ (cast: (@@) inputs\storage)
                 slots[0] := (cast: (@) came)
                 if: Exchange\arena_ask_to_int\takes(arena ask) = 0
-                    inputs := Graph\arena_parent_count\create(ask\donor 0 length(inputs) - 1U)
+                    inputs := Graph\arena_parent_count\create(arena 0 length(inputs) - 1U)
                     if: inputs = 0
                         return: Exchange\served\memory
                     if: length(inputs) != 0U

@@ -90,3 +90,21 @@ lay('walk.lm2',[("""                types :@@ (cast: (@@) Arena\\arena_count_ali
                         if: LowerOut\\text_word_to_int\\add(text "\\")\\n") != 0
                             return: 2
 """)])
+lay('exchange.lm2',[("""                inputs :@KernelLmx ask\\inputs
+                slots :@@ (cast: (@@) inputs\\storage)
+                slots[0] := (cast: (@) came)
+""","""                # the prepared call goes over to the Thread as a letter that has come does, with its names, on which the actuals by name stand
+                both :@KernelLmx Graph\\arena_parent_count\\create(ask\\donor 0 2U)
+                if: both = 0
+                    return: Exchange\\served\\memory
+                ((cast: (@@) both\\storage))[0] := (cast: (@) ask\\path)
+                ((cast: (@@) both\\storage))[1] := (cast: (@) ask\\inputs)
+                handed :@ (cast: (@) both)
+                if: Ownership\\destination_source_handed_count_to_int\\attach(arena ask\\donor @handed 1U) != 0
+                    return: Exchange\\served\\memory
+                Ownership\\arena\\release(ask\\donor)
+                ask\\donor := 0
+                inputs :@KernelLmx ask\\inputs
+                slots :@@ (cast: (@@) inputs\\storage)
+                slots[0] := (cast: (@) came)
+"""),("inputs := Graph\\arena_parent_count\\create(ask\\donor 0 length(inputs) - 1U)","inputs := Graph\\arena_parent_count\\create(arena 0 length(inputs) - 1U)")])

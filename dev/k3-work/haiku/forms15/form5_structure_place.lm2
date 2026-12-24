@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# (5) a single declaration whose TYPE is the name of a user Structure: `x :S`. An ordinary user Structure declares a Structure, not variables
+# of its type (LMX_grammar.en.md:850; the Russian edition has the same line; also :136). The name is not a type variable and not a computed
+# expression, so the book admits no such declaration: the expected exit is 11 (refused), not 0.
+S: (a :int 1, b :int 2)
+FormStructPlace:
+    import: @layout
+    return: int
+    run:
+        x :S
+        return: 0

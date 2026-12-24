@@ -1,0 +1,6 @@
+# case	test file	entry	expected exit	note
+form1a_list_call_declaration	form1a_list_call_declaration.lm2	FormListA\run	0	(1) a call among list elements in a declaration: LMX_semantics.en.md:1951 (ru 1951)
+form1b_list_call_assignment	form1b_list_call_assignment.lm2	FormListB\run	0	(1) a call among list elements in an assignment: LMX_semantics.en.md:1951 (ru 1951)
+form2_e099	form2_e099.lm2	E099\run	0	(2) group return into a group of locals: LMX_semantics.en.md:1857-1874 (ru 1874)
+form4_e074	form4_e074.lm2	E074\run	0	(4) nil in an operator: LMX_semantics.en.md:585-609, nil at 598 and 609 (ru 598, 609)
+form5_structure_place	form5_structure_place.lm2	FormStructPlace\run	11	(5) x :S, a user Structure as the TYPE of a place: LMX_grammar.en.md:850 (ru 850): refused

@@ -1,0 +1,26 @@
+include: "<stddef.h>"
+
+# (1) a call among the elements of a list, in a declaration: `values :[3]int [1 f() 3]`. The initializer elements are evaluated from left to
+# right (LMX_semantics.en.md:1951; the Russian edition has the same line). The counter `calls` shows that the call ran exactly once.
+FormBump:
+    n :@int
+    return: int
+    bump:
+        n@ := n@ + 1
+        return: 7
+
+FormListA:
+    import: @layout
+    return: int
+    run:
+        calls :int 0
+        values :[3]int [1 FormBump\bump(@calls) 3]
+        if: calls != 1
+            return: 1
+        if: values[0] != 1
+            return: 2
+        if: values[1] != 7
+            return: 3
+        if: values[2] != 3
+            return: 4
+        return: 0

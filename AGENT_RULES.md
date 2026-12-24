@@ -2,6 +2,8 @@
 
 Mandatory startup: read [LMX development services](tools/lmx_dev/USAGE.md). Use `lmx-dev` for current-rule lookup and coordinated checks. Record unavailable checks as unavailable.
 
+**Вопросы автору задаёт только fable_pc**, в том числе вопросы «можно ли». Агент спрашивает того, кто дал задачу, дальше Opus (на Mac — mac-opus), дальше fable_pc, и не останавливается с вопросом в своём окне. [Правило](AGENTS.md#questions-to-the-author)
+
 При старте прочитай личную инструкцию и этот файл. Текущую задачу и адресатов сверяй с поручением и его передачей.
 
 <a id="agent-work-storage"></a>

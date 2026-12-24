@@ -339,6 +339,9 @@ immutable:
             grown :size_t
             # the steps of the relation of names (kernel/names.lm2 bind, forget, chain_attach): an answer read through a name holds while this number stands
             binds :size_t
+            # while L1Unit writes a unit: the names of the functions whose prototypes stand in it (KernelSet of the interned words), noted where each is written
+            # (kernel/l1_emit_fn.lm2) and asked by the constant tables; 0 at every other time
+            prototyped :@
             # the answers Printer arena_place field remembers (KernelCellMemo, a fixed table); no other code reads it, and dropping it changes no answer; 0: none
             memo :@
         # The chunks of an arena by the 4 KiB pages their bytes cover, built and read by its one user: linear probing,
@@ -780,6 +783,8 @@ immutable:
             arena :@KernelArena
             # why a library of numbers refused, 0 where none did (kernel/interpreter_numbers.lm2)
             library_rule :@char
+            # the top of the graph of the Thread that began this run: a program may make another Thread current, and its text stays its own (Interpreter owned)
+            own_top :@KernelLmx
             heads :@InterpreterHead
             head_count :size_t, head_room :size_t
             list :@OperationList

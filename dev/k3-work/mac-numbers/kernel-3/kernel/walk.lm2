@@ -3495,11 +3495,12 @@ immutable:
                     if: literal_kind = 2
                         state\wanted := Names\arena_slot\lookup(arena value)
                         Walk\state_rule_to_int\refuse(state "a decimal takes a written number as digits with at most one point and an exponent, 34 significant digits at most")
-                        return: 1
+                        return: 0
                     if: literal_kind = 1
                         if: Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "text_to_decimal" "from") = 0
                             state\wanted := Names\arena_slot\lookup(arena value)
                             Walk\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Decimal")
+                            return: 0
                         return: 1
                 shown :@WalkType Walk\state_to_ref_type\cell(state)
                 if: shown = 0
@@ -3521,6 +3522,7 @@ immutable:
                     if: Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "int_to_decimal" "from") = 0
                         state\wanted := Names\arena_slot\lookup(arena value)
                         Walk\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Decimal")
+                        return: 0
                     return: 1
                 # a `decimal` place takes a written number by a row of the table only (no C number is a `decimal`), and there is no row yet
                 if: written_number != 0 && Types\arena_type_to_int\decimal_cell(arena into) = 0 && (Types\item_to_ref_lmx\numeric(into) != 0 || wanted\family = Types\arena_to_ref_lmx\pointer(arena))

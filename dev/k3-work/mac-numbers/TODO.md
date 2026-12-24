@@ -95,3 +95,6 @@ dev/k3-work/mac-finder/POINTER-TO-ARRAY.md (c8c4be111); its point 1 («array() k
 3. Every use that today works because `p` IS the Array would need the dereference written or made: `p[i]`, `length(p)`, `u := p` / `p := u` (tests/array_assign.lm2),
    a `[]T` input given `p`, the admission of lengths (walk admits/shaped/converts), the element model (walk state_element_to_ref_lmx model).
 4. `@@[]T` is a pointer already and keeps its TYPE.
+
+24 December: a negative numeral (`-1.50`) reaches the walk folded by the reader: a decimal takes its value exactly, the trailing noughts (the decimal quantum) are lost.
+Keeping them needs the reader to keep the spelling of a negated numeral.

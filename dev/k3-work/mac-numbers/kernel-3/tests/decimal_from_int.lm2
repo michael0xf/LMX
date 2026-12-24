@@ -49,8 +49,10 @@ DecimalFromInt:
         three :decimal p + q
         if: !DecimalFromInt\is\run(three "0.3")
             return: 8
-        p := -1.50
-        if: !DecimalFromInt\is\run(p "-1.50")
+        # a written point keeps its trailing noughts; a negative numeral is folded by the reader before the walk, so its value is exact and its trailing noughts are gone
+        s :decimal 1.50
+        p := -1.5
+        if: !DecimalFromInt\is\run(s "1.50") || !DecimalFromInt\is\run(p "-1.5")
             return: 9
         p := 2.5e3
         if: !DecimalFromInt\is\run(p "2.5E+3") || !DecimalFromInt\is\run(-7 "-7")

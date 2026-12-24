@@ -115,3 +115,13 @@ from its hash line. Owed: the count of mismatches over the interpreter's cases a
 **The count (speed, main ed0456ed0, in his folder; his run):** 0 mismatches in 9.4 million hits over the interpreted
 loop, kept.lm2, the interpreter's and the Door's cases, the control seen; the loop 31 % faster; nothing had to be
 widened beyond the four conditions.
+
+**The memo moves to the asker's arena (speed, 24 December; my answer, D).** The table stands in the arena of the
+running Thread that asks, not in the arena read; an entry also carries the read arena's address, its serial and its
+binds. Accepted, with two provisos: (1) every collection of an arena steps its binds, whether or not it dropped a
+name's row (the danger is an address given out again, which does not depend on names); (2) the serial must have a
+source that is no word written by two OS threads (no lock, no C threading; TinyCC's atomics are not ours): if there
+is none, an entry is kept only for the asker's own arena and for the canonical one, which is never freed. Unchanged:
+plain words, the asker's own collection empties its table, no transfer copies it, `sys.toLmx` never sees it, only the
+arena's own Thread writes its table; the memo reads the binds only of arenas whose cells the Thread reads in that
+turn anyway.

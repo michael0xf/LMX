@@ -999,3 +999,36 @@ anonymous Structure), called by every consumer that takes a field as CODE.
 | builder.lm2:1013; interpreter_post.lm2:88; unit_declarations.lm2:440, :470; walk.lm2:2692; the rows marked «membership» | walk an anonymous Structure as the holder of its members | no fault |
 | writer.lm2:926 and the Writer's other rows | choose how an anonymous Structure is written out | no fault: the writing is the Writer's |
 | walk.lm2:11791 | no test of the kind | not a row |
+
+## 23. The three writings read and run; a Structure twice, a Structure absent (24 Dec; nothing run by me)
+
+**haiku's check** (dev/k3-work/haiku/EACH-READ.md, 7f199e850; tool of befda36a8, TinyCC): every head line of `each:`
+is read, in a method and at a root. `for` summing 0 to 5: 15 in the short writing and 15 in the block writing (tool
+exit 0 both). The reader's graphs of the writings differ only in anonymous Structures that the grammar itself orders:
+a written `(…)` is kept (:1244); after a head line that has fields, the deeper lines are ONE anonymous Structure
+beside them (html/LMX_grammar.en.md :310 «After `a: b` an anonymous Structure containing the text sits beside `b`»,
+:540), while under an empty `x:` every line is a field. The consumer takes the fields by their order and then the
+body, where an anonymous Structure is a block of statements; so the loop is the same. My withdrawn suspicion on `for`
+is now refuted by a run.
+**`cast` confirmed as section 22 has it:** `cast: (int) x` gives 7; `cast: int x` is refused, exit 15 («a form is not
+written yet: cast»). And one reader case not judged yet: `return: cast:` with `int` and `x` on deeper lines gives
+`cast` no fields and an anonymous Structure `[int x]` beside it under `return` (exit 11), though `y := cast:` with the
+same lines gives `cast` its two fields. The rule for two short heads on one line is asked of finder.
+**The author's two criteria** (no Structure twice for no reason; nothing written absent from the graph), against
+finder's dev/k3-work/finder/DUPLICATES-AND-ABSENCES.md (1d9abf4a4; parts B and C selective, by his own word):
+- Heads: through address→name. A declaration is ONE cell, a Structure named by the declared name, its cells the
+  colon, the TYPE as one value, then the value; «The declared name comes from the table, never from an atom beside
+  the value» (builder.lm2 about :1413). No part of a head stands a second time among the body's cells.
+- Twice, two candidates, both a Structure made on demand to answer a question and left to the collector:
+  builder.lm2 about :719 `plain` with walk_text.lm2 :15-30 (a second declaration with its `@…@word` TYPE as one
+  word, bound to the same name, only to have the Writer spell it); builder.lm2 :1354-1383 `arena_name_to_ref_lmx\head`
+  (a new Structure of a colon name's parts at each ask). D: both are faults of implementation; the text is spelled
+  from the cells that are there, and a head asked often is answered without making a Structure.
+- Twice by the language's own order, no fault: the copy of a letter's graph (graph_transfer, exchange), the copy
+  of an Array's storage at assignment.
+- Absent: nothing found that drops a written Structure; finder's rows are names that denote no Structure of the tree
+  (a C door's name, `Thread`, `Message`) and what the walk writes into C. Not a proof: the search was by words.
+- The guard that exists: tests/pair.lm2, graph → `sys\toLmx` → Reader → graph, cell by cell, 171 sources and a
+  corpus of 1815 marks. It catches a loss in writing or reading. It cannot catch what the builder drops, for that is
+  dropped both times. D: one more check for the second criterion: over the same sources, every atom and literal of
+  the reader's material is found in the clean graph (a count by kind for each source is enough to begin).

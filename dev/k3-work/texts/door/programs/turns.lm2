@@ -8,6 +8,14 @@ Worker:
         of:
             Worker\Box\asked := Worker\Box\asked + 1
             return: x * 10 + Worker\Box\asked
+    slow:
+        steps :int
+        return: int
+        of:
+            i :int 0
+            while: i < steps
+                i := i + 1
+            return: i
     ill:
         bad:
             throws: Bad

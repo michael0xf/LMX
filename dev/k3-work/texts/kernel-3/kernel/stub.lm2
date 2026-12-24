@@ -110,10 +110,8 @@ immutable:
                 arena :@KernelArena Thread\item_to_ref_KernelArena\arena(thread)
                 # a root that returns has ended its last turn well: what it laid leaves before the program ends
                 if: arena != 0
-                    # the documents that have come by now are answered still: the end of the last turn is a boundary too
-                    left :int 1
-                    while: left != 0
-                        left := Door\item_to_int\turned(thread)
+                    # a document of an agent that came too late is refused, and not run
+                    Door\arena_to_size_t\ended(arena)
                     if: arena\exchange != 0
                         turned :@Exchange\Turned (cast: (@Exchange\Turned) arena\exchange)
                         turned(thread, 2)
@@ -285,12 +283,13 @@ immutable:
                 # THE ROOT IS AN ORDINARY THREAD (THREAD-OF-A-PROGRAM-20261223.md, slice 2): made by the method that makes every Thread, with its box, its schedule and
                 # its Thread.children, so a turn of it may be lent, letters may come to it and finish settles what it started
                 thread :@KernelLmx Thread\arena_graph_limit\create(arena root 3600000U)
-                # `--door`, the first word after the name of the program, is for the start and not for the program: it opens the door to an agent (kernel/door.lm2)
+                # THE LAUNCH TEXT: what a start is given is LMX (the author, 18 December: «аргументы запуска -- тоже LMX»). Read in general it is not yet: one text is known, the line by which a program itself opens its door to an agent
+                # (kernel/door.lm2); it is the first word after the name of the program, and the program does not see it
                 doored :int 0
                 if: argc > 1
                     word :@char argv[1]
-                    if: Memory\text\measure(word) = 6U
-                        doored := (cast: (int) (Memory\left_right_count\compare(word "--door" 6U) = 0))
+                    if: Memory\text\measure(word) = 15U
+                        doored := (cast: (int) (Memory\left_right_count\compare(word "Door\\answered()" 15U) = 0))
                 # the launch record: the arguments of the program and its environment
                 record :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena 0 sizeof(ExecutorSettingsFields) / sizeof(@))
                 @KernelLmx:

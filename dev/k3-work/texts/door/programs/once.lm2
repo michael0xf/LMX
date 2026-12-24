@@ -1,4 +1,4 @@
-# A program of one turn: its documents are answered at the end of it, which is a boundary too
+# A program of one long turn, started with the launch text: a document that comes is refused at its end, for no turn takes it any more
 Give:
     n :int 3
     return: int

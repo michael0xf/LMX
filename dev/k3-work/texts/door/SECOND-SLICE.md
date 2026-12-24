@@ -46,12 +46,14 @@ NOT in it: the knock and the local endpoint (fable_pc's slice 4); a step of an e
 - A document may change the program at any boundary of a turn, with no line in the program: the owner is the one who changes.
 - THE LIMIT: for this slice whoever started the program holds its input, and nobody else can read or change it by the door.
 
-## Written (24 December), over 5a35d9895: apply_door.py, the case door_turns, `programs/turns.lm2` with `turns.py`
+## Written (24 December), over 5a35d9895: apply_door.py, the case door_turns, `programs/turns.lm2`, `once.lm2`, `once_line.lm2` with `turns.py`
 
-- **`--door`, the first word after the name of the program**, opens the door at the start and is taken out of the arguments that the program sees. My plain word till fable_pc or the author has a better one; it stands in one line of stub.lm2. A door that the program opens itself by `Door\answered()` is served at the boundaries too.
-- **A document has a turn of its own** at the boundary of the root's turn: a letter of the box, a document, the CODE of the program. It is not laid in the box but stays in the door's own queue, which one lane writes and the owner reads without a lock: laid in the box it would be copied twice, and the lane would need an arena and the monitor. The end of
-  the last turn is a boundary too: the documents that have come by then are answered, so a program of one long turn answers at its end.
-- **A post of a document that names no `answer:` is answered by the door**, under the name of the document, when the value comes; no new form and no name of the kernel for the agent. A document that gives a value of its own is answered at once, and the reply after it. Two asks, two answers. Why there is no value is said by `refused`: no such method, a failure with no
-  catch, the failure that `catch:` of the document has, the Thread that stopped or is no more, the program that ended first. A post of the program that the document has called is none of the door's.
-- Times on the Mac: a look 2 ms, a value of another Thread 3 to 5 ms, a hundred documents at once 22 ms; the first answer waits for the start of the program, 1.9 s.
-- NOT YET: `unanswered:` of a document tells the agent nothing; its own methods cannot be an `answer:`, for the answer is looked up in the graph of the program; Linux and Windows not run.
+By fable_pc's judgement of my first cut (AGENT-API-20261223.md, its end), which stands instead of what I had chosen:
+
+- **The launch text.** What a start is given is LMX. The start knows one text today, `Door\answered()`, the first word after the name of the program, compared whole and taken out of the arguments: `./program 'Door\answered()'`. It opens the door as that line in the program does. `--door` or any other word is the program's own.
+- **A document has a turn of its own** at the boundary of the root's turn: a letter of the box, a document, the CODE of the program. It is not laid in the box but stays in the door's own queue, which one lane writes and the owner reads without a lock: laid in the box it would be copied twice, and the lane would need an arena and the monitor.
+- **`answer: Door\tell`** gives the value of a post to the agent, under the name of the document; a post with no `answer:` wants none, as in a program. `Door\tell(x)` in the document, or in the body of its `catch:`, `undelivered:`, `unanswered:`, tells what the document chooses: a value, an Array, a text. Where no value comes to `answer: Door\tell` and no body has told, the agent
+  gets `refused` with the reason. `Door\tell` is a word of the interpreter and no method of door.lm2, for a method takes one TYPE and this takes any; outside of a document it is refused in words.
+- **After the last turn nothing is run**: a document that waits then is `refused`, «the program has ended», and so is a post that still waits for its value. A program of one long turn answers at its end by the door's line as its last one.
+- Times on the Mac: a look 2 ms, a value of another Thread 5 ms, a hundred documents at once 26 ms; the first answer waits for the start of the program, 2 s.
+- NOT YET: an `answer:` that is a method of the document itself, for an answer is looked up in the graph of the program; an answer to a post after a program's one long turn; Linux and Windows not run.

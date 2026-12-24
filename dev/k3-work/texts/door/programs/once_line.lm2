@@ -1,0 +1,12 @@
+# A program of one long turn, started with the launch text: with the line of the door as its last one it answers what has come: the owner's own word
+Give:
+    n :int 3
+    return: int
+    of:
+        i :int 0
+        while: i < 300000000
+            i := i + 1
+        Give\n := 8
+        Door\answered()
+        return: Give\n
+Give\of()

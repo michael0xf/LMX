@@ -1,5 +1,5 @@
 # DOCUMENTS OF AN AGENT AT THE BOUNDARY OF THE ROOT'S TURN (dev/k3-work/texts/door/SECOND-SLICE.md; html/LMX_semantics 15.5.1, 15.15.4), with no lane and no real input: the case lays them in the queue. The program has no line for the door. Each has a turn
-# of its own; a post of a document that names no answer waits for the door, and its wait is closed by the reply; a post of the program that a document has called is none of the door's
+# of its own; a post whose answer is `Door\tell` waits for the door, and its wait is closed by the reply; a post with no answer, of the document or of the program that it calls, wants none
 DoorTurns:
     import: @layout
     Box:
@@ -50,7 +50,7 @@ DoorTurns:
         arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
         DoorTurns\Box\turns := DoorTurns\Box\turns + 1
         if: DoorTurns\Box\turns = 1
-            if: DoorTurns\prepared\queue(arena "one:\n    run:\n        DoorTurns\\Box\\first := DoorTurns\\Box\\turns\nend: one\ntwo:\n    run:\n        DoorTurns\\Box\\second := DoorTurns\\Box\\turns\nend: two\nasks:\n    run:\n        asked :@ Thread\\ref_lmx\\current()\n        post:\n            ask:\n                asked\\DoorTurns\\ask\\of(7)\nend: asks\ncalls:\n    run:\n        DoorTurns\\program\\posts()\nend: calls\n") != 0
+            if: DoorTurns\prepared\queue(arena "one:\n    run:\n        DoorTurns\\Box\\first := DoorTurns\\Box\\turns\nend: one\ntwo:\n    run:\n        DoorTurns\\Box\\second := DoorTurns\\Box\\turns\nend: two\nasks:\n    run:\n        asked :@ Thread\\ref_lmx\\current()\n        post:\n            ask:\n                asked\\DoorTurns\\ask\\of(7)\n            answer:\n                Door\\tell\nend: asks\ncalls:\n    run:\n        DoorTurns\\program\\posts()\nend: calls\n") != 0
                 return: 1
         if: DoorTurns\Box\turns < 40
             sys.endturn()

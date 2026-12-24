@@ -131,6 +131,58 @@ immutable:
                     Memory\flag_value\store(fields\running 0)
                 return: 2
         ---
+        arena_path_to_int:
+            arena :@KernelArena
+            path :@KernelLmx
+            return: int
+            # whether the path is `Door\tell`, called or named
+            tells:
+                if: length(path) != 2U
+                    return: 0
+                steps :@@ (cast: (@@) path\storage)
+                if: Printer\arena_place\field(arena steps) != Printer\field\atom
+                    return: 0
+                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena steps) "Door") = 0
+                    return: 0
+                return: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena steps + 1U) "tell")
+        ---
+        state_path_to_int:
+            state :@InterpreterState
+            path :@KernelLmx
+            return: int
+            # the statement `Door\tell(x)`: a value of any TYPE that has a text, a text as written, an Array
+            told:
+                arena :@KernelArena state\arena
+                call :@@ ((cast: (@@) path\storage) + 1U)
+                if: Printer\arena_place\field(arena call) != Printer\field\frame
+                    return: Interpreter\state_rule_to_int\refuse(state "Door\\tell takes one value")
+                actuals :@KernelLmx (cast: (@KernelLmx) call@)
+                if: length(actuals) != 1U
+                    return: Interpreter\state_rule_to_int\refuse(state "Door\\tell takes one value")
+                valued :@@ (cast: (@@) actuals\storage)
+                written :@KernelLmx (cast: (@KernelLmx) valued@)
+                record :@byte 0
+                if: Builder\list_place_to_int\cell(state\list valued) = Builder\cells\value
+                    if: Records\value\type_of((cast: (@byte) written)) != Types\arena_to_ref_lmx\name(arena) && Interpreter\state_type_to_ref_lmx\element(state Records\value\type_of((cast: (@byte) written))) != 0
+                        record := (cast: (@byte) written)
+                if: record = 0
+                    record := Interpreter\state_slot_to_ref_byte\arrayed(state valued)
+                answer :@StaticValue state\answer
+                if: record = 0
+                    flow :int Interpreter\state_slot_to_int\computed(state valued)
+                    if: flow != Interpreter\flows\next
+                        return: flow
+                    # a number as written has no TYPE till a place gives it one
+                    if: answer\type = 0
+                        if: answer\floating != 0
+                            answer\type := Literal\arena_spelled\system(arena "double")
+                        else:
+                            answer\type := Literal\arena_spelled\system(arena "longlong")
+                if: Door\state_value_record\tell(state answer record) != 0
+                    return: Interpreter\state_rule_to_int\refuse(state "Door\\tell: no document of an agent is served here")
+                answer\type := 0
+                return: Interpreter\flows\next
+        ---
         lmx:
             part :@KernelLmx
             return: int
@@ -149,19 +201,12 @@ immutable:
                 waits :int 0
                 if: InterpreterPost\lmx\written(parts\answers) != 0 || InterpreterPost\lmx\written(parts\losses) != 0 || InterpreterPost\lmx\written(parts\catches) != 0 || InterpreterPost\lmx\written(parts\lates) != 0
                     waits := 1
-                # a post of an agent's document that names no answer: the value goes out by the door, under the name of the document
-                document :@char 0
-                if: InterpreterPost\lmx\written(parts\answers) = 0
-                    document := Door\graph_to_ref_char\asking(parts\asks)
-                    if: document != 0
-                        waits := 1
                 wait :@ExchangeWait 0
                 if: waits != 0
                     wait := Exchange\post_wait\begun()
                     if: wait = 0
-                        Memory\address\free(document)
                         return: Interpreter\flows\memory
-                    wait\document := document
+                    wait\document := Door\ref_char\serving()
                 flow :int Interpreter\flows\next
                 if: waits != 0
                     flow := InterpreterPost\state_part_wait_to_int\rows(state parts\answers wait 0)
@@ -283,6 +328,14 @@ immutable:
                 path :@KernelLmx (cast: (@KernelLmx) slot@)
                 steps :@@ (cast: (@@) path\storage)
                 count :size_t length(path)
+                # the agent whose document this is: the value goes out by the door
+                if: answer != 0 && InterpreterPost\arena_path_to_int\tells(arena path) != 0
+                    if: wait\document = 0
+                        return: Interpreter\state_rule_to_int\refuse(state "Door\\tell: no document of an agent is served here")
+                    wait\door := 1
+                    input :@DoorInput (cast: (@DoorInput) arena\door)
+                    input\later := 1
+                    return: Interpreter\flows\next
                 from :size_t 1U
                 if: answer != 0
                     # an answer is found from the root of the Thread's graph when it is called: the first name is asked as that of a call is, and one that names the root itself is no step from it

@@ -1,8 +1,0 @@
-include: "<stddef.h>"
-
-# an include: inside a module is that module's: written where the module is in the product
-Words:
-    include: "<ctype.h>"
-    return: int
-    run:
-        return: (cast: (int) (c.isdigit(48) = 0))

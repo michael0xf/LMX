@@ -62,3 +62,16 @@ recipe's fact; a program without the library at hand is refused 15 or 11 with th
 Facts: dev/k3-work/mac-finder/LIBRARY-INCLUDE.md.
 
 include rule (1) shared (da578049a, include/). Next (2): rows of decimal from lmx-dev/libraries/numbers, the module writing its include inside `Decimal:`.
+
+## The signs of decimal (opus, 23 December; on main from 0d859c8d2: table, refusal 11, include rule)
+
+`a + b`, `- * /`, comparisons, unary minus of two decimals, with an int by the table's row and the conversion's; assignment of an int
+to a decimal; each through the operator's row that names a method of the library BY PATH (the kernel brings rows, not decNumber).
+fable_pc's form: a `case` branch per TYPE under a Structure per sign, method named by its act, result = the branch's `return:`; the
+sign table's row gains the Structure's address. A row whose path finds no method: refused «the library of this method is not among the
+components of the build» with the path. The places that write recipes (prepare_case.sh, the service, sys.compile) add the libraries as
+components from ONE list; then references holding a product's C or lmx.lmx byte for byte are made anew in the same commit (name them
+to opus). The short way: form asked of fable_pc (mine to write, in tool.lm2); until it stands the cases go the long way by a mark in the
+row (opus adds it when told). One hash a step, cases as rows, calls on main before and after.
+Library: dev/k3-work/mac-numbers/lmx-dev/libraries/numbers (decimal.lm2: include inside `Decimal:`; goes to lmx-dev/libraries when opus
+takes it).

@@ -6790,7 +6790,9 @@ immutable:
                                         # an alias that stands among the items of the registry of C (`layout:`) is the C function TYPE and is printed by its own name; an alias of a module is prefixed by the module's
                                         if: LowerOut\text_word_to_int\add(text "fnptr: ") != 0
                                             return: 2
-                                        if: module_name != 0 && Printer\arena_name_word\equals(arena module_name "layout") = 0 && (Walk\state_module_text_to_int\printed(state module text) != 0 || LowerOut\text_char_to_int\put(text '_') != 0)
+                                        # the typedef takes the module's plain name, as its users spell the TYPE: a program's own module with a signature named like one of a kernel module's would meet
+                                        # it in C, the last place where two roots share one C name (Opus, 23 December)
+                                        if: module_name != 0 && Printer\arena_name_word\equals(arena module_name "layout") = 0 && (LowerOut\text_lmx_to_int\add(text module_name) != 0 || LowerOut\text_char_to_int\put(text '_') != 0)
                                             return: 2
                                         if: LowerOut\text_lmx_to_int\add(text Names\arena_slot\lookup(arena inner)) != 0 || LowerOut\text_word_to_int\add(text " (") != 0
                                             return: 2
@@ -9700,6 +9702,20 @@ immutable:
                 if: slot_here = 0 || Printer\arena_place\field(arena slot_here) != Printer\field\frame
                     return: 0
                 module :@KernelLmx (cast: (@KernelLmx) slot_here@)
+                # a package is the kernel's: a root Structure of the program's own is reached bare, never by a dot
+                if: state\arena\system_end != 0U
+                    outer :@KernelLmx module
+                    while: outer\parent != 0 && outer\parent != top
+                        outer := outer\parent
+                    roots :@@ (cast: (@@) top\storage)
+                    of_kernel :int 0
+                    at :size_t 0U
+                    while: of_kernel = 0 && at < state\arena\system_end && at < length(top)
+                        if: (cast: (@byte) roots[at]) = (cast: (@byte) outer)
+                            of_kernel := 1
+                        at := at + 1U
+                    if: of_kernel = 0
+                        return: 0
                 members :@@ (cast: (@@) module\storage)
                 member :size_t 0U
                 while: member < length(module)

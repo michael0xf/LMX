@@ -1,0 +1,15 @@
+# a program's own `Thread` bare, the kernel's by the dot, in one method
+Thread:
+    ref_lmx:
+        return: int
+        current:
+            return: 7
+DotOwnThread:
+    import: @layout
+    return: int
+    run:
+        if: Thread\ref_lmx\current() != 7
+            return: 1
+        if: Thread.ref_lmx\current() = 0
+            return: 2
+        return: 0

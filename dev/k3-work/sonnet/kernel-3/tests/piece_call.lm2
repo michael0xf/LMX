@@ -196,6 +196,27 @@ PieceCall:
                     if: n >= 5
                         break
                 return: n
+        looped:
+            return: int
+            run:
+                n :int 0
+                turns :int 0
+                while: PieceCall\counted\run((n += 1, if: n = 7 (return: 100 + turns))) = 2
+                    turns += 1
+                    continue
+                return: 0
+        both:
+            return: int
+            run:
+                n :int 0
+                seen :int 0
+                if: n != 0 && PieceCall\counted\run(return: 1) = 2
+                    seen += 1
+                if: n = 0 || PieceCall\counted\run(return: 2) = 2
+                    seen += 10
+                if: n = 0 && PieceCall\counted\run((n += 1, if: n = 9 (return: 3))) = 2
+                    seen += 100
+                return: 10 * seen + n
         leaving:
             return: int
             run:
@@ -388,6 +409,10 @@ PieceCall:
             return: 30
         if: PieceCall\nested\leaving\run() != 42
             return: 31
+        if: PieceCall\nested\looped\run() != 103
+            return: 38
+        if: PieceCall\nested\both\run() != 1102
+            return: 39
         if: PieceCall\nested\lone\run() != 7
             return: 32
         if: PieceCall\nested\passes\run() != 6

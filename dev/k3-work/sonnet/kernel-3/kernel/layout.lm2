@@ -779,10 +779,18 @@ immutable:
             slots :@@
             labels :@@
             count :size_t, room :size_t
+            # what the list was read from: the print of the cells, and that of their names, with the count of the names bound in the arena when it was taken; and the age of the run at which
+            # both were last found to stand
+            binds :size_t
+            print :ulonglong
+            named :ulonglong
+            age :size_t
         InterpreterState:
             arena :@KernelArena
             # why a library of numbers refused, 0 where none did (kernel/interpreter_numbers.lm2)
             library_rule :@char
+            # how many calls of machine code have come back: each may have changed the graph (Interpreter state_heads_to_int aged)
+            age :size_t
             # the top of the graph of the Thread that began this run: a program may make another Thread current, and its text stays its own (Interpreter owned)
             own_top :@KernelLmx
             heads :@InterpreterHead

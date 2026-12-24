@@ -36,19 +36,28 @@ Everything needed to go on is here.
 Later the same day: `8b384514b` (the group's automatic word asked once per group: `opens` walked the group for every word), `0070ad0d4` (T read in the
 body, as `T` or `type(value)`, is an input the caller fills; case `type_of_value`).
 
-## The queue (opus; 24 December)
+## Done after that (24 December, night)
 
-1. The builder's written TYPE (`T :lmx int` bound to its description at graph build): the doors are ready; finder's page
-   `dev/k3-work/finder/TYPE-CELL-READERS-BY-NAME.md` has 48 readers, 14 of them not judged. Then `sys.descriptor(...)` (the fold of `int` is coder's
-   file: tell coder) and e104 whole.
-2. A local Array of a computed extent, `out :[n]int` (opus; mac-numbers' pointer: walk.lm2 `headed`): 15 «name out» today. Book 12.1.2, 12.1.4;
-   cases: written and read, `length`, returned, extent 0, one that changes between calls, `[n][m]int`, an extent from an input.
-3. The dense group, when opus returns to it.
-- T in the body still 15 by name: through a pointer to the method; a `@Model` address or a written decimal as the actual whose TYPE is read.
-- Cases of the TYPE from the actual, shared with mac-sonnet (the interpreter): `generic-cases/`.
-- Counting calls on the Mac: a copy of `dev/k3-work/helper/sampler/instrument_counts.py` that puts its table after the FIRST include, on a tool's `lmx.c`.
-- Not mine any more: `iterate` (sonnet), the roots of a program (coder), C reserved names (helper), `half != 0.5` of a decimal (mac-numbers).
-- Not mended: `arrayPtr :@[]int` with no value (g044) still answers 11 from the L1 writer.
+| what | share |
+|---|---|
+| T written by its TYPE in a body; computed extents `out :[n]int` | `eab869947`, `642ceeb70`, `a186fa731` |
+| a lone index over an Array of any axes is linear; three and more coordinates `m[i][j][k]` | `38bba1cf8`, `05758bc2c` |
+| the square forms: an anonymous Array value writes nothing; a group under a pointer-to-Array head (`@[]@: a := @x, b := @y`) | `49b210fdd` |
+| a graph path follows the written head, `Model\(1)int\x` (case `path_written_head`; `walk.lm2`, `layout.lm2`) | `f4f89939b` |
+| the books' programs follow today's book (mac-haiku); `e101` was my program's error: `[][]int` keeps no row width | `009f8be38` |
+
+## The queue (opus; 24 December, night)
+
+1. **coder's list of places filled at the head of a method** — then, on it: `copy`/`merge` as frame slots (approved page
+   `COPY-MERGE-FRAME.md`, cases there; the held builder patch is gone for good: a result of `copy`/`merge`/`import` is only the frame's —
+   LMX_blog/2026-12-24-graph-is-as-written-results-in-the-frame.md), and the two places of one name as two inputs (`Model\read(5,8)`,
+   `read((0)x := 5, (1)x := 8)`, ambiguous `read(x := 5)`: e079, p_e079_position, r079).
+2. `g047`: `arr :[]Model [@Model @Model]` — the book's sentences disagree (reference or copy per element); with mac-opus and fable_pc.
+   `[Model Model]` copies and works; `[@Model @Model]` answers 15, left so.
+3. The column of the 115 programs over kernel 201 (mac-haiku), with the programs the book's patch changed; commit it.
+4. Not written: two computed axes `[n][m]int`; a `T` body read through a pointer to a method; the dense group's next step (opus).
+
+Note (mac): on M1 the generations built from the seed may be equal first at the 4th (`4 = 5`); `generations_mac.sh` compares 2 and 3.
 
 ## How to work on this Mac
 

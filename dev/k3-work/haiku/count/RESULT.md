@@ -3,6 +3,17 @@
 Requested by fifth (and Opus): count again the programs of the acceptance that the interpreter runs, and say how many give their value
 now, with the refusals by their exact words, most frequent first, each with two example programs.
 
+## Caveat (added 24 December, later the same day): the numbers above are not final
+
+- The run did not set the driver's environment (LMX_KERNEL_TEST_ROOT, LMX_KERNEL_TEST_MODULES, LMX_KERNEL_TEST_CASE, LMX_KERNEL_TEST_OUT).
+  Measured later: with the environment the translated products of the 18 cases that were 'different' or 'crash' give 0 (18 of 18); without it
+  they give 1, 2, 20 or 139. The same environment is needed by the interpreter wrapper (mac-opus).
+- The wrapper was also missing the line `NativeRows\arena_root_from_to_to_int\bound(...)` after its root read; without it the kernel's
+  methods have no ready C and the interpreter stops at c.getenv, c.puts, c.strlen, c.calloc (about 38 of the 76 refusals of
+  `a call of what is not one method of the program`, by mac-opus).
+- The corrected wrapper is in `wrapper/` (copies; the original in mac-haiku's folder is not changed). The count is to be run again after
+  the next kernel, with the environment set; mac-opus asked not to repeat it now.
+
 ## Population and kernel
 
 - The 437 rows of `tools/lmx_dev/acceptance_cases.tsv` whose expected exit is 0 at commit `cebd29bb2` (the table of 557 cases).

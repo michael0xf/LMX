@@ -1,0 +1,210 @@
+=== builder.lm2:524 (lines 519-530; site marked >>)
+     519                  made :@KernelLmx 0
+     520                  baseless :int 0
+     521                  # A head that ends in a counted depth has no base of its own: [](2)@(3)
+     522                  # is [][]@@@ by value, and the walk starts from the bare pointer. In
+     523                  # the common square form the base is the word, the last part of the head.
+>>   524                  if: Printer\arena_place\field(arena @slots[i]) = Printer\field\group
+     525                      baseless := 1
+     526                      i := length(head)
+     527                  else:
+     528                      # a head that ends in a square has no base
+     529                      if: Builder\arena_slot_to_size_t\type_square(arena @slots[i]) = 0U
+     530                          # a Frame in the place of the base is a computed TYPE (LMX_grammar :850): a Frame `@` over a word is a pointer to what the word names (:745,
+
+=== builder.lm2:548 (lines 543-554; site marked >>)
+     543                  while: i > 0U && (made != 0 || baseless != 0)
+     544                      # a counted group by value: a depth @(k) is k pointers over what
+     545                      # stands right of it, a rank [](k) is one unwritten axis per count
+     546                      # (the norm: [](3)int equals [][][]int). N is positive; a count that
+     547                      # is none, not an integer, negative or zero gives no TYPE, as today.
+>>   548                      if: Printer\arena_place\field(arena @slots[i - 1U]) = Printer\field\group
+     549                          if: i < 2U
+     550                              return: 0
+     551                          # the prefix of the count: a depth after the atom @, a rank after an empty square
+     552                          depth :int 0
+     553                          if: Printer\arena_place\field(arena @slots[i - 2U]) = Printer\field\atom && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @slots[i - 2U]) "@") != 0
+     554                              depth := 1
+
+=== builder.lm2:1013 (lines 1008-1019; site marked >>)
+    1008                      kind :int Printer\arena_place\field(arena cells + at)
+    1009                      name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+    1010                      opens :int 0
+    1011                      if: kind = Printer\field\comment || kind = Printer\field\skip || kind = Printer\field\literal
+    1012                          continue
+>>  1013                      if: kind = Printer\field\group
+    1014                          opens := 1
+    1015                      else:
+    1016                          if: kind = Printer\field\frame
+    1017                              # sizeof and alignof are the C compiler's of the target (an extent obtained when the declaration runs): they are no record of the Reader's, so the square is no extent of records
+    1018                              # alone; sys.priority takes a sign, a list of its own (with operators, the refusal of an extent, it is a name: a runtime extent)
+    1019                              if: name != 0 && length(name) = 12U && Memory\left_right_count\compare((cast: (@char) name\storage) "sys.priority" 12U) = 0
+
+=== interpreter.lm2:273 (lines 268-279; site marked >>)
+     268                  if: Interpreter\state_slot_to_int\composed(state step) != 0
+     269                      chosen :@@ Interpreter\state_base_step_to_ref_ref\occurrence(state base step)
+     270                      if: chosen = 0 || Records\value\type_of((cast: (@byte) chosen@)) != Types\arena_to_ref_lmx\structure(arena)
+     271                          return: 0
+     272                      return: (cast: (@KernelLmx) chosen@)
+>>   273                  if: Printer\arena_place\field(arena step) != Printer\field\group
+     274                      return: Interpreter\state_base_name_to_ref_lmx\stepped(state base Names\arena_slot\lookup(arena step))
+     275                  chooser :@@ Interpreter\state_slot_word_to_ref_ref\operand(state step "")
+     276                  if: chooser = 0
+     277                      return: 0
+     278                  query :@@ Interpreter\state_slot_word_to_ref_ref\operand(state chooser "choose")
+     279                  if: query = 0
+
+=== interpreter_post.lm2:88 (lines 83-94; site marked >>)
+      83                  found :int 0
+      84                  at :size_t 0U
+      85                  while: found = 0 && at < length(graph)
+      86                      field :int Printer\arena_place\field(arena cells + at)
+      87                      name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+>>    88                      if: field = Printer\field\group && name = 0
+      89                          found := 1
+      90                      if: field = Printer\field\frame && name != 0
+      91                          if: Walk\arena_name_to_int\heads_statement(arena name) != 0
+      92                              found := (cast: (int) (Walk\lmx_text_to_int\among(name "return throws catch") = 0))
+      93                          else:
+      94                              if: Walk\lmx_text_to_int\among(name "import include end os layout test") = 0 && Modifiers\arena_name_to_int\modifier(arena name) = 0
+
+=== unit_declarations.lm2:440 (lines 435-446; site marked >>)
+     435                  if: cell = 0 || cell@ = 0
+     436                      return: 0
+     437                  kind :int Printer\arena_place\field(arena cell)
+     438                  if: kind = Printer\field\literal || kind = Printer\field\string_mark
+     439                      return: 1
+>>   440                  if: kind != Printer\field\group || Names\arena_slot\lookup(arena cell) != 0
+     441                      return: 0
+     442                  held :@KernelLmx cell@
+     443                  cells :@@ (cast: (@@) held\storage)
+     444                  at :size_t 0U
+     445                  while: at < length(held)
+     446                      if: UnitDeclarations\arena_slot_to_int\is_data(arena cells + at) = 0
+
+=== unit_declarations.lm2:470 (lines 465-476; site marked >>)
+     465                  return: 1
+     466              is_method:
+     467                  if: cell = 0 || cell@ = 0
+     468                      return: 0
+     469                  kind :int Printer\arena_place\field(arena cell)
+>>   470                  if: kind != Printer\field\frame && kind != Printer\field\group
+     471                      return: 0
+     472                  held :@KernelLmx cell@
+     473                  cells :@@ (cast: (@@) held\storage)
+     474                  at :size_t 0U
+     475                  while: at < length(held)
+     476                      name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+
+=== walk.lm2:313 (lines 308-319; site marked >>)
+     308                          position :size_t Records\arena_list_child_to_size_t\position(arena holder top)
+     309                          holds := Walk\state_slot_limit_into_to_int\headed(state slots + position limit into)
+     310                      before := state\scanned_cells
+     311                      Walk\state_container_limit_into_to_int\scan(state cur limit into)
+     312                      # the init of `for: (i :int 0) …` declares in the scope of the `for`: its group is looked in too
+>>   313                      if: into\hits = 0 && limit != 0U && above != 0 && length(cur) != 0U && Printer\arena_place\field(arena (cast: (@@) cur\storage)) = Printer\field\group
+     314                          above_cells :@@ (cast: (@@) above\storage)
+     315                          o :size_t 0U
+     316                          while: o < length(above)
+     317                              if: Records\value\type_of((cast: (@byte) above_cells[o])) = Types\arena_to_ref_lmx\structure(arena) && (cast: (@KernelLmx) above_cells[o]) = cur && Names\arena_slot\lookup(arena above_cells + o) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena above_cells + o) "for") != 0
+     318                                  Walk\state_container_limit_into_to_int\scan(state (cast: (@KernelLmx) (cast: (@@) cur\storage)@) (cast: (size_t) -1) into)
+     319                                  break
+
+=== walk.lm2:2692 (lines 2687-2698; site marked >>)
+    2687                  arena :@KernelArena state\arena
+    2688                  cells :@@ (cast: (@@) holder\storage)
+    2689                  at :size_t 0U
+    2690                  while: at < length(holder)
+    2691                      field :int Printer\arena_place\field(arena cells + at)
+>>  2692                      if: field = Printer\field\frame || field = Printer\field\group
+    2693                          if: field = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "required") != 0
+    2694                              return: 1
+    2695                          if: Walk\state_default_to_int\asking(state (cast: (@KernelLmx) (cells + at)@)) != 0
+    2696                              return: 1
+    2697                      at := at + 1U
+    2698                  return: 0
+
+=== walk.lm2:7616 (lines 7611-7622; site marked >>)
+    7611                                              break
+    7612                                          given := (cast: (@@) step\storage)
+    7613                                      shape_name :@KernelLmx Names\arena_slot\lookup(arena given)
+    7614                                      shape :@KernelLmx 0
+    7615                                      # a signature written where its alias stands
+>>  7616                                      if: Printer\arena_place\field(arena given) = Printer\field\group
+    7617                                          shape := (cast: (@KernelLmx) given@)
+    7618                                          shape_name := 0
+    7619                                      look :size_t 0U
+    7620                                      while: shape_name != 0 && look < length(module) && shape = 0
+    7621                                          if: Printer\arena_place\field(arena cells + look) = Printer\field\frame && Names\arena_slot\lookup(arena cells + look) = shape_name
+    7622                                              shape := (cast: (@KernelLmx) (cells + look)@)
+
+=== walk.lm2:11791 (lines 11786-11797; site marked >>)
+   11786                          # the cheap tests first: only a Structure of two cells whose first bears the name can be the pair asked for, and only such a one is classified
+   11787                          if: Records\value\type_of((cast: (@byte) (cells + at)@)) = Types\arena_to_ref_lmx\structure(arena)
+   11788                              pair :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+   11789                              if: length(pair) = 2U
+   11790                                  inner :@@ (cast: (@@) pair\storage)
+>> 11791                                  if: Names\arena_slot\lookup(arena inner) = name && Names\arena_slot\lookup(arena cells + at) = colons && Printer\arena_place\field(arena cells + at) = Printer\field\frame && Printer\arena_place\field(arena inner + 1U) = Printer\field\group
+   11792                                      written :@KernelLmx (cast: (@KernelLmx) (inner + 1U)@)
+   11793                                      if: Walk\state_group_to_int\declares_result(state written) = 0
+   11794                                          return: 0
+   11795                                      state\alias_owner := holder
+   11796                                      return: written
+   11797                          at := at + 1U
+
+=== walk.lm2:11924 (lines 11919-11930; site marked >>)
+   11919                                      if: length(step) != 1U
+   11920                                          return: 0
+   11921                                      pointers := pointers + 1U
+   11922                                      given := (cast: (@@) step\storage)
+   11923                                      Graph\cell_asked\fill(arena given @asked)
+>> 11924                                  if: Printer\arena_place\field(arena given) = Printer\field\group
+   11925                                      return: 0
+   11926                                  word :@KernelLmx asked\name
+   11927                                  if: asked\kind = Printer\field\frame && word != 0 && length(word) = 1U && ((cast: (@char) word\storage))[0] = '\\'
+   11928                                      # `@(Calls\body_data)`: the steps of the path, atoms, joined by \ into one word
+   11929                                      path_holder :@KernelLmx (cast: (@KernelLmx) given@)
+   11930                                      path_cells :@@ (cast: (@@) path_holder\storage)
+
+=== walk.lm2:12228 (lines 12223-12234; site marked >>)
+   12223                      return: -1
+   12224                  operand :@@ (cast: (@@) holder\storage)
+   12225                  kind :int Printer\arena_place\field(arena operand)
+   12226                  if: kind = Printer\field\atom
+   12227                      return: -1
+>> 12228                  if: kind = Printer\field\group
+   12229                      inside_holder :@KernelLmx (cast: (@KernelLmx) operand@)
+   12230                      if: length(inside_holder) = 1U && Printer\arena_place\field(arena (cast: (@@) inside_holder\storage)) = Printer\field\atom
+   12231                          return: -1
+   12232                  kept :int state\stepped
+   12233                  result :@KernelLmx Walk\state_group_to_ref_lmx\result(state state\group)
+   12234                  state\stepped := kept
+
+=== walk.lm2:16908 (lines 16903-16914; site marked >>)
+   16903                  place :@@ value
+   16904                  while: place != 0
+   16905                      if: place = call
+   16906                          return: 1
+   16907                      field :int Printer\arena_place\field(arena place)
+>> 16908                      if: field != Printer\field\group && field != Printer\field\frame
+   16909                          return: 0
+   16910                      held :@KernelLmx (cast: (@KernelLmx) place@)
+   16911                      cells :@@ (cast: (@@) held\storage)
+   16912                      if: field = Printer\field\group
+   16913                          if: length(held) != 1U
+   16914                              return: 0
+
+=== writer.lm2:926 (lines 921-932; site marked >>)
+     921                      # the cells that cannot stand on the line of the head are one group of some length: the group is written by its own form, on the line or one by a
+     922                      # line in its brackets; otherwise they stand below the head
+     923                      leading :size_t Writer\arena_list_to_size_t\single(arena form\node)
+     924                      cells :@@ (cast: (@@) form\node\storage)
+     925                      below :int 1
+>>   926                      if: leading = length(form\node) || (leading + 1U = length(form\node) && Printer\arena_place\field(arena cells + leading) = Printer\field\group && length((cast: (@KernelLmx) cells[leading])) > 0U)
+     927                          below := 0
+     928                      if: below != 0
+     929                          form\flags := Writer\flag\below
+     930                      else:
+     931                          Printer\state\space(state\page)
+     932                      return
+

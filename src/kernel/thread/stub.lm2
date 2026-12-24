@@ -203,6 +203,9 @@ immutable:
                     # the tables are made again inside the run, so that they lie in the sealed chain with the kernel's rows
                     (roots\names_index)@ := 0
                     (roots\spellings_index)@ := 0
+                    # the address table made at once at the size the whole text asks for (helper's kernel/names.lm2 arena_names_reserve): else it is widened again and again, and
+                    # each widening puts every row again
+                    Names\arena_names_reserve\address_table(arena count / 8U)
                     kernel :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text split @refusal)
                     # the native rows of the kernel's methods, by the kernel's own list; the program's are bound at `begin`
                     if: kernel != 0

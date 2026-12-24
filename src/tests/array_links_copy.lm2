@@ -1,0 +1,21 @@
+include: "<stddef.h>"
+
+# array_links_copy.lm2 (examples, 24 December 2026): two declarations of an Array whose C did not build. A Structure named in a written list of links is its
+# node in the graph, as `@Model` writes it; an Array of Structures made from another takes its length. run returns 0, or the number of the check that failed.
+Model:
+    n :int 3
+
+ArrayLinksCopy:
+    import: @layout
+    return: int
+    run:
+        links :[2]lmx [Model Model]
+        same :[2]lmx [@Model @Model]
+        if: links[0] != same[0] || links[1] != same[0]
+            return: 1
+        ys :[]Model [Model Model]
+        ys[1]\n := 9
+        xs :[]Model ys
+        if: length(xs) != 2 || xs[1]\n != 9
+            return: 2
+        return: 0

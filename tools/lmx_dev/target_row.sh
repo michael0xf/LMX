@@ -33,3 +33,19 @@ lmx_target() {
         case " $CFLAGS " in *" -I$lmx_folder "*) ;; *) CFLAGS="$CFLAGS -I$lmx_folder" ;; esac
     done
 }
+
+# lmx_catalogue <root of the checkout> <tool> <product folder>: where the product's rows lie beside it (<product folder>/lmx.rows, its recipe asks `catalogue:`), the program of the
+# application's catalogue (lmx-dev/libraries/catalogue) writes build.sqlite into the folder that holds src/ and the product folder. The program is built once for a tool and lies
+# beside it, in a folder named by the module's checksum, so a changed module is built anew. 0 where there are no rows or the base is written.
+lmx_catalogue() {
+    [ -f "$3/lmx.rows" ] || return 0
+    lmx_module=$1/lmx-dev/libraries/catalogue
+    lmx_program=$(dirname "$2")/catalogue-$(cksum < "$lmx_module/catalogue_store.lm2" | cut -d' ' -f1)
+    if [ ! -x "$lmx_program/product/lmx" ]; then
+        # it runs on the machine that builds: where the target is another one (TARGET=win from Linux or macOS), HOSTCC is that machine's compiler, tcc where it is not named
+        lmx_host_cc=${CC:-tcc}
+        case ${TARGET:-}:$(command uname -s) in win:Linux|win:Darwin) lmx_host_cc=${HOSTCC:-tcc} ;; esac
+        ( cd "$1" && unset TARGET && CC=$lmx_host_cc && export CC && sh lmx-dev/libraries/catalogue/build.sh "$2" "$lmx_program" ) || return 1
+    fi
+    ( cd "$(dirname "$3")" && "$lmx_program/product/lmx" )
+}

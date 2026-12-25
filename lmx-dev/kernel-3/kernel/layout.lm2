@@ -873,6 +873,8 @@ immutable:
         # one activation: its group, its places (an ordinary Structure, each slot a {type value} record named in the table) and how many are filled, for each the cell that
         # declared it, the TYPE of the result, and the frame of the lexical owner that the call carried
         InterpreterFrame:
+            # which inputs an explicit actual of this call supplied, by the number of the place (LMX_semantics 17.3.10)
+            supplied :ulonglong
             group :@KernelLmx
             places :@KernelLmx
             used :size_t
@@ -1191,6 +1193,8 @@ immutable:
             # THE CALLS OF C that the methods of the unit write, one line for each distinct key: `!name result actual…[ sign number]`; a program gets a wrapper and a row for each
             # (kernel/native_thunks.lm2), by which the interpreter makes the same call
             c_keys :@LowerText
+            # the rows K of the catalogue (kernel/catalogue.lm2), as they are met: the calls that no method makes, from the code of the root and from the stubs of the entries; 0 where none
+            outside :@LowerText
             # the places whose declared values are being written, the innermost first (Walk state_slot_text_to_int initial)
             valuing :@InitialPlace
             # the call whose checks are being listed (kernel/walk.lm2, state_holder_cell_to_int\listed): the names of the inputs, the cell of each actual, 0 where the call

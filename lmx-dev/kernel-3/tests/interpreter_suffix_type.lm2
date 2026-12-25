@@ -1,0 +1,71 @@
+include: "<stddef.h>"
+
+# A NUMBER WRITTEN WITH A SUFFIX THAT STANDS ALONE, `sizeof(9LL)`, HAS THE TYPE OF ITS SUFFIX (25 December 2026; C99 6.4.4.1): 4 was answered, for a finished number was taken as one written with no suffix. The
+# number of the case that failed, 0 where all are right
+InterpreterSuffixType:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        # return: (cast: (int) sizeof(9LL))
+        if: InterpreterSuffixType\text_expected\gives("main:\n    return: int\n    run:\n        return: (cast: (int) sizeof(9LL))\n" 8ULL) = 0
+            return: 1
+        # return: (cast: (int) sizeof((0LL)))
+        if: InterpreterSuffixType\text_expected\gives("main:\n    return: int\n    run:\n        return: (cast: (int) sizeof((0LL)))\n" 8ULL) = 0
+            return: 2
+        # return: (cast: (int) sizeof(9ULL))
+        if: InterpreterSuffixType\text_expected\gives("main:\n    return: int\n    run:\n        return: (cast: (int) sizeof(9ULL))\n" 8ULL) = 0
+            return: 3
+        # return: (cast: (int) sizeof(9U))
+        if: InterpreterSuffixType\text_expected\gives("main:\n    return: int\n    run:\n        return: (cast: (int) sizeof(9U))\n" 4ULL) = 0
+            return: 4
+        # return: (cast: (int) sizeof(9))
+        if: InterpreterSuffixType\text_expected\gives("main:\n    return: int\n    run:\n        return: (cast: (int) sizeof(9))\n" 4ULL) = 0
+            return: 5
+        # return: (cast: (int) sizeof(9L) = (cast: (int) sizeof(long)))
+        if: InterpreterSuffixType\text_expected\gives("main:\n    return: int\n    run:\n        return: (cast: (int) sizeof(9L) = (cast: (int) sizeof(long)))\n" 1ULL) = 0
+            return: 6
+        # r :longlong (1 ? -1 : (0U)); return: (cast: (int) (r = 4294967295LL))
+        if: InterpreterSuffixType\text_expected\gives("main:\n    return: int\n    run:\n        r :longlong (1 ? -1 : (0U))\n        return: (cast: (int) (r = 4294967295LL))\n" 1ULL) = 0
+            return: 7
+        # return: (cast: (int) (type(9LL) = type(1LL + 1)))
+        if: InterpreterSuffixType\text_expected\gives("main:\n    return: int\n    run:\n        return: (cast: (int) (type(9LL) = type(1LL + 1)))\n" 1ULL) = 0
+            return: 8
+        # return: (cast: (int) (type(9) = type(1LL + 1)))
+        if: InterpreterSuffixType\text_expected\gives("main:\n    return: int\n    run:\n        return: (cast: (int) (type(9) = type(1LL + 1)))\n" 0ULL) = 0
+            return: 9
+        # return: (cast: (int) sizeof((~(3 != 3)) / (8LL | 1)))
+        if: InterpreterSuffixType\text_expected\gives("main:\n    return: int\n    run:\n        return: (cast: (int) sizeof((~(3 != 3)) / (8LL | 1)))\n" 8ULL) = 0
+            return: 10
+        return: 0
+end: InterpreterSuffixType

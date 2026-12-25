@@ -146,6 +146,7 @@ immutable:
                 Memory\address\free(state\call_to)
                 Memory\address\free(state\tests)
                 LowerOut\text_to_int\release(state\c_keys)
+                LowerOut\text_to_int\release(state\outside)
                 Memory\address\free(state\entries)
                 Memory\address\free(state\reach)
                 Memory\address\free(state\held_slots)
@@ -208,6 +209,15 @@ immutable:
                 state\needs := 0
                 state\need_count := 0U
                 state\need_room := 0U
+                return: 0
+            # the row `K<TAB>number<TAB>root` of a call of the method in state reached_number by the code of the root: 0, or 1 where memory is short
+            outside:
+                if: state\outside = 0
+                    state\outside := LowerOut\to_ref_text\new()
+                    if: state\outside = 0
+                        return: 1
+                if: LowerOut\text_word_to_int\add(state\outside "K\t") != 0 || LowerOut\text_number_to_int\write(state\outside state\reached_number) != 0 || LowerOut\text_word_to_int\add(state\outside "\troot\n") != 0
+                    return: 1
                 return: 0
             # the call of the method in state reached_number by the method whose text is written: 0, or 1 where memory is short
             # the method whose text is written reads the graph: 0, or 1 where memory is short
@@ -18521,9 +18531,21 @@ immutable:
                     of_array :int Walk\state_slot_text_to_int\array_size(state operands text)
                     if: of_array >= 0
                         return: of_array
-                # the operator of the language `sys.alignof(T)` is written as L1 spells it, `sys\alignof(T)` (L1 section 17, the table of the operators of the machine)
+                # the operator of the language `sys.alignof(T)` is written as L1 spells it, `sys\alignof(T)` (L1 section 17, the table of the operators of the machine);
+                # `sys.changeParent(S, P)` is written as the call of the kernel's method Records\change_parent (records.lm2), which walks up from P and stops by words where it would make a ring
                 if: Walk\lmx_system_to_int\is(name) != 0
-                    if: LowerOut\text_word_to_int\add(text "sys\\") != 0 || LowerOut\text_bytes_count_to_int\add(text (cast: (@char) name\storage) + 4U length(name) - 4U) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                    change_call :@KernelLmx 0
+                    if: Walk\lmx_text_to_int\among(name "sys.changeParent") != 0
+                        change_call := Walk\state_text_text_to_ref_lmx\library(state "Records" "item_owner_to_int")
+                        if: change_call = 0
+                            return: Walk\state_form_to_int\note(state "sys.changeParent")
+                        kept_callee :@KernelLmx state\callee
+                        state\callee := change_call
+                        named :int Walk\state_slot_text_to_int\named_path(state 0 text)
+                        state\callee := kept_callee
+                        if: named != 0 || LowerOut\text_char_to_int\put(text '(') != 0
+                            return: 2
+                    if: change_call = 0 && (LowerOut\text_word_to_int\add(text "sys\\") != 0 || LowerOut\text_bytes_count_to_int\add(text (cast: (@char) name\storage) + 4U length(name) - 4U) != 0 || LowerOut\text_char_to_int\put(text '(') != 0)
                         return: 2
                 else:
                     # a cast is written as the language spells it, `(cast: (T) expression)` (L1 section 21), and no other call: the TYPE group, a space, the expression
@@ -19136,6 +19158,9 @@ immutable:
                     # locals at its head), R0 declares the pointer itself and an entry reaches it from its lexical, so none of the two records; an address is recorded as a call, which can only give a
                     # formal too many, and the address of a method that needs it is refused at the assembly
                     if: state\writing != 0U && Walk\state_to_int\calls(state) != 0
+                        return: 2
+                    # a call of the code of the root has no caller to be recorded for; the catalogue, where one is written, is told of it by a row of its own
+                    if: state\writing = 0U && state\arena\catalogue != 0 && state\r0 != 0 && state\method = state\code_root && Walk\state_to_int\outside(state) != 0
                         return: 2
                 return: 0
             # the actuals of the call Frame at slot, in brackets, each an expression, a comma and a space between them; a named actual (a pair `y := value`) is a form not written yet

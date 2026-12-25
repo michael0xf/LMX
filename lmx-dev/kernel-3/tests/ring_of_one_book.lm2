@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# (form of the book, one more ring) sys.changeParent(@A @A): a Structure made its own parent; exit 16 and the words after the fix.
+# Before the fix this form does not build.
+RingOfOneBook:
+    import: @layout
+    A:
+        value :int 1
+    return: int
+    run:
+        sys.changeParent(@A @A)
+        return: 0

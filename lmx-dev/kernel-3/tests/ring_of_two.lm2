@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+# (variables) A under B, then B under A through the variables: the second change closes the ring. After the fix: exit 16 and the words.
+RingOfTwo:
+    import: @layout
+    A:
+        value :int 1
+    B:
+        value :int 2
+    return: int
+    run:
+        a :lmx @A
+        b :lmx @B
+        sys.changeParent(a b)
+        sys.changeParent(b a)
+        return: 0

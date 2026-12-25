@@ -280,12 +280,12 @@ immutable:
                     while: at < total
                         cell :@@ L1Graph\slot_at\address(structure at)
                         at := at + 1U
-                        if: L1Graph\disabled\named(arena cell) != 0
+                        name :@KernelLmx 0
+                        if: L1Graph\disabled_asked\asked(arena cell @name) != 0
                             continue
                         value :@KernelLmx cell@
                         if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
                             continue
-                        name :@KernelLmx L1Graph\cell_name\lookup(arena cell)
                         if: name != 0 && length(name) = count && Memory\left_right_count\compare((cast: (@char) name\storage) text count) = 0
                             return: value
                     return: 0

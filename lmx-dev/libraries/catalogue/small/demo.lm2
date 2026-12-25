@@ -1,0 +1,31 @@
+include: "<stddef.h>"
+
+# THE SMALL PROGRAM of the catalogue's check, in the layout of an application: five methods in two modules, three calls between them (the address of a callback is no call: it has an entry), one input that is an Array of a written extent and one method with an entry
+Demo:
+    import: @layout
+    import: @Shapes
+    start:
+        return: int
+        total:
+            v :[4]int [1 2 3 4]
+            inside :int Shapes\flat\area()
+            return: inside + Demo\sums\first(v)
+        run:
+            got :int Demo\start\total()
+            if: got != 7
+                return: 1
+            # the address of a method of a callback's form (`host_data` of the kernel) taken: it has a stub of its own, the entry, through which a pointer calls it
+            through :@ @(Demo\host\answer)
+            if: through = 0
+                return: 2
+            return: 0
+    host:
+        lexical :@KernelLmx
+        return: int
+        answer:
+            return: 0
+    sums:
+        v :[4]int
+        return: int
+        first:
+            return: v[0]

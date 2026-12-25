@@ -41,7 +41,8 @@ CatalogueText:
         Catalogue\state_outcome_text\walked(state outcome sink)
         arena\catalogue := 0
         LowerOut\text_char_to_int\put(sink '\0')
-        walked :@char "Q\t1\tSmall\\two\nQ\t2\tSmall\\one\nC\t1\t2\nR\t0\t0\t0\t2\t1\n"
+        # P: each method takes the declaration n of its group as its input 1 and gives an int, the row of index 0
+        walked :@char "Q\t1\tSmall\\two\nQ\t2\tSmall\\one\nP\t1\t1\tn\tint\nP\t1\t0\t\tint\nP\t2\t1\tn\tint\nP\t2\t0\t\tint\nC\t1\t2\nR\t0\t0\t0\t2\t1\n"
         if: Memory\left_right_count\compare(sink\bytes walked Memory\text\measure(walked) + 1U) != 0
             Platform\text\line(sink\bytes)
             return: 6

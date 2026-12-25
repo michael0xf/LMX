@@ -361,7 +361,8 @@ immutable:
                     # hex family keeps the TYPE of its carrier, which C99 6.4.4.1 gave the numeral as written; a
                     # wide character constant is not read
                     family :@KernelLmx Types\value_to_ref_lmx\family(held)
-                    if: family = Types\arena_to_ref_lmx\written_decimal(arena)
+                    # one that was written with a suffix, `9LL`, and stands finished in its place bears the suffix in its name: it is of its TYPE
+                    if: family = Types\arena_to_ref_lmx\written_decimal(arena) && (Names\arena_address\lookup(arena (cast: (@) held)) = 0 || Static\arena_record_to_int\open(arena held) != 0)
                         value\type := 0
                     if: family = Types\arena_to_ref_lmx\quoted(arena)
                         if: value\type = Literal\arena_spelled\system(arena "wchar_t")

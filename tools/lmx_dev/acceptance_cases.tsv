@@ -791,3 +791,11 @@ dot_package	../programs/dot_package.lm2	DotPackage\run	0	packages: toy; a value 
 refused_dot_package_value	../programs/refused_dot_package_value.lm2	DotPackageValue\run	refused:11 the package has no such member: toy.nothing in DotPackageValue\run	packages: toy; a value the package does not hold
 refused_dot_package_method	../programs/refused_dot_package_method.lm2	DotPackageMethod\run	refused:11 the package has no such member: toy.nothing in DotPackageMethod\run	packages: toy; a method path into a member the package does not hold
 interpreter_sign_type	interpreter_sign_type.lm2	InterpreterSignType\run	0	the TYPE of a conditional whose other branch is an operation of any sign, told without computing it
+interpreter_suffix_type	interpreter_suffix_type.lm2	InterpreterSuffixType\run	0	a number written with a suffix that stands alone has the TYPE of its suffix
+interpreter_control_words	interpreter_control_words.lm2	InterpreterControlWords\run	0	for:, required:, until: after a named block, choose(T), a TYPE as a value, type(x) of a place with no value
+ring_of_one	ring_of_one.lm2	RingOfOne\run	16	variables: a ring of one; exit 16 and the words after the fix
+ring_of_two	ring_of_two.lm2	RingOfTwo\run	16	variables: the second change closes the ring
+ring_descendant	ring_descendant.lm2	RingDescendant\run	16	variables: A meets itself two levels down
+ring_goes	ring_goes.lm2	RingGoes\run	0	variables: four changes that go, the parent checked after each
+change_parent_written	change_parent_written.lm2	ChangeParentWritten\run	0	book form: changeParent(@A @B) and changeParent(@A 0), the parents checked
+ring_of_one_book	ring_of_one_book.lm2	RingOfOneBook\run	16	book form: changeParent(@A @A)

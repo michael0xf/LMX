@@ -8,6 +8,8 @@
 #include <sys/ioctl.h>
 #include <poll.h>
 #include "assets.h"
+#define nc_drives 0
+#define nc_conpty_available() 0
 
 /* The POSIX system headers expose these records as struct tags. */
 typedef struct termios NcLineSettings;

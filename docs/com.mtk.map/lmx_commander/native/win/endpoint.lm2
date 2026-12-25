@@ -1,0 +1,28 @@
+include: "<port_api.h>"
+include: "<wchar.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+
+NcEndpoint:
+    import: @layout
+    port:
+        return: int
+        open:
+            return: c.nc_pipe_open()
+        close:
+            c.nc_pipe_close()
+            return: 0
+        drop:
+            c.nc_pipe_drop()
+            return: 0
+        accepted:
+            return: c.nc_pipe_accepted()
+    io:
+        data :@char
+        count :int
+        return: int
+        read:
+            return: c.nc_pipe_io(data count 0)
+        write:
+            return: c.nc_pipe_io(data count 1)

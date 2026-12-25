@@ -19,6 +19,22 @@ cp "$docs/ports/vterm.lm2" "$dir/src/modules/"
 for name in window directory console embedded sessions switcher marks tools_ui operations api text find archive shared tree; do
     cp "$here/$name.lm2" "$dir/src/modules/"
 done
+case $(uname -s) in
+    MINGW*|MSYS*|CYGWIN*) host=win ;;
+    Darwin) host=mac ;;
+    *) host=linux ;;
+esac
+target=${TARGET:-$host}
+suffix=
+port=$here
+case $target in
+    win)
+        sh "$here/win/assemble.sh" "$dir/src/modules"
+        suffix=.exe
+        port=$here/win ;;
+    "$host") ;;
+    *) echo "unsupported target $target on $host" >&2; exit 2 ;;
+esac
 # Keep the original UTF-8 bytes. The LMX Reader interprets these on startup.
 for name in layout menus example; do
     printf 'static unsigned char nc_%s_doc[] = {\n' "$name"
@@ -31,20 +47,31 @@ printf '%s\n' 'NcWindow.app\run()' > "$dir/program.lm2"
 if [ -z "${ATOMIC:-}" ] && [ -f /usr/lib/x86_64-linux-gnu/libatomic.so.1 ]; then
     ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1
 fi
-lmx_target "$(dirname "$tool")/lmx.build" "${ATOMIC:-}"
-if [ "$(uname -s)" = Darwin ]; then CFLAGS="$CFLAGS -D_DARWIN_C_SOURCE"; fi
+row=$(dirname "$tool")/lmx.build
+if [ "$target" = win ] && [ "$host" != win ]; then
+    # The shared selector looks at uname. Give it only the win row when
+    # compiling a PE target with a Linux or macOS host Tool.
+    grep -q '^win\.switches=' "$row" || { echo "missing win row in $row" >&2; exit 2; }
+    sed -n 's/^win\./default./p' "$row" > "$dir/cross.build"
+    row=$dir/cross.build
+fi
+lmx_target "$row" "${ATOMIC:-}"
+case $target in
+    mac) CFLAGS="$CFLAGS -D_DARWIN_C_SOURCE" ;;
+    linux) LIBS="-ldl $LIBS" ;;
+esac
 vendor=$root/third_party/lmx_c99_compact/vendor
 vt=$vendor/libvterm
 audio=
 if [ "${LMX_TEST_AUDIO:-0}" = 1 ]; then audio=-DLMX_TEST_AUDIO; fi
-${CC:-tcc} $CFLAGS -I"$vt/include" -std=c99 $audio -DDECNUMDIGITS=34 \
+${CC:-tcc} $CFLAGS -I"$port" -I"$vt/include" -std=c99 $audio -DDECNUMDIGITS=34 \
     -I"$vendor/miniaudio" -I"$vendor/decnumber" \
     -I"$vendor/cjson" "$vendor/cjson/cJSON.c" \
     -I"$vendor/miniz" -I"$root/docs/core_catalog/examples" \
     -DMINIZ_NO_DEFLATE_APIS -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES \
     "$vendor/miniz/miniz.c" "$vendor/miniz/miniz_tinfl.c" "$vendor/miniz/miniz_zip.c" \
     "$vendor/decnumber/decNumber.c" "$vendor/decnumber/decContext.c" \
-    -I"$dir" -I"$here" -o "$dir/lmx_commander" "$dir/bin/lmx.c" "$vt/src/"*.c -ldl $LIBS
+    -I"$dir" -I"$here" -o "$dir/lmx_commander$suffix" "$dir/bin/lmx.c" "$vt/src/"*.c $LIBS
 mv -f "$dir/bin/lmx.lmx" "$out/lmx_commander.lmx"
-mv -f "$dir/lmx_commander" "$out/lmx_commander"
-echo "built $out/lmx_commander"
+mv -f "$dir/lmx_commander$suffix" "$out/lmx_commander$suffix"
+echo "built $out/lmx_commander$suffix"

@@ -130,6 +130,20 @@ NcWindow:
         i :int
         return: @KernelLmx
         at:
+            if: c.nc_drives && node = data\payload(State\menus "JOBS")
+                at :int 0
+                visible :int 0
+                while: at < 256
+                    item :@KernelLmx MixaData\lookup\get(State\arena node "item" (cast: (size_t) at))
+                    if: item = 0
+                        return: 0
+                    key :@char literal\read(item "key")
+                    if: c.strcmp(key "PTYLESS") != 0 && (c.strcmp(key "PTYCAT") != 0 || c.nc_conpty_available())
+                        if: visible = i
+                            return: item
+                        visible += 1
+                    at += 1
+                return: 0
             return: MixaData\lookup\get(State\arena node "item" (cast: (size_t) i))
     literal:
         node :@KernelLmx
@@ -2103,6 +2117,8 @@ NcWindow:
         return: @char
         text:
             key :@char literal\read(row "key")
+            if: c.nc_drives && c.strcmp(key "PTYCAT") = 0
+                return: "Терминал · cmd.exe"
             if: NcConsole\device\width() < 70
                 if: c.strcmp(key "PICKCOMMANDS") = 0
                     return: "Cmd"
@@ -2719,6 +2735,8 @@ NcWindow:
                     return: preferences\notice(key)
                 return: 1
             if: c.strcmp(key "PTYCAT") = 0
+                if: c.nc_drives
+                    return: program\start(p "cmd.exe /d" 1)
                 return: program\start(p "cat -n" 1)
             if: c.strcmp(key "PTYLESS") = 0
                 return: pager\open(p)
@@ -2888,6 +2906,9 @@ NcWindow:
                     if: outcome = 3
                         return: action\choose(nested "F2")
                     return: 1
+            if: c.nc_drives && (k = 1501 || k = 1502) && State\inputMode = 0 && State\shown && State\reader = 0
+                State\side := k - 1501
+                return: directory\change(side\get(State\side) "/")
             if: k = 1398 && State\shown && State\inputMode = 0
                 return: terminals\save(side\get(State\side))
             if: State\reader != 0 && State\inputMode = 0

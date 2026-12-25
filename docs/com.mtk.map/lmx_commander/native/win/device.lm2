@@ -1,0 +1,23 @@
+        enter:
+            Screen\keys := (cast: (@char) c.calloc(8U 1U))
+            if: Screen\keys = 0
+                return: 0
+            if: c.nc_capture() = 0
+                c.free(Screen\keys)
+                Screen\keys := 0
+                return: 0
+            NcConsole\device\geometry()
+            return: 1
+        leave:
+            c.nc_restore()
+            c.free(Screen\keys)
+            Screen\keys := 0
+            return: 0
+        geometry:
+            x :int 0
+            y :int 0
+            if: c.nc_geometry(@x @y) = 0 || (x = Screen\cols && y = Screen\rows)
+                return: 0
+            Screen\cols := x
+            Screen\rows := y
+            return: 1

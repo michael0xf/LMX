@@ -1,0 +1,34 @@
+include: "<stddef.h>"
+
+# e107: example 108 (LMX_semantics.en.md:2278); example 109 (LMX_semantics.en.md:2295)
+include: "<math.h>"
+
+math:
+    case:
+        double:
+            x :double
+            return: double
+            sqrt:
+                return: c.sqrt(x)
+        float:
+            x :float
+            return: float
+            sqrt:
+                return: c.sqrtf(x)
+
+E107:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        x :double 4.0
+        T :lmx type(x)
+        a :double math\(choose(T))\sqrt(x)
+        b :double math\(choose(type(x)))\sqrt(x)
+        if: a != 2.0
+            Platform.text_code\line("e107 through T" (cast: (int) (a)))
+            differs := 1
+        if: b != 2.0
+            Platform.text_code\line("e107 through type of x" (cast: (int) (b)))
+            differs := 1
+        return: differs

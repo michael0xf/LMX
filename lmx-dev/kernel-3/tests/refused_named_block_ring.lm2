@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+R3: R3b + 1
+R3b: R3
+RefusedBlockRing:
+    import: @layout
+    return: int
+    run:
+        return: R3 + 1
+end: RefusedBlockRing

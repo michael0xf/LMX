@@ -92,13 +92,14 @@ immutable:
             met:
                 walk\again := 0
                 if: walk\table_room = 0U || 2U * (walk\met_count + 1U) > walk\table_room
-                    room :size_t 1024U
+                    # most walks meet a few records and there is a walk for each Structure that is written: the table starts small and doubles
+                    room :size_t 32U
                     if: walk\table_room != 0U
                         room := 2U * walk\table_room
                     if: GraphWalk\walk_room_size_t\table(walk room) = 0
                         return: 0
                 if: walk\met_count = walk\met_room
-                    wider :size_t 2U * walk\met_room + 1024U
+                    wider :size_t 2U * walk\met_room + 16U
                     grown :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
                     if: grown = 0
                         return: 0

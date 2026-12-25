@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+R4:
+    x :int 1
+RefusedBlockEmpty:
+    import: @layout
+    return: int
+    run:
+        return: R4 + 1
+end: RefusedBlockEmpty

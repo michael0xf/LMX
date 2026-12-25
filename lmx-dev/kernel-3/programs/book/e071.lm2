@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+
+# e071: example 71 (LMX_semantics.en.md:475)
+LikeSample:
+    sample :double
+    arg :type(sample)
+    return: type(sample)
+    identity:
+        return: arg
+
+E071:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :double LikeSample\identity(0.0, 2.5)
+        if: got != 2.5
+            Platform.text_code\line("e071 identity of 2.5" (cast: (int) (got)))
+            differs := 1
+        return: differs

@@ -1,0 +1,24 @@
+include: "<stddef.h>"
+
+# e109: example 111 (LMX_semantics.en.md:2316)
+E109:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        S :@ (
+            field :int 10
+            7
+            field :int 20
+            7
+        )
+        i :size_t 1
+        selected :int S\(i)field
+        if: selected != 20
+            Platform.text_code\line("e109 occurrence 1, book 20" (cast: (int) (selected)))
+            differs := 1
+        zero :int S\(0)field
+        if: zero != 10
+            Platform.text_code\line("e109 occurrence 0, book 10" (cast: (int) (zero)))
+            differs := 1
+        return: differs

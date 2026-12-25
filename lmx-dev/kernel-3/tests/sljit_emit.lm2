@@ -21,6 +21,9 @@ include: "<sljitLir.c>"
 # Unsupported forms, over 32 expression levels, over 64 locals in scope or over
 # 64 pending breaks give 15. The first 256 frame bytes hold operands by depth,
 # then 512 bytes hold locals. One Thread owns the executable allocation.
+# Every integer TYPE of the language is written, signed and unsigned. A value of 1 or 2 bytes is held in a register already
+# extended to the word by its sign, so it is an int to every operation; its own kind makes each move of it the sized one.
+# An operation takes its TYPE from Static, as the walk does; an unsigned one takes the unsigned instruction.
 # s holds the compiler (0), return TYPE (1), nearest loop label (2), names (3..70),
 # open breaks (71..134) and TYPEs (135..202). n holds scope size (0), formal count
 # (1), loop depth (2), pending break count (3) and the guarded ABI flag (4).
@@ -120,7 +123,7 @@ SljitEmit:
             return: 0
     ---
     # what the machine holds of a value of TYPE type: 1/2 signed integer of 4/8 bytes, 3 pointer, 4 float, 5 double,
-    # 6 structure value, 7 numeric or structure array, 8 method reference, 0 unsupported
+    # 6 structure value, 7 numeric or structure array, 8 method reference, 9/10 signed and unsigned integer of 1 byte, 11/12 of 2 bytes, 0 unsupported
     kind:
         type :@KernelLmx
         return: int
@@ -141,6 +144,19 @@ SljitEmit:
                 return: 6
             if: SljitArrays\type\array(arena type) != 0
                 return: 7
+            number :@KernelLmx Types\item_to_ref_lmx\numeric(type)
+            if: number != 0 && (number = Types\arena_to_ref_lmx\signed_class(arena) || number = Types\arena_to_ref_lmx\unsigned_class(arena))
+                size :size_t Types\item\bytes(type)
+                below :int (cast: (int) (number = Types\arena_to_ref_lmx\unsigned_class(arena)))
+                if: size = 8U
+                    return: 2
+                if: size = 4U
+                    return: 1
+                if: size = 2U
+                    return: 11 + below
+                if: size = 1U
+                    return: 9 + below
+                return: 0
             if: fields\family != Types\arena_to_ref_lmx\pointer(arena)
                 return: 0
             if: Walk\arena_type_to_int\structure(arena (cast: (@KernelLmx) (fields\target)@)) != 0
@@ -154,6 +170,16 @@ SljitEmit:
             if: indirect = 0 || indirect = 7
                 return: 0
             return: 3
+        # the kind a value of that TYPE has in a register: an integer narrower than an int is an int there
+        plain:
+            found :int SljitEmit\kind\held(type)
+            if: found >= 9
+                return: 1
+            return: found
+        # 1 where TYPE is an unsigned integer
+        without_sign:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            return: (cast: (int) (type != 0 && Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\unsigned_class(arena)))
     ---
     # The standalone L1 test ABI excludes real places, including locals
     # and their addresses. The live ABI carries their bits across calls.
@@ -172,7 +198,7 @@ SljitEmit:
                 fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
                 type := (cast: (@KernelLmx) (fields\target)@)
                 leaf := SljitEmit\kind\held(type)
-            if: leaf >= 4
+            if: leaf >= 4 && leaf <= 8
                 return: 0
             return: held
     ---
@@ -181,11 +207,24 @@ SljitEmit:
         kind :int
         return: int
         of:
+            if: kind = 9
+                return: c.SLJIT_MOV_S8
+            if: kind = 10
+                return: c.SLJIT_MOV_U8
+            if: kind = 11
+                return: c.SLJIT_MOV_S16
+            if: kind = 12
+                return: c.SLJIT_MOV_U16
             if: kind = 1 || kind = 4
                 return: c.SLJIT_MOV32
             if: kind = 3 || kind >= 6
                 return: c.SLJIT_MOV_P
             return: c.SLJIT_MOV
+        # the same move where a method gives its value back: a result of 1 or 2 bytes is a 32-bit one, and SLJIT asks the 32-bit move of it
+        returned:
+            if: kind >= 9
+                return: SljitEmit\move\of(kind) | c.SLJIT_32
+            return: SljitEmit\move\of(kind)
     ---
     # whether a cell is the literal 0, the one number a pointer takes
     zero_cell:
@@ -216,6 +255,8 @@ SljitEmit:
                     return: Literal\arena_spelled\system(arena "float")
                 if: Printer\arena_name_word\equals(arena name "double") != 0
                     return: Literal\arena_spelled\system(arena "double")
+                if: Walk\lmx_text_to_int\among(name "char schar uchar short ushort uint ulong longlong ulonglong size_t ptrdiff_t intptr_t uintptr_t int8_t int16_t int32_t int64_t uint8_t uint16_t uint32_t uint64_t") != 0
+                    return: Literal\arena_spelled\system(arena Tool\word\text(name))
                 return: 0
             if: Printer\arena_place\field(arena slot) != Printer\field\frame
                 return: 0
@@ -232,6 +273,9 @@ SljitEmit:
             if: made = 0 && Printer\arena_place\field(arena under) = Printer\field\atom
                 word :@KernelLmx Names\arena_slot\lookup(arena under)
                 made := SljitSignatures\reference\read(arena (cast: (@KernelLmx) slot@) word)
+            # a pointer to an element of 1 or 2 bytes is a later slice (pointer TYPEs)
+            if: made != 0 && SljitEmit\kind\held(made) >= 9
+                return: 0
             while: made != 0 && count > 0U
                 made := Types\arena_item\pointer(arena made)
                 count := count - 1U
@@ -247,8 +291,8 @@ SljitEmit:
         reg :int
         return: int
         made:
-            held :int SljitEmit\kind\held(from)
-            wanted :int SljitEmit\kind\held(to)
+            held :int SljitEmit\kind\plain(from)
+            wanted :int SljitEmit\kind\plain(to)
             if: held = 0 || wanted = 0 || held = 6 || held = 7 || wanted = 6 || wanted = 7
                 return: 15
             if: wanted = 3 || wanted = 8
@@ -261,6 +305,8 @@ SljitEmit:
             if: held = 3 || held = 8
                 return: 15
             if: wanted = 4 || wanted = 5
+                if: SljitEmit\kind\without_sign(from) != 0
+                    return: 15
                 if: held = wanted
                     return: 0
                 if: held = 5 && wanted = 4
@@ -273,11 +319,25 @@ SljitEmit:
             if: held = 4 || held = 5
                 # A typed real needs an explicit cast to an integer place.
                 return: 15
+            narrow :int SljitEmit\kind\held(to)
+            if: narrow >= 9
+                # the low bits, extended by the sign of the TYPE they are now
+                c.sljit_emit_op1(s[0], SljitEmit\move\of(narrow), reg, 0, reg, 0)
+                return: 0
             if: held = 1 && wanted = 2
-                c.sljit_emit_op1(s[0], c.SLJIT_MOV_S32, reg, 0, reg, 0)
+                c.sljit_emit_op1(s[0], SljitEmit\extend\of(from), reg, 0, reg, 0)
             if: held = 2 && wanted = 1
                 c.sljit_emit_op1(s[0], c.SLJIT_MOV32, reg, 0, reg, 0)
             return: 0
+    ---
+    # the instruction that makes a value of 4 bytes, of TYPE type, a word: by its sign
+    extend:
+        type :@KernelLmx
+        return: int
+        of:
+            if: SljitEmit\kind\without_sign(type) != 0
+                return: c.SLJIT_MOV_U32
+            return: c.SLJIT_MOV_S32
     ---
     # a jump taken where the value in R0, of that kind, is 0 (asked = SLJIT_EQUAL) or is not (SLJIT_NOT_EQUAL)
     test:
@@ -380,7 +440,7 @@ SljitEmit:
             counted :int SljitEmit\expression\written(s n index (depth + 1) @indexed)
             if: counted != 0
                 return: counted
-            number :int SljitEmit\kind\held(indexed)
+            number :int SljitEmit\kind\plain(indexed)
             if: number != 1 && number != 2
                 return: 15
             if: number = 1
@@ -570,8 +630,8 @@ SljitEmit:
         return: int
         emit:
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
-            a :int SljitEmit\kind\held(left_type)
-            b :int SljitEmit\kind\held(other_type)
+            a :int SljitEmit\kind\plain(left_type)
+            b :int SljitEmit\kind\plain(other_type)
             if: a = 3 || b = 3 || a = 0 || b = 0
                 return: 15
             common :@KernelLmx Static\arena_left_right_to_ref_lmx\arithmetic(arena left_type other_type)
@@ -635,7 +695,7 @@ SljitEmit:
         status :int
         leave:
             c.sljit_emit_op1(s[0], c.SLJIT_MOV32, c.SLJIT_MEM1(c.SLJIT_S4), 0, c.SLJIT_IMM, status)
-            move :int SljitEmit\move\of(SljitEmit\kind\held((cast: (@KernelLmx) s[1])))
+            move :int SljitEmit\move\returned(SljitEmit\kind\held((cast: (@KernelLmx) s[1])))
             c.sljit_emit_return(s[0], move, c.SLJIT_IMM, 0)
     ---
     fuel:
@@ -715,24 +775,30 @@ SljitEmit:
         s :@@
         narrow :int
         remainder :int
+        unsigned_one :int
         emit:
             nonzero :@ c.sljit_emit_cmp(s[0], c.SLJIT_NOT_EQUAL | narrow, c.SLJIT_R1, 0, c.SLJIT_IMM, 0)
             SljitEmit\fault\leave(s, -3)
             c.sljit_set_label(nonzero, c.sljit_emit_label(s[0]))
-            divide :@ c.sljit_emit_cmp(s[0], c.SLJIT_NOT_EQUAL | narrow, c.SLJIT_R1, 0, c.SLJIT_IMM, -1)
-            move :int c.SLJIT_MOV
-            if: narrow != 0
-                move := c.SLJIT_MOV32
-            if: remainder = 0
-                c.sljit_emit_op2(s[0], c.SLJIT_SUB | narrow, c.SLJIT_R0, 0, c.SLJIT_IMM, 0, c.SLJIT_R0, 0)
+            if: unsigned_one != 0
+                c.sljit_emit_op0(s[0], c.SLJIT_DIVMOD_UW | narrow)
+                if: remainder != 0
+                    c.sljit_emit_op1(s[0], c.SLJIT_MOV, c.SLJIT_R0, 0, c.SLJIT_R1, 0)
             else:
-                c.sljit_emit_op1(s[0], move, c.SLJIT_R0, 0, c.SLJIT_IMM, 0)
-            done :@ c.sljit_emit_jump(s[0], c.SLJIT_JUMP)
-            c.sljit_set_label(divide, c.sljit_emit_label(s[0]))
-            c.sljit_emit_op0(s[0], c.SLJIT_DIVMOD_SW | narrow)
-            if: remainder != 0
-                c.sljit_emit_op1(s[0], move, c.SLJIT_R0, 0, c.SLJIT_R1, 0)
-            c.sljit_set_label(done, c.sljit_emit_label(s[0]))
+                divide :@ c.sljit_emit_cmp(s[0], c.SLJIT_NOT_EQUAL | narrow, c.SLJIT_R1, 0, c.SLJIT_IMM, -1)
+                move :int c.SLJIT_MOV
+                if: narrow != 0
+                    move := c.SLJIT_MOV32
+                if: remainder = 0
+                    c.sljit_emit_op2(s[0], c.SLJIT_SUB | narrow, c.SLJIT_R0, 0, c.SLJIT_IMM, 0, c.SLJIT_R0, 0)
+                else:
+                    c.sljit_emit_op1(s[0], move, c.SLJIT_R0, 0, c.SLJIT_IMM, 0)
+                done :@ c.sljit_emit_jump(s[0], c.SLJIT_JUMP)
+                c.sljit_set_label(divide, c.sljit_emit_label(s[0]))
+                c.sljit_emit_op0(s[0], c.SLJIT_DIVMOD_SW | narrow)
+                if: remainder != 0
+                    c.sljit_emit_op1(s[0], move, c.SLJIT_R0, 0, c.SLJIT_R1, 0)
+                c.sljit_set_label(done, c.sljit_emit_label(s[0]))
     ---
     # Integer power. Reuse the consumed left operand's slot for the signed int exponent.
     # The magnitude is shifted logically so even INT_MIN finishes within 32 iterations.
@@ -740,6 +806,7 @@ SljitEmit:
         s :@@
         narrow :int
         kept :long
+        unsigned_one :int
         emit:
             move :int c.SLJIT_MOV
             if: narrow != 0
@@ -763,7 +830,7 @@ SljitEmit:
             done :@ c.sljit_emit_cmp(s[0], c.SLJIT_SIG_GREATER_EQUAL | c.SLJIT_32, c.SLJIT_MEM1(c.SLJIT_SP), kept, c.SLJIT_IMM, 0)
             c.sljit_emit_op1(s[0], move, c.SLJIT_R1, 0, c.SLJIT_R0, 0)
             c.sljit_emit_op1(s[0], move, c.SLJIT_R0, 0, c.SLJIT_IMM, 1)
-            SljitEmit\division\emit(s narrow 0)
+            SljitEmit\division\emit(s narrow 0 unsigned_one)
             c.sljit_set_label(done, c.sljit_emit_label(s[0]))
     ---
     # Only the selected arm executes. Its conversion follows both arms so the two
@@ -783,7 +850,7 @@ SljitEmit:
             tested :int SljitEmit\expression\written(s n condition depth @check)
             if: tested != 0 || SljitEmit\kind\held(check) = 0
                 return: 15
-            skip :@ SljitEmit\test\jumped(s SljitEmit\kind\held(check) c.SLJIT_EQUAL)
+            skip :@ SljitEmit\test\jumped(s SljitEmit\kind\plain(check) c.SLJIT_EQUAL)
             first :@KernelLmx 0
             if: SljitEmit\expression\written(s n yes depth @first) != 0
                 return: 15
@@ -907,12 +974,12 @@ SljitEmit:
                 made :@KernelLmx Types\arena_record_to_ref_lmx\numeric(arena record)
                 if: Static\arena_record_to_int\open(arena record) != 0
                     made := number_type
-                wide :int SljitEmit\kind\held(made)
+                wide :int SljitEmit\kind\plain(made)
                 if: (wide != 1 && wide != 2) || Static\arena_type_negative_magnitude_to_int\fits(arena made negative magnitude) = 0
                     return: 15
                 bits :ulonglong Static\arena_type_negative_magnitude_to_ulonglong\bits(arena made negative magnitude)
                 typed@ := made
-                c.sljit_emit_op1(s[0], SljitEmit\move\of(wide), c.SLJIT_R0, 0, c.SLJIT_IMM, (cast: (longlong) bits))
+                c.sljit_emit_op1(s[0], SljitEmit\move\of(SljitEmit\kind\held(made)), c.SLJIT_R0, 0, c.SLJIT_IMM, (cast: (longlong) bits))
                 return: 0
             if: field = Printer\field\square || (field = Printer\field\frame && name != 0 && (Walk\lmx_text_to_int\among(name "var[] var@") != 0 || Printer\arena_name_word\equals(arena name "\\") != 0))
                 element :@KernelLmx 0
@@ -974,10 +1041,10 @@ SljitEmit:
                 if: status != 0
                     return: status
                 typed@ := wanted
-                source :int SljitEmit\kind\held(input_type)
-                target :int SljitEmit\kind\held(wanted)
+                source :int SljitEmit\kind\plain(input_type)
+                target :int SljitEmit\kind\plain(wanted)
                 if: (source = 4 || source = 5) && (target = 1 || target = 2)
-                    if: n[4] != 1U
+                    if: n[4] != 1U || SljitEmit\kind\held(wanted) >= 9 || SljitEmit\kind\without_sign(wanted) != 0
                         return: 15
                     SljitEmit\truncate\emit(s source target)
                     return: 0
@@ -995,7 +1062,7 @@ SljitEmit:
             first :int SljitEmit\expression\written(s n left (depth + 1) @left_type)
             if: first != 0
                 return: first
-            held :int SljitEmit\kind\held(left_type)
+            held :int SljitEmit\kind\plain(left_type)
             if: held = 0 || held >= 6
                 return: 15
             typed@ := number_type
@@ -1006,7 +1073,7 @@ SljitEmit:
                 if: held = 3 || (code != Static\operators\subtract && code != Static\operators\add && invert = 0)
                     return: 15
                 negated :@KernelLmx Static\arena_type_to_ref_lmx\promoted(arena left_type)
-                minded :int SljitEmit\kind\held(negated)
+                minded :int SljitEmit\kind\plain(negated)
                 if: minded = 0
                     return: 15
                 typed@ := negated
@@ -1044,7 +1111,7 @@ SljitEmit:
                 if: SljitEmit\kind\held(right_type) = 0
                     return: 15
                 # the right operand decides where the left did not: 1 where it is not 0
-                late :@ SljitEmit\test\jumped(s SljitEmit\kind\held(right_type) c.SLJIT_NOT_EQUAL)
+                late :@ SljitEmit\test\jumped(s SljitEmit\kind\plain(right_type) c.SLJIT_NOT_EQUAL)
                 c.sljit_emit_op1(s[0], c.SLJIT_MOV32, c.SLJIT_R0, 0, c.SLJIT_IMM, 0)
                 done :@ c.sljit_emit_jump(s[0], c.SLJIT_JUMP)
                 c.sljit_set_label(late, c.sljit_emit_label(s[0]))
@@ -1079,11 +1146,13 @@ SljitEmit:
         return: int
         emit:
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
-            held :int SljitEmit\kind\held(left_type)
-            waiting :int SljitEmit\kind\held(other_type)
+            held :int SljitEmit\kind\plain(left_type)
+            waiting :int SljitEmit\kind\plain(other_type)
             if: held >= 6 || waiting >= 6
                 return: 15
             if: held = 4 || held = 5 || waiting = 4 || waiting = 5
+                if: SljitEmit\kind\without_sign(left_type) != 0 || SljitEmit\kind\without_sign(other_type) != 0
+                    return: 15
                 return: SljitEmit\real_binary\emit(s n code left_type other_type left right kept typed)
             operation :int 0
             compare :int 0 - 1
@@ -1149,21 +1218,28 @@ SljitEmit:
                     return: 15
                 compare := unsigned_compare
             else:
-                if: shift != 0
-                    both_type := Static\arena_type_to_ref_lmx\promoted(arena left_type)
-                else:
+                # the TYPE the sides meet in: of a comparison their arithmetic conversion, else that of the operation
+                if: compare >= 0
                     both_type := Static\arena_left_right_to_ref_lmx\arithmetic(arena left_type other_type)
+                else:
+                    both_type := Static\arena_code_left_right_to_ref_lmx\made(arena code left_type other_type)
                 joint := SljitEmit\kind\held(both_type)
                 if: joint != 1 && joint != 2
                     return: 15
             c.sljit_emit_op1(s[0], SljitEmit\move\of(waiting), c.SLJIT_R1, 0, c.SLJIT_R0, 0)
             if: shift != 0 && SljitEmit\shift\check(s n[4] right joint waiting) != 0
                 return: 15
+            unsigned_one :int SljitEmit\kind\without_sign(both_type)
+            if: unsigned_one != 0
+                if: compare >= 0
+                    compare := unsigned_compare
+                if: code = Static\operators\shift_right
+                    operation := c.SLJIT_LSHR
             if: waiting = 1 && joint != 1 && power = 0
-                c.sljit_emit_op1(s[0], c.SLJIT_MOV_S32, c.SLJIT_R1, 0, c.SLJIT_R1, 0)
+                c.sljit_emit_op1(s[0], SljitEmit\extend\of(other_type), c.SLJIT_R1, 0, c.SLJIT_R1, 0)
             c.sljit_emit_op1(s[0], SljitEmit\move\of(held), c.SLJIT_R0, 0, c.SLJIT_MEM1(c.SLJIT_SP), kept)
             if: held = 1 && joint != 1
-                c.sljit_emit_op1(s[0], c.SLJIT_MOV_S32, c.SLJIT_R0, 0, c.SLJIT_R0, 0)
+                c.sljit_emit_op1(s[0], SljitEmit\extend\of(left_type), c.SLJIT_R0, 0, c.SLJIT_R0, 0)
             narrow :int 0
             if: joint = 1
                 narrow := c.SLJIT_32
@@ -1173,10 +1249,10 @@ SljitEmit:
                 return: SljitEmit\flag\made(s n passed)
             typed@ := both_type
             if: power != 0
-                SljitEmit\power\emit(s narrow kept)
+                SljitEmit\power\emit(s narrow kept unsigned_one)
                 return: 0
             if: divide != 0
-                SljitEmit\division\emit(s, narrow, (cast: (int) (code = Static\operators\remainder)))
+                SljitEmit\division\emit(s, narrow, (cast: (int) (code = Static\operators\remainder)), unsigned_one)
                 return: 0
             c.sljit_emit_op2(s[0], operation | narrow, c.SLJIT_R0, 0, c.SLJIT_R0, 0, c.SLJIT_R1, 0)
             return: 0
@@ -1316,7 +1392,7 @@ SljitEmit:
             op :int c.SLJIT_EQUAL
             if: post != 0
                 op := c.SLJIT_NOT_EQUAL
-            leave :@ SljitEmit\test\jumped(s SljitEmit\kind\held(type) op)
+            leave :@ SljitEmit\test\jumped(s SljitEmit\kind\plain(type) op)
             if: post != 0
                 c.sljit_set_label(entry, c.sljit_emit_label(s[0]))
             n[2] := n[2] + 1U
@@ -1476,7 +1552,7 @@ SljitEmit:
                     return: tested
                 if: SljitEmit\kind\held(condition) = 0
                     return: 15
-                missed :@ SljitEmit\test\jumped(s SljitEmit\kind\held(condition) c.SLJIT_EQUAL)
+                missed :@ SljitEmit\test\jumped(s SljitEmit\kind\plain(condition) c.SLJIT_EQUAL)
                 cells :@@ (cast: (@@) node\storage)
                 after :size_t (cast: (size_t) (first - cells)) + 1U
                 then :int SljitEmit\block\written(s n node after)
@@ -1522,7 +1598,7 @@ SljitEmit:
                 valued :int SljitValues\transfer\emit(s n node first result 0)
                 if: valued != 0
                     return: valued
-                c.sljit_emit_return(s[0], SljitEmit\move\of(category), c.SLJIT_R0, 0)
+                c.sljit_emit_return(s[0], SljitEmit\move\returned(category), c.SLJIT_R0, 0)
                 return: 0
             ignored :@KernelLmx 0
             if: carried = 1U && Walk\lmx_text_to_int\among(name "++var --var var++ var--") != 0
@@ -1570,8 +1646,8 @@ SljitEmit:
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
             if: n[4] != 1U
                 return: 15
-            left :int SljitEmit\kind\held(left_type)
-            right :int SljitEmit\kind\held(right_type)
+            left :int SljitEmit\kind\plain(left_type)
+            right :int SljitEmit\kind\plain(right_type)
             step :int c.SLJIT_ADD
             if: code = Static\operators\subtract
                 step := c.SLJIT_SUB
@@ -1598,7 +1674,7 @@ SljitEmit:
             if: left = 3
                 c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R1, 0, c.SLJIT_MEM1(c.SLJIT_SP), kept)
                 if: right = 1
-                    c.sljit_emit_op1(s[0], c.SLJIT_MOV_S32, c.SLJIT_R0, 0, c.SLJIT_R0, 0)
+                    c.sljit_emit_op1(s[0], SljitEmit\extend\of(right_type), c.SLJIT_R0, 0, c.SLJIT_R0, 0)
             else:
                 if: code != Static\operators\add || right != 3
                     return: 15
@@ -1606,7 +1682,7 @@ SljitEmit:
                 c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R1, 0, c.SLJIT_R0, 0)
                 load :int c.SLJIT_MOV
                 if: left = 1
-                    load := c.SLJIT_MOV_S32
+                    load := SljitEmit\extend\of(left_type)
                 c.sljit_emit_op1(s[0], load, c.SLJIT_R0, 0, c.SLJIT_MEM1(c.SLJIT_SP), kept)
             SljitEmit\base\check(s n c.SLJIT_R1)
             scale :long SljitEmit\stride\bytes(pointer)
@@ -1632,6 +1708,11 @@ SljitEmit:
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
             target :int -1
             place_type :@KernelLmx 0
+            # the L1 writes the operand of `++` and `--` in a group of one cell, `(i)++`: the group is that cell
+            if: Printer\arena_place\field(arena left) = Printer\field\group
+                @@: sole := 0, over := 0
+                if: SljitEmit\node_cells\carried((cast: (@KernelLmx) left@) @sole @over) = 1U
+                    left := sole
             if: Printer\arena_place\field(arena left) = Printer\field\atom
                 target := SljitEmit\scope\found(s n Names\arena_slot\lookup(arena left))
                 if: target < 0
@@ -1641,7 +1722,7 @@ SljitEmit:
                 reached :int SljitEmit\address\found(s n left depth @place_type)
                 if: reached != 0
                     return: reached
-            kind :int SljitEmit\kind\held(place_type)
+            kind :int SljitEmit\kind\plain(place_type)
             if: kind = 6 || kind = 7
                 if: n[4] != 1U || depth != 0 || right = 0 || Printer\arena_name_word\equals(arena word ":=") = 0
                     return: 15
@@ -1651,7 +1732,7 @@ SljitEmit:
                 return: 15
             if: kind >= 8 && (right = 0 || Printer\arena_name_word\equals(arena word ":=") = 0)
                 return: 15
-            move :int SljitEmit\move\of(kind)
+            move :int SljitEmit\move\of(SljitEmit\kind\held(place_type))
             typed@ := place_type
             if: right = 0
                 # Prefix yields R1 (updated), postfix R0 (original).
@@ -1706,7 +1787,8 @@ SljitEmit:
                     c.sljit_emit_op1(s[0], move, c.SLJIT_R2, 0, c.SLJIT_MEM1(c.SLJIT_R1), 0)
                 else:
                     SljitEmit\place\load(s n target c.SLJIT_R2)
-                c.sljit_emit_op1(s[0], move, c.SLJIT_MEM1(c.SLJIT_SP), 8, c.SLJIT_R2, 0)
+                # put aside as the binary emitter reads it: a value of 1 or 2 bytes is an int there
+                c.sljit_emit_op1(s[0], SljitEmit\move\of(SljitEmit\kind\plain(place_type)), c.SLJIT_MEM1(c.SLJIT_SP), 8, c.SLJIT_R2, 0)
                 combined :@KernelLmx 0
                 changed :int SljitEmit\binary\emit(s n code place_type value_type left right 8 @combined)
                 if: changed != 0
@@ -1774,17 +1856,17 @@ SljitEmit:
                     else:
                         s[0] := compiler
                         count :int (cast: (int) n[1])
-                        types :int c.SLJIT_ARG_RETURN(SljitEmit\passed\code(SljitEmit\kind\held(result_type)))
+                        types :int c.SLJIT_ARG_RETURN(SljitEmit\passed\code(SljitEmit\kind\plain(result_type)))
                         taking :int 0
                         while: taking < count
-                            code_of :int SljitEmit\passed\code(SljitEmit\kind\held((cast: (@KernelLmx) s[135U + (cast: (size_t) taking)])))
+                            code_of :int SljitEmit\passed\code(SljitEmit\kind\plain((cast: (@KernelLmx) s[135U + (cast: (size_t) taking)])))
                             taking := taking + 1
                             types := types | c.SLJIT_ARG_VALUE(code_of, taking)
                         c.sljit_emit_enter(compiler, 0, types, 3, count, 768)
                         written :int SljitEmit\block\written(s n body 0U)
                         if: written = 0
                             # a body that runs to its end gives 0: the walk has refused a method with a result that may end without a value
-                            c.sljit_emit_return(compiler, SljitEmit\move\of(SljitEmit\kind\held(result_type)), c.SLJIT_IMM, 0)
+                            c.sljit_emit_return(compiler, SljitEmit\move\returned(SljitEmit\kind\held(result_type)), c.SLJIT_IMM, 0)
                             code := c.sljit_generate_code(compiler, 0, 0)
                             written := 16
                             if: code != 0
@@ -1800,7 +1882,7 @@ SljitEmit:
         kind :int
         return: int
         code:
-            if: kind = 1 || kind = 4
+            if: kind = 1 || kind = 4 || kind >= 9
                 return: c.SLJIT_ARG_TYPE_32
             if: kind = 3 || kind >= 6
                 return: c.SLJIT_ARG_TYPE_P
@@ -2889,9 +2971,9 @@ SljitArrays:
                 status :int SljitEmit\expression\written(s n indices[rank - at - 1U] (depth + 1) @indexed)
                 if: status != 0
                     return: status
-                kind :int SljitEmit\kind\held(indexed)
+                kind :int SljitEmit\kind\plain(indexed)
                 if: kind = 1
-                    c.sljit_emit_op1(s[0], c.SLJIT_MOV_S32, c.SLJIT_R0, 0, c.SLJIT_R0, 0)
+                    c.sljit_emit_op1(s[0], SljitEmit\extend\of(indexed), c.SLJIT_R0, 0, c.SLJIT_R0, 0)
                 else:
                     if: kind != 2 || sizeof(ptrdiff_t) != 8U
                         return: 15

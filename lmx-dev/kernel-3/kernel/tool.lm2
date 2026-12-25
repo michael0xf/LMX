@@ -472,6 +472,9 @@ immutable:
                         if: gathered != 0
                             return: gathered
                         at := at + 1U
+                    # the text of the sources is known before it is read: the table of names is asked for room by it (a name for every six bytes and some air),
+                    # and grows as before if that is short
+                    Names\arena_names_reserve\address_table(arena (whole\used - started) / 6U)
                     if: root = 0
                         root := L1Graph\arena_bytes_count_refusal\read(arena whole\bytes + started whole\used - started @refusal)
                     else:

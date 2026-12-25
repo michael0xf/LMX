@@ -1,0 +1,83 @@
+include: "<stddef.h>"
+
+# LOOPS ONE AFTER ANOTHER, IN THE INTERPRETER (25 December 2026): the first with no pass, with one, left by `break`, the same name `i` declared by both; and CompoundJob of docs/runtime_server/sljit/check word for word.
+# The number of the case that failed, 0 where all are right
+InterpreterLoopsInRow:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        # t :int 0; for: (i :int 0) (i < 2) i++;     t += 10; return: t
+        if: InterpreterLoopsInRow\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        t :int 0\n        for: (i :int 0) (i < 2) i++\n            t += 10\n        return: t\n" 20ULL) = 0
+            return: 1
+        # t :int 0; a :int 0; for: (i :int 0) (i < a) i++;     t += 1; for: (i :int 0) (i < 2) i++;     t += 10; return: t
+        if: InterpreterLoopsInRow\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        t :int 0\n        a :int 0\n        for: (i :int 0) (i < a) i++\n            t += 1\n        for: (i :int 0) (i < 2) i++\n            t += 10\n        return: t\n" 20ULL) = 0
+            return: 2
+        # t :int 0; a :int 1; for: (i :int 0) (i < a) i++;     t += 1; for: (i :int 0) (i < 2) i++;     t += 10; return: t
+        if: InterpreterLoopsInRow\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        t :int 0\n        a :int 1\n        for: (i :int 0) (i < a) i++\n            t += 1\n        for: (i :int 0) (i < 2) i++\n            t += 10\n        return: t\n" 21ULL) = 0
+            return: 3
+        # t :int 0; a :int 3; for: ((i :int 0)) ((i < a)) (i++);     if: i = 1;         break;     t += 1; for: (i :int 0) (i < 2) i++;     t += 10; return: t
+        if: InterpreterLoopsInRow\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        t :int 0\n        a :int 3\n        for: ((i :int 0)) ((i < a)) (i++)\n            if: i = 1\n                break\n            t += 1\n        for: (i :int 0) (i < 2) i++\n            t += 10\n        return: t\n" 21ULL) = 0
+            return: 4
+        # t :int 0; a :int 0; for: ((i :int 0)) ((i < a)) (i++);     if: i = 1;         continue;     if: i = 5;         break;     t += i; for: (i :int 0) (i < 2) i++;     t += 10; return: t
+        if: InterpreterLoopsInRow\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        t :int 0\n        a :int 0\n        for: ((i :int 0)) ((i < a)) (i++)\n            if: i = 1\n                continue\n            if: i = 5\n                break\n            t += i\n        for: (i :int 0) (i < 2) i++\n            t += 10\n        return: t\n" 20ULL) = 0
+            return: 5
+        # t :int 0; a :int 0; for: (i :int 0) (i < a) i++;     t += 1; for: (j :int 0) (j < 2) j++;     t += 10; return: t
+        if: InterpreterLoopsInRow\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        t :int 0\n        a :int 0\n        for: (i :int 0) (i < a) i++\n            t += 1\n        for: (j :int 0) (j < 2) j++\n            t += 10\n        return: t\n" 20ULL) = 0
+            return: 6
+        # t :int 0; a :int 0; for: (i :int 0) (i < a) i++;     t += 1; t += 7; return: t
+        if: InterpreterLoopsInRow\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        t :int 0\n        a :int 0\n        for: (i :int 0) (i < a) i++\n            t += 1\n        t += 7\n        return: t\n" 7ULL) = 0
+            return: 7
+        # t :int 0; while: t < 0;     t += 1; for: (j :int 0) (j < 2) j++;     t += 10; return: t
+        if: InterpreterLoopsInRow\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        t :int 0\n        while: t < 0\n            t += 1\n        for: (j :int 0) (j < 2) j++\n            t += 10\n        return: t\n" 20ULL) = 0
+            return: 8
+        # return: CJ\counts\run(0 0)
+        if: InterpreterLoopsInRow\text_expected\gives("CJ:\n    counts:\n        int: a b\n        return: int\n        run:\n            total :int 0\n            for: ((i :int 0)) ((i < a)) (i++)\n                if: i = b\n                    continue\n                if: i = 5\n                    break\n                total += i\n            for: (i :int 0) (i < 2) i++\n                total += 10\n            return: total\n    repeat:\n        int: a b\n        return: int\n        run:\n            n :int 0\n            rows:\n                n += 1\n                if: n = b\n                    continue\n                if: n = 5\n                    break\n            until: n >= a\n            return: n\nmain:\n    return: int\n    run:\n        return: CJ\\counts\\run(0 0)\n" 20ULL) = 0
+            return: 9
+        # return: CJ\counts\run(3 9)
+        if: InterpreterLoopsInRow\text_expected\gives("CJ:\n    counts:\n        int: a b\n        return: int\n        run:\n            total :int 0\n            for: ((i :int 0)) ((i < a)) (i++)\n                if: i = b\n                    continue\n                if: i = 5\n                    break\n                total += i\n            for: (i :int 0) (i < 2) i++\n                total += 10\n            return: total\n    repeat:\n        int: a b\n        return: int\n        run:\n            n :int 0\n            rows:\n                n += 1\n                if: n = b\n                    continue\n                if: n = 5\n                    break\n            until: n >= a\n            return: n\nmain:\n    return: int\n    run:\n        return: CJ\\counts\\run(3 9)\n" 23ULL) = 0
+            return: 10
+        # return: CJ\counts\run(1 9)
+        if: InterpreterLoopsInRow\text_expected\gives("CJ:\n    counts:\n        int: a b\n        return: int\n        run:\n            total :int 0\n            for: ((i :int 0)) ((i < a)) (i++)\n                if: i = b\n                    continue\n                if: i = 5\n                    break\n                total += i\n            for: (i :int 0) (i < 2) i++\n                total += 10\n            return: total\n    repeat:\n        int: a b\n        return: int\n        run:\n            n :int 0\n            rows:\n                n += 1\n                if: n = b\n                    continue\n                if: n = 5\n                    break\n            until: n >= a\n            return: n\nmain:\n    return: int\n    run:\n        return: CJ\\counts\\run(1 9)\n" 20ULL) = 0
+            return: 11
+        # return: CJ\counts\run(0, 0)
+        if: InterpreterLoopsInRow\text_expected\gives("CJ:\n    counts:\n        int: a b\n        return: int\n        run:\n            total :int 0\n            for: ((i :int 0)) ((i < a)) (i++)\n                if: i = b\n                    continue\n                if: i = 5\n                    break\n                total += i\n            for: (i :int 0) (i < 2) i++\n                total += 10\n            return: total\n    repeat:\n        int: a b\n        return: int\n        run:\n            n :int 0\n            rows:\n                n += 1\n                if: n = b\n                    continue\n                if: n = 5\n                    break\n            until: n >= a\n            return: n\nmain:\n    return: int\n    run:\n        return: CJ\\counts\\run(0, 0)\n" 20ULL) = 0
+            return: 12
+        # return: CJ\counts\run(a := 0, b := 0)
+        if: InterpreterLoopsInRow\text_expected\gives("CJ:\n    counts:\n        int: a b\n        return: int\n        run:\n            total :int 0\n            for: ((i :int 0)) ((i < a)) (i++)\n                if: i = b\n                    continue\n                if: i = 5\n                    break\n                total += i\n            for: (i :int 0) (i < 2) i++\n                total += 10\n            return: total\n    repeat:\n        int: a b\n        return: int\n        run:\n            n :int 0\n            rows:\n                n += 1\n                if: n = b\n                    continue\n                if: n = 5\n                    break\n            until: n >= a\n            return: n\nmain:\n    return: int\n    run:\n        return: CJ\\counts\\run(a := 0, b := 0)\n" 20ULL) = 0
+            return: 13
+        # return: CJ\repeat\run(3 9)
+        if: InterpreterLoopsInRow\text_expected\gives("CJ:\n    counts:\n        int: a b\n        return: int\n        run:\n            total :int 0\n            for: ((i :int 0)) ((i < a)) (i++)\n                if: i = b\n                    continue\n                if: i = 5\n                    break\n                total += i\n            for: (i :int 0) (i < 2) i++\n                total += 10\n            return: total\n    repeat:\n        int: a b\n        return: int\n        run:\n            n :int 0\n            rows:\n                n += 1\n                if: n = b\n                    continue\n                if: n = 5\n                    break\n            until: n >= a\n            return: n\nmain:\n    return: int\n    run:\n        return: CJ\\repeat\\run(3 9)\n" 3ULL) = 0
+            return: 14
+        return: 0
+end: InterpreterLoopsInRow

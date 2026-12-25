@@ -1,0 +1,26 @@
+include: "<stddef.h>"
+
+# e116: example 118 (LMX_semantics.en.md:2980)
+Library:
+    PrioritiesTemplate:
+        name :[]char
+        return: int
+    PrioritySignature :: @PrioritiesTemplate
+    Priorities:
+        name :[]char
+        return: int
+        lookup:
+            return: sys.priority(name)
+    end: Priorities
+    selected :@PrioritySignature @(Priorities\lookup)
+
+Use:
+    import: @Library
+
+E116:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        differs := 0
+        return: differs

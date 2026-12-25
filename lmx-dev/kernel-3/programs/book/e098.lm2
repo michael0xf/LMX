@@ -1,0 +1,50 @@
+include: "<stddef.h>"
+
+# e098: example 100 (LMX_semantics.en.md:1859)
+GreetingFailures:
+    RetryGreeting
+    SkipGreeting
+
+Greeting:
+    value :int
+    return: int
+    checkedGreeting:
+        throws: copy(@GreetingFailures)
+        if: value = 0
+            throw: RetryGreeting()
+        if: value < 0
+            throw: SkipGreeting(value)
+        return: value
+
+Hello:
+    return: int
+    run:
+        int: first := 0, second := 0
+        ---
+            catch:
+                RetryGreeting:
+                    first := 1
+            ---
+            Greeting\checkedGreeting(first)
+        ---
+            catch:
+                RetryGreeting:
+                    second := 2
+            ---
+            Greeting\checkedGreeting(second)
+        catch:
+            badValue :int
+            SkipGreeting:
+                observed :int badValue
+        return: first * 10 + second
+
+E098:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :int Hello\run()
+        if: got != 12
+            Platform.text_code\line("e098 each handler once, first 1 second 2" (cast: (int) (got)))
+            differs := 1
+        return: differs

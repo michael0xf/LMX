@@ -1,0 +1,58 @@
+include: "<stddef.h>"
+
+# A CALL BY A PLACE THAT HOLDS THE ADDRESS OF A METHOD, IN THE INTERPRETER (25 December 2026): the place may be declared in the group of the method, and the call reads it; the number of the case that failed
+InterpreterCalledPointer:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        # f :@SumS @(SC\sum); return: f(2, 3)
+        if: InterpreterCalledPointer\text_expected\gives("SumS :: (int: a b; return: int)\nSelS :: (count :int; extra :int; return: int)\nSC:\n    int: a b\n    return: int\n    sum:\n        return: a * 10 + b\nFirst:\n    n :int\n    s :int\n    return: int\n    select:\n        return: n * 10 + s\nH:\n    held :@SumS @(SC\\sum)\n    return: int\n    by:\n        return: held(2, 3)\nmain:\n    return: int\n    run:\n        f :@SumS @(SC\\sum)\n        return: f(2, 3)\n" 23ULL) = 0
+            return: 1
+        # f :@SumS @(SC\sum); return: f(a := 2, b := 3)
+        if: InterpreterCalledPointer\text_expected\gives("SumS :: (int: a b; return: int)\nSelS :: (count :int; extra :int; return: int)\nSC:\n    int: a b\n    return: int\n    sum:\n        return: a * 10 + b\nFirst:\n    n :int\n    s :int\n    return: int\n    select:\n        return: n * 10 + s\nH:\n    held :@SumS @(SC\\sum)\n    return: int\n    by:\n        return: held(2, 3)\nmain:\n    return: int\n    run:\n        f :@SumS @(SC\\sum)\n        return: f(a := 2, b := 3)\n" 23ULL) = 0
+            return: 2
+        # f :@SumS @(SC\sum); return: f(b := 2, a := 3)
+        if: InterpreterCalledPointer\text_expected\gives("SumS :: (int: a b; return: int)\nSelS :: (count :int; extra :int; return: int)\nSC:\n    int: a b\n    return: int\n    sum:\n        return: a * 10 + b\nFirst:\n    n :int\n    s :int\n    return: int\n    select:\n        return: n * 10 + s\nH:\n    held :@SumS @(SC\\sum)\n    return: int\n    by:\n        return: held(2, 3)\nmain:\n    return: int\n    run:\n        f :@SumS @(SC\\sum)\n        return: f(b := 2, a := 3)\n" 32ULL) = 0
+            return: 3
+        # g :@SelS @(First\select); return: g(3, 9)
+        if: InterpreterCalledPointer\text_expected\gives("SumS :: (int: a b; return: int)\nSelS :: (count :int; extra :int; return: int)\nSC:\n    int: a b\n    return: int\n    sum:\n        return: a * 10 + b\nFirst:\n    n :int\n    s :int\n    return: int\n    select:\n        return: n * 10 + s\nH:\n    held :@SumS @(SC\\sum)\n    return: int\n    by:\n        return: held(2, 3)\nmain:\n    return: int\n    run:\n        g :@SelS @(First\\select)\n        return: g(3, 9)\n" 39ULL) = 0
+            return: 4
+        # g :@SelS @(First\select); return: g(extra := 9, count := 3)
+        if: InterpreterCalledPointer\text_expected\gives("SumS :: (int: a b; return: int)\nSelS :: (count :int; extra :int; return: int)\nSC:\n    int: a b\n    return: int\n    sum:\n        return: a * 10 + b\nFirst:\n    n :int\n    s :int\n    return: int\n    select:\n        return: n * 10 + s\nH:\n    held :@SumS @(SC\\sum)\n    return: int\n    by:\n        return: held(2, 3)\nmain:\n    return: int\n    run:\n        g :@SelS @(First\\select)\n        return: g(extra := 9, count := 3)\n" 39ULL) = 0
+            return: 5
+        # return: H\by()
+        if: InterpreterCalledPointer\text_expected\gives("SumS :: (int: a b; return: int)\nSelS :: (count :int; extra :int; return: int)\nSC:\n    int: a b\n    return: int\n    sum:\n        return: a * 10 + b\nFirst:\n    n :int\n    s :int\n    return: int\n    select:\n        return: n * 10 + s\nH:\n    held :@SumS @(SC\\sum)\n    return: int\n    by:\n        return: held(2, 3)\nmain:\n    return: int\n    run:\n        return: H\\by()\n" 23ULL) = 0
+            return: 6
+        return: 0
+end: InterpreterCalledPointer

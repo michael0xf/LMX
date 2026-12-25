@@ -8,7 +8,7 @@ Ordered by what I think is lost in a day. «—» is not measured yet; a figure 
 | 2 | one translation of the kernel | 22.2 s user quiet (213; 212 23.2, 208 28.3; least of three), peak 379 MB | 4 in every generations check; every agent | 38 M entries of the walk over 450 k cells (211) | searches being mended |
 | 3 | the start of any program today (208 to 213): it reads the kernel's text | 1.2-1.7 s user with the run, 142 MB (quiet window, 25 Dec, tool 213, ten rows) | every run of anybody, every row of the acceptance | Reader and Builder over the kernel's text | fifth's slice 2; with its own text about 2.3 ms |
 | 4 | the acceptance of a tool (898 rows) | about an hour (lead's figure) | each new kernel | rows 1 and 3 are its cost | falls with them |
-| 5 | the interpreter on the lexer and the big parser rows | over 10 min, no answer (5 rows) | the second count | — | to measure |
+| 5 | the interpreter on the big parser rows | on 213 (Linux): lexer 11 s, parser_set 4.5, reader_check 2.7, walk_check 2.2, **parser_random over 90 s** | the second count | first minute: 27 % rereading method code after machine-code calls, 11 % linear table search of the program | asked fable_pc for a cheaper witness |
 | 6 | the collector at endturn | — | every turn of every Thread | — | to measure |
 
 ## Inside one translation (inclusive shares of samples, tool 211, in204c)

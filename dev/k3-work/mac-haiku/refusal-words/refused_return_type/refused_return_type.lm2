@@ -1,0 +1,15 @@
+# 25 December 2026, mac-haiku (for mac-sonnet, the nine refusal-word rows): the translator of kernel 213 (self-built generation 3) says:
+# exit 11: the conversion table has no route from the TYPE of the value to the TYPE of the result int in RefusedReturnType\run. That is not the
+# return-of-a-TYPE refusal by name that the comment below asks for (AGENTS.md: result description in DATA, return action in CODE). The row keeps the
+# intended refused:11; reading WRONG REASON (the exit agrees, the words do not).
+include: "<stddef.h>"
+
+# refused_return_type.lm2 (helper, 24 December 2026): a return action in CODE whose operand is a TYPE word. By docs/html LMX_semantics 1265
+# and AGENTS.md ("result description in DATA, return action in CODE") `return: int` here is a return of a TYPE, not a value. The translator
+# must refuse it by name (exit 11). Today it writes the TYPE's record address as the return value, so the program exits with its low byte
+# (24 in the build of 24 December) and prints nothing. Expected: refused:11. Proposal; not run on any tree yet.
+RefusedReturnType:
+    import: @layout
+    return: int
+    run:
+        return: int

@@ -1,0 +1,10 @@
+PL1:
+    import: @layout
+    Box:
+        first :@ 0
+        second :@ 0
+    return: int
+    run:
+        box :lmx @Box
+        box[1] := @Box
+        return: 0

@@ -1,13 +1,17 @@
 include: "<stddef.h>"
 
-# moveField, case 17: two calls in one method (mac-opus's case, 25 December 2026): Item goes into Box cell 0 and then Other into cell 1; the word
-# is written twice and each call is the kernel's move. 0 where both parents are Box; 1 or 2 where one is not.
+# moveField, case 17: two calls in one method (mac-opus's case, 25 December 2026). Item moves out of Former's cell 0 into Box's cell 0, then
+# Other moves out of Former's cell 1 into Box's cell 1; each call is the kernel's move and each emptied Former cell is checked. The views
+# are taken before the first move. 0 where all are right; 1..6 name the failed check.
 MF17:
     import: @layout
     Item:
         value :int 1
     Other:
         value :int 2
+    Former:
+        first :@ 0
+        second :@ 0
     Box:
         first :@ 0
         second :@ 0
@@ -15,14 +19,30 @@ MF17:
     run:
         item :lmx @Item
         other :lmx @Other
+        former :lmx @Former
         box :lmx @Box
-        moveField(item box 0)
-        moveField(other box 1)
+        sys.changeParent(item former)
+        sys.changeParent(other former)
         itemp :@KernelLmx (cast: (@KernelLmx) @Item)
         otherp :@KernelLmx (cast: (@KernelLmx) @Other)
+        formerp :@KernelLmx (cast: (@KernelLmx) @Former)
         boxp :@KernelLmx (cast: (@KernelLmx) @Box)
-        if: itemp\parent != boxp
+        fcells :@@ (cast: (@@) formerp\storage)
+        fcells[0] := (cast: (@) @Item)
+        fcells[1] := (cast: (@) @Other)
+        bcells :@@ (cast: (@@) boxp\storage)
+        moveField(item box 0)
+        moveField(other box 1)
+        if: bcells[0] != (cast: (@) @Item)
             return: 1
-        if: otherp\parent != boxp
+        if: bcells[1] != (cast: (@) @Other)
             return: 2
+        if: itemp\parent != boxp
+            return: 3
+        if: otherp\parent != boxp
+            return: 4
+        if: fcells[0] != 0
+            return: 5
+        if: fcells[1] != 0
+            return: 6
         return: 0

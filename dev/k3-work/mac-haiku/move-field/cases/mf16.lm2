@@ -1,22 +1,35 @@
 include: "<stddef.h>"
 
-# moveField, case 16: the call stands inside an `if:` (mac-opus's case, 25 December 2026). The condition is true, so Item moves into Box
-# cell 1 as in MF01; the parent of Item is then Box. 0 where right; 1 where the parent is not Box.
+# moveField, case 16: the call stands inside an `if:` (mac-opus's case, 25 December 2026). The condition is true, so Item moves out of
+# Former's cell 0 into Box's cell 1 as in MF01: its parent becomes Box, and Former's cell 0 is emptied. The views of Item and Box are taken
+# before the move. 0 where right; 1 where Box's cell 1 is not Item; 2 where the parent is not Box; 3 where Former's cell 0 is not empty.
 MF16:
     import: @layout
     Item:
         value :int 1
+    Former:
+        cell :@ 0
     Box:
         first :@ 0
         second :@ 0
     return: int
     run:
         item :lmx @Item
+        former :lmx @Former
         box :lmx @Box
+        sys.changeParent(item former)
+        itemp :@KernelLmx (cast: (@KernelLmx) @Item)
+        formerp :@KernelLmx (cast: (@KernelLmx) @Former)
+        boxp :@KernelLmx (cast: (@KernelLmx) @Box)
+        fcells :@@ (cast: (@@) formerp\storage)
+        fcells[0] := (cast: (@) @Item)
+        bcells :@@ (cast: (@@) boxp\storage)
         if: 1 = 1
             moveField(item box 1)
-        itemp :@KernelLmx (cast: (@KernelLmx) @Item)
-        boxp :@KernelLmx (cast: (@KernelLmx) @Box)
-        if: itemp\parent != boxp
+        if: bcells[1] != (cast: (@) @Item)
             return: 1
+        if: itemp\parent != boxp
+            return: 2
+        if: fcells[0] != 0
+            return: 3
         return: 0

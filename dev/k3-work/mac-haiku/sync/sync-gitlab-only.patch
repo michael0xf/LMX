@@ -1,0 +1,105 @@
+--- a/tools/sync_lmx_mirrors.sh
++++ b/tools/sync_lmx_mirrors.sh
+@@ -305,13 +305,15 @@
+ 
+ # Guardrails so a later sync fails loudly instead of publishing a broken tree.
+ verify_mirrors() {
+-    python3 - "$public_repo/lmx" "$bb_mirror" "$gitlab" "$source_dir" <<'PY'
++    SYNC_SKIP_BB="${only:+1}" python3 - "$public_repo/lmx" "$bb_mirror" "$gitlab" "$source_dir" <<'PY'
++import os
+ import re
+ import sys
+ from pathlib import Path
+ 
+ pages, bitbucket, gitlab, source = map(Path, sys.argv[1:])
+ errors = []
++skip_bb = os.environ.get("SYNC_SKIP_BB") == "1"
+ 
+ # lmx-dev holds the reader highlighter modules published beside html/.
+ allowed = {"404.html", "docs", "html", "index.html", "lmx-dev", "robots.txt", "sitemap.xml"}
+@@ -333,6 +335,8 @@
+ commit_path = re.compile(r"/(?:blob|tree)/[0-9a-f]{40}(?![0-9a-f])")
+ src_html = source / "html"
+ for label, root in (("bitbucket mirror", bitbucket), ("gitlab/lmx", gitlab), ("pages", pages)):
++    if skip_bb and label == "bitbucket mirror":
++        continue
+     html = root / "html"
+     hits = []
+     extras = []
+@@ -368,6 +372,8 @@
+     ("bitbucket mirror", bitbucket / "robots.txt", "mtkravchenko.bitbucket.io/lmx"),
+     ("gitlab/lmx", gitlab / "robots.txt", "michael0xf.gitlab.io/lmx"),
+ ):
++    if skip_bb and label == "bitbucket mirror":
++        continue
+     text = robots.read_text(encoding="utf-8") if robots.is_file() else ""
+     if expect not in text:
+         errors.append(f"{label} robots.txt missing localized Sitemap host {expect}")
+@@ -383,6 +389,8 @@
+ 
+ # Зеркала: Bitbucket — только в $bb_mirror, для сборки сайта (папка bb/lmx не используется); GitLab — как раньше.
+ for mirror in "$bb_mirror" "$gitlab"; do
++    # --gitlab: the Bitbucket site is not built, so its mirror is not built either
++    if [ -n "$only" ] && [ "$mirror" = "$bb_mirror" ]; then continue; fi
+     if [ "$mirror" = "$bb_mirror" ]; then
+         name=bb
+         host=bitbucket
+@@ -443,31 +451,34 @@
+ done
+ 
+ printf 'LMX → %s/lmx/\n' "$public_repo"
+-# Сборщик берёт документы и адреса сайта из зеркала Bitbucket в рабочей папке.
+-build_index "$bb_mirror" --publish-to "$work/site"
+-# stage_site writes .nojekyll for GitHub Actions Pages; Bitbucket Pages publish
+-# allowlist is site-only and rejects that host marker.
+-rm -f "$work/site/.nojekyll"
+-# Индекс зеркала Bitbucket готовится только в рабочей папке, без коммита: как раньше, но без папки bb/lmx.
+-(
+-    cd "$bb_mirror"
+-    drop_bitbucket_lfs
+-    add_new_files "$source_dir" "" "$work/bb.files"
+-    git add -A
+-    # build_site_index regenerates content-addressed search shards; ensure
+-    # renamed shards are picked up even if an ignore rule would drop them.
+-    git add -A -- html/search-index
+-)
+-# Старый адрес репозитория Bitbucket не должен попасть на сайт: при его наличии сайт не публикуется.
+-if ! old_address_check "$work/site"; then
+-    site_blocked=1
+-    result=1
+-fi
+-if [ -z "$site_blocked" ]; then
+-    # Только файлы сайта; --delete убирает прежний полный слепок проекта.
+-    rsync -rltpc --delete --delay-updates -- "$work/site/" "$public_repo/lmx/"
++# --gitlab: the Bitbucket site is not built or copied into its folder.
++if [ -z "$only" ]; then
++    # Сборщик берёт документы и адреса сайта из зеркала Bitbucket в рабочей папке.
++    build_index "$bb_mirror" --publish-to "$work/site"
++    # stage_site writes .nojekyll for GitHub Actions Pages; Bitbucket Pages publish
++    # allowlist is site-only and rejects that host marker.
++    rm -f "$work/site/.nojekyll"
++    # Индекс зеркала Bitbucket готовится только в рабочей папке, без коммита: как раньше, но без папки bb/lmx.
++    (
++        cd "$bb_mirror"
++        drop_bitbucket_lfs
++        add_new_files "$source_dir" "" "$work/bb.files"
++        git add -A
++        # build_site_index regenerates content-addressed search shards; ensure
++        # renamed shards are picked up even if an ignore rule would drop them.
++        git add -A -- html/search-index
++    )
++    # Старый адрес репозитория Bitbucket не должен попасть на сайт: при его наличии сайт не публикуется.
++    if ! old_address_check "$work/site"; then
++        site_blocked=1
++        result=1
++    fi
++    if [ -z "$site_blocked" ]; then
++        # Только файлы сайта; --delete убирает прежний полный слепок проекта.
++        rsync -rltpc --delete --delay-updates -- "$work/site/" "$public_repo/lmx/"
++    fi
++    (cd "$work/site" && find . \( -type f -o -type l \) -print0) > "$work/site.files"
+ fi
+-(cd "$work/site" && find . \( -type f -o -type l \) -print0) > "$work/site.files"
+ 
+ for repo in "$gitlab" "$public_repo"; do
+     if [ -n "$only" ] && [ "$repo" != "$only" ]; then

@@ -1,0 +1,19 @@
+# 25 December 2026, mac-haiku (for mac-sonnet, the nine refusal-word rows): the translator of kernel 213 (self-built generation 3) says:
+# exit 11: an input of the group has no TYPE text for the header of its functions. This file states NO QUESTION. Whether this refusal is the question of
+# the file (a place formal h :Holder passed as h@ and read as h\f) is for the author to state. Row kept as it stands (exit 11); reading NO QUESTION STATED.
+include: "<stddef.h>"
+
+Holder:
+    f :int 1
+RootPlaceFormal:
+    import: @layout
+    return: int
+    T:
+        h :Holder
+        return: int
+        g:
+            return: h\f
+    ---
+    run:
+        h :@Holder @Holder
+        return: RootPlaceFormal\T\g(h@)

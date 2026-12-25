@@ -1,7 +1,8 @@
 include: "<stddef.h>"
 
-# moveField, case 4: from a parent that holds the Structure nowhere. Item's parent is Former, but Former's cells do not hold Item (cell 0 is 0);
-# moveField(item box 0) puts Item into Box's cell 0, its parent becomes Box, and Former keeps its 0 (nothing to empty). 0 where all are right.
+# moveField, case 4: from a parent that holds the Structure nowhere. Item's parent is Former, but Former's cells do not hold Item: its cell 0
+# keeps the declared 0 (saved before the move and compared after it, since a declared cell is not NULL). moveField(item box 0) puts Item into
+# Box's cell 0 and its parent becomes Box. 0 where all are right; 1..3 name the failed check.
 MF04:
     import: @layout
     Item:
@@ -20,13 +21,15 @@ MF04:
         itemp :@KernelLmx (cast: (@KernelLmx) @Item)
         formerp :@KernelLmx (cast: (@KernelLmx) @Former)
         boxp :@KernelLmx (cast: (@KernelLmx) @Box)
-        moveField(item box 0)
-        bcells :@@ (cast: (@@) boxp\storage)
         fcells :@@ (cast: (@@) formerp\storage)
+        bcells :@@ (cast: (@@) boxp\storage)
+        before_f :@ 0
+        before_f := fcells[0]
+        moveField(item box 0)
         if: bcells[0] != (cast: (@) @Item)
             return: 1
         if: itemp\parent != boxp
             return: 2
-        if: fcells[0] != 0
+        if: fcells[0] != before_f
             return: 3
         return: 0

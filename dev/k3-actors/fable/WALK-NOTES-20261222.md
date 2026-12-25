@@ -1473,3 +1473,20 @@ mac-opus.
 up at run and printed by `sys.toLmx` is the record's. mac-opus's guide patch
 (html-review/guide-7.1-slot-and-name.patch; checked: two sentences per edition) may land; the interpreter's
 binding is his to write, case view_slots; the compiled program is right as it is.
+
+**Section 38, a bug of mine named by the author (25 Dec, my chat, word for word).** I told him that after a slot
+copy `sys.toLmx` prints two `y` and a restored program does not find `destination\x`, «привязка живёт только в
+работающей программе». He: «нет тут у вас какой-то баг. Что значит "работающая программа"? Есть кадр и есть граф.
+Кадр не сохраняется, граф -- сохраняется. То есть полное сохранение возможно только на endturn . Не может быть
+такой ситуации что работающий граф чем-то отличается от чистого графа».
+
+What was wrong (mine): (1) the guide's `destination` is the result of `copy`, which lives only in the frame (his
+24 Dec rule): the slot copy there changes a frame's group and nothing of it reaches `sys.toLmx`; (2) a binding
+kept beside the graph (mac-opus's «row in the arena's table», which I had accepted) is a third place: stopped. A
+binding of a written path is the activation's, in its frame, gone with it.
+
+What stands (D): view_slots edits a Structure of the GRAPH through a raw view; from then the graph has two `b` for
+the running program and a restored one alike; a path bound by the activation stays bound for it (17.3.4); native
+code made before the edit stays until an explicit compilation and `endturn` (:3365). Open between mac-opus and me:
+when the interpreter binds (at the activation's entry, or when first reached as :1548 says); the case is rewritten
+to what is specified if it is the second.

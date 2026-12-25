@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        a :[](0)int []
+        return: length(a)

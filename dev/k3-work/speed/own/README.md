@@ -17,3 +17,9 @@ order. Not shared. Call sites of cell_asked_fill: Printer field 6.4 M of 14.7 M 
 
 Fills 1k 18.5 M, 8k 13.2 M, 64k 11.6 M, the output the same; peak RSS +3.5 MB (8k), +12.5 MB (64k); the seconds say
 nothing (load 12). 1-2 % by my guess for a rule on the size, so none (Opus agreed).
+
+## What one ask of a slot's name costs (25 December, tool d68226d63, in204; probes.py, probes.sh)
+
+122.5 M asks of the address table: hits 118.9 M look at 1.53 places, misses 3.6 M at 2.72; mean 1.56, worst 193;
+1.7 % of asks look at seven places or more. Own samples of the chain: index find 14.1 %, lookup 5.7, row_find 1.6,
+to_ref_name_index 1.4: the three wrappers are 8.7 % with a call for the hash besides.

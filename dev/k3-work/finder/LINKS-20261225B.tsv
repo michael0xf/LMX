@@ -1,0 +1,17 @@
+part	status	file	line	label	target	detail
+summary	INFO	174 changed pages (html/reading, html/operators, both semantics and guides, docs/core_catalog/reading, docs/runtime_server, tools/astra_mcp, lmx-dev/libraries/catalogue; all changed .md)				checked against main 18d40844e (HEAD at the last run). Own links of changed pages: 235113 in total, 181918 internal and resolved; external links not checked as asked. Anchor rule: html/reader.js 887-890 (heading md-slug, dedupe -1,-2) and 316 (explicit <a id> -> md-id); navigation.js 547 accepts #x as md-x or x.
+1-own-links	NONE-BROKEN					no link of a changed page points to a missing file or a missing anchor (after the two artifacts below)
+1-own-links	FALSE-POSITIVE	html/LMX_semantics.en.md	2083		(3)	not a link: `\[\](3)` inside an image alt text, the brackets are escaped; the file is html/3 only to the parser
+1-own-links	FALSE-POSITIVE	html/LMX_semantics.ru.md	2083		(3)	as the line above
+2-from-elsewhere	NONE					0 links from html, docs, LMX_blog, dev/k3-actors/fable, work_plan.md to an anchor that 063a7e7ca removed
+2-removed-anchors	INFO	tools/astra_mcp/README.md				the patch removed 3 heading anchors: md-запуск, md-протокол-и-инструменты, md-выполнение-и-отмена-в-astra (headings renamed to 'Прежний вход на Python', 'Протокол и инструменты прежнего сервера', 'Выполнение и отмена в прежнем сервере'); no explicit <a id> was removed (0 lines in the patch)
+3-editions	NONE	all 83 pairs				heading count and levels equal in both editions of every pair
+3-editions	ORDER-ONLY-NEW	html/operators/sys.ru.md	93		../reading/json.md#reading-example-json-parse	INTRODUCED BY 063a7e7ca: the same two internal links in the same line, in the reverse order (en: ../operators.md#operator-paths first; ru: ../reading/json.md first); before the patch the order matched
+3-editions	ORDER-ONLY-OLD	html/LMX_semantics.ru.md	70		#primitive-graph-values	same set of internal links, different order (first at link 35: en operators/graph.md#base-field-paths); already so before the patch
+3-editions	LINKS-DIFFER-OLD	html/reading/events-async.ru.md	233		../textbook/textbook.md#paint-once	ru links the textbook where en links video-frames.md#reading-content (one link each); already so before the patch
+3-editions	LINKS-DIFFER-OLD	html/reading/fieldbus.ru.md	175		../textbook/textbook.md#valve-test	ru: textbook; en: feedback-control.md#reading-content; already before the patch
+3-editions	LINKS-DIFFER-OLD	html/reading/memory.ru.md	199		../textbook/textbook.md#paint-once	ru: textbook; en: gui.md#reading-content; already before the patch
+3-editions	LINKS-DIFFER-OLD	html/reading/pixels.ru.md	749		../textbook/textbook.md#frame-size	ru: textbook; en: video-frames.md#reading-content; already before the patch
+3-editions	ANCHOR-ONLY-RU-OLD	html/LMX_semantics.ru.md	169		152-адаптеры-и-общие-правила-вызова	explicit anchor only in ru (en 269, ru 270); already before the patch
+3-editions	ANCHOR-ONLY-RU-OLD	html/operators/math.ru.md			примеры-адаптеров-на-lmx	explicit anchor only in ru (en 282, ru 283); already before the patch
+note	METHOD					language-specific names (x.en.md / x.ru.md, figures *.en.svg / *.ru.svg, lang=en / lang=ru) are treated as the same link; external links excluded; the set comparison is over internal links; the order comparison is reported separately. Reader routes (read.html?doc=) are checked against the doc file and the anchor, as the reader does.

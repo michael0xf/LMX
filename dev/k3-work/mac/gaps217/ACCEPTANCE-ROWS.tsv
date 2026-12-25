@@ -1,0 +1,5 @@
+l2_gap_run	l2_gap_run.lm2	GapRunCase\run	0	mac: a method named run of a module that is no method is called like another (L2-GAPS 4)
+l2_gap_field	l2_gap_field.lm2	GapField\run	0	mac: @ of a field of a record of C held by value (L2-GAPS 3)
+l2_gap_cfield	l2_gap_cfield.lm2	GapCFieldCase\run	0	mac: a pointer to a TYPE of C in a field of DATA, read by its path (L2-GAPS 2)
+l2_gap_index	l2_gap_index.lm2	GapIndex\run	0	mac: a macro of C as the index of a pointer
+l2_gap_sizeof	l2_gap_sizeof.lm2	GapSize\run	0	mac: the size of a typed pointer, sizeof(@char)

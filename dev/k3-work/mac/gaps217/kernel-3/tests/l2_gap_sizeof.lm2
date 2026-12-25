@@ -1,0 +1,10 @@
+# The size of a typed pointer (L2-GAPS, mac, 25 December 2026)
+GapSize:
+    import: @layout
+    return: int
+    run:
+        if: sizeof(@char) != sizeof(@)
+            return: 1
+        if: sizeof(@@char) = 0U
+            return: 2
+        return: 0

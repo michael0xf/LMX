@@ -6,4 +6,9 @@ Only a path of plain names that ends at a Structure of one expression by a sign 
 
 Tests: block_path (nine checks; a twin that wants 211 for 210 gives 2), refused_block_path.
 
-PROOF (RP21, macOS, 25 December, over 212, 222390610, by the short way, with wide-operands, address-row, called-pointer and named-blocks-2): generations equal, C 16dc18799ff81994; the C and text of main by the two tools the same; 255 cases asked, 255 passed.
+## Turned round, 25 December (opus: it cost 4.4 % of the calls of 214)
+The first form asked every path «do you end at a block?» before its own answer: 461 606 asks in one translation of the kernel. Now the ordinary walk of the path is asked first, and the question stands only where it has ended at a Structure and a value is due (`state\block_due`, set where a path stands as an operand; `out\path_block` tells the text stage): 139 asks. Calls of one translation of 213 (Mac, calls_mac.sh): 213 2 461 509 685, with this 2 460 848 012. layout.lm2 and walk.lm2; over 213.
+
+PROOF of the first form (RP21, macOS, 25 December, over 212, 222390610, by the short way, with wide-operands, address-row, called-pointer and named-blocks-2): generations equal, C 16dc18799ff81994; the C and text of main by the two tools the same; 255 cases asked, 255 passed.
+
+PROOF of this form (RP23, over 213): running, not ended.

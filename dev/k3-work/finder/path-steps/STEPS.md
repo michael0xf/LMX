@@ -25,7 +25,7 @@ Every name lookup goes through `Names\arena_slot\lookup` (names.lm2:249-258), wh
 | walk, scan of a container's names | walk.lm2:6100 (`state_container_limit_into_to_int\scan`) | the cells of a container that declare the name wanted, through a name index keyed by the name's address (`state\wanted`) | fact |
 | walk, the name index itself | walk.lm2:5989 (`state_container_to_ref_index\get`) | builds the index once per container and kept in WalkState (`state\scopes`, `state\scope_table`, :5994-6011) | fact |
 | walk, cell facts | graph.lm2:75-87 (`cell_asked\fill`) | `name := Names\arena_slot\lookup(arena place)` for one cell; the walk reads it into a local record (14 uses in walk.lm2) | fact |
-| walk, a path through a pointer | walk.lm2 HEAD :2099-2200 (`state_through_text_to_int`, `state_through_to_int`) | `Graph\cell_asked\fill` then `asked\name = step`, per step, each time | fact |
+| walk, a path through a pointer | walk.lm2 at 7961971ff (join206 HEAD) :2099-2200 (`state_through_text_to_int`, `state_through_to_int`); not checked on origin/main | `Graph\cell_asked\fill` then `asked\name = step`, per step, each time | fact |
 | walk, holder and name | walk.lm2:14118 (`state_holder_name_to_ref_lmx`), :14890 (`state_name_to_ref_lmx`), :17538 (`state_slot_text_to_int`) | name to Structure by the scans above; 22 + 61 + 98 call sites | fact for the method names; the lookups inside not read one by one |
 | walk, duplicates refused | walk.lm2:1958, :2168, :2287, :2990 (`met\hits != 1`) | a name with two declarations gives a refusal, not a choice | fact |
 | builder, path head and steps | builder.lm2:304, :316 (`Names\arena_slot\lookup(arena first + step)`) | steps resolved at build time through the Builder levels (`arena_level_name_to_ref_lmx\only` / `upward`) | fact |
@@ -33,7 +33,7 @@ Every name lookup goes through `Names\arena_slot\lookup` (names.lm2:249-258), wh
 | interpreter, slot of a frame | interpreter.lm2:1573 (`state_slot_name_record_to_int\declare`) | `Names\arena_slot\lookup(arena old + position) = name` for each declarer of the frame | fact |
 | interpreter, name to Structure | interpreter.lm2:1940 (`state_name_to_ref_lmx`) | name to Structure; 157 lookups in interpreter.lm2 overall | fact for the method name only |
 | interpreter, posts | interpreter_post.lm2:341 | compares `first\parent` with the root (not a step name) | fact |
-| L1 emitter, step to text | l1_emit_expr.lm2:~1055-1060 (`L1Graph\cell_name\lookup`), l1_graph.lm2:132-140 (`cell_name\lookup`) | the emitter writes `->` and the spelling of each step | fact |
+| L1 emitter, step to text | l1_emit_expr.lm2:~1055-1060 (`L1Graph\cell_name\lookup`; file unchanged in join206), l1_graph.lm2:132-140 (`cell_name\lookup`) | the emitter writes `->` and the spelling of each step | fact |
 | L1 path, step text | l1_path.lm2:59-86 (`holding\name(up holder)`) | the spelling of a step, used to write the path text | fact |
 | writer, cell spelling | writer.lm2:1386-1395, 1635-1645 (`cell:` with kind atom) | writes `Writer\state_name\written(state\walk\name)`; `state\walk\name` is the cell's own name from `cell_asked` | fact |
 | graph_tool, printing of a name | graph_tool.lm2:1323-1330 (`characters:`), 8 lookup sites | prints the cell's own spelling; the test for a spelling is `object\parent = arena\root` | fact |

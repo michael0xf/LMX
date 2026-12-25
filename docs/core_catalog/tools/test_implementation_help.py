@@ -141,12 +141,12 @@ class ImplementationLinksTests(unittest.TestCase):
                                "note": "Existing example evidence.", "sha256": "a" * 64}]}
         before = deepcopy(topic)
         text = "\n".join(source_section(topic, [location()]))
-        self.assertIn('int: line := 7', text)
-        self.assertIn('int: line := 27', text)
+        self.assertIn('line :int 7', text)
+        self.assertIn('line :int 27', text)
         self.assertIn('nativeImplementation000:', text)
-        self.assertIn('kind := "c_source"', text)
-        self.assertIn('viewerEn := "../../../html/read.html?', text)
-        self.assertIn('viewerRu := "../../../html/read.html?', text)
+        self.assertIn('kind :[]char "c_source"', text)
+        self.assertIn('viewerEn :[]char "../../../html/read.html?', text)
+        self.assertIn('viewerRu :[]char "../../../html/read.html?', text)
         self.assertIn('#line-27', text)
         self.assertEqual(topic, before)
 

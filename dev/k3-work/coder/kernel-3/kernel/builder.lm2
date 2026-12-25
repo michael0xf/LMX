@@ -669,8 +669,8 @@ immutable:
                     told@ := 4
                     return: 0
                 owner :@KernelLmx (cast: (@KernelLmx) root_slot@)
-                if: row != 0 && row\names[at] != 0
-                    row\resolved[at] := (cast: (@) owner)
+                if: row != 0
+                    Builder\row_name_cell_to_int\kept(row word owner)
                 return: owner
         ---
         arena_operand_name_to_int:
@@ -800,6 +800,17 @@ immutable:
             name :@KernelLmx
             cell :@KernelLmx
             return: int
+            # the source of an import that the root's walk found, kept beside its word; the entry counts no Structure of the level. Where memory is short nothing is kept
+            kept:
+                if: (row\used + 1U) * 2U >= row\buckets
+                    if: Builder\row_to_int_wide\grow(row) != 0
+                        return: 1
+                spot :size_t Builder\row_name_to_size_t\place(row name)
+                if: row\names[spot] = 0
+                    row\names[spot] := (cast: (@) name)
+                    row\used := row\used + 1U
+                row\resolved[spot] := (cast: (@) cell)
+                return: 0
             # one Structure of the name more: the cell kept is the last one met, as the scan keeps it. 1 where memory is short
             put:
                 if: (row\used + 1U) * 2U >= row\buckets

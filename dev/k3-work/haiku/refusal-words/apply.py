@@ -296,6 +296,14 @@ def main():
                     if n:
                         new_text = pat.sub(lambda m, nn=new: m.group(1) + nn, new_text)
                         asks_changed[name] += n
+                # the two `square [` lines (refused_rows_b:54 and c:70, the same program `xs :[2]Model [0 0]`): the printed line that the 217 tool gives for it
+                # (25 December, 15:3x, checked by the tool alone: "A square operation (indexing or an axis list) in this position is not written yet. [").
+                # That line is the sentence of the TYPE place (walk: a square field that is not an index); the place is not one of the array-block sentences.
+                square_old = '"' + HEAD + 'square ["'
+                square_new = '"A square operation (indexing or an axis list) in this position is not written yet. ["'
+                if square_old in new_text:
+                    asks_changed[name] += new_text.count(square_old)
+                    new_text = new_text.replace(square_old, square_new)
                 test_files[p] = (text, new_text)
 
     # the heads that stay: any test line or table row still carrying the head is reported (its expectation is not changed here)

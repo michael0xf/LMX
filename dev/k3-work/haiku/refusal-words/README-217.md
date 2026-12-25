@@ -24,8 +24,8 @@ Origins: list 230, list (key) 7, own 3, sentence key 178, variable 5.
 ## Ask arguments changed
 
 - refused_rows_a.lm2: 7
-- refused_rows_b.lm2: 3
-- refused_rows_c.lm2: 2
+- refused_rows_b.lm2: 4
+- refused_rows_c.lm2: 3
 - refused_rows_d.lm2: 7
 - refused_rows_e.lm2: 1
 - refused_rows_f.lm2: 3
@@ -38,30 +38,30 @@ Origins: list 230, list (key) 7, own 3, sentence key 178, variable 5.
 - key group_of_many prints 2 texts (its rows are not changed here)
 - key sign prints 2 texts (its rows are not changed here)
 - key array prints 2 texts (its rows are not changed here)
-- refused_rows_b.lm2: 1 ask lines keep the head (not changed here)
-- refused_rows_c.lm2: 2 ask lines keep the head (not changed here)
+- refused_rows_c.lm2: 1 ask lines keep the head (not changed here)
 - refused_rows_d.lm2: 1 ask lines keep the head (not changed here)
 
 ## Problems
 
 
-## Result of the 217 run (haiku, 25 December 2026, about 15:30)
+## Update (haiku, 25 December 2026, about 15:35): the two `square [` lines, and the look over the sentences
 
-Tree: kernel 215 (`fd4d6a9c3`) with apply v4 (main `6433f2329`), built in WSL as `/tmp/k3-haiku-217`; product 2 = `/tmp/k3-haiku-217-gen/b/3/lmx`.
+1. The two `square [` acceptance lines (refused_rows_b:54, refused_rows_c:70) are now set by apply.py to the line that the 217 tool prints for the program `xs :[2]Model [0 0]` (checked by the tool alone, product 2, at 15:3x):
+   `A square operation (indexing or an axis list) in this position is not written yet. [` then `in RefusedStructureZeros\run`.
+   That line is the sentence of the TYPE place: the walk's square field that is not an index (walk, the note of `state_slot_out_to_int`, the square field branch; the wanted name does not end with `[`). The two programs therefore do not reach the array-block sentences A and B at all.
+   Consequence: the 125-case result of the run (123 PASS, two FAIL) is expected to become 125 PASS on a rebuilt tree, because only these two expectations differed. NOT yet run: the rebuild and the acceptance follow after 16:00.
 
-- Generations: `GENERATIONS EQUAL` (products 2 and 3 byte-equal). Product 1 (the 215 tool) differs in 2 C lines, expected: the translator writes new text for the changed notes.
-- Acceptance: 125 cases (105 refused rows, `refused_rows_a..g` (7 cases), `context_*` (13), `walk_check`): 123 PASS, 2 FAIL.
-  - All 105 refused rows PASS, including the 16 table rows changed by this script (14 by the printed text, 2 rule-word rows: `test_expression`, `test_unreadable`).
-  - All 13 `context_*` PASS; `walk_check` PASS.
-  - FAIL `refused_rows_b` (first row that differs: `refused_structure_zeros`, ask at line 54, expected `a form is not written yet: square [`).
-  - FAIL `refused_rows_c` (first row that differs: `refused_structure_array`, ask at line 70, same expectation).
+2. The look over the keys with several sentences (the printed texts in REPORT-217-notes.tsv):
+   - declaration (2): `This single declaration is not written yet in this position.` / `A declaration written as a value in this position is not written yet.` — each names its own place. Kept.
+   - depth (3): `Internal limit: ... has no room here`, `The depth modifier (depth:) of a path is not written in this position.`, `A depth or index path that names no place of the graph is not written yet.` — each is particular. Kept.
+   - group_of_many (2): `A group that holds several values here is not written yet.` / `A group of several parts used where one operand is expected is not written yet.` — distinct; kept.
+   - sign (2): `... in an expression ...` / `... in a prefix or suffix position ...` — the position is what differs; kept.
+   - array (2): `An operator applied to a whole Array is not written yet.` (x3) and `This Array operation is not written yet.` (line 13091) — the last is generic: PROPOSAL, read its condition at 13091 before the text is chosen. Not applied.
+   - square (7): PROPOSALS, not applied (each draft needs the condition read above the call and a rebuild):
+     * the TYPE place (the line above): `A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet.`
+     * A, the empty block (`length(block) = 0`): `An empty square block [] is not written as a value here yet.`
+     * A, the kind branch (`kind = 0 || status != 0`): `The TYPE of this Array is not one the translator writes yet, so its square block is not written in this form.`
+     * B, the item loop (an item that is not a `name := value` pair): `A square block whose items are not named pairs (name := value) is not written as an Array's value yet.`
+     Opus's example «an Array of Structures cannot be filled from a list of numbers yet: write the Structures one by one» belongs to the Array-of-Structures case AFTER the TYPE is accepted; the program `xs :[2]Model [0 0]` is refused at the TYPE first, so this example is not the text of its place.
 
-Open (not changed, as Opus asked): the two expectations quote the key `square`, which prints one of seven texts. Both embedded programs are the same shape, `xs :[2]Model [0 0]` (an Array of Structures with a square block of numbers). Their path is `state_slot_indent_text_to_int > array_block`. Two candidate texts there:
-- A `An Array written as a square block is not written in this form.` (the `kind = 0 || status != 0` branch, before the item loop);
-- B `A square region used to construct an Array is not written in this form.` (the item loop: the first item is not a `name := value` frame).
-Which one fires depends on what `classify` gives for the head `[2]Model` (walk.lm2 classify, line about 4563). To be decided by a probe with each candidate, then the two ask lines take the sentence that the probe prints.
-
-Known limits of this script (kept for 216):
-- Keys with two or more texts (depth 3, square 7, declaration 2, group_of_many 2, sign 2, array 2) are not changed by the script; their table rows are reported, and their ask lines are left as they are (only `square` has ask lines of its own: the two above).
-- The warnings count the head in comment prose too; the real count of ask lines that keep the head is the two `square` lines.
-- Kernel text growth: walk +25 lines (2 in the note definition: the parameter and the body; 23 bookkeeping lines for saves, restores and resets of form_sentence), unit +5 (4 resets and 1 more line in the print), layout +2 (comment and field).
+3. Not done before 16:00: the proposals of (2) are not applied (their rebuild and acceptance are after 16:00); apply.py changes the two asks only.

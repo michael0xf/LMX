@@ -1,0 +1,13 @@
+diff --git a/docs/core_catalog/tools/build_adapter_drafts.py b/docs/core_catalog/tools/build_adapter_drafts.py
+index d68eed7f6..208dfeba4 100644
+--- a/docs/core_catalog/tools/build_adapter_drafts.py
++++ b/docs/core_catalog/tools/build_adapter_drafts.py
+@@ -661,7 +661,7 @@ def source_locations(text, filename=None):
+             locations[path] = number
+             stack.append((indent, match[1]))
+         else:
+-            match = re.match(r"([A-Za-z_]\w*)\s+:(?![=:])", body) or re.match(r"(?:@[^:]+:\s+|)([A-Za-z_]\w*)(?:\s+::|\s+(?::=\s+)?[A-Za-z_]\w*\\)", body)
++            match = re.match(r"([A-Za-z_]\w*)\s+:(?![=:])", body) or re.match(r"(?:@[^:]+:\s+|)([A-Za-z_]\w*)(?:\s+::|\s+(?::=\s+)?[A-Za-z_]\w*[\\.])", body)
+             if match:
+                 path = "\\".join([name for _, name in stack] + [match[1]])
+                 if path in locations:

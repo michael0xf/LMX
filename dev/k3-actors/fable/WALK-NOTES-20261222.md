@@ -1846,3 +1846,9 @@ full road (49 equal, one has no C by either at an equal outcome); with the kerne
 the nearer place» changes nothing. Written to mac-opus; the patch waits for Opus's «go on». Step 2 begun: F through
 `import: @X` (the level's own declarations → all imports in order → the climb; two different Structures are two
 bearers, the same one twice is one; `K.*` still a retreat).
+
+**Section 47, speed's answer (25 Dec):** the counters by spelling stand against the code he knows; not built yet
+(Opus orders what is first). The validation IS made at the entry of a method call
+(`Interpreter state_group_method_to_int started` calls `found`); there is no check after a machine call inside a
+frame — «after every return» meant that each return ages the lists, so the next entry asks. K, the free names of a
+method, is not counted yet; he counts it before building.

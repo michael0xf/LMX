@@ -1606,3 +1606,29 @@ dropped).
   rightly taken out of 208 for that one.
 - (D) To measure the interpreter itself, the cases are handed as a graph without rows (a text read at run by
   `sys.fromLmx`); the count «right 397 of 730» covers only what has no machine code.
+
+**The ring check in every mode: the author's «Да» (25 Dec, my chat).** After I explained the ring, speed's measure
+and the two Russian sentences, he answered «Да». mac-opus's ring-check-13.6.patch lands (Opus), the same four
+sentences go into docs/spec through provenance, and the check goes into the emitter of `sys.changeParent` for
+native L2.
+
+## 41. `moveField`: the call and its corners (25 Dec; Opus's three questions; D where marked; nothing run)
+
+The word is nowhere in the kernel (mac-opus, Opus). The books: 13.6 (:2382) «The `moveField` method moves an
+existing Structure to a selected element of the destination parent. It stores the Structure's address in that
+element, changes its `parent`, and empties its former slot. Its name and the indexes of other elements remain
+unchanged. The operation combines an element store, `sys.changeParent`, and an occurrence lookup in the former
+parent. The destination index is checked at the current execution level.»; html/operators/graph.en.md :97 lists it
+among the common graph methods; operators/sys.en.md :46 «The common method `moveField`»; the guide :1469.
+
+1. Bare `moveField(@Struct, @Parent, index)`: the books name and place it (not `sys.`; the author's 7 Dec word is
+   about operators we add). Order (D): the number beside what it counts — the element of the parent.
+2. The former slot gets 0, the length stays. An occupied destination is replaced as by any element store; the one
+   put out keeps its `parent` header (:2396). No refusal for that. Index checked at the execution level; no append.
+3. No former parent, or a former parent holding it in no slot: nothing emptied, the move goes. Exactly one slot:
+   emptied. More than one slot: refused by words, nothing changed (D) — «its former slot» is one, and 13.5 takes
+   the same line («An absent field or more than one occurrence is an error»); the program names the slot itself.
+Corners: within one parent the old slot is found before the store; onto its own slot nothing changes; a move into
+itself or a descendant is refused in every mode (13.6, landed 25 Dec, 8d7e9bb41). The name goes with the record.
+To be written by mac-haiku (Opus's placing), with a case for each corner; then the kernel's own «store, change the
+parent, empty the old slot» places use it (the author, 7 Dec), after a search by finder.

@@ -1,0 +1,25 @@
+include: "<stddef.h>"
+
+# a chain whose middle method takes the name in its own line: the writer changes the middle one's copy (LMX_semantics 17.3.4)
+Context:
+    context: x :int
+    Worker:
+        work:
+            x := 9
+
+Middle:
+    return: int
+    through:
+        context: x :int
+        Context\Worker\work()
+        return: x
+
+ContextMiddle:
+    import: @layout
+    return: int
+    run:
+        context: x :int 6
+        y :int Middle\through()
+        if: y * 10 + x != 96
+            return: 1
+        return: 0

@@ -1,0 +1,22 @@
+include: "<stddef.h>"
+
+# the middle method declares the name without `context:`: its place is the nearest, and a direct write to it is refused (17.3.3)
+Context:
+    context: x :int
+    Worker:
+        work:
+            x := 9
+
+Middle:
+    return: int
+    through:
+        x :int 3
+        Context\Worker\work()
+        return: x
+
+RefusedContextMiddle:
+    import: @layout
+    return: int
+    run:
+        context: x :int 6
+        return: Middle\through()

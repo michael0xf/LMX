@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        numbers :[]int [4 5]
+        p :@[]int @numbers
+        other :[]int [8]
+        return: type(p) = type(other)

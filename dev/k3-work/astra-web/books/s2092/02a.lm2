@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        u :[]int [1 2 3]
+        b :[3]int [0 0 0]
+        b := u
+        return: b[1]

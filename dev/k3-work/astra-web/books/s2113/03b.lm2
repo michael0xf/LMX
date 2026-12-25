@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        a :[]int [1 2 3]
+        sys.reserve(a, 12)
+        return: a[3]

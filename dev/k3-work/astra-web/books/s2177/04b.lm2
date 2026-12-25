@@ -1,0 +1,8 @@
+Record:
+    first :int 8
+    second :double 3.5
+Probe:
+    return: int
+    run:
+        refs :[]lmx types(@Record)
+        return: length(refs) = 2 && refs[1] = type(Record\first)

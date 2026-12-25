@@ -17741,8 +17741,57 @@ immutable:
                 number :size_t 0U
                 start :size_t 0U
                 p :size_t 0U
-                while: program != 0 && p < shapes\used (if(shapes\bytes[p] != '\n', (p := p + 1U, continue)), if(NativeThunks\text_bytes_count_number_to_int\c_thunk(shapes\bytes + start, p - start, number, table, thunks, "LmProgramC") != 0, (return(1))), number := number + 1U, p := p + 1U, start := p)
-                if: number != 0U (if(LowerOut\text_word_to_int\add(methods, "LmProgramC:\n    thunk:\n        actuals :@@\n        result :@\n        failure :@\n        entry :@\n        graph :@\n        return: int\n") != 0 || LowerOut\text_bytes_count_to_int\add(methods, thunks\bytes, thunks\used) != 0, (return(1))))
+                # a call written only under `os:` has its thunk there too: a text for each row of the table of targets and the last for `default:`. The natives are written by
+                # the L1 writer (kernel/l1_emit_fn.lm2): the body of `default:` stands in the module itself, and each named branch in the top group `os:` under the same path
+                named :int 0
+                while: Target\row_column\cell((cast((size_t), named)), 0) != 0 (named += 1)
+                every :int (1 << (named + 1)) - 1
+                under :@@ (cast((@@), Memory\count_size\allocate(8U, sizeof(@))))
+                if: under = 0 || named >= 8 (return(1))
+                row :int 0
+                while: row <= named (under[row] := (cast((@), LowerOut\to_ref_text\new())), if(under[row] = 0, (return(1))), row += 1)
+                while: program != 0 && p < shapes\used (
+                    if: shapes\bytes[p] != '\n' (p := p + 1U, continue),
+                    mask :int (cast((int), shapes\bytes[start])) - '0',
+                    if: mask = every (if(NativeThunks\text_bytes_count_number_to_int\c_thunk(shapes\bytes + start + 1U, p - start - 1U, number, table, thunks, "LmProgramC\\thunk") != 0, (return(1)))),
+                    else:
+                        one :@LowerText LowerOut\to_ref_text\new()
+                        stub :@LowerText LowerOut\to_ref_text\new()
+                        if: one = 0 || stub = 0 || NativeThunks\text_bytes_count_number_to_int\c_thunk(shapes\bytes + start + 1U, p - start - 1U, number, table, one, "LmProgramC\\thunk") != 0 || LowerOut\text_word_to_int\add(stub, "        s") != 0 || LowerOut\text_number_to_int\write(stub, number) != 0 || LowerOut\text_word_to_int\add(stub, ":\n            return: 1\n") != 0 (return(1))
+                        # the row names a thunk that stands on every platform and calls the one under `os:`: a const table takes no name of a method that has only branches
+                        # the natives are L1, where a method is called by its C name
+                        under_path :@LowerText LowerOut\to_ref_text\new()
+                        if: under_path = 0 || LowerOut\text_word_to_int\add(under_path, "LmProgramC\\thunk_os\\s") != 0 || LowerOut\text_number_to_int\write(under_path, number) != 0 (return(1))
+                        under_name :@char L1CName\name(0, 0U, 0U, under_path\bytes, under_path\used)
+                        if: under_name = 0 || LowerOut\text_word_to_int\add(thunks, "        s") != 0 || LowerOut\text_number_to_int\write(thunks, number) != 0 || LowerOut\text_word_to_int\add(thunks, ":\n            return: c.") != 0 || LowerOut\text_word_to_int\add(thunks, under_name) != 0 || LowerOut\text_word_to_int\add(thunks, "(actuals, result, failure, entry, graph)\n") != 0 (return(1))
+                        Memory\address\free(under_name)
+                        LowerOut\text_to_int\release(under_path)
+                        other :int (mask >> named) & 1
+                        row := 0
+                        while: row <= named (
+                            here :int (mask >> row) & 1,
+                            # a named branch stands only where its platform differs from what `default:` does; `default:` stands always
+                            if: row = named || here != other (body :@LowerText stub, if(here != 0, (body := one)), if(row = named, (if(LowerOut\text_bytes_count_to_int\add((cast((@LowerText), under[row])), body\bytes, body\used) != 0, (return(1))))), else(if(NativeThunks\text_bytes_count_text_to_int\indented(body\bytes, body\used, (cast((@LowerText), under[row]))) != 0, (return(1))))),
+                            row += 1
+                        )
+                        LowerOut\text_to_int\release(one)
+                        LowerOut\text_to_int\release(stub),
+                    number := number + 1U,
+                    p := p + 1U,
+                    start := p
+                )
+                if: number != 0U (
+                    if: LowerOut\text_word_to_int\add(methods, "LmProgramC:\n") != 0 (return(1)),
+                    if: thunks\used != 0U && (LowerOut\text_word_to_int\add(methods, "    thunk:\n        actuals :@@\n        result :@\n        failure :@\n        entry :@\n        graph :@\n        return: int\n") != 0 || LowerOut\text_bytes_count_to_int\add(methods, thunks\bytes, thunks\used) != 0) (return(1)),
+                    plain :@LowerText (cast((@LowerText), under[named])),
+                    if: plain\used != 0U && (LowerOut\text_word_to_int\add(methods, "    thunk_os:\n        actuals :@@\n        result :@\n        failure :@\n        entry :@\n        graph :@\n        return: int\n") != 0 || LowerOut\text_bytes_count_to_int\add(methods, plain\bytes, plain\used) != 0) (return(1)),
+                    opened :int 0,
+                    row := 0,
+                    while: row < named (held :@LowerText (cast((@LowerText), under[row])), if(held\used != 0U, (if(opened = 0, (if(LowerOut\text_word_to_int\add(methods, "os:\n") != 0, (return(1))), opened := 1)), if(LowerOut\text_word_to_int\add(methods, "    ") != 0 || LowerOut\text_word_to_int\add(methods, Target\row_column\cell((cast((size_t), row)), 0)) != 0 || LowerOut\text_word_to_int\add(methods, ":\n        LmProgramC:\n            thunk_os:\n                actuals :@@\n                result :@\n                failure :@\n                entry :@\n                graph :@\n                return: int\n") != 0 || LowerOut\text_bytes_count_to_int\add(methods, held\bytes, held\used) != 0, (return(1))))), row += 1)
+                )
+                row := 0
+                while: row <= named (LowerOut\text_to_int\release((cast((@LowerText), under[row]))), row += 1)
+                Memory\address\free((cast((@), under)))
                 if: LowerOut\text_word_to_int\add(methods, "const:\n    lm_program_c_rows :[]lm_c_row [") != 0 || LowerOut\text_bytes_count_to_int\add(methods, table\bytes, table\used) != 0 || LowerOut\text_word_to_int\add(methods, "[0 0 0]]\n") != 0 (return(1))
                 LowerOut\text_to_int\release(thunks)
                 LowerOut\text_to_int\release(table)
@@ -17859,13 +17908,24 @@ immutable:
                 if: LowerOut\text_word_to_int\add(thunks, "\n            return: 0\n") != 0 (return(1))
                 # the row: the name, the key (what follows the name), the C name of the thunk
                 path :@LowerText LowerOut\to_ref_text\new()
-                if: path = 0 || LowerOut\text_word_to_int\add(path, shape_prefix) != 0 || LowerOut\text_word_to_int\add(path, "\\thunk\\s") != 0 || LowerOut\text_number_to_int\write(path, number) != 0 (return(1))
+                if: path = 0 || LowerOut\text_word_to_int\add(path, shape_prefix) != 0 || LowerOut\text_word_to_int\add(path, "\\s") != 0 || LowerOut\text_number_to_int\write(path, number) != 0 (return(1))
                 c_name :@char L1CName\name(0, 0U, 0U, path\bytes, path\used)
                 if: c_name = 0 || LowerOut\text_word_to_int\add(out, "[\"") != 0 || LowerOut\text_bytes_count_to_int\add(out, name, name_size) != 0 || LowerOut\text_word_to_int\add(out, "\" \"") != 0 || LowerOut\text_bytes_count_to_int\add(out, line + name_size + 1U, size - name_size - 1U) != 0 || LowerOut\text_word_to_int\add(out, "\" ") != 0 || LowerOut\text_word_to_int\add(out, c_name) != 0 || LowerOut\text_word_to_int\add(out, "] ") != 0 (return(1))
                 Memory\address\free(c_name)
                 LowerOut\text_to_int\release(path)
                 LowerOut\text_to_int\release(call)
                 LowerOut\text_to_int\release(key)
+                return: 0
+        # the lines of a text two levels deeper, added to out
+        text_bytes_count_text_to_int:
+            bytes :@char
+            count :size_t
+            out :@LowerText
+            return: int
+            indented:
+                from :size_t 0U
+                at :size_t 0U
+                while: at < count (if(bytes[at] = '\n', (if(LowerOut\text_word_to_int\add(out, "        ") != 0 || LowerOut\text_bytes_count_to_int\add(out, bytes + from, at + 1U - from) != 0, (return(1))), from := at + 1U)), at := at + 1U)
                 return: 0
         text_bytes_count_stars_to_int:
             out :@LowerText
@@ -20354,6 +20414,27 @@ immutable:
         state_to_int:
             state :@WalkState
             return: int
+            # THE PLATFORMS THE METHOD BEING WRITTEN STANDS ON, a bit for each row of the table of targets (kernel/target.lm2) and the next bit for `default:`: all of them
+            # for a method under no `os:`; its branch's one for a named branch; for `default:` what is left when the named branches that have this method are taken out,
+            # which is the #if the writer puts round its body (kernel/unit.lm2)
+            platforms:
+                arena :@KernelArena state\arena
+                rows :int 0
+                while: Target\row_column\cell((cast((size_t), rows)), 0) != 0 (rows += 1)
+                all :int (1 << (rows + 1)) - 1
+                if: state\method = 0 (return(all))
+                branch :@KernelLmx Unit\arena_lmx_to_ref_lmx\os_branch(arena, state\method)
+                if: branch = 0 || branch\parent = 0 (return(all))
+                held :@KernelLmx branch\parent
+                others :@@ (cast((@@), held\storage))
+                mask :int all
+                i :size_t 0U
+                while: i < length(held) (other :@KernelLmx (cast((@KernelLmx), others[i])), if(Printer\arena_place\field(arena, others + i) = Printer\field\frame, (
+                    name :@KernelLmx Names\arena_slot\lookup(arena, others + i),
+                    row :int 0,
+                    while: name != 0 && row < rows (at :@char Target\row_column\cell((cast((size_t), row)), 0), if(Printer\arena_name_word\equals(arena, name, at) != 0, (if((cast((@byte), other)) = (cast((@byte), branch)), (return(1 << row))), if(Unit\arena_node_branch_to_ref_lmx\variant(arena, state\method, other) != 0, (mask := mask & (all - (1 << row)))))), row += 1)
+                )), i += 1U)
+                return: mask
             # 1 where the method whose text is written is the system's: its cell of the root is one of those that `components` gave (KernelArena system_end), or
             # nobody told where that is. The code of the root is the program's
             system_method:
@@ -26423,7 +26504,9 @@ immutable:
                 actuals :@@ (cast((@@), holder\storage))
                 line :@LowerText LowerOut\to_ref_text\new()
                 if: line = 0 (return(2))
-                if: LowerOut\text_char_to_int\put(line, '!') != 0 || LowerOut\text_bytes_count_to_int\add(line, (cast((@char), name\storage)) + 2U, length(name) - 2U) != 0 || LowerOut\text_char_to_int\put(line, ' ') != 0 || LowerOut\text_word_to_int\add(line, result) != 0 (LowerOut\text_to_int\release(line), return(2))
+                # the second byte of the line is the platforms the call is written on ('0' and the mask): its thunk stands under the same `os:`
+                mask :int Walk\state_to_int\platforms(state)
+                if: LowerOut\text_char_to_int\put(line, '!') != 0 || LowerOut\text_char_to_int\put(line, (cast((char), ('0' + mask)))) != 0 || LowerOut\text_bytes_count_to_int\add(line, (cast((@char), name\storage)) + 2U, length(name) - 2U) != 0 || LowerOut\text_char_to_int\put(line, ' ') != 0 || LowerOut\text_word_to_int\add(line, result) != 0 (LowerOut\text_to_int\release(line), return(2))
                 i :size_t 0U
                 while: i < length(holder) (
                     cell :@@ actuals + i,
@@ -26458,11 +26541,11 @@ immutable:
                     if: classed != 0 (LowerOut\text_to_int\release(line), return((cast((int), (classed * (cast((int), (classed = 2))))))))
                 )
                 if: (tail != 0 && LowerOut\text_word_to_int\add(line, tail) != 0) || LowerOut\text_char_to_int\put(line, '\n') != 0 (LowerOut\text_to_int\release(line), return(2))
-                # once for each distinct key
+                # once for each distinct key, on every platform that writes it
                 keys :@LowerText state\c_keys
                 from :size_t 0U
                 at :size_t 0U
-                while: at < keys\used (if(keys\bytes[at] = '\n', (if(at + 1U - from = line\used && Memory\left_right_count\compare(keys\bytes + from, line\bytes, line\used) = 0, (LowerOut\text_to_int\release(line), return(0))), from := at + 1U)), at := at + 1U)
+                while: at < keys\used (if(keys\bytes[at] = '\n', (if(at + 1U - from = line\used && Memory\left_right_count\compare(keys\bytes + from + 2U, line\bytes + 2U, line\used - 2U) = 0, (keys\bytes[from + 1U] := (cast((char), ('0' + (((cast((int), keys\bytes[from + 1U])) - '0') | mask)))), LowerOut\text_to_int\release(line), return(0))), from := at + 1U)), at := at + 1U)
                 added :int LowerOut\text_bytes_count_to_int\add(keys, line\bytes, line\used)
                 LowerOut\text_to_int\release(line)
                 if: added != 0 (return(2))
@@ -36050,7 +36133,7 @@ immutable:
                 ats :size_t 0U
                 shape :@KernelLmx 0
                 stands :@KernelLmx walking\method
-                if: Records\value\type_of((cast((@byte), word))) != Types\arena_to_ref_lmx\structure(arena) (ats := Builder\word\ats(word), if(ats = 0U || ats >= length(word), (return(0))), shape := Interpreter\state_bytes_count_depth_to_ref_lmx\pathed(state, (cast((@char), word\storage)) + ats, length(word) - ats, 0))
+                if: Records\value\type_of((cast((@byte), word))) != Types\arena_to_ref_lmx\structure(arena) (ats := Builder\word\ats(word), if(ats = 0U || ats >= length(word), (return(0))), shape := Interpreter\state_bytes_count_above_to_ref_lmx\pathed(state, (cast((@char), word\storage)) + ats, length(word) - ats, (cast((@PathVisit), 0))))
                 else:
                     # the sign binds the first name: the Frame of the path holds the Frame of the sign over that name, then the steps
                     only :@@ (cast((@@), word\storage))
@@ -36062,28 +36145,65 @@ immutable:
                     at :size_t 0U
                     whole :int 1
                     while: at < length(way) && whole = 1 (cell :@@ steps + at, if(at = 0U && Printer\arena_place\field(arena, cell) = Printer\field\frame, (ats := Interpreter\word_to_size_t\raised(Names\arena_slot\lookup(arena, cell)), under :@KernelLmx (cast((@KernelLmx), cell@)), if(length(under) = 1U, (cell := (cast((@@), under\storage)))))), step :@KernelLmx Names\arena_slot\lookup(arena, cell), if(step = 0 || Printer\arena_place\field(arena, cell) != Printer\field\atom, (whole := 0)), else(if(at != 0U, (LowerOut\text_char_to_int\put(joined, '\\'))), LowerOut\text_lmx_to_int\add(joined, step)), at := at + 1U)
-                    if: whole = 1 && ats != 0U (shape := Interpreter\state_bytes_count_depth_to_ref_lmx\pathed(state, joined\bytes, joined\used, 0))
+                    if: whole = 1 && ats != 0U (shape := Interpreter\state_bytes_count_above_to_ref_lmx\pathed(state, joined\bytes, joined\used, (cast((@PathVisit), 0))))
                     LowerOut\text_to_int\release(joined)
                 walking\method := stands
                 if: shape = 0 (return(0))
                 described :@KernelLmx Walk\state_owner_to_ref_lmx\described(walking, shape)
                 if: described = 0 (return(0))
                 return: Builder\arena_type_count\pointers(arena, described, ats, 0)
-        state_bytes_count_depth_to_ref_lmx:
+        state_bytes_count_above_to_ref_lmx:
             state :@InterpreterState
             bytes :@char
             count :size_t
-            # how many aliases have been followed
-            depth :int
+            # the alias reads being followed, the nearest first; 0 at the top (layout PathVisit). A read that meets the same name from the
+            # same method as one of them has gone round a ring: it is refused by name, so no count of aliases is kept
+            above :@PathVisit
             return: @KernelLmx
             # the Structure that the steps in bytes lead to, `Calls\Body`, each a Structure of the one before or an alias that stands in it, `Body :: @(Calls\body_data)`; an alias is read from where it stands. 0 where there
             # is none. The walk's place of asking (method) is moved by this and set back by who asks
             pathed:
                 walking :@WalkState state\names
-                if: walking = 0 || depth > 16 || count = 0U (return(0))
+                if: walking = 0 || count = 0U (return(0))
                 holder :@KernelLmx 0
                 at :size_t 0U
-                while: at < count (past :size_t at, while(past < count && bytes[past] != '\\', (past := past + 1U)), step :@KernelLmx Names\arena_bytes_count\intern(state\arena, bytes + at, past - at), if(step = 0, (return(0))), found :@KernelLmx 0, if(holder = 0, (found := Walk\state_name_to_ref_lmx\structure(walking, step))), else(found := Walk\state_holder_name_to_ref_lmx\level(walking, holder, step)), if(found = 0, (if(holder != 0, (walking\method := holder)), given :@KernelLmx Walk\state_name_to_ref_lmx\aliased(walking, step), if(given = 0, (return(0))), given_ats :size_t Builder\word\ats(given), if(given_ats >= length(given), (return(0))), found := Interpreter\state_bytes_count_depth_to_ref_lmx\pathed(state, (cast((@char), given\storage)) + given_ats, length(given) - given_ats, depth + 1), if(found = 0, (return(0))))), holder := found, at := past + 1U)
+                while: at < count (
+                    past :size_t at,
+                    while: past < count && bytes[past] != '\\' (past := past + 1U),
+                    step :@KernelLmx Names\arena_bytes_count\intern(state\arena, bytes + at, past - at),
+                    if: step = 0 (return(0)),
+                    found :@KernelLmx 0,
+                    if: holder = 0 (found := Walk\state_name_to_ref_lmx\structure(walking, step)),
+                    else: found := Walk\state_holder_name_to_ref_lmx\level(walking, holder, step),
+                    if: found = 0 (
+                        if: holder != 0 (walking\method := holder),
+                        # the read of this name from this method, and the reads above it: the same read again is a ring, refused by name
+                        ring :@PathVisit above,
+                        while: ring != 0 (
+                            if: ring\given = step && ring\method = walking\method (
+                                # these words stand, whatever the place that asked says after them (state library_rule, as at the method address above)
+                                words :@char "an alias that leads back to itself from the same method is not interpreted",
+                                kept :@KernelLmx Names\arena_bytes_count\intern(state\arena, words, Memory\text\measure(words) + 1U),
+                                if: kept != 0 (state\library_rule := (cast((@char), kept\storage))),
+                                Interpreter\state_rule_to_int\refuse(state, "an alias that leads back to itself from the same method is not interpreted"),
+                                return: 0
+                            ),
+                            ring := ring\above
+                        ),
+                        here :c.PathVisit sys.c\zero(c.PathVisit),
+                        here\given := step,
+                        here\method := walking\method,
+                        here\above := above,
+                        given :@KernelLmx Walk\state_name_to_ref_lmx\aliased(walking, step),
+                        if: given = 0 (return(0)),
+                        given_ats :size_t Builder\word\ats(given),
+                        if: given_ats >= length(given) (return(0)),
+                        found := Interpreter\state_bytes_count_above_to_ref_lmx\pathed(state, (cast((@char), given\storage)) + given_ats, length(given) - given_ats, @here),
+                        if: found = 0 (return(0))
+                    ),
+                    holder := found,
+                    at := past + 1U
+                )
                 return: holder
         # the TYPE that the cell at slot spells: a word, or the Frame `@` over one (`return: @int`)
         state_slot_to_ref_lmx:
@@ -38970,13 +39090,13 @@ immutable:
                 arena\interpreted := arena\interpreted - 1
                 return: flow
         # THE CHECKS OF A BUILD, in a Thread of their own (the author, 18 December: «интерпретатор это сам отдельный L3 Thread»; LMX_semantics :1443, :1466): arena holds the
-        # program's graph and becomes the Thread's; the list is sent to it and one reply awaited, the first check that did not return 1. The Thread a program is started on is
-        # bare (kernel/stub.lm2: a launch cell, no mail, no children), so the asking is done by a Thread of the caller's own arena, current for the exchange. The wait and the
-        # interpreter's turn have no limit of their own: the build's is the outer one. 0 all passed, 16 one returned 0, 17 one could not be run (its rule told), 3 no memory or
-        # no reply
-        arena_tests_to_int:
+        # program's graph, root its root, and becomes the Thread's; the list is sent to it and one reply awaited, the first check that did not return 1. The Thread a program
+        # is started on is bare (kernel/stub.lm2: a launch cell, no mail, no children), so the asking is done by a Thread of the caller's own arena, current for the
+        # exchange. The wait and the interpreter's turn have no limit of their own: the build's is the outer one. 0 all passed, 16 one returned 0, 17 one could not be run
+        # (its rule told), 3 no memory or no reply
+        arena_root_tests_to_int:
             arena :@KernelArena
-            tests :@KernelLmx
+            @KernelLmx(root, tests)
             return: int
             checked:
                 previous :@KernelLmx Thread\ref_lmx\current()
@@ -38985,21 +39105,49 @@ immutable:
                 home :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(outer), outer\chunk_size)
                 if: home = 0 (Platform\text\line("tool: the checks of the build were not run: no memory for the arena of the asking Thread"), return(3))
                 asker :@KernelLmx Thread\arena_graph_limit\create(home, Graph\arena_parent_count\create(home, 0, 0U), (cast((ulong), -1)))
-                graph :@KernelLmx Graph\arena_parent_count\create(arena, 0, 0U)
-                if: asker = 0 || graph = 0 (Platform\text\line("tool: the checks of the build were not run: no memory for the asking Thread"), return(3))
-                service :@KernelLmx Thread\arena_graph_limit\create(arena, graph, (cast((ulong), -1)))
-                if: service = 0 (Platform\text\line("tool: the checks of the build were not run: the program's arena takes no Thread of its own"), return(3))
-                if: Calls\arena_graph_body\put(arena, graph, @(Interpreter\arena_lexical_result\serve)) != 0 || Thread\arena_parent_child\add(home, asker, service) != Thread\status\ok (Platform\text\line("tool: the checks of the build were not run: the interpreter's Thread could not be set up"), return(3))
-                schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(service)
-                if: Schedule\item_now\wait(schedule, Clock\ulong\now()) != 0 || RunningLane\arena_schedule\start(arena, schedule) != 0 (Platform\text\line("tool: the checks of the build were not run: the interpreter's Thread did not start"), return(3))
+                if: asker = 0 (Platform\text\line("tool: the checks of the build were not run: no memory for the asking Thread"), return(3))
+                service :@KernelLmx Interpreter\arena_root_tests_asker_to_ref_lmx\started(arena, root, tests, asker)
+                if: service = 0 (return(3))
                 Thread\item\make_current(asker)
                 code :int Interpreter\arena_asker_service_tests_to_int\asked(home, asker, service, tests)
                 # the interpreter's lane is stopped and joined before the arenas it stands in can go
-                now :ulong Clock\ulong\now()
-                if: Thread\item_now_deadline\request(service, now, (cast((size_t), now))) != Thread\status\ok (Platform\text\line("tool: the checks of the build were not run: the interpreter's Thread could not be asked to end"), code := 3)
-                else: while(RunningLane\schedule\ended(schedule) = 0, (Platform\ms\milliseconds(1U))) if(RunningLane\schedule\reap(schedule) != Manager\status\ok, (Platform\text\line("tool: the checks of the build were not run: the interpreter's Thread ended badly"), code := 3))
+                if: Interpreter\service_to_int\ended(service) != 0 (code := 3)
                 Thread\item\make_current(previous)
                 return: code
+        # the interpreter's Thread over the program's arena, a child of asker, its lane running and no letter sent yet; 0 where it could not be made, and said
+        arena_root_tests_asker_to_ref_lmx:
+            arena :@KernelArena
+            @KernelLmx(root, tests, asker)
+            return: @KernelLmx
+            started:
+                # THE ROOT OF THAT THREAD IS THE PROGRAM. The arena is handed over with the Thread made on it, and the lane takes turns before the letter comes; a turn
+                # ends in the collection of the arena, which finds what a Thread holds from its graph. An empty graph held nothing of the program: an empty turn swept
+                # the program and its names, and the checks then found a method with no inputs (arm64 under load, 24 December)
+                graph :@KernelLmx Graph\arena_parent_count\create(arena, 0, 2U)
+                if: graph = 0 (Platform\text\line("tool: the checks of the build were not run: no memory for the interpreter's Thread"), return(0))
+                service :@KernelLmx Thread\arena_graph_limit\create(arena, graph, (cast((ulong), -1)))
+                if: service = 0 (Platform\text\line("tool: the checks of the build were not run: the program's arena takes no Thread of its own"), return(0))
+                if: Calls\arena_graph_body\put(arena, graph, @(Interpreter\arena_lexical_result\serve)) != 0 || Thread\arena_parent_child\add(Thread\item_to_ref_KernelArena\arena(asker), asker, service) != Thread\status\ok (Platform\text\line("tool: the checks of the build were not run: the interpreter's Thread could not be set up"), return(0))
+                # A SCAFFOLD, NOT A RULE OF THE FORM: the cells are filled when the Thread stands among its parent's children and before its lane runs. The registration is
+                # where what a child holds is checked, so the order is to fill and then register; it comes back when that walk (Reparent) no longer grows with the square of
+                # what is held: for a program with its kernel it does not end in the time of a build
+                held :@@ (cast((@@), graph\storage))
+                held[0] := root
+                held[1] := tests
+                schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(service)
+                if: Schedule\item_now\wait(schedule, Clock\ulong\now()) != 0 || RunningLane\arena_schedule\start(arena, schedule) != 0 (Platform\text\line("tool: the checks of the build were not run: the interpreter's Thread did not start"), return(0))
+                return: service
+        # the interpreter's Thread asked to end, and its lane joined: 0, or 3 where one of the two did not happen, said
+        service_to_int:
+            service :@KernelLmx
+            return: int
+            ended:
+                schedule :@KernelLmx Thread\item_to_ref_lmx\schedule(service)
+                now :ulong Clock\ulong\now()
+                if: Thread\item_now_deadline\request(service, now, (cast((size_t), now))) != Thread\status\ok (Platform\text\line("tool: the checks of the build were not run: the interpreter's Thread could not be asked to end"), return(3))
+                while: RunningLane\schedule\ended(schedule) = 0 (Platform\ms\milliseconds(1U))
+                if: RunningLane\schedule\reap(schedule) != Manager\status\ok (Platform\text\line("tool: the checks of the build were not run: the interpreter's Thread ended badly"), return(3))
+                return: 0
         arena_asker_service_tests_to_int:
             arena :@KernelArena
             @KernelLmx(asker, service, tests)
@@ -46158,6 +46306,12 @@ immutable:
         FailureVisit:
             method :@KernelLmx
             above :@FailureVisit
+        # an alias read that is being followed, a local of that read: the name it reads, the method it reads from, and the read it was
+        # reached from (above); a read that meets the same name from the same method again has gone round a ring
+        PathVisit:
+            given :@KernelLmx
+            method :@KernelLmx
+            above :@PathVisit
         # the names of the failures that a method declares, in the order of its `throws:` (Walk state_method_faults_to_int); visits are the methods whose lists are being read
         FailureList:
             names :@@
@@ -53649,7 +53803,7 @@ immutable:
                         ),
                         Platform\text\line("tool: the checks of the build could not run: the interpreter's Thread could not be made")
                     ),
-                    else: result := Interpreter\arena_tests_to_int\checked(home, answer\tests) if(result = 3, (Platform\text\line("tool: the checks of the build could not run: the interpreter's Thread could not be made or gave no answer")))
+                    else: result := Interpreter\arena_root_tests_to_int\checked(home, root, answer\tests) if(result = 3, (Platform\text\line("tool: the checks of the build could not run: the interpreter's Thread could not be made or gave no answer")))
                 )
                 # the tool says its exit code itself once: the place of a refused text was printed above, by the step that found it
                 if: result != 0 (Platform\text_code\line("tool: exit", result))

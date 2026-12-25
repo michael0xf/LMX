@@ -46,6 +46,7 @@ InterpreterCheck:
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("return: 1" 0 "more arguments than the method has inputs" "" 1 3)
         failed := failed + InterpreterCheck\argument_expected_to_int\threaded(3 0)
         failed := failed + InterpreterCheck\argument_expected_to_int\threaded(0 16)
+        failed := failed + InterpreterCheck\argument_expected_to_int\idled(3 0)
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 0\n        while: x < 5\n            x := x + 1\n        return: x" 5 0 "" 0 0)
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 0\n        sum :int 0\n        while: x < 10\n            x++\n            if: x = 3\n                continue\n            if: x = 6\n                break\n            sum += x\n        return: sum" 12 0 "" 0 0)
         failed := failed + InterpreterCheck\text_value_rule_to_int\one("x :int 3\n        if: x < 2\n            return: 1\n        else:\n            x := 7\n        return: x" 7 0 "" 0 0)
@@ -736,6 +737,41 @@ InterpreterCheck:
                 return: 0
             return: 1
     ---
+    # the graph of one check and the request for it, both in arena: {the root of the graph, the list of the tests}; 0 where they could not be made
+    arena_argument_to_ref_lmx:
+        arena :@KernelArena
+        argument :int
+        return: @KernelLmx
+        prepared:
+            text :@char "positive:\n    x :int\n    return: int\n    run:\n        return: x > 0\n"
+            document :@P0Document Reader\arena_source_count\read(arena text Memory\text\measure(text))
+            if: document = 0 || document\code != 0 || Builder\arena_root\graph(arena document\root) != 0
+                Platform\text\line("the source of the check is refused")
+                return: 0
+            group :@KernelLmx InterpreterCheck\arena_structure_word_to_ref_lmx\named(arena document\root "positive")
+            method :@KernelLmx 0
+            if: group != 0
+                method := InterpreterCheck\arena_structure_word_to_ref_lmx\named(arena group "run")
+            arguments :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+            item :@KernelLmx Graph\arena_parent_count\create(arena 0 4U)
+            tests :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+            made :@KernelLmx Graph\arena_parent_count\create(arena 0 2U)
+            if: method = 0 || arguments = 0 || item = 0 || tests = 0 || made = 0
+                return: 0
+            given :@@ (cast: (@@) arguments\storage)
+            given[0] := Types\arena_type_negative_magnitude_to_ref_byte\kept(arena Literal\arena_spelled\system(arena "int") 0 (cast: (ulonglong) argument))
+            parts :@@ (cast: (@@) item\storage)
+            parts[0] := method
+            parts[1] := group
+            parts[2] := method
+            parts[3] := arguments
+            list :@@ (cast: (@@) tests\storage)
+            list[0] := item
+            pair :@@ (cast: (@@) made\storage)
+            pair[0] := document\root
+            pair[1] := tests
+            return: made
+    ---
     # the road of the build tool: a check of a graph in an arena of its own, given to the interpreter's Thread, and its verdict
     argument_expected_to_int:
         argument :int
@@ -746,34 +782,55 @@ InterpreterCheck:
             own :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(home), home\chunk_size)
             if: own = 0
                 return: 1
-            text :@char "positive:\n    x :int\n    return: int\n    run:\n        return: x > 0\n"
-            document :@P0Document Reader\arena_source_count\read(own text Memory\text\measure(text))
-            if: document = 0 || document\code != 0 || Builder\arena_root\graph(own document\root) != 0
-                Platform\text\line("the source of the check is refused")
+            made :@KernelLmx InterpreterCheck\arena_argument_to_ref_lmx\prepared(own argument)
+            if: made = 0
                 return: 1
-            group :@KernelLmx InterpreterCheck\arena_structure_word_to_ref_lmx\named(own document\root "positive")
-            method :@KernelLmx 0
-            if: group != 0
-                method := InterpreterCheck\arena_structure_word_to_ref_lmx\named(own group "run")
-            arguments :@KernelLmx Graph\arena_parent_count\create(own 0 1U)
-            item :@KernelLmx Graph\arena_parent_count\create(own 0 4U)
-            tests :@KernelLmx Graph\arena_parent_count\create(own 0 1U)
-            if: method = 0 || arguments = 0 || item = 0 || tests = 0
-                return: 1
-            given :@@ (cast: (@@) arguments\storage)
-            given[0] := Types\arena_type_negative_magnitude_to_ref_byte\kept(own Literal\arena_spelled\system(own "int") 0 (cast: (ulonglong) argument))
-            parts :@@ (cast: (@@) item\storage)
-            parts[0] := method
-            parts[1] := group
-            parts[2] := method
-            parts[3] := arguments
-            list :@@ (cast: (@@) tests\storage)
-            list[0] := item
-            code :int Interpreter\arena_tests_to_int\checked(own tests)
+            pair :@@ (cast: (@@) made\storage)
+            code :int Interpreter\arena_root_tests_to_int\checked(own (cast: (@KernelLmx) pair[0]) (cast: (@KernelLmx) pair[1]))
             if: code != expected
                 Platform\text_code\line("another verdict" code)
                 return: 1
             return: 0
+        # THE SAME CHECK ASKED TWICE OF ONE THREAD, each time behind a collection of the arena by that Thread, so no clock decides what is read: the first request is
+        # sent when the lane has ended an empty turn, the second when it has ended the turn that answered. What the Thread does not hold is swept by then, and a
+        # program that is not its root is read with no names (the lane runs before the first letter: kernel/interpreter.lm2, started)
+        idled:
+            home :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            own :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(home), home\chunk_size)
+            asking :@KernelArena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(home), home\chunk_size)
+            if: own = 0 || asking = 0
+                return: 1
+            made :@KernelLmx InterpreterCheck\arena_argument_to_ref_lmx\prepared(own argument)
+            asker :@KernelLmx Thread\arena_graph_limit\create(asking, Graph\arena_parent_count\create(asking 0 0U), (cast: (ulong) -1))
+            if: made = 0 || asker = 0
+                return: 1
+            pair :@@ (cast: (@@) made\storage)
+            service :@KernelLmx Interpreter\arena_root_tests_asker_to_ref_lmx\started(own (cast: (@KernelLmx) pair[0]) (cast: (@KernelLmx) pair[1]) asker)
+            if: service = 0
+                return: 1
+            previous :@KernelLmx Thread\ref_lmx\current()
+            Thread\item\make_current(asker)
+            failed :int 0
+            waited :uint 0U
+            while: own\collected = 0U && waited < 10000U
+                Platform\ms\milliseconds(1U)
+                waited += 1U
+            first :int Interpreter\arena_asker_service_tests_to_int\asked(asking asker service (cast: (@KernelLmx) pair[1]))
+            while: own\collected != own\allocated + 1U && waited < 10000U
+                Platform\ms\milliseconds(1U)
+                waited += 1U
+            second :int Interpreter\arena_asker_service_tests_to_int\asked(asking asker service (cast: (@KernelLmx) pair[1]))
+            if: waited >= 10000U
+                Platform\text\line("the lane's turn did not end in a collection")
+                failed := 1
+            if: first != expected || second != expected
+                Platform\text_code\line("another verdict of the first request" first)
+                Platform\text_code\line("another verdict of the second request" second)
+                failed := 1
+            if: Interpreter\service_to_int\ended(service) != 0
+                failed := 1
+            Thread\item\make_current(previous)
+            return: failed
     ---
     arena_structure_word_to_ref_lmx:
         arena :@KernelArena

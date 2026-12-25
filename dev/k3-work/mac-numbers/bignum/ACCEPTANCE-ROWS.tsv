@@ -1,0 +1,1 @@
+big_numeral_is_bigint	../programs/big_numeral_is_bigint.lm2	BigNumeral\run	0	packages: number; a whole number past 2^64 with no place is a bigint

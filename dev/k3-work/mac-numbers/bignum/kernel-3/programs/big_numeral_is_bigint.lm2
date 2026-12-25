@@ -1,0 +1,13 @@
+# a whole number past 2^64 is a bigint by itself (LMX_semantics :205), with no word `bigint` written anywhere: signs beside it are the library's. Every number computed by Python
+BigNumeral:
+    return: int
+    run:
+        if: 123456789012345678901234567890 % 1000 != 890
+            return: 1
+        if: 123456789012345678901234567890 != 123456789012345678901234567890
+            return: 2
+        if: 18446744073709551616 - 18446744073709551615 != 1
+            return: 3
+        if: 0x10000000000000000 != 18446744073709551616
+            return: 4
+        return: 0

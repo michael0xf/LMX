@@ -1,0 +1,51 @@
+case	file:line	line text (stripped)	pointer declaration as written	access	what the line touches
+holder_field	lmx-dev/kernel-3/tests/holder_field.lm2:9	link :@Model 0	Holder.link :@Model 0	DECL (value 0)	declares the graph field
+holder_field	lmx-dev/kernel-3/tests/holder_field.lm2:13	if: Holder\link != 0	Holder.link :@Model 0	READ	compares the field
+holder_field	lmx-dev/kernel-3/tests/holder_field.lm2:15	Holder\link := @Model	Holder.link :@Model 0	STORE	writes the field
+holder_field	lmx-dev/kernel-3/tests/holder_field.lm2:16	if: Holder\link != @Model	Holder.link :@Model 0	READ	compares the field
+holder_field	lmx-dev/kernel-3/tests/holder_field.lm2:18	p :@Model Holder\link	Holder.link :@Model 0	READ (initial value of local p)	reads the field into the declaration of p
+holder_field	lmx-dev/kernel-3/tests/holder_field.lm2:19	if: p\n != 7	p :@Model Holder\link	READ (through p, not the field)	reads Model.n
+pointer_field	lmx-dev/kernel-3/tests/pointer_field.lm2:8	link :@Model 0	S.link :@Model 0	DECL (value 0)	declares the graph field
+pointer_field	lmx-dev/kernel-3/tests/pointer_field.lm2:9	empty :@Model 0	S.empty :@Model 0	DECL (value 0)	declares the graph field
+pointer_field	lmx-dev/kernel-3/tests/pointer_field.lm2:16	if: S\link != 0	S.link :@Model 0	READ	compares the field
+pointer_field	lmx-dev/kernel-3/tests/pointer_field.lm2:18	S\link := @Model	S.link :@Model 0	STORE	writes the field
+pointer_field	lmx-dev/kernel-3/tests/pointer_field.lm2:19	if: S\link != @Model	S.link :@Model 0	READ	compares the field
+pointer_field	lmx-dev/kernel-3/tests/pointer_field.lm2:21	p :@Model S\link	S.link :@Model 0	READ (initial value of local p)	reads the field into the declaration of p
+pointer_field	lmx-dev/kernel-3/tests/pointer_field.lm2:24	if: S\empty != 0	S.empty :@Model 0	READ	compares the field
+pointer_field	lmx-dev/kernel-3/tests/pointer_field.lm2:26	S\empty := p	S.empty :@Model 0	STORE	writes the field from p
+pointer_field	lmx-dev/kernel-3/tests/pointer_field.lm2:27	q :@Model S\empty	S.empty :@Model 0	READ (initial value of local q)	reads the field into the declaration of q
+pointer_field	lmx-dev/kernel-3/tests/pointer_field.lm2:30	if: S\link != S\empty	S.link, S.empty :@Model 0	READ	compares both fields
+pointer_field	lmx-dev/kernel-3/tests/pointer_field.lm2:32	p\n := 8	p :@Model S\link	STORE into Model.n (not into a pointer)	writes through p
+pointer_field	lmx-dev/kernel-3/tests/pointer_field.lm2:35	r :@Model 0	local r :@Model 0	DECL (value 0)	declares the local
+pointer_field	lmx-dev/kernel-3/tests/pointer_field.lm2:36	if: r != 0	local r :@Model 0	READ	compares the local
+pointer_field	lmx-dev/kernel-3/tests/pointer_field.lm2:38	r := p	local r :@Model 0	STORE	writes the local
+pointer_field	lmx-dev/kernel-3/tests/pointer_field.lm2:39	r\m := 9	local r :@Model 0	STORE into Model.m (not into a pointer)	writes through r
+pointer_field_initial	lmx-dev/kernel-3/tests/pointer_field_initial.lm2:7	link :@Model @Model	S.link :@Model @Model	DECL (value @Model, an address)	declares the graph field with an address
+pointer_field_initial	lmx-dev/kernel-3/tests/pointer_field_initial.lm2:14	p :@Model S\link	S.link :@Model @Model	READ (initial value of local p)	reads the field into the declaration of p
+pointer_field_initial	lmx-dev/kernel-3/tests/pointer_field_initial.lm2:15	if: p\n != 3	p :@Model S\link	READ (through p)	reads Model.n
+pointer_field_zero	lmx-dev/kernel-3/tests/pointer_field_zero.lm2:7	link :@Model 0	S.link :@Model 0	DECL (value 0)	declares the graph field
+pointer_field_zero	lmx-dev/kernel-3/tests/pointer_field_zero.lm2:14	if: S\link != 0	S.link :@Model 0	READ	compares the field
+thread_names (program: lmx-dev/kernel-3/programs/thread_names.lm2)	thread_names.lm2:9	worker :@Thread 0	Keeper.worker :@Thread 0	DECL (value 0)	declares the graph field
+thread_names	thread_names.lm2:10	letter :@Message 0	Keeper.letter :@Message 0	DECL (value 0)	declares the graph field
+thread_names	thread_names.lm2:12	kept :@Thread 0	Keeper.inner.kept :@Thread 0	DECL (value 0)	declares the graph field inside inner
+thread_names	thread_names.lm2:18	w :@Thread	Taker.w :@Thread (no value)	DECL (no value; the input)	declares the input of take
+thread_names	thread_names.lm2:21	return: w	Taker.w :@Thread	READ	returns the input
+thread_names	thread_names.lm2:24	m :@Message	Mail.m :@Message (no value)	DECL (no value; the input)	declares the input of see
+thread_names	thread_names.lm2:28	return: 1	Mail.m :@Message	READ	(only in the if of m = 0 at 27)
+thread_names	thread_names.lm2:27	if: m = 0	Mail.m :@Message	READ	compares the input
+thread_names	thread_names.lm2:32	one :@Thread sys.thread(@Counter)	local one :@Thread sys.thread(@Counter)	DECL (initial value from a call)	declares the local
+thread_names	thread_names.lm2:33	if: one = 0	local one	READ	compares the local
+thread_names	thread_names.lm2:35	got :@Thread ThreadNames\Taker\take(one)	local got :@Thread (initial value from a call)	DECL (initial value from a call; one is bound to w in take)	declares got; the call binds one to Taker.w (CALL-BIND, not a line of its own)
+thread_names	thread_names.lm2:36	if: got != one	local got	READ	compares the local
+thread_names	thread_names.lm2:38	seen :int ThreadNames\Mail\see(got)	Mail.m :@Message	CALL-BIND (got goes to Mail.m as the input)	binds got to the input m
+thread_names	thread_names.lm2:41	later :@Thread 0	local later :@Thread 0	DECL (value 0)	declares the local
+thread_names	thread_names.lm2:42	if: later != 0	local later	READ	compares the local
+thread_names	thread_names.lm2:44	later := got	local later	STORE	writes the local
+thread_names	thread_names.lm2:45	msg :@Message 0	local msg :@Message 0	DECL (value 0)	declares the local
+thread_names	thread_names.lm2:46	msg := later	local msg	STORE	writes the local
+thread_names	thread_names.lm2:47	if: msg = 0	local msg	READ	compares the local
+thread_names	thread_names.lm2:49	if: Keeper\worker != 0 || Keeper\letter != 0 || Keeper\inner\kept != 0	Keeper.worker, letter, inner.kept	READ	compares the three fields
+thread_names	thread_names.lm2:51	Keeper\worker := one	Keeper.worker	STORE	writes the field
+thread_names	thread_names.lm2:52	Keeper\letter := Keeper\worker	Keeper.letter	STORE	writes the field (from a read of worker)
+thread_names	thread_names.lm2:53	Keeper\inner\kept := Keeper\worker	Keeper.inner.kept	STORE	writes the field (from a read of worker)
+thread_names	thread_names.lm2:54	if: Keeper\letter = 0 || Keeper\inner\kept != one	Keeper.letter, inner.kept	READ	compares the fields

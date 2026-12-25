@@ -1,0 +1,18 @@
+file	package	backslash uses	defined in the file (X:)	include or import of it	verdict
+lmx-dev/kernel-3/kernel/door.lm2	Door	37	True	False	defines X itself
+lmx-dev/kernel-3/kernel/exchange.lm2	Door	9	False	False	no include, no definition: the book wants the dot
+lmx-dev/kernel-3/kernel/interpreter_post.lm2	Door	2	False	False	no include, no definition: the book wants the dot
+lmx-dev/kernel-3/kernel/stub.lm2	Door	4	False	False	no include, no definition: the book wants the dot
+lmx-dev/kernel-3/tests/collect_waits.lm2	Door	1	False	False	no include, no definition: the book wants the dot
+lmx-dev/kernel-3/tests/decimal_fold_quantum.lm2	Decimal	1	False	False	no include, no definition: the book wants the dot
+lmx-dev/kernel-3/tests/decimal_text.lm2	Decimal	3	False	False	no include, no definition: the book wants the dot
+lmx-dev/kernel-3/tests/door_input.lm2	Door	3	False	False	no include, no definition: the book wants the dot
+lmx-dev/kernel-3/tests/door_text.lm2	Door	1	False	False	no include, no definition: the book wants the dot
+lmx-dev/kernel-3/tests/door_turns.lm2	Door	2	False	False	no include, no definition: the book wants the dot
+lmx-dev/libraries/numbers/bigint.lm2	BigInt	30	True	False	defines X itself
+lmx-dev/libraries/numbers/power.lm2	Power	12	True	False	defines X itself
+lmx-dev/libraries/numbers/tests/decimal_ops.lm2	Decimal	28	False	False	no include, no definition: the book wants the dot
+lmx-dev/libraries/numbers/tests/operator_branches.lm2	Decimal	2	False	False	no include, no definition: the book wants the dot
+lmx-dev/libraries/numbers/tests/power_check.lm2	Power	26	False	False	no include, no definition: the book wants the dot
+lmx-dev/libraries/sodium/tests/sodium_vectors.lm2	Sodium	1	False	True	has include/import
+lmx-dev/libraries/sqlite/sqlite.lm2	Sqlite	2	True	False	defines X itself

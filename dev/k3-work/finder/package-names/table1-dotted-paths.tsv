@@ -1,0 +1,7 @@
+path	count	files	one place
+Platform.text_code\line	9	7	lmx-dev/kernel-3/programs/book_e085.lm2:21
+Memory.flag_value\store	5	5	lmx-dev/kernel-3/programs/dot_os_member.lm2:7
+Platform.text\line	3	2	lmx-dev/kernel-3/programs/layout_import.lm2:9
+Door.answered	2	2	docs/runtime_server/TEXT_API.md:114
+Door.send	1	1	tools/lmx_dev/door.py:3
+Door.tell	1	1	tools/lmx_dev/acceptance_cases.tsv:567

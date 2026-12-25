@@ -1,0 +1,55 @@
+file	category	package names	count with \	count with .	one line
+docs/com.mtk.map/lmx_commander/examples/catalogue.lm2	LMX source	Sqlite	0	6	62: return: step = c.SQLITE_DONE && c.sqlite3_str_errcode(writer) = Sqlite.code\ok()
+docs/com.mtk.map/lmx_commander/examples/catalogue/publish.lm2	LMX source	Sqlite	0	9	40: if: result != Sqlite.code\ok()
+lmx-dev/kernel-3/kernel/door.lm2	LMX source	Door	37	3	19: input := Door\arena_to_ref_DoorInput\opened(arena)
+lmx-dev/kernel-3/kernel/exchange.lm2	LMX source	Door	9	0	653: return: Door\arena_name_record_words\later(arena wait\document 0 words)
+lmx-dev/kernel-3/kernel/interpreter_post.lm2	LMX source	Door	2	7	138: # whether the cell is `Door.tell`, named or called: a name of the kernel stands in a document by the dot, as in a progra
+lmx-dev/kernel-3/kernel/layout.lm2	LMX source	Door	1	2	208: # the name of the document that runs, or whose handler runs, 0 between them; 1 once a post of it waits for a value that 
+lmx-dev/kernel-3/kernel/stub.lm2	LMX source	Door	4	1	99: Door\item_to_int\turned(thread)
+lmx-dev/kernel-3/programs/backup_busy.lm2	LMX source	Sqlite	0	20	"9: source :@ Sqlite.path_to_ref\open(""backup_busy.db"")"
+lmx-dev/kernel-3/programs/sqlite_examples.lm2	LMX source	Sqlite	0	38	11: query :@ Sqlite.db_text_to_ref\prepare(db text)
+lmx-dev/kernel-3/programs/sqlite_methods.lm2	LMX source	Sqlite	0	193	"13: db :@ Sqlite.path_to_ref\open("":memory:"")"
+lmx-dev/kernel-3/programs/sqlite_purchases.lm2	LMX source	Sqlite	0	29	9: db :@ Sqlite.path_to_ref\open(Purchases\file)
+lmx-dev/kernel-3/programs/sqlite_two_threads.lm2	LMX source	Sqlite	0	16	10: db :@ Sqlite.path_to_ref\open(path)
+lmx-dev/kernel-3/tests/collect_waits.lm2	LMX source	Door	1	2	17: said :@KernelLmx Door\arena_root_source_count\answer(arena Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current()) text M
+lmx-dev/kernel-3/tests/decimal_fold_quantum.lm2	LMX source	Decimal	1	0	28: Decimal\decimal_to_text\write(value @text[0])
+lmx-dev/kernel-3/tests/decimal_text.lm2	LMX source	Decimal	3	0	10: Decimal\decimal_to_text\write(d @text[0])
+lmx-dev/kernel-3/tests/door_input.lm2	LMX source	Door	3	0	42: line :@char Door\input_out_to_ref_char\line(input @size)
+lmx-dev/kernel-3/tests/door_text.lm2	LMX source	Door	1	0	21: said :@KernelLmx Door\arena_root_source_count\answer(arena Thread\item_to_ref_lmx\graph(thread) source Memory\text\measu
+lmx-dev/kernel-3/tests/door_turns.lm2	LMX source	Door	2	2	2: # of its own; a post whose answer is `Door.tell` waits for the door, and its wait is closed by the reply; a post with no
+lmx-dev/libraries/numbers/bigint.lm2	LMX source	BigInt	30	0	46: return: BigInt\words_count_to_bigint\kept(words count)
+lmx-dev/libraries/numbers/decimal.lm2	LMX source	Decimal	1	0	6: # `Decimal\left_right_to_decimal\add(a b)`. No trap is set: a division by zero and an overflow give the special values o
+lmx-dev/libraries/numbers/power.lm2	LMX source	Power	12	0	209: at@ := Power\case\int\by(at@ n)
+lmx-dev/libraries/numbers/tests/decimal_ops.lm2	LMX source	Decimal	30	0	10: #   3: 0.1 * 3 is equal to 0.3, so Decimal\left_right_to_int\equal answers 1;
+lmx-dev/libraries/numbers/tests/operator_branches.lm2	LMX source	Decimal	2	0	15: return: Decimal\left_right_to_decimal\add(left right)
+lmx-dev/libraries/numbers/tests/power_check.lm2	LMX source	Power	26	0	10: if: Power\case\int\by(2 10) != 1024
+lmx-dev/libraries/sodium/tests/sodium_vectors.lm2	LMX source	Sodium	1	0	17: if: Sodium\start\init() < 0
+lmx-dev/libraries/sqlite/sqlite.lm2	LMX source	Sqlite	2	2	50: return: Sqlite\text_to_ref_char\kept((cast: (@char) c.sqlite3_errmsg((cast: (@c.sqlite3) db))))
+seed/linux/lmx.lmx	LMX source	Door	53	13	33668: input := Door\arena_to_ref_DoorInput\opened(arena),
+src/kernel/cdoor/layout.lm2	LMX source	Door	1	2	208: # the name of the document that runs, or whose handler runs, 0 between them; 1 once a post of it waits for a value that 
+src/kernel/interpreter/door.lm2	LMX source	Door	37	3	19: input := Door\arena_to_ref_DoorInput\opened(arena)
+src/kernel/interpreter/interpreter_post.lm2	LMX source	Door	2	7	138: # whether the cell is `Door.tell`, named or called: a name of the kernel stands in a document by the dot, as in a progra
+src/kernel/thread/exchange.lm2	LMX source	Door	9	0	653: return: Door\arena_name_record_words\later(arena wait\document 0 words)
+src/kernel/thread/stub.lm2	LMX source	Door	4	1	99: Door\item_to_int\turned(thread)
+src/tests/collect_waits.lm2	LMX source	Door	1	2	17: said :@KernelLmx Door\arena_root_source_count\answer(arena Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current()) text M
+src/tests/decimal_fold_quantum.lm2	LMX source	Decimal	1	0	28: Decimal\decimal_to_text\write(value @text[0])
+src/tests/decimal_text.lm2	LMX source	Decimal	3	0	10: Decimal\decimal_to_text\write(d @text[0])
+src/tests/door_input.lm2	LMX source	Door	3	0	42: line :@char Door\input_out_to_ref_char\line(input @size)
+src/tests/door_text.lm2	LMX source	Door	1	0	21: said :@KernelLmx Door\arena_root_source_count\answer(arena Thread\item_to_ref_lmx\graph(thread) source Memory\text\measu
+src/tests/door_turns.lm2	LMX source	Door	2	2	2: # of its own; a post whose answer is `Door.tell` waits for the door, and its wait is closed by the reply; a post with no
+docs/runtime_server/TEXT_API.md	Markdown	Door	0	1	114: - В изменениях `f472c8b6b` и `ff8010a7c` ядро получило текстовый вход в работающую программу. [Счётчик](../../dev/k3-wor
+html/operators/math.en.md	Markdown	Power	0	1	6403: `Power.run()` returns 64. Without parentheses the exponent is 9 and the result is 512.
+html/operators/math.ru.md	Markdown	Power	0	1	6258: `Power.run()` возвращает 64. Без скобок показатель равен 9 и результат равен 512.
+lmx-dev/review/astra/24-Dec-2026/drafts.md	Markdown	Sqlite	0	2	38: | [open](https://github.com/michael0xf/LMX/blob/0681d1bd0/docs/core_catalog/bindings/db.lm2#L24484) с `filename` и `ppDb
+work_plan.md	Markdown	Door	1	0	90: 20. **API для агентов в каждом приложении.** Любое запущенное приложение отвечает агенту: простое текстовое API (агент п
+seed/linux/lmx.c	other (.c)	Door	27	6	"8405: static const lm_native_row lm_native_rows[2434] = {{l_Stub_open_run_416cd88a8bd9ce3e, 0, ""Stub\\open\\run"", 0}, {l_Recor"
+docs/core_catalog/examples/native_systems/CMakeLists.txt	other (.txt)	Sodium	0	1	"51: include(""${LMX_WORKED_BUNDLE}/cmake/Sodium.cmake"")"
+provenance/semantics-sources/l1.txt	other (.txt)	Decimal	1	0	5539: Lingvamyxa\Decimal\setPrecision: ctx 34
+provenance/semantics-sources/older.txt	other (.txt)	Decimal	1	0	5396: Lingvamyxa\Decimal\setPrecision: ctx 34
+third_party/lmx_c99_compact/CMakeLists.txt	other (.txt)	Sodium	0	1	122: include(cmake/Sodium.cmake)
+docs/c99_archive/THIRD_PARTY_RETENTION_2026-11-30.json	tool	Sodium	0	1	"4147: ""path"": ""cmake/Sodium.cmake"","
+lmx-dev/review/astra/24-Dec-2026/results.json	tool	Sqlite	0	41	"2199: ""program"": ""include: \""<stdio.h>\""\nTry:\n    return: int\n    run:\n        original :@ Sqlite.path_to_ref\\open(\"":mem"
+lmx-dev/review/astra/24-Dec-2026/sqlite.tsv	tool	Sqlite	0	26	"2: 26	Sqlite.path_to_ref\open	sqlite3_open	capi_b1344ff538ee4437	db\sql\open	24497	db\sql\sqlite3\case\mixed_const_char_ptr"
+tools/lmx_dev/acceptance_cases.tsv	tool	Door	0	1	"567: door_turns	door_turns.lm2	DoorTurns\turn	0	documents of an agent at the boundary of the root's turn; the answer `Door.te"
+tools/lmx_dev/door.py	tool	Door	0	2	3: # `Door.send(document)` gives one document to the standard input of the program this module started, and returns the pro
+tools/lmx_dev/tests/test_door.py	tool	Door	2	0	"83: self.door.start(self.folder, args=(""Door\\answered()"",), command=[sys.executable, ""-I"", ""-B"", str(FAKE)])"

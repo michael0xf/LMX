@@ -1,0 +1,85 @@
+include: "<stddef.h>"
+
+# A wchar_t AS AN OPERAND, IN THE INTERPRETER (25 December 2026): promoted to int before the operation, as the translator does it; the number of the case that failed, 0 where all are right
+InterpreterWideOperands:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        # c :wchar_t 5; i :int 3; return: type(c + i) = type(i)
+        if: InterpreterWideOperands\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        c :wchar_t 5\n        i :int 3\n        return: type(c + i) = type(i)\n" 1ULL) = 0
+            return: 1
+        # c :wchar_t 5; i :int 3; return: type(c + i) = type(c)
+        if: InterpreterWideOperands\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        c :wchar_t 5\n        i :int 3\n        return: type(c + i) = type(c)\n" 0ULL) = 0
+            return: 2
+        # c :wchar_t 5; return: type(c + c) = type(1)
+        if: InterpreterWideOperands\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        c :wchar_t 5\n        return: type(c + c) = type(1)\n" 1ULL) = 0
+            return: 3
+        # c :char 5; i :int 3; return: type(c + i) = type(i)
+        if: InterpreterWideOperands\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        c :char 5\n        i :int 3\n        return: type(c + i) = type(i)\n" 1ULL) = 0
+            return: 4
+        # c :short 5; return: type(c + c) = type(1)
+        if: InterpreterWideOperands\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        c :short 5\n        return: type(c + c) = type(1)\n" 1ULL) = 0
+            return: 5
+        # c :wchar_t 5; l :long 3; return: type(c + l) = type(l)
+        if: InterpreterWideOperands\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        c :wchar_t 5\n        l :long 3\n        return: type(c + l) = type(l)\n" 1ULL) = 0
+            return: 6
+        # c :wchar_t 5; return: type(c) = type(1)
+        if: InterpreterWideOperands\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        c :wchar_t 5\n        return: type(c) = type(1)\n" 0ULL) = 0
+            return: 7
+        # c :wchar_t 5; return: type(-c) = type(1)
+        if: InterpreterWideOperands\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        c :wchar_t 5\n        return: type(-c) = type(1)\n" 1ULL) = 0
+            return: 8
+        # c :wchar_t 5; i :int 3; return: c + i
+        if: InterpreterWideOperands\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        c :wchar_t 5\n        i :int 3\n        return: c + i\n" 8ULL) = 0
+            return: 9
+        # c :wchar_t 5; return: c * c - 1
+        if: InterpreterWideOperands\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        c :wchar_t 5\n        return: c * c - 1\n" 24ULL) = 0
+            return: 10
+        # c :wchar_t 5; return: (c > 4) + (c = 5) * 2
+        if: InterpreterWideOperands\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        c :wchar_t 5\n        return: (c > 4) + (c = 5) * 2\n" 3ULL) = 0
+            return: 11
+        # c :wchar_t 5; return: (c << 2) + (~c)
+        if: InterpreterWideOperands\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        c :wchar_t 5\n        return: (c << 2) + (~c)\n" 14ULL) = 0
+            return: 12
+        # c :wchar_t 5; c += 2; c++; return: c
+        if: InterpreterWideOperands\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        c :wchar_t 5\n        c += 2\n        c++\n        return: c\n" 8ULL) = 0
+            return: 13
+        # c :wchar_t 5; d :double 0.5; return: (cast: (int) ((c + d) * 2.0))
+        if: InterpreterWideOperands\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        c :wchar_t 5\n        d :double 0.5\n        return: (cast: (int) ((c + d) * 2.0))\n" 11ULL) = 0
+            return: 14
+        # c :wchar_t 5; i :int 1; return: type(i ? c : i) = type(i)
+        if: InterpreterWideOperands\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        c :wchar_t 5\n        i :int 1\n        return: type(i ? c : i) = type(i)\n" 1ULL) = 0
+            return: 15
+        return: 0
+end: InterpreterWideOperands

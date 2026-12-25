@@ -1,0 +1,20 @@
+Sample:
+    n :int 4
+Checks:
+    item :@
+    calls :int 0
+    return: int
+    first:
+        return: 0
+    second:
+        \calls += 1
+        return: 1
+Use:
+    op :@
+    test: op @(Checks\first)
+    test: op @(Checks\second)
+Probe:
+    return: int
+    run:
+        ok :int satisfies(@Sample, @Sample, @Use)
+        return: 10 * Checks\calls + ok

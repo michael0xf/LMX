@@ -1,0 +1,10 @@
+const: Data:
+    n :int 4
+    return: int
+    edit:
+        n := 8
+        return: n
+Probe:
+    return: int
+    run:
+        return: Data\edit()

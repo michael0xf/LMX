@@ -73,6 +73,8 @@ wsl.exe -d Ubuntu --exec sh /mnt/c/<checkout>/tools/lmx_dev/generations_wsl.sh <
 wsl.exe -d Ubuntu --exec bash /mnt/c/Nyasha_Planet/LMX/tools/lmx_dev/fast_check_wsl.sh <имя> <дерево в VM> - [all | случай …]
 ```
 
+Сравнение двух ядер (основа и правка): одно и то же дерево, инструмент поколения 3 каждого (продукт 3 из `generations_wsl.sh`, им идёт приёмка; продукт 1 отличается от него строками C и даёт ложные красные), один и тот же `LMX_CASE_WAY`.
+
 <a id="docs-mcp-check"></a>
 ## После правки документации
 

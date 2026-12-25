@@ -1,0 +1,104 @@
+кейс	помощник	файл-определение	в замыкании	причина
+platform_file	Memory	lmx-dev/kernel-3/kernel/memory.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+platform_file	Message	lmx-dev/kernel-3/kernel/message.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+platform_file	Names	lmx-dev/kernel-3/kernel/names.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+platform_file	Ownership	lmx-dev/kernel-3/kernel/ownership.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+platform_file	Platform	lmx-dev/kernel-3/kernel/platform.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+platform_file	TestFile	lmx-dev/kernel-3/tests/test_file.lm2	да	определён в папке кейса (tests/test_file.lm2); файл в замыкании
+platform_file	(замыкание)	platform_file.lm2, test_file.lm2	-	состав замыкания (case_closure.py)
+nested_whole	(нет внешних помощников)	-	-	все помощники определены в самом кейсе; отказ — форма пути, а не отсутствующий помощник
+nested_whole	(замыкание)	list_rows.lm2, nested_whole.lm2, pair.lm2, test_file.lm2	-	состав замыкания (case_closure.py)
+const_table_call	Clock	lmx-dev/kernel-3/kernel/clock.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_call	Graph	lmx-dev/kernel-3/kernel/graph.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_call	L1Graph	lmx-dev/kernel-3/kernel/l1_graph.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_call	L1Unit	lmx-dev/kernel-3/kernel/l1_unit.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_call	Message	lmx-dev/kernel-3/kernel/message.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_call	Ownership	lmx-dev/kernel-3/kernel/ownership.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_call	ParserService	lmx-dev/kernel-3/kernel/parser_service.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_call	Platform	lmx-dev/kernel-3/kernel/platform.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_call	PrinterCheck	lmx-dev/kernel-3/tests/printer.lm2	да	определён в папке кейса (tests/printer.lm2); файл в замыкании
+const_table_call	Settle	lmx-dev/kernel-3/kernel/settle.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_call	Thread	lmx-dev/kernel-3/kernel/thread.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_call	ThreadMail	lmx-dev/kernel-3/kernel/thread_mail.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_call	(замыкание)	const_table_call.lm2, graph_dump.lm2, list_rows.lm2, pair.lm2, parser_stream.lm2, printer.lm2, test_file.lm2	-	состав замыкания (case_closure.py)
+const_table_refused	Clock	lmx-dev/kernel-3/kernel/clock.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_refused	Graph	lmx-dev/kernel-3/kernel/graph.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_refused	L1Graph	lmx-dev/kernel-3/kernel/l1_graph.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_refused	L1Unit	lmx-dev/kernel-3/kernel/l1_unit.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_refused	Message	lmx-dev/kernel-3/kernel/message.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_refused	Ownership	lmx-dev/kernel-3/kernel/ownership.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_refused	ParserService	lmx-dev/kernel-3/kernel/parser_service.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_refused	Platform	lmx-dev/kernel-3/kernel/platform.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_refused	PrinterCheck	lmx-dev/kernel-3/tests/printer.lm2	да	определён в папке кейса (tests/printer.lm2); файл в замыкании
+const_table_refused	Settle	lmx-dev/kernel-3/kernel/settle.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_refused	Thread	lmx-dev/kernel-3/kernel/thread.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_refused	ThreadMail	lmx-dev/kernel-3/kernel/thread_mail.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_refused	(замыкание)	const_table_refused.lm2, graph_dump.lm2, list_rows.lm2, pair.lm2, parser_stream.lm2, printer.lm2, test_file.lm2	-	состав замыкания (case_closure.py)
+const_table_sum	Clock	lmx-dev/kernel-3/kernel/clock.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_sum	Graph	lmx-dev/kernel-3/kernel/graph.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_sum	L1Graph	lmx-dev/kernel-3/kernel/l1_graph.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_sum	L1Unit	lmx-dev/kernel-3/kernel/l1_unit.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_sum	Message	lmx-dev/kernel-3/kernel/message.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_sum	Ownership	lmx-dev/kernel-3/kernel/ownership.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_sum	ParserService	lmx-dev/kernel-3/kernel/parser_service.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_sum	Platform	lmx-dev/kernel-3/kernel/platform.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_sum	PrinterCheck	lmx-dev/kernel-3/tests/printer.lm2	да	определён в папке кейса (tests/printer.lm2); файл в замыкании
+const_table_sum	Settle	lmx-dev/kernel-3/kernel/settle.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_sum	Thread	lmx-dev/kernel-3/kernel/thread.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_sum	ThreadMail	lmx-dev/kernel-3/kernel/thread_mail.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+const_table_sum	(замыкание)	const_table_sum.lm2, graph_dump.lm2, list_rows.lm2, pair.lm2, parser_stream.lm2, printer.lm2, test_file.lm2	-	состав замыкания (case_closure.py)
+nested_count	(нет внешних помощников)	-	-	все помощники определены в самом кейсе; отказ — форма пути, а не отсутствующий помощник
+nested_count	(замыкание)	list_rows.lm2, nested_count.lm2, pair.lm2, test_file.lm2	-	состав замыкания (case_closure.py)
+book_e067	Platform	lmx-dev/kernel-3/kernel/platform.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+book_e067	(замыкание)	book_e067.lm2	-	состав замыкания (case_closure.py)
+book_g023	Platform	lmx-dev/kernel-3/kernel/platform.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+book_g023	(замыкание)	book_g023.lm2	-	состав замыкания (case_closure.py)
+root_int_block	(нет внешних помощников)	-	-	все помощники определены в самом кейсе; отказ — форма пути, а не отсутствующий помощник
+root_int_block	(замыкание)	lmx_places.lm2, root_int_block.lm2	-	состав замыкания (case_closure.py)
+root_int_write	(нет внешних помощников)	-	-	все помощники определены в самом кейсе; отказ — форма пути, а не отсутствующий помощник
+root_int_write	(замыкание)	lmx_places.lm2, root_int_write.lm2	-	состав замыкания (case_closure.py)
+at_group_input	(нет внешних помощников)	-	-	все помощники определены в самом кейсе; отказ — форма пути, а не отсутствующий помощник
+at_group_input	(замыкание)	at_group_input.lm2	-	состав замыкания (case_closure.py)
+l1_platform	L1Platform	lmx-dev/kernel-3/kernel/l1_platform.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+l1_platform	Memory	lmx-dev/kernel-3/kernel/memory.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+l1_platform	Platform	lmx-dev/kernel-3/kernel/platform.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+l1_platform	(замыкание)	l1_platform.lm2	-	состав замыкания (case_closure.py)
+l1_unit	Clock	lmx-dev/kernel-3/kernel/clock.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+l1_unit	Graph	lmx-dev/kernel-3/kernel/graph.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+l1_unit	L1Graph	lmx-dev/kernel-3/kernel/l1_graph.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+l1_unit	L1Headers	lmx-dev/kernel-3/kernel/l1_headers.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+l1_unit	L1Unit	lmx-dev/kernel-3/kernel/l1_unit.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+l1_unit	Memory	lmx-dev/kernel-3/kernel/memory.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+l1_unit	Message	lmx-dev/kernel-3/kernel/message.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+l1_unit	Ownership	lmx-dev/kernel-3/kernel/ownership.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+l1_unit	ParserService	lmx-dev/kernel-3/kernel/parser_service.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+l1_unit	Platform	lmx-dev/kernel-3/kernel/platform.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+l1_unit	PrinterCheck	lmx-dev/kernel-3/tests/printer.lm2	да	определён в папке кейса (tests/printer.lm2); файл в замыкании
+l1_unit	Settle	lmx-dev/kernel-3/kernel/settle.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+l1_unit	Thread	lmx-dev/kernel-3/kernel/thread.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+l1_unit	ThreadMail	lmx-dev/kernel-3/kernel/thread_mail.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+l1_unit	(замыкание)	graph_dump.lm2, l1_unit.lm2, list_rows.lm2, pair.lm2, parser_stream.lm2, printer.lm2, test_file.lm2	-	состав замыкания (case_closure.py)
+definition_collision_check	Clock	lmx-dev/kernel-3/kernel/clock.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+definition_collision_check	Document	lmx-dev/kernel-3/kernel/source_document.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+definition_collision_check	Graph	lmx-dev/kernel-3/kernel/graph.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+definition_collision_check	L1EmitFn	lmx-dev/kernel-3/kernel/l1_emit_fn.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+definition_collision_check	L1Graph	lmx-dev/kernel-3/kernel/l1_graph.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+definition_collision_check	Memory	lmx-dev/kernel-3/kernel/memory.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+definition_collision_check	Message	lmx-dev/kernel-3/kernel/message.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+definition_collision_check	Ownership	lmx-dev/kernel-3/kernel/ownership.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+definition_collision_check	ParserService	lmx-dev/kernel-3/kernel/parser_service.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+definition_collision_check	Platform	lmx-dev/kernel-3/kernel/platform.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+definition_collision_check	PrinterCheck	lmx-dev/kernel-3/tests/printer.lm2	да	определён в папке кейса (tests/printer.lm2); файл в замыкании
+definition_collision_check	Reader	lmx-dev/kernel-3/kernel/reader.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+definition_collision_check	Settle	lmx-dev/kernel-3/kernel/settle.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+definition_collision_check	Thread	lmx-dev/kernel-3/kernel/thread.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+definition_collision_check	ThreadMail	lmx-dev/kernel-3/kernel/thread_mail.lm2	нет	определён в ядре (kernel/); папка кейса его не содержит, поэтому в замыкании нет
+definition_collision_check	(замыкание)	definition_collision_check.lm2, graph_dump.lm2, list_rows.lm2, pair.lm2, parser_stream.lm2, printer.lm2, test_file.lm2	-	состав замыкания (case_closure.py)
+root_block_length	(нет внешних помощников)	-	-	все помощники определены в самом кейсе; отказ — форма пути, а не отсутствующий помощник
+root_block_length	(замыкание)	lmx_places.lm2, root_block_length.lm2	-	состав замыкания (case_closure.py)
+root_field_copy	(нет внешних помощников)	-	-	все помощники определены в самом кейсе; отказ — форма пути, а не отсутствующий помощник
+root_field_copy	(замыкание)	root_field_copy.lm2	-	состав замыкания (case_closure.py)
+refused_index_scalar	(нет внешних помощников)	-	-	все помощники определены в самом кейсе; отказ — форма пути, а не отсутствующий помощник
+refused_index_scalar	(замыкание)	refused_index_scalar.lm2	-	состав замыкания (case_closure.py)
+counted_calls	(нет внешних помощников)	-	-	все помощники определены в самом кейсе; отказ — форма пути, а не отсутствующий помощник
+counted_calls	(замыкание)	counted_calls.lm2	-	состав замыкания (case_closure.py)

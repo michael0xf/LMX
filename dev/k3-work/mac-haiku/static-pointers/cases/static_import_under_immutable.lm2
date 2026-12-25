@@ -1,0 +1,42 @@
+include: "<stddef.h>"
+
+# (g) AS (a), BUT Lib STANDS UNDER immutable: (coder's case, 25 December 2026). Decision of fable_pc, relayed by coder: through `import`
+# the builder writes no record, so the place stays as written. The program prints Case (sys.toLmx) and passes (0) when the printed text keeps
+# `p :@Model @Model`. Exit 1: the print failed. Exit 2: the place is not there as written.
+StaticImportUnderImmutable:
+    import: @layout
+    return: int
+    Case:
+        Holder:
+            import: @Lib
+            p :@Model @Model
+        immutable:
+            Lib:
+                Model:
+                    v :int 7
+    as_written:
+        text :@KernelLmx
+        pattern :@char
+        return: int
+        find:
+            hay :@char (cast: (@char) text\storage)
+            n :size_t Memory\text\measure(pattern)
+            at :size_t 0U
+            while: at < length(text)
+                if: length(text) - at < n
+                    return: 0
+                if: Memory\left_right_count\compare(hay + at pattern n) = 0
+                    return: 1
+                at := at + 1U
+            return: 0
+    ---
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        first :@KernelLmx sys.toLmx(arena @Case)
+        if: first = 0
+            return: 1
+        pattern :@char "p :@Model @Model"
+        if: StaticImportUnderImmutable\as_written\find(first pattern) = 0
+            return: 2
+        return: 0
+    end: StaticImportUnderImmutable

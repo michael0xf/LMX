@@ -1,0 +1,85 @@
+include: "<stddef.h>"
+
+# (6b, atom inside a method) THE NAME IS DECLARED ABOVE AND BELOW ON THE SAME LEVEL; THE ATOM IS INSIDE A METHOD (coder, 26 December 2026): inside a
+# method the level is visible whole, so the nearer lower Model is chosen and made into a record at the end of the build. Expectation: p, declared in
+# probe, is a record aimed at the lower Holder\Model. The program prints Case, restores it, finds Holder\probe\p by name and checks that the address p
+# holds is the address of the restored LOWER Holder\Model (the last match by name). Exit 0 when it is; 1 to 8 name the step that failed.
+StaticUpperMethod:
+    import: @layout
+    return: int
+    Case:
+        Holder:
+            Model:
+                v :int 1
+            probe:
+                p :@Model @Model
+                return: int
+                go:
+                    return: 0
+            Model:
+                v :int 3
+    lookup:
+        arena :@KernelArena
+        structure :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        find:
+            cells :@@ (cast: (@@) structure\storage)
+            at :size_t 0U
+            while: at < length(structure)
+                name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                if: name != 0 && Printer\arena_name_word\equals(arena name word) != 0
+                    return: (cast: (@KernelLmx) cells[at])
+                at := at + 1U
+            return: 0
+    ---
+    lastlookup:
+        arena :@KernelArena
+        structure :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        find:
+            cells :@@ (cast: (@@) structure\storage)
+            found :@KernelLmx 0
+            at :size_t 0U
+            while: at < length(structure)
+                name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                if: name != 0 && Printer\arena_name_word\equals(arena name word) != 0
+                    found := (cast: (@KernelLmx) cells[at])
+                at := at + 1U
+            return: found
+    ---
+    read_target:
+        cell :@KernelLmx
+        return: @
+        address:
+            slots :@@ (cast: (@@) cell)
+            return: slots[0]
+    ---
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        first :@KernelLmx sys.toLmx(arena @Case)
+        if: first = 0
+            return: 1
+        root :@KernelLmx sys.fromLmx(arena first)
+        if: root = 0
+            return: 2
+        case2 :@KernelLmx StaticUpperMethod\lookup\find(arena root "Case")
+        if: case2 = 0
+            return: 3
+        holder :@KernelLmx StaticUpperMethod\lookup\find(arena case2 "Holder")
+        if: holder = 0
+            return: 4
+        probe :@KernelLmx StaticUpperMethod\lookup\find(arena holder "probe")
+        if: probe = 0
+            return: 5
+        p :@KernelLmx StaticUpperMethod\lookup\find(arena probe "p")
+        if: p = 0
+            return: 6
+        lower :@KernelLmx StaticUpperMethod\lastlookup\find(arena holder "Model")
+        if: lower = 0
+            return: 7
+        if: StaticUpperMethod\read_target\address(p) != (cast: (@) lower)
+            return: 8
+        return: 0
+    end: StaticUpperMethod

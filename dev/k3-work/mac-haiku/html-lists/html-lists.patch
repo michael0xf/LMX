@@ -104,3 +104,24 @@
 +5. [Reading for the Curious](read.html?doc=html/reading/index.en.md&lang=en) — concepts and mechanisms, with explanations, diagrams and source passages.
 +6. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru) — a programming textbook in Russian.
 +7. [Author’s page](https://michael0xf.github.io/lastcontact/michael0xf.html)
+--- a/tests/viewer/reader_routing.test.mjs
++++ b/tests/viewer/reader_routing.test.mjs
+@@ -87,14 +87,15 @@
+     const index = render("index", lang);
+     assert.match(index, /<p><span id="md-project-documents"><\/span><strong>[^<]+<\/strong><\/p>\s*<ol>/);
+     const contents = links(index.split('id="md-project-documents"')[1]);
+-    assert.equal(contents.length, 15);
++    assert.equal(contents.length, 7);
+     assert.deepEqual(contents.slice(0, 4).map(route), ["language", "commander", "agents", "microservice"]);
+     assert.equal(contents.filter(link => route(link) === "commander").length, 1);
+     const language = links(render("language", lang).split("<ol>").at(-1));
+     assert.deepEqual(language.map(route), ["patterns.html", "grammar", "semantics", "guide",
+-      "operators.html", "agents", "microservice", "index.html"]);
++      `operators/types.${lang}.md`, "examples.html", "operators.html", "LMX", "index.html"]);
+     assert.equal(language.at(-1).hash, "#project-documents");
+-    for (const link of [...contents.slice(0, 4), ...language]) assert.equal(link.searchParams.get("lang"), lang);
++    // the repository link (item 8) leads outside the site and carries no lang
++    for (const link of [...contents.slice(0, 4), ...language.filter(item => item.hostname !== "github.com")]) assert.equal(link.searchParams.get("lang"), lang);
+   }
+ });
+ 

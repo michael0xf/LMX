@@ -1,0 +1,57 @@
+include: "<stddef.h>"
+
+# (5) THE REAL CONDITION 3 (coder's case, 25 December 2026; decision of fable_pc): p :@int @(\cell) inside Holder, and cell is declared BELOW p
+# in the same Structure. The path's first step (the scope sign) is already available, so the builder writes a record at the end of the build,
+# before any code runs, and it points at cell. The program prints Case (sys.toLmx), restores it (sys.fromLmx), finds Holder\p and Holder\cell
+# by name, and checks that the address p holds is the address of the restored cell. Exit 0 when it is. Exit 1 to 6 name the step that failed.
+StaticLaterFieldRecord:
+    import: @layout
+    return: int
+    Case:
+        Holder:
+            p :@int @(\cell)
+            cell :int 10
+    lookup:
+        arena :@KernelArena
+        structure :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        find:
+            cells :@@ (cast: (@@) structure\storage)
+            at :size_t 0U
+            while: at < length(structure)
+                name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                if: name != 0 && Printer\arena_name_word\equals(arena name word) != 0
+                    return: (cast: (@KernelLmx) cells[at])
+                at := at + 1U
+            return: 0
+    ---
+    read_target:
+        cell :@KernelLmx
+        return: @
+        address:
+            slots :@@ (cast: (@@) cell)
+            return: slots[0]
+    ---
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        first :@KernelLmx sys.toLmx(arena @Case)
+        if: first = 0
+            return: 1
+        root :@KernelLmx sys.fromLmx(arena first)
+        if: root = 0
+            return: 2
+        case2 :@KernelLmx StaticLaterFieldRecord\lookup\find(arena root "Case")
+        if: case2 = 0
+            return: 3
+        holder :@KernelLmx StaticLaterFieldRecord\lookup\find(arena case2 "Holder")
+        if: holder = 0
+            return: 4
+        p :@KernelLmx StaticLaterFieldRecord\lookup\find(arena holder "p")
+        cell2 :@KernelLmx StaticLaterFieldRecord\lookup\find(arena holder "cell")
+        if: p = 0 || cell2 = 0
+            return: 5
+        if: StaticLaterFieldRecord\read_target\address(p) != (cast: (@) cell2)
+            return: 6
+        return: 0
+    end: StaticLaterFieldRecord

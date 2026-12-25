@@ -1,0 +1,11 @@
+F:
+    required:
+        x :int
+        y :int
+    return: int
+    calc:
+        return: x + y
+Probe:
+    return: int
+    run:
+        return: F\calc(1)

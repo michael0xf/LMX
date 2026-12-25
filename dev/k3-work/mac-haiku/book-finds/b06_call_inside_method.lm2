@@ -1,0 +1,11 @@
+F:
+    required: x :int
+    return: int
+    calc:
+        return: x
+Probe:
+    return: int
+    helper:
+        return: F\calc()
+    run:
+        return: Probe\helper()

@@ -1,0 +1,7 @@
+Box: 1
+Probe:
+    return: int
+    run:
+        p :@int
+        p := @Box
+        return: 1

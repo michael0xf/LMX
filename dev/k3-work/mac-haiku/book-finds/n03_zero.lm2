@@ -1,0 +1,7 @@
+Box: 1
+Probe:
+    return: int
+    run:
+        x :int
+        x := 0
+        return: x

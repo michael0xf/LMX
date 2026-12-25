@@ -1,0 +1,62 @@
+include: "<stddef.h>"
+
+# (6a, direct atom) THE NAME IS DECLARED ABOVE AND BELOW ON THE SAME LEVEL; THE ATOM IS A DIRECT DATA ATOM (coder, 26 December 2026): a direct atom of a
+# level sees only what was written earlier on its own level, so the record goes to the upper Model. Expectation: p is a record aimed at Holder\Model
+# (the upper one, first in the text). The program prints Case, restores it, finds Holder\p by name and checks that the address p holds is the address
+# of the restored upper Holder\Model (the first match by name). Exit 0 when it is; 1 to 7 name the step that failed.
+StaticUpperDirect:
+    import: @layout
+    return: int
+    Case:
+        Holder:
+            Model:
+                v :int 1
+            p :@Model @Model
+            Model:
+                v :int 3
+    lookup:
+        arena :@KernelArena
+        structure :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        find:
+            cells :@@ (cast: (@@) structure\storage)
+            at :size_t 0U
+            while: at < length(structure)
+                name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                if: name != 0 && Printer\arena_name_word\equals(arena name word) != 0
+                    return: (cast: (@KernelLmx) cells[at])
+                at := at + 1U
+            return: 0
+    ---
+    read_target:
+        cell :@KernelLmx
+        return: @
+        address:
+            slots :@@ (cast: (@@) cell)
+            return: slots[0]
+    ---
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        first :@KernelLmx sys.toLmx(arena @Case)
+        if: first = 0
+            return: 1
+        root :@KernelLmx sys.fromLmx(arena first)
+        if: root = 0
+            return: 2
+        case2 :@KernelLmx StaticUpperDirect\lookup\find(arena root "Case")
+        if: case2 = 0
+            return: 3
+        holder :@KernelLmx StaticUpperDirect\lookup\find(arena case2 "Holder")
+        if: holder = 0
+            return: 4
+        p :@KernelLmx StaticUpperDirect\lookup\find(arena holder "p")
+        if: p = 0
+            return: 5
+        upper :@KernelLmx StaticUpperDirect\lookup\find(arena holder "Model")
+        if: upper = 0
+            return: 6
+        if: StaticUpperDirect\read_target\address(p) != (cast: (@) upper)
+            return: 7
+        return: 0
+    end: StaticUpperDirect

@@ -1,0 +1,68 @@
+include: "<stddef.h>"
+
+# (в, атом внутри метода) THE ATOM IS INSIDE A METHOD; THE MODEL IS DECLARED BELOW ON THE SAME LEVEL (coder, 26 December 2026; fable_pc revised its
+# decision on the boundary: inside a method, the method's level and the levels above are visible whole, so a later neighbour IS made into a record at
+# the end of the build). Expectation: p (declared in probe, a method of Holder) is a record aimed at Holder\Model, the later neighbour.
+# The program prints Case, restores it, finds Holder\probe\p by name and checks that the address p holds is the address of the restored Holder\Model.
+# Exit 0 when it is; 1 to 8 name the step that failed.
+StaticNameInMethod:
+    import: @layout
+    return: int
+    Case:
+        Holder:
+            probe:
+                p :@Model @Model
+                return: int
+                go:
+                    return: 0
+            Model:
+                v :int 3
+    lookup:
+        arena :@KernelArena
+        structure :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        find:
+            cells :@@ (cast: (@@) structure\storage)
+            at :size_t 0U
+            while: at < length(structure)
+                name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                if: name != 0 && Printer\arena_name_word\equals(arena name word) != 0
+                    return: (cast: (@KernelLmx) cells[at])
+                at := at + 1U
+            return: 0
+    ---
+    read_target:
+        cell :@KernelLmx
+        return: @
+        address:
+            slots :@@ (cast: (@@) cell)
+            return: slots[0]
+    ---
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        first :@KernelLmx sys.toLmx(arena @Case)
+        if: first = 0
+            return: 1
+        root :@KernelLmx sys.fromLmx(arena first)
+        if: root = 0
+            return: 2
+        case2 :@KernelLmx StaticNameInMethod\lookup\find(arena root "Case")
+        if: case2 = 0
+            return: 3
+        holder :@KernelLmx StaticNameInMethod\lookup\find(arena case2 "Holder")
+        if: holder = 0
+            return: 4
+        probe :@KernelLmx StaticNameInMethod\lookup\find(arena holder "probe")
+        if: probe = 0
+            return: 5
+        p :@KernelLmx StaticNameInMethod\lookup\find(arena probe "p")
+        if: p = 0
+            return: 6
+        own :@KernelLmx StaticNameInMethod\lookup\find(arena holder "Model")
+        if: own = 0
+            return: 7
+        if: StaticNameInMethod\read_target\address(p) != (cast: (@) own)
+            return: 8
+        return: 0
+    end: StaticNameInMethod

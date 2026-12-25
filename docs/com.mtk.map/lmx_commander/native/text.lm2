@@ -1,0 +1,659 @@
+include: "<port_text.h>"
+
+# Byte ranges refer to an immutable source descriptor or to an append-only
+# edit buffer. The line index grows on demand. The cursor is a Unicode scalar
+# position, while all byte offsets (including the sentinel) are 64 bit.
+CmdText:
+    import: @layout
+    State:
+        source :@ 0
+        editable :int 0
+        dirty :int 0
+        failed :int 0
+        saving :int 0
+        copied :longlong 0
+        lengthOfText :longlong 0
+        window :@char 0
+        begin :longlong 0
+        loaded :int 0
+        available :int 0
+        edits :@char 0
+        used :longlong 0
+        space :longlong 0
+        pieces :@longlong 0
+        count :int 0
+        room :int 0
+        starts :@longlong 0
+        rows :int 0
+        capacity :int 0
+        scanned :longlong 0
+        offset :longlong 0
+        last :longlong 0
+        row :int 0
+        column :int 0
+    ---
+    progress:
+        return: longlong
+        bytes:
+            return: CmdText\State\copied
+        size:
+            return: CmdText\State\lengthOfText
+    io:
+        return: @c.CmdTxSource
+        handle:
+            return: (cast: (@c.CmdTxSource) CmdText\State\source)
+    # Each triple is (logical start, physical start, 0 source / 1 edits).
+    # The last entry always gives the total length.
+    piece:
+        pos :longlong
+        return: int
+        locate:
+            table :@longlong CmdText\State\pieces
+            lo :int 0
+            hi :int CmdText\State\count + 1
+            while: lo + 1 < hi
+                mid :int (lo + hi) / 2
+                if: table[mid * 3] <= pos
+                    lo := mid
+                else:
+                    hi := mid
+            return: lo * 3
+        split:
+            i :int CmdText\piece\locate(pos)
+            table :@longlong CmdText\State\pieces
+            if: table[i] = pos
+                return: i
+            if: CmdText\buffers\room() != 0
+                return: -1
+            table := CmdText\State\pieces
+            amount :size_t (cast: (size_t) (CmdText\State\count * 3 - i + 3))
+            c.memmove(@table[i + 3] @table[i] amount * sizeof(longlong))
+            table[i + 3] := pos
+            table[i + 4] += pos - table[i]
+            CmdText\State\count += 1
+            return: i + 3
+    buffers:
+        return: int
+        room:
+            if: CmdText\State\count + 2 <= CmdText\State\room
+                return: 0
+            if: CmdText\State\room >= 67108864
+                return: -1
+            cap :int CmdText\State\room * 2 + 16
+            memory :@ c.realloc(CmdText\State\pieces (cast: (size_t) cap) * 3U * sizeof(longlong))
+            if: memory = 0
+                return: -1
+            CmdText\State\pieces := (cast: (@longlong) memory)
+            CmdText\State\room := cap
+            return: 0
+        row:
+            if: CmdText\State\rows + 1 <= CmdText\State\capacity
+                return: 0
+            if: CmdText\State\capacity >= 536870912
+                return: -1
+            cap :int CmdText\State\capacity * 2 + 128
+            memory :@ c.realloc(CmdText\State\starts (cast: (size_t) cap) * sizeof(longlong))
+            if: memory = 0
+                return: -1
+            CmdText\State\starts := (cast: (@longlong) memory)
+            CmdText\State\capacity := cap
+            return: 0
+        invalidate:
+            if: CmdText\State\rows > CmdText\State\row + 1
+                CmdText\State\rows := CmdText\State\row + 1
+            rows :@longlong CmdText\State\starts
+            CmdText\State\scanned := rows[CmdText\State\rows - 1]
+            CmdText\State\dirty := 1
+            CmdText\State\last := -1
+            return: 0
+        rebase:
+            table :@longlong CmdText\State\pieces
+            table[0] := 0
+            table[1] := 0
+            table[2] := 0
+            CmdText\State\count := 0
+            if: CmdText\State\lengthOfText != 0
+                CmdText\State\count := 1
+                table[3] := CmdText\State\lengthOfText
+                table[4] := 0
+                table[5] := 0
+            CmdText\State\loaded := 0
+            CmdText\State\used := 0
+            CmdText\State\dirty := 0
+            return: 0
+    span:
+        pos :longlong
+        return: @char
+        get:
+            CmdText\State\available := 0
+            if: pos < 0 || pos >= CmdText\State\lengthOfText
+                return: 0
+            table :@longlong CmdText\State\pieces
+            i :int CmdText\piece\locate(pos)
+            physical :longlong table[i + 1] + pos - table[i]
+            left :longlong table[i + 3] - pos
+            if: left > 65536
+                left := 65536
+            if: table[i + 2] = 1
+                CmdText\State\available := (cast: (int) left)
+                return: CmdText\State\edits + physical
+            if: physical < CmdText\State\begin || physical >= CmdText\State\begin + CmdText\State\loaded
+                CmdText\State\begin := physical - physical % 65536
+                count :int c.cmd_tx_read(CmdText\io\handle() CmdText\State\window CmdText\State\begin 65536)
+                if: count <= 0
+                    CmdText\State\loaded := 0
+                    CmdText\State\failed := -count
+                    return: 0
+                CmdText\State\loaded := count
+            offset :int (cast: (int) (physical - CmdText\State\begin))
+            if: offset >= CmdText\State\loaded
+                CmdText\State\failed := c.ESTALE
+                return: 0
+            if: left > CmdText\State\loaded - offset
+                left := CmdText\State\loaded - offset
+            CmdText\State\available := (cast: (int) left)
+            return: CmdText\State\window + offset
+    octet:
+        pos :longlong
+        return: int
+        get:
+            buf :@char CmdText\span\get(pos)
+            if: buf = 0
+                return: -1
+            return: buf[0] & 255
+        continuation:
+            value :int CmdText\octet\get(pos)
+            return: value >= 128 && value < 192
+    # Requesting an off-screen row extends the index only as far as needed.
+    # Budget a single scan so a missing newline cannot block the event loop.
+    line:
+        index :int
+        return: longlong
+        start:
+            if: index < 0 || CmdText\State\source = 0
+                return: -1
+            budget :int 1048576
+            while: CmdText\State\rows <= index
+                pos :longlong CmdText\State\scanned
+                if: pos >= CmdText\State\lengthOfText
+                    return: -1
+                if: budget <= 0
+                    return: -2
+                buf :@char CmdText\span\get(pos)
+                if: buf = 0
+                    return: -2
+                n :int CmdText\State\available
+                stop :@char (cast: (@char) c.memchr(buf 10 (cast: (size_t) n)))
+                if: stop != 0
+                    n := (cast: (int) (stop - buf)) + 1
+                    if: CmdText\buffers\row() != 0
+                        CmdText\State\failed := c.ENOMEM
+                        return: -2
+                    table :@longlong CmdText\State\starts
+                    table[CmdText\State\rows] := pos + n
+                    CmdText\State\rows += 1
+                CmdText\State\scanned += n
+                budget -= n
+            rows :@longlong CmdText\State\starts
+            return: rows[index]
+        stop:
+            stop :longlong CmdText\line\start(index + 1)
+            if: stop = -2
+                return: -1
+            if: stop < 0
+                return: CmdText\State\lengthOfText
+            stop -= 1
+            if: stop > 0 && CmdText\octet\get(stop - 1) = 13
+                stop -= 1
+            return: stop
+    row:
+        index :int
+        buffer :@char
+        capacity :int
+        return: int
+        read:
+            if: buffer = 0 || capacity < 1
+                return: -1
+            buffer[0] := 0
+            pos :longlong CmdText\line\start(index)
+            if: pos < 0
+                return: 0
+            used :int 0
+            while: used + 1 < capacity && pos < CmdText\State\lengthOfText
+                buf :@char CmdText\span\get(pos)
+                if: buf = 0
+                    return: -1
+                n :int CmdText\State\available
+                if: n >= capacity - used
+                    n := capacity - used - 1
+                stop :@char (cast: (@char) c.memchr(buf 10 (cast: (size_t) n)))
+                if: stop != 0
+                    n := (cast: (int) (stop - buf))
+                c.memcpy(@buffer[used] buf (cast: (size_t) n))
+                pos += n
+                used += n
+                if: stop != 0
+                    break
+            if: used > 0 && buffer[used - 1] = 13
+                used -= 1
+            while: used > 0 && CmdText\octet\continuation(pos)
+                pos -= 1
+                used -= 1
+            i :int 0
+            while: i < used
+                if: (buffer[i] & 255) < 32
+                    buffer[i] := ' '
+                i += 1
+            buffer[used] := 0
+            return: 1
+    # Save starts only after the owner has received confirmation.
+    outcome:
+        rc :int
+        return: int
+        fail:
+            c.cmd_tx_abandon(CmdText\io\handle())
+            CmdText\State\failed := -rc
+            CmdText\State\saving := -1
+            if: rc = -c.ESTALE || rc = -c.EEXIST || rc = -c.ENOENT
+                CmdText\State\saving := 2
+            return: CmdText\State\saving
+    file:
+        path :@char
+        editable :int
+        return: int
+        open:
+            if: CmdText\State\source != 0 || path = 0
+                return: -1
+            f :@c.CmdTxSource (cast: (@c.CmdTxSource) c.calloc(1U sizeof(c.CmdTxSource)))
+            if: f = 0
+                CmdText\State\failed := c.ENOMEM
+                return: -1
+            CmdText\State\source := f
+            CmdText\State\window := (cast: (@char) c.malloc(65536U))
+            rc :int c.cmd_tx_open(f path)
+            if: rc < 0 || CmdText\State\window = 0 || CmdText\buffers\room() != 0 || CmdText\buffers\row() != 0
+                CmdText\view\close()
+                CmdText\State\failed := -rc
+                if: rc >= 0
+                    CmdText\State\failed := c.ENOMEM
+                return: -1
+            CmdText\State\editable := editable
+            CmdText\State\lengthOfText := c.cmd_tx_size(f)
+            table :@longlong CmdText\State\starts
+            table[0] := 0
+            CmdText\State\rows := 1
+            CmdText\State\row := 0
+            CmdText\State\column := 0
+            CmdText\State\offset := 0
+            CmdText\State\last := -1
+            CmdText\State\failed := 0
+            CmdText\State\scanned := 0
+            CmdText\State\copied := 0
+            return: CmdText\buffers\rebase()
+    destination:
+        path :@char
+        return: int
+        choose:
+            if: CmdText\State\source = 0 || CmdText\State\editable = 0 || CmdText\State\saving = 1
+                return: -1
+            rc :int c.cmd_tx_choose(CmdText\io\handle() path)
+            if: rc < 0
+                # No destination descriptor was acquired. Retry must never
+                # fall back to overwriting the original after a failed Save As.
+                CmdText\State\failed := -rc
+                CmdText\State\saving := -1
+                return: -1
+            CmdText\State\saving := 2
+            return: CmdText\view\retry()
+    view:
+        return: int
+        line:
+            return: CmdText\State\row
+        column:
+            return: CmdText\State\column
+        dirty:
+            return: CmdText\State\dirty
+        status:
+            return: CmdText\State\saving
+        error:
+            return: CmdText\State\failed
+        close:
+            c.cmd_tx_close(CmdText\io\handle())
+            CmdText\State\source := 0
+            c.free(CmdText\State\edits)
+            c.free(CmdText\State\pieces)
+            c.free(CmdText\State\window)
+            c.free(CmdText\State\starts)
+            CmdText\State\window := 0
+            CmdText\State\starts := 0
+            CmdText\State\edits := 0
+            CmdText\State\pieces := 0
+            CmdText\State\space := 0
+            CmdText\State\capacity := 0
+            CmdText\State\room := 0
+            CmdText\State\count := 0
+            CmdText\State\rows := 0
+            CmdText\State\saving := 0
+            CmdText\State\dirty := 0
+            return: 0
+        save:
+            return: CmdText\destination\choose(0)
+        retry:
+            if: CmdText\State\saving != 2
+                return: CmdText\State\saving
+            f :@c.CmdTxSource CmdText\io\handle()
+            CmdText\State\copied := 0
+            rc :int c.cmd_tx_verify(f)
+            if: rc < 0
+                return: CmdText\outcome\fail(rc)
+            rc := c.cmd_tx_stage(f)
+            if: rc < 0
+                return: CmdText\outcome\fail(rc)
+            CmdText\State\saving := 1
+            CmdText\State\failed := 0
+            return: 1
+        cancel:
+            if: CmdText\State\saving = 1 || CmdText\State\saving = 2
+                c.cmd_tx_abandon(CmdText\io\handle())
+                CmdText\State\saving := 3
+            return: CmdText\State\saving
+        step:
+            if: CmdText\State\saving != 1
+                return: CmdText\State\saving
+            f :@c.CmdTxSource CmdText\io\handle()
+            budget :int 16
+            while: CmdText\State\copied < CmdText\State\lengthOfText && budget > 0
+                buf :@char CmdText\span\get(CmdText\State\copied)
+                if: buf = 0
+                    return: CmdText\outcome\fail(-c.ESTALE)
+                sent :int c.cmd_tx_write(f buf CmdText\State\available)
+                if: sent < 0
+                    return: CmdText\outcome\fail(sent)
+                CmdText\State\copied += sent
+                budget -= 1
+            if: CmdText\State\copied < CmdText\State\lengthOfText
+                return: 1
+            rc :int c.cmd_tx_install(f)
+            if: rc < 0
+                return: CmdText\outcome\fail(rc)
+            CmdText\State\saving := 0
+            return: CmdText\buffers\rebase()
+    position:
+        pos :longlong
+        return: longlong
+        after:
+            next :longlong pos
+            if: next >= CmdText\State\lengthOfText
+                return: next
+            if: CmdText\octet\get(next) = 13 && CmdText\octet\get(next + 1) = 10
+                return: next + 2
+            next += 1
+            while: CmdText\octet\continuation(next)
+                next += 1
+            return: next
+        before:
+            if: pos <= 0
+                return: 0
+            prev :longlong pos - 1
+            if: CmdText\octet\get(prev) = 10 && CmdText\octet\get(prev - 1) = 13
+                return: pos - 2
+            while: prev > 0 && CmdText\octet\continuation(prev)
+                prev -= 1
+            return: prev
+    # Place the caret by Unicode column or by a known byte offset.
+    caret:
+        index :int
+        column :int
+        limit :longlong
+        return: int
+        place:
+            pos :longlong CmdText\line\start(index)
+            if: pos < 0
+                return: 0
+            cols :int 0
+            while: cols < column && pos < limit && pos < CmdText\State\lengthOfText
+                block :@char CmdText\span\get(pos)
+                if: block = 0
+                    return: -1
+                n :int CmdText\State\available
+                i :int 0
+                while: i < n && pos + i < limit
+                    value :int block[i] & 255
+                    if: value = 10 || value = 13
+                        break
+                    if: value < 128 || value >= 192
+                        if: cols >= column
+                            break
+                        cols += 1
+                    i += 1
+                pos += i
+                if: i < n
+                    break
+            while: CmdText\octet\continuation(pos)
+                pos += 1
+            CmdText\State\row := index
+            CmdText\State\column := cols
+            CmdText\State\offset := pos
+            return: 0
+    change:
+        pos :longlong
+        stop :longlong
+        return: int
+        erase:
+            if: pos >= stop
+                return: 0
+            left :int CmdText\piece\split(pos)
+            right :int CmdText\piece\split(stop)
+            if: left < 0 || right < 0
+                return: -1
+            table :@longlong CmdText\State\pieces
+            n :size_t (cast: (size_t) (CmdText\State\count * 3 - right + 3))
+            c.memmove(@table[left] @table[right] n * sizeof(longlong))
+            CmdText\State\count -= (right - left) / 3
+            amount :longlong stop - pos
+            while: left <= CmdText\State\count * 3
+                table[left] -= amount
+                left += 3
+            CmdText\State\lengthOfText -= amount
+            return: CmdText\buffers\invalidate()
+    edit:
+        text :@char
+        return: int
+        insert:
+            if: CmdText\State\source = 0 || CmdText\State\editable = 0 || CmdText\State\saving = 1 || text = 0
+                return: -1
+            width :size_t c.strlen(text)
+            if: width = 0U
+                return: 0
+            if: width > 65536U
+                return: -1
+            n :int (cast: (int) width)
+            if: CmdText\State\used + n > CmdText\State\space
+                space :longlong CmdText\State\space * 2 + n + 4096
+                extra :@char (cast: (@char) c.realloc(CmdText\State\edits (cast: (size_t) space)))
+                if: extra = 0
+                    return: -1
+                CmdText\State\edits := extra
+                CmdText\State\space := space
+            pos :longlong CmdText\State\offset
+            at :int CmdText\piece\split(pos)
+            if: at < 0 || CmdText\buffers\room() != 0
+                return: -1
+            table :@longlong CmdText\State\pieces
+            # Adjacent keystrokes share a piece.
+            if: at = 0 || table[at - 1] != 1 || table[at - 2] + pos - table[at - 3] != CmdText\State\used
+                amount :size_t (cast: (size_t) (CmdText\State\count * 3 - at + 3))
+                c.memmove(@table[at + 3] @table[at] amount * sizeof(longlong))
+                table[at] := pos
+                table[at + 1] := CmdText\State\used
+                table[at + 2] := 1
+                CmdText\State\count += 1
+                at += 3
+            while: at <= CmdText\State\count * 3
+                table[at] += n
+                at += 3
+            c.memcpy((CmdText\State\edits + CmdText\State\used) text width)
+            CmdText\State\lengthOfText += n
+            CmdText\State\used += n
+            CmdText\buffers\invalidate()
+            i :int 0
+            while: i < n
+                ch :int text[i] & 255
+                if: ch = 10
+                    CmdText\State\row += 1
+                    CmdText\State\column := 0
+                else:
+                    if: ch < 128 || ch >= 192
+                        CmdText\State\column += 1
+                i += 1
+            CmdText\State\offset += n
+            return: 0
+    control:
+        code :int
+        return: int
+        # 1 left, 2 right, 3 up, 4 down, 5 home, 6 end, 7 backspace,
+        # 8 delete, 9 newline, 10 page up, 11 page down.
+        key:
+            if: CmdText\State\source = 0
+                return: -1
+            row :int CmdText\State\row
+            col :int CmdText\State\column
+            pos :longlong CmdText\State\offset
+            if: code = 1
+                if: pos = 0
+                    return: 0
+                if: col = 0
+                    return: CmdText\caret\place(row - 1 2147483647 CmdText\position\before(pos))
+                CmdText\State\column -= 1
+                CmdText\State\offset := CmdText\position\before(pos)
+                return: 0
+            if: code = 2
+                if: pos = CmdText\State\lengthOfText
+                    return: 0
+                next :longlong CmdText\position\after(pos)
+                if: CmdText\octet\get(next - 1) = 10
+                    CmdText\State\row += 1
+                    CmdText\State\column := 0
+                else:
+                    CmdText\State\column += 1
+                CmdText\State\offset := next
+                return: 0
+            if: code = 3 || code = 4 || code = 10 || code = 11
+                target :int row
+                if: code = 3
+                    target -= 1
+                if: code = 4
+                    target += 1
+                if: code = 10
+                    target -= 20
+                if: code = 11
+                    target += 20
+                if: target < 0
+                    target := 0
+                if: CmdText\line\start(target) = -1
+                    target := CmdText\State\rows - 1
+                return: CmdText\caret\place(target col CmdText\State\lengthOfText)
+            if: code = 5
+                return: CmdText\caret\place(row 0 pos)
+            if: code = 6
+                stop :longlong CmdText\line\stop(row)
+                if: stop < 0
+                    return: 0
+                return: CmdText\caret\place(row 2147483647 stop)
+            if: CmdText\State\editable = 0 || CmdText\State\saving = 1
+                return: -1
+            if: code = 7
+                CmdText\control\key(1)
+                return: CmdText\change\erase(CmdText\State\offset pos)
+            if: code = 8
+                return: CmdText\change\erase(pos CmdText\position\after(pos))
+            if: code = 9
+                first :longlong CmdText\line\start(1)
+                if: first >= 2 && CmdText\octet\get(first - 2) = 13
+                    return: CmdText\edit\insert("\r\n")
+                return: CmdText\edit\insert("\n")
+            return: -1
+    match:
+        pos :longlong
+        text :@char
+        n :int
+        return: int
+        same:
+            i :int 0
+            while: i < n
+                buf :@char CmdText\span\get(pos + i)
+                if: buf = 0
+                    return: 0
+                take :int CmdText\State\available
+                if: take > n - i
+                    take := n - i
+                if: c.memcmp(buf @text[i] (cast: (size_t) take)) != 0
+                    return: 0
+                i += take
+            return: 1
+    scan:
+        begin :longlong
+        end :longlong
+        needle :@char
+        n :int
+        direction :int
+        return: longlong
+        locate:
+            pos :longlong begin
+            chosen :longlong -1
+            while: pos < end && pos + n <= CmdText\State\lengthOfText
+                buf :@char CmdText\span\get(pos)
+                if: buf = 0
+                    return: -2
+                amount :int CmdText\State\available
+                found :@char (cast: (@char) c.memchr(buf needle[0] (cast: (size_t) amount)))
+                if: found = 0
+                    pos += amount
+                else:
+                    pos += (cast: (longlong) (found - buf))
+                    if: pos < end && CmdText\match\same(pos needle n) != 0
+                        if: direction > 0
+                            return: pos
+                        chosen := pos
+                    pos += 1
+            return: chosen
+    search:
+        needle :@char
+        direction :int
+        return: int
+        find:
+            if: CmdText\State\source = 0 || needle = 0 || needle[0] = 0
+                return: -1
+            n :int (cast: (int) c.strlen(needle))
+            anchor :longlong CmdText\State\offset
+            if: anchor = CmdText\State\last && direction > 0
+                anchor += 1
+            begin :longlong 0
+            end :longlong anchor
+            if: direction > 0
+                begin := anchor
+                end := CmdText\State\lengthOfText
+            pos :longlong CmdText\scan\locate(begin end needle n direction)
+            if: pos = -1
+                if: direction > 0
+                    pos := CmdText\scan\locate(0 anchor needle n direction)
+                else:
+                    pos := CmdText\scan\locate(anchor CmdText\State\lengthOfText needle n direction)
+            if: pos < 0
+                if: pos = -2
+                    return: -1
+                return: 0
+            i :int 0
+            while: 1
+                row :longlong CmdText\line\start(i + 1)
+                if: row = -2 && CmdText\State\scanned <= pos
+                    if: CmdText\State\failed = 0
+                        continue
+                    return: -1
+                if: row < 0 || row > pos
+                    break
+                i += 1
+            if: CmdText\caret\place(i 2147483647 pos) < 0
+                return: -1
+            CmdText\State\last := pos
+            return: 1

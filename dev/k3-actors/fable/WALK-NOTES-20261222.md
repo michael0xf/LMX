@@ -1466,3 +1466,10 @@ the interpreter gives what compiled code gives for a written path (mac-opus's de
 path to a place, never a second table of names). The guide 7.1 keeps its example; its two explaining sentences
 («preserves its name», «The names belong to the owning slots») get one wording with the semantics, a patch through
 mac-opus.
+
+**Section 38, the inference CONFIRMED by the author (25 Dec, my chat, word for word).** To my sentence «После
+копирования слота путь destination\x, уже записанный в исходнике, остаётся привязан к первому слоту» he answered:
+«да». So it is his rule and no longer D: a written path stays bound to its slot after a slot copy; the name looked
+up at run and printed by `sys.toLmx` is the record's. mac-opus's guide patch
+(html-review/guide-7.1-slot-and-name.patch; checked: two sentences per edition) may land; the interpreter's
+binding is his to write, case view_slots; the compiled program is right as it is.

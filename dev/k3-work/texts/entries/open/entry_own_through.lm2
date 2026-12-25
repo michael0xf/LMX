@@ -1,0 +1,25 @@
+# OPEN, owed by the record of the owner's active frame: a method RECEIVES the address and calls it in the same Thread while the owner of calls is active. Due by LMX_semantics 17.2: 6, then 7, 67
+EntryOwnThroughData:
+    x :int 1
+EntryOwnThrough:
+    import: @layout
+    calls :int 5
+    seen :int 0
+    lexical:
+        lexical :@KernelLmx
+        return: int
+        bump:
+            calls := calls + 1
+            EntryOwnThrough\seen := calls
+            return: calls
+    through:
+        entry :@Calls\Host
+        return: int
+        twice:
+            first :int entry(@EntryOwnThroughData)
+            second :int entry(@EntryOwnThroughData)
+            return: first * 10 + second
+    return: int
+    run:
+        return: through\twice(@(lexical\bump))
+end: EntryOwnThrough

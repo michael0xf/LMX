@@ -1,0 +1,3 @@
+address_handed	address_handed.lm2	AddressHanded\run	7	an address with a place of an owner is handed to a call of a method; one without is kept and called
+refused_address_kept	refused_address_kept.lm2	AddressKept\run	refused:15 a form is not written yet: the address of a method that needs a place of an owner above is kept, called or given to C, and not handed to a call of a method: bump, the place calls	kept in a place, called while the owner is active
+refused_address_to_c	refused_address_to_c.lm2	AddressToC\run	refused:15 a form is not written yet: the address of a method that needs a place of an owner above is kept, called or given to C, and not handed to a call of a method: bump, the place calls	given to a function of C

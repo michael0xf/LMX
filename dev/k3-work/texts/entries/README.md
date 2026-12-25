@@ -17,7 +17,7 @@ C, or machine code, calls a method by its address. Where the method reads the gr
 A method of the signature of `Calls\Host` writes a bare name `calls` of the group above. The entry gives it a copy filled from the graph (fifth's percall), never the cell of the graph.
 - As the body of ANOTHER Thread this is right, and `tests/running.lm2` proves it by intent (`isolation`: child and parent write it, the caller's stays 11).
 - But a program may keep the address in a place and call it itself, `entry :@Calls\Host @(lexical\bump)`, `entry(@Data)`, while `run`, the owner, is active. By 17.2 the active place is due. The interpreter answers so: 6, then 7. The compiled program gives 6 and 6, in silence. The programs: `open/entry_own_place.lm2`, `open/entry_own_seen.lm2`.
-- Tried: refusing such an address for every signature. The kernel translates itself; twelve of the thirteen tests that take such addresses pass; `running` is refused, and rightly needs the entry. So a refusal at the address is too wide. Asked of fable_pc.
+- Mended in part by ../entries-handed: such an address is refused where it is kept, called or given to C. What is left: `open/entry_own_through.lm2`.
 
 ## How
 - `walk.lm2` writes after the name of a method whose address is taken its usual mark and then a second one, with the entry's name; `unit.lm2` keeps the one that is due, after the closure over what is written. When all is written, the methods addressed that read the graph get their entries, which may put more on the work list.

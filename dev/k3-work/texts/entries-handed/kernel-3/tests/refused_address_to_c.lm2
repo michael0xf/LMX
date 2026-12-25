@@ -1,0 +1,20 @@
+include: "<pthread.h>"
+# given to a function of C, which may call it at any time
+AddressToCData:
+    x :int 1
+AddressToC:
+    import: @layout
+    calls :int 5
+    lexical:
+        lexical :@KernelLmx
+        return: int
+        bump:
+            calls := calls + 1
+            return: calls
+        plain:
+            return: 7
+    return: int
+    run:
+        thread :c.pthread_t sys.c\zero(c.pthread_t)
+        return: c.pthread_create(@thread 0 (cast: (@) @(lexical\bump)) (cast: (@) @AddressToCData))
+end: AddressToC

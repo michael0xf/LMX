@@ -1,4 +1,5 @@
 include: "<stddef.h>"
+include: "<stdio.h>"
 
 # sys\toLmx: the text of a graph in the base grammar, which sys\fromLmx reads into the same graph. The walk (kernel/graph_walk.lm2) says which cell comes next and
 # writes nothing; this file is the writer of a form: lines, brackets, commas, the short form. A bracket stands exactly where the graph holds a group and nowhere else.
@@ -149,6 +150,10 @@ immutable:
                         of_thread :@KernelArena Thread\item_to_ref_KernelArena\arena(current)
                         if: of_thread != 0 && Arena\arena_address\held_value(of_thread (cast: (@byte) structure)) != 0
                             read := of_thread
+                    # a graph that neither holds would be read by a wrong arena: no text is made, said by words
+                    if: read = arena
+                        c.fputs("sys.toLmx: the graph stands in neither the given arena nor the Thread's; no text is made\n" c.stderr)
+                        return: Writer\failure\memory
                 signs_count :size_t 0U
                 signs :@ExpressionSign Operations\arena_to_ref_sign\table(read @signs_count)
                 if: signs = 0

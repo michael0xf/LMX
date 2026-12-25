@@ -1,12 +1,13 @@
-# State of coder's session (24 December, about 22:00)
+# State of coder's session (24 December, 23:05)
 
-Open:
-1. The four tests shared_ref_1, _2, _3, _5: the target set by the store `\x := v`, no raw write (`aim\set` goes); expected text = as written for what was not stored, the record's for what was; in the share's note say for each what it asked before and asks now; they must still fail if sys.toLmx loses or doubles a reference. They turn green with fifth's slices; check later with the trial builder.
-2. records.lm2 `owner_index_method_input_to_ref`: owner 0 says «a dereference of a null pointer» (rows decl_zero_root/method in dev/k3-work/helper/copy-paths expect 134); for 204.
-3. Passed to fifth: the store `\x := v`, the written-field path, the read at run. Pages: ROOT-FRAME-VALUE.md, ROOT-CALL-WRITE.md (part 1 cancelled), RETURN-GROUP.md, IMPORT-CONSTANTS.md (question of the look-up).
+Given for 205: kernel-3/kernel/writer.lm2 — sys.toLmx reads by the arena that holds the graph (the given one, else the Thread's); held by neither: no text (0), said by words; case to_lmx_fresh. NOT done: cells under one node in a third arena are still read by the chosen arena (KNOWN AND NOT RIGHT).
+Given for 204: records.lm2 — a null owner stops with «a dereference of a null pointer» (row decl_zero_method, 134).
 
-Given: kernel/builder.lm2 without owed/aimed/upward/only (share f1fffcf78, NOT to lay until the store is in).
+Next: the daily cycle of the 25th, ONLY after Opus writes the hash of the seed of 204 on main, alone on the machine (`room_wsl.sh --whole sh /opt/apps/LMX/tools/lmx_dev/daily_wsl.sh /opt/apps/LMX`; the acceptance the long way at eight lanes); the page to dev/daily/2026-12-25.md.
+Waiting: haiku's rewrite of shared_ref_1, _2, _3, _5 (dev/k3-work/haiku/shared-ref/; recipe: draft_shared_ref_own_graph.lm2).
 
-Trial trees and scripts (may go): WSL /tmp/k3-coder-* (mine only); scripts in C:/Users/mtkra/AppData/Local/Temp/claude/s/917004494066/scratchpad (rr*.sh, q199.sh, pm*.sh, sn.sh, nul*.sh, hp.sh). helper's trial builder: dev/k3-work/helper/trial/builder.lm2.
+Passed on: the store `\x := v`, the written-field path, the read at run (fifth); the writer's two holes (mac-opus, apply_writer.py lies over my writer.lm2 with no error, not run together); e077/e078 (examples).
+Pages: ROOT-FRAME-VALUE.md, ROOT-CALL-WRITE.md (part 1 cancelled), RETURN-GROUP.md, IMPORT-CONSTANTS.md.
+Trial trees: WSL /tmp/k3-coder-* (mine only, may go). Scripts: C:/Users/mtkra/AppData/Local/Temp/claude/s/917004494066/scratchpad (fr2.sh, sr.sh, nl3.sh, hp.sh, q199.sh, pm*.sh).
 
-Rules learned here: a case goes green from programs/ AND from tests/; compare tools of the same version as the tree (a newer tool may not build an older tree); name clashes (a group or a field already used) show as strange refusals.
+Learned: a case goes green from programs/ AND tests/; use a tool of the tree's version; a group or field name already taken shows as «a cast TYPE that is not one system TYPE name».

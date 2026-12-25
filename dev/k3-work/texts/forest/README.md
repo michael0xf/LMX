@@ -4,4 +4,4 @@ The book, 13.6, of `moveField`, which `sys.changeParent` is a part of: «Checked
 
 Test interpreter_forest, eight cases: a ring of one, of two, a descendant one and two levels down, a ring closed by a second change; and four changes that go. Red before (case 1), green after. The sentence for the book: ../html-review/change-parent-13.6.md, read by fable_pc, with its patch.
 
-PROOF: none of its own yet; it goes after ../computed-step.
+PROOF (RP3, macOS, 25 December, over 10c3b39fc with ../computed-step under it): generations equal; the C and the text of main by the two tools the same byte for byte; 82 cases asked, 82 passed (interpreter_*, sys_*, graph_*, post_*, threads, walk_check, pair, lexer, physical).

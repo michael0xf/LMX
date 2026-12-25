@@ -187,7 +187,7 @@ walk_v3_p1_decl_paren	walk_v3_p1_decl_paren.lm2	WalkV3P1DeclParen\run	0	the addr
 walk_v3_p1_decl_paren_negative_control	walk_v3_p1_decl_paren_negative_control.lm2	WalkV3P1DeclParenControl\run	1	control of walk_v3_p1_decl_paren: 1 where the value read differs
 path_into_literals	path_into_literals.lm2	DfltPath\run	0	the address by a path of a group of rows of literals
 path_group_address	path_group_address.lm2	PathGroupAddress\run	0	the address by a path of a data group, nested too
-return_of_address	return_of_address.lm2	DfltCall\run	0
+return_of_address	return_of_address.lm2	DfltCall\run	0	the address of a named Structure is one value in every spelling: returned, assigned, held
 signs_table	signs_table.lm2	SignsTable\run	0	the table of the signs: each of the 48 asked by row(name) answers as it did while the table stood as calls
 array_of_model_pointers	array_of_model_pointers.lm2	ArrayOfModelPointers\run	0	an Array of pointers to a Structure of the source
 array_of_structures	array_of_structures.lm2	ArrayOfStructures\run	0	an Array of Structures held by value: instances of its own
@@ -376,7 +376,7 @@ dl_12_2d_same	dl_12_2d_same.lm2	DeclTwoDSame\run	0	nested rows and a written lis
 dl_17_dyn_assign_two	dl_17_dyn_assign_two.lm2	DeclDynAssignTwo\run	0	nested rows and a written list
 dl_18_dyn_assign_five	dl_18_dyn_assign_five.lm2	DeclDynAssignFive\run	0	nested rows and a written list
 in_07_2d_same	in_07_2d_same.lm2	InTwoDSame\run	0	nested rows and a written list
-decimal_sum	decimal_sum.lm2	NumbersDecimalSum\check\run	refused:11 the library of this method is not among the components of the build (packages: numbers) in NumbersDecimalSum\check\run	a + b on two decimals without the library in the recipe: refused by its true cause, the method and the way to name it
+decimal_sum	decimal_sum.lm2	NumbersDecimalSum\check\run	refused:11 the library of this method is not among the components of the build (packages: number) in NumbersDecimalSum\check\run	a + b on two decimals without the library in the recipe: refused by its true cause, the method and the way to name it
 array_list_self	array_list_self.lm2	ArrayListSelf\run	0	a list reads the Array it assigns
 sljit_int	sljit_int.lm2	SljitInt\run	0	packages: sljit; SLJIT slice 1: a method over int from the graph of its L1, three answers (C, interpreter, SLJIT)
 nested_whole	nested_whole.lm2	NestedWhole\run	0	nested Structures assigned whole by a path
@@ -477,16 +477,16 @@ root_call_write	root_call_write.lm2	SignatureRootCall\run	refused:15	a write to 
 post_graphs	post_graphs.lm2	PostGraphs\turn	0	an Array and a Structure in a letter, by a copy
 book_e085	../programs/book_e085.lm2	E085\run	0	book e085
 book_e087	../programs/book_e087.lm2	E087\run	0	book e087
-decimal_signs	decimal_signs.lm2	DecimalSigns\run	0	packages: numbers; + - * / of two decimals by the library's methods; 1/3 is 34 threes
-decimal_ops	../../libraries/numbers/tests/decimal_ops.lm2	NumbersDecimalOps\run	0	packages: numbers; the library of decimal: every method, a value known beforehand
-decimal_values	../../libraries/numbers/tests/decimal_values.lm2	NumbersDecimalValues\run	0	packages: numbers; decNumber through the C door on values of TYPE decimal
-decimal_compare	../../libraries/numbers/tests/decimal_compare.lm2	NumbersDecimalCompare\run	0	packages: numbers; decQuad compare against double: 0.1 + 0.2 = 0.3 in decimal
-power_check	../../libraries/numbers/tests/power_check.lm2	NumbersPowerCheck\run	0	packages: numbers; ** of a machine TYPE with an integer power
-operator_branches	../../libraries/numbers/tests/operator_branches.lm2	NumbersOperatorBranches\run	0	packages: numbers; the case branches of + and < by the TYPE, chosen by choose
+decimal_signs	decimal_signs.lm2	DecimalSigns\run	0	packages: number; + - * / of two decimals by the library's methods; 1/3 is 34 threes
+decimal_ops	../../libraries/number/tests/decimal_ops.lm2	NumbersDecimalOps\run	0	packages: number; the library of decimal: every method, a value known beforehand
+decimal_values	../../libraries/number/tests/decimal_values.lm2	NumbersDecimalValues\run	0	packages: number; decNumber through the C door on values of TYPE decimal
+decimal_compare	../../libraries/number/tests/decimal_compare.lm2	NumbersDecimalCompare\run	0	packages: number; decQuad compare against double: 0.1 + 0.2 = 0.3 in decimal
+power_check	../../libraries/number/tests/power_check.lm2	NumbersPowerCheck\run	0	packages: number; ** of a machine TYPE with an integer power
+operator_branches	../../libraries/number/tests/operator_branches.lm2	NumbersOperatorBranches\run	0	packages: number; the case branches of + and < by the TYPE, chosen by choose
 root_dot_seven	root_dot_seven.lm2	-	7	a root line that calls by the dot runs: the value of the program is what the call returns
 post_timeout	post_timeout.lm2	PostTimeout\turn	0	timeout: and unanswered: of a post: in time, late, by names, a Thread that stopped
 root_kernel_name	../programs/root_kernel_name.lm2	RootKernelName\run	0	a root name that a kernel method uses for itself
-decimal_compare_signs	decimal_compare_signs.lm2	DecimalCompareSigns\run	0	packages: numbers; comparisons of two decimals and the signs of one by the library
+decimal_compare_signs	decimal_compare_signs.lm2	DecimalCompareSigns\run	0	packages: number; comparisons of two decimals and the signs of one by the library
 group_return_not_written	group_return_not_written.lm2	GroupReturnNotWritten\run	refused:15 a call that can fail inside a larger expression) run in GroupReturnNotWritten\run	a group return assigned to a group of locals, from e099: the group is taken since 198, the call that throws before it is not written yet
 nil_not_written	nil_not_written.lm2	NilNotWritten\run	refused:15 a form is not written yet: name nil in operators\acceleration	nil in an operator, from e074: a form not written yet (refused 11 on d91c2a732: the name is not declared nil)
 catalogue_calls_start	catalogue_calls_start.lm2	CatalogueCallsStart\run	0	the program behind the calls of the catalogue is translated and starts
@@ -500,7 +500,7 @@ lmx_field	lmx_field.lm2	LmxField\run	0	a field of the TYPE lmx: nothing, compare
 post_catch_values	post_catch_values.lm2	PostCatchValues\turn	0	the values of a failure that comes back from a post, in their order
 model_input	model_input.lm2	ModelGo\turn	0	an input of the TYPE @Model of a called method takes a Structure of the same shape, and refuses another
 hex_reader	hex_reader.lm2	HexReaderCheck\run	0	the kernel's own reader of hexadecimal floating texts against strtod and strtof, bit for bit: the edges and 20000 random doubles
-decimal_beside_int	decimal_beside_int.lm2	DecimalBesideInt\run	0	packages: numbers; a decimal beside an int: the int to decimal by the library, then the sign
+decimal_beside_int	decimal_beside_int.lm2	DecimalBesideInt\run	0	packages: number; a decimal beside an int: the int to decimal by the library, then the sign
 choose_kept_type	choose_kept_type.lm2	ChooseKeptType\run	0	choose(T) with T :lmx type(y): the branch of y's TYPE, chosen at translation (e107)
 sizeof_array	sizeof_array.lm2	SizeofArray\run	0	sizeof of an Array is the size of its elements: constant extents, an open one by length, a written Array TYPE
 piece_call	piece_call.lm2	PieceCall\run	0	a call through an input `@:` calls the piece its record holds
@@ -528,9 +528,9 @@ path_through_root	../programs/path_through_root.lm2	PathThroughRoot\run	0	a path
 linear_own	linear_own.lm2	LinearOwn\run	0	a method of the program named linear is called, not taken for the kernel's; the grouping of the notation stays (opus)
 root_through_own	../programs/root_through_own.lm2	RootThroughOwn\run	0	a method of the Structure itself reads and writes the path from its own name
 post_several	post_several.lm2	PostSeveral\turn	0	several asks in one post, every value to every answer; by the translator and by the interpreter
-decimal_places	decimal_places.lm2	DecimalPlaces\run	0	packages: numbers; op=, ++ and -- of a decimal place, the place computed once
+decimal_places	decimal_places.lm2	DecimalPlaces\run	0	packages: number; op=, ++ and -- of a decimal place, the place computed once
 decimal_place_refused	decimal_place_refused.lm2	DecimalPlaceRefused\run	refused:11 a decimal is not taken by a place of the TYPE int in DecimalPlaceRefused\run	int += decimal is refused: a decimal is not taken by a place that is not a decimal
-decimal_case_array	decimal_case_array.lm2	DecimalCaseArray\run	0	packages: numbers; decimal as a case: branch chosen by the TYPE and as the element of an Array: signs and comparisons of elements, a list, a loop, a []decimal input, a copy
+decimal_case_array	decimal_case_array.lm2	DecimalCaseArray\run	0	packages: number; decimal as a case: branch chosen by the TYPE and as the element of an Array: signs and comparisons of elements, a list, a loop, a []decimal input, a copy
 post_nine	post_nine.lm2	PostNine\turn	0	15.11.4: three requests, three destinations: three executions, nine deliveries
 post_made_inside	post_made_inside.lm2	PostMadeInside\turn	0	sys.thread in the interpreter: a made Thread makes two of its own and asks them
 type_of_primitive	type_of_primitive.lm2	TypeOfPrimitive\run	0	type(x) of a primitive place with a value and with none: the one description of its declared TYPE (:339, :2054)
@@ -542,14 +542,14 @@ root_return	../programs/root_return.lm2	-	0	a bare return ends the program
 root_turns	../programs/root_turns.lm2	-	35	sys.endturn() in a root: again from its first line, three turns
 root_for	../programs/root_for.lm2	-	7	for: in a root
 root_until	../programs/root_until.lm2	-	7	until: in a root takes the block before it
-decimal_from_int	decimal_from_int.lm2	DecimalFromInt\run	0	packages: numbers; an int into a decimal place: initial value, assignment, actual, result, element
+decimal_from_int	decimal_from_int.lm2	DecimalFromInt\run	0	packages: number; an int into a decimal place: initial value, assignment, actual, result, element
 decimal_from_double_refused	decimal_from_double_refused.lm2	DecimalFromDoubleRefused\run	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE d in DecimalFromDoubleRefused\run	a double has no route into a decimal place
 decimal_written_refused	decimal_written_refused.lm2	DecimalWrittenRefused\run	refused:11 34 significant digits at most in DecimalWrittenRefused\run	a written number of more than 34 significant digits is not taken by a decimal
 thread_names	../programs/thread_names.lm2	ThreadNames\run	0	bare Thread and Message in a program: a local, an input and a result of @Thread; sys.thread into it; a Thread where a Message is asked
 post_main	post_main.lm2	PostMain\turn	0	a Thread whose Structure has CODE: its main algorithm, again after sys.endturn(), letters between
 post_main_fails	post_main_fails.lm2	PostMainFails\turn	0	the main algorithm of a Thread fails: the Thread stops, the program goes on
-decimal_int_sign	decimal_int_sign.lm2	DecimalIntSign\run	0	packages: numbers; a sign of an int and of a double stays C's where decimals are written, a decimal's is the library's
-power_signs	power_signs.lm2	PowerSigns\run	0	packages: numbers; ** with an int exponent of every machine number and of decimal
+decimal_int_sign	decimal_int_sign.lm2	DecimalIntSign\run	0	packages: number; a sign of an int and of a double stays C's where decimals are written, a decimal's is the library's
+power_signs	power_signs.lm2	PowerSigns\run	0	packages: number; ** with an int exponent of every machine number and of decimal
 bare_call	../programs/bare_call.lm2	BareCall\run	refused:11 the name is not declared Platform in BareCall\run	a program names the kernel bare: not declared
 bare_path	../programs/bare_path.lm2	BarePath\run	refused:11 the name is not declared Exchange in BarePath\run	the same in a path
 bare_type	../programs/bare_type.lm2	BareType\run	refused:11 the TYPE of the place names nothing Exchange in BareType\run	the same in a TYPE
@@ -559,47 +559,47 @@ root_for_forms	root_for_forms.lm2	RootFor\run	0	for: the step after continue, no
 root_until_none	root_until_none.lm2	RootNone\run	refused:11 until closes no block in RootNone\run	until closes no block
 root_until_call	root_until_call.lm2	RootCall\run	refused:11	a call is not taken as a loop body
 bare_thread_path	../programs/bare_thread_path.lm2	BareThreadPath\run	refused:15	Thread is a TYPE of the language: the bare path to the kernel group is refused
-power_fold	power_fold.lm2	PowerFold\run	0	packages: numbers; ** of written numbers folded, the fold and the run agree; **= of a place once
+power_fold	power_fold.lm2	PowerFold\run	0	packages: number; ** of written numbers folded, the fold and the run agree; **= of a place once
 power_fold_constants	power_fold_constants.lm2	PowerFoldConstants\run	0	** of written numbers needs no library
-power_real	power_real.lm2	PowerReal\run	0	packages: numbers; ** with a floating exponent: C pow, powf, powl
+power_real	power_real.lm2	PowerReal\run	0	packages: number; ** with a floating exponent: C pow, powf, powl
 root_until_fence	root_until_fence.lm2	RootFence\run	0	until: after a fenced block, with continue
 root_until_method	root_until_method.lm2	RootLoop\run	0	the body of a method ends in until
 door_turns	door_turns.lm2	DoorTurns\turn	0	documents of an agent at the boundary of the root's turn; the answer `Door.tell` of a post of a document
-double_pow	single/double_dpow_L.lm2	Cell\run	refused:11 the library of this method is not among the components of the build (packages: numbers) in Cell\calc	** of doubles in a program without packages: numbers: the library is asked for by name
+double_pow	single/double_dpow_L.lm2	Cell\run	refused:11 the library of this method is not among the components of the build (packages: number) in Cell\calc	** of doubles in a program without packages: number: the library is asked for by name
 control_calls_c04	single/control_calls_single_c04.lm2	ControlCalls\run	0	until: after an anonymous block
 control_calls_c20	single/control_calls_single_c20.lm2	ControlCalls\run	0	until: the body of a method is the loop
 control_calls_c21	single/control_calls_single_c21.lm2	ControlCalls\run	0	until: with continue in its block
-decimal_bare_operands	decimal_bare_operands.lm2	DecimalBareOperands\run	0	packages: numbers; a number as written beside a decimal is a decimal of its spelling, every sign, both sides
-power_exponent_refused	power_exponent_refused.lm2	PowerExponentRefused\run	refused:15 a power with an exponent that is no int in PowerExponentRefused\run	packages: numbers; ** with a decimal exponent is not written yet
+decimal_bare_operands	decimal_bare_operands.lm2	DecimalBareOperands\run	0	packages: number; a number as written beside a decimal is a decimal of its spelling, every sign, both sides
+power_exponent_refused	power_exponent_refused.lm2	PowerExponentRefused\run	refused:15 a power with an exponent that is no int in PowerExponentRefused\run	packages: number; ** with a decimal exponent is not written yet
 catalogue_text	catalogue_text.lm2	CatalogueText\run	0	the rows of the catalogue as the tool writes them: cells, methods, calls
 post_bare_number	post_bare_number.lm2	PostBareNumber\turn	0	a number as written in a letter: 0.1 at a double input, integers by the first TYPE that holds them
 post_ends_native	post_ends_native.lm2	PostEndsNative\turn	0	the same where the method has C of its own
 post_ends_turn	post_ends_turn.lm2	PostEndsTurn\turn	0	a method called by a letter ends the turn: its asker's wait is closed
 pointer_field_initial	pointer_field_initial.lm2	PointerFieldInitial\run	0	a pointer field with the address of a Model for its initial value
-type_from_actual	type_from_actual.lm2	TypeFromActual\run	0	packages: numbers; T :lmx taken from the actual: 0.5 is decimal (:181), a Structure address, a field of DATA, an Array, a text; a method for each TYPE (:607)
+type_from_actual	type_from_actual.lm2	TypeFromActual\run	0	packages: number; T :lmx taken from the actual: 0.5 is decimal (:181), a Structure address, a field of DATA, an Array, a text; a method for each TYPE (:607)
 array_pointer	../programs/array_pointer.lm2	ArrayPointer\run	0	a pointer to an Array is a pointer place: rebound by @u, another pointer and 0, copied into by an Array value, an input @[]int shares
 array_pointer_refused	../programs/array_pointer_refused.lm2	ArrayPointerRefused\run	refused:11 an Array place takes an Array value, not a pointer to one in ArrayPointerRefused\run	an Array place takes no pointer to an Array
 collect_waits	collect_waits.lm2	CollectWaits\run	0	a post that waits keeps its handlers through a collection
 array_links_copy	array_links_copy.lm2	ArrayLinksCopy\run	0	a Structure named in a list of links is its graph node; an Array of Structures copied from another takes its length
 iterate_book	iterate_book.lm2	IterBookHeader\run	0	`cycles\iterate:` of the book: a declaration and a body handed to a method, `throw: Stop` from the declaration caught by its `catch:`
 iterate_twice	iterate_twice.lm2	IterTwiceHeader\run	0	the same called twice from one activation
-decimal_text	decimal_text.lm2	DecimalText\run	0	packages: numbers; a decimal to its text by the library
-decimal_field	decimal_field.lm2	DecimalField\run	0	packages: numbers; a written value of a decimal field is a record of the bytes decNumber makes, 60 spellings
+decimal_text	decimal_text.lm2	DecimalText\run	0	packages: number; a decimal to its text by the library
+decimal_field	decimal_field.lm2	DecimalField\run	0	packages: number; a written value of a decimal field is a record of the bytes decNumber makes, 60 spellings
 decimal_print	decimal_print.lm2	DecimalPrintCheck\run	0	a graph with decimal fields printed and read back to the same bytes, no library
-interpreter_decimal	../programs/interpreter_decimal.lm2	-	0	packages: numbers; decimal in the interpreter: locals, an input, a result, the signs, a made Thread
-interpreter_decimal_refused	../programs/interpreter_decimal_refused.lm2	-	0	packages: numbers; what a decimal does not take in the interpreter is refused in words
+interpreter_decimal	../programs/interpreter_decimal.lm2	-	0	packages: number; decimal in the interpreter: locals, an input, a result, the signs, a made Thread
+interpreter_decimal_refused	../programs/interpreter_decimal_refused.lm2	-	0	packages: number; what a decimal does not take in the interpreter is refused in words
 interpreter_decimal_no_package	../programs/interpreter_decimal_no_package.lm2	-	0	a decimal in the interpreter with no package of numbers: refused by the library, the program goes on
 type_given_back	type_given_back.lm2	TypeGivenBack\run	0	a value given back as the TYPE T it came with: a pointer to a Structure, a pointer, an Array (:414)
 made_reach	made_reach.lm2	MadeReach\run	0	the methods of a made Thread Structure are written in C
 array_pointer_null	../programs/array_pointer_null.lm2	ArrayPointerNull\run	16	an Array copied through a null pointer place stops with the failure interpreter
 sizeof_pointed	sizeof_pointed.lm2	SizeofPointed\run	8	sizeof of a pointer to an Array is the size of the pointer the place holds
-decimal_fold_quantum	decimal_fold_quantum.lm2	FoldQuantum\run	0	packages: numbers; a folded subexpression of written numbers keeps the quantum decimal arithmetic gives; other TYPEs see no difference
-decimal_field_minus	decimal_field_minus.lm2	DecimalField\run	0	packages: numbers; negative numerals at decimal fields: the bytes decNumber makes of the spelling
+decimal_fold_quantum	decimal_fold_quantum.lm2	FoldQuantum\run	0	packages: number; a folded subexpression of written numbers keeps the quantum decimal arithmetic gives; other TYPEs see no difference
+decimal_field_minus	decimal_field_minus.lm2	DecimalField\run	0	packages: number; negative numerals at decimal fields: the bytes decNumber makes of the spelling
 root_block_length	root_block_length.lm2	RootBlockLength\run	refused:15	length of a declaring block is not written yet
 interpreter_inputs	interpreter_inputs.lm2	InterpreterInputs\run	0	strings given as a pointer end with a zero at any length, an empty one has an address; inputs under const: and in @: a b are counted, named and filled
 iterate_named	iterate_named.lm2	IterBookNamed\run	0	the book's named form `iteration := (item :int ...), body := (...)`: the same two arguments
 post_native_made	post_native_made.lm2	PostNativeMade\turn	0	a letter to a made Thread: native where the method takes no graph
-type_of_value	type_of_value.lm2	TypeOfValue\run	0	packages: numbers; T read in the body is an input the caller fills (:607): type(value) is what type(x) reads; `T := type(x)` at the call; T takes no position
+type_of_value	type_of_value.lm2	TypeOfValue\run	0	packages: number; T read in the body is an input the caller fills (:607): type(value) is what type(x) reads; `T := type(x)` at the call; T takes no position
 interpreter_pointers	interpreter_pointers.lm2	InterpreterPointers\run	0	p[i], p + n, p - q, p += n, p++ and p < q in the interpreter; memory no arena holds is followed by the program's own text only
 root_list_call	root_list_call.lm2	RootList\run	0	a call among the elements of a written list, computed once before the statement
 root_place_formal	root_place_formal.lm2	RootPlaceFormal\run	refused:11	a Structure declares no variables of its TYPE
@@ -607,12 +607,12 @@ root_place_local	root_place_local.lm2	RootPlaceLocal\run	refused:11 a Structure 
 sqlite_purchases	../programs/sqlite_purchases.lm2	-	0	packages: sqlite; a database made, rows written, closed, opened again and read; a statement that SQLite refuses is told by its words
 sqlite_examples	../programs/sqlite_examples.lm2	-	0	packages: sqlite; three programs of the catalogue (docs/core_catalog/examples/data_sqlite_*): bound values 42, a rollback 50, a snapshot 7
 sqlite_two_threads	../programs/sqlite_two_threads.lm2	-	0	packages: sqlite; a made Thread writes by a connection of its own while the root reads by another
-decimal_local	decimal_local.lm2	NumbersDecimalLocal\check\run	0	packages: numbers; a place of the system TYPE decimal: 16 bytes, by value as a local; a copy does not share
-decimal_input	decimal_input.lm2	NumbersDecimalInput\check\run	0	packages: numbers; a decimal as an input by value
-decimal_result	decimal_result.lm2	NumbersDecimalResult\check\run	0	packages: numbers; a decimal as a result, received by a declaration and by :=
-decimal_add	decimal_add.lm2	NumbersDecimalAdd\check\run	0	packages: numbers; two decimal inputs and a decimal result: 0.10 + 0.20 is 0.30 by the library
-decimal_type_array	decimal_type_array.lm2	DecimalTypeArray\run	0	packages: numbers; decimal values and decNumber called by the program, no method of the module reached, no include of C
-decimal_type_keep	decimal_type_keep.lm2	DecimalTypeKeep\run	0	packages: numbers; the same with a decimal returned through a sub-method
+decimal_local	decimal_local.lm2	NumbersDecimalLocal\check\run	0	packages: number; a place of the system TYPE decimal: 16 bytes, by value as a local; a copy does not share
+decimal_input	decimal_input.lm2	NumbersDecimalInput\check\run	0	packages: number; a decimal as an input by value
+decimal_result	decimal_result.lm2	NumbersDecimalResult\check\run	0	packages: number; a decimal as a result, received by a declaration and by :=
+decimal_add	decimal_add.lm2	NumbersDecimalAdd\check\run	0	packages: number; two decimal inputs and a decimal result: 0.10 + 0.20 is 0.30 by the library
+decimal_type_array	decimal_type_array.lm2	DecimalTypeArray\run	0	packages: number; decimal values and decNumber called by the program, no method of the module reached, no include of C
+decimal_type_keep	decimal_type_keep.lm2	DecimalTypeKeep\run	0	packages: number; the same with a decimal returned through a sub-method
 named_lookup	named_lookup.lm2	NamedLookupCheck\run	0	walk name lookup: group under a modifier found; same-name record before the group must not win; absent name gives 0
 interpreter_records	interpreter_records.lm2	InterpreterRecords\run	0	a field of a record of the registry of C through a pointer in the interpreter: read, written, its address, a path through it; refused to a text from outside
 interpreter_signatures	interpreter_signatures.lm2	InterpreterSignatures\run	0	a method called through a place of its signature in the interpreter, with the labels of the signature; the address of a Structure in a place @KernelLmx
@@ -621,7 +621,7 @@ root_field_copy	../programs/root_field_copy.lm2	RootFieldCopy\run	0	an Array fie
 type_written	type_written.lm2	TypeWritten\run	0	a TYPE written as a value is the shared description that type(x) reads (:2054)
 sqlite_methods	../programs/sqlite_methods.lm2	SqliteMethods\run	0	packages: sqlite; one case for each method of the package on ":memory:"
 bigint_print	bigint_print.lm2	BigintPrintCheck\run	0	bigint fields of any length printed as their digits, read back the same
-bigint_method_local	bigint_method_local.lm2	BigintMethodLocal\run	0	packages: numbers sljit; a method declares x :bigint 5 (step 3)
+bigint_method_local	bigint_method_local.lm2	BigintMethodLocal\run	0	packages: number sljit; a method declares x :bigint 5 (step 3)
 bigint_into_int	bigint_into_int.lm2	BigintIntoInt\run	refused:11	a data field of type bigint read into an int place: the conversion table has no route
 bigint_into_pointer	bigint_into_pointer.lm2	BigintIntoPointer\run	refused:15	a data field of type bigint read into a pointer place of uint32_t Arrays (p :@[]uint32_t Amounts\big): refused; no row of the conversion table for these TYPEs
 type_block_of_structure	type_block_of_structure.lm2	TypeBlockOfStructure\run	0	T bound to pointers to a Structure in a block declaration: fields read by the target, C holds records
@@ -638,7 +638,6 @@ root_each	../programs/root_each.lm2	-	7	`each:` in the code of a root
 root_unresolved_dot	../programs/root_unresolved_dot.lm2	Try\run	refused:11 the name is not declared sys.noSuchTable in Try\run	a name that was not resolved is refused by its name
 root_unresolved_dot_known	../programs/root_unresolved_dot_known.lm2	Try\run	refused:11 the name is not declared sys.operators in Try\run	a name that was not resolved is refused by its name
 turn_lent_ground	turn_lent_ground.lm2	TurnLentGroundCheck\run	0	a lent turn: what the runner makes on the lender's arena stands while the turn is lent (the lender takes no collection)
-interpreter_steps	interpreter_steps.lm2	InterpreterSteps\run	0	steps over records of the registry of C in the interpreter: p + n, p[i]\field, an index inside of a path, a path that begins at a cast
 array_computed	array_computed.lm2	ArrayComputed\run	0	a local Array of a computed extent: written, read, its length, returned, extent 0, one that changes between calls, from an input (:2766); two computed axes not written yet
 level_wide	level_wide.lm2	LevelWide\run	0	Fifth: a method of the interpreter with 262 blocks nested one in another, each with one local, read in the innermost block (sum 34453); refused at 250 by the interpreter on main's tree (checked 24 December: the case fails there with the words of that refusal, and passes on Fifth's tree), with the places' levels kept in a byte
 interpreter_index	interpreter_index.lm2	InterpreterIndex\run	0	an index after an expression, (cast: (@T) x)[i], parent(p) and sys.alignof(T) in the interpreter
@@ -660,15 +659,15 @@ refused_named_group	refused_named_group.lm2	RefusedNamedGroup\run	refused:11 the
 interpreter_parent	interpreter_parent.lm2	InterpreterParent\run	0	sys.changeParent, after which a method reads the DATA of its new parent, and a field that a group declares with an address, in the interpreter
 interpreter_stopped	interpreter_stopped.lm2	InterpreterStopped\run	0	a run of the interpreter on a Thread that is stopped already is refused in words; one asked to stop on the way ends its turn and answers 0
 refused_named_line	refused_named_line.lm2	RefusedNamedLine\run	refused:11 the call names an input the method does not have in RefusedNamedLine\run	a line of one assignment under a head with a field is the named actual, refused where there is no such input
-bigint_signs	bigint_signs.lm2	BigintSigns\run	0	packages: numbers; the signs of bigint, op=, ++ and --, **, numerals of any length, an int beside
-bigint_add_sub	bigint_add_sub.lm2	BigintAddSub\run	0	packages: numbers; the signs of bigint under + - and += -=, carries across the 32-bit limbs
-bigint_mul	bigint_mul.lm2	BigintMul\run	0	packages: numbers; the signs of bigint under *, zero is 0 and not -0, *=
-bigint_divide	bigint_divide.lm2	BigintDivide\run	0	packages: numbers; bigint / and % truncate toward zero as in C, the identity of division, /=
-bigint_compare	bigint_compare.lm2	BigintCompare\run	0	packages: numbers; the six comparisons of bigint over signs, lengths and equal values
-bigint_unary_place	bigint_unary_place.lm2	BigintUnaryPlace\run	0	packages: numbers; unary - and +, -0 is 0, ++ and -- of places, a copy is not changed, one 0x numeral
-bigint_int_beside	bigint_int_beside.lm2	BigintIntBeside\run	0	packages: numbers; a bigint beside an int (the int goes to bigint), op= with an int, one octal numeral
-bigint_methods	bigint_methods.lm2	BigintMethods\run	0	packages: numbers; bigint parameters and a bigint return, recursion 30 deep (30!)
-bigint_power	bigint_power.lm2	BigintPower\run	0	packages: numbers; ** with an int exponent, n = 0 gives 1, the grouping of the book
+bigint_signs	bigint_signs.lm2	BigintSigns\run	0	packages: number; the signs of bigint, op=, ++ and --, **, numerals of any length, an int beside
+bigint_add_sub	bigint_add_sub.lm2	BigintAddSub\run	0	packages: number; the signs of bigint under + - and += -=, carries across the 32-bit limbs
+bigint_mul	bigint_mul.lm2	BigintMul\run	0	packages: number; the signs of bigint under *, zero is 0 and not -0, *=
+bigint_divide	bigint_divide.lm2	BigintDivide\run	0	packages: number; bigint / and % truncate toward zero as in C, the identity of division, /=
+bigint_compare	bigint_compare.lm2	BigintCompare\run	0	packages: number; the six comparisons of bigint over signs, lengths and equal values
+bigint_unary_place	bigint_unary_place.lm2	BigintUnaryPlace\run	0	packages: number; unary - and +, -0 is 0, ++ and -- of places, a copy is not changed, one 0x numeral
+bigint_int_beside	bigint_int_beside.lm2	BigintIntBeside\run	0	packages: number; a bigint beside an int (the int goes to bigint), op= with an int, one octal numeral
+bigint_methods	bigint_methods.lm2	BigintMethods\run	0	packages: number; bigint parameters and a bigint return, recursion 30 deep (30!)
+bigint_power	bigint_power.lm2	BigintPower\run	0	packages: number; ** with an int exponent, n = 0 gives 1, the grouping of the book
 sodium_vectors	../../libraries/sodium/tests/sodium_vectors.lm2	SodiumVectors\run	0	packages: sodium; libsodium 1.0.22 by TinyCC, 13 checks: RFC 8439 (Poly1305), the XChaCha draft, BLAKE2b-512 of "abc", witnesses of Ubuntu 1.0.18 (Argon2id, XChaCha), the page protection of sodium_malloc
 array_three_axes	array_three_axes.lm2	ArrayThreeAxes\run	0	three and four coordinates are one flat row-major index (:2038), read, written, as an actual, with variable indexes
 c_rows_forms	c_rows_forms.lm2	CRowsForms\run	0	mac: a wrapper and a row for each form of a call of C that a program writes
@@ -681,11 +680,11 @@ interpreter_alias	interpreter_alias.lm2	InterpreterAlias\run	0	a TYPE named by a
 interpreter_live	interpreter_live.lm2	InterpreterLive\run	0	a method of the live graph with two actuals, by its machine code: its answer has no word of a TYPE before it (seen under guarded memory)
 interpreter_standing	interpreter_standing.lm2	InterpreterStanding\run	0	the arena of a run of the interpreter is not collected under it
 interpreter_turns_hold	interpreter_turns_hold.lm2	TurnsHold\run	0	a Thread whose interpreted algorithm ends each turn by sys.endturn() holds after 40 turns what it held after 2
-interpreter_bigint	../programs/interpreter_bigint.lm2	-	0	packages: numbers; bigint in the interpreter: locals, an input, a result, the signs, a made Thread
+interpreter_bigint	../programs/interpreter_bigint.lm2	-	0	packages: number; bigint in the interpreter: locals, an input, a result, the signs, a made Thread
 square_forms	square_forms.lm2	SquareForms\run	0	an anonymous Array value changes nothing; a group @[]@: a := @x, b := @y declares both and a[0] := b[0] moves an address between two Structures (LMX_semantics, the forms of Array and pointer declarations)
 include_file	include_file.lm2	IncFile\run	refused:15	an include of a file is not written yet
 interpreter_number	interpreter_number.lm2	InterpreterNumber\run	0	the address of a method as a number and beside a bare @, in the interpreter: its machine code, or a refusal
-bigint_integers	bigint_integers.lm2	BigintIntegers\run	0	packages: numbers; a machine integer of any TYPE into bigint exactly, the edges of long long and unsigned long long
+bigint_integers	bigint_integers.lm2	BigintIntegers\run	0	packages: number; a machine integer of any TYPE into bigint exactly, the edges of long long and unsigned long long
 path_written_head	path_written_head.lm2	PathWrittenHead\run	0	a graph path follows the written head: (n)int counts single declarations and groups under int, the name after it is read and written there (LMX_semantics, «A graph path follows the written head»)
 interpreter_context	interpreter_context.lm2	InterpreterContext\run	0	context: in the interpreter: the caller's place read, taken over, written, and refused where its declaration does not permit it
 copy_path_inside	copy_path_inside.lm2	PostCopyInside\turn	0	(a) a pointer place written as a path into the copied part: the copy's own target; the maker's cell stays 6
@@ -725,18 +724,71 @@ copy_merge_frame	copy_merge_frame.lm2	CopyMergeFrame\run	0	a method of a Structu
 refused_code_address	refused_code_address.lm2	RefusedCodeAddress\run	refused:15 a form is not written yet: an operation whose operands only a conversion joins piece in Work\call	an address handed to an input that keeps a body and is called is refused, not a fall of the translator
 decl_zero_method	decl_zero_method.lm2	DeclZeroMethod\run	134	a read through a null owner stops in the words of a null pointer
 sys_priority	sys_priority.lm2	SysPriority\run	0	sys.priority of built-in signs, literal and placed names
-real_places	real_places.lm2	RealPlaces\run	0	packages: numbers; the TYPE real: places, a copy, an assignment, an input, a result, elements of an Array, the text of a value
-real_suffix_refused	real_suffix_refused.lm2	RealSuffix\run	refused:11 a real takes a written number without a suffix 1.0f in RealSuffix\run	packages: numbers; a suffix at a real place
-real_no_package	real_places.lm2	RealPlaces\run	refused:11 the library of this method is not among the components of the build (packages: numbers): Real 0.1 in RealPlaces\run	a real without its library
+real_suffix_refused	real_suffix_refused.lm2	RealSuffix\run	refused:11 a real takes a written number without a suffix 1.0f in RealSuffix\run	packages: number; a suffix at a real place
+real_no_package	real_places.lm2	RealPlaces\run	refused:11 the library of this method is not among the components of the build (packages: number): number.real 0.1 in RealPlaces\run	a real without its library
 to_lmx_fresh	to_lmx_fresh.lm2	SharedRef1\run	0	sys.toLmx(@S) into a fresh arena: the same text as with the arena of the Thread (was exit 139)
 interpreter_over_text	interpreter_over_text.lm2	InterpreterOverText\run	0	a method runs the interpreter over a text of its own: what the inner run reads is no system, its method reaches the names of the kernel
 ai_message	../programs/ai_message.lm2	AiMessage\run	0	packages: ai; one good message reaches the handler with its id, method and tool arguments, and the method answers the handler code (7); the dump of the permitted node reads back into an equal one; a repeated method is no method (the handler gets none and answers 9); a repeated id, two expressions and a text cut in the middle give 0 and call nothing
+interpreter_alias_chain	interpreter_alias_chain.lm2	InterpreterAliasChain\run	0	the alias chain of seventeen (lawful, resolved) and the cycle of two (refused by name, the words of the interpreter)
+c_call_platforms	c_call_platforms.lm2	CForeignCheck\run	0	mac: the rows of the calls of C stand under the os: of their methods (win, mac, default), the rows after them are found
+point_numerals	point_numerals.lm2	PointNumerals\run	0	numbers written with a leading or a trailing point, C99
+decimal_point_numerals	decimal_point_numerals.lm2	DecimalPoint\run	0	packages: number; the same at decimal places
+sizeof_told	sizeof_told.lm2	SizeofTold\run	0	sizeof of a call and of divisions evaluates nothing
+pointer_path_nested	pointer_path_nested.lm2	PointerPathNested\run	0	a path names a Structure that holds Structures, as its bare name does
+pointer_path_other_refused	pointer_path_other_refused.lm2	PointerPathOther\run	refused:15 a form is not written yet: a pointer place takes a target of its Model's own layout: this one is not told to be one Links\Seen\p in PointerPathOther\run	another Model deep inside
+real_places	real_places.lm2	RealPlaces\run	0	packages: number; the TYPE real: places, a copy, an assignment, an input, a result, elements of an Array, the text of a value
+interpreter_forest	interpreter_forest.lm2	InterpreterForest\run	0	sys.changeParent in the interpreter refuses a ring of one, of two, a descendant several levels down; any other change goes
+interpreter_groups	interpreter_groups.lm2	InterpreterGroups\run	0	in the interpreter a member of a type group is read and written by its path S\\int\\a and by the leading \\a from a method; a computed step `S\(took\one())\n` beside it (with computed-step)
+computed_step	computed_step.lm2	ComputedStep\run	0	a computed step of a path, p\(E)\x, p\(E), p\@f: the path goes on from the pointer that E gives in the current frame; E runs once
+refused_computed_after_call	refused_computed_after_call.lm2	RefusedComputedAfterCall\run	refused:15 a form is not written yet: a computed step after a step that runs	a step that runs before the computed one
+refused_computed_no_pointer	refused_computed_no_pointer.lm2	RefusedComputedNoPointer\run	refused:11 a computed step of a path gives no pointer	LMX_grammar, Paths, computed steps
+interpreter_computed_step	interpreter_computed_step.lm2	InterpreterComputedStep\run	0	the computed step of a path in the interpreter: read, written, its call runs once, and four refusals
+stale_int	stale_int.lm2	StaleInt\run	7	store then call
+stale_bump	stale_bump.lm2	StaleBump\run	221	two calls, each its own place
+stale_zero	stale_zero.lm2	StaleZero\run	0	store into a pointer declared with 0 then call
+stale_twice	stale_twice.lm2	StaleTwice\run	41	two calls in one expression, each its own place
+stale_loop	stale_loop.lm2	StaleLoop\run	6	a call inside of a loop whose body stores
+stale_actual	stale_actual.lm2	StaleActual\run	14	a call as an actual of another
+interpreter_whole	interpreter_whole.lm2	InterpreterWhole\run	0	in the interpreter A := B of declared Structures copies the fields; a different count or layout is refused before the first write, in the words of the compiled program
+c_type_place	c_type_place.lm2	CTypePlace\run	0	only: default mac; a place of a C TYPE the registry does not hold, run by the interpreter: the size of its row, 16-byte address, zero again in a loop, its address to C, a whole copy refused
+stale_interp	stale_interp.lm2	StaleInterp\run	0	the six texts of a store and then a call, by the interpreter
+interpreter_fill	interpreter_fill.lm2	InterpreterFill\run	0	in the interpreter a group assignment fills an Array at its place with the value, every right value taken before the first store (the case group_fill)
+context_by_address	context_by_address.lm2	ContextByAddress\run	refused:15 a form is not written yet: context_address	a method with a context input is not reached by its address: told, not a wrong value
+context_callback_same_name	context_callback_same_name.lm2	ContextCallbackSameName\run	7	an address of a method whose holder shares the name of a link of a chain
+refused_context_generic	refused_context_generic.lm2	RefusedContextGeneric\run	refused:15 a context place of a generic TYPE is not handed on through a method that does not see the TYPE at the name x	a context place of a generic TYPE through a method that does not see it is refused by words
 context_forward	context_forward.lm2	ContextForward\run	0	the chain of context: through methods that hand the address on, their own place first
 context_chain_through	context_chain_through.lm2	ContextChainThrough\run	9	a chain of context: through a method with no place of the name
 context_chain_line	context_chain_line.lm2	ContextChainLine\run	21	the same for a context: line in the code of the far method
-context_callback_same_name	context_callback_same_name.lm2	ContextCallbackSameName\run	7	an address of a method whose holder shares the name of a link of a chain
-context_by_address	context_by_address.lm2	ContextByAddress\run	refused:15 a form is not written yet: context_address	a method with a context input is not reached by its address: told, not a wrong value
-refused_context_generic	refused_context_generic.lm2	RefusedContextGeneric\run	refused:15 a context place of a generic TYPE is not handed on through a method that does not see the TYPE at the name x	a context place of a generic TYPE through a method that does not see it is refused by words
-context_two_in_group	context_two_in_group.lm2	ContextTwoInGroup\run	21	two callers of one group, one writing through context: and one with a plain place that only reads
-context_missing_used	context_missing_used.lm2	ContextMissingUsed\run	16	a context: place that no caller gives stops the program where it is read
+copy_path_stored	copy_path_stored.lm2	PostCopyStored\turn	0	an explicit store into a pointer declared with 0, before the Thread is made: it aims at the copy's cell
+interpreter_steps	interpreter_steps.lm2	InterpreterSteps\run	0	steps over records of the registry of C in the interpreter: p + n, p[i]\field, an index inside of a path, a path that begins at a cast
+interpreter_number_steps	../programs/interpreter_number_steps.lm2	-	0	packages: number; ++ and -- of a decimal and a bigint in the interpreter
+to_lmx_forward	to_lmx_forward.lm2	ToLmxForward\run	0	a reference to a Structure declared later in the printed one is written @(\B) and read back
 context_missing_unused	context_missing_unused.lm2	ContextMissingUnused\run	7	a context: place that no caller gives and no reached statement uses
+context_missing_used	context_missing_used.lm2	ContextMissingUsed\run	16	a context: place that no caller gives stops the program where it is read
+context_two_in_group	context_two_in_group.lm2	ContextTwoInGroup\run	21	two callers of one group, one writing through context: and one with a plain place that only reads
+through_kernel	through_kernel.lm2	ThroughKernel\run	0	kernel code reads and writes through a pointer field of the graph
+cast_address_width	cast_address_width.lm2	CastAddress\run	0	an address cast to integers of other widths goes through the pointer width
+interpreter_method	interpreter_method.lm2	InterpreterMethod\run	0	in the interpreter `(n)m(…)` calls the occurrence of that number and refuses one that is not there; `@X\a` as a value is the address
+interpreter_no_value	interpreter_no_value.lm2	InterpreterNoValue\run	0	a method that ends without return: or leaves by a bare return gives no value: the call goes, a use of the value is refused
+registration_walk	registration_walk.lm2	RegistrationWalkCheck\run	0	a Thread whose graph holds one field, filled before it is registered, is taken: the walk does not follow a parent that is the root record of the arena of its own record; a reference into a stranger's arena is refused as before
+interpreter_context_type	interpreter_context_type.lm2	InterpreterContextType\run	0	context: x :T in the interpreter: T is the TYPE of the argument or of the place of the caller, and return: T has it (LMX_semantics 17.3.5)
+interpreter_slot_view	interpreter_slot_view.lm2	InterpreterSlotView\run	0	slots :@[]@ @S in the interpreter: the addresses that the slots of a Structure hold are read and replaced
+view_slots_translated	view_slots_translated.lm2	ViewSlotsTranslated\run	0	an edit of a slot is seen by the next explicit translation of the graph: the path that names no field now is refused
+translate_own_initial	translate_own_initial.lm2	TranslateOwnInitial\run	0	a line of the top level declared by a call: sys.translate gives its answer or a refusal by words, and never falls
+bigint_element_read	../programs/bigint_element_read.lm2	-	134	packages: number; a bigint of an Array never given a value is read: the program ends by words
+bigint_element_interpreted	../programs/bigint_element_interpreted.lm2	-	134	packages: number; the same in the interpreter
+refused_return_type	../programs/refused_return_type.lm2	RefusedReturnType\run	refused:11	a return of a TYPE word is no value
+interpreter_path	interpreter_path.lm2	InterpreterPath\run	0	in the interpreter a path goes through a pointer member of a Structure, is begun by an element of an Array of pointers, and the head path `(n)int` picks the n-th declaration or group of the TYPE
+to_lmx_nested_refused	to_lmx_nested_refused.lm2	ToLmxNested\run	0	a pointer from a nested Structure to a later one is refused by words that name the cell and the target
+called_reads	called_reads.lm2	CalledReads\run	0	a declared value given by a call is computed where a method called by a path reads the place
+not_ready	not_ready.lm2	NotReady\run	0	right programs that name a place with no value and do not read it
+not_ready_later	not_ready_later.lm2	NotReadyLaterCase\run	16	a declared value that reads a place declared after it, which the call leaves out: the program stops by words
+translate_not_ready	translate_not_ready.lm2	TranslateNotReady\run	0	a place with no value that every run reads is refused by words, through a call by a path too
+top_level_rows	top_level_rows.lm2	TopLevelRows\run	0	the row of machine code of a method that stands in a Structure of the top level itself is bound to it at a start
+interpreter_handed	interpreter_handed.lm2	InterpreterHanded\run	0	the method handed to the interpreter is interpreted though the program holds it compiled; what it calls goes to machine code
+interpreter_element_type	interpreter_element_type.lm2	InterpreterElementType\run	0	a step of a path chosen by the TYPE of an element of an Array or of what a pointer points to
+dot_package	../programs/dot_package.lm2	DotPackage\run	0	packages: toy; a value and a method of a package of one file by the dot, nothing included (the author, 16 December)
+refused_dot_package_value	../programs/refused_dot_package_value.lm2	DotPackageValue\run	refused:11 the package has no such member: toy.nothing in DotPackageValue\run	packages: toy; a value the package does not hold
+refused_dot_package_method	../programs/refused_dot_package_method.lm2	DotPackageMethod\run	refused:11 the package has no such member: toy.nothing in DotPackageMethod\run	packages: toy; a method path into a member the package does not hold
+interpreter_sign_type	interpreter_sign_type.lm2	InterpreterSignType\run	0	the TYPE of a conditional whose other branch is an operation of any sign, told without computing it
+sljit_widths	sljit_widths.lm2	SljitWidths\run	0	packages: sljit; SLJIT: every integer width, signed and unsigned, C, interpreter and SLJIT over a table of edges

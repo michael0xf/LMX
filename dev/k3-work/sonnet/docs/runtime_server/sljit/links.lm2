@@ -1,0 +1,616 @@
+# One transaction, no process-wide symbols or shared code addresses.
+# Unit: [0] compilation hook, [1] admitted graph root, [2] rows,
+# [3..4] entry body and group, [5] optional back edge to the entry.
+# [6] borrowed, null-terminated array for the restricted entry, or null.
+# [7] stable anchor for late bindings, [8] start of the already published
+# rows. The anchor heads Slot.dependencies only when late calls exist.
+# Its fields are [0] rows, [1..2] null, [3] root, [4..6] entry body, group,
+# code. Each distinct signature uses one row with null body and code.
+# Row: [0] next, [1] body, [2] code (null during compilation), [3] group,
+# [4] result TYPE (null for a procedure), [5..73] formal TYPEs and null,
+# [74] non-null for the entry: its code belongs to Slot.
+RuntimeLinks:
+    import: @layout
+    hookData:
+        state :@@
+        counters :@size_t
+        slot :@@
+        depth :int
+        typed :@@KernelLmx
+        return: int
+    Emitter :: @hookData
+    ---
+    state:
+        unit :@@
+        root :@KernelLmx
+        group :@KernelLmx
+        body :@KernelLmx
+        init:
+            hook :@Emitter @(RuntimeLinks\dispatch\emit)
+            unit[0] := (cast: (@) hook)
+            unit[1] := root
+            unit[2] := 0
+            unit[3] := body
+            unit[4] := group
+            unit[5] := 0
+            unit[6] := 0
+            unit[7] := 0
+            unit[8] := 0
+    ---
+    table:
+        head :@
+        release:
+            RuntimeLinks\prefix\release(head 0)
+    ---
+    # A failed first use owns only the rows prepended by this transaction.
+    prefix:
+        head :@
+        stop :@
+        release:
+            row :@@ (cast: (@@) head)
+            while: row != stop
+                next :@@ (cast: (@@) row[0])
+                if: row[2] != 0 && row[74] = 0
+                    c.sljit_free_code(row[2] 0)
+                Memory\address\free(row)
+                row := next
+    ---
+    # A supplied dynamic target must be an unambiguous direct Frame
+    # of the group claimed by its parent link.
+    step:
+        parent :@KernelLmx
+        name :@KernelLmx
+        return: @KernelLmx
+        find:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            cells :@@ (cast: (@@) parent\storage)
+            found :@KernelLmx 0
+            at :size_t 0U
+            while: at < length(parent)
+                item :@@ cells + at
+                at := at + 1U
+                if: SljitEmit\cell_of\floating(item) = 0 || Names\arena_slot\lookup(arena item) != name
+                    continue
+                if: found != 0 || Printer\arena_place\field(arena item) != Printer\field\frame || item@ = 0
+                    return: 0
+                found := (cast: (@KernelLmx) item@)
+            return: found
+    ---
+    # The same method reached twice shares one generated block. Publish the
+    # signature before walking its body. A back edge then has its ABI and
+    # a stable address for the code cell, which is filled before publication.
+    dependency:
+        unit :@@
+        group :@KernelLmx
+        body :@KernelLmx
+        out :@@@
+        return: int
+        bind:
+            if: body = 0 || (unit[3] = body && unit[4] != group)
+                return: 15
+            row :@@ (cast: (@@) unit[2])
+            size :int 0
+            fresh :int 1
+            while: row != 0
+                if: row = unit[8]
+                    fresh := 0
+                if: row[1] = body && row[3] = group
+                    out@ := row
+                    return: 0
+                if: fresh != 0 && row[74] = 0
+                    size := size + 1
+                row := (cast: (@@) row[0])
+            # Bound each compilation, not the number of previously
+            # selected methods. A late transaction includes its own root.
+            bound :int 31
+            if: unit[8] != 0
+                bound := 32
+            if: size >= bound && body != unit[3]
+                return: 15
+            local :[212]@
+            counters :[10]size_t
+            if: RuntimeSljit\shape\inspect(@local[0] @counters[0] group body 0) != 0
+                return: 15
+            row := (cast: (@@) Memory\count_size\allocate(75U sizeof(@KernelLmx)))
+            if: row = 0
+                return: 16
+            row[0] := unit[2]
+            row[1] := body
+            row[2] := 0
+            row[3] := group
+            unit[2] := row
+            count :size_t counters[0]
+            row[4] := local[1]
+            i :size_t 0U
+            while: i < count
+                row[5U + i] := local[135U + i]
+                i := i + 1U
+            row[5U + count] := 0
+            row[74] := 0
+            if: body = unit[3]
+                row[74] := body
+                unit[5] := row
+                out@ := row
+                return: 0
+            local[203] := unit
+            local[0] := c.sljit_create_compiler(0)
+            if: local[0] = 0
+                return: 16
+            signature :[69]@
+            outcome :int RuntimeSljit\native\emit(@local[0] @counters[0] body @signature[0] (row + 2))
+            c.sljit_free_compiler(local[0])
+            if: outcome != 0
+                return: outcome
+            out@ := row
+            return: 0
+    ---
+    # status[1] counts free native edges, status[2] bounds all calls
+    # including short, exponentially branching paths without any loops.
+    # Only the first counter is restored when unwinding a native call.
+    charge:
+        s :@@
+        offset :size_t
+        emit:
+            room :@ c.sljit_emit_cmp(s[0], c.SLJIT_SIG_GREATER | c.SLJIT_32, c.SLJIT_MEM1(c.SLJIT_S4), offset, c.SLJIT_IMM, 0)
+            SljitEmit\fault\leave(s, -6)
+            c.sljit_set_label(room, c.sljit_emit_label(s[0]))
+            c.sljit_emit_op2(s[0], c.SLJIT_SUB32, c.SLJIT_MEM1(c.SLJIT_S4), offset, c.SLJIT_MEM1(c.SLJIT_S4), offset, c.SLJIT_IMM, 1)
+    ---
+    # Reserve only the arguments currently being built. Each occupies eight
+    # bytes for data and one pointer in the outgoing vector. Nested actuals
+    # use the following band, keeping previous actuals and expression spills.
+    nativeCall:
+        s :@@
+        n :@size_t
+        row :@@
+        actuals :@KernelLmx
+        depth :int
+        typed :@@KernelLmx
+        return: int
+        write:
+            return: RuntimeLinks\edge\write(s n row actuals depth typed 0U)
+    ---
+    edge:
+        s :@@
+        n :@size_t
+        row :@@
+        actuals :@KernelLmx
+        depth :int
+        typed :@@KernelLmx
+        selected :size_t
+        return: int
+        write:
+            if: typed != 0 && row[4] = 0
+                return: 15
+            count :size_t 0U
+            while: count < 68U && row[5U + count] != 0
+                count := count + 1U
+            @@: one := 0, two := 0
+            if: SljitEmit\node_cells\carried(actuals @one @two) != count || n[5] + count > 256U
+                return: 15
+            start :size_t n[5]
+            n[5] := start + count
+            base :size_t 896U + start * 16U
+            data :size_t base + count * 8U
+            cells :@@ (cast: (@@) actuals\storage)
+            at :size_t 0U
+            i :size_t 0U
+            while: at < length(actuals)
+                item :@@ cells + at
+                at := at + 1U
+                if: SljitEmit\cell_of\floating(item) = 0
+                    continue
+                expected :@KernelLmx (cast: (@KernelLmx) row[5U + i])
+                category :int SljitEmit\kind\held(expected)
+                fault :int SljitValues\transfer\emit(s n actuals item expected (depth + 1))
+                if: fault != 0
+                    return: fault
+                place :size_t data + i * 8U
+                move :int SljitEmit\move\of(category)
+                c.sljit_emit_op1(s[0], move, c.SLJIT_MEM1(c.SLJIT_SP), place, c.SLJIT_R0, 0)
+                c.sljit_get_local_base(s[0], c.SLJIT_R0, 0, place)
+                c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_MEM1(c.SLJIT_SP), base + i * sizeof(@KernelLmx), c.SLJIT_R0, 0)
+                i := i + 1U
+            n[5] := start
+            result :@KernelLmx (cast: (@KernelLmx) row[4])
+            kind :int 1
+            if: result != 0
+                kind := SljitEmit\kind\held(result)
+            types :int c.SLJIT_ARG_RETURN(SljitEmit\passed\code(kind)) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 1) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 2)
+            RuntimeLinks\charge\emit(s sizeof(int))
+            RuntimeLinks\charge\emit(s (2U * sizeof(int)))
+            c.sljit_get_local_base(s[0], c.SLJIT_R0, 0, base)
+            c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R1, 0, c.SLJIT_S4, 0)
+            if: selected != 0U || row[2] = 0
+                if: selected != 0U
+                    c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R2, 0, c.SLJIT_MEM1(c.SLJIT_SP), selected)
+                else:
+                    c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R2, 0, c.SLJIT_IMM, (cast: (uintptr_t) (row + 2)))
+                if: c.sljit_emit_icall(s[0], c.SLJIT_CALL, types, c.SLJIT_MEM1(c.SLJIT_R2), 0) != 0
+                    return: 16
+            else:
+                jump :@ c.sljit_emit_call(s[0] c.SLJIT_CALL types)
+                if: jump = 0
+                    return: 16
+                c.sljit_set_target(jump, (cast: (uintptr_t) row[2]))
+            c.sljit_emit_op2(s[0], c.SLJIT_ADD32, c.SLJIT_MEM1(c.SLJIT_S4), sizeof(int), c.SLJIT_MEM1(c.SLJIT_S4), sizeof(int), c.SLJIT_IMM, 1)
+            # A callee fault belongs to this invocation. Do not issue the next
+            # instruction or overwrite its status with an enclosing return.
+            ok :@ c.sljit_emit_cmp(s[0], c.SLJIT_SIG_GREATER_EQUAL | c.SLJIT_32, c.SLJIT_MEM1(c.SLJIT_S4), 0, c.SLJIT_IMM, 0)
+            moveBack :int SljitEmit\move\of(SljitEmit\kind\held((cast: (@KernelLmx) s[1])))
+            c.sljit_emit_return(s[0], moveBack, c.SLJIT_IMM, 0)
+            c.sljit_set_label(ok, c.sljit_emit_label(s[0]))
+            if: typed != 0
+                typed@ := result
+            return: 0
+    ---
+    dispatch:
+        state :@@
+        counters :@size_t
+        slot :@@
+        depth :int
+        typed :@@KernelLmx
+        return: int
+        emit:
+            handled :int RuntimeDynamic\dispatch\emit(state counters slot depth typed)
+            if: handled >= 0
+                return: handled
+            return: RuntimeImports\call\emit(state counters slot depth typed)
+end: RuntimeLinks
+
+# A call site dispatches by graph identity. Only compiler-owned cell addresses
+# reach icall. linked.compile resolves on demand, dynamic.compile restricts
+# a version to the explicit list borrowed during compilation.
+RuntimeDynamic:
+    import: @layout
+    member:
+        root :@KernelLmx
+        body :@KernelLmx
+        return: int
+        valid:
+            if: RuntimeImports\tree\under(root body) = 0 || body\parent = 0
+                return: 0
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            name :@KernelLmx Names\arena_address\lookup(arena body)
+            if: name = 0 || RuntimeLinks\step\find(body\parent name) != body
+                return: 0
+            return: 1
+    ---
+    # A method address and a signature may each name a graph path. Consume
+    # atoms only. Reading a signature must never evaluate an expression.
+    address:
+        root :@KernelLmx
+        owner :@KernelLmx
+        address :@KernelLmx
+        state :@@
+        counters :@size_t
+        return: @KernelLmx
+        find:
+            @@: value := 0, spare := 0
+            if: address = 0 || SljitEmit\node_cells\carried(address @value @spare) != 1U
+                return: 0
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            walk :@WalkState Walk\arena_to_ref_state\open(arena)
+            if: walk = 0
+                return: 0
+            walk\method := owner
+            found :@KernelLmx RuntimeImports\path\resolve(root state counters value walk 0)
+            Walk\state_to_int\release(walk)
+            return: found
+    ---
+    signature:
+        unit :@@
+        type :@KernelLmx
+        return: @KernelLmx
+        read:
+            if: SljitEmit\kind\held(type) != 8
+                return: 0
+            root :@KernelLmx (cast: (@KernelLmx) unit[1])
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            pointer :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
+            target :@KernelLmx (cast: (@KernelLmx) (pointer\target)@)
+            alias :@KernelTypeFields (cast: (@KernelTypeFields) target\storage)
+            pair :@KernelLmx (cast: (@KernelLmx) (alias\target)@)
+            @@: first := 0, spec := 0
+            if: RuntimeImports\tree\under(root pair) = 0 || SljitEmit\node_cells\carried(pair @first @spec) != 2U
+                return: 0
+            field :int Printer\arena_place\field(arena spec)
+            if: field = Printer\field\group
+                return: (cast: (@KernelLmx) spec@)
+            name :@KernelLmx Names\arena_slot\lookup(arena spec)
+            if: field != Printer\field\frame || name = 0 || Printer\arena_name_word\equals(arena name "@") = 0
+                return: 0
+            return: RuntimeDynamic\address\find(root pair\parent (cast: (@KernelLmx) spec@) 0 0)
+    ---
+    # Compare all positional types against the physical DATA of this body.
+    # No binding or compilation of a mismatched candidate at this site.
+    candidate:
+        spec :@@
+        count :size_t
+        body :@KernelLmx
+        return: int
+        accepts:
+            local :[212]@
+            counters :[10]size_t
+            if: RuntimeSljit\shape\inspect(@local[0] @counters[0] body\parent body 0) != 0
+                return: 0
+            if: counters[0] != count || local[1] != spec[1]
+                return: 0
+            i :size_t 0U
+            while: i < count
+                if: local[135U + i] != spec[135U + i]
+                    return: 0
+                i := i + 1U
+            return: 1
+    ---
+    matches:
+        contract :@@
+        spec :@@
+        count :size_t
+        return: int
+        shape:
+            if: spec[1] != contract[4]
+                return: 0
+            i :size_t 0U
+            while: i < count
+                if: spec[135U + i] != contract[5U + i]
+                    return: 0
+                i := i + 1U
+            return: contract[5U + i] = 0
+    ---
+    # Keep the ABI used by the emitter, even when the first target is
+    # selected after publication. Signature rows have no executable code.
+    contract:
+        unit :@@
+        model :@KernelLmx
+        spec :@@
+        count :size_t
+        return: @
+        bind:
+            if: unit[7] = 0
+                anchor :@@ (cast: (@@) Memory\count_size\allocate(75U sizeof(@KernelLmx)))
+                if: anchor = 0
+                    return: 0
+                anchor[1] := 0
+                anchor[2] := 0
+                anchor[3] := unit[1]
+                anchor[4] := unit[3]
+                anchor[5] := unit[4]
+                anchor[74] := anchor
+                unit[7] := anchor
+            row :@@ (cast: (@@) unit[2])
+            while: row != 0
+                if: row[1] = 0 && row[3] = model
+                    if: RuntimeDynamic\matches\shape(row spec count) = 0
+                        return: 0
+                    return: row
+                row := (cast: (@@) row[0])
+            row := (cast: (@@) Memory\count_size\allocate(75U sizeof(@KernelLmx)))
+            if: row = 0
+                return: 0
+            row[0] := unit[2]
+            row[1] := 0
+            row[2] := 0
+            row[3] := model
+            row[4] := spec[1]
+            i :size_t 0U
+            while: i < count
+                row[5U + i] := spec[135U + i]
+                i := i + 1U
+            row[5U + count] := 0
+            row[74] := model
+            unit[2] := row
+            return: row
+    ---
+    # The key may be null, a foreign object or arbitrary bits. Look it up
+    # in the current arena's address-to-name index before reading any record.
+    # Every parent must actually contain the child on the path to the root.
+    occurrence:
+        root :@KernelLmx
+        key :@
+        return: @KernelLmx
+        find:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            if: key = 0 || key = root || Names\arena_address\lookup(arena key) = 0
+                return: 0
+            if: Arena\arena_address\held_value(arena (cast: (@byte) key)) = 0 || Records\value\type_of((cast: (@byte) key)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            body :@KernelLmx (cast: (@KernelLmx) key)
+            current :@KernelLmx body
+            slow :@KernelLmx body
+            advance :int 0
+            while: current != root
+                parent :@KernelLmx current\parent
+                if: parent = 0
+                    return: 0
+                cells :@@ (cast: (@@) parent\storage)
+                at :size_t 0U
+                while: at < length(parent) && cells[at] != current
+                    at := at + 1U
+                if: at = length(parent) || Printer\arena_place\field(arena cells + at) != Printer\field\frame
+                    return: 0
+                current := parent
+                # A foreign object in the arena need not be in this tree.
+                # Even a cycle outside the admitted root must terminate.
+                if: advance != 0
+                    slow := slow\parent
+                if: current = slow
+                    return: 0
+                advance := 1 - advance
+            return: body
+    ---
+    compatible:
+        contract :@@
+        row :@@
+        return: int
+        check:
+            if: contract[4] != row[4]
+                return: 0
+            i :size_t 5U
+            while: i <= 73U
+                if: contract[i] != row[i]
+                    return: 0
+                if: row[i] = 0
+                    return: 1
+                i := i + 1U
+            return: 0
+    ---
+    # Called by generated code before evaluating the argument list.
+    # Lookups, compilation and publication run on the owning Thread.
+    lookup:
+        key :@
+        anchor :@@
+        contract :@@
+        return: @
+        cell:
+            # Even a previously selected node has to remain in this root,
+            # with the original DATA. Published code and TYPEs stay pinned.
+            root :@KernelLmx (cast: (@KernelLmx) anchor[3])
+            body :@KernelLmx RuntimeDynamic\occurrence\find(root key)
+            if: body = 0
+                return: 0
+            row :@@ (cast: (@@) anchor[0])
+            while: row != 0
+                if: row[1] = key
+                    # A cache hit in a different signature is not a match.
+                    if: row[2] = 0 || row[3] != body\parent || RuntimeDynamic\compatible\check(contract row) = 0
+                        return: 0
+                    return: row + 2
+                row := (cast: (@@) row[0])
+            spec :[212]@
+            counts :[10]size_t
+            if: RuntimeSljit\shape\inspect(@spec[0] @counts[0] body\parent body 0) != 0 || RuntimeDynamic\matches\shape(contract @spec[0] counts[0]) = 0
+                return: 0
+            # Link against a private head. Existing rows are read-only.
+            # Recursive edges may refer to an unfinished row in this prefix.
+            local :[9]@
+            RuntimeLinks\state\init(@local[0] root (cast: (@KernelLmx) anchor[5]) (cast: (@KernelLmx) anchor[4]))
+            local[2] := anchor[0]
+            local[7] := anchor
+            local[8] := anchor[0]
+            fault :int RuntimeLinks\dependency\bind(@local[0] body\parent body @row)
+            if: fault != 0
+                RuntimeLinks\prefix\release(local[2] anchor[0])
+                return: 0
+            if: local[5] != 0
+                back :@@ (cast: (@@) local[5])
+                back[2] := anchor[6]
+            anchor[0] := local[2]
+            return: row + 2
+    ---
+    late:
+        s :@@
+        n :@size_t
+        index :int
+        contract :@@
+        actuals :@KernelLmx
+        depth :int
+        typed :@@KernelLmx
+        return: int
+        emit:
+            unit :@@ (cast: (@@) s[203])
+            SljitEmit\place\load(s n index c.SLJIT_R0)
+            c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R1, 0, c.SLJIT_IMM, (cast: (uintptr_t) unit[7]))
+            c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R2, 0, c.SLJIT_IMM, (cast: (uintptr_t) contract))
+            args :int c.SLJIT_ARG_RETURN(c.SLJIT_ARG_TYPE_P) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 1) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 2) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 3)
+            target :@ (cast: (@) @(RuntimeDynamic\lookup\cell))
+            if: c.sljit_emit_icall(s[0], c.SLJIT_CALL, args, c.SLJIT_IMM, (cast: (uintptr_t) target)) != 0
+                return: 16
+            valid :@ c.sljit_emit_cmp(s[0], c.SLJIT_NOT_EQUAL, c.SLJIT_R0, 0, c.SLJIT_IMM, 0)
+            if: valid = 0
+                return: 16
+            SljitEmit\fault\leave(s, -7)
+            c.sljit_set_label(valid, c.sljit_emit_label(s[0]))
+            selected :size_t 896U + n[5] * 16U
+            c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_MEM1(c.SLJIT_SP), selected, c.SLJIT_R0, 0)
+            n[5] := n[5] + 1U
+            status :int RuntimeLinks\edge\write(s n contract actuals depth typed selected)
+            n[5] := n[5] - 1U
+            return: status
+    ---
+    dispatch:
+        s :@@
+        n :@size_t
+        slot :@@
+        depth :int
+        typed :@@KernelLmx
+        return: int
+        emit:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            unit :@@ (cast: (@@) s[203])
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            index :int SljitEmit\scope\found(s n name)
+            ref :@KernelLmx 0
+            literal :@KernelLmx 0
+            if: index < 0
+                if: Printer\arena_name_word\equals(arena name "@") = 0
+                    return: -1
+                ref := (cast: (@KernelLmx) s[206])
+                if: typed = 0 || SljitEmit\kind\held(ref) != 8
+                    return: 15
+                literal := RuntimeDynamic\address\find((cast: (@KernelLmx) unit[1]) (cast: (@KernelLmx) s[204]) (cast: (@KernelLmx) slot@) s n)
+                if: literal = 0
+                    return: 15
+            else:
+                ref := (cast: (@KernelLmx) s[135U + (cast: (size_t) index)])
+            targets :@@KernelLmx (cast: (@@KernelLmx) unit[6])
+            model :@KernelLmx RuntimeDynamic\signature\read(unit ref)
+            if: model = 0 || n[5] >= 256U
+                return: 15
+            spec :[212]@
+            counts :[10]size_t
+            if: RuntimeSljit\shape\inspect(@spec[0] @counts[0] model 0 2) != 0
+                return: 15
+            if: targets = 0
+                if: literal != 0
+                    if: RuntimeDynamic\member\valid((cast: (@KernelLmx) unit[1]) literal) = 0 || RuntimeDynamic\candidate\accepts(@spec[0] counts[0] literal) = 0
+                        return: 15
+                    c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R0, 0, c.SLJIT_IMM, (cast: (uintptr_t) literal))
+                    typed@ := ref
+                    return: 0
+                contract :@@ (cast: (@@) RuntimeDynamic\contract\bind(unit model @spec[0] counts[0]))
+                if: contract = 0
+                    return: 16
+                return: RuntimeDynamic\late\emit(s n index contract (cast: (@KernelLmx) slot@) depth typed)
+            # Test and save the selected row before evaluating the arguments.
+            # Expressions inside them can select their own rows independently.
+            selected :size_t 896U + n[5] * 16U
+            if: literal = 0
+                SljitEmit\place\load(s n index c.SLJIT_R0)
+            jumps :[32]@
+            matches :size_t 0U
+            row :@@ 0
+            i :size_t 0U
+            while: targets[i] != 0
+                body :@KernelLmx targets[i]
+                i := i + 1U
+                if: literal != 0 && literal != body
+                    continue
+                if: RuntimeDynamic\candidate\accepts(@spec[0] counts[0] body) = 0
+                    continue
+                if: literal != 0
+                    c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R0, 0, c.SLJIT_IMM, (cast: (uintptr_t) literal))
+                    typed@ := ref
+                    return: 0
+                bound :int RuntimeLinks\dependency\bind(unit body\parent body @row)
+                if: bound != 0
+                    return: bound
+                miss :@ c.sljit_emit_cmp(s[0], c.SLJIT_NOT_EQUAL, c.SLJIT_R0, 0, c.SLJIT_IMM, (cast: (uintptr_t) body))
+                c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_MEM1(c.SLJIT_SP), selected, c.SLJIT_IMM, (cast: (uintptr_t) (row + 2)))
+                jumps[matches] := c.sljit_emit_jump(s[0], c.SLJIT_JUMP)
+                if: miss = 0 || jumps[matches] = 0
+                    return: 16
+                matches := matches + 1U
+                c.sljit_set_label(miss, c.sljit_emit_label(s[0]))
+            if: matches = 0
+                return: 15
+            SljitEmit\fault\leave(s, -7)
+            ready :@ c.sljit_emit_label(s[0])
+            while: matches > 0U
+                matches := matches - 1U
+                c.sljit_set_label(jumps[matches], ready)
+            n[5] := n[5] + 1U
+            status :int RuntimeLinks\edge\write(s n row (cast: (@KernelLmx) slot@) depth typed selected)
+            n[5] := n[5] - 1U
+            return: status
+end: RuntimeDynamic

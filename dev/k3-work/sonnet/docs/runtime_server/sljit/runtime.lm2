@@ -1,0 +1,531 @@
+# A serialized Thread owns the descriptor, the graph and the TYPE identities.
+# prepare accepts already admitted live groups. No L1 text or second parser.
+RuntimeSljit:
+    import: @layout
+    # The three return conventions all receive the same two pointers.
+    IntFrame:
+        places :@@
+        status :@int
+        return: int
+    IntEntry :: @IntFrame
+    LongFrame:
+        places :@@
+        status :@int
+        return: long
+    LongEntry :: @LongFrame
+    PointerFrame:
+        places :@@
+        status :@int
+        return: size_t
+    PointerEntry :: @PointerFrame
+    Slot:
+        active :@ 0
+        body :@ 0
+        types :@ 0
+        count :int 0
+        pending :@ 0
+        nextBody :@ 0
+        nextTypes :@ 0
+        nextCount :int 0
+        dependencies :@ 0
+        nextDependencies :@ 0
+        held :int 0
+    ---
+    formal:
+        s :@@
+        n :@size_t
+        name :@KernelLmx
+        type :@KernelLmx
+        return: int
+        bind:
+            if: name = 0 || n[0] >= 68U || SljitEmit\kind\held(type) = 0
+                return: 15
+            if: SljitEmit\scope\found(s n name) >= 0
+                return: 15
+            s[3U + n[0]] := (cast: (@) name)
+            s[135U + n[0]] := (cast: (@) type)
+            n[0] := n[0] + 1U
+            return: 0
+    ---
+    # In the live graph a grouped TYPE is a Frame, possibly wrapped in @.
+    # A single declaration without a default can also be a record.
+    declaration:
+        s :@@
+        n :@size_t
+        slot :@@
+        return: int
+        bind:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            field :int Printer\arena_place\field(arena slot)
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: slot@ = 0 || name = 0
+                return: 15
+            if: field = Printer\field\declaration
+                decl :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: length(decl) != 2U
+                    return: 15
+                parts :@@ (cast: (@@) decl\storage)
+                formal :@KernelLmx SljitEmit\written_type\read(parts + 1U)
+                if: formal = 0 && Printer\arena_place\field(arena parts + 1U) = Printer\field\atom
+                    formal := SljitStructures\model\find(arena decl Names\arena_slot\lookup(arena parts + 1U))
+                return: RuntimeSljit\formal\bind(s n name formal)
+            if: field = Printer\field\record
+                recorded :@KernelLmx Records\value\type_of((cast: (@byte) slot@))
+                if: recorded = 0
+                    return: 15
+                meta :@KernelTypeFields (cast: (@KernelTypeFields) recorded\storage)
+                # A dense array may already have its own storage even when
+                # DATA gives only its extents. The signature uses its TYPE.
+                if: meta\family = Types\arena_to_ref_lmx\characters(arena) && SljitEmit\kind\held(recorded) = 7
+                    return: RuntimeSljit\formal\bind(s n name recorded)
+                if: meta\family != Types\arena_to_ref_lmx\absent_size(arena)
+                    return: 15
+                return: RuntimeSljit\formal\bind(s n name WalkText\arena_slot_to_lmx\recorded(arena slot))
+            if: field != Printer\field\frame
+                return: 15
+            row :@KernelLmx (cast: (@KernelLmx) slot@)
+            depth :size_t 0U
+            while: Printer\arena_name_word\equals(arena name "@") != 0
+                depth := depth + 1U
+                @@: first := 0, spare := 0
+                if: depth > 32U || SljitEmit\node_cells\carried(row @first @spare) != 1U
+                    return: 15
+                if: Printer\arena_place\field(arena first) != Printer\field\frame || first@ = 0
+                    return: 15
+                row := (cast: (@KernelLmx) first@)
+                name := Names\arena_slot\lookup(arena first)
+                if: name = 0
+                    return: 15
+            type :@KernelLmx 0
+            if: Printer\arena_name_word\equals(arena name "int") != 0
+                type := Literal\arena_spelled\system(arena "int")
+            if: Printer\arena_name_word\equals(arena name "long") != 0
+                type := Literal\arena_spelled\system(arena "long")
+            if: Printer\arena_name_word\equals(arena name "float") != 0
+                type := Literal\arena_spelled\system(arena "float")
+            if: Printer\arena_name_word\equals(arena name "double") != 0
+                type := Literal\arena_spelled\system(arena "double")
+            if: type = 0 && depth = 1U
+                type := SljitSignatures\reference\read(arena row name)
+            else:
+                if: type = 0
+                    type := SljitStructures\model\find(arena row name)
+            while: depth > 0U && type != 0
+                type := Types\arena_item\pointer(arena type)
+                depth := depth - 1U
+            if: type = 0
+                return: 15
+            before :size_t n[0]
+            cells :@@ (cast: (@@) row\storage)
+            i :size_t 0U
+            while: i < length(row)
+                arg :@@ cells + i
+                i := i + 1U
+                if: SljitEmit\cell_of\floating(arg) = 0
+                    continue
+                if: Printer\arena_place\field(arena arg) != Printer\field\atom
+                    return: 15
+                if: RuntimeSljit\formal\bind(s n Names\arena_slot\lookup(arena arg) type) != 0
+                    return: 15
+            if: before = n[0]
+                return: 15
+            return: 0
+    ---
+    shape:
+        s :@@
+        n :@size_t
+        group :@KernelLmx
+        method :@KernelLmx
+        strict :int
+        return: int
+        # Mode 2 reads signature DATA only. There need not be a body.
+        inspect:
+            if: group = 0 || (method = 0 && strict != 2)
+                return: 15
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            cells :@@ (cast: (@@) group\storage)
+            at :size_t 0U
+            matched :int 0
+            result :@KernelLmx 0
+            n[0] := 0U
+            while: at < length(group)
+                slot :@@ cells + at
+                at := at + 1U
+                if: SljitEmit\cell_of\floating(slot) = 0
+                    continue
+                name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                field :int Printer\arena_place\field(arena slot)
+                if: name = 0 || slot@ = 0
+                    return: 15
+                # DATA may contain imports alongside the signature. They
+                # expose declarations and occupy no argument place.
+                if: field = Printer\field\frame && Printer\arena_name_word\equals(arena name "import") != 0
+                    if: RuntimeImports\source\fixed(0 group (cast: (@KernelLmx) slot@)) = 0
+                        return: 15
+                    continue
+                if: field = Printer\field\frame && Printer\arena_name_word\equals(arena name "return") != 0
+                    if: matched != 0 || result != 0
+                        return: 15
+                    result := SljitValues\result\read(arena (cast: (@KernelLmx) slot@))
+                    if: SljitEmit\kind\held(result) = 0
+                        return: 15
+                else:
+                    if: field = Printer\field\frame && (cast: (@KernelLmx) slot@) = method
+                        matched := matched + 1
+                    else:
+                        if: result = 0
+                            if: matched != 0 || RuntimeSljit\declaration\bind(s n slot) != 0
+                                return: 15
+                        else:
+                            if: field != Printer\field\frame
+                                return: 15
+            if: strict != 2 && (matched != 1 || length(method) = 0U)
+                return: 15
+            if: strict = 1
+                integer :@KernelLmx Literal\arena_spelled\system(arena "int")
+                if: n[0] != 2U || s[135] != integer || s[136] != integer || result != integer
+                    return: 15
+            s[1] := (cast: (@) result)
+            # The emitter calls the register prefix n[1]. Any other actual
+            # occupies one of its 64 frame locals and has the same lifetime.
+            n[1] := n[0]
+            if: n[1] > 4U
+                n[1] := 4U
+            n[2] := 0U
+            n[3] := 0U
+            n[4] := 1U
+            n[5] := 0U
+            s[203] := 0
+            s[204] := group
+            n[6] := 0U
+            s[205] := method
+            s[206] := 0
+            return: 0
+    ---
+    # S0 is initially the array of places. Read it backwards so slot zero
+    # replaces S0 last. S4 always holds the address of the remaining budget.
+    native:
+        s :@@
+        n :@size_t
+        method :@KernelLmx
+        signature :@@
+        code :@@
+        return: int
+        emit:
+            result :@KernelLmx (cast: (@KernelLmx) s[1])
+            # Null result TYPE designates a procedure. Its machine entry
+            # returns a dummy int. The caller supplies no result place.
+            signature[n[0]] := result
+            if: result = 0
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                s[1] := Literal\arena_spelled\system(arena "int")
+            kind :int SljitEmit\kind\held((cast: (@KernelLmx) s[1]))
+            types :int c.SLJIT_ARG_RETURN(SljitEmit\passed\code(kind)) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 1) | c.SLJIT_ARG_VALUE(c.SLJIT_ARG_TYPE_P 2)
+            frameSize :int 896
+            if: s[203] != 0
+                frameSize := 4992
+            # Nested coordinate expressions have their own spill words.
+            n[7] := 0U
+            n[8] := (cast: (size_t) frameSize)
+            frameSize := frameSize + 64 * (cast: (int) sizeof(ptrdiff_t))
+            if: c.sljit_emit_enter(s[0], 0, types, SljitEmit\scratch\registers(), 5, frameSize) != 0
+                return: 16
+            c.sljit_emit_op1(s[0] c.SLJIT_MOV_P c.SLJIT_S4 0 c.SLJIT_S1 0)
+            i :size_t n[0]
+            while: i > 0U
+                i := i - 1U
+                formal :@KernelLmx (cast: (@KernelLmx) s[135U + i])
+                signature[i] := formal
+                moved :int SljitEmit\move\of(SljitEmit\kind\held(formal))
+                c.sljit_emit_op1(s[0], c.SLJIT_MOV_P, c.SLJIT_R0, 0, c.SLJIT_MEM1(c.SLJIT_S0), i * sizeof(@KernelLmx))
+                c.sljit_emit_op1(s[0], moved, c.SLJIT_R0, 0, c.SLJIT_MEM1(c.SLJIT_R0), 0)
+                SljitEmit\place\store(s n (cast: (int) i) c.SLJIT_R0)
+            if: s[203] != 0
+                unit :@@ (cast: (@@) s[203])
+                if: RuntimeImports\prefix\read((cast: (@KernelLmx) unit[1]) method @n[6]) != 0
+                    return: 15
+            written :int SljitEmit\block\written(s n method n[6])
+            if: written != 0
+                return: written
+            # Defensive exit for a raw graph that fell through without a result.
+            if: result = 0
+                c.sljit_emit_return(s[0], c.SLJIT_MOV32, c.SLJIT_IMM, 0)
+            else:
+                SljitEmit\fault\leave(s, -4)
+            code@ := c.sljit_generate_code(s[0] 0 0)
+            if: code@ = 0
+                return: 16
+            return: 0
+    ---
+    build:
+        owner :@Slot
+        root :@KernelLmx
+        group :@KernelLmx
+        method :@KernelLmx
+        strict :int
+        targets :@@KernelLmx
+        return: int
+        compile:
+            if: owner = 0
+                return: 15
+            s :[212]@
+            n :[10]size_t
+            if: RuntimeSljit\shape\inspect(@s[0] @n[0] group method strict) != 0
+                return: 15
+            unit :[9]@
+            unit[2] := 0
+            unit[7] := 0
+            if: root != 0
+                RuntimeLinks\state\init(@unit[0] root group method)
+                unit[6] := targets
+                s[203] := @unit[0]
+            count :size_t n[0]
+            signature :@@ (cast: (@@) Memory\count_size\allocate((count + 1U) sizeof(@KernelLmx)))
+            if: signature = 0
+                return: 16
+            code :@ 0
+            fault :int 16
+            s[0] := c.sljit_create_compiler(0)
+            if: s[0] != 0
+                fault := RuntimeSljit\native\emit(@s[0] @n[0] method signature @code)
+                c.sljit_free_compiler(s[0])
+            # Keep the anchor and all method/signature rows under one owner.
+            # Even a failed build frees them through the normal table path.
+            if: unit[7] != 0
+                anchor :@@ (cast: (@@) unit[7])
+                anchor[0] := unit[2]
+                anchor[6] := code
+                unit[2] := anchor
+            if: code = 0
+                RuntimeLinks\table\release(unit[2])
+                Memory\address\free(signature)
+                return: fault
+            if: root != 0 && unit[5] != 0
+                backEdge :@@ (cast: (@@) unit[5])
+                backEdge[2] := code
+            if: owner\pending != 0
+                c.sljit_free_code(owner\pending 0)
+                Memory\address\free(owner\nextTypes)
+                RuntimeLinks\table\release(owner\nextDependencies)
+            owner\nextDependencies := unit[2]
+            owner\pending := code
+            owner\nextBody := (cast: (@) method)
+            owner\nextTypes := (cast: (@) signature)
+            owner\nextCount := (cast: (int) count)
+            return: 0
+    ---
+    prepare:
+        owner :@Slot
+        group :@KernelLmx
+        method :@KernelLmx
+        return: int
+        compile:
+            return: RuntimeSljit\build\compile(owner 0 group method 1 0)
+        extended:
+            return: RuntimeSljit\build\compile(owner 0 group method 0 0)
+    ---
+    linked:
+        owner :@Slot
+        root :@KernelLmx
+        group :@KernelLmx
+        method :@KernelLmx
+        return: int
+        compile:
+            if: root = 0 || method = 0 || method\parent != group || RuntimeImports\tree\under(root method) = 0
+                return: 15
+            return: RuntimeSljit\build\compile(owner root group method 0 0)
+    ---
+    # The list is borrowed only during compilation. Each element points at
+    # an admitted graph body. A caller supplies no machine addresses.
+    dynamic:
+        owner :@Slot
+        root :@KernelLmx
+        group :@KernelLmx
+        method :@KernelLmx
+        targets :@@KernelLmx
+        count :size_t
+        return: int
+        compile:
+            if: count = 0U || count > 32U || targets = 0 || group = 0 || method = 0 || method\parent != group
+                return: 15
+            if: RuntimeDynamic\member\valid(root method) = 0
+                return: 15
+            approved :[33]@KernelLmx
+            index :size_t 0U
+            while: index < count
+                target :@KernelLmx targets[index]
+                if: RuntimeDynamic\member\valid(root target) = 0
+                    return: 15
+                previous :size_t 0U
+                while: previous < index
+                    if: approved[previous] = target
+                        return: 15
+                    previous := previous + 1U
+                approved[index] := target
+                index := index + 1U
+            approved[index] := 0
+            return: RuntimeSljit\build\compile(owner root group method 0 @approved[0])
+    ---
+    boundary:
+        owner :@Slot
+        return: int
+        publish:
+            if: owner = 0 || owner\held != 0 || owner\pending = 0
+                return: 0
+            old :@ owner\active
+            types :@ owner\types
+            dependencies :@ owner\dependencies
+            owner\dependencies := owner\nextDependencies
+            owner\active := owner\pending
+            owner\body := owner\nextBody
+            owner\types := owner\nextTypes
+            owner\count := owner\nextCount
+            owner\pending := 0
+            owner\nextBody := 0
+            owner\nextTypes := 0
+            owner\nextCount := 0
+            owner\nextDependencies := 0
+            if: old != 0
+                c.sljit_free_code(old 0)
+                Memory\address\free(types)
+                RuntimeLinks\table\release(dependencies)
+            return: 1
+        close:
+            if: owner = 0 || owner\held != 0
+                return: 0
+            if: owner\pending != 0
+                c.sljit_free_code(owner\pending 0)
+                Memory\address\free(owner\nextTypes)
+                RuntimeLinks\table\release(owner\nextDependencies)
+            if: owner\active != 0
+                c.sljit_free_code(owner\active 0)
+                Memory\address\free(owner\types)
+                RuntimeLinks\table\release(owner\dependencies)
+            owner\dependencies := 0
+            owner\active := 0
+            owner\body := 0
+            owner\types := 0
+            owner\count := 0
+            owner\pending := 0
+            owner\nextBody := 0
+            owner\nextTypes := 0
+            owner\nextCount := 0
+            owner\nextDependencies := 0
+            return: 1
+    ---
+    # A miss (0) means no code ran. A fault (<0) must not be replayed.
+    # The owner supplies places of admitted actuals, just as for a native row.
+    frame:
+        owner :@Slot
+        method :@KernelLmx
+        count :int
+        types :@@
+        places :@@
+        resultType :@KernelLmx
+        result :@
+        budget :int
+        return: int
+        invoke:
+            if: owner = 0 || owner\active = 0 || owner\body != (cast: (@) method)
+                return: 0
+            signature :@@ (cast: (@@) owner\types)
+            if: count < 0 || count > 68 || count != owner\count || budget < 0 || signature[count] != resultType
+                return: 0
+            if: (result = 0 && resultType != 0) || (result != 0 && resultType = 0)
+                return: 0
+            if: count > 0 && (places = 0 || types = 0)
+                return: 0
+            i :int 0
+            snapshots :int 0
+            while: i < count
+                if: signature[i] != types[i] || places[i] = 0
+                    return: 0
+                kind :int SljitEmit\kind\held((cast: (@KernelLmx) signature[i]))
+                if: kind = 6 || kind = 7
+                    snapshots := 1
+                i := i + 1
+            # Loop tests, call depth, total calls and snapshot cells.
+            remaining :[4]int
+            remaining[0] := budget
+            remaining[1] := 64
+            remaining[2] := 1000000
+            remaining[3] := 65536
+            if: snapshots = 0
+                return: RuntimeSljit\entry\invoke(owner places @remaining[0] resultType result)
+            # Never alter the caller's places. Give each value formal its
+            # own snapshot, including two formals sharing the same actual.
+            inputs :[68]@
+            copies :[68]@
+            i := 0
+            while: i < count
+                inputs[i] := places[i]
+                formal :@KernelLmx (cast: (@KernelLmx) signature[i])
+                category :int SljitEmit\kind\held(formal)
+                if: category = 6 || category = 7
+                    source :@@KernelLmx (cast: (@@KernelLmx) places[i])
+                    if: category = 6
+                        copies[i] := SljitValues\copy\checked(source@ formal @remaining[0])
+                        if: copies[i] = 0
+                            return: -9
+                    else:
+                        copies[i] := SljitArrays\bind\ready(source@ formal @remaining[0])
+                        if: copies[i] = 0
+                            return: -10
+                    inputs[i] := @copies[i]
+                i := i + 1
+            return: RuntimeSljit\entry\invoke(owner @inputs[0] @remaining[0] resultType result)
+    ---
+    entry:
+        owner :@Slot
+        places :@@
+        remaining :@int
+        resultType :@KernelLmx
+        result :@
+        return: int
+        invoke:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            owner\held := owner\held + 1
+            if: resultType = 0 || resultType = Literal\arena_spelled\system(arena "int") || resultType = Literal\arena_spelled\system(arena "float")
+                f :@IntEntry owner\active
+                small :int f(places remaining)
+                if: remaining[0] >= 0 && resultType != 0
+                    Memory\destination_source_count\copy((cast: (@byte) result) (cast: (@byte) @small) sizeof(int))
+            else:
+                if: resultType = Literal\arena_spelled\system(arena "long")
+                    g :@LongEntry owner\active
+                    wide :long g(places remaining)
+                    if: remaining[0] >= 0
+                        out :@long (cast: (@long) result)
+                        out@ := wide
+                else:
+                    # A structure or array result is the address of the
+                    # independent snapshot made before the native return.
+                    h :@PointerEntry owner\active
+                    address :size_t h(places remaining)
+                    if: remaining[0] >= 0
+                        if: resultType = Literal\arena_spelled\system(arena "double")
+                            Memory\destination_source_count\copy((cast: (@byte) result) (cast: (@byte) @address) sizeof(double))
+                        else:
+                            out :@@ (cast: (@@) result)
+                            out@ := (cast: (@) address)
+            owner\held := owner\held - 1
+            if: remaining[0] < 0
+                return: remaining[0]
+            return: 1
+    ---
+    call:
+        owner :@Slot
+        method :@KernelLmx
+        int: a b
+        result :@int
+        return: int
+        invoke:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            integer :@KernelLmx Literal\arena_spelled\system(arena "int")
+            types :[2]@
+            types[0] := integer
+            types[1] := integer
+            places :[2]@
+            places[0] := (cast: (@) @a)
+            places[1] := (cast: (@) @b)
+            return: RuntimeSljit\frame\invoke(owner method 2 @types[0] @places[0] integer result 1000000)

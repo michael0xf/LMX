@@ -1,0 +1,171 @@
+# Use the interpreter's lexical lookup while compiling each edge. Walk
+# returns physical nodes: an import never changes the owner of the body.
+RuntimeImports:
+    import: @layout
+    tree:
+        root :@KernelLmx
+        node :@KernelLmx
+        return: int
+        under:
+            if: root = 0 || node = 0 || node = root
+                return: 0
+            current :@KernelLmx node\parent
+            while: current != 0
+                if: current = root
+                    return: 1
+                current := current\parent
+            return: 0
+    ---
+    # Only a consecutive sequence of fixed imports at the beginning of CODE
+    # may be consumed before emitting the body. Never drop a computed source.
+    prefix:
+        root :@KernelLmx
+        body :@KernelLmx
+        offset :@size_t
+        return: int
+        read:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            cells :@@ (cast: (@@) body\storage)
+            i :size_t 0U
+            while: i < length(body)
+                item :@@ cells + i
+                i := i + 1U
+                if: SljitEmit\cell_of\floating(item) = 0
+                    continue
+                name :@KernelLmx Names\arena_slot\lookup(arena item)
+                if: name = 0 || Printer\arena_name_word\equals(arena name "import") = 0
+                    break
+                if: Printer\arena_place\field(arena item) != Printer\field\frame || item@ = 0
+                    return: 15
+                sources :@KernelLmx (cast: (@KernelLmx) item@)
+                if: RuntimeImports\source\fixed(root body sources) = 0
+                    return: 15
+                offset@ := i
+            return: 0
+    ---
+    source:
+        root :@KernelLmx
+        body :@KernelLmx
+        sources :@KernelLmx
+        return: int
+        fixed:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            cells :@@ (cast: (@@) sources\storage)
+            i :size_t 0U
+            seen :int 0
+            while: i < length(sources)
+                slot :@@ cells + i
+                i := i + 1U
+                if: SljitEmit\cell_of\floating(slot) = 0
+                    continue
+                # Walk accepts @Name and K.*. Check the inner field as well:
+                # the head of @Name(...) alone cannot stand for its result.
+                field :int Printer\arena_place\field(arena slot)
+                if: field = Printer\field\frame
+                    node :@KernelLmx (cast: (@KernelLmx) slot@)
+                    if: node = 0 || length(node) != 1U || Printer\arena_place\field(arena (cast: (@@) node\storage)) != Printer\field\atom
+                        return: 0
+                else:
+                    if: field != Printer\field\atom
+                        return: 0
+                walk :@WalkState Walk\arena_to_ref_state\open(arena)
+                if: walk = 0
+                    return: 0
+                walk\method := body
+                # A fresh Walk caches the physical provider on successful
+                # lookup, even for a provider with no member named "import".
+                Walk\state_slot_name_to_ref_lmx\exposed(walk slot Names\arena_bytes_count\intern(arena "import" 6U))
+                owner :@KernelLmx walk\import_owner
+                Walk\state_to_int\release(walk)
+                if: owner = 0 || (root != 0 && RuntimeImports\tree\under(root owner) = 0)
+                    return: 0
+                seen := 1
+            return: seen
+    ---
+    # A non-null arguments output selects a call. With no output the path
+    # must consist entirely of names (method address or signature DATA).
+    path:
+        root :@KernelLmx
+        state :@@
+        counters :@size_t
+        slot :@@
+        walk :@WalkState
+        arguments :@@KernelLmx
+        return: @KernelLmx
+        resolve:
+            arena :@KernelArena walk\arena
+            if: RuntimeImports\tree\under(root walk\method) = 0 && walk\method != root
+                return: 0
+            # Bare f(...) and a\b\f(...) differ only in the number of steps.
+            cells :@@ slot
+            count :size_t 1U
+            head :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: head = 0
+                return: 0
+            if: Printer\arena_name_word\equals(arena head "\\") != 0
+                if: slot@ = 0 || Printer\arena_place\field(arena slot) != Printer\field\frame
+                    return: 0
+                path :@KernelLmx (cast: (@KernelLmx) slot@)
+                cells := (cast: (@@) path\storage)
+                count := length(path)
+            at :size_t 0U
+            current :@KernelLmx 0
+            while: at < count
+                item :@@ cells + at
+                at := at + 1U
+                if: SljitEmit\cell_of\floating(item) = 0
+                    continue
+                name :@KernelLmx Names\arena_slot\lookup(arena item)
+                if: name = 0 || (arguments != 0 && arguments@ != 0) || Printer\arena_name\composite(arena name) != 0
+                    return: 0
+                field :int Printer\arena_place\field(arena item)
+                if: arguments != 0 && field = Printer\field\frame && item@ != 0
+                    arguments@ := (cast: (@KernelLmx) item@)
+                else:
+                    if: field != Printer\field\atom
+                        return: 0
+                if: current = 0
+                    # A place shadows even an otherwise unique imported name.
+                    if: state != 0 && SljitEmit\scope\found(state counters name) >= 0
+                        return: 0
+                    if: state != 0 && counters[6] != 0U
+                        current := SljitStructures\imported\find(walk (cast: (@KernelLmx) state[205]) name)
+                        if: walk\named > 1
+                            return: 0
+                    if: current = 0
+                        current := Walk\state_name_to_ref_lmx\structure(walk name)
+                else:
+                    current := Walk\state_holder_name_to_ref_lmx\level(walk current name)
+                    if: walk\twice != 0
+                        return: 0
+                if: walk\named != 1 || RuntimeImports\tree\under(root current) = 0
+                    return: 0
+            if: arguments != 0 && arguments@ = 0
+                return: 0
+            return: current
+    ---
+    call:
+        state :@@
+        counters :@size_t
+        slot :@@
+        depth :int
+        typed :@@KernelLmx
+        return: int
+        emit:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            walk :@WalkState Walk\arena_to_ref_state\open(arena)
+            if: walk = 0
+                return: 16
+            unit :@@ (cast: (@@) state[203])
+            root :@KernelLmx (cast: (@KernelLmx) unit[1])
+            walk\method := (cast: (@KernelLmx) state[204])
+            actuals :@KernelLmx 0
+            body :@KernelLmx RuntimeImports\path\resolve(root state counters slot walk @actuals)
+            Walk\state_to_int\release(walk)
+            if: body = 0 || body\parent = 0
+                return: 15
+            row :@@ 0
+            bound :int RuntimeLinks\dependency\bind(unit body\parent body @row)
+            if: bound != 0
+                return: bound
+            return: RuntimeLinks\nativeCall\write(state counters row actuals depth typed)

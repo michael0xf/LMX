@@ -52,3 +52,22 @@ kernel's build and the arena's native row. No form count moves that; it can be t
 
 **After widths, in this order:** the linker for calls inside the unit (4 to 12 whole programs on its own); then design slice 3 (pointers, calls of compiled
 methods by their rows, string literals, record fields), which is where programs open in number (16 to 75).
+
+## The first slice, done (the same 190 texts, the same count)
+
+мера: эмиттер достигнут тестовой дорогой (L1 текстом, прочитан второй раз), это не дорога работающего приложения.
+
+**160 → 362 methods written of 1035 (15 % → 35 %), none lost; programs written whole 4 → 4** (103 with methods). In the gain: the integer widths, and `x++` on a
+local, which the emitter refused for `int` too (the L1 writes its operand in a group, `(x)++`).
+
+What is in `tests/sljit_emit.lm2`: every integer TYPE by the kernel's own marks (signed or unsigned, its bytes); 1 and 2 bytes have their own kinds, so
+`move` gives the sized, extending instruction wherever a value is loaded or stored, and `plain` answers where only «is it an int» is asked; the TYPE of an
+operation is `Static`'s (`made`, `arithmetic`); unsigned compare, shift, division and remainder. A pointer to an element of 1 or 2 bytes is still refused.
+
+Proof: `tests/sljit_widths.lm2` (16 methods, every pair of 17 edge values: C = interpreter = SLJIT, plain ABI), `sljit_int` and `sljit_wide` unchanged. Division,
+remainder and variable shifts exist only in the guarded ABI: checked there by a scratch module over the draft's live road (290 pairs, C = interpreter = SLJIT); it
+is not a case of the table. That check found one fault of mine (a compound assignment of 2 bytes set its old value aside with the sized move).
+
+The runtime draft (`docs/runtime_server/sljit`): on main its check does not translate (`SljitEmit\cell_of\real` is named `floating` since the TYPE `real`); the
+three files with that call are renamed in this share. Its compound check fails on main the same with either emitter (`interpreter gap counts(0 0) = 0 expected 20`);
+with it skipped, every other check of the draft says the same with my emitter as with main's. Built with the pinned TinyCC (its README says GCC).

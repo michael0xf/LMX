@@ -16617,7 +16617,12 @@ immutable:
                         at := at + 1U
                         emitted := emitted + 1U
                         continue
+                    # a fraction written in a call of C stands in the C as written (LMX_grammar 1.3, the C99 model): with no suffix it is a double, not the widest
+                    outer_open :@KernelLmx state\open_type
+                    if: name != 0 && CDoor\arena_name_to_int\door(arena name) != 0 && Walk\state_slot_to_int\written_fraction(state operands + at) != 0
+                        state\open_type := Literal\arena_spelled\system(arena "double")
                     part :int Walk\state_slot_text_to_int\node(state operands + at text)
+                    state\open_type := outer_open
                     if: part != 0
                         return: part
                     at := at + 1U

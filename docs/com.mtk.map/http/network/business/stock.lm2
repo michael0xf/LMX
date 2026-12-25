@@ -1,0 +1,57 @@
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+
+BusinessModel:
+    import: @layout
+    connection:
+        return: @
+        open:
+            return: service.connection\open("stock.db" BatchStore\sql\schema() BatchStore\sql\insert() BatchStore\sql\find())
+    sql:
+        return: @char
+        command:
+            return: "createStock"
+        count:
+            return: "SELECT count(*) FROM stock"
+        rows:
+            return: "SELECT units,lot,depot,aisle FROM stock ORDER BY rowid"
+    create:
+        database :@
+        args :@c.cJSON
+        return: int
+        insert:
+            key :@char MixWire.string\read(args "number")
+            depot :@char MixWire.string\read(args "sku")
+            n :int MixWire.number\read(args "qty" -1)
+            aisle :int MixWire.number\read(args "aisle" 2)
+            if: n < 0 || n > 70 || aisle < 2 || aisle > 9
+                return: -2
+            codes :@char "ABC0123456789"
+            if: service.text\valid(key codes 2 6) = 0 || service.text\valid(depot codes 2 6) = 0
+                return: -2
+            item :@Batch @(Batch)
+            item\lot := key
+            item\depot := depot
+            item\units := n
+            item\aisle := aisle
+            result :int BatchStore\row\insert(database item)
+            item\lot := 0
+            item\depot := 0
+            return: result
+    cell:
+        stmt :@
+        out :@char
+        return: int
+        format:
+            key :[7]char
+            depot :[7]char
+            item :@Batch @(Batch)
+            item\lot := @key[0]
+            item\depot := @depot[0]
+            status :int BatchStore\read\copy(stmt item)
+            item\lot := 0
+            item\depot := 0
+            if: status != 1
+                return: -1
+            return: c.snprintf(out 128U "lot=%s depot=%s units=%d aisle=%d" @key[0] @depot[0] item\units item\aisle)

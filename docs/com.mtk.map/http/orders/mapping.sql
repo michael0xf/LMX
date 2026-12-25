@@ -11,6 +11,7 @@ SELECT 'INSERT INTO orders(' || group_concat(name, ',') ||
        ') VALUES(' || group_concat('?' || (idx - 1), ',') ||
        ') ON CONFLICT(id) DO NOTHING'
 FROM (SELECT idx, name FROM actual WHERE idx >= 2 ORDER BY idx)
+GROUP BY NULL
 HAVING (SELECT count(*) FROM target) = 1
    AND (SELECT count(*) FROM actual) = (SELECT count(*) FROM expected)
    AND NOT EXISTS (SELECT * FROM expected EXCEPT SELECT * FROM actual);

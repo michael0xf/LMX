@@ -1,0 +1,11 @@
+tool COMMIT: 9685b2763
+-rwxr-xr-x 1 mtk mtk 2142520 Dec 25 19:03 /tmp/k3-helper-lm3-217-20261225-190030/case-lm3/product/lmx
+N1.lm3 exit 1
+N3.lm3 exit 0
+P1.lm3 exit 1
+P2.lm3 exit 1
+P3.lm3 exit 1
+P4.lm3 exit 1
+P5.lm3 exit 1
+N2 exit 1
+done

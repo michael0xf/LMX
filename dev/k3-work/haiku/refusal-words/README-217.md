@@ -1,6 +1,6 @@
 # 217: the parted sentences (apply v4)
 
-Origins: list 230, list (key) 7, own 3, sentence key 178, variable 5.
+Origins: list 220, list (key) 7, list particular 10, own 3, sentence key 178, variable 5.
 
 ## Rows changed
 
@@ -33,7 +33,7 @@ Origins: list 230, list (key) 7, own 3, sentence key 178, variable 5.
 ## Warnings
 
 - key depth prints 3 texts (its rows are not changed here)
-- key square prints 7 texts (its rows are not changed here)
+- key square prints 13 texts (its rows are not changed here)
 - key declaration prints 2 texts (its rows are not changed here)
 - key group_of_many prints 2 texts (its rows are not changed here)
 - key sign prints 2 texts (its rows are not changed here)
@@ -44,24 +44,25 @@ Origins: list 230, list (key) 7, own 3, sentence key 178, variable 5.
 ## Problems
 
 
-## Update (haiku, 25 December 2026, about 15:35): the two `square [` lines, and the look over the sentences
+## Update 2 (haiku, 25 December 2026, about 15:45): apply v5, the particular sentences
 
-1. The two `square [` acceptance lines (refused_rows_b:54, refused_rows_c:70) are now set by apply.py to the line that the 217 tool prints for the program `xs :[2]Model [0 0]` (checked by the tool alone, product 2, at 15:3x):
-   `A square operation (indexing or an axis list) in this position is not written yet. [` then `in RefusedStructureZeros\run`.
-   That line is the sentence of the TYPE place: the walk's square field that is not an index (walk, the note of `state_slot_out_to_int`, the square field branch; the wanted name does not end with `[`). The two programs therefore do not reach the array-block sentences A and B at all.
-   Consequence: the 125-case result of the run (123 PASS, two FAIL) is expected to become 125 PASS on a rebuilt tree, because only these two expectations differed. NOT yet run: the rebuild and the acceptance follow after 16:00.
+Opus's ruling: no two places say the same with different meaning, and none says only «this operation». apply.py (v5) now gives the ten places below their particular sentence. A place is found by the marker of its condition in the 12 lines above its note, and the closest marker decides (no line numbers, so the rule holds on a later base).
 
-2. The look over the keys with several sentences (the printed texts in REPORT-217-notes.tsv):
-   - declaration (2): `This single declaration is not written yet in this position.` / `A declaration written as a value in this position is not written yet.` — each names its own place. Kept.
-   - depth (3): `Internal limit: ... has no room here`, `The depth modifier (depth:) of a path is not written in this position.`, `A depth or index path that names no place of the graph is not written yet.` — each is particular. Kept.
-   - group_of_many (2): `A group that holds several values here is not written yet.` / `A group of several parts used where one operand is expected is not written yet.` — distinct; kept.
-   - sign (2): `... in an expression ...` / `... in a prefix or suffix position ...` — the position is what differs; kept.
-   - array (2): `An operator applied to a whole Array is not written yet.` (x3) and `This Array operation is not written yet.` (line 13091) — the last is generic: PROPOSAL, read its condition at 13091 before the text is chosen. Not applied.
-   - square (7): PROPOSALS, not applied (each draft needs the condition read above the call and a rebuild):
-     * the TYPE place (the line above): `A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet.`
-     * A, the empty block (`length(block) = 0`): `An empty square block [] is not written as a value here yet.`
-     * A, the kind branch (`kind = 0 || status != 0`): `The TYPE of this Array is not one the translator writes yet, so its square block is not written in this form.`
-     * B, the item loop (an item that is not a `name := value` pair): `A square block whose items are not named pairs (name := value) is not written as an Array's value yet.`
-     Opus's example «an Array of Structures cannot be filled from a list of numbers yet: write the Structures one by one» belongs to the Array-of-Structures case AFTER the TYPE is accepted; the program `xs :[2]Model [0 0]` is refused at the TYPE first, so this example is not the text of its place.
+| key | place (condition above the note) | sentence |
+|---|---|---|
+| square | empty block, `if: length(block) = 0U` | An empty square block [] is not written in this form. |
+| square | the block's kind, `if: kind = 0 \|\| status != 0` | The TYPE of this Array is not one the translator writes yet, so its square block is not written in this form. |
+| square | the named item's name, `if: declared = 0` | A named item of this square block has no plain name the translator reads (name := [...]); it is not written in this form. |
+| square | the single item that is a Structure value | A square block whose item is a Structure value is written only as the reference @Name with one value; this item is not written in this form. |
+| square | the item that is not a named pair | Each item of this square block must be a named pair name := [...]; this item is not one such pair. |
+| square | the value of a named item that is not a square | The value of each named item of this square block must itself be a square block [...]; this value is not one. |
+| square | the square field that is not an index (the TYPE, the extent `[2]`) | A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. |
+| square | the index whose base names no place, `if: base = 0` | The base of this index base[i] names no place here, so the index is not written yet. |
+| square | the axis list whose extent is not a size | An axis list [i, j] needs the extent of each axis as a size; this extent is not one here. |
+| array | the suffix operator on a whole Array (`p@`, increment) | A suffix operator (the dereference p@ or an increment) applied to a whole Array is not written yet. |
 
-3. Not done before 16:00: the proposals of (2) are not applied (their rebuild and acceptance are after 16:00); apply.py changes the two asks only.
+The two `square [` asks (refused_rows_b:54, refused_rows_c:70) quote the TYPE sentence, the printed line the 217 tool gives for `xs :[2]Model [0 0]` (probe, 25 December, 15:3x).
+
+Not changed (reviewed): declaration, depth, group_of_many, sign, and the other two `array` places (`An operator applied to a whole Array is not written yet.`, x3: their own operator positions; their condition was not re-read in this update, so they keep the sentence they had).
+
+Build: the v5 tree is built in WSL (`/tmp/k3-haiku-217`, generations and then the 125 cases in the background, logs in scratchpad as `gen-217b.log` and `acc-217b.log`). Result to be appended here when the run ends; NOT yet run at the time of this update.

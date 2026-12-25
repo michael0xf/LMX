@@ -1,17 +1,24 @@
-# A CELL INSIDE A METHOD'S CODE CHANGED BY MACHINE CODE: THE CALL OF THE NEXT TURN SHOWS IT (speed, 25 December 2026; the conditions of fable_pc on the
-# method lists; LMX_semantics :1542, :2427, :3005, :3037, :3345). The method CellText\value is read from text in the first turn; it has no machine code,
-# so the interpreter runs its graph. CellNative\value is a method of the program, with machine code, that gives 4 and keeps it: it is the machine code
-# beside. In the first turn the interpreter gives 4 for CellText\value; the machine code then writes into the graph the value of CellNew\value (6) as the
-# value of the return of CellText\value, and the turn ends with sys.endturn(). In the next turn the interpreter gives 6 for the same method, and
-# CellNative\value still gives 4. Nothing is asserted about the same turn, where the time of the change is unspecified. The number of the case that
-# failed, 0 where all are right
+# A METHOD'S CODE CHANGED BY MACHINE CODE IN ONE TURN IS SEEN BY THE INTERPRETER IN THE NEXT (speed, 25 December 2026; the conditions of fable_pc on the
+# method lists; LMX_semantics :1542, :2427, :3005, :3037, :3345). CellText\value and CellNew\value are methods of the program's own graph, which is kept
+# across the turn boundary (the rule: what lives in the frame or the graph). CellNative\value is a method with machine code beside them.
+# Turn 1: the interpreter gives 4 for CellText\value; machine code writes into the graph the value of CellNew\value (6) as the return of CellText\value;
+# the interpreter gives 6 at once (the same turn); sys.endturn(). Turn 2: the interpreter gives 6 for CellText\value again; CellNative\value gives 4.
+# Exit codes: 1 turn 1 differs before the edit; 2 a method is missing; 3 the edit is refused; 7 the same turn after the edit differs;
+# 100 + v the interpreter gives v in turn 2 (99 for -1: no return); 5 the native method differs in turn 2; 0 all right.
 CellNative:
     return: int
     value:
         return: 4
+CellText:
+    return: int
+    value:
+        return: 4
+CellNew:
+    return: int
+    value:
+        return: 6
 CellTurns:
     turns :int 0
-    address :ulonglong 0
 InterpreterCellNext:
     import: @layout
     graph_first_second_third:
@@ -70,19 +77,6 @@ InterpreterCellNext:
             slots[0] := ((cast: (@@) of\storage))[0]
             return: 0
     ---
-    read_text:
-        text :@char
-        return: @KernelLmx
-        # the graph that the text gives, whose parent is the running Thread's graph; 0 where it is refused
-        graph:
-            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
-            refused :@P0Document 0
-            read :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
-            if: read = 0
-                return: 0
-            read\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
-            return: read
-    ---
     return: int
     run:
         graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
@@ -91,32 +85,25 @@ InterpreterCellNext:
             return: 2
         if: CellTurns\turns = 0
             CellTurns\turns := 1
-            text :@char "CellText:\n    return: int\n    value:\n        return: 4\nCellNew:\n    return: int\n    value:\n        return: 6\n"
-            read :@KernelLmx InterpreterCellNext\read_text\graph(text)
-            if: read = 0
-                return: 2
-            method :@KernelLmx InterpreterCellNext\graph_first_second_third\node(read "CellText" "value" 0)
-            fresh :@KernelLmx InterpreterCellNext\graph_first_second_third\node(read "CellNew" "value" 0)
+            method :@KernelLmx InterpreterCellNext\graph_first_second_third\node(graph "CellText" "value" 0)
+            fresh :@KernelLmx InterpreterCellNext\graph_first_second_third\node(graph "CellNew" "value" 0)
             if: method = 0 || fresh = 0
                 return: 2
-            # the first turn: the interpreter gives 4 for the text method, and the machine code gives 4 for the native one
+            # the first turn, before the edit: the interpreter gives 4 for the text method, and the machine code gives 4 for the native one
             if: InterpreterCellNext\method_number\interpreted(method) != 4 || CellNative\value() != 4
                 return: 1
             # the machine code writes into the graph: the return of CellText\value takes the value of CellNew\value (6)
             if: InterpreterCellNext\method_from\given(method fresh) != 0
                 return: 3
-            # the same turn: the interpreter sees the edit at once (the book: edits apply directly to the graph); 7 where it does not
+            # the same turn: the interpreter sees the edit at once
             if: InterpreterCellNext\method_number\interpreted(method) != 6
                 return: 7
-            # the node is kept for the next turn as its address (an integer field, as the turns of door_turns are kept); the arena keeps the graph
-            CellTurns\address := (cast: (ulonglong) method)
             sys.endturn()
-        # the next turn: the interpreter shows the change; the machine code of the native method still gives 4
-        kept :@KernelLmx (cast: (@KernelLmx) CellTurns\address)
-        if: kept = 0
-            return: 6
-        # what the interpreter gives for the kept node in this turn: exit 100 + the value (99 for -1, no return); 6 is the expected value
-        value :int InterpreterCellNext\method_number\interpreted(kept)
+        # the next turn: the interpreter gives the value that the edit left in the graph; the native method still gives 4
+        method :@KernelLmx InterpreterCellNext\graph_first_second_third\node(graph "CellText" "value" 0)
+        if: method = 0
+            return: 2
+        value :int InterpreterCellNext\method_number\interpreted(method)
         if: value != 6
             return: 100 + value
         if: CellNative\value() != 4

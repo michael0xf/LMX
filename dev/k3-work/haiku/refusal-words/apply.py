@@ -36,6 +36,39 @@ OWN = {
 }
 
 
+# particular sentences (haiku, 25 December, Opus's ruling: no two places say the same with different meaning, none says only «this operation»).
+# Each entry: (key, the sentence the place had at 215, a marker of its condition found in the 12 lines above its note, the particular sentence).
+# The marker is matched on the text of the walk, so the entry holds on a later base (no line numbers).
+PARTICULAR = [
+    ("square", "An Array written as a square block is not written in this form.", "if: length(block) = 0U",
+     "An empty square block [] is not written in this form."),
+    ("square", "An Array written as a square block is not written in this form.", "if: kind = 0 || status != 0",
+     "The TYPE of this Array is not one the translator writes yet, so its square block is not written in this form."),
+    ("square", "An Array written as a square block is not written in this form.", "if: declared = 0",
+     "A named item of this square block has no plain name the translator reads (name := [...]); it is not written in this form."),
+    ("square", "A square region used to construct an Array is not written in this form.",
+     "Types\\arena_to_ref_lmx\\structure(arena)",
+     "A square block whose item is a Structure value is written only as the reference @Name with one value; this item is not written in this form."),
+    ("square", "A square region used to construct an Array is not written in this form.",
+     "Printer\\field\\frame || Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena pair_cell)",
+     "Each item of this square block must be a named pair name := [...]; this item is not one such pair."),
+    ("square", "A square region used to construct an Array is not written in this form.",
+     "Printer\\arena_place\\field(arena parts + 1U) != Printer\\field\\square",
+     "The value of each named item of this square block must itself be a square block [...]; this value is not one."),
+    ("square", "A square operation (indexing or an axis list) in this position is not written yet.", "length(state\\wanted) > 1U",
+     "A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet."),
+    ("square", "A square operation (indexing or an axis list) in this position is not written yet.", "if: base = 0",
+     "The base of this index base[i] names no place here, so the index is not written yet."),
+    ("square", "A square operation (indexing or an axis list) in this position is not written yet.",
+     "if: extent = 0 || Records\\value\\type_of(extent)",
+     "An axis list [i, j] needs the extent of each axis as a size; this extent is not one here."),
+    ("array", "This Array operation is not written yet.", "Walk\\arena_type_to_int\\array(arena held\\type) != 0",
+     "A suffix operator (the dereference p@ or an increment) applied to a whole Array is not written yet."),
+]
+# the two `square [` expectations quote the particular sentence of the TYPE place (the probe of 25 December gave the line before the change)
+SQUARE_TYPE_TEXT = "A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet."
+
+
 def literal_after(lines, i):
     for k in range(i + 1, min(i + 13, len(lines))):
         n = NOTE_LIT.search(lines[k])
@@ -160,6 +193,13 @@ def main():
             else:
                 problems.append("line %d key %s: no sentence" % (i + 1, key))
                 continue
+            if s is not None:
+                # the particular sentence of this place: the marker closest above the note (up to 12 lines) decides
+                for k in range(i - 1, max(-1, i - 13), -1):
+                    hit = [p for p in PARTICULAR if p[0] == key and p[1] == s and p[2] in walk0[k]]
+                    if hit:
+                        s, origin = hit[0][3], origin + " particular"
+                        break
             if s is None:
                 arg, text = "0", key
             else:
@@ -300,7 +340,7 @@ def main():
                 # (25 December, 15:3x, checked by the tool alone: "A square operation (indexing or an axis list) in this position is not written yet. [").
                 # That line is the sentence of the TYPE place (walk: a square field that is not an index); the place is not one of the array-block sentences.
                 square_old = '"' + HEAD + 'square ["'
-                square_new = '"A square operation (indexing or an axis list) in this position is not written yet. ["'
+                square_new = '"' + SQUARE_TYPE_TEXT + ' ["'
                 if square_old in new_text:
                     asks_changed[name] += new_text.count(square_old)
                     new_text = new_text.replace(square_old, square_new)

@@ -16,3 +16,8 @@ the kernel's own function values are reached in about 160 (thread turns, callbac
 Names of the programs on each side: found-variants.tsv, found-count.tsv (column found/marks).
 To count after speed's window, a narrower FOUND anchor, D: the closure reaches the taking of the running root (Thread\item_to_ref_lmx\graph), R0's own
 taking left out as the start's.
+
+## D, the first door alone: the taking of the running root (Thread\item_to_ref_lmx\graph; R0's own left out)
+own 584 of 715; of the 468 alike 430; own but the hand cut differs 89 (D-own-differs.txt). Against my list: D never calls whole what it calls own;
+D calls own 78 that it calls whole (D-against-marks.tsv): door 40 (16 differ cut), from/toLmx 19 (4), translate 19 (2) — so other doors to the
+root exist (arena\root handed on by the start, among them): finder's census is next, then the count with all doors and the climb apart.

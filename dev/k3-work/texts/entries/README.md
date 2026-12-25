@@ -35,3 +35,5 @@ A method of the signature of `Calls\Host` writes a bare name `calls` of the grou
 - NOT run: the stop in a Thread made by `sys.thread`. By reading, the interpreter refuses earlier, for the copied method has no row.
 
 PROOF (RP22, macOS, 25 December, over 213, 6487dcdc4, by the short way): generations equal, C a50655924a84d987; 264 cases asked, 264 passed. The C of main differs from that by 213 in nothing but the field `address` of the rows (one line of the struct, one value a row: taken off, the two are equal); its text is the same. Again over b1a3a1c75 together with ../block-path (RP23): generations equal, 266 of 266.
+
+Again over 214 with the parts after it (RP26): generations equal, C db6d74ada03bc328, 289 of 289.

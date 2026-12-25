@@ -16,4 +16,4 @@
 
 Who read the value by `x[i]` of a Structure: the 26 rows of the table whose text has a place of TYPE lmx were run compiled: none but these two changes. By the interpreter those of them that gave the table's answer give it still.
 
-PROOF (RP26, over 214 with the four parts before it): waiting.
+PROOF (RP26, macOS, 25 December, over 214, 94b9d978d, by the short way; block-path, entries, own-name, entries-handed and cell-store together): generations equal, C db6d74ada03bc328; 289 cases asked, 289 passed. The text of main is the same; its C differs by the field `address` of the rows (../entries) and by the hidden inputs that ../own-name takes away.

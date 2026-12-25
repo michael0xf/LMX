@@ -16,4 +16,4 @@ Calls of one translation of 213's kernel (Mac): 2 459.3 M without it, 2 460.2 M 
 ## Checked before the proof
 By the tool that built itself: the three rows; the thirteen tests of the table that take such addresses, `running` among them.
 
-PROOF (RP24, over b1a3a1c75, with ../own-name, ../entries and ../block-path): running, not ended.
+PROOF (RP26, macOS, 25 December, over 214, 94b9d978d, by the short way; block-path, entries, own-name, entries-handed and cell-store together): generations equal, C db6d74ada03bc328; 289 cases asked, 289 passed. The text of main is the same; its C differs by the field `address` of the rows (../entries) and by the hidden inputs that ../own-name takes away.

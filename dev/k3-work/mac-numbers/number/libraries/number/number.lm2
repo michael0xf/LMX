@@ -1,0 +1,700 @@
+include: "<stddef.h>"
+
+# The numbers C does not have, one package `number`: `number.decimal` (IEEE decimal128 by decNumber), `number.bigint` (integers of any length by LibBF), `number.power` (`**`) and
+# `number.real` (binary128 by LibBF). Inside this file the members name one another by `\`, being in one Structure; a program that includes nothing writes the dot (LMX_grammar 6.1)
+number:
+    # The operations of the system TYPE `decimal` (opus, 23 December 2026; fable_pc, dev/k3-actors/fable/DECIMAL-IS-A-SYSTEM-TYPE-20261223.md):
+    # the cell is the kernel's, what is in it is decNumber's decQuad, 34 digits, rounding half even (the context of DEC_INIT_DECQUAD).
+    # A group for each signature, a method for each operation, so that a row of sys.operators can name the method:
+    # `number\decimal\left_right_to_decimal\add(a b)`. No trap is set: a division by zero and an overflow give the special values of
+    # decQuad, as a `double` does (asked of fable_pc).
+    decimal:
+        # written into a product only where a method here is reached (the module's own include:)
+        include: "<lmx_decquad.c>"
+        left_right_to_decimal:
+            left :decimal
+            right :decimal
+            return: decimal
+            add:
+                set :c.decContext sys.c\zero(c.decContext)
+                c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+                made :decimal
+                c.decQuadAdd((cast: (@c.decQuad) @made) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
+                return: made
+            subtract:
+                set :c.decContext sys.c\zero(c.decContext)
+                c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+                made :decimal
+                c.decQuadSubtract((cast: (@c.decQuad) @made) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
+                return: made
+            multiply:
+                set :c.decContext sys.c\zero(c.decContext)
+                c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+                made :decimal
+                c.decQuadMultiply((cast: (@c.decQuad) @made) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
+                return: made
+            divide:
+                set :c.decContext sys.c\zero(c.decContext)
+                c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+                made :decimal
+                c.decQuadDivide((cast: (@c.decQuad) @made) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
+                return: made
+        left_right_to_int:
+            left :decimal
+            right :decimal
+            return: int
+            # 1 where left is less than right; 0 where it is not, and where one of them is a NaN, as `<` of two `double`s answers
+            less:
+                set :c.decContext sys.c\zero(c.decContext)
+                c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+                order :decimal
+                c.decQuadCompare((cast: (@c.decQuad) @order) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
+                return: (cast: (int) (c.decQuadIsNegative((cast: (@c.decQuad) @order)) != 0 && c.decQuadIsNaN((cast: (@c.decQuad) @order)) = 0))
+            # 1 where left equals right; 0 where it does not, and where one of them is a NaN, as `==` of two `double`s answers
+            equal:
+                set :c.decContext sys.c\zero(c.decContext)
+                c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+                order :decimal
+                c.decQuadCompare((cast: (@c.decQuad) @order) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
+                return: (cast: (int) (c.decQuadIsNaN((cast: (@c.decQuad) @order)) = 0 && c.decQuadIsZero((cast: (@c.decQuad) @order)) != 0))
+            # 1 where left differs from right, and where one of them is a NaN, as `!=` of two `double`s answers
+            not_equal:
+                set :c.decContext sys.c\zero(c.decContext)
+                c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+                order :decimal
+                c.decQuadCompare((cast: (@c.decQuad) @order) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
+                return: (cast: (int) (c.decQuadIsNaN((cast: (@c.decQuad) @order)) != 0 || c.decQuadIsZero((cast: (@c.decQuad) @order)) = 0))
+            # 1 where left is less than right or equal to it; 0 where it is not, and where one of them is a NaN
+            less_or_equal:
+                set :c.decContext sys.c\zero(c.decContext)
+                c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+                order :decimal
+                c.decQuadCompare((cast: (@c.decQuad) @order) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
+                return: (cast: (int) (c.decQuadIsNaN((cast: (@c.decQuad) @order)) = 0 && (c.decQuadIsNegative((cast: (@c.decQuad) @order)) != 0 || c.decQuadIsZero((cast: (@c.decQuad) @order)) != 0)))
+            # 1 where left is greater than right; 0 where it is not, and where one of them is a NaN
+            greater:
+                set :c.decContext sys.c\zero(c.decContext)
+                c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+                order :decimal
+                c.decQuadCompare((cast: (@c.decQuad) @order) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
+                return: (cast: (int) (c.decQuadIsNaN((cast: (@c.decQuad) @order)) = 0 && c.decQuadIsNegative((cast: (@c.decQuad) @order)) = 0 && c.decQuadIsZero((cast: (@c.decQuad) @order)) = 0))
+            # 1 where left is greater than right or equal to it; 0 where it is not, and where one of them is a NaN
+            greater_or_equal:
+                set :c.decContext sys.c\zero(c.decContext)
+                c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+                order :decimal
+                c.decQuadCompare((cast: (@c.decQuad) @order) (cast: (@c.decQuad) @left) (cast: (@c.decQuad) @right) @set)
+                return: (cast: (int) (c.decQuadIsNaN((cast: (@c.decQuad) @order)) = 0 && (c.decQuadIsNegative((cast: (@c.decQuad) @order)) = 0 || c.decQuadIsZero((cast: (@c.decQuad) @order)) != 0)))
+        # the conversion of an int beside a decimal (the table of common TYPEs: decimal with int is decimal, exactly)
+        int_to_decimal:
+            value :int
+            return: decimal
+            from:
+                made :decimal
+                c.decQuadFromInt32((cast: (@c.decQuad) @made) value)
+                return: made
+        # `x op= y` of a decimal place: the walk writes the call with the place's address, so an index or a path is computed once; the answer is the new value
+        place_right_to_decimal:
+            value :@decimal
+            right :decimal
+            return: decimal
+            add:
+                set :c.decContext sys.c\zero(c.decContext)
+                c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+                c.decQuadAdd((cast: (@c.decQuad) value) (cast: (@c.decQuad) value) (cast: (@c.decQuad) @right) @set)
+                return: value@
+            subtract:
+                set :c.decContext sys.c\zero(c.decContext)
+                c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+                c.decQuadSubtract((cast: (@c.decQuad) value) (cast: (@c.decQuad) value) (cast: (@c.decQuad) @right) @set)
+                return: value@
+            multiply:
+                set :c.decContext sys.c\zero(c.decContext)
+                c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+                c.decQuadMultiply((cast: (@c.decQuad) value) (cast: (@c.decQuad) value) (cast: (@c.decQuad) @right) @set)
+                return: value@
+            divide:
+                set :c.decContext sys.c\zero(c.decContext)
+                c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+                c.decQuadDivide((cast: (@c.decQuad) value) (cast: (@c.decQuad) value) (cast: (@c.decQuad) @right) @set)
+                return: value@
+        # `++` and `--` of a decimal place: before the place the new value, after it the old one
+        place_to_decimal:
+            value :@decimal
+            return: decimal
+            increment:
+                set :c.decContext sys.c\zero(c.decContext)
+                c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+                one :decimal
+                c.decQuadFromInt32((cast: (@c.decQuad) @one) 1)
+                c.decQuadAdd((cast: (@c.decQuad) value) (cast: (@c.decQuad) value) (cast: (@c.decQuad) @one) @set)
+                return: value@
+            decrement:
+                set :c.decContext sys.c\zero(c.decContext)
+                c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+                one :decimal
+                c.decQuadFromInt32((cast: (@c.decQuad) @one) 1)
+                c.decQuadSubtract((cast: (@c.decQuad) value) (cast: (@c.decQuad) value) (cast: (@c.decQuad) @one) @set)
+                return: value@
+            take_increment:
+                set :c.decContext sys.c\zero(c.decContext)
+                c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+                old :decimal value@
+                one :decimal
+                c.decQuadFromInt32((cast: (@c.decQuad) @one) 1)
+                c.decQuadAdd((cast: (@c.decQuad) value) (cast: (@c.decQuad) value) (cast: (@c.decQuad) @one) @set)
+                return: old
+            take_decrement:
+                set :c.decContext sys.c\zero(c.decContext)
+                c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+                old :decimal value@
+                one :decimal
+                c.decQuadFromInt32((cast: (@c.decQuad) @one) 1)
+                c.decQuadSubtract((cast: (@c.decQuad) value) (cast: (@c.decQuad) value) (cast: (@c.decQuad) @one) @set)
+                return: old
+        # a written number at a decimal place is taken by its spelling, exactly: the translator admits 34 significant digits at most
+        text_to_decimal:
+            spelling :@char
+            return: decimal
+            from:
+                set :c.decContext sys.c\zero(c.decContext)
+                c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+                made :decimal
+                c.decQuadFromString((cast: (@c.decQuad) @made) spelling @set)
+                return: made
+        # a decimal's text, the other way from text_to_decimal: decQuadToString into `out`, which has at least 43 bytes (DECQUAD_String)
+        decimal_to_text:
+            value :decimal
+            out :@char
+            return: int
+            write:
+                c.decQuadToString((cast: (@c.decQuad) @value) out)
+                return: 0
+        value_to_decimal:
+            value :decimal
+            return: decimal
+            # one operation on one value: decQuadCopyNegate takes no context, so none is set up here, and no status is made
+            negate:
+                made :decimal
+                c.decQuadCopyNegate((cast: (@c.decQuad) @made) (cast: (@c.decQuad) @value))
+                return: made
+    # The operations of the system TYPE `bigint` (mac-numbers, 24 December; dev/k3-work/mac-numbers/bigint/PAGE.md): a value is the reference to an immutable Array of
+    # uint32_t, the sign (0 or 1) and then the magnitude, least significant first; zero is `[0]`. A method makes a new value and writes into none. The arithmetic is LibBF's
+    # (third_party, BF_PREC_INF: exact), through the few functions of lmx_bigint.c. A group for each signature, a method for each operation, as `number.decimal` has them.
+    bigint:
+        # written into a product only where a method here is reached
+        include: "<lmx_bigint.c>"
+        import: @layout
+        # the value of `count` words that lmx_bigint.c allocated: a new Array of the arena of this Thread; the block is freed
+        words_count_to_bigint:
+            words :@uint32_t
+            count :size_t
+            return: bigint
+            kept:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                array :@KernelLmx Arrays\arena_description_parent_count_source\create(arena roots\bigint_limbs 0 count words)
+                c.free(words)
+                if: array = 0
+                    c.abort()
+                made :bigint (cast: (bigint) array)
+                return: made
+        # a written number at a `bigint` place, by its spelling (decimal, 0x or octal): the kernel's own encoder makes the Array
+        text_to_bigint:
+            spelling :@char
+            return: bigint
+            from:
+                arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                record :@byte Numbers\arena_bigint_text_count_to_ref_byte\encoded(arena roots\bigint_type spelling Memory\text\measure(spelling) 0)
+                if: record = 0
+                    c.abort()
+                made :bigint (cast: (bigint) ((cast: (@@) record))@)
+                return: made
+        # a machine integer beside a bigint or at its place, exactly: a signed one comes as longlong, an unsigned one as ulonglong
+        longlong_to_bigint:
+            value :longlong
+            return: bigint
+            from:
+                magnitude :ulonglong (cast: (ulonglong) value)
+                if: value < 0LL
+                    magnitude := 0ULL - magnitude
+                words :@uint32_t 0
+                count :size_t c.lmx_bigint_from_magnitude((cast: (int) (value < 0LL)) magnitude @words)
+                return: number\bigint\words_count_to_bigint\kept(words count)
+        ulonglong_to_bigint:
+            value :ulonglong
+            return: bigint
+            from:
+                words :@uint32_t 0
+                count :size_t c.lmx_bigint_from_magnitude(0 value @words)
+                return: number\bigint\words_count_to_bigint\kept(words count)
+        # the Array of the words of a value. An element of an Array that was never given a value is a cell of zeros: no number is there, and the program ends by words
+        value_to_words:
+            value :bigint
+            return: @KernelLmx
+            held:
+                words :@KernelLmx (cast: (@KernelLmx) value)
+                if: words = 0
+                    c.lmx_bigint_stop("a bigint that was never given a value is read")
+                return: words
+        left_right_to_bigint:
+            left :bigint
+            right :bigint
+            return: bigint
+            add:
+                return: number\bigint\left_right_operation_to_bigint\applied(left right 0)
+            subtract:
+                return: number\bigint\left_right_operation_to_bigint\applied(left right 1)
+            multiply:
+                return: number\bigint\left_right_operation_to_bigint\applied(left right 2)
+            # toward zero, as C divides
+            divide:
+                return: number\bigint\left_right_operation_to_bigint\applied(left right 3)
+            remainder:
+                return: number\bigint\left_right_operation_to_bigint\applied(left right 4)
+        left_right_operation_to_bigint:
+            left :bigint
+            right :bigint
+            operation :int
+            return: bigint
+            applied:
+                first :@KernelLmx number\bigint\value_to_words\held(left)
+                second :@KernelLmx number\bigint\value_to_words\held(right)
+                words :@uint32_t 0
+                count :size_t c.lmx_bigint_apply(operation (cast: (@uint32_t) first\storage) length(first) (cast: (@uint32_t) second\storage) length(second) @words)
+                return: number\bigint\words_count_to_bigint\kept(words count)
+        left_int_to_bigint:
+            left :bigint
+            exponent :int
+            return: bigint
+            power:
+                first :@KernelLmx number\bigint\value_to_words\held(left)
+                words :@uint32_t 0
+                count :size_t c.lmx_bigint_power((cast: (@uint32_t) first\storage) length(first) exponent @words)
+                return: number\bigint\words_count_to_bigint\kept(words count)
+        left_right_to_int:
+            left :bigint
+            right :bigint
+            return: int
+            equal:
+                return: (cast: (int) (number\bigint\left_right_order_to_int\compared(left right) = 0))
+            not_equal:
+                return: (cast: (int) (number\bigint\left_right_order_to_int\compared(left right) != 0))
+            less:
+                return: (cast: (int) (number\bigint\left_right_order_to_int\compared(left right) < 0))
+            less_or_equal:
+                return: (cast: (int) (number\bigint\left_right_order_to_int\compared(left right) <= 0))
+            greater:
+                return: (cast: (int) (number\bigint\left_right_order_to_int\compared(left right) > 0))
+            greater_or_equal:
+                return: (cast: (int) (number\bigint\left_right_order_to_int\compared(left right) >= 0))
+        left_right_order_to_int:
+            left :bigint
+            right :bigint
+            return: int
+            # -1, 0 or 1
+            compared:
+                first :@KernelLmx number\bigint\value_to_words\held(left)
+                second :@KernelLmx number\bigint\value_to_words\held(right)
+                return: c.lmx_bigint_compare((cast: (@uint32_t) first\storage) length(first) (cast: (@uint32_t) second\storage) length(second))
+        value_to_bigint:
+            value :bigint
+            return: bigint
+            negate:
+                operand :@KernelLmx number\bigint\value_to_words\held(value)
+                words :@uint32_t 0
+                count :size_t c.lmx_bigint_negate((cast: (@uint32_t) operand\storage) length(operand) @words)
+                return: number\bigint\words_count_to_bigint\kept(words count)
+        # `x op= y`: the place takes a new value, the old one stays for whoever holds it
+        place_right_to_bigint:
+            value :@bigint
+            right :bigint
+            return: bigint
+            add:
+                value@ := number\bigint\left_right_to_bigint\add(value@ right)
+                return: value@
+            subtract:
+                value@ := number\bigint\left_right_to_bigint\subtract(value@ right)
+                return: value@
+            multiply:
+                value@ := number\bigint\left_right_to_bigint\multiply(value@ right)
+                return: value@
+            divide:
+                value@ := number\bigint\left_right_to_bigint\divide(value@ right)
+                return: value@
+            remainder:
+                value@ := number\bigint\left_right_to_bigint\remainder(value@ right)
+                return: value@
+        place_int_to_bigint:
+            value :@bigint
+            exponent :int
+            return: bigint
+            power:
+                value@ := number\bigint\left_int_to_bigint\power(value@ exponent)
+                return: value@
+        # `++` and `--`: before the place the new value, after it the old one
+        place_to_bigint:
+            value :@bigint
+            return: bigint
+            increment:
+                value@ := number\bigint\left_right_to_bigint\add(value@ number\bigint\longlong_to_bigint\from(1LL))
+                return: value@
+            decrement:
+                value@ := number\bigint\left_right_to_bigint\subtract(value@ number\bigint\longlong_to_bigint\from(1LL))
+                return: value@
+            take_increment:
+                old :bigint value@
+                value@ := number\bigint\left_right_to_bigint\add(value@ number\bigint\longlong_to_bigint\from(1LL))
+                return: old
+            take_decrement:
+                old :bigint value@
+                value@ := number\bigint\left_right_to_bigint\subtract(value@ number\bigint\longlong_to_bigint\from(1LL))
+                return: old
+    # `**` of a machine TYPE with an integer power (fable_pc's sheet, dev/k3-actors/fable/NUMBERS-LIBRARY-20261223.md, 4):
+    # the product of n factors, taken by squaring; `int` keeps the low bits, as `*` does (LMX_semantics :2317); a negative n
+    # is 1 divided by the power of -n with the TYPE's own `/`, so `2 ** -2` is 0 for `int`; `0 ** 0` is 1, no factors.
+    # The magnitude of n is held unsigned: the lowest `int` has one too. A branch of `case` for each TYPE.
+    power:
+        # written into a product only where a method here is reached
+        include: "<math.h>"
+        case:
+            int:
+                x :int
+                n :int
+                return: int
+                by:
+                    left :uint (cast: (uint) n)
+                    if: n < 0
+                        left := 0U - left
+                    factor :int x
+                    product :int 1
+                    while: left != 0U
+                        if: left % 2U = 1U
+                            product := product * factor
+                        factor := factor * factor
+                        left := left / 2U
+                    if: n < 0
+                        return: 1 / product
+                    return: product
+            ---
+            double:
+                x :double
+                n :int
+                return: double
+                by:
+                    left :uint (cast: (uint) n)
+                    if: n < 0
+                        left := 0U - left
+                    factor :double x
+                    product :double 1.0
+                    while: left != 0U
+                        if: left % 2U = 1U
+                            product := product * factor
+                        factor := factor * factor
+                        left := left / 2U
+                    if: n < 0
+                        return: 1.0 / product
+                    return: product
+            ---
+            ldouble:
+                x :ldouble
+                n :int
+                return: ldouble
+                by:
+                    left :uint (cast: (uint) n)
+                    if: n < 0
+                        left := 0U - left
+                    factor :ldouble x
+                    product :ldouble 1.0L
+                    while: left != 0U
+                        if: left % 2U = 1U
+                            product := product * factor
+                        factor := factor * factor
+                        left := left / 2U
+                    if: n < 0
+                        return: 1.0L / product
+                    return: product
+            ---
+            uint:
+                x :uint
+                n :int
+                return: uint
+                by:
+                    left :uint (cast: (uint) n)
+                    if: n < 0
+                        left := 0U - left
+                    factor :uint x
+                    product :uint 1U
+                    while: left != 0U
+                        if: left % 2U = 1U
+                            product := product * factor
+                        factor := factor * factor
+                        left := left / 2U
+                    if: n < 0
+                        return: 1U / product
+                    return: product
+            ---
+            long:
+                x :long
+                n :int
+                return: long
+                by:
+                    left :uint (cast: (uint) n)
+                    if: n < 0
+                        left := 0U - left
+                    factor :long x
+                    product :long 1L
+                    while: left != 0U
+                        if: left % 2U = 1U
+                            product := product * factor
+                        factor := factor * factor
+                        left := left / 2U
+                    if: n < 0
+                        return: 1L / product
+                    return: product
+            ---
+            ulong:
+                x :ulong
+                n :int
+                return: ulong
+                by:
+                    left :uint (cast: (uint) n)
+                    if: n < 0
+                        left := 0U - left
+                    factor :ulong x
+                    product :ulong 1UL
+                    while: left != 0U
+                        if: left % 2U = 1U
+                            product := product * factor
+                        factor := factor * factor
+                        left := left / 2U
+                    if: n < 0
+                        return: 1UL / product
+                    return: product
+            ---
+            longlong:
+                x :longlong
+                n :int
+                return: longlong
+                by:
+                    left :uint (cast: (uint) n)
+                    if: n < 0
+                        left := 0U - left
+                    factor :longlong x
+                    product :longlong 1LL
+                    while: left != 0U
+                        if: left % 2U = 1U
+                            product := product * factor
+                        factor := factor * factor
+                        left := left / 2U
+                    if: n < 0
+                        return: 1LL / product
+                    return: product
+            ---
+            ulonglong:
+                x :ulonglong
+                n :int
+                return: ulonglong
+                by:
+                    left :uint (cast: (uint) n)
+                    if: n < 0
+                        left := 0U - left
+                    factor :ulonglong x
+                    product :ulonglong 1ULL
+                    while: left != 0U
+                        if: left % 2U = 1U
+                            product := product * factor
+                        factor := factor * factor
+                        left := left / 2U
+                    if: n < 0
+                        return: 1ULL / product
+                    return: product
+            ---
+            float:
+                x :float
+                n :int
+                return: float
+                by:
+                    left :uint (cast: (uint) n)
+                    if: n < 0
+                        left := 0U - left
+                    factor :float x
+                    product :float 1.0F
+                    while: left != 0U
+                        if: left % 2U = 1U
+                            product := product * factor
+                        factor := factor * factor
+                        left := left / 2U
+                    if: n < 0
+                        return: 1.0F / product
+                    return: product
+            ---
+            decimal:
+                x :decimal
+                n :int
+                return: decimal
+                by:
+                    left :uint (cast: (uint) n)
+                    if: n < 0
+                        left := 0U - left
+                    factor :decimal x
+                    product :decimal 1
+                    while: left != 0U
+                        if: left % 2U = 1U
+                            product := product * factor
+                        factor := factor * factor
+                        left := left / 2U
+                    if: n < 0
+                        one :decimal 1
+                        return: one / product
+                    return: product
+            ---
+        ---
+        # `x **= n` of a place: its address, so an index or a path is computed once; the answer is the new value
+        int_into:
+            at :@int
+            n :int
+            return: int
+            run:
+                at@ := number\power\case\int\by(at@ n)
+                return: at@
+        uint_into:
+            at :@uint
+            n :int
+            return: uint
+            run:
+                at@ := number\power\case\uint\by(at@ n)
+                return: at@
+        long_into:
+            at :@long
+            n :int
+            return: long
+            run:
+                at@ := number\power\case\long\by(at@ n)
+                return: at@
+        ulong_into:
+            at :@ulong
+            n :int
+            return: ulong
+            run:
+                at@ := number\power\case\ulong\by(at@ n)
+                return: at@
+        longlong_into:
+            at :@longlong
+            n :int
+            return: longlong
+            run:
+                at@ := number\power\case\longlong\by(at@ n)
+                return: at@
+        ulonglong_into:
+            at :@ulonglong
+            n :int
+            return: ulonglong
+            run:
+                at@ := number\power\case\ulonglong\by(at@ n)
+                return: at@
+        float_into:
+            at :@float
+            n :int
+            return: float
+            run:
+                at@ := number\power\case\float\by(at@ n)
+                return: at@
+        double_into:
+            at :@double
+            n :int
+            return: double
+            run:
+                at@ := number\power\case\double\by(at@ n)
+                return: at@
+        ldouble_into:
+            at :@ldouble
+            n :int
+            return: ldouble
+            run:
+                at@ := number\power\case\ldouble\by(at@ n)
+                return: at@
+        decimal_into:
+            at :@decimal
+            n :int
+            return: decimal
+            run:
+                at@ := number\power\case\decimal\by(at@ n)
+                return: at@
+        # a floating exponent is C's pow, in the TYPE of the expression
+        float_real:
+            x :float
+            e :float
+            return: float
+            run:
+                return: c.powf(x e)
+        float_real_into:
+            at :@float
+            e :float
+            return: float
+            run:
+                at@ := c.powf(at@ e)
+                return: at@
+        double_real:
+            x :double
+            e :double
+            return: double
+            run:
+                return: c.pow(x e)
+        double_real_into:
+            at :@double
+            e :double
+            return: double
+            run:
+                at@ := c.pow(at@ e)
+                return: at@
+        ldouble_real:
+            x :ldouble
+            e :ldouble
+            return: ldouble
+            run:
+                return: number\power\ldouble_c\pow(x e)
+        ldouble_real_into:
+            at :@ldouble
+            e :ldouble
+            return: ldouble
+            run:
+                at@ := number\power\ldouble_c\pow(at@ e)
+                return: at@
+        # C's powl; TinyCC for win32 has none and its long double is a double, so pow is the same function there. One C text for every system: the branches of `os:`
+        os:
+            win:
+                ldouble_c:
+                    x :ldouble
+                    e :ldouble
+                    return: ldouble
+                    pow:
+                        return: (cast: (ldouble) c.pow((cast: (double) x) (cast: (double) e)))
+            default:
+                ldouble_c:
+                    x :ldouble
+                    e :ldouble
+                    return: ldouble
+                    pow:
+                        return: c.powl(x e)
+    # The values of the system TYPE `real` (opus and fable_pc, 24 December 2026): the cell is the kernel's, 16 bytes, what is in it is IEEE binary128 (113 bits, 15 bits of exponent), made and read
+    # by LibBF through the wrapper lmx_real.c; the kernel makes no byte of it. The signs, the conversions and `**` are the next slices.
+    real:
+        # written into a product only where a method here is reached (the module's own include:)
+        include: "<lmx_real.c>"
+        # a written number at a real place is taken by its spelling, the nearest of 113 bits, ties to even
+        text_to_real:
+            spelling :@char
+            return: real
+            from:
+                made :real
+                c.lmx_real_from_text((cast: (@) @made) spelling)
+                return: made
+        # the fewest digits that read back as the same value, into `out`, which has at least 64 bytes; the length written
+        real_to_text:
+            value :real
+            out :@char
+            return: int
+            write:
+                return: c.lmx_real_to_text((cast: (@) @value) out)

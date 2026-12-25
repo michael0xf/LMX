@@ -1,0 +1,52 @@
+decimal_sum	decimal_sum.lm2	NumbersDecimalSum\check\run	refused:11 the library of this method is not among the components of the build (packages: number) in NumbersDecimalSum\check\run	a + b on two decimals without the library in the recipe: refused by its true cause, the method and the way to name it
+decimal_signs	decimal_signs.lm2	DecimalSigns\run	0	packages: number; + - * / of two decimals by the library's methods; 1/3 is 34 threes
+decimal_ops	../../libraries/number/tests/decimal_ops.lm2	NumbersDecimalOps\run	0	packages: number; the library of decimal: every method, a value known beforehand
+decimal_values	../../libraries/number/tests/decimal_values.lm2	NumbersDecimalValues\run	0	packages: number; decNumber through the C door on values of TYPE decimal
+decimal_compare	../../libraries/number/tests/decimal_compare.lm2	NumbersDecimalCompare\run	0	packages: number; decQuad compare against double: 0.1 + 0.2 = 0.3 in decimal
+power_check	../../libraries/number/tests/power_check.lm2	NumbersPowerCheck\run	0	packages: number; ** of a machine TYPE with an integer power
+operator_branches	../../libraries/number/tests/operator_branches.lm2	NumbersOperatorBranches\run	0	packages: number; the case branches of + and < by the TYPE, chosen by choose
+decimal_compare_signs	decimal_compare_signs.lm2	DecimalCompareSigns\run	0	packages: number; comparisons of two decimals and the signs of one by the library
+decimal_beside_int	decimal_beside_int.lm2	DecimalBesideInt\run	0	packages: number; a decimal beside an int: the int to decimal by the library, then the sign
+decimal_places	decimal_places.lm2	DecimalPlaces\run	0	packages: number; op=, ++ and -- of a decimal place, the place computed once
+decimal_case_array	decimal_case_array.lm2	DecimalCaseArray\run	0	packages: number; decimal as a case: branch chosen by the TYPE and as the element of an Array: signs and comparisons of elements, a list, a loop, a []decimal input, a copy
+decimal_from_int	decimal_from_int.lm2	DecimalFromInt\run	0	packages: number; an int into a decimal place: initial value, assignment, actual, result, element
+decimal_int_sign	decimal_int_sign.lm2	DecimalIntSign\run	0	packages: number; a sign of an int and of a double stays C's where decimals are written, a decimal's is the library's
+power_signs	power_signs.lm2	PowerSigns\run	0	packages: number; ** with an int exponent of every machine number and of decimal
+power_fold	power_fold.lm2	PowerFold\run	0	packages: number; ** of written numbers folded, the fold and the run agree; **= of a place once
+power_real	power_real.lm2	PowerReal\run	0	packages: number; ** with a floating exponent: C pow, powf, powl
+double_pow	single/double_dpow_L.lm2	Cell\run	refused:11 the library of this method is not among the components of the build (packages: number) in Cell\calc	** of doubles in a program without packages: number: the library is asked for by name
+decimal_bare_operands	decimal_bare_operands.lm2	DecimalBareOperands\run	0	packages: number; a number as written beside a decimal is a decimal of its spelling, every sign, both sides
+power_exponent_refused	power_exponent_refused.lm2	PowerExponentRefused\run	refused:15 a power with an exponent that is no int in PowerExponentRefused\run	packages: number; ** with a decimal exponent is not written yet
+type_from_actual	type_from_actual.lm2	TypeFromActual\run	0	packages: number; T :lmx taken from the actual: 0.5 is decimal (:181), a Structure address, a field of DATA, an Array, a text; a method for each TYPE (:607)
+decimal_text	decimal_text.lm2	DecimalText\run	0	packages: number; a decimal to its text by the library
+decimal_field	decimal_field.lm2	DecimalField\run	0	packages: number; a written value of a decimal field is a record of the bytes decNumber makes, 60 spellings
+interpreter_decimal	../programs/interpreter_decimal.lm2	-	0	packages: number; decimal in the interpreter: locals, an input, a result, the signs, a made Thread
+interpreter_decimal_refused	../programs/interpreter_decimal_refused.lm2	-	0	packages: number; what a decimal does not take in the interpreter is refused in words
+decimal_fold_quantum	decimal_fold_quantum.lm2	FoldQuantum\run	0	packages: number; a folded subexpression of written numbers keeps the quantum decimal arithmetic gives; other TYPEs see no difference
+decimal_field_minus	decimal_field_minus.lm2	DecimalField\run	0	packages: number; negative numerals at decimal fields: the bytes decNumber makes of the spelling
+type_of_value	type_of_value.lm2	TypeOfValue\run	0	packages: number; T read in the body is an input the caller fills (:607): type(value) is what type(x) reads; `T := type(x)` at the call; T takes no position
+decimal_local	decimal_local.lm2	NumbersDecimalLocal\check\run	0	packages: number; a place of the system TYPE decimal: 16 bytes, by value as a local; a copy does not share
+decimal_input	decimal_input.lm2	NumbersDecimalInput\check\run	0	packages: number; a decimal as an input by value
+decimal_result	decimal_result.lm2	NumbersDecimalResult\check\run	0	packages: number; a decimal as a result, received by a declaration and by :=
+decimal_add	decimal_add.lm2	NumbersDecimalAdd\check\run	0	packages: number; two decimal inputs and a decimal result: 0.10 + 0.20 is 0.30 by the library
+decimal_type_array	decimal_type_array.lm2	DecimalTypeArray\run	0	packages: number; decimal values and decNumber called by the program, no method of the module reached, no include of C
+decimal_type_keep	decimal_type_keep.lm2	DecimalTypeKeep\run	0	packages: number; the same with a decimal returned through a sub-method
+bigint_method_local	bigint_method_local.lm2	BigintMethodLocal\run	0	packages: number sljit; a method declares x :bigint 5 (step 3)
+bigint_signs	bigint_signs.lm2	BigintSigns\run	0	packages: number; the signs of bigint, op=, ++ and --, **, numerals of any length, an int beside
+bigint_add_sub	bigint_add_sub.lm2	BigintAddSub\run	0	packages: number; the signs of bigint under + - and += -=, carries across the 32-bit limbs
+bigint_mul	bigint_mul.lm2	BigintMul\run	0	packages: number; the signs of bigint under *, zero is 0 and not -0, *=
+bigint_divide	bigint_divide.lm2	BigintDivide\run	0	packages: number; bigint / and % truncate toward zero as in C, the identity of division, /=
+bigint_compare	bigint_compare.lm2	BigintCompare\run	0	packages: number; the six comparisons of bigint over signs, lengths and equal values
+bigint_unary_place	bigint_unary_place.lm2	BigintUnaryPlace\run	0	packages: number; unary - and +, -0 is 0, ++ and -- of places, a copy is not changed, one 0x numeral
+bigint_int_beside	bigint_int_beside.lm2	BigintIntBeside\run	0	packages: number; a bigint beside an int (the int goes to bigint), op= with an int, one octal numeral
+bigint_methods	bigint_methods.lm2	BigintMethods\run	0	packages: number; bigint parameters and a bigint return, recursion 30 deep (30!)
+bigint_power	bigint_power.lm2	BigintPower\run	0	packages: number; ** with an int exponent, n = 0 gives 1, the grouping of the book
+interpreter_bigint	../programs/interpreter_bigint.lm2	-	0	packages: number; bigint in the interpreter: locals, an input, a result, the signs, a made Thread
+bigint_integers	bigint_integers.lm2	BigintIntegers\run	0	packages: number; a machine integer of any TYPE into bigint exactly, the edges of long long and unsigned long long
+real_suffix_refused	real_suffix_refused.lm2	RealSuffix\run	refused:11 a real takes a written number without a suffix 1.0f in RealSuffix\run	packages: number; a suffix at a real place
+real_no_package	real_places.lm2	RealPlaces\run	refused:11 the library of this method is not among the components of the build (packages: number): number.real 0.1 in RealPlaces\run	a real without its library
+decimal_point_numerals	decimal_point_numerals.lm2	DecimalPoint\run	0	packages: number; the same at decimal places
+real_places	real_places.lm2	RealPlaces\run	0	packages: number; the TYPE real: places, a copy, an assignment, an input, a result, elements of an Array, the text of a value
+interpreter_number_steps	../programs/interpreter_number_steps.lm2	-	0	packages: number; ++ and -- of a decimal and a bigint in the interpreter
+bigint_element_read	../programs/bigint_element_read.lm2	-	134	packages: number; a bigint of an Array never given a value is read: the program ends by words
+bigint_element_interpreted	../programs/bigint_element_interpreted.lm2	-	134	packages: number; the same in the interpreter

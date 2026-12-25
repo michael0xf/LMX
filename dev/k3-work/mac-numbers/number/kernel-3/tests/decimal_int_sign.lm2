@@ -1,0 +1,36 @@
+include: "<stddef.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+include: "<string.h>"
+
+# where decimals are written, a sign of an int or a double is C's, and a sign of a decimal the library's, beside one another (packages: number)
+DecimalIntSign:
+    is:
+        value :decimal
+        wanted :@char
+        return: int
+        run:
+            text :[64]char
+            c.decQuadToString((cast: (@c.decQuad) @value) @text[0])
+            return: (cast: (int) (c.strcmp(@text[0] wanted) = 0))
+    return: int
+    run:
+        n :int 7
+        x :double 1.5
+        a :decimal 2.5
+        mn :int -n
+        pn :int +n
+        if: mn != -7 || pn != 7 || -n != -7 || +n != 7 || -n + 1 != -6
+            return: 1
+        mx :double -x
+        px :double +x
+        if: mx != -1.5 || px != 1.5 || -x != -1.5
+            return: 2
+        ma :decimal -a
+        pa :decimal +a
+        if: !DecimalIntSign\is\run(ma "-2.5") || !DecimalIntSign\is\run(pa "2.5")
+            return: 3
+        sum :decimal ma + -n
+        if: !DecimalIntSign\is\run(sum "-9.5")
+            return: 4
+        return: 0

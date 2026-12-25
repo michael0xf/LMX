@@ -1,0 +1,50 @@
+include: "<stddef.h>"
+
+# the values of `**`, known beforehand: the book's grouping (LMX_semantics :547-552) written as calls, and fable_pc's
+# point 4. The exit is the number of the first check that does not hold, 0 where all hold.
+NumbersPowerCheck:
+    import: @layout
+    return: int
+    run:
+        # int: ten factors, none, none of zero
+        if: number.power\case\int\by(2 10) != 1024
+            return: 1
+        if: number.power\case\int\by(2 0) != 1 || number.power\case\int\by(0 0) != 1
+            return: 2
+        # a negative power of an int is 1 / the power
+        if: number.power\case\int\by(2 -2) != 0
+            return: 3
+        if: number.power\case\int\by(1 -5) != 1 || number.power\case\int\by(-1 -1) != -1
+            return: 4
+        # `(-2) ** 2` is 4, `-2 ** 2` is -(2 ** 2), `2 ** 3 ** 2` is 512, `2 * 3 ** 2` is 18, `2 ** 3 * 4` is 32
+        if: number.power\case\int\by(-2 2) != 4 || number.power\case\int\by(-2 3) != -8
+            return: 5
+        if: 0 - number.power\case\int\by(2 2) != -4
+            return: 6
+        if: number.power\case\int\by(2 number.power\case\int\by(3 2)) != 512
+            return: 7
+        if: 2 * number.power\case\int\by(3 2) != 18 || number.power\case\int\by(2 3) * 4 != 32
+            return: 8
+        # the low bits are kept, as `*` keeps them
+        if: number.power\case\int\by(2 31) != -2147483647 - 1 || number.power\case\int\by(2 32) != 0
+            return: 9
+        if: number.power\case\int\by(3 21) != 1870418611
+            return: 10
+        # double
+        if: number.power\case\double\by(2.0 -2) != 0.25 || number.power\case\double\by(2.0 10) != 1024.0
+            return: 11
+        if: number.power\case\double\by(0.0 0) != 1.0 || number.power\case\double\by(1.5 2) != 2.25
+            return: 12
+        if: number.power\case\double\by(-2.0 3) != -8.0 || number.power\case\double\by(0.5 -1) != 2.0
+            return: 13
+        # ldouble
+        if: number.power\case\ldouble\by(2.0L -2) != 0.25L || number.power\case\ldouble\by(3.0L 3) != 27.0L
+            return: 14
+        # the branch of the TYPE of the operand is chosen
+        k :int 3
+        if: number.power\(choose(type(k)))\by(k 4) != 81
+            return: 15
+        f :double 3.0
+        if: number.power\(choose(type(f)))\by(f 2) != 9.0
+            return: 16
+        return: 0

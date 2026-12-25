@@ -1,0 +1,36 @@
+include: "<stddef.h>"
+include: "<string.h>"
+include: "<decContext.h>"
+include: "<decQuad.h>"
+
+# THE TYPE ALONE (opus, 24 December; haiku's tc_09): a decimal input returned through a sub-method that reads it lexically; the program names the package (packages: number) and nothing of its C
+
+DecimalTypeKeep:
+    return: int
+    twin:
+        x :decimal
+        return: decimal
+        keep:
+            return: x
+    is:
+        value :decimal
+        wanted :@char
+        return: int
+        run:
+            text :[64]char
+            c.decQuadToString((cast: (@c.decQuad) @value) @text[0])
+            return: (cast: (int) (c.strcmp(@text[0] wanted) = 0))
+    run:
+        set :c.decContext sys.c\zero(c.decContext)
+        c.decContextDefault(@set c.DEC_INIT_DECQUAD)
+        a :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @a) "0.10" @set)
+        b :decimal DecimalTypeKeep\twin\keep(a)
+        if: !DecimalTypeKeep\is\run(b "0.10")
+            return: 1
+        e :decimal
+        c.decQuadFromString((cast: (@c.decQuad) @e) "12.5" @set)
+        f :decimal DecimalTypeKeep\twin\keep(e)
+        if: !DecimalTypeKeep\is\run(f "12.5")
+            return: 2
+        return: 0

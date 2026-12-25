@@ -1,0 +1,353 @@
+# NOT WRITTEN YET at kernel 213 (6487dcdc4, main). Refusal sentences of the kernel: form notes (state_form_to_int\note) and string literals with «not written yet» / «not interpreted yet», code only (comments excluded).
+# COUNTS: 345 distinct sentences; status: {'still: same sentence': 337, 'new in 213': 8} (kernel 208 = 3b2fe9b34 had 337; none gone; "narrower" not decided, only same text and site count).
+# ORDER: group 1 = stops a program of the books (12); group 2 = a book promises it by keyword (114); group 3 = rest (219).
+# PROGRAMS: dev/k3-work/examples/PROGRAMS-BY-KERNEL.md, column of 5fed73496 (the last kernel column of that table; the table is NOT at 213).
+# PROMISE: keyword match of the sentence against html/LMX_semantics.en.md and html/LMX_grammar.en.md (at 213); "keyword match, check" = not verified by reading; anchor = nearest <a id> above.
+# ACCEPTANCE: rows that contain the sentence in lmx-dev/kernel-3/tests/refused_rows_a..g.lm2 (the words of the table rows).
+# OWNER: first file in dev/k3-work, dev/k3-actors, work_plan.md or docs/spec that holds the first 40 chars of the sentence; NOT checked by reading; "nobody" = not found by text.
+# group	status	kind	sentence	kernel sites (213)	first site	sites in 208	stops programs	book promise	book anchor	acceptance rows (refused_rows)	owner (by text)	owner last share on main
+1	still: same sentence	literal	a form is not written yet: 	1	unit.lm2:1713	1	e074,e077,e078,e079,e080,e086,e093,e099,e101,e102,e112,e113,e114,e115,e116,e120,e121,g001,g043,g047,p_e099_nothrows,r075_use,r079_body	no promise found (too short to search)		a,b,c,d,e,f	coder	084a5b685 2026-12-20 coder
+1	still: same sentence	form	a pointer place takes a target of its Model's own layout: this one is not told to be one	6	walk.lm2:1434	6	e093	keyword match (4/7 words), check	html/LMX_semantics.en.md:1965 #pointer-assignment	a,b	coder	451ea9ced 2026-12-25 coder
+1	still: same sentence	form	call_method	1	walk.lm2:17286	1	e113	no promise found (too short to search)		c,d	not searched: short text	
+1	still: same sentence	form	context_chain	1	walk.lm2:9148	1	e120,e121	no promise found (too short to search)			not searched: short text	
+1	still: same sentence	form	frame_nogroup	1	walk.lm2:11994	1	e080	no promise found (too short to search)			not searched: short text	
+1	still: same sentence	form	group_of_many	2	walk.lm2:11924	2	e077,e078,p_e099_nothrows	no promise found (too short to search)			not searched: short text	
+1	still: same sentence	form	name	5	walk.lm2:11775	5	e074,e079_path,e086,e104,e115,e116,g043,p_e079_position,r075_use,r079_body,r106_short	no promise found (too short to search)		a,b,c,d,e,f,g	not searched: short text	
+1	still: same sentence	form	operand_field	1	walk.lm2:11657	1	e079	no promise found (too short to search)		d	not searched: short text	
+1	still: same sentence	form	path_level	5	walk.lm2:12462	5	e112,e114,g001	no promise found (too short to search)		a	not searched: short text	
+1	still: same sentence	form	required	1	walk.lm2:7611	1	r124_again,r124_f,r124_g	no promise found (too short to search)		e	not searched: short text	
+1	still: same sentence	form	sign	4	walk.lm2:12563	4	e099	no promise found (too short to search)		a,b,c,d,e,f	not searched: short text	
+1	still: same sentence	form	square	19	walk.lm2:7260	19	e101,e102,g047	no promise found (too short to search)		b,c	not searched: short text	
+2	still: same sentence	form	`each` over an Array of Structures held by value	1	walk.lm2:13215	1		keyword match (3/5 words), check	html/LMX_semantics.en.md:101 #values		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	`each` over an Array of more than one level	1	walk.lm2:13213	1		keyword match (3/5 words), check	html/LMX_semantics.en.md:1527 #automatic-check-limit		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	a Structure assigned whole by a path	1	walk.lm2:1689	1		keyword match (3/4 words), check	html/LMX_semantics.en.md:2234 #references		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	a Structure written as an element of a TYPE that is no link	1	walk.lm2:7227	1		keyword match (4/4 words), check	html/LMX_semantics.en.md:1943 #lmx-link		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	a TYPE as a value without the Thread library	1	walk.lm2:15000	1		keyword match (3/5 words), check	html/LMX_semantics.en.md:130 #values		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	a block of a TYPE as a value	1	walk.lm2:18861	1		keyword match (3/3 words), check	html/LMX_grammar.en.md:848 #paths		fable	3036741d4 2026-12-25 opus
+2	still: same sentence	form	a body that leaves, handed to a call in the condition of until:	1	walk.lm2:13605	1		keyword match (3/6 words), check	html/LMX_semantics.en.md:1351 #return-in-data		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	literal	a call of what is not one method of the program is not interpreted yet	4	interpreter.lm2:1118	4		keyword match (3/4 words), check	html/LMX_semantics.en.md:33 #scope		fable	3036741d4 2026-12-25 opus
+2	still: same sentence	form	a call that is handed a body and gives no value, inside a statement	1	walk.lm2:13540	1		keyword match (4/7 words), check	html/LMX_semantics.en.md:1353 #return-in-data		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	a call through a variable of the root	1	walk.lm2:17282	1		keyword match (3/4 words), check	html/LMX_semantics.en.md:917 #method-parts		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	literal	a change of the parent of what is no pointer to a Structure is not interpreted yet	2	interpreter.lm2:3859	2		keyword match (3/5 words), check	html/LMX_semantics.en.md:892 #execution		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	form	a computed declared value of an input past the sixty-fourth	2	walk.lm2:3736	2		keyword match (3/7 words), check	html/LMX_semantics.en.md:519 #ordinary-var		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	a computed step after a step that runs	2	walk.lm2:12379	2		keyword match (3/4 words), check	html/LMX_semantics.en.md:679 #expression-structural-grouping		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	literal	a computed step after a step that runs is not interpreted yet	1	interpreter.lm2:1323	1		keyword match (3/4 words), check	html/LMX_semantics.en.md:679 #expression-structural-grouping		mac-numbers	08f4c87b2 2026-12-25 mac-numbers
+2	still: same sentence	form	a context place of a generic TYPE is not handed on through a method that does not see the TYPE	2	walk.lm2:9901	2		keyword match (3/7 words), check	html/LMX_semantics.en.md:103 #values		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	a copy into an element of an Array of Structures held by value from another Model	1	walk.lm2:1402	1		keyword match (4/8 words), check	html/LMX_semantics.en.md:101 #values	c	coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	a copy into an element of an Array of Structures held by value takes a declared Structure or another element	1	walk.lm2:1399	1		keyword match (5/10 words), check	html/LMX_semantics.en.md:101 #values	c	coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	a declaration handed to a call with no plain TYPE and one initializer (slice 1)	1	walk.lm2:13915	1		keyword match (3/7 words), check	html/LMX_semantics.en.md:407 #receiver-args-only		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	a declared value that names another input, to be computed in the method's frame	2	walk.lm2:19733	2		keyword match (4/8 words), check	html/LMX_semantics.en.md:356 #data-code-roles		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	a field behind a returned pointer	1	walk.lm2:19312	1		keyword match (3/4 words), check	html/LMX_semantics.en.md:2346 #get-descriptor	a	coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	a field of a Structure of the graph that no Model names	2	walk.lm2:3060	2		keyword match (4/5 words), check	html/LMX_semantics.en.md:2234 #references		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	literal	a field of a record whose layout is not known is not interpreted yet	1	interpreter.lm2:886	1		keyword match (3/5 words), check	html/LMX_grammar.en.md:1185 #graph-records-and-execution		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	form	a field with no value behind a pointer	2	walk.lm2:3156	2		keyword match (3/4 words), check	html/LMX_semantics.en.md:298 #primitive-declaration-is-the-element		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	literal	a floating value into a place of an integer TYPE is not interpreted yet	1	interpreter.lm2:2731	1		keyword match (3/5 words), check	html/LMX_semantics.en.md:101 #values		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	literal	a floating value returned where an integer is due is not interpreted yet	1	interpreter.lm2:5994	1		keyword match (3/5 words), check	html/LMX_semantics.en.md:101 #values		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	form	a header whose name is not the name of its place	1	walk.lm2:8736	1		keyword match (3/4 words), check	html/LMX_semantics.en.md:2313 #node-context		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	literal	a length of what is no Array and no pointer to a Structure is not interpreted yet	1	interpreter.lm2:4579	1		keyword match (3/5 words), check	html/LMX_semantics.en.md:1959 #pointer-assignment		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	literal	a list of lists as the value of an Array is not interpreted yet	1	interpreter.lm2:3083	1		keyword match (3/4 words), check	html/LMX_grammar.en.md:937 #dynamic-type-postfix		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	form	a local that points to a Structure of the source	1	walk.lm2:8206	1		keyword match (3/4 words), check	html/LMX_semantics.en.md:96 #language-levels		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	literal	a method of os: whose branches declare different signatures is not written yet	1	l1_emit_fn.lm2:53	1		keyword match (3/6 words), check	html/LMX_semantics.en.md:2370 #system-change-parent		finder	ccd17f4cb 2026-12-25 finder
+2	still: same sentence	literal	a method under a named branch of os: that has no method of its path under default: is not written yet	1	unit.lm2:807	1		keyword match (3/6 words), check	html/LMX_semantics.en.md:298 #primitive-declaration-is-the-element		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	a method whose body is a loop and declares a place of its own	1	walk.lm2:7839	1		keyword match (3/6 words), check	html/LMX_semantics.en.md:247 #process-type-context		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	literal	a method whose group describes no integer result is not interpreted yet	1	interpreter.lm2:6534	1		keyword match (3/6 words), check	html/LMX_semantics.en.md:45 #scope		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	literal	a name of a block under context: that no caller has is not interpreted yet	1	interpreter.lm2:311	1		keyword match (4/5 words), check	html/LMX_semantics.en.md:1598 #admission-case-7		mac-numbers	08f4c87b2 2026-12-25 mac-numbers
+2	still: same sentence	literal	a name that a copy or merge gives otherwise than as one value is not interpreted yet	1	interpreter.lm2:7390	1		keyword match (4/7 words), check	html/LMX_semantics.en.md:2994 #source-codec		examples	ae53cb6b1 2026-12-25 examples
+2	still: same sentence	literal	a name that no place of the method has is not interpreted yet	2	interpreter.lm2:4009	2		keyword match (3/3 words), check	html/LMX_semantics.en.md:105 #values		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	a named actual through a reference with no signature	1	walk.lm2:19144	1		keyword match (5/5 words), check	html/LMX_semantics.en.md:2582 #factory-reference-result		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	a numbered field inside a block of the Structure	1	walk.lm2:3150	1		keyword match (3/5 words), check	html/LMX_semantics.en.md:1353 #return-in-data		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	literal	a parent of what is no pointer to a Structure is not interpreted yet	1	interpreter.lm2:3901	1		keyword match (3/4 words), check	html/LMX_semantics.en.md:892 #execution		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	literal	a path from an expression that is no pointer to a record of C is not interpreted yet	1	interpreter.lm2:1408	1		keyword match (3/4 words), check	html/LMX_semantics.en.md:298 #primitive-declaration-is-the-element		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	literal	a path of one step to what the graph does not declare is not interpreted yet	2	interpreter.lm2:4612	2		keyword match (4/5 words), check	html/LMX_grammar.en.md:146 #identifiers		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	literal	a path that names no one value is not interpreted yet	2	interpreter.lm2:1664	2		keyword match (3/3 words), check	html/LMX_semantics.en.md:2282 #choose-type-branch		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	literal	a path through a call that gives no pointer to a record of C is not interpreted yet	1	interpreter.lm2:1357	1		keyword match (4/6 words), check	html/LMX_semantics.en.md:302 #primitive-declaration-is-the-element		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	literal	a path through a place that holds no pointer is not interpreted yet	1	interpreter.lm2:1513	1		keyword match (3/5 words), check	html/LMX_semantics.en.md:298 #primitive-declaration-is-the-element		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	form	a path through a pointer field of the graph	1	walk.lm2:20147	1		keyword match (4/5 words), check	html/LMX_semantics.en.md:2234 #references		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	literal	a path through a pointer to no Structure is not interpreted yet	5	interpreter.lm2:874	5		keyword match (3/4 words), check	html/LMX_semantics.en.md:892 #execution		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	form	a pointer to a Structure of the source in a header	1	walk.lm2:8684	1		keyword match (3/4 words), check	html/LMX_semantics.en.md:1967 #pointer-assignment		fable	3036741d4 2026-12-25 opus
+2	still: same sentence	form	a record whose text does not begin with its name	1	walk.lm2:7554	1		keyword match (3/5 words), check	html/LMX_semantics.en.md:213 #primitive-graph-values		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	a reference to a method of another module as the value of a declaration	1	walk.lm2:19946	1		keyword match (4/6 words), check	html/LMX_semantics.en.md:2582 #factory-reference-result		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	a return: in a body inside a body whose outer call hands no place for it	1	walk.lm2:14107	1		keyword match (4/8 words), check	html/LMX_semantics.en.md:1353 #return-in-data		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	literal	a return: with a value where the group describes no result is not interpreted yet	1	interpreter.lm2:5952	1		keyword match (5/6 words), check	html/LMX_semantics.en.md:903 #declaration-visibility		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	form	a returned group into a place of another TYPE	1	walk.lm2:2543	1		keyword match (3/5 words), check	html/LMX_semantics.en.md:434 #receiver-args-only		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	a returned group with a value of this TYPE	1	walk.lm2:2475	1		keyword match (3/4 words), check	html/LMX_semantics.en.md:1025 #fn-signature		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	literal	a returned group with a value of this TYPE is not interpreted yet	1	interpreter.lm2:3642	1		keyword match (3/4 words), check	html/LMX_semantics.en.md:1025 #fn-signature		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	literal	a sizeof of a value whose TYPE is not told is not interpreted yet	1	interpreter.lm2:4922	1		keyword match (3/5 words), check	html/LMX_semantics.en.md:213 #primitive-graph-values		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	literal	a sizeof of an expression with a call or a path is not interpreted yet	1	interpreter.lm2:4909	1		keyword match (3/4 words), check	html/LMX_semantics.en.md:318 #complete-source-graph		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	literal	a sizeof of what is no system TYPE and no pointer is not interpreted yet	2	interpreter.lm2:4821	2		keyword match (3/5 words), check	html/LMX_semantics.en.md:1943 #lmx-link		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	form	a value at the right of an Array fills it	2	walk.lm2:1852	2		keyword match (3/4 words), check	html/LMX_semantics.en.md:186 #double-type		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	literal	a value of another TYPE than the call states for it is not interpreted yet	1	interpreter.lm2:1074	1		keyword match (4/6 words), check	html/LMX_semantics.en.md:1142 #fn-forms-equivalent		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	literal	a value of this TYPE from a call of C is not interpreted yet	1	native_rows.lm2:517	1		keyword match (3/3 words), check	html/LMX_semantics.en.md:245 #process-type-context		texts	af47d580b 2026-12-25 texts
+2	still: same sentence	literal	a value of this TYPE into a floating place is not interpreted yet	2	interpreter.lm2:2718	2		keyword match (3/4 words), check	html/LMX_semantics.en.md:103 #values		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	literal	a value that is no Array where an Array is wanted is not interpreted yet	1	interpreter.lm2:2832	1		keyword match (3/4 words), check	html/LMX_semantics.en.md:2070 #sized-array-requirements		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	form	a view without the Structure or Array it is of	1	walk.lm2:8132	1		keyword match (3/4 words), check	html/LMX_semantics.en.md:256 #identity		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	a whole element of an Array of Structures held by value	1	walk.lm2:18632	1		keyword match (4/6 words), check	html/LMX_semantics.en.md:101 #values		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	literal	a write into a place of this TYPE is not interpreted yet	3	interpreter.lm2:2709	3		keyword match (3/3 words), check	html/LMX_semantics.en.md:1363 #callable-observations		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	form	a write through a chain to a place declared without context:	1	walk.lm2:19876	1		keyword match (4/7 words), check	html/LMX_semantics.en.md:3938 #binding-executors		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	literal	a write to what is no place of an activation is not interpreted yet	1	interpreter.lm2:5249	1		keyword match (3/4 words), check	html/LMX_semantics.en.md:3339 #edit-api-placement		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	form	an Array declared from a value that is no written list and no Array name	1	walk.lm2:6915	1		keyword match (4/5 words), check	html/LMX_semantics.en.md:1153 #signature-arrow		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	an Array field takes an Array of its own TYPE only	1	walk.lm2:1979	1		keyword match (3/4 words), check	html/LMX_semantics.en.md:151 #type-reference-layout		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	an Array field with a written value in a Structure held by value is not filled yet	1	walk.lm2:6955	1		keyword match (4/6 words), check	html/LMX_semantics.en.md:1153 #signature-arrow	d	coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	literal	an Array filled from the place of the caller is not interpreted yet	1	interpreter.lm2:239	1		keyword match (3/4 words), check	html/LMX_semantics.en.md:1588 #admission-case-5		mac-numbers	08f4c87b2 2026-12-25 mac-numbers
+2	still: same sentence	literal	an Array of other elements is not interpreted yet	1	interpreter.lm2:2834	1		keyword match (3/3 words), check	html/LMX_semantics.en.md:101 #values		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	literal	an Array of the caller declared without context: is not interpreted yet	1	interpreter.lm2:301	1		keyword match (4/5 words), check	html/LMX_semantics.en.md:519 #ordinary-var		mac-numbers	08f4c87b2 2026-12-25 mac-numbers
+2	still: same sentence	form	an Array result from a value that is no Array	1	walk.lm2:7696	1		keyword match (3/3 words), check	html/LMX_semantics.en.md:103 #values		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	an Array source of other written axes or of another element TYPE	2	walk.lm2:6911	2		keyword match (4/7 words), check	html/LMX_semantics.en.md:126 #values		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	literal	an Array that a copy or merge gives is not interpreted yet	1	interpreter.lm2:7399	1		keyword match (3/4 words), check	html/LMX_semantics.en.md:1593 #admission-case-6		examples	ae53cb6b1 2026-12-25 examples
+2	still: same sentence	literal	an argument of a call of C of this TYPE is not interpreted yet	1	native_rows.lm2:427	1		keyword match (3/3 words), check	html/LMX_semantics.en.md:641 #operand-receiver		nobody	
+2	still: same sentence	literal	an each: over what is no Array of a system TYPE or of pointers is not interpreted yet	1	interpreter.lm2:5837	1		keyword match (3/6 words), check	html/LMX_semantics.en.md:1945 #lmx-link		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	literal	an index of an expression that gives no pointer is not interpreted yet	1	interpreter.lm2:3938	1		keyword match (3/4 words), check	html/LMX_grammar.en.md:946 #dynamic-type-postfix		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	form	an index of another primitive TYPE, received through a conversion	1	walk.lm2:17550	1		keyword match (3/7 words), check	html/LMX_semantics.en.md:103 #values		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	literal	an index of what is no Array of a system TYPE or of pointers is not interpreted yet	2	interpreter.lm2:4040	1		keyword match (3/6 words), check	html/LMX_semantics.en.md:1529 #automatic-check-limit		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	literal	an index of what is no pointer in a path is not interpreted yet	1	interpreter.lm2:894	1		keyword match (3/4 words), check	html/LMX_semantics.en.md:2288 #choose-type-branch		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	literal	an index other than 0 of a pointer to a Structure is not interpreted yet	1	interpreter.lm2:1466	1		keyword match (4/5 words), check	html/LMX_semantics.en.md:2248 #references		mac-numbers	08f4c87b2 2026-12-25 mac-numbers
+2	still: same sentence	form	an input left out of a call through a reference	1	walk.lm2:19212	1		keyword match (4/5 words), check	html/LMX_semantics.en.md:1237 #selection-examples		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	call_result: the automatic TYPE read as a value	1	walk.lm2:11779	1		keyword match (3/5 words), check	html/LMX_semantics.en.md:664 #expression-structural-grouping		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	no row of the conversion table for these TYPEs: decimal	1	walk.lm2:12305	1		keyword match (4/4 words), check	html/LMX_semantics.en.md:195 #primitive-graph-values		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	post (a method that stands in no group of the Thread's graph)	1	walk.lm2:23489	1		keyword match (3/6 words), check	html/LMX_semantics.en.md:94 #language-levels		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	post (a step of the path that is no name)	1	walk.lm2:23498	1		keyword match (3/4 words), check	html/LMX_semantics.en.md:901 #declaration-visibility		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	sizeof of an Array: its element TYPE has no spelling	1	walk.lm2:19435	1		keyword match (4/5 words), check	html/LMX_semantics.en.md:113 #values		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	test (a check that the build-test phase would execute)	3	walk.lm2:7383	3		keyword match (4/6 words), check	html/LMX_semantics.en.md:1520 #argument-compatibility-stage		fable	3036741d4 2026-12-25 opus
+2	still: same sentence	form	test of a requirement (a check that the build-test phase would execute)	1	walk.lm2:4949	1		keyword match (4/7 words), check	html/LMX_semantics.en.md:1520 #argument-compatibility-stage		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	the TYPE of a value that is no Array, as a value	1	walk.lm2:12202	1		keyword match (3/3 words), check	html/LMX_semantics.en.md:103 #values		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	the TYPE of this actual as a value	1	walk.lm2:20968	1		keyword match (3/3 words), check	html/LMX_semantics.en.md:215 #primitive-graph-values		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	literal	the address of what a path does not reach is not interpreted yet	2	interpreter.lm2:5420	2		keyword match (3/4 words), check	html/LMX_semantics.en.md:919 #method-parts		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	literal	the address of what is no place of an activation is not interpreted yet	1	interpreter.lm2:5345	1		keyword match (3/4 words), check	html/LMX_semantics.en.md:3758 #binding-chain		fifth	ec84030aa 2026-12-25 fifth
+2	still: same sentence	form	the check of running: the tree has no Thread\\work_to_int\\again	1	walk.lm2:7316	1		keyword match (3/6 words), check	html/LMX_semantics.en.md:1527 #automatic-check-limit		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	the field is a declaration that is not one record	2	walk.lm2:21302	2		keyword match (3/3 words), check	html/LMX_semantics.en.md:304 #primitive-declaration-is-the-element	a	coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	literal	the place of a caller beyond the machine code that began this run is not interpreted yet	3	interpreter.lm2:236	3		keyword match (3/6 words), check	html/LMX_semantics.en.md:2004 #method-reference-assignment		mac-numbers	08f4c87b2 2026-12-25 mac-numbers
+2	still: same sentence	form	the written value of a char Array is not read	1	walk.lm2:6922	1		keyword match (3/4 words), check	html/LMX_semantics.en.md:1200 #whole-arguments		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	throws entry (a call that can fail in the code of the root)	1	walk.lm2:23008	1		keyword match (4/6 words), check	html/LMX_semantics.en.md:2337 #parent-receiver		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	throws entry (catch in the code of the root)	1	walk.lm2:23174	1		keyword match (3/5 words), check	html/LMX_semantics.en.md:2337 #parent-receiver		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	throws entry (throw in the code of the root)	1	walk.lm2:23120	1		keyword match (3/5 words), check	html/LMX_semantics.en.md:2337 #parent-receiver		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	throws expression (a call that can fail in the condition of a loop)	1	walk.lm2:22526	1		keyword match (3/6 words), check	html/LMX_semantics.en.md:1381 #early-return-example	f	coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	throws expression (a call that can fail inside a larger expression)	1	walk.lm2:22960	1		keyword match (4/6 words), check	html/LMX_semantics.en.md:601 #power-priority	f	coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	throws expression (a call that can fail where the expression may leave it uncomputed)	1	walk.lm2:22478	1		keyword match (3/7 words), check	html/LMX_semantics.en.md:345 #receiver-context-invariance	f	coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	throws expression (a value whose TYPE is not told)	1	walk.lm2:23036	1		keyword match (4/6 words), check	html/LMX_semantics.en.md:213 #primitive-graph-values		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	throws expression (two calls that can fail in one value)	1	walk.lm2:22962	1		keyword match (3/5 words), check	html/LMX_semantics.en.md:105 #values		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	throws list (what is copied is no list and no method of the program)	1	walk.lm2:21777	1		keyword match (3/6 words), check	html/LMX_semantics.en.md:33 #scope		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	throws payload (a place of a catch for the values of a failure)	1	walk.lm2:23189	1		keyword match (4/6 words), check	html/LMX_semantics.en.md:3206 #thread-message-observations		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	throws payload (a place of a catch whose TYPE is not told)	1	walk.lm2:22339	1		keyword match (3/7 words), check	html/LMX_semantics.en.md:151 #type-reference-layout		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	throws payload (a value given by name, or one whose TYPE is not told)	1	walk.lm2:22371	1		keyword match (4/8 words), check	html/LMX_semantics.en.md:2370 #system-change-parent		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	throws payload (a value of another TYPE than its place)	1	walk.lm2:22291	1		keyword match (4/7 words), check	html/LMX_semantics.en.md:151 #type-reference-layout		coder	451ea9ced 2026-12-25 coder
+2	still: same sentence	form	throws payload (one failure with values of different TYPEs in one group)	2	walk.lm2:22089	2		keyword match (3/7 words), check	html/LMX_semantics.en.md:426 #receiver-args-only		coder	451ea9ced 2026-12-25 coder
+2	new in 213	form	a named block with a name that is seen otherwise from the method	1	walk.lm2:15471	0		keyword match (3/6 words), check	html/LMX_semantics.en.md:899 #declaration-visibility		texts	af47d580b 2026-12-25 texts
+3	still: same sentence	form	`each` over what is no Array	1	walk.lm2:13208	1		no promise found by keyword	best 2/3		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	a body that leaves, handed to a call under choose: write the call as a statement of its own	1	walk.lm2:13537	1		no promise found by keyword	best 3/8		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	a call of a piece where no catch takes a failure that the method catches elsewhere (slice 1)	1	walk.lm2:13725	1		no promise found by keyword	best 3/10		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	literal	a cast of this form is not interpreted yet	1	interpreter.lm2:4943	1		no promise found (too short to search)			fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	a cast to this TYPE is not interpreted yet	3	interpreter.lm2:4960	3		no promise found by keyword	best 2/2		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	a comparison of unlike pointers is not interpreted yet	2	interpreter.lm2:3525	2		no promise found by keyword	best 1/3		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	a conditional between these TYPEs is not interpreted yet	3	interpreter.lm2:4462	3		no promise found by keyword	best 2/3		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet	1	interpreter.lm2:4448	1		no promise found by keyword	best 3/8		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	form	a conditional without its two branches	1	walk.lm2:19011	1		no promise found by keyword	best 2/3		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	a counted step of a value	1	walk.lm2:17019	1		no promise found by keyword	best 2/3		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	a counted step that is called	1	walk.lm2:17184	1		no promise found by keyword	best 2/3		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	a counted step with a computed number	3	walk.lm2:17023	3		no promise found by keyword	best 2/4		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	literal	a declaration of this form is not interpreted yet	5	interpreter.lm2:5061	5		no promise found (too short to search)			fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	form	a leading backslash to what is no place	1	walk.lm2:19125	1		no promise found by keyword	best 2/4		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	a method named after a leading backslash	1	walk.lm2:19123	1		no promise found by keyword	best 2/5		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	literal	a named argument of this form is not interpreted yet	2	interpreter.lm2:1012	2		no promise found by keyword	best 2/2		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	a number of an occurrence that is no natural number is not interpreted yet	1	interpreter.lm2:3826	1		no promise found by keyword	best 2/3		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	form	a number of the run over occurrences of different TYPEs	2	walk.lm2:3141	2		no promise found by keyword	best 2/5	e	coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	literal	a path of one step is not interpreted yet	1	interpreter.lm2:1443	1		no promise found by keyword	best 2/2		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	a path whose Structure is not found is not interpreted yet	4	interpreter.lm2:1453	4		no promise found by keyword	best 2/4		examples	ae53cb6b1 2026-12-25 examples
+3	still: same sentence	form	a piece at a call where no statement is written	1	walk.lm2:20979	1		no promise found by keyword	best 2/4		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	a piece in a method of no module	1	walk.lm2:13895	1		no promise found by keyword	best 1/3		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	literal	a place of a catch with a value of its own is not interpreted yet	1	interpreter.lm2:6309	1		no promise found by keyword	best 2/3		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	a place of this TYPE is not interpreted yet	19	interpreter.lm2:1588	19		no promise found by keyword	best 2/2		examples	ae53cb6b1 2026-12-25 examples
+3	still: same sentence	literal	a post: to a method that stands in no group is not interpreted yet	1	interpreter_post.lm2:344	1		no promise found by keyword	best 2/4		haiku	9d309415e 2026-12-25 haiku
+3	still: same sentence	form	a power of this TYPE	1	walk.lm2:20395	1		no promise found by keyword	best 1/2		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	a power of this TYPE with a floating exponent	1	walk.lm2:20426	1		no promise found by keyword	best 2/4		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	literal	a return: of this form is not interpreted yet	1	interpreter.lm2:5949	1		no promise found (too short to search)			fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	form	a returned group in a program without the Thread library	2	walk.lm2:2455	2		no promise found by keyword	best 2/6		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	a sign with no meaning for the TYPE of its operand	1	walk.lm2:20331	1		no promise found by keyword	best 2/4		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	literal	a sizeof of a division or a remainder by what is not a written number other than zero is not interpreted yet	1	interpreter.lm2:4907	1		no promise found by keyword	best 2/8		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	a sizeof of a written number with a fraction is not interpreted yet	1	interpreter.lm2:4919	1		no promise found by keyword	best 1/3		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	a sizeof of an assignment or an increment is not interpreted yet	1	interpreter.lm2:4901	1		no promise found by keyword	best 1/3		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	a sizeof of this form is not interpreted yet	1	interpreter.lm2:4755	1		no promise found (too short to search)			fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	a statement of this form is not interpreted yet	2	interpreter.lm2:4287	2		no promise found (too short to search)			fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	form	a step after a leading backslash that is no name	1	walk.lm2:12421	1		no promise found by keyword	best 2/5		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	literal	a step of this form is not interpreted yet	1	interpreter.lm2:5708	1		no promise found (too short to search)			fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	a target of this form is not interpreted yet	1	interpreter.lm2:5270	1		no promise found (too short to search)			fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	a throw: of this form is not interpreted yet	1	interpreter.lm2:4202	1		no promise found (too short to search)			fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	form	a throw: that leaves a piece has no flag of its writer	1	walk.lm2:23132	1		no promise found by keyword	best 1/5		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	literal	a timeout: other than `ms: time` is not interpreted yet	2	interpreter_post.lm2:263	2		no promise found by keyword	best 2/4		haiku	9d309415e 2026-12-25 haiku
+3	still: same sentence	literal	a value that is no integer is not interpreted yet	1	interpreter.lm2:2681	1		no promise found by keyword	best 2/2		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	a value that is no number is not interpreted yet	1	interpreter.lm2:4403	1		no promise found by keyword	best 2/2		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	form	a view is taken of a Structure or an Array	5	walk.lm2:8136	5		no promise found by keyword	best 2/4	a	coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	literal	a while: of this form is not interpreted yet	1	interpreter.lm2:5877	1		no promise found (too short to search)			fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	a write to an Array of an outer level is not interpreted yet	1	interpreter.lm2:5227	1		no promise found by keyword	best 2/4		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	form	a written list of Structures held by value	1	walk.lm2:6930	1		no promise found by keyword	best 2/4		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	a written text of a wchar_t Array	1	walk.lm2:6827	1		no promise found by keyword	best 2/3		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	address	1	walk.lm2:18366	1		no promise found (too short to search)		b,c,d,f,g	not searched: short text	
+3	still: same sentence	form	an Array actual that is no named Array	2	walk.lm2:17410	2		no promise found by keyword	best 2/3		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	an Array whose element TYPE the text route cannot spell	1	walk.lm2:18642	1		no promise found by keyword	best 3/8		fable	3036741d4 2026-12-25 opus
+3	still: same sentence	literal	an address of this form is not interpreted yet	1	interpreter.lm2:5336	1		no promise found (too short to search)			examples	ae53cb6b1 2026-12-25 examples
+3	still: same sentence	literal	an alignment of this TYPE is not interpreted yet	1	interpreter.lm2:3919	1		no promise found by keyword	best 1/2		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	an answer of a post: by a path that does not begin at the root is not interpreted yet	1	interpreter_post.lm2:342	1		no promise found by keyword	best 2/5		haiku	9d309415e 2026-12-25 haiku
+3	still: same sentence	literal	an assignment between Arrays of different TYPEs is not interpreted yet	2	interpreter.lm2:3211	2		no promise found by keyword	best 2/5		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	an assignment of this form is not interpreted yet	5	interpreter.lm2:5477	4		no promise found (too short to search)			fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	an assignment of this sign is not interpreted yet	1	interpreter.lm2:5683	1		no promise found by keyword	best 2/2		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	an assignment to a Structure of this form is not interpreted yet	2	interpreter.lm2:5598	2		no promise found by keyword	best 2/2		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	an assignment to an Array of this form is not interpreted yet	1	interpreter.lm2:5641	1		no promise found by keyword	best 2/2		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	an each: of this form is not interpreted yet	3	interpreter.lm2:5813	3		no promise found (too short to search)			fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	an each: over what is no Array is not interpreted yet	1	interpreter.lm2:5833	1		no promise found by keyword	best 2/3		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	an else: with no if: before it is not interpreted yet	1	interpreter.lm2:6245	1		no promise found by keyword	best 1/2		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	an expression of this form is not interpreted yet	1	interpreter.lm2:4414	1		no promise found (too short to search)			fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	an if: of this form is not interpreted yet	1	interpreter.lm2:5794	1		no promise found (too short to search)			fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	an include of a file is not written yet	1	unit.lm2:289	1		no promise found by keyword	best 2/2		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	literal	an index of an Array whose inner extent is open is not interpreted yet	1	interpreter.lm2:4094	1		no promise found by keyword	best 2/6		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	form	an index of many parts on a field	1	walk.lm2:3098	1		no promise found by keyword	best 2/4		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	literal	an index of this form is not interpreted yet	4	interpreter.lm2:872	4		no promise found (too short to search)			fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	form	an index on a field that is no Array	1	walk.lm2:3073	1		no promise found by keyword	best 2/3		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	literal	an index that is no integer is not interpreted yet	5	interpreter.lm2:902	4		no promise found by keyword	best 2/2		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	an item of another TYPE in a list of Structures is not interpreted yet	1	interpreter.lm2:3129	1		no promise found by keyword	best 2/5		mac-numbers	08f4c87b2 2026-12-25 mac-numbers
+3	still: same sentence	literal	an occurrence that the activation does not have is not interpreted yet	1	interpreter.lm2:3839	1		no promise found by keyword	best 1/2		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	an operation of this sign is not interpreted yet	1	interpreter.lm2:4495	1		no promise found by keyword	best 2/2		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	literal	an operation of this sign on a floating value is not interpreted yet	1	interpreter.lm2:2069	1		no promise found by keyword	best 2/4		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	form	an operation whose operands only a conversion joins	1	walk.lm2:20332	1		no promise found by keyword	best 2/5	d	fable	3036741d4 2026-12-25 opus
+3	still: same sentence	literal	an until: of this form is not interpreted yet	2	interpreter.lm2:3691	2		no promise found (too short to search)			mac-numbers	08f4c87b2 2026-12-25 mac-numbers
+3	still: same sentence	literal	arithmetic on a pointer is not interpreted yet	7	interpreter.lm2:907	7		no promise found by keyword	best 1/2		fifth	ec84030aa 2026-12-25 fifth
+3	still: same sentence	form	arms	1	walk.lm2:12746	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	array	4	walk.lm2:12573	4		no promise found (too short to search)		c,d,f,g	not searched: short text	
+3	still: same sentence	form	array_element	2	walk.lm2:1783	2		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	array_element_type	3	walk.lm2:1773	3		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	array_extent	1	walk.lm2:7085	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	array_form	4	walk.lm2:3879	4		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	array_library	1	walk.lm2:6735	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	array_library_array	14	walk.lm2:1352	14		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	array_library_axes	1	walk.lm2:6772	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	array_library_fill	1	walk.lm2:7149	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	array_library_known	1	walk.lm2:6774	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	array_library_open	1	walk.lm2:6776	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	array_of_structure	1	walk.lm2:8313	1		no promise found (too short to search)		d	not searched: short text	
+3	still: same sentence	form	autofill_formal	1	walk.lm2:20940	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	block_member	1	walk.lm2:8088	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	call_callable	1	walk.lm2:17303	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	call_parent	2	walk.lm2:12214	2		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	call_result	2	walk.lm2:17327	2		no promise found (too short to search)		f	not searched: short text	
+3	still: same sentence	form	call_result common	2	walk.lm2:17445	2		no promise found by keyword	best 1/2		not searched: short text	
+3	still: same sentence	form	call_result decimal	1	walk.lm2:17476	1		no promise found by keyword	best 1/2		not searched: short text	
+3	still: same sentence	form	call_result named	1	walk.lm2:17383	1		no promise found by keyword	best 1/2		not searched: short text	
+3	still: same sentence	form	call_result of no C TYPE	1	walk.lm2:17477	1		no promise found by keyword	best 1/2		fable	3036741d4 2026-12-25 opus
+3	still: same sentence	form	call_result run	1	walk.lm2:17434	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	call_result several	1	walk.lm2:17310	1		no promise found by keyword	best 1/2		not searched: short text	
+3	still: same sentence	form	call_result structure	1	walk.lm2:17473	1		no promise found by keyword	best 1/2		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	call_target	2	walk.lm2:19261	2		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	call_type	4	walk.lm2:12186	4		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	cast	3	walk.lm2:12282	3		no promise found (too short to search)		a,b,c,d,e,f,g	not searched: short text	
+3	still: same sentence	form	cast_type	1	walk.lm2:18949	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	cast_type_spelling	1	walk.lm2:18967	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	choose pointer	1	walk.lm2:17137	1		no promise found by keyword	best 2/2		not searched: short text	
+3	still: same sentence	form	choose run	5	walk.lm2:17081	5		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	choose several	2	walk.lm2:17079	2		no promise found by keyword	best 1/2		not searched: short text	
+3	still: same sentence	form	choose structure	1	walk.lm2:17135	1		no promise found by keyword	best 2/2		not searched: short text	
+3	still: same sentence	form	condition	1	walk.lm2:7882	1		no promise found (too short to search)		f	not searched: short text	
+3	still: same sentence	form	context_address	1	walk.lm2:12524	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	context_member	2	walk.lm2:9975	2		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	context_spelling	3	walk.lm2:9903	3		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	context_type	3	walk.lm2:6643	3		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	declaration	4	walk.lm2:11638	4		no promise found (too short to search)		a,b,c,g	not searched: short text	
+3	still: same sentence	form	declaration_form	1	walk.lm2:8191	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	declaration_head	1	walk.lm2:8314	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	declaration_name	1	walk.lm2:8195	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	depth	22	walk.lm2:2248	22		no promise found (too short to search)		d	not searched: short text	
+3	still: same sentence	form	dereference	1	walk.lm2:19112	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	entry_lexical	2	walk.lm2:9791	2		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	flat_name	1	walk.lm2:17938	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	frame_arity	3	walk.lm2:12167	3		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	frame_call	1	walk.lm2:19060	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	frame_head	1	walk.lm2:8051	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	frame_unnamed	1	walk.lm2:11937	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	frame_unnamed_text	1	walk.lm2:19062	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	graph_place_cell	1	walk.lm2:21447	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	graph_place_none	1	walk.lm2:21462	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	graph_place_owner	3	walk.lm2:21227	3		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	graph_place_read	10	walk.lm2:1985	10		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	graph_place_type	3	walk.lm2:3171	3		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	group_member	1	walk.lm2:2902	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	group_place_type	7	walk.lm2:2638	7		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	header_type	8	walk.lm2:8726	8		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	hidden_foreign_type	1	walk.lm2:19893	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	input_source	2	walk.lm2:19736	2		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	lmx	3	walk.lm2:12583	3		no promise found (too short to search)		a,b,c,d,e,f,g	not searched: short text	
+3	still: same sentence	form	method_entry	1	walk.lm2:12529	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	method_ref_hidden	1	walk.lm2:12526	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	name_type	2	walk.lm2:11806	2		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	need_table_closure	1	walk.lm2:9249	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	need_table_nodes	1	walk.lm2:9243	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	need_table_places	1	walk.lm2:9219	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	no memory for the catch names	1	walk.lm2:13787	1		no promise found by keyword	best 2/3		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	no memory for the names a piece declares	1	walk.lm2:14453	1		no promise found by keyword	best 2/4		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	no memory for the places of a piece	2	walk.lm2:14199	2		no promise found by keyword	best 1/3		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	no memory for the throws of pieces	2	walk.lm2:23137	2		no promise found by keyword	best 1/3		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	no memory for the transfers of a piece	1	walk.lm2:14417	1		no promise found by keyword	best 1/3		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	no row for this sign and these TYPEs: bigint	1	walk.lm2:7905	1		no promise found by keyword	best 2/3		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	no row for this sign and these TYPEs: decimal	1	walk.lm2:7903	1		no promise found by keyword	best 2/3		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	no_local_memory	1	walk.lm2:16085	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	operand_comment	1	walk.lm2:18419	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	operand_depth	1	walk.lm2:18413	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	operand_disabled	2	walk.lm2:11656	2		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	operand_float	1	walk.lm2:11737	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	operand_form	1	walk.lm2:18422	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	operand_integer	1	walk.lm2:11761	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	operand_literal	1	walk.lm2:18421	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	operand_mark	2	walk.lm2:11652	2		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	operand_noname_characters	1	walk.lm2:11676	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	operand_noname_record	1	walk.lm2:11679	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	operand_noname_spelling	1	walk.lm2:11678	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	operand_noname_untyped	2	walk.lm2:11673	2		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	operand_row	1	walk.lm2:11732	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	operand_skip	2	walk.lm2:11654	2		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	operand_square	3	walk.lm2:18409	3		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	operand_string_mark	1	walk.lm2:11650	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	path_computed	1	walk.lm2:17076	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	path_end	1	walk.lm2:12540	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	path_from_address_of_pointer	1	walk.lm2:12343	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	path_index_element	1	walk.lm2:17547	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	path_index_held	1	walk.lm2:17540	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	path_index_member	1	walk.lm2:17521	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	path_index_name	1	walk.lm2:17518	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	path_noname	2	walk.lm2:17068	2		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	path_other	1	walk.lm2:17247	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	path_step	2	walk.lm2:20280	2		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	path_use	2	walk.lm2:11951	2		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	post (a named actual of this form)	1	walk.lm2:23530	1		no promise found by keyword	best 2/3		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	post (a part of it that the book does not name, or one written twice)	1	walk.lm2:23283	1		no promise found by keyword	best 2/5		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	post (a row that is no path to a method)	1	walk.lm2:23472	1		no promise found by keyword	best 2/3		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	post (a timeout other than `ms: time`)	2	walk.lm2:23361	2		no promise found by keyword	best 2/5		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	post (a timeout with no number)	1	walk.lm2:23383	1		no promise found by keyword	best 2/3		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	post (an actual of this TYPE)	1	walk.lm2:23564	1		no promise found by keyword	best 2/3		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	post (an answer by a path that does not begin at the root)	1	walk.lm2:23505	1		no promise found by keyword	best 2/5		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	post (the kernel of the program has no Exchange)	1	walk.lm2:23433	1		no promise found by keyword	best 2/4		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	record_text	1	walk.lm2:7548	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	return_local_address	1	walk.lm2:7717	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	sizeof of an Array of Structures	1	walk.lm2:19409	1		no promise found by keyword	best 2/3		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	statement_depth	1	walk.lm2:7590	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	statement_disabled	1	walk.lm2:7592	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	statement_field	1	walk.lm2:7595	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	statement_literal	1	walk.lm2:7594	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	statement_square	1	walk.lm2:7588	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	statement_word	1	walk.lm2:7466	1		no promise found (too short to search)			not searched: short text	
+3	still: same sentence	form	structure	1	walk.lm2:12545	1		no promise found (too short to search)		b,c,d,e	not searched: short text	
+3	still: same sentence	form	sys.translate without the Thread library	1	walk.lm2:20948	1		no promise found by keyword	best 2/4		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	the address of a method whose input has a computed declared value: a reference does not pass the mask of the inputs left out yet	1	walk.lm2:12532	1		no promise found by keyword	best 4/12	d	coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	the element of `each`	1	walk.lm2:13232	1		no promise found (too short to search)			coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	throw (one failure with its values)	2	walk.lm2:23122	2		no promise found by keyword	best 2/3		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	throw: with values in a piece (slice 1)	1	walk.lm2:23149	1		no promise found by keyword	best 2/4		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	throws entry (a method that declares failures as an entry of the unit)	1	walk.lm2:22957	1		no promise found by keyword	best 2/6		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	throws list	1	walk.lm2:21793	1		no promise found by keyword	best 2/2	f	not searched: short text	
+3	still: same sentence	form	throws list (a list that copies itself)	1	walk.lm2:21727	1		no promise found by keyword	best 2/4	f	coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	throws list (throws in a nested block)	1	walk.lm2:23227	1		no promise found by keyword	best 2/4		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	two declarations handed to one call (slice 1)	1	walk.lm2:13909	1		no promise found by keyword	best 2/4		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	two inputs of one name	1	walk.lm2:8673	1		no promise found by keyword	best 2/2		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	two signatures name each other	1	walk.lm2:16651	1		no promise found by keyword	best 2/3		coder	451ea9ced 2026-12-25 coder
+3	still: same sentence	form	type number	1	walk.lm2:17125	1		no promise found by keyword	best 2/2		not searched: short text	
+3	new in 213	literal	a decimal as a condition of for: is not interpreted yet	1	interpreter.lm2:5912	0		no promise found by keyword	best 1/2		texts	af47d580b 2026-12-25 texts
+3	new in 213	literal	a for: of this form is not interpreted yet	1	interpreter.lm2:5900	0		no promise found (too short to search)			texts	af47d580b 2026-12-25 texts
+3	new in 213	form	a named block of several expressions in an operation	1	walk.lm2:15465	0		no promise found by keyword	best 2/5		texts	af47d580b 2026-12-25 texts
+3	new in 213	literal	a named block of several expressions in an operation is not interpreted yet	1	interpreter.lm2:6089	0		no promise found by keyword	best 2/5		texts	af47d580b 2026-12-25 texts
+3	new in 213	literal	a required input past the sixty-fourth is not interpreted yet	1	interpreter.lm2:5940	0		no promise found by keyword	best 2/5		texts	af47d580b 2026-12-25 texts
+3	new in 213	literal	a required: of this form in the code is not interpreted yet	1	interpreter.lm2:5934	0		no promise found by keyword	best 2/2		texts	af47d580b 2026-12-25 texts
+3	new in 213	form	sys.changeParent	1	walk.lm2:18891	0		no promise found (too short to search)			not searched: short text	

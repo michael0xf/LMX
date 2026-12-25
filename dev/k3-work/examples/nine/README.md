@@ -4,7 +4,11 @@ Each folder: `apply.py KERNELFOLDER` (interpreter.lm2), over fd4d6a9c3, order fr
 
 - `block-auto-type`: `T :lmx` with `T: a b c` declares inputs; e070, p_g042_call, type_block_of_structure give 0.
 - `group-pointer`: `S :@ (…)` is a pointer to the written group; group_pointer, group_occurrence, e109 (p_e109_alone) give 0.
+- `lexical-deep`: `\d\v`, a leading backslash over a path, read and written; lexical_path gives 0.
+- `case/`: `interpreter_forms.lm2` and its row ask the interpreter itself for the forms of the three parts (0 with them; on main without them the first check fails).
 
-Run a row only the LONG way: `LMX_CASE_WAY=short`, as `build/texts/run208.sh` sets it, takes the interpreter of the TOOL, not of the patched sources, and every patch looks like no patch. The translation then takes more than 60 s: give it 600.
+Open of the nine: type_array_element and type_array_formal (`[]int:` whose name is a word of a TYPE of C: the head stands composed, its TYPE is not told), array_links_copy (a Structure named in a list of links), square_forms (`@[]@:`, given to mac with e102).
 
-macOS, tool of 212 over the sources of 215: neighbours `interpreter_context_type` and `interpreter_groups` end by 139 and `interpreter_check` is refused, the same with and without these patches; not run on Linux, nor with a tool of 215.
+Check an interpreter part by a tool that built itself from the patched sources (two steps), then the SHORT way: the short way takes the interpreter of the tool.
+
+macOS, over fd4d6a9c3, such a tool: interpreter_forms, interpreter_check, interpreter_groups, interpreter_context_type, interpreter_path, interpreter_method, rows_interpreted and context_input give 0; Linux not run.

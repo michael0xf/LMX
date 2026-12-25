@@ -249,6 +249,8 @@ BusinessOwner:
     start:
         return: int
         run:
+            if: TreePort.process\start() = 0
+                return: 5
             s :@Service @(MixDirectory.Service)
             if: MixDirectory.setup\start(s) = 0
                 return: 2

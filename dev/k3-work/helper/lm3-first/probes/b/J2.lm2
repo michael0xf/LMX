@@ -1,0 +1,5 @@
+main:
+    return: int
+    run:
+        MessageValues.raw\object("{\"a\":1}")
+        return: 1

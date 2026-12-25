@@ -1,0 +1,6 @@
+main:
+    return: int
+    run:
+        out :@char (cast: (@char) c.malloc(32U))
+        c.crypto_hash_sha256(out "abc" 3U)
+        return: 1

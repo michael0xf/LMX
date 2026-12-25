@@ -1,0 +1,11 @@
+Arithmetic:
+    T :lmx
+    T: a b c
+    return: T
+    calculate:
+        return: a * b + c
+---
+main:
+    return: int
+    run:
+        return: Arithmetic\calculate(2, 3, 4)

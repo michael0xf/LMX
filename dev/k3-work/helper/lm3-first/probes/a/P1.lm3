@@ -1,0 +1,5 @@
+main:
+    return: int
+    run:
+        c.puts("probe")
+        return: 1

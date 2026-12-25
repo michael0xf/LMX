@@ -1,0 +1,6 @@
+main:
+    return: int
+    run:
+        count :size_t 0U
+        text :@char Platform\path_out_count\read("/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/lm3-first/baseline/python-clean.out" @count)
+        return: count

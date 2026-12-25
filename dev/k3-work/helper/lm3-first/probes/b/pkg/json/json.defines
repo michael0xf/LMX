@@ -1,0 +1,3 @@
+# cJSON: the include folder of <cJSON.h>, from the folder of the libraries, as lmx-dev/libraries/wwm/wwm.defines has it. Written by helper
+# (probes/b, 25 December 2026); lmx-dev is not changed.
+default.include=cjson

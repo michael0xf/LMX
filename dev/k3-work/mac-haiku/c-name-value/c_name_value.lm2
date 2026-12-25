@@ -33,7 +33,7 @@ CNameReturn:
             return: c.INT_MAX
     return: int
     run:
-        return: give()
+        return: give\change()
 CNameInput:
     import: @layout
     take:
@@ -43,7 +43,7 @@ CNameInput:
             return: n
     return: int
     run:
-        return: take(c.INT_MAX)
+        return: take\change(c.INT_MAX)
 CNameMul:
     import: @layout
     return: int

@@ -13,6 +13,6 @@ MF13:
             return: n + 5
     return: int
     run:
-        if: moveField(2) != 7
+        if: moveField\change(2) != 7
             return: 1
         return: 0

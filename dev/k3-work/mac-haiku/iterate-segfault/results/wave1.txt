@@ -1,0 +1,12 @@
+<LMX>/build/mac-haiku/k215/own/r_nb1a.sh: line 9: 11920 Bus error: 10           perl -e 'alarm shift; exec @ARGV' 100 ./lmx > ../r 2>&1
+nb1a exit 138: 
+<LMX>/build/mac-haiku/k215/own/r_nb1b.sh: line 9: 13233 Bus error: 10           perl -e 'alarm shift; exec @ARGV' 100 ./lmx > ../r 2>&1
+nb1b exit 138: 
+<LMX>/build/mac-haiku/k215/own/r_nb1c.sh: line 9: 14162 Bus error: 10           perl -e 'alarm shift; exec @ARGV' 100 ./lmx > ../r 2>&1
+nb1c exit 138: 
+<LMX>/build/mac-haiku/k215/own/r_nb1d.sh: line 9: 16005 Bus error: 10           perl -e 'alarm shift; exec @ARGV' 100 ./lmx > ../r 2>&1
+nb1d exit 138: 
+<LMX>/build/mac-haiku/k215/own/r_nb1e.sh: line 9: 18782 Bus error: 10           perl -e 'alarm shift; exec @ARGV' 100 ./lmx > ../r 2>&1
+nb1e exit 138: 
+<LMX>/build/mac-haiku/k215/own/r_nb1f.sh: line 9: 19810 Bus error: 10           perl -e 'alarm shift; exec @ARGV' 100 ./lmx > ../r 2>&1
+nb1f exit 138: 

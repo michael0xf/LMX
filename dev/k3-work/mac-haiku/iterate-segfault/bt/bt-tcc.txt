@@ -1,0 +1,12 @@
+(lldb) target create "./lmx_tcc"
+Current executable set to '<LMX>/build/mac-haiku/k215/own/on/iterate_book/o/lmx_tcc' (arm64).
+(lldb) run
+Process 11221 launched: '<LMX>/build/mac-haiku/k215/own/on/iterate_book/o/lmx_tcc' (arm64)
+Process 11221 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = EXC_BAD_ACCESS (code=2, address=0x1068030e0)
+    frame #0: 0x00000001068030e0
+->  0x1068030e0: .long  0x06803118                ; unknown opcode
+    0x1068030e4: udf    #0x1
+    0x1068030e8: .long  0x06803078                ; unknown opcode
+    0x1068030ec: udf    #0x1
+Target 0: (lmx_tcc) stopped.

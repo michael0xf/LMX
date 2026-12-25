@@ -1,0 +1,36 @@
+(lldb) target create "./lmx_g"
+Current executable set to '<LMX>/build/mac-haiku/k215/own/on/iterate_book/o/lmx_g' (arm64).
+(lldb) command source -s 0 '<scratch>/k215/bt4.cmds'
+Executing commands in '<scratch>/k215/bt4.cmds'.
+(lldb) run
+Process 63206 launched: '<LMX>/build/mac-haiku/k215/own/on/iterate_book/o/lmx_g' (arm64)
+Process 63206 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = EXC_BAD_ACCESS (code=2, address=0x4ed4030e0)
+    frame #0: 0x00000004ed4030e0
+->  0x4ed4030e0: .long  0xed403118                ; unknown opcode
+    0x4ed4030e4: udf    #0x4
+    0x4ed4030e8: .long  0xed403078                ; unknown opcode
+    0x4ed4030ec: udf    #0x4
+Target 0: (lmx_g) stopped.
+(lldb) register read pc lr x29 sp x0 x1 x2 x8
+      pc = 0x00000004ed4030e0
+      lr = 0x0000000100154224  lmx_g`l_cycles_cycles_iterate_f3170c3f1f6b7af7 + 68 at lmx.c:98582:9
+      fp = 0x000000016fdfd410
+      sp = 0x000000016fdfd3c0
+      x0 = 0x00000001007aa9e0
+      x1 = 0x000000016fdfd3e8
+      x2 = 0x0000000be70042c0
+      x8 = 0x00000004ed4030e0
+(lldb) memory read -fx -s8 -c24 $sp
+0x16fdfd3c0: 0x0000000000000008 0x0000000000000000
+0x16fdfd3d0: 0x0000000be7068020 0x00000001007a5ba8
+0x16fdfd3e0: 0x00000001007a5860 0x0000000000000000
+0x16fdfd3f0: 0x00000004ed4030e0 0x0000000be8034080
+0x16fdfd400: 0x0000000be8034090 0x0000000be8034080
+0x16fdfd410: 0x000000016fdfd450 0x00000001001535e4
+0x16fdfd420: 0x00000001001541e0 0x00000004ed401320
+0x16fdfd430: 0x00000001001541e0 0x0000000be70042c0
+0x16fdfd440: 0x0000000be7004280 0x0000000be70a40c0
+0x16fdfd450: 0x000000016fdfd4b0 0x000000010007b988
+0x16fdfd460: 0x00000004ed419570 0x000000010015359c
+0x16fdfd470: 0x00000004ed401320 0x0000000be70042c0

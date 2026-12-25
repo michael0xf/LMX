@@ -1,0 +1,3 @@
+cell_store	cell_store.lm2	CellStore\run	0	a cell of a Structure by its number, by a place of TYPE lmx and by its name: the address in the slot, read and stored
+root_group_next	root_group_next.lm2	GroupReturnE\run	0	one method called twice: the first result held keeps its elements
+root_group_twice	root_group_twice.lm2	GroupReturnD\run	0	the second element of a group result, through its slot

@@ -1,0 +1,42 @@
+include: "<stddef.h>"
+
+# group-return-e: one method called twice in one run. The first result, held as an lmx value,
+# stays intact after the second call, because each activation obtains its own result.
+# `held[k]` is the address in slot k of the group (15.1.1: a sequence of `@` entries; 13.7), so its value is read through a typed place.
+# Book: LMX_semantics.en.md section 8.1 ("Each activation obtains its own result").
+# Exit 0 when held is still 1, 10, 100 and the second call gives 2, 20, 200;
+# otherwise the number of the first failed check.
+CounterE:
+    n :int 0
+    return: @
+    next:
+        \n += 1
+        one :int 0
+        one := \n
+        return: (one, one * 10, one * 100)
+
+GroupReturnE:
+    import: @layout
+    return: int
+    run:
+        p :int 0
+        q :int 0
+        r :int 0
+        held :lmx CounterE\next()
+        (p q r) := CounterE\next()
+        held_0 :@int (cast: (@int) held[0])
+        if: held_0@ != 1
+            return: 1
+        held_1 :@int (cast: (@int) held[1])
+        if: held_1@ != 10
+            return: 2
+        held_2 :@int (cast: (@int) held[2])
+        if: held_2@ != 100
+            return: 3
+        if: p != 2
+            return: 4
+        if: q != 20
+            return: 5
+        if: r != 200
+            return: 6
+        return: 0

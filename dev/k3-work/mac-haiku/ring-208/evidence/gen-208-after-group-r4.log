@@ -1,0 +1,16 @@
+--- product 1: exit 0, 30.70 s, 347 MiB
+every method is walked, for:
+the kernel of the graph is not the program's own
+tool: text: 0 bytes taken as stored, 4641182 written
+--- product 2, by product 1: exit 0, 29.00 s, 466 MiB
+every method is walked, for:
+the C beside the program was written by another kernel
+tool: text: 0 bytes taken as stored, 4641182 written
+--- product 3, by product 2: exit 0, 25.51 s, 483 MiB
+every method is walked, for:
+the program is the tool itself
+tool: text: 0 bytes taken as stored, 4641182 written
+2: C 58a9100377ccc71e (4999857 bytes)
+3: C e3ab83535c35aa7c (5002107 bytes)
+4: C e3ab83535c35aa7c (5002107 bytes)
+=== GENERATIONS EQUAL

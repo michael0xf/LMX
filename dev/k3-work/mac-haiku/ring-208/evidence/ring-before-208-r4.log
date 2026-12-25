@@ -1,0 +1,10 @@
+=== the acceptance by the tool: <repo>/build/mac-haiku/exp-208/gen/3/lmx (42a8bd67ca71876c…); the sources: <repo>/build/mac-haiku/exp-208/acc-ring-before-208-r4.work/checkout/lmx-dev/kernel-3 (     102 files of the kernel);        6 cases; 2 at once
+change_parent_written      | TCC <repo>/build/mac-haiku/exp-208/acc-ring-before-208-r4/change_parent_written/product/lmx.c:94508: error: struct or union expected
+ring_descendant            | FAIL exit 0, expected 16
+ring_goes                  | PASS
+ring_of_one                | FAIL exit 0, expected 16
+ring_of_one_book           | TCC <repo>/build/mac-haiku/exp-208/acc-ring-before-208-r4/ring_of_one_book/product/lmx.c:94507: error: struct or union expected
+ring_of_two                | FAIL exit 0, expected 16
+--- what the tool refused, every first line once with its count:
+=== 1 of        6 PASS; 3 ran with another exit; 2 not built by TinyCC; 0 refused by the tool; 0 known red; 0 not applicable; the translator's own fault: 0
+refusals told by the number alone: 0

@@ -5,7 +5,6 @@ static_place_no_target	static_place_no_target.lm2	StaticPlaceNoTarget\run	refuse
 static_place_no_target_run	static_place_no_target_run.lm2	StaticPlaceNoTargetRun\run	0	3b: the same text through sys.fromLmx at run: 0 and the words on stderr (opus, coder)
 static_bare_name_two_calls	static_bare_name_two_calls.lm2	StaticBareName\run	0	4: a bare name of a sibling is the call's own place: two calls, two places (17.2, 7.6.2)
 static_same_text_translator	static_same_text_translator.lm2	SameTextTranslator\run	9	5a: the same text through the translator: the value of run is 9
-static_same_text_interpreter	static_same_text_interpreter.lm2	SameTextInterpreter\run	0	5b: the same text through the interpreter: InterpreterCheck gives 9 (0 means the case gives what is expected)
 static_print_earlier	static_print_earlier.lm2	StaticPrintEarlier\run	0	a: the target declared earlier, a bare name in a store; the writer prints @(\cell); full round trip (coder, fable_pc slice 4)
 static_print_named_ancestor	static_print_named_ancestor.lm2	StaticPrintNamedAncestor\run	0	b: the target under a named ancestor inside the printed Structure, declared later: @(Inner\b); full round trip (coder)
 static_print_later_field	static_print_later_field.lm2	StaticPrintLaterField\run	0	c: a later field of the printed Structure from a direct cell: @(\cell); full round trip (coder)

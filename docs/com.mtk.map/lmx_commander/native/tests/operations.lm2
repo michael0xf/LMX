@@ -1,0 +1,101 @@
+include: "<stdio.h>"
+include: "<unistd.h>"
+
+# The harness creates the entire working directory. No path in this test
+# comes from a command, user files or the real home directory.
+FsCheck:
+    input:
+        op :int
+        fromPath :@char
+        toPath :@char
+        return: int
+        start:
+            src :[4096]char
+            dst :[4096]char
+            root :[3800]char
+            if: c.getcwd(@root[0] 3800U) = 0
+                return: -2
+            c.snprintf(@src[0] 4096U "%s/%s" @root[0] fromPath)
+            c.snprintf(@dst[0] 4096U "%s/%s" @root[0] toPath)
+            return: CmdFiles\job\start(op @src[0] @dst[0])
+        finish:
+            rc :int FsCheck\input\start(op fromPath toPath)
+            if: rc != 1
+                return: rc
+            return: FsCheck\test\drain()
+    test:
+        return: int
+        drain:
+            rc :int 1
+            while: rc = 1
+                rc := CmdFiles\drive\step()
+            if: rc != CmdFiles\drive\status()
+                return: -2
+            return: rc
+        run:
+            if: c.access(".test-created-here" 0) != 0
+                return: 90
+            if: FsCheck\input\start(7 "" "never") != 1 || CmdFiles\drive\cancel() != 3
+                return: 10
+            if: FsCheck\input\finish(7 "" "new folder") != 0
+                return: 11
+            if: FsCheck\input\finish(7 "" "new folder") != 2
+                return: 12
+            if: c.rmdir("new folder") != 0 || CmdFiles\drive\retry() != 1 || FsCheck\test\drain() != 0
+                return: 13
+            if: FsCheck\input\finish(5 "tree" "tree/sub/more") != -1
+                return: 14
+            if: FsCheck\input\finish(5 "tree/sub" "tree") != -1
+                return: 15
+            if: FsCheck\input\finish(5 "tree" "new folder/tree") != 0
+                return: 16
+            if: CmdFiles\progress\files() != 5 || CmdFiles\progress\bytes() != 7
+                return: 17
+            if: FsCheck\input\finish(5 "tree" "merge") != 2
+                return: 18
+            if: CmdFiles\drive\step() != 2 || CmdFiles\drive\error() != c.EEXIST
+                return: 19
+            if: c.rename("merge/sub/b" "conflict") != 0
+                return: 20
+            if: CmdFiles\drive\retry() != 1 || FsCheck\test\drain() != 0
+                return: 21
+            if: FsCheck\input\finish(6 "tree" "moved") != 0
+                return: 22
+            if: FsCheck\input\finish(6 "moved/a" "conflict") != 2
+                return: 23
+            if: CmdFiles\drive\cancel() != 3
+                return: 24
+            if: FsCheck\input\finish(5 "moved/a" "link/surprise") != -1
+                return: 25
+            if: FsCheck\input\finish(8 "link/keep" "") != -1
+                return: 26
+            if: FsCheck\input\finish(8 "moved/../outside/keep" "") != -1
+                return: 27
+            if: FsCheck\input\finish(8 "moved" "") != 0
+                return: 28
+            if: FsCheck\input\start(5 "large" "unfinished") != 1
+                return: 29
+            if: CmdFiles\drive\step() != 1
+                return: 30
+            if: CmdFiles\progress\bytes() <= 0 || CmdFiles\progress\bytes() > 1048576
+                return: 31
+            if: CmdFiles\drive\cancel() != 3 || CmdFiles\drive\step() != 3
+                return: 32
+            if: FsCheck\input\start(5 "large" "late") != 1 || CmdFiles\drive\step() != 1
+                return: 33
+            if: c.rename("before" "late") != 0 || FsCheck\test\drain() != 2
+                return: 34
+            if: c.rename("late" "after") != 0 || CmdFiles\drive\retry() != 1
+                return: 35
+            if: FsCheck\test\drain() != 0 || CmdFiles\progress\bytes() != 3145728
+                return: 36
+            if: FsCheck\input\start(8 "victim" "") != 1
+                return: 37
+            if: c.rename("other" "victim") != 0 || FsCheck\test\drain() != -1
+                return: 38
+            if: FsCheck\input\finish(8 "unlink" "") != 0
+                return: 39
+            if: FsCheck\input\finish(8 "many" "") != 0
+                return: 40
+            c.printf("Removed %lld directory entries\n" CmdFiles\progress\files())
+            return: 0

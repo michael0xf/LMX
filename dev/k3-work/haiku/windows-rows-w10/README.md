@@ -31,3 +31,23 @@ bigint_methods, bigint_power, sodium_vectors) and their rows of the table in `wi
 
 - `packages-folder-row.diff` (packages.sh and its test) and the package files go in together, by Opus.
 - `packages-sh-link.diff` (the earlier `link` row) is superseded by it and removed.
+
+## The Windows run of the 78 rows of kernel 203 (24 December 2026, after the first results)
+
+- Run: `run_win203.ps1` on this machine, the win32 products of `win_packages_build.sh` (their program text, `<name>.lmx`, copied beside each
+  executable), one at a time, the acceptance's environment (`LMX_KERNEL_TEST_ROOT` = the checkout, `LMX_KERNEL_TEST_CASE`, `LMX_KERNEL_TEST_OUT`).
+  `LMX_KERNEL_TEST_MODULES` is not set: the list of 827 modules is 36022 characters, over Windows' limit of 32767; only `kernel_lines_check.lm2`
+  and `pair.lm2` read it, and no row of the 78 is one of them. Results: `win203-results.tsv` (scratch). 77 PASS, 1 FAIL.
+- `bigint_signs`: FAIL at its line 79 (exit 17). Cause: `deep :long -9000000000000000000` — LMX's `long` is C's `long`, 32 bits on Windows (LLP64),
+  and the test means a 64-bit number. Fixed in `lmx-dev/kernel-3/tests/bigint_signs.lm2` (in this folder, under its path): `deep :longlong ...`.
+  Linux (203 tool) PASS, exit 0; Windows (win32 product of the corrected test, one run) PASS, exit 0. The other bigint tests and the rest of
+  the tests were searched for the same slip (`:long`/`:ulong` with a literal of 10 or more digits, and hexadecimal ones): none. `signed_numbers.lm2`
+  has the 8-byte `long` minimum, but it tests `sizeof(long)` first and states both widths, so it is platform-aware by design, not a slip.
+- Not built by the win32 TinyCC (3), and why none of them is marked n/a:
+  - `c_call_atomic_load_4`, `c_call_atomic_store_4`: undefined `__atomic_load_4` / `__atomic_store_4` in the pinned win32 TinyCC. Their table notes
+    say `mac:`; the rows name the mac's C calls. The table has no mark for one platform only: `n/a` in the expected column is read by the
+    acceptance driver for every machine (N/A, counted apart), and no row uses it. So the mark is this line, not a table change.
+  - `power_real`: undefined `powl`. The product is translated on Linux, and `lmx-dev/libraries/numbers/power.lm2` has two branches of `os:`: `win:`
+    takes `c.pow` (double), `default:` takes `c.powl` (long double, the TYPE `ldouble`, line ~329). The Linux translation took `default:`, so the win32
+    product holds `powl`. That is the translation machine, not a platform that cannot have the row: the row is NOT n/a. The next step is a
+    translation that selects the win branch (a Windows translation), not tried here.

@@ -6,4 +6,4 @@ Only a path of plain names that ends at a Structure of one expression by a sign 
 
 Tests: block_path (nine checks; a twin that wants 211 for 210 gives 2), refused_block_path.
 
-PROOF (RP21): running, not ended.
+PROOF (RP21, macOS, 25 December, over 212, 222390610, by the short way, with wide-operands, address-row, called-pointer and named-blocks-2): generations equal, C 16dc18799ff81994; the C and text of main by the two tools the same; 255 cases asked, 255 passed.

@@ -24,7 +24,7 @@ mcp_walk:
             path :@char mcp_files.path\resolve(root relative)
             if: path = 0
                 return: 1
-            dir :@ Platform.path\open_directory(path)
+            dir :@ sys.platform\path\open_directory(path)
             c.free(path)
             if: dir = 0
                 suffix :@char c.strrchr(relative '.')
@@ -38,7 +38,7 @@ mcp_walk:
                 return: db.sqlite\statement_to_int\step(statement) != db.sqlite\code\row() || db.sqlite\statement_to_int\reset(statement) != db.sqlite\code\ok()
             bad :int 0
             while: bad = 0
-                name :@char Platform.directory_to_ref_char\next_name(dir)
+                name :@char sys.platform\directory_to_ref_char\next_name(dir)
                 if: name = 0
                     break
                 if: name[0] = '.' || (depth = 0 && (c.strcmp(name "tests") = 0 || c.strcmp(name "recipe.lm2") = 0))
@@ -46,7 +46,7 @@ mcp_walk:
                 child :@char c.sqlite3_mprintf("%s/%s" relative name)
                 bad := mcp_walk.scan\listing(root child statement depth + 1 checking seen)
                 c.sqlite3_free(child)
-            Platform.directory\close(dir)
+            sys.platform\directory\close(dir)
             return: bad
     listing:
         root :@char
@@ -90,13 +90,13 @@ mcp_walk:
             absolute :@char mcp_files.path\resolve(root @folder[0])
             if: absolute = 0
                 return: 1
-            opened :@ Platform.path\open_directory(absolute)
+            opened :@ sys.platform\path\open_directory(absolute)
             c.free(absolute)
             if: opened = 0
                 return: 1
             bad :int 0
             while: bad = 0
-                child :@char Platform.directory_to_ref_char\next_name(opened)
+                child :@char sys.platform\directory_to_ref_char\next_name(opened)
                 if: child = 0
                     break
                 if: Tool.name_to_int\is_source(child) = 0
@@ -110,7 +110,7 @@ mcp_walk:
                 if: path = 0 || mcp_files.regular\allowed(path) = 0
                     bad := 1
                 c.free(path)
-            Platform.directory\close(opened)
+            sys.platform\directory\close(opened)
             return: bad
     source:
         insert :@

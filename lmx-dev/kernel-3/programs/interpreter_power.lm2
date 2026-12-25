@@ -36,6 +36,6 @@ Counted:
                     me\Power\of\take(1)
         if: Counted\n < 400 && Power\good != 31
             sys.endturn()
-        Platform.text_code\line("good", Power\good)
+        sys.platform\text_code\line("good", Power\good)
         return: (cast: (int) (Power\good != 31))
 Counted\go()

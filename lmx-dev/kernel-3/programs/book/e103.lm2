@@ -9,6 +9,6 @@ E103:
         []int: short := [1 2], longer := [1 2 3]
         lmx: shortType := type(short), longerType := type(longer)
         if: shortType != longerType != 0
-            Platform.text_code\line("e103 one description, book" (cast: (int) (shortType != longerType)))
+            sys.platform\text_code\line("e103 one description, book" (cast: (int) (shortType != longerType)))
             differs := 1
         return: differs

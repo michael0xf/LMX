@@ -8,70 +8,70 @@ G007:
         differs :int 0
         v0 :int 0
         if: v0 != 0
-            Platform.text_code\line("g007 0, C gives 0" (cast: (int) (v0)))
+            sys.platform\text_code\line("g007 0, C gives 0" (cast: (int) (v0)))
             differs := 1
         v1 :int 123
         if: v1 != 123
-            Platform.text_code\line("g007 123, C gives 123" (cast: (int) (v1)))
+            sys.platform\text_code\line("g007 123, C gives 123" (cast: (int) (v1)))
             differs := 1
         v2 :int 0123
         if: v2 != 83
-            Platform.text_code\line("g007 0123, C gives 83" (cast: (int) (v2)))
+            sys.platform\text_code\line("g007 0123, C gives 83" (cast: (int) (v2)))
             differs := 1
         v3 :int 0x7B
         if: v3 != 123
-            Platform.text_code\line("g007 0x7B, C gives 123" (cast: (int) (v3)))
+            sys.platform\text_code\line("g007 0x7B, C gives 123" (cast: (int) (v3)))
             differs := 1
         v4 :size_t 123u
         if: v4 != 123
-            Platform.text_code\line("g007 123u, C gives 123" (cast: (int) (v4)))
+            sys.platform\text_code\line("g007 123u, C gives 123" (cast: (int) (v4)))
             differs := 1
         v5 :size_t 123UL
         if: v5 != 123
-            Platform.text_code\line("g007 123UL, C gives 123" (cast: (int) (v5)))
+            sys.platform\text_code\line("g007 123UL, C gives 123" (cast: (int) (v5)))
             differs := 1
         v6 :long 123ll
         if: v6 != 123
-            Platform.text_code\line("g007 123ll, C gives 123" (cast: (int) (v6)))
+            sys.platform\text_code\line("g007 123ll, C gives 123" (cast: (int) (v6)))
             differs := 1
         v7 :size_t 0xffULL
         if: v7 != 255
-            Platform.text_code\line("g007 0xffULL, C gives 255" (cast: (int) (v7)))
+            sys.platform\text_code\line("g007 0xffULL, C gives 255" (cast: (int) (v7)))
             differs := 1
         v8 :double 1.0
         if: v8 != 1.0
-            Platform.text_code\line("g007 1.0, C gives 1.0" (cast: (int) (v8)))
+            sys.platform\text_code\line("g007 1.0, C gives 1.0" (cast: (int) (v8)))
             differs := 1
         v9 :double .5
         if: v9 != 0.5
-            Platform.text_code\line("g007 .5, C gives 0.5" (cast: (int) (v9)))
+            sys.platform\text_code\line("g007 .5, C gives 0.5" (cast: (int) (v9)))
             differs := 1
         v10 :double 1.
         if: v10 != 1.0
-            Platform.text_code\line("g007 1., C gives 1.0" (cast: (int) (v10)))
+            sys.platform\text_code\line("g007 1., C gives 1.0" (cast: (int) (v10)))
             differs := 1
         v11 :double 1e9
         if: v11 != 1000000000.0
-            Platform.text_code\line("g007 1e9, C gives 1000000000.0" (cast: (int) (v11)))
+            sys.platform\text_code\line("g007 1e9, C gives 1000000000.0" (cast: (int) (v11)))
             differs := 1
         v12 :double 1.25e-3
         if: v12 != 0.00125
-            Platform.text_code\line("g007 1.25e-3, C gives 0.00125" (cast: (int) (v12)))
+            sys.platform\text_code\line("g007 1.25e-3, C gives 0.00125" (cast: (int) (v12)))
             differs := 1
         v13 :float 1.0f
         if: v13 != 1.0
-            Platform.text_code\line("g007 1.0f, C gives 1.0" (cast: (int) (v13)))
+            sys.platform\text_code\line("g007 1.0f, C gives 1.0" (cast: (int) (v13)))
             differs := 1
         v14 :ldouble 1.0L
         if: v14 != 1.0
-            Platform.text_code\line("g007 1.0L, C gives 1.0" (cast: (int) (v14)))
+            sys.platform\text_code\line("g007 1.0L, C gives 1.0" (cast: (int) (v14)))
             differs := 1
         v15 :double 0x1.8p+2
         if: v15 != 6.0
-            Platform.text_code\line("g007 0x1.8p+2, C gives 6.0" (cast: (int) (v15)))
+            sys.platform\text_code\line("g007 0x1.8p+2, C gives 6.0" (cast: (int) (v15)))
             differs := 1
         v16 :double 0x1p-4
         if: v16 != 0.0625
-            Platform.text_code\line("g007 0x1p-4, C gives 0.0625" (cast: (int) (v16)))
+            sys.platform\text_code\line("g007 0x1p-4, C gives 0.0625" (cast: (int) (v16)))
             differs := 1
         return: differs

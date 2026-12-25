@@ -714,7 +714,7 @@ context_chain	context_chain.lm2	ContextChain\run	0	`context:` in the code of a m
 refused_context_write	refused_context_write.lm2	RefusedContextWrite\run	refused:11 the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) x in RefusedContextWrite\run	a direct dynamic write to a place declared without context:
 book_e120	book_e120.lm2	E120\run	0	the book's example of 17.3.3: a callee writes the place of its caller declared with context:
 book_e121	book_e121.lm2	E121\run	0	the book's example of 17.3.5: a context: line in the code of a method takes the place of its caller, 31
-interpreter_forms	interpreter_forms.lm2	InterpreterForms\run	0	p@\x, p[0]\x, a block headed by an Array TYPE and a call through a pointer of an outer level, in the interpreter
+interpreter_forms	interpreter_forms.lm2	InterpreterForms\run	0	examples: forms the interpreter gained (automatic TYPE block, pointer to a written group, \d\v, a composed Array head), asked of the interpreter itself
 interpreter_told	interpreter_told.lm2	InterpreterTold\run	0	the TYPE of an expression told without evaluating it, in the interpreter: the branch of a conditional not chosen, choose(type(EXPRESSION))
 interpreter_sys	interpreter_sys.lm2	InterpreterSys\run	0	sys.translate(S) written with the Structure alone, in the interpreter: the arena of the current Thread is handed over
 refused_path_address_record	refused_path_address_record.lm2	RefusedPathAddressRecord\run	refused:15 a form is not written yet: path_from_address_of_pointer p in RefusedPathAddressRecord\run	@p\field is (@p)\field, and p is a pointer: refused by name, never the address of the field
@@ -949,4 +949,15 @@ move_field_15	mf15.lm2	MF15\run	0	moveField (semantics, moves and copies): withi
 move_field_16	mf16.lm2	MF16\run	0	moveField (semantics, moves and copies): the call stands inside an if: (true): Item into Box cell 1, its parent is Box (mac-opus, 25 December 2026)
 move_field_17	mf17.lm2	MF17\run	0	moveField (semantics, moves and copies): two calls in one method: Item into cell 0, Other into cell 1, both parents are Box
 own_input_kept	own_input_kept.lm2	OwnInputKept\run	87	a caller whose input bears the name of a place of the owner does not hand its input down for it: 41 and 5
+catch_returns	catch_returns.lm2	CatchReturns\run	0	a method whose statements before its catch leave on every way and whose handlers return
+own_input_shared	own_input_shared.lm2	OwnInputShared\run	0	the called method stands under the group of the input: the input is its place, and the write is seen
+c_nested_call	c_nested_call.lm2	CNestedCall\run	0	mac: a call of C that is an actual of a call of C, and a call of C in a bit expression, compiled and by the interpreter
+c_macro_pointer	c_macro_pointer.lm2	CMacroPointer\run	0	mac: a pointer to a TYPE of C goes to a macro of C by that TYPE (FD_SET in glibc, sigemptyset on macOS)
 left_out_by_address	left_out_by_address.lm2	LeftOutByAddress\run	0	a method that leaves an input out of a call is handed over by its address: C calls it, and the input is what the graph holds at the time
+sljit_native	sljit_native.lm2	SljitNative\run	0	packages: sljit; SLJIT: calls of compiled kernel methods by their rows, string literals, C, interpreter and SLJIT
+interpreter_ambiguous_input	interpreter_ambiguous_input.lm2	InterpreterAmbiguousInput\run	0	examples: the interpreter refuses a name that two inputs bear (it gave 8 silently)
+root_scope	root_scope.lm2	RootScope\run	refused:15	today the walk refuses `\` as a value (form not written); when it is written this row must answer 0 and be `whole:`
+root_kept	root_kept.lm2	RootKept\run	refused:15	today the walk refuses `\` as a value (form not written); when it is written this row must answer 0 and be `whole:`
+root_climb	root_climb.lm2	RootClimb\run	0	whole: a climb by the member `parent`
+root_parent_call	root_parent_call.lm2	RootParentCall\run	0	whole: the word `parent(x)`
+door_road	door_road.lm2	DoorRoad\run	abort	own: says=fault of the classification; a door set through the address of the member stops by words

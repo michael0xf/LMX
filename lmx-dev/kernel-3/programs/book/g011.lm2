@@ -7,7 +7,7 @@ G011:
     run:
         differs :int 0
         s0 :@char """"hello""""
-        if: Memory.left_right_count\compare(s0 "hello" 6U) != 0
-            Platform.text\line("g011 book: hello")
+        if: sys.memory\left_right_count\compare(s0 "hello" 6U) != 0
+            sys.platform\text\line("g011 book: hello")
             differs := 1
         return: differs

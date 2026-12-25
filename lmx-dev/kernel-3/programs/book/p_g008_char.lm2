@@ -8,6 +8,6 @@ P_G008_CHAR:
         differs :int 0
         c :char 'a'
         if: c != 97
-            Platform.text_code\line("g008 character a, C 97" (cast: (int) (c)))
+            sys.platform\text_code\line("g008 character a, C 97" (cast: (int) (c)))
             differs := 1
         return: differs

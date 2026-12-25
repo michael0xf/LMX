@@ -13,7 +13,7 @@ ControlCalls:
         return: Dupin\calc((1)a := 9)
     run:
         value :int ControlCalls\c22()
-        Platform.text_code\line("matrix value", value)
+        sys.platform\text_code\line("matrix value", value)
         if: value != 19
             return: 1
         return: 0

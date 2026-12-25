@@ -7,11 +7,11 @@ G012:
     run:
         differs :int 0
         s0 :@char """"a"""""b""""
-        if: Memory.left_right_count\compare(s0 "a\"\"\"\"b" 7U) != 0
-            Platform.text\line("g012 four double quotes")
+        if: sys.memory\left_right_count\compare(s0 "a\"\"\"\"b" 7U) != 0
+            sys.platform\text\line("g012 four double quotes")
             differs := 1
         s1 :@char ''''a'''''b''''
-        if: Memory.left_right_count\compare(s1 "a''''b" 7U) != 0
-            Platform.text\line("g012 four single quotes")
+        if: sys.memory\left_right_count\compare(s1 "a''''b" 7U) != 0
+            sys.platform\text\line("g012 four single quotes")
             differs := 1
         return: differs

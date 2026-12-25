@@ -23,6 +23,6 @@ E096:
             NotChosen:
                 differs := 1
         if: got != 42
-            Platform.text_code\line("e096 lazy conditional, book 42" (cast: (int) (got)))
+            sys.platform\text_code\line("e096 lazy conditional, book 42" (cast: (int) (got)))
             differs := 1
         return: differs

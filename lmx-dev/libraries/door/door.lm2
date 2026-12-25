@@ -7,7 +7,7 @@ door:
     # Local, trusted input only. Enabling it is independent of message parsing.
     return: int
     answered:
-        return: Door.answered()
+        return: sys.door\answered()
     ---
     Shape:
         client :@

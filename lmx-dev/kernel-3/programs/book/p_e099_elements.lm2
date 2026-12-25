@@ -9,7 +9,7 @@ ArrayCopyProbe:
         reference :@[]int @source
         reference[0] := 99
         if: destination[0] != 8 || source[0] != 99 || reference[0] != 99
-            Platform.text\line("e099 elements, book 8 99 99")
+            sys.platform\text\line("e099 elements, book 8 99 99")
             Seen\differs := 1
 
 Seen:

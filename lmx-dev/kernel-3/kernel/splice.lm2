@@ -25,7 +25,9 @@ immutable:
             name :int 3
             named :int 4
             graph :int 5
-            width :int 6
+            # 1 where the method was found to ask nothing of the kernel's graph when its kernel was walked
+            free :int 6
+            width :int 7
         ---
         kind_to_ref_char:
             kind :int
@@ -52,6 +54,7 @@ immutable:
             name :@char
             count :size_t
             graph :int
+            free :int
             return: @char
             # the mark of a piece as a new C text: `/*@ kind`, the name where the piece is a function's, `graph` where it takes the pointer to the graph, `*/`; 0 where
             # memory is short
@@ -60,12 +63,26 @@ immutable:
                 if: out = 0
                     return: 0
                 made :@char 0
-                if: LowerOut\text_word_to_int\add(out "/*@ ") = 0 && LowerOut\text_word_to_int\add(out Splice\kind_to_ref_char\spelled(kind)) = 0 && (count = 0U || (LowerOut\text_char_to_int\put(out ' ') = 0 && LowerOut\text_bytes_count_to_int\add(out name count) = 0)) && (graph = 0 || LowerOut\text_word_to_int\add(out " graph") = 0) && LowerOut\text_word_to_int\add(out "*/\n") = 0
+                if: LowerOut\text_word_to_int\add(out "/*@ ") = 0 && LowerOut\text_word_to_int\add(out Splice\kind_to_ref_char\spelled(kind)) = 0 && (count = 0U || (LowerOut\text_char_to_int\put(out ' ') = 0 && LowerOut\text_bytes_count_to_int\add(out name count) = 0)) && (graph = 0 || LowerOut\text_word_to_int\add(out " graph") = 0) && (free = 0 || LowerOut\text_word_to_int\add(out " free") = 0) && LowerOut\text_word_to_int\add(out "*/\n") = 0
                     made := (cast: (@char) Memory\count_size\allocate(out\used + 1U 1U))
                     if: made != 0
                         Memory\destination_source_count\copy(made out\bytes out\used)
                 LowerOut\text_to_int\release(out)
                 return: made
+        ---
+        # 1 where some piece of the table of pieces says that its method asks nothing of the kernel's graph: a C that says it of none was made before that was said
+        table_count_to_int:
+            table :@size_t
+            count :size_t
+            return: int
+            freed:
+                i :size_t 0U
+                while: i < count
+                    row :@size_t table + i * (cast: (size_t) Splice\word\width)
+                    if: row[Splice\word\free] != 0U
+                        return: 1
+                    i := i + 1U
+                return: 0
         ---
         text_count_start_word_to_int:
             text :@char
@@ -500,6 +517,7 @@ immutable:
                 row[Splice\word\name] := 0U
                 row[Splice\word\named] := 0U
                 row[Splice\word\graph] := 0U
+                row[Splice\word\free] := 0U
                 at := at + length
                 if: at < count && text[at] = ' '
                     at := at + 1U
@@ -508,6 +526,9 @@ immutable:
                     at := at + row[Splice\word\named]
                     if: Splice\text_count_start_word_to_int\begins(text count at " graph") != 0
                         row[Splice\word\graph] := 1U
+                        at := at + 6U
+                    if: Splice\text_count_start_word_to_int\begins(text count at " free") != 0
+                        row[Splice\word\free] := 1U
                 return: 0
         ---
         text_row_to_int:

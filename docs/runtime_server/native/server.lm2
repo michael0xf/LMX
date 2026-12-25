@@ -52,14 +52,14 @@ mcp_server:
         return: @char
         read:
             size :size_t 0U
-            source :@char Platform.path_out_count\read(path @size)
+            source :@char sys.platform\path_out_count\read(path @size)
             if: source = 0
                 return: 0
-            text :@char (cast: (@char) Memory.count_size\allocate(size + 1U 1U))
+            text :@char (cast: (@char) sys.memory\count_size\allocate(size + 1U 1U))
             if: text != 0
                 c.memcpy(text source size)
                 text[size] := 0
-            Memory.address\free(source)
+            sys.memory\address\free(source)
             return: text
     describe:
         session :@Session
@@ -71,7 +71,7 @@ mcp_server:
                 return: http.reply\text(req 503 "No description")
             info :@char mcp_server.file\read("session.md")
             if: info = 0
-                Memory.address\free(doc)
+                sys.memory\address\free(doc)
                 return: http.reply\text(req 503 "No session description")
             schema :@char c.cJSON_PrintUnformatted(session\listing)
             hello :@char 0
@@ -81,8 +81,8 @@ mcp_server:
             if: hello != 0
                 header := hello
             reply :@char c.sqlite3_mprintf("%s\n%s\n\n## Provider\n\n%s\n\n## tools/list\n\n%s\n" doc info header schema)
-            Memory.address\free(doc)
-            Memory.address\free(info)
+            sys.memory\address\free(doc)
+            sys.memory\address\free(info)
             c.cJSON_free(schema)
             c.cJSON_free(hello)
             if: reply = 0

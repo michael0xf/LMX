@@ -103,18 +103,18 @@ mcp_checks:
         return: @KernelLmx
         read:
             path :[4096]char
-            if: Platform.buffer_size\binary(@path[0] 4096U) = 0
+            if: sys.platform\buffer_size\binary(@path[0] 4096U) = 0
                 return: 0
             named :@char Stub.program_bytes_count\name(@path[0] c.strlen(@path[0]))
             if: named = 0
                 return: 0
             count :size_t 0U
-            text :@char Platform.path_out_count\read(named @count)
-            Memory.address\free(named)
+            text :@char sys.platform\path_out_count\read(named @count)
+            sys.memory\address\free(named)
             if: text = 0
                 return: 0
             graph :@KernelLmx L1Graph.arena_bytes_count\read(arena text count)
-            Memory.address\free(text)
+            sys.memory\address\free(text)
             return: graph
     lower:
         arena :@KernelArena
@@ -528,11 +528,11 @@ mcp_checks:
         return: @c.cJSON
         read:
             size :size_t 0U
-            raw :@char Platform.path_out_count\read(path @size)
+            raw :@char sys.platform\path_out_count\read(path @size)
             if: raw = 0
                 return: 0
             saved :@c.cJSON c.cJSON_ParseWithLength(raw size)
-            Memory.address\free(raw)
+            sys.memory\address\free(raw)
             key :@char mcp_checks.field\text(saved "reportId")
             if: key = 0 || c.strcmp(key id) != 0
                 c.cJSON_Delete(saved)

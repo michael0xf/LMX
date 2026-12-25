@@ -42,6 +42,6 @@ ViewSlotsTranslated:
         errors :@@ (cast: (@@) answer\errors\storage)
         first :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) errors[0])\storage)
         if: first\rule != 0
-            Platform.text_count\line((cast: (@char) first\rule\storage) length(first\rule))
+            sys.platform\text_count\line((cast: (@char) first\rule\storage) length(first\rule))
         return: 0
 end: ViewSlotsTranslated

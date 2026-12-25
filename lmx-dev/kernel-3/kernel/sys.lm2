@@ -6,6 +6,97 @@
 immutable:
     sys:
         import: @layout
+        # WHAT A PROGRAM IS GIVEN of the kernel's own modules Platform and Memory, by the same member paths (`sys.platform\text\line`): plain methods that call
+        # them; only what programs call. The kernel itself names its modules as before
+        # the kernel's member a package `door` calls, beside platform and memory (fable_pc's sheet)
+        door:
+            return: int
+            answered:
+                return: Door\answered()
+        platform:
+            buffer_size:
+                buffer :@char
+                size :size_t
+                return: @char
+                binary:
+                    return: Platform\buffer_size\binary(buffer size)
+            directory:
+                directory :@
+                close:
+                    Platform\directory\close(directory)
+            directory_to_ref_char:
+                directory :@
+                return: @char
+                next_name:
+                    return: Platform\directory_to_ref_char\next_name(directory)
+            name:
+                name :@char
+                return: @char
+                environment:
+                    return: Platform\name\environment(name)
+            path:
+                path :@char
+                return: @
+                open_directory:
+                    return: Platform\path\open_directory(path)
+            path_out_count:
+                path :@char
+                out_count :@size_t
+                return: @char
+                read:
+                    return: Platform\path_out_count\read(path out_count)
+            text:
+                text :@char
+                line:
+                    Platform\text\line(text)
+            text_code:
+                text :@char
+                code :int
+                line:
+                    Platform\text_code\line(text code)
+            text_count:
+                text :@char
+                count :size_t
+                line:
+                    Platform\text_count\line(text count)
+            uint64_t:
+                return: uint64_t
+                read:
+                    return: Platform\uint64_t\read()
+        memory:
+            address:
+                address :@
+                free:
+                    Memory\address\free(address)
+            count_size:
+                count :size_t
+                size :size_t
+                return: @
+                allocate:
+                    return: Memory\count_size\allocate(count size)
+            destination_source_count:
+                destination :@
+                source :@
+                count :size_t
+                copy:
+                    Memory\destination_source_count\copy(destination source count)
+            flag_value:
+                flag :@int
+                value :int
+                store:
+                    Memory\flag_value\store(flag value)
+            left_right_count:
+                left :@
+                right :@
+                count :size_t
+                return: int
+                compare:
+                    return: Memory\left_right_count\compare(left right count)
+            text:
+                text :@char
+                return: size_t
+                measure:
+                    return: Memory\text\measure(text)
         # fromLmx: a source text, a char array; toLmx: a Structure
         arena :@KernelArena
         operand :@KernelLmx

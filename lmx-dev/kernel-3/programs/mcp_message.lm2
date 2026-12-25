@@ -10,7 +10,7 @@ include: "<string.h>"
 # run gives as client, because the README says the handler's addresses are valid only until it returns.
 # The formals of each method are the DATA of its group (as tests/door_text.lm2 does). A method's own body has no `return: int` line: the
 # group says the result (as programs/layout_import.lm2 and programs/array_pointer.lm2 do). In a program file the kernel's groups are named by
-# the dot (as programs/layout_import.lm2 has Platform.text). run answers 0, or the number of the first check that gives another answer.
+# the dot (as programs/layout_import.lm2 has sys.platform\text). run answers 0, or the number of the first check that gives another answer.
 #
 # The buffer (1024 bytes, cleared before each message): byte 1 is '1' when the handler was called; byte 2 is '1' when the dump of the permitted
 # node reads back into an equal one and its method reads back the same; byte 3 is '1' when the handler got no method; byte 4 is '1' when the

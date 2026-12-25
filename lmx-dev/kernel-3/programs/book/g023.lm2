@@ -12,9 +12,9 @@ G023:
     run:
         differs :int 0
         if: Point\int\x != 4
-            Platform.text_code\line("g023 x" (cast: (int) (Point\int\x)))
+            sys.platform\text_code\line("g023 x" (cast: (int) (Point\int\x)))
             differs := 1
         if: Point\int\y != 5
-            Platform.text_code\line("g023 y" (cast: (int) (Point\int\y)))
+            sys.platform\text_code\line("g023 y" (cast: (int) (Point\int\y)))
             differs := 1
         return: differs

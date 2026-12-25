@@ -27,7 +27,7 @@ mcp_query:
         return: int
         stop:
             end :@uint64_t (cast: (@uint64_t) data)
-            return: Platform.uint64_t\read() >= end@
+            return: sys.platform\uint64_t\read() >= end@
     fresh:
         root :@char
         db :@
@@ -223,7 +223,7 @@ mcp_query:
             c.sqlite3_limit(db c.SQLITE_LIMIT_COLUMN 128)
             if: c.sqlite3_set_authorizer(db, (cast: (@) @(mcp_query.permission\allow)), 0) != 0
                 return: 0
-            deadline :uint64_t Platform.uint64_t\read() + (cast: (uint64_t) timeout)
+            deadline :uint64_t sys.platform\uint64_t\read() + (cast: (uint64_t) timeout)
             c.sqlite3_progress_handler(db, 1000, (cast: (@) @(mcp_query.time\stop)), (cast: (@) @deadline))
             stmt :@c.sqlite3_stmt 0
             rest :@char 0

@@ -27,7 +27,7 @@ OwnerLent:
             slots :@@ (cast: (@@) answer\errors\storage)
             first :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) slots[0])\storage)
             if: first\rule != 0
-                Platform.text_count\line((cast: (@char) first\rule\storage) length(first\rule))
+                sys.platform\text_count\line((cast: (@char) first\rule\storage) length(first\rule))
         if: length(answer\errors) = 0U || answer\l1 != 0
             return: 4
         return: 0

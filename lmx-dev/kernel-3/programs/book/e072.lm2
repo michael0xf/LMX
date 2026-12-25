@@ -12,6 +12,6 @@ E072:
     run:
         differs :int 0
         if: Holder\model\a != 1
-            Platform.text_code\line("e072 Holder model a" (cast: (int) (Holder\model\a)))
+            sys.platform\text_code\line("e072 Holder model a" (cast: (int) (Holder\model\a)))
             differs := 1
         return: differs

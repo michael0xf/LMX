@@ -12,12 +12,12 @@ E110:
             c := 3
         (c b a) := (a b c)
         if: c != 1
-            Platform.text_code\line("e110 c, book 1" (cast: (int) (c)))
+            sys.platform\text_code\line("e110 c, book 1" (cast: (int) (c)))
             differs := 1
         if: b != 2
-            Platform.text_code\line("e110 b, book 2" (cast: (int) (b)))
+            sys.platform\text_code\line("e110 b, book 2" (cast: (int) (b)))
             differs := 1
         if: a != 3
-            Platform.text_code\line("e110 a, book 3" (cast: (int) (a)))
+            sys.platform\text_code\line("e110 a, book 3" (cast: (int) (a)))
             differs := 1
         return: differs

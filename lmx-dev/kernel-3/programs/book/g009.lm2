@@ -8,7 +8,7 @@ G009:
         differs :int 0
         s0 :@char "physical\
 line break"
-        if: Memory.left_right_count\compare(s0 "physicalline break" 19U) != 0
-            Platform.text\line("g009 spliced")
+        if: sys.memory\left_right_count\compare(s0 "physicalline break" 19U) != 0
+            sys.platform\text\line("g009 spliced")
             differs := 1
         return: differs

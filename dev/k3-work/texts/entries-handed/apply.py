@@ -1,6 +1,6 @@
 # apply.py KERNELFOLDER: the address of a method of a general signature (Calls\Body, Calls\Host) that needs places of an owner above is allowed only as an actual of a call of a method: handed on, it is the body of
 # another Thread, where the entry's copies are right (tests/running.lm2). Kept in a place, called, or given to a function of C it may be called while the owner is active: there the active place is due (LMX_semantics 17.2)
-# and the entry cannot find it. Refused by words, 15. layout.lm2, walk.lm2, by words; after ../entries.
+# and the entry cannot find it. Refused by words, 15. layout.lm2, walk.lm2, by words; after ../own-name and ../entries.
 import sys,os
 F=sys.argv[1]; T={}; E={}; N={}
 def lay(f,o,w):
@@ -89,27 +89,5 @@ lay('walk.lm2','''        state_entry_to_int:
         ---
         state_entry_to_int:
             state :@WalkState
-''')
-# a word that is a place of the group itself, or of a level between, is that place and names no Structure above it: the input `lexical` of a general signature is no call of a group `lexical`
-lay('walk.lm2','''                                    while: found = 0 && level_node != 0
-                                        found := Walk\\state_holder_name_to_ref_lmx\\level(state level_node word)
-                                        level_node := level_node\\parent
-''','''                                    met_already :int (cast: (int) (found != 0))
-                                    while: found = 0 && level_node != 0
-                                        found := Walk\\state_holder_name_to_ref_lmx\\level(state level_node word)
-                                        level_node := level_node\\parent
-                                    if: found != 0 && met_already = 0
-                                        level_node := node
-                                        while: found != 0 && level_node != 0 && level_node != found\\parent
-                                            level_cells :@@ (cast: (@@) level_node\\storage)
-                                            level_at :size_t 0U
-                                            while: found != 0 && level_at < length(level_node)
-                                                if: Names\\arena_slot\\lookup(arena level_cells + level_at) = word
-                                                    level_kind :int Printer\\arena_place\\field(arena level_cells + level_at)
-                                                    if: level_kind = Printer\\field\\declaration || level_kind = Printer\\field\\record
-                                                        found := 0
-                                                level_at := level_at + 1U
-                                            if: found != 0
-                                                level_node := level_node\\parent
 ''')
 for f in T: open(os.path.join(F,f),'w',encoding='utf-8',newline='').write(T[f].replace('\n','\r\n') if E[f] else T[f]); print(f,N[f])

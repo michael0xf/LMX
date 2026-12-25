@@ -1,10 +1,10 @@
-# entries-handed: the address of a method that needs a place of an active owner is handed to a call, not kept (mac-opus, 25 December 2026; after ../entries)
+# entries-handed: the address of a method that needs a place of an active owner is handed to a call, not kept (mac-opus, 25 December 2026; after ../own-name)
 
 An entry gives a method the places of an owner above as COPIES filled from the graph. For the body of another Thread that is right (`tests/running.lm2`, `isolation`). Where the program itself calls the address while the owner is active, the ACTIVE place is due (LMX_semantics 17.2: «The active frame of `outer` supplies the place»), and the compiled program gave another number in silence: 6 and 6 for the interpreter's 6 and 7. Older than the entries: since 58b235cb2.
 
 **The rule now** (fable_pc, 25 December): the address of a method of a general signature that needs such a place is written only where it is itself an actual of a call of a method, bare, under `@`, in round brackets or under a cast. Kept in a place, called, or given to a function of C it is refused, 15, by the names of the method and of the place. A method that needs no such place is kept and called as before.
 
-**Beside it**: a group whose input bears the name of another group was taken to call that group, and got its needs: every general signature has the input `lexical`, and a group is often named `lexical` too. A word that is a place of the group itself, or of a level between, now names that place. Before, this gave a hidden formal too many; with the refusal it would have refused a right program (`address_handed`).
+**Beside it**: ../own-name, a part of its own, without which this refusal would refuse a right program (`address_handed`).
 
 ## OPEN, owed by the record of the owner's active frame
 A method that RECEIVES the address and calls it in the same Thread while the owner is active still works on the copy: `../entries/open/entry_own_through.lm2` gives 66, due is 67. The rule cannot see it at the address. fable_pc has the shape of the mend (a record of the owner's places in the Thread's frame, set at its beginning, restored at every exit); before it is designed one thing is to be settled: `running.lm2` 263–269 invokes a body bound into a graph in the same Thread and expects the graph's value, not the active one.
@@ -16,4 +16,4 @@ Calls of one translation of 213's kernel (Mac): 2 459.3 M without it, 2 460.2 M 
 ## Checked before the proof
 By the tool that built itself: the three rows; the thirteen tests of the table that take such addresses, `running` among them.
 
-PROOF: not begun.
+PROOF (RP24, over b1a3a1c75, with ../own-name, ../entries and ../block-path): running, not ended.

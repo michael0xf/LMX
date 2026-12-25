@@ -1,0 +1,48 @@
+include: "<stddef.h>"
+# a cell of a Structure by its number, read and written: «Through a raw view of Structure storage, `struct[5] := @newField` replaces the address stored in a slot» (LMX_semantics 13.7)
+CellStore:
+    import: @layout
+    Item:
+        value :int 7
+    Other:
+        value :int 8
+    Box:
+        first :@ 0
+        second :@ 0
+        third :@ 0
+    return: int
+    run:
+        item :lmx @Item
+        box :lmx @Box
+        raw :@KernelLmx (cast: (@KernelLmx) @Box)
+        cells :@@ (cast: (@@) raw\storage)
+        above :@ (cast: (@) parent(item))
+        kept :@ cells[2]
+        # by a place of TYPE lmx
+        box[1] := @Item
+        if: cells[1] != (cast: (@) @Item)
+            return: 1
+        # by the name of the Structure, the number computed
+        k :int 0
+        Box[k] := @Other
+        if: cells[0] != (cast: (@) @Other)
+            return: 2
+        # read by both, compared, and taken into places
+        if: box[0] != @Other || Box[1] != @Item || box[1] = Box[0]
+            return: 3
+        back :lmx Box[1]
+        if: back != item
+            return: 4
+        # an address goes from a cell to a cell, and a 0
+        box[2] := Box[1]
+        if: cells[2] != cells[1]
+            return: 5
+        box[2] := 0
+        if: cells[2] != 0
+            return: 6
+        Box[2] := kept
+        # the parent of what was stored is what it was
+        if: (cast: (@) parent(item)) != above
+            return: 7
+        return: 0
+end: CellStore

@@ -11,4 +11,4 @@ The first form asked every path «do you end at a block?» before its own answer
 
 PROOF of the first form (RP21, macOS, 25 December, over 212, 222390610, by the short way, with wide-operands, address-row, called-pointer and named-blocks-2): generations equal, C 16dc18799ff81994; the C and text of main by the two tools the same; 255 cases asked, 255 passed.
 
-PROOF of this form (RP23, over 213): running, not ended.
+PROOF of this form (RP23, macOS, 25 December, over b1a3a1c75, which is 213 with the author's patch of the doors; together with ../entries): generations equal, C 85b3da6a21829ac4; 266 cases asked, 266 passed. The C of main differs in nothing but the field `address` of ../entries; its text is the same.

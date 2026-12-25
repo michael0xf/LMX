@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# an inner block reads and writes the outer occurrence: 28
+REPEATED_LOCAL_INNER:
+    import: @layout
+    return: int
+    run:
+        a :int 1
+        a :int 5
+        if: (1)a = 5
+            (0)a := 2
+            (1)a := (1)a + 3
+        return: (0)a * 10 + (1)a

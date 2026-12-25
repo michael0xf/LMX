@@ -1,0 +1,7 @@
+repeated_local	repeated_local.lm2	REPEATED_LOCAL\run	19	examples: the two occurrences read and written by number
+repeated_local_three	repeated_local_three.lm2	REPEATED_LOCAL_THREE\run	39	examples: three locals of two TYPEs, one in a block that declares
+repeated_local_inner	repeated_local_inner.lm2	REPEATED_LOCAL_INNER\run	28	examples: an inner block reads and writes the outer occurrences
+repeated_local_bare_read	repeated_local_bare_read.lm2	REPEATED_LOCAL_BARE_READ\run	refused:11 the name is declared more than once at this level; write (i)name in REPEATED_LOCAL_BARE_READ\run	examples: a bare read of a name declared twice
+repeated_local_bare_write	repeated_local_bare_write.lm2	REPEATED_LOCAL_BARE_WRITE\run	refused:11 the name is declared more than once at this level; write (i)name in REPEATED_LOCAL_BARE_WRITE\run	examples: a bare write of a name declared twice
+repeated_local_no_such	repeated_local_no_such.lm2	REPEATED_LOCAL_NO_SUCH\run	refused:11 the occurrence selects no field of that name	examples: a number that is not there
+interpreter_repeated_names	interpreter_repeated_names.lm2	InterpreterRepeatedNames\run	0	examples: the same six texts asked of the interpreter

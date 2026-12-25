@@ -1,0 +1,110 @@
+include: "<stddef.h>"
+
+# A CALL THAT GIVES NO VALUE, IN THE INTERPRETER (25 December 2026; LMX_semantics: «Bare return exits without a value; ordinary completion of the body likewise leaves the call without a return
+# value»): the call itself goes, whatever its group describes, and only a use of its value is refused. Each case is a text of its own; the number of the case that failed, 0 where all are right
+InterpreterNoValue:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        failed :int 0
+        # M\ends(@n); n
+        if: InterpreterNoValue\text_expected\gives("G:\n    k :int 0\n    M:\n        out :@int\n        return: int\n        ends:\n            out@ := out@ + 1\n        leaves:\n            out@ := out@ + 2\n            return\n        sometimes:\n            if: out@ > 5\n                return: 7\n            out@ := out@ + 4\n    P:\n        out :@int\n        does:\n            out@ := out@ + 8\n    return: int\n    run:\n        n :int 0\n        x :int 3\n        M\\ends(@n)\n        return: n\n" 1ULL) = 0
+            c.printf("case 1\n")
+            failed := 1
+        # M\leaves(@n); n
+        if: InterpreterNoValue\text_expected\gives("G:\n    k :int 0\n    M:\n        out :@int\n        return: int\n        ends:\n            out@ := out@ + 1\n        leaves:\n            out@ := out@ + 2\n            return\n        sometimes:\n            if: out@ > 5\n                return: 7\n            out@ := out@ + 4\n    P:\n        out :@int\n        does:\n            out@ := out@ + 8\n    return: int\n    run:\n        n :int 0\n        x :int 3\n        M\\leaves(@n)\n        return: n\n" 2ULL) = 0
+            c.printf("case 2\n")
+            failed := 2
+        # P\does(@n); M\ends(@n); n
+        if: InterpreterNoValue\text_expected\gives("G:\n    k :int 0\n    M:\n        out :@int\n        return: int\n        ends:\n            out@ := out@ + 1\n        leaves:\n            out@ := out@ + 2\n            return\n        sometimes:\n            if: out@ > 5\n                return: 7\n            out@ := out@ + 4\n    P:\n        out :@int\n        does:\n            out@ := out@ + 8\n    return: int\n    run:\n        n :int 0\n        x :int 3\n        P\\does(@n)\n        M\\ends(@n)\n        return: n\n" 9ULL) = 0
+            c.printf("case 3\n")
+            failed := 3
+        # n := 6; M\sometimes(@n)
+        if: InterpreterNoValue\text_expected\gives("G:\n    k :int 0\n    M:\n        out :@int\n        return: int\n        ends:\n            out@ := out@ + 1\n        leaves:\n            out@ := out@ + 2\n            return\n        sometimes:\n            if: out@ > 5\n                return: 7\n            out@ := out@ + 4\n    P:\n        out :@int\n        does:\n            out@ := out@ + 8\n    return: int\n    run:\n        n :int 0\n        x :int 3\n        n := 6\n        return: M\\sometimes(@n)\n" 7ULL) = 0
+            c.printf("case 4\n")
+            failed := 4
+        # M\sometimes(@n); n
+        if: InterpreterNoValue\text_expected\gives("G:\n    k :int 0\n    M:\n        out :@int\n        return: int\n        ends:\n            out@ := out@ + 1\n        leaves:\n            out@ := out@ + 2\n            return\n        sometimes:\n            if: out@ > 5\n                return: 7\n            out@ := out@ + 4\n    P:\n        out :@int\n        does:\n            out@ := out@ + 8\n    return: int\n    run:\n        n :int 0\n        x :int 3\n        M\\sometimes(@n)\n        return: n\n" 4ULL) = 0
+            c.printf("case 5\n")
+            failed := 5
+        # x := M\ends(@n); x
+        if: InterpreterNoValue\text_expected\gives("G:\n    k :int 0\n    M:\n        out :@int\n        return: int\n        ends:\n            out@ := out@ + 1\n        leaves:\n            out@ := out@ + 2\n            return\n        sometimes:\n            if: out@ > 5\n                return: 7\n            out@ := out@ + 4\n    P:\n        out :@int\n        does:\n            out@ := out@ + 8\n    return: int\n    run:\n        n :int 0\n        x :int 3\n        x := M\\ends(@n)\n        return: x\n" 0ULL "a call that gives no value is used as a value") = 0
+            c.printf("case 6\n")
+            failed := 6
+        # y :int M\leaves(@n); y
+        if: InterpreterNoValue\text_expected\gives("G:\n    k :int 0\n    M:\n        out :@int\n        return: int\n        ends:\n            out@ := out@ + 1\n        leaves:\n            out@ := out@ + 2\n            return\n        sometimes:\n            if: out@ > 5\n                return: 7\n            out@ := out@ + 4\n    P:\n        out :@int\n        does:\n            out@ := out@ + 8\n    return: int\n    run:\n        n :int 0\n        x :int 3\n        y :int M\\leaves(@n)\n        return: y\n" 0ULL "a call that gives no value is used as a value") = 0
+            c.printf("case 7\n")
+            failed := 7
+        # M\sometimes(@n)
+        if: InterpreterNoValue\text_expected\gives("G:\n    k :int 0\n    M:\n        out :@int\n        return: int\n        ends:\n            out@ := out@ + 1\n        leaves:\n            out@ := out@ + 2\n            return\n        sometimes:\n            if: out@ > 5\n                return: 7\n            out@ := out@ + 4\n    P:\n        out :@int\n        does:\n            out@ := out@ + 8\n    return: int\n    run:\n        n :int 0\n        x :int 3\n        return: M\\sometimes(@n)\n" 0ULL "a call that gives no value is used as a value") = 0
+            c.printf("case 8\n")
+            failed := 8
+        # M\ends(@n) + 1
+        if: InterpreterNoValue\text_expected\gives("G:\n    k :int 0\n    M:\n        out :@int\n        return: int\n        ends:\n            out@ := out@ + 1\n        leaves:\n            out@ := out@ + 2\n            return\n        sometimes:\n            if: out@ > 5\n                return: 7\n            out@ := out@ + 4\n    P:\n        out :@int\n        does:\n            out@ := out@ + 8\n    return: int\n    run:\n        n :int 0\n        x :int 3\n        return: M\\ends(@n) + 1\n" 0ULL "a call that gives no value is used as a value") = 0
+            c.printf("case 9\n")
+            failed := 9
+        # 1 - M\ends(@n)
+        if: InterpreterNoValue\text_expected\gives("G:\n    k :int 0\n    M:\n        out :@int\n        return: int\n        ends:\n            out@ := out@ + 1\n        leaves:\n            out@ := out@ + 2\n            return\n        sometimes:\n            if: out@ > 5\n                return: 7\n            out@ := out@ + 4\n    P:\n        out :@int\n        does:\n            out@ := out@ + 8\n    return: int\n    run:\n        n :int 0\n        x :int 3\n        return: 1 - M\\ends(@n)\n" 0ULL "a call that gives no value is used as a value") = 0
+            c.printf("case 10\n")
+            failed := 10
+        # if: M\ends(@n) x := 4; x
+        if: InterpreterNoValue\text_expected\gives("G:\n    k :int 0\n    M:\n        out :@int\n        return: int\n        ends:\n            out@ := out@ + 1\n        leaves:\n            out@ := out@ + 2\n            return\n        sometimes:\n            if: out@ > 5\n                return: 7\n            out@ := out@ + 4\n    P:\n        out :@int\n        does:\n            out@ := out@ + 8\n    return: int\n    run:\n        n :int 0\n        x :int 3\n        if: M\\ends(@n)\n            x := 4\n        return: x\n" 0ULL "a call that gives no value is used as a value") = 0
+            c.printf("case 11\n")
+            failed := 11
+        # -M\ends(@n)
+        if: InterpreterNoValue\text_expected\gives("G:\n    k :int 0\n    M:\n        out :@int\n        return: int\n        ends:\n            out@ := out@ + 1\n        leaves:\n            out@ := out@ + 2\n            return\n        sometimes:\n            if: out@ > 5\n                return: 7\n            out@ := out@ + 4\n    P:\n        out :@int\n        does:\n            out@ := out@ + 8\n    return: int\n    run:\n        n :int 0\n        x :int 3\n        return: -M\\ends(@n)\n" 0ULL "a call that gives no value is used as a value") = 0
+            c.printf("case 12\n")
+            failed := 12
+        # x + (M\ends(@n) = 0 ? 1 : 2)
+        if: InterpreterNoValue\text_expected\gives("G:\n    k :int 0\n    M:\n        out :@int\n        return: int\n        ends:\n            out@ := out@ + 1\n        leaves:\n            out@ := out@ + 2\n            return\n        sometimes:\n            if: out@ > 5\n                return: 7\n            out@ := out@ + 4\n    P:\n        out :@int\n        does:\n            out@ := out@ + 8\n    return: int\n    run:\n        n :int 0\n        x :int 3\n        return: x + (M\\ends(@n) = 0 ? 1 : 2)\n" 0ULL "a call that gives no value is used as a value") = 0
+            c.printf("case 13\n")
+            failed := 13
+        # x += M\ends(@n); x
+        if: InterpreterNoValue\text_expected\gives("G:\n    k :int 0\n    M:\n        out :@int\n        return: int\n        ends:\n            out@ := out@ + 1\n        leaves:\n            out@ := out@ + 2\n            return\n        sometimes:\n            if: out@ > 5\n                return: 7\n            out@ := out@ + 4\n    P:\n        out :@int\n        does:\n            out@ := out@ + 8\n    return: int\n    run:\n        n :int 0\n        x :int 3\n        x += M\\ends(@n)\n        return: x\n" 0ULL "a call that gives no value is used as a value") = 0
+            c.printf("case 14\n")
+            failed := 14
+        # P\does(@n) + 1
+        if: InterpreterNoValue\text_expected\gives("G:\n    k :int 0\n    M:\n        out :@int\n        return: int\n        ends:\n            out@ := out@ + 1\n        leaves:\n            out@ := out@ + 2\n            return\n        sometimes:\n            if: out@ > 5\n                return: 7\n            out@ := out@ + 4\n    P:\n        out :@int\n        does:\n            out@ := out@ + 8\n    return: int\n    run:\n        n :int 0\n        x :int 3\n        return: P\\does(@n) + 1\n" 0ULL "a call that gives no value is used as a value") = 0
+            c.printf("case 16\n")
+            failed := 16
+        # !M\ends(@n)
+        if: InterpreterNoValue\text_expected\gives("G:\n    k :int 0\n    M:\n        out :@int\n        return: int\n        ends:\n            out@ := out@ + 1\n        leaves:\n            out@ := out@ + 2\n            return\n        sometimes:\n            if: out@ > 5\n                return: 7\n            out@ := out@ + 4\n    P:\n        out :@int\n        does:\n            out@ := out@ + 8\n    return: int\n    run:\n        n :int 0\n        x :int 3\n        return: !M\\ends(@n)\n" 0ULL "a call that gives no value is used as a value") = 0
+            c.printf("case 17\n")
+            failed := 17
+        # M\ends(@n) && 1
+        if: InterpreterNoValue\text_expected\gives("G:\n    k :int 0\n    M:\n        out :@int\n        return: int\n        ends:\n            out@ := out@ + 1\n        leaves:\n            out@ := out@ + 2\n            return\n        sometimes:\n            if: out@ > 5\n                return: 7\n            out@ := out@ + 4\n    P:\n        out :@int\n        does:\n            out@ := out@ + 8\n    return: int\n    run:\n        n :int 0\n        x :int 3\n        return: M\\ends(@n) && 1\n" 0ULL "a call that gives no value is used as a value") = 0
+            c.printf("case 18\n")
+            failed := 18
+        return: failed
+end: InterpreterNoValue

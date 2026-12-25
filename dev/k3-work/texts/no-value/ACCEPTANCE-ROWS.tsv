@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_no_value	interpreter_no_value.lm2	InterpreterNoValue\run	0	a method that ends without return: or leaves by a bare return gives no value: the call goes, a use of the value is refused

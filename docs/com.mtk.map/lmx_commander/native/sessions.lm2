@@ -1,3 +1,11 @@
+include: "<errno.h>"
+include: "<fcntl.h>"
+include: "<signal.h>"
+include: "<sys/ioctl.h>"
+include: "<sys/types.h>"
+include: "<sys/wait.h>"
+include: "<termios.h>"
+include: "<unistd.h>"
 include: "<stdio.h>"
 include: "<stdlib.h>"
 include: "<string.h>"
@@ -12,7 +20,9 @@ NcSessions:
     Job:
         label :@char 0
         id :int 0
-        port :@ 0
+        pid :int 0
+        output :int -1
+        input :int -1
         vt :@ 0
         height :int 0
         width :int 0
@@ -30,6 +40,203 @@ NcSessions:
         end :int 0
         scratch :@char 0
     ---
+    # POSIX port. Keep the child's file descriptors blocking. Only the
+    # parent's pipe ends or terminal master are used by the event loop.
+    terminal:
+        fd :int
+        rows :int
+        cols :int
+        return: int
+        size:
+            shape :c.NcTerminalSize sys.c\zero(c.NcTerminalSize)
+            shape\ws_row := rows
+            shape\ws_col := cols
+            return: c.ioctl(fd c.TIOCSWINSZ @shape)
+    endpoint:
+        fd :int
+        return: int
+        prepare:
+            flags :int c.fcntl(fd c.F_GETFL)
+            if: flags < 0 || c.fcntl(fd c.F_SETFD c.FD_CLOEXEC) < 0
+                return: -1
+            return: c.fcntl(fd c.F_SETFL (flags | c.O_NONBLOCK))
+    # Three pairs in one temporary table. Output is the master/slave pair
+    # for a PTY, or the child's stdout pipe. Input is the separate stdin
+    # pipe in plain mode. Ready carries errors only and closes on exec.
+    child:
+        cwd :@char
+        cmd :@char
+        tty :int
+        output :@int
+        input :@int
+        ready :@int
+        return: int
+        exec:
+            c.close(ready[0])
+            c.close(output[0])
+            source :int output[1]
+            if: tty = 0
+                source := input[0]
+                c.close(input[1])
+            if: c.setsid() < 0 || (tty && c.ioctl(output[1] c.TIOCSCTTY 0) < 0)
+                return: -1
+            if: c.dup2(source 0) < 0 || c.dup2(output[1] 1) < 0 || c.dup2(output[1] 2) < 0 || c.chdir(cwd) < 0
+                return: -1
+            c.close(output[1])
+            if: tty = 0
+                c.close(input[0])
+            c.signal(c.SIGINT c.SIG_DFL)
+            c.signal(c.SIGQUIT c.SIG_DFL)
+            c.signal(c.SIGPIPE c.SIG_DFL)
+            c.signal(c.SIGHUP c.SIG_DFL)
+            c.signal(c.SIGTERM c.SIG_DFL)
+            c.signal(c.SIGTSTP c.SIG_DFL)
+            if: tty && c.setenv("TERM" "xterm-256color" 1) != 0
+                return: -1
+            return: c.execl("/bin/sh" "sh" "-c" cmd (cast: (@char) 0))
+    spawn:
+        record :@Job
+        cwd :@char
+        cmd :@char
+        tty :int
+        output :@int
+        input :@int
+        ready :@int
+        return: int
+        connect:
+            if: c.pipe(ready) < 0 || ready[0] < 3 || c.fcntl(ready[1] c.F_SETFD c.FD_CLOEXEC) < 0
+                return: -1
+            if: tty
+                output[0] := c.posix_openpt(c.O_RDWR | c.O_NOCTTY)
+                if: output[0] < 0 || c.grantpt(output[0]) < 0 || c.unlockpt(output[0]) < 0
+                    return: -1
+                path :@char c.ptsname(output[0])
+                if: path = 0
+                    return: -1
+                output[1] := c.open(path (c.O_RDWR | c.O_NOCTTY))
+                if: output[1] < 0 || NcSessions\terminal\size(output[1] record\height record\width) < 0
+                    return: -1
+            else:
+                if: c.pipe(output) < 0 || c.pipe(input) < 0 || NcSessions\endpoint\prepare(input[1]) < 0
+                    return: -1
+            if: NcSessions\endpoint\prepare(output[0]) < 0
+                return: -1
+            pid :int c.fork()
+            if: pid < 0
+                return: -1
+            failed :char 1
+            if: pid = 0
+                rc :int NcSessions\child\exec(cwd cmd tty output input ready)
+                while: c.write(ready[1] @failed 1U) < 0 && c.errno = c.EINTR
+                    continue
+                c._exit(127)
+            c.close(ready[1])
+            ready[1] := -1
+            n :int (cast: (int) c.read(ready[0] @failed 1U))
+            while: n < 0 && c.errno = c.EINTR
+                n := (cast: (int) c.read(ready[0] @failed 1U))
+            if: n != 0
+                if: n < 0
+                    c.kill(pid c.SIGKILL)
+                while: c.waitpid(pid 0 0) < 0 && c.errno = c.EINTR
+                    continue
+                return: -1
+            record\pid := pid
+            record\output := output[0]
+            record\input := output[0]
+            output[0] := -1
+            if: tty = 0
+                record\input := input[1]
+                input[1] := -1
+            return: 0
+    start:
+        record :@Job
+        cwd :@char
+        cmd :@char
+        tty :int
+        return: int
+        connect:
+            descriptors :[6]int
+            i :int 0
+            while: i < 6
+                descriptors[i] := -1
+                i += 1
+            rc :int NcSessions\spawn\connect(record cwd cmd tty @descriptors[0] @descriptors[2] @descriptors[4])
+            i := 0
+            while: i < 6
+                if: descriptors[i] >= 0
+                    c.close(descriptors[i])
+                i += 1
+            return: rc
+    # Positive = byte count, zero = try later, negative = EOF or failure.
+    transfer:
+        fd :int
+        bytes :@char
+        count :int
+        return: int
+        read:
+            got :int (cast: (int) c.read(fd bytes (cast: (size_t) count)))
+            if: got > 0
+                return: got
+            if: got < 0 && (c.errno = c.EAGAIN || c.errno = c.EWOULDBLOCK || c.errno = c.EINTR)
+                return: 0
+            return: -1
+        write:
+            if: fd < 0
+                return: -1
+            # A child may close its stdin just before the pipe write.
+            ignore :c.NcSignalAction sys.c\zero(c.NcSignalAction)
+            saved :c.NcSignalAction sys.c\zero(c.NcSignalAction)
+            ignore\sa_handler := c.SIG_IGN
+            disposition :@c.NcSignalAction @ignore
+            c.sigemptyset(@disposition\sa_mask)
+            if: c.sigaction(c.SIGPIPE @ignore @saved) < 0
+                return: -1
+            n :int (cast: (int) c.write(fd bytes (cast: (size_t) count)))
+            retry :int c.errno = c.EAGAIN || c.errno = c.EWOULDBLOCK || c.errno = c.EINTR
+            c.sigaction(c.SIGPIPE @saved 0)
+            if: n < 0 && retry
+                return: 0
+            return: n
+    pipe:
+        record :@Job
+        eof:
+            if: record\input >= 0 && record\input != record\output
+                c.close(record\input)
+                record\input := -1
+    process:
+        record :@Job
+        cancel :int
+        return: int
+        wait:
+            flags :int c.WNOHANG
+            pid :int record\pid
+            if: cancel
+                # The handshake completed after setsid. Stop both the
+                # session leader's group and a distinct foreground job.
+                fg :int c.tcgetpgrp(record\output)
+                if: fg > 0 && fg != c.getpgrp() && fg != pid
+                    c.kill(0 - fg c.SIGKILL)
+                c.kill(0 - pid c.SIGKILL)
+                flags := 0
+            status :int 0
+            result :int c.waitpid(pid @status flags)
+            while: result < 0 && c.errno = c.EINTR
+                result := c.waitpid(pid @status flags)
+            if: result = 0
+                return: -1
+            NcSessions\pipe\eof(record)
+            c.close(record\output)
+            record\input := -1
+            record\output := -1
+            record\pid := 0
+            if: result < 0
+                return: 255
+            if: c.WIFEXITED(status)
+                return: c.WEXITSTATUS(status)
+            if: c.WIFSIGNALED(status)
+                return: 128 + c.WTERMSIG(status)
+            return: 255
     slots:
         pos :int
         return: @Job
@@ -189,8 +396,7 @@ NcSessions:
             record\pending := (cast: (@char) c.malloc(65536U))
             if: record\label != 0 && record\pending != 0
                 c.strcpy(record\label cmd)
-                record\port := c.cm_session_start(cwd cmd pty rows cols)
-                if: record\port != 0
+                if: NcSessions\start\connect(record cwd cmd pty) = 0
                     if: pty != 0
                         NcSessions\Book\serial += 1
                         record\id := NcSessions\Book\serial
@@ -207,10 +413,9 @@ NcSessions:
             record\label := 0
             record\pending := 0
             record\vt := 0
-            record\port := 0
         flush:
             if: record\used > 0
-                wrote :int c.cm_session_write(record\port record\pending record\used)
+                wrote :int NcSessions\transfer\write(record\input record\pending record\used)
                 if: wrote < 0
                     record\used := 0
                     record\closing := 2
@@ -219,7 +424,7 @@ NcSessions:
                     if: record\used > 0
                         c.memmove(record\pending record\pending + wrote (cast: (size_t) record\used))
             if: record\closing = 1 && record\used = 0
-                c.cm_session_eof(record\port)
+                NcSessions\pipe\eof(record)
                 record\closing := 2
         # Terminal replies (for example, a cursor position report) use
         # the same FIFO as keyboard input, never the host's stdin.
@@ -314,7 +519,7 @@ NcSessions:
             while: slot < NcSessions\Book\count
                 record :@Job NcSessions\slots\at(slot)
                 if: record\id = id
-                    status :int c.cm_session_wait(record\port 1)
+                    status :int NcSessions\process\wait(record 1)
                     NcSessions\retire\finish(slot status)
                     return: 0
                 slot += 1
@@ -374,7 +579,7 @@ NcSessions:
             while: i < NcSessions\Book\count
                 record :@Job NcSessions\slots\at(i)
                 if: record\vt != 0 && (rows != record\height || cols != record\width)
-                    if: c.cm_session_resize(record\port rows cols) != 0
+                    if: NcSessions\terminal\size(record\output rows cols) != 0
                         return: -1
                     MixaVTerm\size\fit((cast: (@c.VTerm) record\vt) rows cols)
                     record\height := rows
@@ -404,7 +609,7 @@ NcSessions:
                 more :int 8
                 n :int 0
                 while: more > 0
-                    n := c.cm_session_read(record\port @chunk[0] 8192)
+                    n := NcSessions\transfer\read(record\output @chunk[0] 8192)
                     if: n <= 0
                         break
                     if: record\vt = 0
@@ -415,7 +620,7 @@ NcSessions:
                     more -= 1
                     modified := 1
                 if: n < 0
-                    status :int c.cm_session_wait(record\port 0)
+                    status :int NcSessions\process\wait(record 0)
                     if: status >= 0
                         NcSessions\retire\finish(slot status)
                         modified := 1

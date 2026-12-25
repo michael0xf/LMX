@@ -1,0 +1,19 @@
+Light:
+    int:
+        return: int
+        white:
+            return: 1
+    case:
+        int:
+            return: int
+            white:
+                return: 9
+        double:
+            return: int
+            white:
+                return: 4
+Probe:
+    return: int
+    run:
+        pixel :double 1.0
+        return: Light\(choose(type(pixel)))\white()

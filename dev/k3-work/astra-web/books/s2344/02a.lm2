@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        a :[]int [4 5]
+        d :@ sys.descriptor(a)
+        return: (cast: (int) length(d))

@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        data :[]char sys.name(alpha)
+        return: (cast: (int) data[0])

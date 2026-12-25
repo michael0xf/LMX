@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        a :[2]int [2 5]
+        return: (cast: (int) (sys.capacity(a) >= 2))

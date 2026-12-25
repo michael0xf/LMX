@@ -1,0 +1,20 @@
+Light:
+    case:
+        int:
+            return: int
+            white:
+                return: 9
+        double:
+            return: int
+            white:
+                return: 4
+    T:
+        return: int
+        white:
+            return: 6
+Probe:
+    return: int
+    run:
+        x :int 1
+        T :lmx type(x)
+        return: Light\T\white()

@@ -49,7 +49,7 @@ immutable:
             integer :@KernelLmx
             unsigned_integer :@KernelLmx
             long_integer :@KernelLmx
-            real :@KernelLmx
+            double_description :@KernelLmx
             characters :@KernelLmx
             absent_size :@KernelLmx
             # the marker of an axis whose extent is computed when the declaration runs: [n] stores it
@@ -94,6 +94,9 @@ immutable:
             type_index :@@
             # the marks of the roots that were prepared (OperatorRegistry): the cell of the newest KernelRootMark, 0 while no root was prepared; dropped as the indexes are
             root_marks :@@
+            # the derived table of the signs, the cell of its rows (the count before them), 0 until Operations arena_to_ref_sign makes it from the language's rows and
+            # this arena's spellings; it never answers what making it anew would not; made again after a revert, a collection or a join dropped it (Names forget)
+            signs_cache :@@
             # the numeric class of the system TYPE `decimal`: a number that no sign of C computes and that a conversion reaches only by a row of the table
             decimal_class :@KernelLmx
             # 0 until the name `decimal` is met, then decimal_class: a value of that TYPE cannot exist where the word was never written, so a walk asks about one only then
@@ -211,7 +214,7 @@ immutable:
             # what was read of the input and not yet given out: a block of 4096 bytes, from `from` to `held`
             block :@char
             from :size_t, held :size_t
-            # the name of the document that runs, or whose handler runs, 0 between them; 1 once a post of it waits for a value that the door gives out; how often `Door.tell` has told since
+            # the name of the document that runs, or whose handler runs, 0 between them; 1 once a post of it waits for a value that the door gives out; how often `door.tell` has told since
             title :@KernelLmx
             # the lane that reads the input: its packet stands in the arena, and only this names it (Collection waiting)
             lane :@KernelLmx
@@ -240,7 +243,7 @@ immutable:
             ahead :size_t
             # 1 since the boundary of the turn that made it: its letter has left
             sent :int
-            # the name of the document of an agent whose post it is, on the heap; 0 for a post of the program; and 1 where its answer is `Door.tell`: its outcome is given out by the door (kernel/door.lm2)
+            # the name of the document of an agent whose post it is, on the heap; 0 for a post of the program; and 1 where its answer is `door.tell`: its outcome is given out by the door (kernel/door.lm2)
             document :@char
             door :int
         # a letter that leaves at the end of the turn, if the turn ends well (LMX_semantics 15.8.2), with the arena it stands in
@@ -339,7 +342,7 @@ immutable:
             turn_ended :int
             # how many runs of the interpreter stand in this arena: their places are records of it that no root holds
             interpreted :int
-            # the open text door of the program (DoorInput, kernel/door.lm2); 0 till its first `Door\answered()`
+            # the open text door of the program (DoorInput, kernel/door.lm2); 0 till its first `door.answered()`
             door :@
             # where the rows of the catalogue are wanted (kernel/catalogue.lm2): the text they go to, 0 where nobody asks; and 1 where the walk is to go over the kernel's methods too, though their C stands ready
             catalogue :@LowerText
@@ -787,7 +790,7 @@ immutable:
             # integer has floating 0. The old path, which does not read them, leaves them as they are
             floating :int, exponent :int
             # floating 2 (the interpreter): a value of the floating TYPE `type`, in real, rounded to that TYPE
-            real :ldouble
+            floated :ldouble
             # floating 3 (the interpreter): a value of the TYPE `type` whose operations a library has, `decimal` (kernel/interpreter_numbers.lm2): its cell, 16 bytes in these two
             cell_low :ulonglong
             cell_high :ulonglong
@@ -834,6 +837,11 @@ immutable:
             # the code handed to inputs: an entry a pair, the cell and the frame it was written in; one for each pair
             codes :@@
             codes_count :size_t, codes_room :size_t
+            # a `return` in a piece: the frame of the method it is written in, and the value it leaves with, carried out to that frame
+            supplied_to :@InterpreterFrame
+            supplied :@StaticValue
+            # a `throw:` written in a piece that the receiver does not take: the frame the piece is written in, past whose handlers the failure leaves
+            skip_to :@InterpreterFrame
             # where the system ends in the graph's root (KernelArena system_end), taken by the outer run: what an inner run reads is no system
             system_end :size_t
             # that Thread itself: whether it still runs is asked between the statements
@@ -873,6 +881,10 @@ immutable:
         # one activation: its group, its places (an ordinary Structure, each slot a {type value} record named in the table) and how many are filled, for each the cell that
         # declared it, the TYPE of the result, and the frame of the lexical owner that the call carried
         InterpreterFrame:
+            # the named block whose expression this frame computes, 0 for an activation of a method (LMX_semantics 6.2.1)
+            block :@KernelLmx
+            # which inputs an explicit actual of this call supplied, by the number of the place (LMX_semantics 17.3.10)
+            supplied :ulonglong
             group :@KernelLmx
             places :@KernelLmx
             used :size_t
@@ -1183,6 +1195,8 @@ immutable:
             own_mask :ulonglong
             writing :size_t, reached_number :size_t
             reads_graph :@char, reads_graph_room :size_t
+            # the inputs that a call leaves out and that are read from the graph: lines «number<TAB>the words»
+            left_out :@LowerText
             call_from :@size_t, call_to :@size_t, call_count :size_t, call_room :size_t
             # THE CHECKS OF THE BUILD (LMX_semantics :1428): where the asker wants them, each `test:` met in the DATA of a method that is written is listed instead of refused,
             # once, in the order met: a Structure of the check, its group, its method and its arguments
@@ -1191,6 +1205,8 @@ immutable:
             # THE CALLS OF C that the methods of the unit write, one line for each distinct key: `!name result actual…[ sign number]`; a program gets a wrapper and a row for each
             # (kernel/native_thunks.lm2), by which the interpreter makes the same call
             c_keys :@LowerText
+            # the rows K of the catalogue (kernel/catalogue.lm2), as they are met: the calls that no method makes, from the code of the root and from the stubs of the entries; 0 where none
+            outside :@LowerText
             # the places whose declared values are being written, the innermost first (Walk state_slot_text_to_int initial)
             valuing :@InitialPlace
             # the call whose checks are being listed (kernel/walk.lm2, state_holder_cell_to_int\listed): the names of the inputs, the cell of each actual, 0 where the call
@@ -1273,6 +1289,12 @@ immutable:
             piece_skip_room :size_t
             # the pieces of a statement: the call, receiver and record number of each; the statement being written, and the nested calls marked in its text
             piece_root :@@
+            # the cells of the statement supplied_root that are direct cells of a call Frame, as a set of their addresses (Walk state_slot_to_int_supplied):
+            # collected at the first ask for a root, anew when an ask comes for another; its room is kept from statement to statement
+            supplied_root :@@
+            supplied_set :@@
+            supplied_room :size_t
+            supplied_count :size_t
             piece_frames :@@
             piece_receivers :@@
             piece_numbers :@size_t
@@ -1338,6 +1360,10 @@ immutable:
             graph_text :@LowerText
             # 1 while graph_place writes the read of an input that a call leaves out (graph_input): the read may find no program graph, and the declared value stands
             graph_soft :int
+            # 1 where the product being written starts by its own text: its root holds no cell of the kernel, and a step from the root is written by the count among the
+            # program's own cells. 0 by default: the whole start (THE-START, share 3; nothing sets it yet). The sum of the kernel's cells and that count lives until every
+            # program has its own root
+            own_start :int
             # 1 while the caller of graph_place asks for the ADDRESS of the value and not the value (the copy of a callee's place made at the call); graph_place says in
             # address_given that what it wrote is that address
             address_wanted :int
@@ -1400,6 +1426,10 @@ immutable:
             fault_holder :@KernelLmx, fault_answer :int
             # the serial of the locals lm_q<serial>_<n> that take the values of the failures of that call, 0 where none was made, and the methods through which the search for the TYPE of a value has gone
             fault_serial :size_t, fault_visits :@FailureVisit
+            # the named blocks whose expressions are being typed or written, the innermost first
+            open_blocks :@FailureVisit
+            # 1 where the block just asked about is written as a part of the method (Walk state_block_into_to_int expression)
+            block_within :int
             # 1 where the statement just refused has a call that can fail inside a larger expression: it is written again, with the call in a statement of its own before it; the calls taken out so, each the cell
             # it stood in and the number of the local lm_v<n> that holds its value, and the number given last
             fault_inner :int

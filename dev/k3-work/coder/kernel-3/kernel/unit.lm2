@@ -520,6 +520,48 @@ immutable:
                 return: 0
         ---
         # one diagnostic whose rule is a word, put into the Array of the refusals of the walk; 0, or 1 where memory is short
+        # the refusal of the address of the method `number`, which reads the graph: where an input left out by a call of it, or of a method it calls, is why, it is named
+        state_number_node_to_int:
+            state :@WalkState
+            number :size_t
+            node :@KernelLmx
+            return: int
+            note:
+                rule :@LowerText LowerOut\to_ref_text\new()
+                if: rule = 0
+                    return: 1
+                LowerOut\text_word_to_int\add(rule "the address of a method that reads the program graph is taken: it cannot be handed the pointer to the graph")
+                current :size_t number
+                found :int 0
+                steps :size_t 0U
+                while: found = 0 && current != 0U && steps < 64U
+                    steps := steps + 1U
+                    at :size_t 0U
+                    while: found = 0 && state\left_out != 0 && at < state\left_out\used
+                        read :size_t 0U
+                        while: at < state\left_out\used && state\left_out\bytes[at] >= '0' && state\left_out\bytes[at] <= '9'
+                            read := read * 10U + (cast: (size_t) (state\left_out\bytes[at] - '0'))
+                            at := at + 1U
+                        from :size_t at + 1U
+                        while: at < state\left_out\used && state\left_out\bytes[at] != '\n'
+                            at := at + 1U
+                        if: read = current && at > from
+                            found := 1
+                            LowerOut\text_word_to_int\add(rule "; it reads the graph for ")
+                            LowerOut\text_bytes_count_to_int\add(rule state\left_out\bytes + from at - from)
+                        at := at + 1U
+                    # not here: a method that it calls and that reads the graph
+                    next :size_t 0U
+                    e :size_t 0U
+                    while: found = 0 && next = 0U && e < state\call_count
+                        if: state\call_from[e] = current && state\call_to[e] != current && state\call_to[e] < state\reads_graph_room && state\reads_graph[state\call_to[e]] != 0
+                            next := state\call_to[e]
+                        e := e + 1U
+                    current := next
+                noted :int Unit\arena_refused_text_node_to_int\note(state\arena @(state\unwritten) rule node)
+                LowerOut\text_to_int\release(rule)
+                return: noted
+        ---
         arena_refused_word_node_to_int:
             arena :@KernelArena
             refused :@@KernelLmx
@@ -1303,7 +1345,7 @@ immutable:
                     after := owner_end + 1U
                     if: state\reads_graph[number] != 0
                         if: after >= text\used || text\bytes[after] != '('
-                            Unit\arena_refused_word_node_to_int\note(state\arena @(state\unwritten) "the address of a method that reads the program graph is taken: it cannot be handed the pointer to the graph" (cast: (@KernelLmx) state\reach[number - 1U]))
+                            Unit\state_number_node_to_int\note(state number (cast: (@KernelLmx) state\reach[number - 1U]))
                             return: 1
                         # a call filled with the pointer in a text that has none was written where no method records it: refused here, not at the C compiler
                         if: has = 0
@@ -1864,6 +1906,9 @@ immutable:
                 arena :@KernelArena state\arena
                 if: state\rows = 0
                     state\rows := LowerOut\to_ref_text\new()
+                else:
+                    state\rows\used := 0U
+                    state\rows\bytes[0] := 0
                 state\form := 0
                 state\ruled := 0
                 state\top := 0U

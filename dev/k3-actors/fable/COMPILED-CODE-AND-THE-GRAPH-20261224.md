@@ -882,3 +882,49 @@ accepted for slice 1a, one for F and the walk: the head is a system TYPE word AN
 groups under a USER type are not covered; no TYPE look-up is added (it would make the resolution of a name enter
 itself); a probe is asked instead: a Structure `Model` and a nearer declaring group headed by the same word, then
 `Model\v` — what the walk resolves today. If it takes the declaring group, that is a row of its own.
+
+**`os` narrowed (coder's probe, 25 Dec; D).** With `Model:` in the root and `Holder: empty :@Model 0 /
+aimed_at :@Model @Model`, F deferred both records by reason `os`: the kernel's root `os:` blocks (platform.lm2,
+l1_platform.lm2; inside only `include:` of C headers) stand in every program's graph, so an F-based builder would
+make no `owed` and no `aimed` record for a root Structure. The narrowing, found and not declared: F asks of a
+composition «may it supply THIS name». `os:` — a direct cell of ANY branch that declares the name (all branches,
+not today's platform: the graph lies as written); what stands inside a branch is asked in turn — an `include:` of
+a C header supplies only names of C (`c.name`), so no; an include of LMX text, an `import`, a `copy`, a `merge`
+inside a branch stay «yes»; a nested `os` is the same rule. `import`, `copy`, `merge` on the level itself
+unchanged. Proof: the probe makes both records; in the recount every deferral that becomes an answer is a match
+(the 836 thousand move into matches, mismatches 0); then the set of records, today's builder against the F-based
+one. Case: a root `os:` whose branches declare `Model` — no record, the reference stays as written.
+
+**The probe on a user-TYPE head (coder, tool 212 unchanged), and the book's answer.** In DATA a nearer `Model: p q`
+takes the name: `Model\v` gives 15 «path_level v», without it 7; in CODE the line is a call of `Model`. Decided by
+the book, no question left: grammar :850 «An ordinary user Structure `Model: ...` declares a Structure, not
+variables of its type»; semantics :487 «An ordinary nested `Model:` remains a Structure; its head alone declares no
+variable of type Model». So `Model: p q` is a Structure of two cells that shadows the outer one; nothing to mend,
+and the check (a system TYPE word in the head and nothing nested that is a Structure → declarations; any other
+head → a Structure) is complete. A head with a prefix (`@Model: a b`) is a TYPE form of another spelling. My worry
+«the size_t fault under a user's name» is withdrawn. Asked: what code an ordinary missing field gives (a missing
+field is the rule's refusal, 11, not 15). Left as today: a group headed by a TYPE variable.
+
+**After `os` was narrowed: 148 766 new mismatches, and my conclusion on shyness withdrawn (coder, 25 Dec).** The
+walk finds a Structure where F says «none» for the kernel's modules that stand under `immutable:` (`LowerOut`,
+`L1Graph`, `RuntimeRecords`, `Printer`, `Memory`, `Types`): F looked only at the direct cells of a level, the walk
+also at cells of groups under a modifier. F's side, mended by the walk's own test, recursively (:383 «including
+those under modifiers»: a modifier block is no level). The `os` deferrals had HIDDEN these misses, so «F is not
+shy; the caution costs a thousand in a million» (his, and mine from his numbers) was wrong — and import's «0 would
+have matched» was the same blindness. Given in advance for import, the same question as for `os`: `import: @A` may
+supply a name iff A's root declares it, directly or under a modifier; A found by F, A not static → conservative; a
+ring cut by a list local to the call; F never answers a cell found through an import (it acts in the frame); a
+name both declared and suppliable → «not static». One check for «a group of declarations» in both doors of the
+walk and in F, chosen between the walk's `state_frame_to_int\declaring` (wider) and coder's stateless one by a
+count of their disagreements, not by preference. The case «a root `os` whose branches declare `Model`» makes no
+record, as due, and answers 15 «a path through a pointer field of the graph» — the known owed form.
+
+**CORRECTION to the paragraph above (coder, the same hour): my forecast on import was wrong.** F's check of an
+import is ALREADY by name: `Builder\arena_level_name_to_int\imported` finds the target A in the root and looks
+there for a Structure of the name. So the 886 thousand deferrals are names that do come through an import, and
+«0 would have matched» is by construction (F never answers through an import), not blindness; no records are lost
+where a level holds `import: @layout`. I had ruled without reading that method. What stands: the reverse hole —
+inside A it looks only at direct cells, not under modifiers, so F may ANSWER where the name comes through the
+import; the recount shows it as mismatches, and then F looks under modifiers there too (:383). The choice between
+the two «group of declarations» checks goes by coder's pass over the whole graph with both on every named
+Structure.

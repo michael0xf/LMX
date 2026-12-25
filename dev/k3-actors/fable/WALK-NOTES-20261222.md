@@ -1686,3 +1686,15 @@ cast's: no probes; it compiles exactly when the native line does. Covers a cast 
 (`(cast: (uintptr_t) c.environ)`), so a cast must not be counted as «a place of a number's TYPE» for the three
 probes; and one `(uintptr_t)(N)` must not serve an integer cast (a negative floating N). One row a name and a
 target TYPE.
+
+## 46. The table of signs kept once an arena (25 Dec; speed; D; nothing run)
+
+speed: 92 thousand tables of signs are made per translation, 3.3 % of it; he keeps one per arena behind a new cell
+`signs_cache` of the arena beside `names_index`/`root_marks`, emptied by Names' forget (collection, revert, join);
+the 11 callers get their own heap copy as before. The place is right: the table is the language's constant rows
+(operations.lm2 :121-148, written from literal texts) and is per arena only because its words are interned there —
+the kind of the derived cells of layout.lm2 :74-96 («0 until made … never answer what a walk of the rows would
+not … made again after a revert, a collection or a join dropped them»). No state of a program, no part of the graph.
+Asked with it: the cell's comment in the neighbours' words; every maker of an arena leaves it 0 (fields set one by
+one anywhere?); the old making kept beside for one translation and both tables compared at each of the 92 thousand
+asks, 0 mismatches; the rows that do a revert, a collection and a join and then read text again, named.

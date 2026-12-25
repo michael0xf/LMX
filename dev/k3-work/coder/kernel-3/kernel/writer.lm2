@@ -163,6 +163,9 @@ immutable:
                     Memory\address\free(signs)
                     return: Writer\failure\memory
                 failed :int Writer\arena_list\write(read arena structure list text place saved)
+                # a reference that no writing can name (outside what is printed, or later in the text with no named Structure around both): refused by words, never dropped
+                if: saved != 0 && failed = Writer\failure\target
+                    c.fputs("sys.toLmx: a reference has a target that the text cannot name from its place; no text is made\n" c.stderr)
                 Operations\list_to_int\release(list)
                 # the list holds the table until it is released
                 Memory\address\free(signs)

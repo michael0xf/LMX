@@ -43,7 +43,27 @@ BookDriver\start()
 """
 
 
-def run_one(source, root, negative):
+# Both neighbours use the same build. Avoid matching ** in comments,
+# string literals or the distinct matrix operator [**].
+PACKAGES = {'s2433/01a.lm2': 'number', 's2433/01b.lm2': 'number'}
+
+
+def prepare_packages(folder, packages):
+    env = dict(os.environ, LMX_CASE_WAY='short', LMX_CASE_PACKAGES=packages)
+    env.setdefault('LMX_LIBRARIES', str(Path('third_party/lmx_c99_compact/vendor').resolve()))
+    # prepare_case.sh copies the package modules and resolves their C rows.
+    return sp.check_output([
+        'sh', '-ec', r"""
+        sh tools/lmx_dev/prepare_case.sh lmx-dev/kernel-3 "$1/src" "$1/examples/probe.lm2" 'Probe\run'
+        . tools/lmx_dev/target_row.sh
+        lmx_target "$2" "${ATOMIC:-}"
+        . tools/lmx_dev/packages.sh
+        packages_apply "$1/src.packages"
+        printf '%s\n%s\n%s\n' "$CFLAGS" "$LMX_CSOURCES" "$LIBS"
+        """, 'sh', folder, str(TOOL)+'.build'], env=env, text=True).splitlines()
+
+
+def run_one(source, root, negative, packages=''):
     with TemporaryDirectory() as dirname:
         folder = Path(dirname)
         (folder / 'examples').mkdir()
@@ -54,15 +74,22 @@ def run_one(source, root, negative):
         if root == DIRECT and 'import: @layout' in source:
             recipe = RECIPE.replace('program: examples', 'packages: examples')
             root = 'Probe.run()\n'
-        (folder / 'program.lm2').write_text(root)
-        (folder / 'recipe.lm2').write_text(recipe)
+        if packages:
+            cflags, sources, ldflags = prepare_packages(folder, packages)
+            src = folder/'src'
+        else:
+            cflags, sources, ldflags = flags, '', libs
+            src = folder
+            (src / 'recipe.lm2').write_text(recipe)
+        (src / 'program.lm2').write_text(root)
         steps = [
-            ('Tool', [TOOL, folder/'recipe.lm2', folder, folder/'program.lm2', folder/'bin']),
-            ('TinyCC', [CC, *shlex.split(flags), '-o', 'bin/lmx', 'bin/lmx.c', *shlex.split(libs)]),
+            ('Tool', [TOOL, src/'recipe.lm2', src, src/'program.lm2', folder/'bin']),
+            ('TinyCC', [CC, *shlex.split(cflags), '-o', 'bin/lmx', 'bin/lmx.c', *shlex.split(sources), *shlex.split(ldflags)]),
             ('LMX', ['./bin/lmx'])]
+        notes = []
         for stage, cmd in steps:
             if negative and stage == 'LMX' and root != LETTER:
-                return 'собран без запуска'
+                return 'собран без запуска' + ''.join(notes)
             try:
                 p = sp.run(cmd, cwd=folder, stdout=sp.PIPE, stderr=sp.STDOUT,
                            stdin=sp.DEVNULL, timeout=65)
@@ -73,22 +100,31 @@ def run_one(source, root, negative):
                      and not line.startswith(('tool: text:', 'tool: exit'))]
             info = re.sub(r'\s+', ' ', ' '.join(lines))[:210].strip()
             if p.returncode < 0:
-                return f'{stage} signal {-p.returncode}'
+                return f'{stage} signal {-p.returncode} {info}'.strip()
             if stage == 'LMX':
                 if root == LETTER and p.returncode == 126:
                     return ('нет ответа '+info).strip()
-                return str(p.returncode) if not info else f'{p.returncode} {info}'
+                value = str(p.returncode) if not info else f'{p.returncode} {info}'
+                return value + ''.join(notes)
             if p.returncode:
                 return f'{stage} {p.returncode} {info}'.strip()
+            if stage == 'Tool' and info:
+                notes.append(' · Tool ' + info)
 
 
 def measure(job):
-    source, expected = job
+    source, expected, name = job
+    packages = PACKAGES.get(name, '')
     negative = expected.startswith('отказ ')
-    return run_one(source, DIRECT, negative), run_one(source, LETTER, negative)
+    return run_one(source, DIRECT, negative, packages), run_one(source, LETTER, negative, packages)
 
 
 def main():
+    # A failed native probe must leave no core dump on the test host.
+    if sys.platform == 'linux':
+        import resource
+        _, hard = resource.getrlimit(resource.RLIMIT_CORE)
+        resource.setrlimit(resource.RLIMIT_CORE, (0, hard))
     here = Path(__file__).resolve().parent
     with (here/'STATEMENTS.tsv').open() as fh:
         rows = list(csv.DictReader(fh, delimiter='\t'))
@@ -99,7 +135,8 @@ def main():
         raise SystemExit('No examples selected')
     expectations = {row['program']: row['expected'] for row in rows}
     with ThreadPoolExecutor(int(os.environ.get('JOBS', '2'))) as pool:
-        for name, answers in zip(files, pool.map(measure, (((here/f).read_text(), expectations[f]) for f in files))):
+        jobs = (((here/f).read_text(), expectations[f], f) for f in files)
+        for name, answers in zip(files, pool.map(measure, jobs)):
             print(name, *answers, sep='\t', flush=True)
 
 

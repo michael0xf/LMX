@@ -1,0 +1,10 @@
+Probe:
+    return: int
+    run:
+        target :[2]int [1 2]
+        source :[]int [7 8]
+        target := source
+        catch:
+            interpreter:
+                return: 42
+        return: 7

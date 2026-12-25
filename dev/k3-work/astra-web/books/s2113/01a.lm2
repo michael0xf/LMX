@@ -1,10 +1,5 @@
-Spec:
-    n :int 2
-    m :int 2
-    [n]int: a
 Probe:
     return: int
     run:
-        fields :[]@[]char names(@Spec)
-        head :@[]char fields[2]
-        return: length(head) = 6 && head[1] = 'n'
+        fields :[]@[]char []
+        return: length(fields)

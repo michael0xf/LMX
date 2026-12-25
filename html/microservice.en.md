@@ -2,7 +2,7 @@
 
 An order service accepts orders from a shop and lets a warehouse look them up by number. The shop needs an address to send orders to. The warehouse needs a link to each order. Both applications use the same [HTTP interface](reading/http.en.md#reading-content). The order service stores the data.
 
-First, run the [LMX program](../docs/com.mtk.map/http/orders/orders.lm2) with its embedded server and SQLite database. Then consider which parts of the program can be derived from the order description and how the warehouse can share a dispatch note with the shop.
+The [order description](../docs/com.mtk.map/http/orders/service.lmx) specifies the fields, validation rules, HTTP routes and storage settings. The [service package](#service) turns this description into an [LMX application](../docs/com.mtk.map/http/orders/orders.lm2) with an embedded HTTP server and a SQLite database.
 
 <a id="run"></a>
 ## The first order
@@ -11,7 +11,8 @@ On Linux, [build the LMX tool from the seed](../docs/com.mtk.map/validation/nati
 
 ```sh
 A=docs/com.mtk.map/http/orders
-CC=gcc BUILD_CATALOGUE=1 sh "$A/build.sh" "$D/tool/lmx" "$D/orders"
+S=lmx-dev/libraries/service
+CC=gcc BUILD_CATALOGUE=1 sh "$S/build.sh" "$D/tool/lmx" "$A/service.lmx" "$D/orders"
 sh "$A/check.sh" "$D/orders"
 cd "$D/orders"
 ./product/lmx
@@ -88,9 +89,9 @@ sqlite3 -readonly "$D/orders/build.sqlite" < docs/com.mtk.map/http/orders/mappin
 The file `build.sqlite` describes the program. The file `orders.sqlite` holds the orders. You can regenerate the first file from the source code. Preserve the second when you upgrade the application.
 
 <a id="service"></a>
-## From one application to a service package
+## Building from service.lmx
 
-A shipping service has different fields and rules, but it too needs a server, input validation and database access. We can group these recurring tasks in a package called `service`. The executable example handles them explicitly in `OrderApp`, `OrderSite` and `OrderStore`. The [service description](../docs/com.mtk.map/http/orders/service.lmx) supplies the information the package would use to prepare these methods at build time.
+Open the [service description](../docs/com.mtk.map/http/orders/service.lmx). The `model` section declares `id` as the key of an `Order`. Two routes connect the record to requests from the shop and warehouse.
 
 ```lmx
     route:
@@ -104,15 +105,24 @@ A shipping service has different fields and rules, but it too needs a server, in
         action: "find"
 ```
 
-**Configuration.** A profile groups the settings for a particular environment. The `local` profile uses the loopback address, an available port and a SQLite file. A test can override just the file name. Startup options take precedence over the profile, which in turn overrides module defaults. The application retrieves a database password separately by secret name.
+The `insert` action reads a form and inserts a row. The `find` action looks up a record by key. The second route also determines the response to the first request. Substituting `A17` for `{id}` gives the handler the value of the `Location` header.
 
-**Assembly.** The package selects a [database driver](operators/db-sql--connection.en.md) from `storage.driver`. SQLite uses a file. PostgreSQL uses a connection through libpq. The driver controls statement preparation and parameter syntax. A missing driver or two handlers claiming the same HTTP method and path stop the build and identify the relevant line in the description.
+The [generator](https://github.com/michael0xf/LMX/tree/main/lmx-dev/libraries/service) reads the document with the LMX parser. It checks names, types, ranges and the key in the lookup route. If you change `{id}` to `{sku}` in the path but leave the key unchanged, the build stops before writing any source.
 
-**Persistence.** The `model` fields and the method signature determine insert and lookup statements, type checks and conversion in both directions. The table and column names are fixed at build time. Values arrive with each request. A separate migration moves the table from one schema version to the next. The service checks the version at startup.
+Open `src/modules/generated.lm2` in the build directory. The `Order` record, the insert statement, the `bind` arguments and the JSON fields all follow the order specified in `model`. The entry point is in `src/program.lm2`. The executable runs independently of the description and generator.
 
-**Business rules.** Suppose the shop limits orders of a rare book to ten copies. A method can enforce the limit after form validation and before insertion. That method needs only the order and product details. A test can supply both in memory.
+### A second service
 
-**Monitoring.** A readiness check reads the table. A liveness check queries the server loop itself. A temporary database outage can then suspend new orders while the process stays alive. For each route, count responses by status and measure latency. A request ID ties the log entries for one submission together.
+Use the same command to build a [warehouse service](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/service/tests/stock.lmx). Return to the repository root, keeping `D` and `S` from the first build.
+
+```sh
+CC=gcc sh "$S/build.sh" "$D/tool/lmx" "$S/tests/stock.lmx" "$D/stock"
+sh "$S/tests/stock.sh" "$D/stock"
+```
+
+The key is now the batch number `lot`, the second field after `units`. For batch `B7`, a `POST /stock/add` request returns the path `/depot/lookup/B7`. A batch can have zero units and the aisle number must be between 2 and 9. The [test](https://github.com/michael0xf/LMX/blob/main/lmx-dev/libraries/service/tests/stock.sh) creates a batch and reads it back at that address.
+
+The `local` profile listens on `127.0.0.1` and uses the [SQLite driver](operators/db-sql--connection.en.md). A description defines a single table with 1 to 16 fields and one string key. The service creates a missing table. If you change the structure of an existing table, migrate the data before starting the new version.
 
 <a id="shared"></a>
 ## A shared dispatch note

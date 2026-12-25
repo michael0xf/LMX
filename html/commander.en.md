@@ -11,13 +11,13 @@ The panel containing the list cursor is the *current panel*. **Tab** moves the c
 
 The top line contains the menu. The current terminal line appears immediately below it. The two panels occupy most of the screen. The bottom row lists the function keys. Clicking **5 Copy** has the same effect as pressing **F5**.
 
-[![A document containing a second workspace on the left. On the right, the search has highlighted MixPath in the source file.](../docs/com.mtk.map/lmx_commander/lmx-commander.png)](../docs/com.mtk.map/lmx_commander/lmx-commander.png)
+[![The MIX directory on the left and LMX on the right. The cursor is on layout.lmx.](../docs/com.mtk.map/lmx_commander/lmx-commander-files.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-files.png)
 
-The right panel shows `address.lm2`. The numbers `6 / 69` at the bottom indicate that the cursor is on line 6 of 69. The left panel has four items. The section on the [workspace document](#document) explains why the next visible number after 1 is 4.
+The current panel highlights the row under the cursor in turquoise. On the left, the cursor is on `layout.lmx`. The counter `7 / 19` at the bottom gives its position in the list. The right panel remembers the position of `reply.lmx`. Press **Tab** to return to it.
 
 **Left** and **Right** open the menu for the corresponding panel. To find a file by name in the right directory, choose **Right**, then **Files** and **Find by name**. If you choose **Files** or **Commands** from the top row, Commander first asks which panel to use. **Options** and **F1** (Help) use the space of both panels.
 
-**F2** opens the user menu in the current panel. From here you can open the calculator, text editor, music player or application list. The other panel remains available.
+**F9** opens the top menu and **F2** opens the user menu. Choose **Tools** for the [built-in applications](#tools). The menu takes the current panel and leaves the other panel available.
 
 | Key | Function | Key | Function |
 | --- | --- | --- | --- |
@@ -32,31 +32,51 @@ The right panel shows `address.lm2`. The numbers `6 / 69` at the bottom indicate
 
 Move the cursor to a filename and press **Insert** to mark it. Press **Insert** again to remove the mark. Each panel keeps its own selection as you change directories.
 
+[![Three files in the MIX directory are marked with stars.](../docs/com.mtk.map/lmx_commander/lmx-commander-marked.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-marked.png)
+
+Press **F3** while files are marked. Commander first lists the selection, here `layout.lmx`, `menus.lmx` and `playlist.lm2`. Choose **Copy to the other panel** to copy these three files or **Continue · View** to view the file under the cursor and keep the marks. **Esc** cancels the transition.
+
+[![The selection lists the three files and the commands that apply to the entire group.](../docs/com.mtk.map/lmx_commander/lmx-commander-selection.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-selection.png)
+
 Suppose you need to copy the directory `src` and all its contents except `src/tmp`. Mark `src`, press **Enter** to open it and unmark `tmp`. If you still need `a.txt` from that subdirectory, open `tmp` and mark just that file.
 
 Choose **Selections** from the panel menu. The list shows selected [paths](reading/files-paths.en.md#reading-content) and exclusions. You can change an individual mark, clear all marks or perform an operation on the entire group. **F5** copies the whole group regardless of the position of the cursor in this list. In this example the copy of `a.txt` will be at `src/tmp/a.txt` under the destination directory. The other files in `tmp` will be omitted.
-
-If you open the calculator while files are still marked, Commander first displays the selection list. Choose **Continue** to keep the marks and open the calculator. Press **Esc** to cancel the transition.
 
 <a id="view"></a>
 ## Viewing and searching
 
 Move the cursor to a filename and press **F3**. The file appears in the opposite panel. The cursor in the original list stays on the filename.
 
+For example, select `reply.lmx` on the right. After opening the file, press **Ctrl+G** on the left, type `revision` and press **Enter**. The viewer highlights the match on line 9. Press **Enter** again for the next match.
+
+[![The viewer highlights revision on the left. The file cursor remains on reply.lmx on the right.](../docs/com.mtk.map/lmx_commander/lmx-commander-preview.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-preview.png)
+
 The **Expand** button in the viewer extends the text across both panels. Press **Esc** to restore the previous size at the same position in the text. Press **Esc** again to close the viewer and return to the original list.
 
-To search the text, press **Ctrl+G**, enter a search string and press **Enter**. Keep pressing **Enter** to visit subsequent matches. The right panel in the illustration shows a match for `MixPath`. The **all** button extends the search to documents in the histories of both panels. Select a result to open the document at the matching text.
+The **all** button extends the search to documents in the histories of both panels. Select a result to open the document at the matching text.
 
 The header of each panel records the navigation history, including menu choices. **Ctrl+B** goes back one step and **Ctrl+F** goes forward. After a step back, the later entries remain available in a lighter colour. Opening a different document from that point replaces the rest of the path.
+
+[![After returning to the directory, reply.lmx remains in the panel header.](../docs/com.mtk.map/lmx_commander/lmx-commander-history.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-history.png)
 
 <a id="terminal"></a>
 ## Command line and terminals
 
 When the panels are visible, the top menu is followed by a single [terminal](reading/terminal.en.md#reading-content) line containing the input cursor. Press **Ctrl+O** to hide both panels. The line and cursor return to their position in the terminal log. Press **Ctrl+O** again to restore the panels.
 
+Type `echo LMX` and hide the panels before pressing **Enter**. Compare the position of the input line in the two views. The second shows the output of the preceding `ls` command above that line.
+
+[![The echo LMX input line immediately below the menu.](../docs/com.mtk.map/lmx_commander/lmx-commander-command-line.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-command-line.png)
+
+[![The same command after Ctrl+O, below the output of ls.](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-terminal.png)
+
 In command-line mode **Enter** submits the text from the beginning of the line to the cursor. You can continue editing the rest of the line. The first command starts a program. Subsequent lines go to its standard input while it runs. Output and error messages appear in the common log.
 
 A program that controls its own screen and cursor runs in a separate terminal. When you switch to another program, the first terminal continues to update its display. Press **Ctrl+O** to return to the panels.
+
+To try a separate terminal, choose **Tools → Processes → Terminal · cat -n**. Type two lines, pressing **Enter** after each one. The terminal echoes the input and the program prints each line with its number.
+
+[![The cat program numbers two lines in its own terminal.](../docs/com.mtk.map/lmx_commander/lmx-commander-child.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-child.png)
 
 <a id="bookmarks"></a>
 ## Bookmarks and switching programs
@@ -65,25 +85,59 @@ A program that controls its own screen and cursor runs in a separate terminal. W
 
 **Alt+T** and **Terminals** open the same list. The first two entries switch between panels. Running programs follow in launch order, then bookmarks in the order you added them. Selecting a program switches to its screen. Selecting a bookmark opens the directory or file in the panel from which you invoked the list. **Delete** removes the bookmark and leaves the file intact.
 
+[![The cat terminal followed by the MIX and LMX bookmarks.](../docs/com.mtk.map/lmx_commander/lmx-commander-bookmarks.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-bookmarks.png)
+
 Choose **Sort** from the panel menu to sort the list by name. The first two entries stay in place. **Original order** restores the previous sequence.
+
+<a id="tools"></a>
+## Tools menu
+
+Select a panel and press **Alt+Y** or click **Tools** on the top row. Move the cursor to the program name and press **Enter**. To open a second program in the other panel, press **Tab** and choose **Tools** again.
+
+[![Tools is open on the left. The LMX directory remains visible on the right.](../docs/com.mtk.map/lmx_commander/lmx-commander-tools.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-tools.png)
+
+### Applications
+
+Built-in applications come first, followed by shortcuts from the computer. Each entry has an icon and a name. Press **Enter** on a built-in program to open it in the same panel. On a system shortcut, **Enter** displays the application details.
+
+The illustration shows Linux application icons below the built-in programs. To find an application in a long list, type part of its name in the search box.
+
+[![Internal commands and Linux applications with their icons.](../docs/com.mtk.map/lmx_commander/lmx-commander-apps.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-apps.png)
+
+### Calculator
+
+Leave the application list on the left. On the right choose **Tools → Calculator**. Suppose two items cost 120 and 80 and delivery adds 15 percent. Enter `(120+80)*1.15` and press **Enter**. The right panel shows the total including delivery.
+
+Choose **Continue with result** to use the total in the next calculation. To correct a price, choose **Edit expression**. **New expression** clears the input line.
+
+[![The result 230.00 and the original expression in the right panel.](../docs/com.mtk.map/lmx_commander/lmx-commander-calculator.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-calculator.png)
+
+### MP3 player
+
+Choose **Tools → MP3 player → Open directory**. The player starts with the first MP3 file and continues in filename order. It skips subdirectories. To start at a different track, move the cursor to it and press **Enter**.
+
+One control line above the list shows the filename, position slider, elapsed time and total duration. In the illustration, 12 seconds of a 30-second track have elapsed.
+
+[![MP3 playback on the right. A single line shows the filename, slider and time 0:12 / 0:30.](../docs/com.mtk.map/lmx_commander/lmx-commander-player.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-player.png)
+
+**Space** pauses and resumes playback. Drag the slider to a position or use **←** and **→** to move one second at a time. The comma and period keys select the previous and next tracks. Press **Tab** to work in the other panel while playback continues.
+
+### Notepad, archives and processes
+
+**Notepad** keeps a note in memory for the duration of the session. Close and reopen Notepad to return to the note.
+
+To inspect an archive, place the cursor on a ZIP file and choose **Tools → ZIP archives**. The panel lists its contents without extracting the files.
+
+Use **Processes** to enter a command, review the command history and terminal output, open a [separate terminal](#terminal) or return to a [running program](#bookmarks).
 
 <a id="portrait"></a>
 ## Panels in portrait orientation
 
 When the window is taller than it is wide, the left panel moves to the top and the right panel to the bottom. The menu labels change from **Left** and **Right** to **Top** and **Bottom**. The keys retain their functions. For instance, viewing a file from the top directory displays its contents in the bottom panel.
 
-[![Top and bottom panels with a terminal line under the menu and two rows of five function keys at the bottom.](../docs/com.mtk.map/lmx_commander/lmx-commander-vertical.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-vertical.png)
+[![The same MIX and LMX directories in portrait orientation, with two rows of five keys.](../docs/com.mtk.map/lmx_commander/lmx-commander-portrait.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-portrait.png)
 
 The buttons for **F1–F5** and **F6–F10** occupy two rows. The second row starts at the left edge. The first is offset to the right.
-
-<a id="document"></a>
-## The workspace document
-
-Directories, menus, dialog boxes and text share one format. The viewer displays a list of `item` entries. Each entry can carry data of any type. It holds file information in a directory, a command in a menu, an input field in a dialog box or a line of text up to the next newline. Wrapping a line on screen preserves its number.
-
-In the [document in the left panel](../docs/com.mtk.map/lmx_commander/example.lmx), the first and fourth entries are text. The second is a button bar. The third is a workspace with two panels and a terminal. Each list inside that workspace starts at 1. **Ctrl+O** in the inner terminal hides only the inner panels. **F10** returns control to the enclosing workspace.
-
-The [Commander window](../docs/com.mtk.map/lmx_commander/layout.lmx) is itself a document of this kind. The document also specifies the font. A nested workspace inherits the font settings unless it supplies its own. The figure uses a font height of 20 pixels in the outer document, 16 in the nested workspace and 18 in its terminal.
 
 <a id="agents"></a>
 **LMX Commander is the first application written in [LMX](language.en.md).** Its graph holds the data and the methods that act on it. The owner decides which parts of the graph to expose and which operations to offer through the [API for agents](agents.en.md).
@@ -98,5 +152,22 @@ A person using the panel and a program making a network request may need the sam
 > Read the application description. Find out how to read the key list and which changes you can make. Turn the list into a keyboard reference. Display the selected article in the other panel and serve the same text at GET /help/key. Compare /help/copy with the F5 article. Check that an unknown key returns 404. If you lack write access, return a proposed handler.
 
 The [sample program](commander-service.en.md) shows how to select an article by row and look it up by key. Adding an article about **F6** takes one more list item. The built-in [HTTP package](reading/http.en.md#reading-content) handles network requests. These same facilities let you turn Commander into another application, an HTTP server or an individual service.
+
+<a id="document"></a>
+## Customising Commander
+
+Directories, menus, dialog boxes and text share one format. The viewer displays a list of `item` entries. Each entry can carry data of any type. It holds file information in a directory, a command in a menu, an input field in a dialog box or a line of text up to the next newline. Wrapping a line on screen preserves its number.
+
+In the [window description](../docs/com.mtk.map/lmx_commander/layout.lmx), the top menu and function keys are two button bars. Between them a `workspace` item groups the two panels and the terminal. You can insert the same item in any list, for instance between two paragraphs.
+
+Choose **F2 → Nested document**. In the [example](../docs/com.mtk.map/lmx_commander/example.lmx), the first and fourth entries are text. A button bar takes the place of row 2 and another workspace takes the place of row 3. The lists inside it each start at 1.
+
+[![A document containing a second workspace on the left. On the right, the search has highlighted MixPath in the source file.](../docs/com.mtk.map/lmx_commander/lmx-commander.png)](../docs/com.mtk.map/lmx_commander/lmx-commander.png)
+
+The right panel shows a match for `MixPath` in `address.lm2`. Inside the nested terminal on the left, **Ctrl+O** hides only the inner panels. Press **F10** to return to the enclosing workspace.
+
+The document specifies the font. The outer workspace uses a height of 20 pixels, the inner workspace 16 and its terminal 18. Rotating the display changes the arrangement of the panels and preserves their contents.
+
+[![Top and bottom panels with a terminal line under the menu and two rows of five function keys at the bottom.](../docs/com.mtk.map/lmx_commander/lmx-commander-vertical.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-vertical.png)
 
 [The LMX language](language.en.md) · [Building a microservice](microservice.en.md) · [All project documents](index.en.md#project-documents)

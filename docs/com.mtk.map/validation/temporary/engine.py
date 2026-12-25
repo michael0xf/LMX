@@ -116,6 +116,17 @@ class Engine:
             raise ValueError(str(rows['diag'][:1]))
         return rows['nodes']
 
+    def tools(self, raw, entries):
+        # The owner supplies the same bytes as for the displayed list. Pair
+        # the native action codes with stable keys, independent of row order.
+        self.file.write_bytes(raw)
+        actions = tuple(map(int, self.exchange('30 ' + str(self.file))))
+        kinds = ('', 'menu', 'calculate', 'audio', 'note', 'archive')
+        if (len(actions) != len(entries) or any(i <= 0 or i >= len(kinds) for i in actions)
+                or len({key for key, _ in entries}) != len(entries)):
+            raise ValueError('Некорректная привязка Tools')
+        return {key: kinds[i] for (key, _), i in zip(entries, actions)}
+
     def legacy(self, operation, value='', slot=0):
         if slot not in (0, 1):
             raise ValueError('invalid panel')

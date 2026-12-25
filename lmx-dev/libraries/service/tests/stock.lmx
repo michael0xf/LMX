@@ -1,0 +1,42 @@
+service:
+    name: "warehouse"
+    profile: "local"
+    http:
+        host: "127.0.0.1"
+        port: 0
+    storage:
+        driver: "sqlite"
+        path: "stock.db"
+    model:
+        record: "Batch"
+        table: "stock"
+        key: "lot"
+        field:
+            name: "units"
+            min: 0
+            max: 70
+        field:
+            name: "lot"
+            rule: "code"
+        field:
+            name: "depot"
+            rule: "code"
+        field:
+            name: "aisle"
+            min: 2
+            max: 9
+    rules:
+        code:
+            alphabet: "ABC0123456789"
+            min: 2
+            max: 6
+    route:
+        method: "GET"
+        path: "/depot/lookup/{lot}"
+        action: "find"
+    route:
+        method: "POST"
+        path: "/stock/add"
+        form: "Batch"
+        action: "insert"
+    readiness: "/ready"

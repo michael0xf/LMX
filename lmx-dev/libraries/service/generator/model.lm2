@@ -1,0 +1,420 @@
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<lmx_sqlite3.c>"
+
+# One description, read by the kernel. Built-in constant folding is part of the
+# reader. The generator inspects its result without invoking application code.
+service:
+    import: @layout
+    ServiceField:
+        name :@char 0
+        code :int 0
+        min :int 0
+        max :int 0
+    ServiceModel:
+        name :@char 0
+        profile :@char 0
+        host :@char 0
+        file :@char 0
+        record :@char 0
+        table :@char 0
+        key :@char 0
+        alphabet :@char 0
+        insertPath :@char 0
+        findPrefix :@char 0
+        readiness :@char 0
+        port :int 0
+        count :int 0
+        keyIndex :int 0
+        fields :@@ 0
+        arena :@ 0
+    ---
+    field:
+        spec :@ServiceModel
+        index :int
+        return: @ServiceField
+        at:
+            if: index < 0 || index >= spec\count
+                return: 0
+            rows :@@ spec\fields
+            return: (cast: (@ServiceField) rows[index])
+    model:
+        spec :@ServiceModel
+        return: int
+        close:
+            # Field structures live in the generator Thread. Their names and
+            # the list of slots belong to the shorter-lived description arena.
+            i :int 0
+            while: i < spec\count
+                f :@ServiceField service.field\at(spec i)
+                f\name := 0
+                i += 1
+            spec\count := 0
+            spec\fields := 0
+            spec\name := 0
+            spec\profile := 0
+            spec\host := 0
+            spec\file := 0
+            spec\record := 0
+            spec\table := 0
+            spec\key := 0
+            spec\alphabet := 0
+            spec\insertPath := 0
+            spec\findPrefix := 0
+            spec\readiness := 0
+            if: spec\arena != 0
+                Arena\arena\release((cast: (@KernelArena) spec\arena))
+            spec\arena := 0
+            return: 0
+    # A shape consists only of named frames. Count these independently of
+    # lookup so an unknown field or a second singleton cannot disappear.
+    children:
+        arena :@KernelArena
+        parent :@KernelLmx
+        return: int
+        count:
+            if: parent = 0
+                return: -1
+            slots :@@ (cast: (@@) parent\storage)
+            n :int 0
+            i :size_t 0U
+            while: i < length(parent)
+                asked :c.CellAsked sys.c\zero(c.CellAsked)
+                Graph\cell_asked\fill(arena slots + i @asked)
+                if: asked\kind = Printer\field\frame
+                    n += 1
+                else:
+                    if: asked\kind != Printer\field\comment
+                        return: -1
+                i += 1U
+            return: n
+    occurrence:
+        arena :@KernelArena
+        parent :@KernelLmx
+        name :@char
+        ordinal :int
+        return: @KernelLmx
+        get:
+            if: parent = 0
+                return: 0
+            slots :@@ (cast: (@@) parent\storage)
+            i :size_t 0U
+            while: i < length(parent)
+                asked :c.CellAsked sys.c\zero(c.CellAsked)
+                Graph\cell_asked\fill(arena slots + i @asked)
+                if: asked\kind = Printer\field\frame && Printer\arena_name_word\equals(arena asked\name name)
+                    if: ordinal = 0
+                        return: (cast: (@KernelLmx) asked\value)
+                    ordinal -= 1
+                i += 1U
+            return: 0
+    # Accept one literal in the resulting graph. Reject unresolved references,
+    # calls, nested structures and lists.
+    scalar:
+        arena :@KernelArena
+        parent :@KernelLmx
+        name :@char
+        return: @byte
+        read:
+            node :@KernelLmx service.occurrence\get(arena parent name 0)
+            if: node = 0
+                return: 0
+            slots :@@ (cast: (@@) node\storage)
+            found :@byte 0
+            i :size_t 0U
+            while: i < length(node)
+                asked :c.CellAsked sys.c\zero(c.CellAsked)
+                Graph\cell_asked\fill(arena slots + i @asked)
+                # In "/orders/{id}" the Reader retains the whole literal and
+                # adds a Mix string mark for {id}. Only the literal is data.
+                if: asked\kind != Printer\field\comment && asked\kind != Printer\field\string_mark
+                    if: asked\kind != Printer\field\literal || found != 0
+                        return: 0
+                    found := asked\value
+                i += 1U
+            return: found
+    text:
+        arena :@KernelArena
+        parent :@KernelLmx
+        name :@char
+        return: @char
+        read:
+            raw :@byte service.scalar\read(arena parent name)
+            if: raw = 0 || Records\value\type_of(raw) != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            value :@KernelLmx (cast: (@KernelLmx) raw)
+            n :size_t length(value)
+            if: n = 0U || n > 128U || c.memchr(value\storage 0 n) != 0
+                return: 0
+            buffer :@char (cast: (@char) Arena\arena_count_alignment\allocate(arena n + 1U 1U))
+            if: buffer != 0
+                c.memcpy(buffer value\storage n)
+                buffer[n] := 0
+            return: buffer
+    number:
+        arena :@KernelArena
+        parent :@KernelLmx
+        name :@char
+        return: int
+        read:
+            raw :@byte service.scalar\read(arena parent name)
+            if: raw = 0
+                return: -1
+            family :@KernelLmx Types\value_to_ref_lmx\family(raw)
+            if: family != Types\arena_to_ref_lmx\written_decimal(arena)
+                return: -1
+            if: Types\arena_record_to_ref_lmx\numeric(arena raw) != Types\arena_to_ref_lmx\integer(arena)
+                return: -1
+            return: (cast: (@int) raw)@
+    error:
+        reason :@char
+        return: int
+        report:
+            c.fprintf(c.stderr "service: %s\n" reason)
+            return: 1
+    # Strings are copied to the description arena with a NUL terminator.
+    # The caller releases them together with service.model\close(spec).
+    source:
+        path :@char
+        spec :@ServiceModel
+        return: int
+        read:
+            if: path = 0 || spec = 0 || spec\arena != 0
+                return: service.error\report("expected an empty model")
+            size :size_t 0U
+            text :@char Platform\path_out_count\read(path @size)
+            if: text = 0
+                return: service.error\report("cannot read description")
+            if: size = 0U || size > 65536U || c.memchr(text 0 size) != 0
+                Memory\address\free(text)
+                return: service.error\report("expected 1..65536 bytes of LMX text without NUL")
+            result :int -1
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena != 0
+                spec\arena := arena
+                if: Types\arena_to_int\start(arena) = 0
+                    doc :@P0Document Reader\arena_source_count\read(arena text size)
+                    if: doc != 0
+                        if: doc\code != 0
+                            c.fprintf(c.stderr "%s:%zu:%zu: %s\n" path doc\line doc\column doc\message)
+                            result := 1
+                        else:
+                            if: Builder\arena_root\graph(arena doc\root) != 0
+                                result := service.error\report("cannot build the description graph")
+                            else:
+                                result := service.description\check(arena spec doc\root)
+                        Document\document\close(doc)
+            Memory\address\free(text)
+            if: result != 0
+                service.model\close(spec)
+                if: result < 0
+                    return: service.error\report("cannot initialise the LMX reader")
+            return: result
+    # These names are emitted as identifiers, not SQL parameters. The SQLite
+    # library linked to the builder decides which words it reserves.
+    spelling:
+        word :@char
+        return: int
+        identifier:
+            if: word = 0 || c.strlen(word) > 32U
+                return: 0
+            if: c.strchr("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ" word[0]) = 0
+                return: 0
+            return: c.strspn(word "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_") = c.strlen(word)
+        available:
+            if: service.spelling\identifier(word) = 0
+                return: 0
+            folded :[35]char
+            folded[0] := ' '
+            i :int 0
+            while: word[i] != 0
+                ch :char word[i]
+                if: ch >= 'A' && ch <= 'Z'
+                    ch := (cast: (char) (ch + 32))
+                folded[i + 1] := ch
+                i += 1
+            folded[i + 1] := ' '
+            folded[i + 2] := 0
+            reserved :@char " bind stmt return import include if else while break continue throw throws catch immutable var args body type int char short long byte float double bool real decimal size_t lmx void sys c service http db layout request handler "
+            return: c.strstr(reserved @folded[0]) = 0
+        column:
+            if: service.spelling\available(word) = 0
+                return: 0
+            return: c.sqlite3_keyword_check(word (cast: (int) c.strlen(word))) = 0
+        table:
+            if: service.spelling\identifier(word) = 0 || c.sqlite3_strnicmp(word "sqlite_" 7) = 0
+                return: 0
+            return: c.sqlite3_keyword_check(word (cast: (int) c.strlen(word))) = 0
+        filename:
+            if: word = 0 || word[0] = '.' || c.strstr(word "..") != 0
+                return: 0
+            if: c.sqlite3_stricmp(word "build.sqlite") = 0 || c.sqlite3_stricmp(word "service.lmx") = 0
+                return: 0
+            return: c.strspn(word "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.-") = c.strlen(word)
+        route:
+            if: word = 0
+                return: 0
+            n :size_t c.strlen(word)
+            if: n < 2U || word[0] != '/' || word[n - 1U] = '/'
+                return: 0
+            if: c.strstr(word "//") != 0 || c.strcmp(word "/finish") = 0
+                return: 0
+            return: c.strspn(word "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-/") = c.strlen(word)
+    endpoints:
+        arena :@KernelArena
+        spec :@ServiceModel
+        node :@KernelLmx
+        return: int
+        check:
+            verb :@char service.text\read(arena node "method")
+            path :@char service.text\read(arena node "path")
+            action :@char service.text\read(arena node "action")
+            n :int service.children\count(arena node)
+            if: verb = 0 || path = 0 || action = 0
+                return: service.error\report("route needs method, path and action")
+            if: c.strcmp(verb "POST") = 0 && c.strcmp(action "insert") = 0
+                form :@char service.text\read(arena node "form")
+                if: n != 4 || form = 0 || c.strcmp(form spec\record) != 0
+                    return: service.error\report("POST insert requires form equal to model.record")
+                if: spec\insertPath != 0 || service.spelling\route(path) = 0
+                    return: service.error\report("expected one POST insert route with a path such as /orders")
+                spec\insertPath := path
+                return: 0
+            if: c.strcmp(verb "GET") != 0 || c.strcmp(action "find") != 0 || n != 3 || spec\findPrefix != 0
+                return: service.error\report("expected one GET find route and one POST insert route")
+            brace :@char c.strrchr(path '/')
+            if: brace = 0 || brace = path
+                return: service.error\report("GET find path must end with /{key}")
+            size :size_t c.strlen(spec\key)
+            if: c.strlen(brace) != size + 3U || brace[1] != '{' || brace[size + 2U] != '}' || c.strncmp(brace + 2U spec\key size) != 0
+                return: service.error\report("GET find placeholder must name model.key")
+            brace[0] := 0
+            if: service.spelling\route(path) = 0
+                return: service.error\report("invalid GET find route prefix")
+            brace[0] := '/'
+            brace[1] := 0
+            spec\findPrefix := path
+            return: 0
+    # A model owns one ordered set of fields. Preserve their order for SQL
+    # placeholders and the binding signature, even when the key is not first.
+    columns:
+        arena :@KernelArena
+        spec :@ServiceModel
+        modelNode :@KernelLmx
+        codeRule :@KernelLmx
+        return: int
+        check:
+            least :int service.number\read(arena codeRule "min")
+            most :int service.number\read(arena codeRule "max")
+            spec\alphabet := service.text\read(arena codeRule "alphabet")
+            if: service.children\count(arena codeRule) != 3 || least < 1 || least > most || most > 128
+                return: service.error\report("rules.code requires alphabet and 1 <= min <= max <= 128")
+            alphabet :@char spec\alphabet
+            if: alphabet = 0 || c.strspn(alphabet "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-") != c.strlen(alphabet)
+                return: service.error\report("rules.code.alphabet accepts ASCII letters, digits, '_' and '-'")
+            spec\record := service.text\read(arena modelNode "record")
+            spec\table := service.text\read(arena modelNode "table")
+            spec\key := service.text\read(arena modelNode "key")
+            if: service.spelling\available(spec\record) = 0
+                return: service.error\report("model.record requires an available identifier")
+            if: service.spelling\table(spec\table) = 0
+                return: service.error\report("model.table requires a non-reserved SQL identifier")
+            if: spec\key = 0
+                return: service.error\report("model.key is required")
+            amount :int service.children\count(arena modelNode) - 3
+            if: amount < 1 || amount > 16
+                return: service.error\report("model requires 1..16 fields")
+            rows :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena (cast: (size_t) amount) * sizeof(@) sizeof(@)))
+            if: rows = 0
+                return: service.error\report("cannot allocate field list")
+            spec\fields := rows
+            spec\keyIndex := -1
+            i :int 0
+            while: i < amount
+                node :@KernelLmx service.occurrence\get(arena modelNode "field" i)
+                if: node = 0
+                    return: service.error\report("model contains an unknown or repeated property")
+                name :@char service.text\read(arena node "name")
+                if: service.spelling\column(name) = 0
+                    c.fprintf(c.stderr "service: field %d requires an available LMX and SQL identifier\n" (i + 1))
+                    return: 1
+                j :int 0
+                while: j < i
+                    prior :@ServiceField service.field\at(spec j)
+                    if: c.sqlite3_stricmp(prior\name name) = 0
+                        c.fprintf(c.stderr "service: duplicate field %s\n" name)
+                        return: 1
+                    j += 1
+                f :@ServiceField (cast: (@ServiceField) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @ServiceField)))
+                if: f = 0
+                    return: service.error\report("cannot allocate field")
+                rows[i] := f
+                spec\count := i + 1
+                f\name := name
+                shape :int service.children\count(arena node)
+                if: shape = 2
+                    rule :@char service.text\read(arena node "rule")
+                    if: rule = 0 || c.strcmp(rule "code") != 0
+                        return: service.error\report("text field requires rule 'code'")
+                    f\code := 1
+                    f\min := least
+                    f\max := most
+                else:
+                    f\code := 0
+                    f\min := service.number\read(arena node "min")
+                    f\max := service.number\read(arena node "max")
+                    if: shape != 3 || f\min < 0 || f\max < f\min || f\max > 999999999
+                        c.fprintf(c.stderr "service: field %s requires 0 <= min <= max <= 999999999\n" name)
+                        return: 1
+                if: c.strcmp(name spec\key) = 0
+                    if: f\code = 0
+                        return: service.error\report("model.key must be a code field")
+                    spec\keyIndex := i
+                i += 1
+            if: spec\keyIndex < 0
+                return: service.error\report("model.key does not name a field")
+            return: 0
+    description:
+        arena :@KernelArena
+        spec :@ServiceModel
+        root :@KernelLmx
+        return: int
+        check:
+            node :@KernelLmx service.occurrence\get(arena root "service" 0)
+            if: service.children\count(arena root) != 1 || node = 0
+                return: service.error\report("expected one service document")
+            if: service.children\count(arena node) != 9
+                return: service.error\report("service requires name, profile, http, storage, model, rules, two routes and readiness")
+            spec\name := service.text\read(arena node "name")
+            spec\profile := service.text\read(arena node "profile")
+            if: service.spelling\identifier(spec\name) = 0 || spec\profile = 0 || c.strcmp(spec\profile "local") != 0
+                return: service.error\report("expected a service name and profile 'local'")
+            net :@KernelLmx service.occurrence\get(arena node "http" 0)
+            spec\host := service.text\read(arena net "host")
+            spec\port := service.number\read(arena net "port")
+            if: service.children\count(arena net) != 2 || spec\host = 0 || c.strcmp(spec\host "127.0.0.1") != 0 || spec\port < 0 || spec\port > 65535
+                return: service.error\report("http requires host '127.0.0.1' and integer port 0..65535")
+            store :@KernelLmx service.occurrence\get(arena node "storage" 0)
+            driver :@char service.text\read(arena store "driver")
+            spec\file := service.text\read(arena store "path")
+            if: service.children\count(arena store) != 2 || driver = 0 || c.strcmp(driver "sqlite") != 0
+                return: service.error\report("storage requires driver 'sqlite' and path")
+            if: service.spelling\filename(spec\file) = 0
+                return: service.error\report("storage.path requires a local database filename")
+            rules :@KernelLmx service.occurrence\get(arena node "rules" 0)
+            if: service.children\count(arena rules) != 1
+                return: service.error\report("rules requires exactly one code rule")
+            codeRule :@KernelLmx service.occurrence\get(arena rules "code" 0)
+            modelNode :@KernelLmx service.occurrence\get(arena node "model" 0)
+            if: service.columns\check(arena spec modelNode codeRule) != 0
+                return: 1
+            spec\insertPath := 0
+            spec\findPrefix := 0
+            if: service.endpoints\check(arena spec service.occurrence\get(arena node "route" 0)) != 0
+                return: 1
+            if: service.endpoints\check(arena spec service.occurrence\get(arena node "route" 1)) != 0
+                return: 1
+            spec\readiness := service.text\read(arena node "readiness")
+            if: service.spelling\route(spec\readiness) = 0 || c.strcmp(spec\readiness spec\insertPath) = 0 || c.strncmp(spec\readiness spec\findPrefix c.strlen(spec\findPrefix)) = 0
+                return: service.error\report("readiness requires a distinct path outside the find route")
+            return: 0

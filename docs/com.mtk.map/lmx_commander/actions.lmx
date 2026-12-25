@@ -18,8 +18,12 @@ MixaActions:
         if: command\back && ws\full = 1 && trail\index = 0
             ws\full := 0
             return
-        if: command\explicitSide >= 0
-            ws\side := command\explicitSide
+        # Tools retains the caller's side even if F9 covers both panels.
+        targetSide :int command\explicitSide
+        if: command\tools
+            targetSide := MixaShell\window\target(ws\side ws\full 4 page\preview)
+        if: targetSide >= 0
+            ws\side := targetSide
             ws\full := 0
             trail := ws\left
             if: ws\side = 1

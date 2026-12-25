@@ -143,8 +143,18 @@ test("both Commander editions open the full-size figures at their published URLs
   const api = routing();
   for (const lang of ["en", "ru"]) {
     const source = new URL("html/commander." + lang + ".md", api.site);
-    for (const name of ["lmx-commander.png", "lmx-commander-vertical.png"]) {
-      const path = "docs/com.mtk.map/lmx_commander/" + name;
+    const article = readFileSync(new URL("../../html/commander." + lang + ".md", import.meta.url), "utf8");
+    const pictures = [...article.matchAll(/\[!\[[^\]]*\]\(\.\.\/([^)]*\.png)\)\]\(\.\.\/\1\)/g)];
+    const names = pictures.map(match => match[1].split("/").pop());
+    assert.equal(names[0], "lmx-commander-files.png");
+    assert.deepEqual(names.slice(-2), ["lmx-commander.png", "lmx-commander-vertical.png"]);
+    assert.ok(pictures.at(-2).index > article.indexOf('<a id="document">'));
+    for (const tool of ["tools", "apps", "calculator", "player"]) {
+      assert.ok(names.includes("lmx-commander-" + tool + ".png"));
+    }
+    for (const [, path] of pictures) {
+      const file = readFileSync(new URL("../../" + path, import.meta.url));
+      assert.equal(file.readUInt32BE(0), 0x89504e47);
       assert.equal(api.linkUrl("../" + path, source), new URL(path, api.site).href);
     }
   }

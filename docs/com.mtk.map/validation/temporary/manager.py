@@ -2,6 +2,7 @@
 """Provider harness for the LMX Commander draft. Only the local November fixture can copy files."""
 from dataclasses import dataclass, field
 from pathlib import Path
+from desktop import applications
 import re
 import document as doc
 import shlex
@@ -95,7 +96,7 @@ def directory(path, root=None):
     for p in entries:
         is_dir = p.is_dir()
         items.append(Item(p, p.name + ('/' if is_dir else ''), p, 'dir' if is_dir else 'view',
-                          selectable=True))
+                          detail='' if is_dir else f'{p.lstat().st_size} Б', selectable=True))
     return Page(str(path), items, path)
 
 
@@ -208,7 +209,7 @@ def matches(page, query):
 
 class Manager:
     @classmethod
-    def load(cls, engine, left, right, root=None, source='layout.lmx'):
+    def load(cls, engine, left, right, root=None, source='layout.lmx', startup=None):
         # The host supplies only named resources. The document instantiates
         # all controls, including the outermost workspace.
         inputs = {'left': left, 'right': right}
@@ -227,7 +228,7 @@ class Manager:
             # Only the entry document can name a host resource. Its optional
             # initial path uses stable menu keys and filenames, never offsets.
             for side, field in enumerate(('left', 'right')):
-                part = data[field]
+                part = (startup or data)[field]
                 instance.side = side
                 if 'menu' in part:
                     instance.menu(part['menu'])
@@ -281,8 +282,10 @@ class Manager:
         self.full, self.whole = 0, None
         self.light = self.pointer = False
         self.notes = ''
-        data_menu = doc.decode(engine, (doc.DRAFT / 'menus.lmx').read_bytes())
+        raw_menu = (doc.DRAFT / 'menus.lmx').read_bytes()
+        data_menu = doc.decode(engine, raw_menu)
         self.menus = {i['key']: (i['caption'], doc.buttons(i)) for i in data_menu['item']}
+        self.modules = engine.tools(raw_menu, self.menus['TOOLS'][1])
         self.independent_keys = set(data_menu['full'].split())
         if self.root:
             for slot in (0, 1):
@@ -293,7 +296,7 @@ class Manager:
         self.vertical = {'LEFTMENU': data_menu['top'], 'RIGHTMENU': data_menu['bottom']}
         self.vertical.update(LEFTFILES='Сверху', LEFTCOMMANDS='Сверху', RIGHTFILES='Снизу', RIGHTCOMMANDS='Снизу')
         self.title = data_menu['terminalsTitle']
-        self.hotkeys = {k: data_menu[k] for k in ('bookmark', 'bookmarkKey', 'terminalsKey')}
+        self.hotkeys = {k: data_menu[k] for k in ('bookmark', 'bookmarkKey', 'terminalsKey', 'toolsKey')}
         self.stacked = self.by_name = False
         self.children, self.paths, self.nextid, self.active_child = {}, [], 0, None
         self.side, self.shown = 0, 1
@@ -483,14 +486,41 @@ class Manager:
         title, entries = self.menus[key]
         if key == 'F9' and self.upper:
             entries = self.upper
-        action = 'media' if key == 'PLAYER' else 'key'
-        page = Page(title, [Item(k, label, k, action, k) for k, label in entries], menu=True)
+        action = 'media' if self.modules.get(key) == 'audio' else 'key'
+        rows = []
+        for k, label in entries:
+            if k == 'DESKTOP':
+                if self.root:
+                    rows.extend(Item('desktop:' + a.launcher.name, a.label, a, 'desktop', 'Linux')
+                                for a in applications())
+            else:
+                rows.append(Item(k, label, k, action, k))
+        page = Page(title, rows, menu=True)
         if key == 'SIDE':
             page.panel_key = 'RIGHTMENU' if self.side else 'LEFTMENU'
         if key in self.independent_keys:
             self.independent(page)
         else:
             self.push(page)
+
+    def tracks(self, folder, names):
+        # Device handles remain in the tab. Only expose names to the ordinary
+        # page provider. Such names cannot be opened as paths by a disk action.
+        page = self.page
+        if (not page.current or page.current.action != 'media' or not isinstance(names, list)
+                or not 1 <= len(names) <= 1024 or not isinstance(folder, str)
+                or not all(isinstance(n, str) and n.lower().endswith('.mp3') for n in names)
+                or not all(0 < len(n) <= 255 and n.isprintable() and '/' not in n for n in [folder, *names])):
+            raise ValueError('Нужны имена файлов MP3 одного каталога')
+        entries = [row for row in page.items if row.key in ('LOAD', 'FOLDER')]
+        for i, name in enumerate(names):
+            key = f'TRACK-{i}'
+            entries.append(Item(key, name, key, 'media'))
+        shown = doc.publish(self.engine, Page(folder, entries, menu=True))
+        page.title, page.items, page.raw = shown.title, shown.items, shown.raw
+        page.focus, page.top, page.offset = 2, 0, 0
+        page.query, page.match = '', None
+        page.move(self.engine, self.height)
 
     def files(self, op, path='', side=None):
         side = self.side if side is None else side
@@ -510,10 +540,15 @@ class Manager:
                 for item in page.items:
                     item.marked = item.selectable and bool(self.files(1, item.payload, side))
 
+    def path_label(self, path):
+        if not self.root:
+            return str(path)
+        return '/' if path == self.root else '/' + str(path.relative_to(self.root))
+
     def review(self, pending=None, replace=False):
         selected, exclusions = self.marks
-        rows = [Item(path, str(path), path, 'drop', 'снять') for path in selected]
-        rows.extend(Item(path, '− ' + str(path), path, 'restore', 'вернуть в ' + str(parent))
+        rows = [Item(path, self.path_label(path), path, 'drop', 'снять') for path in selected]
+        rows.extend(Item(path, '− ' + self.path_label(path), path, 'restore', 'вернуть в ' + self.path_label(parent))
                     for path, parent in exclusions)
         if selected:
             rows.extend([Item('clear', 'Снять все', action='clear'),
@@ -558,10 +593,10 @@ class Manager:
         items = [Item('cancel', 'Отмена', action='back'),
                  Item('send', 'Копировать' if real else 'Записать в план', plan, 'commit')]
         if op in (5, 6):
-            items.append(Item('dest', 'Куда', other.folder, detail=str(other.folder)))
-        items.extend(Item(f, str(f), f) for f in names)
+            items.append(Item('dest', 'Куда', other.folder, detail=self.path_label(other.folder)))
+        items.extend(Item(f, self.path_label(f), f) for f in names)
         if op != 7:
-            items.extend(Item(path, '− ' + str(path), path, detail=str(parent)) for path, parent in excluded)
+            items.extend(Item(path, '− ' + self.path_label(path), path, detail=self.path_label(parent)) for path, parent in excluded)
         self.push(Page(ACTIONS[op] + (' · подтвердите' if real else ' · план'), items))
 
     def commit(self, data):
@@ -604,9 +639,10 @@ class Manager:
                              str(data.destination) + '\nОсталось выделений · ' + str(len(self.marks[0]))))
 
     def tool(self, key):
-        if key == 'CALC':
+        module = self.modules.get(key)
+        if module == 'calculate':
             self.input_page('Калькулятор', '', 'calculate', None)
-        elif key == 'NOTES':
+        elif module == 'note':
             self.input_page('Блокнот', self.notes, 'note', None)
         elif key == 'HISTORY':
             self.push(paragraphs('История команд', '\n'.join(x[2:] for x in self.console.log if x.startswith('> '))))
@@ -620,14 +656,14 @@ class Manager:
         elif key == 'PACKAGE':
             roots, exc = self.marks
             self.push(paragraphs('Для передачи', '\n'.join([*map(str, roots), *('− ' + str(p) for p, _ in exc)])))
-        elif key in ('BROWSE', 'ROOT', 'FIND', 'ADDRESS', 'ARCHIVE'):
+        elif key in ('BROWSE', 'ROOT', 'FIND', 'ADDRESS') or module == 'archive':
             base = self.base(self.side)
             if not base:
                 raise ValueError('Каталог не подключён')
             if key in ('BROWSE', 'ROOT'):
                 self.change(self.root if key == 'ROOT' else base.folder)
             elif key == 'FIND':
-                self.input_page('Поиск в ' + str(base.folder), '', 'names', base)
+                self.input_page('Поиск в ' + self.path_label(base.folder), '', 'names', base)
             elif not base.current or not base.current.selectable:
                 raise ValueError('Выберите файл')
             elif key == 'ADDRESS':
@@ -699,14 +735,22 @@ class Manager:
         elif act == 'calculate':
             text = self.page.editor.text
             result = self.engine.legacy(8, text)
-            self.push(Page('Калькулятор', [Item('result', result, (0, result), 'quote', text),
-                                           Item('again', 'Новое выражение', 'CALC', 'key')]))
+            title, choices = self.menus['CALC_RESULT']
+            rows = [Item('result', result, (0, result), 'quote', text)]
+            edits = {'CONTINUE': result, 'CORRECT': text, 'CALC': ''}
+            rows.extend(Item(k, label, edits[k], 'expression') for k, label in choices)
+            self.push(Page(title, rows))
+        elif act == 'expression':
+            self.input_page('Калькулятор', data, 'calculate', None)
+        elif act == 'desktop':
+            self.push(paragraphs(data.label, 'Ярлык · ' + str(data.launcher) + '\nЗначок · ' +
+                                 (data.icon or 'не задан') + '\nЗапуск выполняет рабочий стол Linux.'))
         elif act == 'note':
             self.notes = self.page.editor.text
             self.push(paragraphs('Блокнот · в памяти', self.notes))
         elif act == 'names':
             query = self.page.editor.text.casefold()
-            self.push(Page('Поиск в ' + str(data.folder),
+            self.push(Page('Поиск в ' + self.path_label(data.folder),
                            [row for row in data.items if row.selectable and query in row.caption.casefold()]))
         elif act == 'back':
             self.back()
@@ -784,7 +828,7 @@ class Manager:
         rows = [Item(f'app-{i}', job.name + f'  #{i}', (2, i), 'switch', 'PTY')
                 for i, job in self.children.items()]
         for path in self.paths:
-            label = '/' if path == self.root else '/' + str(path.relative_to(self.root))
+            label = self.path_label(path)
             rows.append(Item('path-' + label, label, (3, path), 'switch', '★'))
         if self.by_name:
             rows.sort(key=lambda row: row.caption.casefold())
@@ -974,6 +1018,13 @@ class Manager:
                 self.pending = self.menus[kind][0]
                 self.menu(kind)
                 return
+            if key == 'TOOLS':
+                # Leave the independent F9 trail. The caller's side owns both
+                # the tools list and any documents launched from it.
+                self.side = self.target(4)
+                self.full = 0
+                self.menu(key)
+                return
             if key in ('LEFTMENU', 'RIGHTMENU'):
                 self.menu(key)
                 return
@@ -1033,7 +1084,7 @@ class Manager:
             self.push(doc.external(self.engine, (doc.DRAFT / 'example.lmx').read_bytes()))
         elif key == 'MARKS':
             self.review()
-        elif key in self.menus:
+        elif self.modules.get(key) in ('menu', 'audio') or (key in self.menus and key != 'CALC_RESULT'):
             self.menu(key)
         elif key == 'HERE':
             self.plan(5, here=True)
@@ -1067,6 +1118,7 @@ date, uname, wc используют журнал. Ctrl+D закрывает в�
 pty cat и pty less открывают отдельные терминалы.
 ↑ ↓ Home End PgUp PgDn перемещают выделение. Insert ставит метку.
 F2 открывает меню стороны, F9 открывает общее меню. Esc возвращает прежний список.
+Alt+Y открывает Tools. Приложения, калькулятор и плеер доступны в каждой панели.
 Enter открывает строку или исполняет набранную команду.
 F3 открывает файл напротив. «Расширить» разворачивает просмотр. Esc сворачивает его.\nF4 правит строку в памяти.
 F5 копирует в другую панель в каталоге примера. F6–F8 готовят план.

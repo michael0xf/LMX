@@ -30,6 +30,18 @@ MixaCheck:
             page :@KernelLmx MixaData\lookup\get(arena root "document" 0U)
             if: page = 0
                 return: 31
+            if: which = 3
+                entries :@KernelLmx MixaTools\tools\entries(arena page)
+                apps :@KernelLmx MixaTools\list\find(arena entries "APPS")
+                calculator :@KernelLmx MixaTools\list\find(arena entries "CALC")
+                player :@KernelLmx MixaTools\list\find(arena entries "PLAYER")
+                if: MixaTools\item\action(arena apps) != 1 || MixaTools\item\action(arena calculator) != 2 || MixaTools\item\action(arena player) != 3
+                    return: 57
+                icons :@KernelLmx MixaTools\list\find(arena page "APPS")
+                list :@KernelLmx MixaData\lookup\get(arena icons "payload" 0U)
+                if: MixaTools\list\find(arena list "CALC") = 0 || MixaTools\list\find(arena list "PLAYER") = 0
+                    return: 58
+                return: 0
             rows :size_t 0U
             bars :int 0
             buttons :int 0
@@ -72,7 +84,7 @@ MixaCheck:
             c.printf("bars %d, buttons %d, workspaces %d\n" bars buttons workspaces)
             if: workspaces != 1
                 return: 35
-            if: which = 0 && (rows != 3U || bars != 2 || buttons != 16)
+            if: which = 0 && (rows != 3U || bars != 2 || buttons != 17)
                 return: 36
             if: which = 1 && (rows != 4U || bars != 1 || buttons != 3)
                 return: 37
@@ -107,7 +119,7 @@ MixaCheck:
                 return: 54
             size_t: line := 0U, column := 0U
             result :int MixaSyntax\source\paint(text, Memory\text\measure(text), ink, @line, @column)
-            if: result != 0 || line != 0U || column != 0U || ink[0] != 'h' || ink[5] != 'p' || ink[14] != 'n' || ink[18] != 'm' || ink[21] != 'c'
+            if: result != 0 || line != 0U || column != 0U || ink[0] != 'h' || ink[5] != 'p' || ink[11] != 'n' || ink[14] != 'n' || ink[18] != 'm' || ink[21] != 'c'
                 result := 55
             Memory\address\free(ink)
             return: result
@@ -141,7 +153,7 @@ MixaCheck:
                 return: 48
             if: MixaShell\window\target(1 0 3 0) != -1 || MixaShell\window\target(1 0 3 1) != 1 || MixaShell\guard\review(1 1 0) != 1
                 return: 49
-            if: MixaTerminal\layout\columns(1 1 10) != 5 || MixaTerminal\layout\columns(0 1 10) != 10 || MixaTerminal\layout\columns(1 0 6) != 6
+            if: MixaTerminal\layout\columns(1 1 10) != 5 || MixaTerminal\layout\columns(0 1 10) != 10 || MixaTerminal\layout\columns(1 0 7) != 7
                 return: 50
             if: MixaTerminal\input\route(1 0 0) != 3 || MixaTerminal\input\route(1 0 1) != 0 || MixaTerminal\input\route(0 0 0) != 2
                 return: 51
@@ -149,8 +161,11 @@ MixaCheck:
                 return: 52
             if: MixaTerminal\command\take(9 4) != 4 || MixaTerminal\command\take(9 10) != -1
                 return: 53
-            if: MixaTerminal\layout\leading(1 1 10) != 1 || MixaTerminal\layout\leading(0 1 10) != 0 || MixaTerminal\layout\leading(1 0 6) != 0
+            if: MixaTerminal\layout\leading(1 1 10) != 1 || MixaTerminal\layout\leading(0 1 10) != 0 || MixaTerminal\layout\leading(1 0 7) != 0
                 return: 56
+            result := MixaCheck\source\test("docs/com.mtk.map/lmx_commander/menus.lmx" 3)
+            if: result != 0
+                return: result
             result := MixaCheck\syntax\test()
             if: result != 0
                 return: result

@@ -6,7 +6,7 @@
 
 | Модули | Где искать | Что работает в черновике |
 | --- | --- | --- |
-| `app_controller`, `app_main`, `app_main_msg`, `app_panel`, `app_window`, `app_win32`, `shell`, `shell_main`, `shell_turn` | Рабочая область | Монтаж и показ документа, фокус, полный размер, две стороны, вложение, терминал. Модель Message на L3. |
+| `app_controller`, `app_main`, `app_main_msg`, `app_window`, `shell`, `shell_main`, `shell_turn` | Рабочая область | Монтаж и показ документа, фокус, полный размер, две стороны, вложение, терминал. Модель Message на L3. |
 | `pump`, `event_fifo`, `event_source`, `buttons`, `button_dispatch` | Панели кнопок, строки, клавиши | Команды приходят в выбранное вхождение. Очередь окна пока временная. |
 | `backend_ctors_headless`, `backend_ctors_win32`, `backend_headless`, `backend_table`, `backend_win32` | Options → Шрифт | Алгоритм выбора перенесён. Реальные метрики сообщает порт окна. |
 | `composite`, `composite_glyphs`, `draw`, `highlight`, `overlay`, `palette`, `pointer`, `text_rect`, `tiles` | Options → Палитра и указатель | Шрифт задаёт документ. Смена палитры и указателя относится к области. Рисование выполняет порт. |
@@ -14,15 +14,30 @@
 | `app_fmpanel`, `app_path`, `dir_win32`, `file_manager`, `file_win32`, `fileio_win32`, `files`, `shell_files` | Left или Right → Каталог, Том и папки, Поиск имён, Файлы | На стенде только дерево примера. Переходы, чтение, поиск, правка абзаца в памяти, просмотр имён в ZIP. |
 | `selection`, `selection_walk`, `copy`, `fm_copy` | Выделения, Файлы → Копировать, Копировать сюда | Первые три модуля собираются из оригиналов. План, подтверждение и правило пути описаны ниже. |
 | `fm_remove`, `remove`, `remove_confirm` | Файлы → Удалить | Общая коллекция, отдельное подтверждение. На стенде F6, F7 и F8 дают план. |
-| `calculator_syntax` | Значки приложений → Калькулятор | Оригинальный разбор и вычисление в [L2](ports/november.lm2) через decNumber. До 256 байтов ввода, 34 значащие цифры. Enter на результате переносит его в терминал. |
-| `audio`, `audio_button`, `audio_launch`, `audio_mp3`, `audio_panel`, `audio_scan`, `audio_win32`, `shell_audio` | Значки приложений → MP3-плеер | Локальный выбор файлов или папки, очередь, пауза, остановка с запоминанием позиции, перемещение на секунду, переходы между файлами и папками, повтор и случайный выбор на границе списка. Правила переходов в [playlist.lm2](playlist.lm2), декодер предоставляет устройство. |
+| `app_panel`, `app_win32` | Tools → Приложения | Встроенные команды и ярлыки рабочего стола. Порт Linux читает названия и значки, открывает карточки. Исходный порт Win32 хранит ссылки на значки. |
+| `calculator_syntax` | Tools → Калькулятор | Оригинальный разбор и вычисление в [L2](ports/november.lm2) через decNumber. До 256 байтов ввода, 34 значащие цифры. Enter на результате переносит его в терминал. |
+| `audio`, `audio_button`, `audio_launch`, `audio_mp3`, `audio_panel`, `audio_scan`, `audio_win32`, `shell_audio` | Tools → MP3-плеер | Список файлов каталога, автопереход, имя и время в одной строке, пауза, перемотка бегунком и шаг в секунду. Правила переходов в [playlist.lm2](playlist.lm2), декодер предоставляет устройство. |
 | `cmdline`, `cmdline_dispatch`, `console_window`, `process_marker`, `process_win32`, `shell_process` | Команды → Процессы | Журнал 0.1.2 и независимые экраны 0.1.1 входят в [общее управление](README.md#терминалы-и-закладки). Стенд запускает процессы Linux. Старый разбор маркера cwd и ConPTY пока не подключены. |
 | `share`, `share_action`, `share_button`, `share_win32` | Файлы → Поделиться | Копирование пути в терминал, подготовка списка с исключениями. Для отправки нужен клиент. |
 | `notification_log`, `service`, `permissions`, `autostart` | Уведомления, Options → Служба, Разрешения устройства, Автозапуск | Временное окно обозначает отсутствующие системные службы. Разрешения Android отдельны от [прав на данные](../rights/README.md). |
 | `mtk_array`, `mtk_bytes`, `mtk_const`, `mtk_int_array`, `mtk_int_enum`, `mtk_int_table`, `mtk_key`, `mtk_long_array`, `mtk_named`, `mtk_table` | Данные всех списков | Обслуживают коллекции. В L3 используются MapVector, таблицы и графы LMX. |
 | `entrysig_probe`, `selection_l2_probe` | Проверки разработки | Пробы точки входа и типов выделения. |
 
-У [ClearShell](../../../dev/mixa_sandbox/lmx_commander/clearshell_reference/ClearShell/app/src/main/java/com/mtk/shell/ClearShell.java) есть AppAdapter. В [старом плане](../../../dev/mixa_sandbox/lmx_commander/MODULE_PLAN.md) `mixa_apps` ещё помечен NEW. На стенде значки — локальный список приложений из `menus.lmx`. Для настоящих значков установленных программ, адресной книги, камеры, геолокации, почты и других служб нужен поставщик платформы. Список и команды для них уже есть. Открытие пункта без поставщика объясняет, чего не хватает.
+## Откуда берутся значки
+
+[AppAdapter в ClearShell](../../../dev/mixa_sandbox/lmx_commander/clearshell_reference/ClearShell/app/src/main/java/com/mtk/shell/ClearShell.java#L8326) обращается к Android за списком запускаемых приложений. Для каждого пункта он получает подпись и изображение через `loadLabel` и `loadIcon`.
+
+В [порте Win32](../../../dev/mixa_sandbox/lmx_commander/mixa_app_win32.lm1) сохранилась обработка ярлыков. Вызов `SHGetFileInfoW` с флагом `SHGFI_ICONLOCATION` даёт путь к файлу значков и номер значка. Эту ссылку, подпись и исходную цель порт сохраняет в записи `.link`. [Панель](../../../dev/mixa_sandbox/lmx_commander/mixa_app_panel.lm1) читает такие записи. Для [испытаний ярлыков](../../../dev/mixa_sandbox/lmx_commander/tests/mixa_app_selftest.lm1) создавали настоящие `.lnk` и `.url`, проверяли имена с пробелами и кириллицей, определение значка и отдельный запуск. [В журнале](../../../dev/mixa_sandbox/lmx_commander/mixa_app.txt#L107) зафиксированы 73 успешные проверки ярлыков и [44 проверки панели](../../../dev/mixa_sandbox/lmx_commander/mixa_app.txt#L191).
+
+В текущем окне список дополняет [временный порт Linux](../validation/temporary/desktop.py). Он читает видимые приложения в `/usr/share/applications` и небольшие PNG из `/usr/share/icons/hicolor`. Ссылки за пределы этих каталогов пропускаются. Enter показывает подпись, источник и имя значка. Содержимое поля `Exec` не выполняется. Для телефона, камеры и геолокации нужен порт устройства.
+
+## Как проверяли плеер
+
+В [ClearShell](../../../dev/mixa_sandbox/lmx_commander/clearshell_reference/ClearShell/app/src/main/java/com/mtk/shell/ClearShell.java#L7650) `Mp3Adapter` наследует файловый список. [Бегунок](../../../dev/mixa_sandbox/lmx_commander/clearshell_reference/ClearShell/app/src/main/java/com/mtk/shell/ClearShell.java#L7796) передаёт позицию службе воспроизведения. [Строка файла](../../../dev/mixa_sandbox/lmx_commander/clearshell_reference/ClearShell/app/src/main/java/com/mtk/shell/ClearShell.java#L7987) берёт название из метаданных, при отсутствии названия показывает имя файла. В окне Commander показано имя файла.
+
+Сохранились результаты разных серий. [Контроллер](../../../dev/mixa_sandbox/lmx_commander/mixa_audio.txt#L230) прошёл 85 проверок с имитацией устройства и 30 с [выводом через Win32](../../../dev/mixa_sandbox/lmx_commander/tests/mixa_audio_native_selftest.lm1). Для [сборки списка из каталога и запуска MP3](../../../dev/mixa_sandbox/lmx_commander/tests/mixa_audio_mp3_selftest.lm1) записано [35 проверок без ошибок](../../../dev/mixa_sandbox/lmx_commander/mixa_audio.txt#L534). У отдельного порта `audio_mp3` в [сводке L2](../../../dev/mixa_sandbox/lmx_commander/STATUS.txt#L56) свой результат 36/36.
+
+Нынешний стенд проверяет переходы в [playlist.lm2](playlist.lm2) и отдельно проигрывает два тестовых MP3 в [Chromium](../validation/temporary/player_check.py). Вторая проверка измеряет длительность и смену позиции, ставит файл на паузу, возобновляет воспроизведение и дожидается конца каталога. Старые проверки Windows на этом стенде не запускались.
 
 ## Коллекция принадлежит стороне
 

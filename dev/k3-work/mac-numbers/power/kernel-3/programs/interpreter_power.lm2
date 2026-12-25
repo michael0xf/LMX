@@ -1,0 +1,36 @@
+# `**` AND `**=` OF A decimal AND A bigint IN THE INTERPRETER: the methods are called by letters alone, so no compiled code reaches the library's power and the
+# interpreter must hold it itself. Every number computed by hand
+Power:
+    good :int 0
+    of:
+        k :int
+        take:
+            x :decimal 1.5
+            x **= 2
+            if: x = 2.25
+                Power\good := Power\good + 1
+            d :decimal 2
+            if: d ** 3 ** 2 = 512
+                Power\good := Power\good + 2
+            b :bigint 3
+            b **= 40
+            if: b % 100 = 1
+                Power\good := Power\good + 4
+            c :bigint 10
+            if: c ** 30 % 7 = 1
+                Power\good := Power\good + 8
+Counted:
+    n :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        if: Counted\n = 1
+            post:
+                ask:
+                    me\Power\of\take(1)
+        if: Counted\n < 400 && Power\good != 15
+            sys.endturn()
+        Platform.text_code\line("good", Power\good)
+        return: (cast: (int) (Power\good != 15))
+Counted\go()

@@ -1,0 +1,1 @@
+interpreter_power	../programs/interpreter_power.lm2	-	0	packages: number; ** and **= of a decimal and a bigint in the interpreter

@@ -76,3 +76,7 @@ compiler refuses it, so for signs (slice 4) `decimal` has to be a TYPE the kerne
 ## Not run
 
 Probes (b) and (c) on Linux and win32. Nothing of the interpreter.
+
+## Names
+
+The kernel names no field, local, method or Structure by a word that has become a TYPE (`real`, `decimal`, `bigint`): every place of such a name marks the word as met, and then each sign of the whole program is typed. A field of the kernel named `real` cost 6.4 % of the calls of a translation of the kernel (measured 25 December, slice 2 of `real`; `dev/k3-work/mac-numbers/tools/rename_real_word.py` renames them). A new TYPE word means the same pass over the kernel's names before it is shared.

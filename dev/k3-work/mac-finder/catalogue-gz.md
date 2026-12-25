@@ -1,29 +1,23 @@
 # catalogue-gz: писатели и читатели семи .json.gz в docs/core_catalog
 
-Статус: ЧАСТИЧНО. Поиск по чтению кода, ничего не запускалось. Не выяснено: кто именно пишет каждый файл для пунктов 1, 3 и 5; история коммитов по скриптам (пункт 5) не просмотрена; пересборка байтов (gzip mtime, уровень сжатия) по большинству скриптов не проверена.
+Статус: ЧАСТИЧНО. Поиск по чтению кода, ничего не запускалось и не пересобиралось. HEAD для поиска: 2992f83c6.
 
-HEAD для поиска: 2992f83c6 (локальная копия Mac).
+Колонка «те же байты»: по коду. `gzip.compress(..., mtime=0)` с уровнем по умолчанию (9 в Python) даёт одинаковые байты при одинаковом сжатом входе; имени файла в заголовке нет. Тело JSON (`json_bytes` / `json.dumps` с `sort_keys`) и вход проверены не во всех случаях.
 
-| файл | что найдено как писатель | читатели (неполно) | коммитов в git по файлу |
-| --- | --- | --- | --- |
-| bindings/argument_help_sources.json.gz | писатель не найден в tools/ и tools/*.py; путь задаёт build_adapter_drafts.py:45 | build_adapter_drafts.py:45; argument_round2_data_network.py:2555,2561; argument_round2_khronos_graphics.py:463; argument_round2_media_utilities.py:2595; argument_round2_numeric_archive.py:167; test_method_source_links.py:84 | 1 (3ac52c2933, 2026-12-14) |
-| bindings/external_reference_indexes.json.gz | external_references.py:22 (INDEX_PATH) — писатель не подтверждён, сверить тело скрипта | — | 1 (3ac52c2933, 2026-12-14) |
-| bindings/help/implementations.json.gz | implementation_help.py:20 (INDEX) — писатель не подтверждён | — | 2 (последний db72306bd9, 2026-12-25) |
-| bindings/help/index.json.gz | писатель не найден по grep (есть только чтение) | build_method_help.py:61,93,178; argument_*_semantics.py; test_argument_semantics.py:17; source_implementations.py:1053; argument_documentation.py:908; external_references.py:315; reading_metadata.py:22 | 1 (3be54a8dc1, 2026-12-25) |
-| bindings/index.json.gz | build_c_catalog.py:716 (grouped_index); build_adapter_drafts.py:1124 (index_path) — возможно два писателя, сверить; build_adapter_drafts.py:955 читает предыдущий | build_signatures.py:493,527,542; build_method_help.py:32; reading_metadata.py:186,276 (пишет отчёт, не файл); refresh_readable_types.py:29; native_bindings.py:542; check_native_bindings.py:103; check_signatures.py:218 | 2 (последний db72306bd9, 2026-12-25) |
-| catalog_index.json.gz | build_c_catalog.py:735 (write_bytes, gzip.compress, compresslevel=9, mtime=0); add_nnabla_catalog.py:182 (то же) | build_c_catalog.py:782 (сводка) | 1 (30066a184a, 2026-12-15) |
-| reading/reference_context.json.gz | писатель не найден; build_reading_pages.py:31 (CONTEXT = INPUT/...) и комментарий :284 указывают на внешний вход | build_reading_pages.py:31 | 1 (3be54a8dc1, 2026-12-25) |
+| файл | писатель (файл:строка) | создаётся с нуля или дописывается поверх | вход | читатели (неполно) | коммитов по файлу (последний) | те же байты |
+| --- | --- | --- | --- | --- | --- | --- |
+| bindings/argument_help_sources.json.gz | build_argument_help.py:156 (`output.write_bytes(gzip.compress(payload, mtime=0))`, путь `--output` или `SUPPLEMENT`; README.md:325 называет его выходом по умолчанию) | с нуля; с `--merge-existing` (:141–146) читает старый файл и сливает | `--proposal` и `--translations` (аргументы), `records` из help | build_adapter_drafts.py:45; argument_round2_*.py (5 файлов); test_method_source_links.py:84 | 1 (3ac52c2933, 2026-12-14) | да по коду (mtime=0); нужна команда с теми же `--proposal` |
+| bindings/external_reference_indexes.json.gz | писатель не найден в tools/ и tools/*.py. Файл читается external_references.py:114 и описан в README.md:144 как сохранённый DevDocs-набор. test_external_references.py:155 пишет его только во временную папку | — | внешний: DevDocs (README.md:144); скачанного в репозитории нет по проверке | external_references.py:114; test_build_method_help.py:330 | 1 (3ac52c2933, 2026-12-14) | не применимо: писатель не найден |
+| bindings/help/implementations.json.gz | build_method_help.py:176 (`implementation_bytes = gzip.compress(json_bytes(implementations), mtime=0)`), записывается через `outputs` в :185. implementation_help.py:20 только задаёт путь INDEX и читает (:167) | пересобирается целиком; `implementations` собирается в самом скрипте | `implementations` из implementation_help и исходников (источники — в git, сверить) | build_method_help.py; implementation_help.py:167 | 2 (db72306bd9, 2026-12-25) | по коду да (mtime=0) |
+| bindings/help/index.json.gz | build_method_help.py:183 (`index_bytes = gzip.compress(json_bytes(projected), mtime=0)`), в `outputs` под ключом INDEX (:184). Вход — старый файл: build_method_help.py:93 читает `inputs["bindings/help/index.json.gz"]`, :61 даёт путь | дописывает поверх старого: проекция старого индекса | старый `help/index` + `method_help` и свежие hashes (git) | argument_*_semantics.py; test_argument_semantics.py:17; source_implementations.py:1053; argument_documentation.py:908; external_references.py:315; reading_metadata.py:22; test_method_source_links.py:83 | 1 (3be54a8dc1, 2026-12-25) | по коду да (mtime=0), но вход — предыдущая версия: без неё не повторить |
+| bindings/index.json.gz | build_c_catalog.py:716 (`grouped_index = out / ...`, запись в одном из шагов, сверить строку записи); build_adapter_drafts.py:1124 (`index_path`) | build_adapter_drafts.py:955 читает предыдущий (`binding_index(root)`, :319) — дописывает поверх | `bindings/source`, `native` и старый index (git) | build_signatures.py:493,527,542; build_method_help.py:32; refresh_readable_types.py:29; native_bindings.py:542; check_native_bindings.py:103; check_signatures.py:218; test_method_source_links.py:18 | 2 (db72306bd9, 2026-12-25) | возможно; два писателя — сверить, какой последний в сборке |
+| catalog_index.json.gz | build_c_catalog.py:735 (`write_bytes(gzip.compress(json.dumps(index, ...), compresslevel=9, mtime=0))`); add_nnabla_catalog.py:182 (то же) | создаётся с нуля из `index` | `index` строится в скрипте из bindings (git) | build_c_catalog.py:782 (сводка); add_nnabla_catalog.py:216 | 1 (30066a184a, 2026-12-15) | по коду да |
+| reading/reference_context.json.gz | build_reading_pages.py:532 (`outputs[CONTEXT]`) и :616 (`path.write_bytes(gzip.compress(json_bytes(context), mtime=0))`); CONTEXT задан в :31 | создаётся из `context`; комментарий :284 говорит, что полный список источников хранится в этом файле | `context` из reading/*.json и источников (git) | build_reading_pages.py:31 | 1 (3be54a8dc1, 2026-12-25) | по коду да (mtime=0) |
 
-## Что уже видно (по чтению)
+## Что не сделано
 
-- `catalog_index.json.gz`: единственные два писателя с gzip.compress(..., compresslevel=9, mtime=0), то есть детерминированные байты при том же входе. Вход — словарь `index`, его источник в этой заметке не прослежен.
-- `bindings/index.json.gz`: поверх старого содержимого пишет build_adapter_drafts.py:955 (читает предыдущий) и :1124 — проверить, создаёт ли он файл с нуля.
-- Вход из git или извне: не проверено по каждому файлу. Внешние источники (скачанные библиотеки, сайты) для `external_reference_indexes` и `argument_help_sources` вероятны, но не подтверждены чтением кода.
-
-## Не сделано
-
-- Пункт 1 полностью для `help/index`, `reading/reference_context`, `argument_help_sources`, `external_reference_indexes`, `implementations`.
-- Пункт 2 (входы и их наличие в git).
-- Пункт 3 (команда пересборки и байты) — по большинству не проверено.
-- Пункт 4 (читатели) — список выше неполный.
-- Пункт 5 (история коммитов писателей) — не просмотрена.
+- Пункт 2 (вход и его наличие в git) — для внешних источников (DevDocs, скачанное) проверено только README; для `implementations` и `context` не проверено, из git ли они.
+- Пункт 3 (команда пересборки) — не записана для каждого файла; для `argument_help_sources` нужны точные аргументы `--proposal`, для `help/index` нужен старый файл.
+- Пункт 5 (история коммитов писателей) — последней, по указанию mac-sonnet; не просмотрена.
+- `external_reference_indexes`: писатель в репозитории не найден; похоже, это ввод, а не выход.
+- `bindings/index.json.gz`: два возможных писателя, порядок не проверен.

@@ -99,3 +99,9 @@ Proven on 217: kernel C byte-equal, generations equal, calls -0.57%; table 981 r
 
 ## 25 December, 19:12
 Disk: my finished /tmp folders are all removed (Opus told). Waiting: Opus's word before any new whole table; mac-haiku's reds for the builder cases. Next work (item 26): owed/aimed ask F (builder217B version + decline on import on the way; forward records unchanged until α/β/γ counted over the table), proof: kernel C, the records counted, graphs printed by toLmx, the whole acceptance (--whole, with Opus). Then `import: K.*` in F.
+
+## 25 December, 19:45 — item 26, first step (builder's owed/aimed ask F; import on the way = not static) — NOT published
+Proven over main 217 (scratchpad walk217N.lm2, builder217N.lm2): kernel C byte-equal, generations equal. COST: calls 2352.6M -> 2413.6M (+2.6% against main; the switch alone was -0.57%, so the builder's step costs about +3%): a builder's ask scans every level (scanned, places, stands), no lists — find out by method counts before publishing. Kernel makes NO pointer record at all (owed 0, aimed 0, counted; the positive control comes with the table count, builder217R2 + c217r2.sh).
+
+## 25 December, 19:56 — running
+(1) builder217P.lm2 (scratchpad): one pass per level for F (scanned returns bits 1 import, 2 place), length pre-checks of copy/merge/os, a builder stops at the first level with `import` — sw217p.sh proves kernel C + calls (base217.sh: main 9685b27632 with third_party/html/docs as links into /opt/apps/LMX). (2) c217q.sh + tr217q.sh: record counter (today's owed/aimed stay, F asked beside: Rask/Rrec/Rfwd) on kernel and table; Opus said yes (2 translations at a time beside Opus's 218 table). Opus: 218 holds the switch.

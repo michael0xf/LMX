@@ -33,8 +33,18 @@ printf '[Desktop Entry]\nType=Application\nName=\300\200\n' > apps/utf8.desktop
 cp apps/edit.desktop outside.desktop
 ln -s ../outside.desktop apps/alias.desktop
 mkfifo apps/pipe.desktop
-ffmpeg -v error -f lavfi -i 'sine=frequency=440:duration=6' tracks/2.mp3
-ffmpeg -v error -f lavfi -i 'sine=frequency=660:duration=1' tracks/10.MP3
+# Unpadded MPEG-1 layer III frames, mono, 32 kbit/s at 44100 Hz.
+# Each 104-byte silent frame supplies 1152 samples; no external encoder.
+write_silence() {
+    awk -v frames="$1" 'BEGIN {
+        for(i=0;i<frames;i++) {
+            printf "%c%c%c%c",255,251,16,196
+            for(j=0;j<100;j++) printf "%c",0
+        }
+    }'
+}
+LC_ALL=C write_silence 230 >tracks/2.mp3
+LC_ALL=C write_silence 39 >tracks/10.MP3
 cp tracks/2.mp3 tracks/sub/other.mp3
 ln -s sub/other.mp3 tracks/link.mp3
 ./bin/lmx

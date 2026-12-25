@@ -28,3 +28,9 @@ The lists themselves are not the condition. The refusal happens when the numbers
 ## 5. Not checked
 - Which of the six cases hit walk and which hit the interpreter (needs a run).
 - Whether the haiku recipe `components: kernel numbers test` puts `numbers/*.lm2` in the root before the program: the reader's order is components, then packages, then folders (tool.lm2:426–460).
+
+## 6. The five cases (haiku's second request; decimal-five.tsv)
+- The five test files (lmx-dev/kernel-3/tests/decimal_*.lm2) never write `Decimal\…` or `decimal.…`. They write the TYPE `decimal` (lower case, as in `x :decimal`, 1–9 times per file) and calls of their own groups (`DecimalFromInt\is\run`). The library is asked by the walk, not by the text.
+- The library group is `Decimal:` at lmx-dev/libraries/numbers/decimal.lm2:8, at the top level (column 0). Its methods the walk asks for: `int_to_decimal:` (:86) with `from:` (:89), and `text_to_decimal:` (:153) with `from:` (:156). The walk's words `"Decimal" "int_to_decimal" "from"` and `"Decimal" "text_to_decimal" "from"` (walk.lm2:4001–4044) match these names.
+- So the name matches (Decimal = Decimal) and the group and method exist. The walk's search for the root-level module (walk.lm2:14312–14332, `Walk\arena_named_to_ref_ref\found` at :1075) should find it when the numbers files are in the same root. The refusal therefore means the search does not see the module at that point, or the method lookup (`Unit\arena_state_slot_to_ref_lmx\method_of`) returns 0. This is an inference from the code; not run.
+- Expected outcome of decimal_place_refused is `refused:11` (the int += decimal rule), but the walk reaches the library message first. Which branch asks the library for `n += d` is not determined statically.

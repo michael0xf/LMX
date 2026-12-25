@@ -2,12 +2,12 @@
 
 Исполнитель: fable (чат «fable2»); перевод выполнил помощник — чат «sonnet2» (Sonnet 5.5) со своими подчинёнными
 исполнителями (переводчики, независимые читатели, исправители) — по заданию исполнителя. Норма — решения автора
-2026-11-11: [роли `data` и `code`](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#data-code-roles),
-[`data` перед `code`](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#data-before-code),
-[упоминание известного имени не раскрывается](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#known-name-not-expanded). План — раздел
+2026-11-11: [роли `data` и `code`](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-11.md#data-code-roles),
+[`data` перед `code`](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-11.md#data-before-code),
+[упоминание известного имени не раскрывается](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-11.md#known-name-not-expanded). План — раздел
 [M11](../../../work_plan.md#m11), шаг 5, подшаг 5в (перевод фикстур; кодовая часть подшага — отдельным
 срезом). Ответы исполнителя на вопросы и предложения помощника — Р26 в
-[ответах](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/fable-self-answers-20261110.md).
+[ответах](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/q/fable-self-answers-20261110.md).
 
 Срез меняет только фикстуры чистого графа и `inputs.list`. Код не менялся.
 
@@ -61,7 +61,7 @@
 `P/runs/fable-m6-probe01`); их механизмы прочёл в коде помощник «opus2». Первое — запись пути и голое имя в одном
 запуске видят разное — оказалось нормой книги о рабочем значении (Р26, пункт 4), второе записано дефектом
 `GRAPH-ADDRESS-OF-INHERITED-PLACE-IS-A-COPY` в [defects.md](../../defects.md) — позже запись снята как ошибочная:
-поведение — норма L2 §18 ([ответ Р28](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/fable-self-answers-20261110.md)). Проведены сверка списков и прогоны
+поведение — норма L2 §18 ([ответ Р28](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/q/fable-self-answers-20261110.md)). Проведены сверка списков и прогоны
 190 строк. Остальные переведённые фикстуры построчно исполнитель не читал: они приняты по проверкам помощника
 (у каждой пачки — независимый читатель с повторным запуском оригинала и перевода) и по итоговому прогону.
 

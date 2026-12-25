@@ -8,7 +8,7 @@
 Дата: 2026-11-01, около 19:40 UTC. От: Opus. Основания:
 - поручение — верх `to_opus.md`;
 - требования — [optimization_three_passes_shared_runtime.md](optimization_three_passes_shared_runtime.md);
-- уточнения автора — [LMX_blog/2026-11-01.md](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-01.md).
+- уточнения автора — [LMX_blog/2026-11-01.md](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-01.md).
 
 Мои предложения:
 [optimization_proposal_from_opus.md](optimization_proposal_from_opus.md), sha256

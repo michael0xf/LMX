@@ -909,7 +909,7 @@ Retired:
 
 Упражнения с `Square`, `Triangle`, `Shape`, `Drawer` и `ShapeCheck` приведены в книге отдельно. Полный модуль продолжает ветку с массивом поведений и сообщениями; он не является механическим соединением всех упражнений.
 
-Примеры сопоставлены с [нормативной семантикой LMX](https://github.com/michael0xf/LMX/blob/bae436a8be19e54d7e08355e30a9194ad382e675/docs/spec/LMX_semantics.en.md) и [грамматикой](https://github.com/michael0xf/LMX/blob/bae436a8be19e54d7e08355e30a9194ad382e675/docs/spec/LMX_grammar.ru.md) на базе `bae436a8be19e54d7e08355e30a9194ad382e675`. Это проверка по документации.
+Примеры сопоставлены с [нормативной семантикой LMX](https://gitlab.com/michael0xf/lmx/-/blob/70a8b9b07ca83ac523db7623cf2189592e309c02/docs/spec/LMX_semantics.en.md) и [грамматикой](https://gitlab.com/michael0xf/lmx/-/blob/70a8b9b07ca83ac523db7623cf2189592e309c02/docs/spec/LMX_grammar.ru.md) на базе `bae436a8be19e54d7e08355e30a9194ad382e675`. Это проверка по документации.
 
 ### Размещение фрагментов
 

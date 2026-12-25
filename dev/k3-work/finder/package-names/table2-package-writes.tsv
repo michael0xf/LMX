@@ -40,7 +40,7 @@ src/tests/door_turns.lm2	LMX source	Door	2	2	2: # of its own; a post whose answe
 docs/runtime_server/TEXT_API.md	Markdown	Door	0	1	114: - В изменениях `f472c8b6b` и `ff8010a7c` ядро получило текстовый вход в работающую программу. [Счётчик](../../dev/k3-wor
 html/operators/math.en.md	Markdown	Power	0	1	6403: `Power.run()` returns 64. Without parentheses the exponent is 9 and the result is 512.
 html/operators/math.ru.md	Markdown	Power	0	1	6258: `Power.run()` возвращает 64. Без скобок показатель равен 9 и результат равен 512.
-lmx-dev/review/astra/24-Dec-2026/drafts.md	Markdown	Sqlite	0	2	38: | [open](https://github.com/michael0xf/LMX/blob/0681d1bd0/docs/core_catalog/bindings/db.lm2#L24484) с `filename` и `ppDb
+lmx-dev/review/astra/24-Dec-2026/drafts.md	Markdown	Sqlite	0	2	38: | [open](https://github.com/michael0xf/LMX/blob/87421490d/docs/core_catalog/bindings/db.lm2#L24484) с `filename` и `ppDb
 work_plan.md	Markdown	Door	1	0	90: 20. **API для агентов в каждом приложении.** Любое запущенное приложение отвечает агенту: простое текстовое API (агент п
 seed/linux/lmx.c	other (.c)	Door	27	6	"8405: static const lm_native_row lm_native_rows[2434] = {{l_Stub_open_run_416cd88a8bd9ce3e, 0, ""Stub\\open\\run"", 0}, {l_Recor"
 docs/core_catalog/examples/native_systems/CMakeLists.txt	other (.txt)	Sodium	0	1	"51: include(""${LMX_WORKED_BUNDLE}/cmake/Sodium.cmake"")"

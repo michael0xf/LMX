@@ -3,11 +3,11 @@
 Исполнитель: fable (чат «fable2»); правки исходников и фикстур писал помощник — чат «opus2» (Opus 5.5) — по заданию
 исполнителя. Норма: книга — слово `node` и [особое имя `data`](../../../docs/spec/LMX_semantics.ru.md#ordinary-var);
 [грамматика §17](../../../docs/spec/LMX_grammar.ru.md#close); слова автора 2026-11-11 —
-[части описания вызываемого видят друг друга](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#callable-parts-visibility),
-[все трейлеры закрывают и более чем один уровень](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#trailers-close-many-levels),
-[один уровень не требует закрытия](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-11.md#one-level-needs-no-close). План — раздел
+[части описания вызываемого видят друг друга](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-11.md#callable-parts-visibility),
+[все трейлеры закрывают и более чем один уровень](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-11.md#trailers-close-many-levels),
+[один уровень не требует закрытия](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-11.md#one-level-needs-no-close). План — раздел
 [M11](../../../work_plan.md#m11), шаг 5, подшаг 5б, вторая часть, срез без парсера. Чтения исполнителя —
-Р21 (пункт 7) и Р24 в [ответах](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/fable-self-answers-20261110.md).
+Р21 (пункт 7) и Р24 в [ответах](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/q/fable-self-answers-20261110.md).
 
 Срез меняет чистый граф (построитель, интерпретатор, выпускаемый `native`) и его фикстуры, проверку `graph-check`
 инструмента сборки, драйвер и проверку документов. Парсер не менялся: правки парсера — отдельный пакет, его ведёт

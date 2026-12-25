@@ -9,7 +9,7 @@
 ## Контракт и реализация
 
 Правило единственной безымянной Structure на принимающей границе сохранено после
-снятия parser unwrap: [решение автора](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-10.md#p0-no-unwrap),
+снятия parser unwrap: [решение автора](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-10.md#p0-no-unwrap),
 правило исполнения выбранного тела — [семантика](../../../docs/spec/LMX_semantics.ru.md#data-code-roles).
 Норма выводится также из прежней спецификации §4.0.1/§20.5.7; нового формала управления нет.
 

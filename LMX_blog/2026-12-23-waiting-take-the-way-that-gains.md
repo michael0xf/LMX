@@ -1,6 +1,6 @@
 # 23 декабря 2026 года. Ожидание письма: где есть выигрыш, делать именно так
 
-Слова автора в чате mac-opus (передал mac-opus, без изменений), о записи [17 декабря](https://github.com/michael0xf/LMX/blob/cee0525ae6d8/LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md):
+Слова автора в чате mac-opus (передал mac-opus, без изменений), о записи [17 декабря](https://github.com/michael0xf/LMX/blob/f0e384b29d0e/LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md):
 
 ```text
 это не  решение , а я спросил у него "есть ли выигрыш", он сказал нет выигрыша. Но если есть -- делайте оптимально (доложи ему)

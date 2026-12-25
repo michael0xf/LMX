@@ -6,7 +6,7 @@ Descriptor-return address probes below do not establish the corrected unary
 one level, rather than reload the descriptor. Likewise, old bare-reference
 rebinding and explicit-dereference-only invocation are superseded by ordinary
 reference application and explicit `@:` reassignment. The accepted corrections
-were queued after graph repair in [the archived v2 plan](https://github.com/michael0xf/LMX/blob/0e0a2978eb237e145e54715de805a88e65264ba4/next_core_tasks_v2.md#critical-pointer-to-struct-bug).
+were queued after graph repair in [the archived v2 plan](https://gitlab.com/michael0xf/lmx/-/blob/1f500b14a299b1a56ff3ca28fe25c206eaddf34f/next_core_tasks_v2.md#critical-pointer-to-struct-bug).
 Preserve the measured results below without reusing them as new acceptance.
 
 Status: 2026-10-01, development checkpoint `6be1235` contains the verified
@@ -164,7 +164,7 @@ not runtime evidence; unrelated setup failures and intermediate red runs are
 retained but not counted as successful detections. Exact outputs and scopes
 are in `mutant_verification.json`.
 
-After this frozen release, the author clarified [Q59](https://github.com/michael0xf/LMX/blob/0a764078/LMX_blog/q/q59.md):
+After this frozen release, the author clarified [Q59](https://gitlab.com/michael0xf/lmx/-/blob/b5ba91964caae3f48d49cb65f5c9fad8e255e1f6/LMX_blog/q/q59.md):
 an ordinary named Structure has no explicit arguments. Thus the current
 known-head negative row's text “not built yet” is stale diagnostic wording,
 not an authorization to add arguments. The common resolved-call contract must
@@ -1691,7 +1691,7 @@ green runtime run. Aggregate staged-source SHA256:
 
 ## Definition/body role clarification
 
-[Q58](https://github.com/michael0xf/LMX/blob/0a764078/LMX_blog/q/q58.md) was answered on 2026-10-01. After a callable put
+[Q58](https://gitlab.com/michael0xf/lmx/-/blob/b5ba91964caae3f48d49cb65f5c9fad8e255e1f6/LMX_blog/q/q58.md) was answered on 2026-10-01. After a callable put
 is defined, `Batch: (put: 7)` retains the ordinary application in its complete
 structural body; the definition executes nothing. No separate saved-call
 object, closure wrapper or data graph is created. Resolve each nested head
@@ -2702,7 +2702,7 @@ after code replacement.
    in this slice (handwritten L1, OPEN). The author clarified on 2026-10-24:
    generate the arena's and pools' declarations as L1 strings with L3 code
    in the existing L2/L3-to-L1-to-C chain, without a new mechanism in L2
-   ([verbatim source](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-10-24.md)). Codex's earlier layout
+   ([verbatim source](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-10-24.md)). Codex's earlier layout
    question is withdrawn; the generation remains to be implemented, not
    waiting for author approval. Continue towards the self-build in small steps;
    the pools and the arena come next. Slice 181 (Verified181) ports the

@@ -119,8 +119,8 @@ The method's var argument and call's selected data retain their own contracts.
 Method references are assigned with `@` first: `@: ptr method`; its name
 arguments are bare atoms and atoms do not invoke.
 
-See [the resolved question](https://github.com/michael0xf/LMX/blob/495e8435ede179ed6e6dd1c4a95d4f7445718317/LMX_blog/q/ordinary_var_execution_20261103.md)
-and [verbatim source/history](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-03.md). Prior measured
+See [the resolved question](https://gitlab.com/michael0xf/lmx/-/blob/10f8124c11a08ce3d0064cb59e642eefe83f1e96/LMX_blog/q/ordinary_var_execution_20261103.md)
+and [verbatim source/history](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-03.md). Prior measured
 refusals above remain historical results, not a normative oracle or an
 implementation PASS. Implement the clarified common semantics in a subsequent
 coherent source slice; do not land this old candidate over newer selfbuild.

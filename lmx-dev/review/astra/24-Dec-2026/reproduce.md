@@ -1,6 +1,6 @@
 # Как воспроизвести
 
-Прогоны на [0681d1bd0](https://github.com/michael0xf/LMX/commit/0681d1bd0) с [обновлённым seed](https://github.com/michael0xf/LMX/commit/654e65699). Linux x86-64, Debian 13, GCC 14.2, `-O0`, Python 3.12. Команды из корня репозитория в Bash. Приватный рабочий каталог должен быть вне репозитория. Для запуска `replay.py` нужны оба соседних обзора. Достаточно применить патч к [d7ce35e25](https://github.com/michael0xf/LMX/commit/d7ce35e25), входы те же.
+Прогоны на [0681d1bd0](https://github.com/michael0xf/LMX/commit/87421490d) с [обновлённым seed](https://github.com/michael0xf/LMX/commit/ff49d8e0c). Linux x86-64, Debian 13, GCC 14.2, `-O0`, Python 3.12. Команды из корня репозитория в Bash. Приватный рабочий каталог должен быть вне репозитория. Для запуска `replay.py` нужны оба соседних обзора. Достаточно применить патч к [d7ce35e25](https://github.com/michael0xf/LMX/commit/91920f044), входы те же.
 
 ## Один переход до Tool
 

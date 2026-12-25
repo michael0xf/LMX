@@ -37,7 +37,7 @@ C-компиляция соответствующего результата. Ч
 будущих ветвей, тел и изменений.
 
 Дословные технические уточнения автора находятся в
-[журнале от 1 ноября](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-01.md). Прежние предложения
+[журнале от 1 ноября](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-01.md). Прежние предложения
 [Codex](optimization_proposal_from_codex.md) и
 [Fable](optimization_proposal_from_fable.md) сохраняют исторические измерения,
 но не разрешают продолжать противоречащую этим уточнениям архитектуру.

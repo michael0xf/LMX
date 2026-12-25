@@ -2,7 +2,7 @@
 
 [План ядра](03-kernel.ru.md) · [Рабочая копия](06-kernel-copy.ru.md) · [Сценарии и скрипты](07-tests-python.ru.md)
 
-Исходная точка для номеров строк — [7c9628e82](https://github.com/michael0xf/LMX/tree/7c9628e82cfa5f31e33ff6258005dc69b31dcd2d). Исходный каталог `lmx-dev/kernel-draft` оставлен для сравнения. «В копии» означает `lmx-dev/redesign/astra/kernel-draft`. Исправление текста спецификации само по себе не подтверждает работу ядра.
+Исходная точка для номеров строк — [7c9628e82](https://gitlab.com/michael0xf/lmx/-/tree/e9abb1967a2f04e96dba2c801455743edcaa2ed3). Исходный каталог `lmx-dev/kernel-draft` оставлен для сравнения. «В копии» означает `lmx-dev/redesign/astra/kernel-draft`. Исправление текста спецификации само по себе не подтверждает работу ядра.
 
 ## 1. Воспроизводимые расхождения в ядре
 

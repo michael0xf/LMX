@@ -1,6 +1,6 @@
 # Переименования `getType` → `typeof`, `sendMessage` → `send`, `receiveMessage` → `receive` — 2026-11-10
 
-Исполнитель: fable. Поручение автора 2026-11-10 ([журнал](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-10.md#renames)): переименовать в
+Исполнитель: fable. Поручение автора 2026-11-10 ([журнал](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-10.md#renames)): переименовать в
 документах и в коде. Меняются написанные слова ресиверов; их смысл, аргументы и коды типов прежние.
 
 ## Что переименовано

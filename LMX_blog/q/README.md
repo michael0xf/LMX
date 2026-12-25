@@ -51,4 +51,4 @@
 Вопрос о печати указателя на примитив вне всех слотов закрыт ответом автора 2026-12-01:
 [pointer-to-primitive-outside-slots-answered-20261201.md](pointer-to-primitive-outside-slots-answered-20261201.md).
 
-Вопрос A3 закрыт ответом автора 2026-11-23: [answered-A3-root-own-reference-20261123.md](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/answered-A3-root-own-reference-20261123.md).
+Вопрос A3 закрыт ответом автора 2026-11-23: [answered-A3-root-own-reference-20261123.md](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/q/answered-A3-root-own-reference-20261123.md).

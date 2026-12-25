@@ -4,7 +4,7 @@
 оба тикета остаются OPEN**. Проверенные части G0/G1 и незавершённые границы
 реализации записаны в [текущих свидетельствах](steps/critical-graph-pointer-fix-20261002.md).
 
-Основание: [архивная передача Grok](https://github.com/michael0xf/LMX/blob/0a764078/from_grok.md),
+Основание: [архивная передача Grok](https://gitlab.com/michael0xf/lmx/-/blob/b5ba91964caae3f48d49cb65f5c9fad8e255e1f6/from_grok.md),
 [графовый тикет](steps/tickets/critical_graph_bug.md),
 [указательный тикет](steps/tickets/critical_pointer_to_struct_bug.md),
 [активная очередь](work_plan.md),

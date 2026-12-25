@@ -3,8 +3,8 @@
 ТЗ обновлено 2026-11-15. Это целевая модель, реализация OPEN. Все задания включены в
 [M13](work_plan.md#flat-lmx-descriptor) и [M14](work_plan.md#explicit-compilation-plan);
 отдельной очереди работ этот файл не создаёт. Последние уточнения автора:
-[массивы/native/компиляция](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-15-explicit-compilation.md),
-[владелец таблиц](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-15-explicit-compilation.md#arena-tables).
+[массивы/native/компиляция](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-15-explicit-compilation.md),
+[владелец таблиц](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-15-explicit-compilation.md#arena-tables).
 Прежние четыре поля заголовка, фиксированный Array, автоматический сброс native и снимок code отменены.
 
 ## 1. Один заголовок и общие массивы

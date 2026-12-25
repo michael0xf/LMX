@@ -4,4 +4,4 @@
 
 `apply.py KERNELFOLDER`, interpreter.lm2, one place. Test interpreter_called_pointer, six cases (five of them were right before). By the second count signature_inline gives the table's answer.
 
-PROOF: with ../named-blocks (RP19), in the queue, not ended.
+PROOF (RP19, macOS, 25 December, over 0e2ced3a1 by the short way, with suffix-type, control-words, wide-operands, address-row, called-pointer and named-blocks): generations equal; the C and text of main by the two tools the same; 196 cases asked, 195 passed. interpreter_called_pointer passed; the one that did not is named_blocks, see ../named-blocks.

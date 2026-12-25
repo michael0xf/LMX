@@ -1,0 +1,116 @@
+# A NAME RENAMED BY MACHINE CODE TO A CONTEXT WORD, ACROSS THE TURN BOUNDARY (speed's case 4, asked by fable_pc; 25 December 2026; the rename as
+# interpreter_kept: Names\arena_slot_record\rename). CtxOuter\CtxReader\value returns the lexical x (1). Machine code renames the name x, deep in the
+# method's code (in its return statement), to the word w, which the outer level CtxOuter declares under `context:` (its own default: 5). In the SAME turn
+# nothing is asserted (LMX_semantics: the lexical place). From the NEXT turn the method reads the CALLER's place for w: CtxCaller\run has w :int 21 and
+# calls the method. Exit codes: 0 the turn-2 value is the caller's 21; 1 the cell of x is not found; 2 a method is missing or the rename is refused;
+# 100 + v the turn-2 value v (99 for -1: no return; 105 the lexical default of w; 101 the old reference to x)
+CtxOuter:
+    x :int 1
+    context: w :int 5
+    CtxReader:
+        return: int
+        value:
+            return: x
+    ---
+---
+CtxCaller:
+    return: int
+    run:
+        w :int 21
+        return: CtxOuter\CtxReader\value()
+---
+CtxTurns:
+    turns :int 0
+InterpreterCtxNext:
+    import: @layout
+    graph_first_second_third:
+        graph :@KernelLmx
+        first :@char
+        second :@char
+        third :@char
+        return: @KernelLmx
+        # the Structure that the names lead to, 0 where one is not there; third may be 0
+        node:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            at :@KernelLmx graph
+            each :int 0
+            while: each < 3
+                name :@char first
+                if: each = 1
+                    name := second
+                if: each = 2
+                    name := third
+                if: name != 0
+                    found :@@ Walk\arena_named_to_ref_ref\found(arena at Names\arena_bytes_count\find(arena name Memory\text\measure(name)))
+                    if: found = 0
+                        return: 0
+                    at := (cast: (@KernelLmx) found@)
+                each := each + 1
+            return: at
+    ---
+    arena_holder_word_to_ref_ref:
+        arena :@KernelArena
+        holder :@KernelLmx
+        word :@char
+        below :int
+        return: @@
+        # the first cell of the name word in holder; with below 1, also in the Structures that stand in holder (as in interpreter_kept)
+        deep:
+            name :@KernelLmx Names\arena_bytes_count\intern(arena word Memory\text\measure(word))
+            cells :@@ (cast: (@@) holder\storage)
+            at :size_t 0U
+            while: at < length(holder)
+                if: Names\arena_slot\lookup(arena cells + at) = name
+                    return: cells + at
+                if: below != 0 && cells[at] != 0
+                    if: Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
+                        under :@@ InterpreterCtxNext\arena_holder_word_to_ref_ref\deep(arena (cast: (@KernelLmx) cells[at]) word 1)
+                        if: under != 0
+                            return: under
+                at := at + 1U
+            return: 0
+    ---
+    method_number:
+        method :@KernelLmx
+        return: int
+        # what a run of the interpreter gives for method, -1 where it gives nothing
+        interpreted:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: -1
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena method\parent method 0 value @rule 0 0)
+            answer :int -1
+            if: flow = Interpreter\flows\returned
+                answer := (cast: (int) value\magnitude)
+            Memory\address\free(value)
+            return: answer
+    ---
+    return: int
+    run:
+        graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        caller :@KernelLmx InterpreterCtxNext\graph_first_second_third\node(graph "CtxCaller" "run" 0)
+        if: caller = 0
+            return: 2
+        if: CtxTurns\turns = 0
+            CtxTurns\turns := 1
+            target :@KernelLmx InterpreterCtxNext\graph_first_second_third\node(graph "CtxOuter" "CtxReader" "value")
+            if: target = 0
+                return: 2
+            # the cell of the name x in the return statement of the method (level 1: inside the Structure that stands in the method)
+            cell :@@ InterpreterCtxNext\arena_holder_word_to_ref_ref\deep(arena target "x" 1)
+            if: cell = 0
+                return: 1
+            word :@char "w"
+            if: Names\arena_slot_record\rename(arena cell Names\arena_bytes_count\intern(arena word Memory\text\measure(word))) != 0
+                return: 2
+            # the same turn: nothing is asserted here (the lexical place of w)
+            sys.endturn()
+        # the next turn: the method reads the caller's place for w, which is 21
+        value :int InterpreterCtxNext\method_number\interpreted(caller)
+        if: value != 21
+            return: 100 + value
+        return: 0
+end: InterpreterCtxNext

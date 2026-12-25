@@ -45,7 +45,7 @@ immutable:
             program:
                 return: Recipe\arena_root_name_to_lmx\field(arena Recipe\arena_root_to_lmx\recipe(arena root) "program")
             ---
-            # the Structure of the optional field `packages` (opus and fable_pc, 23 December): the folders of the kernel's packages, `packages: numbers`, read into the system's root before
+            # the Structure of the optional field `packages` (opus and fable_pc, 23 December): the folders of the kernel's packages, `packages: number`, read into the system's root before
             # the program, in the long way after `components`, in the short way onto the tool's own graph; 0 where the field is absent
             packages:
                 return: Recipe\arena_root_name_to_lmx\field(arena Recipe\arena_root_to_lmx\recipe(arena root) "packages")

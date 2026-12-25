@@ -3,7 +3,7 @@ include: "<decContext.h>"
 include: "<decQuad.h>"
 include: "<string.h>"
 
-# comparisons of two decimals and the signs of one, by the library's methods (packages: numbers); a NaN compares as a double's does
+# comparisons of two decimals and the signs of one, by the library's methods (packages: number); a NaN compares as a double's does
 DecimalCompareSigns:
     return: int
     run:

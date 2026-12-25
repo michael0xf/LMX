@@ -3,7 +3,7 @@ include: "<string.h>"
 include: "<decContext.h>"
 include: "<decQuad.h>"
 
-# THE TYPE ALONE (opus, 24 December; haiku's tc_09): a decimal input returned through a sub-method that reads it lexically; the program names the package (packages: numbers) and nothing of its C
+# THE TYPE ALONE (opus, 24 December; haiku's tc_09): a decimal input returned through a sub-method that reads it lexically; the program names the package (packages: number) and nothing of its C
 
 DecimalTypeKeep:
     return: int

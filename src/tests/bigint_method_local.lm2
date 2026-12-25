@@ -1,5 +1,5 @@
 # bigint_method_local.lm2 (mac-haiku for mac-numbers, 24 December 2026; case 1): a method declares `x :bigint 5`. Since step 3 (mac-numbers) the code of a
-# method holds a bigint: the program translates and ends with 0 (packages: numbers)
+# method holds a bigint: the program translates and ends with 0 (packages: number)
 BigintMethodLocal:
     import: @layout
     return: int

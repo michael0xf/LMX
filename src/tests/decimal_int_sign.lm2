@@ -3,7 +3,7 @@ include: "<decContext.h>"
 include: "<decQuad.h>"
 include: "<string.h>"
 
-# where decimals are written, a sign of an int or a double is C's, and a sign of a decimal the library's, beside one another (packages: numbers)
+# where decimals are written, a sign of an int or a double is C's, and a sign of a decimal the library's, beside one another (packages: number)
 DecimalIntSign:
     is:
         value :decimal

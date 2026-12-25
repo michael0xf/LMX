@@ -1,7 +1,7 @@
 include: "<stddef.h>"
 
 # `**` of written numbers is a value when the graph is built, by the same rule as every operator (LMX_semantics :58); a fold and a run of the library agree; `**=` of a place
-# (the place computed once). packages: numbers
+# (the place computed once). packages: number
 PowerFold:
     return: int
     run:

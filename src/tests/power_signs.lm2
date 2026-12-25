@@ -3,7 +3,7 @@ include: "<decContext.h>"
 include: "<decQuad.h>"
 include: "<string.h>"
 
-# `**` with an int exponent: the values of the sheet (NUMBERS-LIBRARY-20261223, 4) and the book's grouping; packages: numbers
+# `**` with an int exponent: the values of the sheet (NUMBERS-LIBRARY-20261223, 4) and the book's grouping; packages: number
 PowerSigns:
     is:
         value :decimal

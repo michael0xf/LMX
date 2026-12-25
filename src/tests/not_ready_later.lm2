@@ -1,0 +1,20 @@
+# a place declared after the one whose value reads it, left out by the call: the program stops by the words of the interpreter, exit 16
+NotReadyLeft:
+    q :int P\read()
+    r :int F\seven()
+    F:
+        return: int
+        seven:
+            return: 7
+    P:
+        return: int
+        read:
+            return: r
+    return: int
+    go:
+        return: q * 10 + r
+NotReadyLaterCase:
+    return: int
+    run:
+        return: NotReadyLeft\go()
+end: NotReadyLaterCase

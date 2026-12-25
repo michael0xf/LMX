@@ -252,10 +252,35 @@ immutable:
             return: @KernelLmx
             # Compatibility at the caller boundary only; no slot-keyed storage.
             lookup:
+                # the hot road of a name's ask (a translation asks a hundred million times): one method, the roots read once, the same table and the same answers
+                # as Names arena_address lookup over arena_address_row find and name_index_address find, which the rarer askers keep
                 if: slot = 0
                     return: 0
-                return: Names\arena_address\lookup(arena slot@)
-            # the name at slot read in an arena that other arenas read: it makes no table
+                address :@ slot@
+                if: arena = 0 || arena\root = 0 || address = 0
+                    return: 0
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                table :@KernelNameIndex (cast: (@KernelNameIndex) (roots\names_index)@)
+                # no table yet: the old road makes it, or walks the rows
+                if: table = 0
+                    return: Names\arena_address\lookup(arena address)
+                word :size_t ((cast: (size_t) (cast: (uintptr_t) address)) / sizeof(@))
+                mixed :size_t (word * 2654435761U)
+                hashed :size_t (mixed ^ (mixed >> 15U) ^ (mixed >> 31U))
+                while: table != 0
+                    at :size_t (hashed & table\mask)
+                    tries :size_t 0U
+                    while: tries <= table\mask
+                        held :@KernelLmx (cast: (@KernelLmx) table\slots[2U * at + 1U])
+                        if: held = 0
+                            break
+                        if: table\slots[2U * at] = address
+                            fields :@KernelAssociationFields (cast: (@KernelAssociationFields) held\storage)
+                            return: (cast: (@KernelLmx) fields\value)
+                        at := (at + 1U) & table\mask
+                        tries := tries + 1U
+                    table := (cast: (@KernelNameIndex) table\kernel_table)
+                return: 0
             held:
                 if: slot = 0
                     return: 0

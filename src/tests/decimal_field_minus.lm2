@@ -4,7 +4,7 @@ include: "<decQuad.h>"
 include: "<string.h>"
 include: "<stdio.h>"
 
-# A NEGATIVE NUMERAL AT A decimal PLACE is the fold of the minus over the numeral: it keeps the quantum, so the bytes are those decNumber makes of the spelling (packages: numbers)
+# A NEGATIVE NUMERAL AT A decimal PLACE is the fold of the minus over the numeral: it keeps the quantum, so the bytes are those decNumber makes of the spelling (packages: number)
 Amounts:
     f0 :decimal -0.10
     f1 :decimal -1.50

@@ -453,7 +453,7 @@ immutable:
                 part :int 0
                 while: part < 3
                     named :@KernelLmx components
-                    # the packages are of the system: read after the components, before the boundary (`packages: numbers`)
+                    # the packages are of the system: read after the components, before the boundary (`packages: number`)
                     if: part = 1
                         if: components != 0 && root != 0
                             arena\kernel_end := length(root)

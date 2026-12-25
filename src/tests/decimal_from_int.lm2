@@ -3,7 +3,7 @@ include: "<decContext.h>"
 include: "<decQuad.h>"
 include: "<string.h>"
 
-# an int goes into a decimal place exactly, by the library (packages: numbers): an initial value, an assignment, an actual, a result, an element
+# an int goes into a decimal place exactly, by the library (packages: number): an initial value, an assignment, an actual, a result, an element
 DecimalFromInt:
     is:
         value :decimal

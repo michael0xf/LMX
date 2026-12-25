@@ -4,7 +4,7 @@ include: "<decQuad.h>"
 include: "<string.h>"
 include: "<stdio.h>"
 
-# a field of a data Structure with a written value is a record of the 16 bytes the kernel encodes from the spelling: equal to decNumber's own, byte for byte (packages: numbers)
+# a field of a data Structure with a written value is a record of the 16 bytes the kernel encodes from the spelling: equal to decNumber's own, byte for byte (packages: number)
 Amounts:
     f0 :decimal 0.0
     f1 :decimal -0.0

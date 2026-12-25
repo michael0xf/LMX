@@ -732,6 +732,21 @@ immutable:
                 result\state := Static\states\known
                 return: result\state
         ---
+        arena_code_left_right_to_ref_lmx:
+            arena :@KernelArena
+            code :int
+            # the TYPEs of the two sides
+            @KernelLmx: one other
+            return: @KernelLmx
+            # the TYPE of the operation: that of the usual arithmetic conversions of its sides, the promoted left side for a shift, an int for a comparison and the logical operations; 0 where the sides have none
+            made:
+                made :@KernelLmx Types\arena_to_ref_lmx\integer(arena)
+                if: code = Static\operators\shift_left || code = Static\operators\shift_right || code = Static\operators\power
+                    made := Static\arena_type_to_ref_lmx\promoted(arena one)
+                if: code = Static\operators\add || code = Static\operators\subtract || code = Static\operators\multiply || code = Static\operators\divide || code = Static\operators\remainder || code = Static\operators\bit_and || code = Static\operators\bit_xor || code = Static\operators\bit_or
+                    made := Static\arena_left_right_to_ref_lmx\arithmetic(arena one other)
+                return: made
+        ---
         arena_code_left_right_result_to_int:
             arena :@KernelArena
             code :int
@@ -767,11 +782,7 @@ immutable:
                     other := Static\arena_negative_magnitude_to_ref_lmx\holding(arena right\negative right\magnitude)
                 if: one = 0 || other = 0
                     return: result\state
-                made :@KernelLmx Types\arena_to_ref_lmx\integer(arena)
-                if: code = Static\operators\shift_left || code = Static\operators\shift_right || code = Static\operators\power
-                    made := Static\arena_type_to_ref_lmx\promoted(arena one)
-                if: code = Static\operators\add || code = Static\operators\subtract || code = Static\operators\multiply || code = Static\operators\divide || code = Static\operators\remainder || code = Static\operators\bit_and || code = Static\operators\bit_xor || code = Static\operators\bit_or
-                    made := Static\arena_left_right_to_ref_lmx\arithmetic(arena one other)
+                made :@KernelLmx Static\arena_code_left_right_to_ref_lmx\made(arena code one other)
                 if: made = 0
                     return: result\state
                 was_left :@KernelLmx left\type

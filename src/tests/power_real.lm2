@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# `**` with a floating exponent is C's pow in the floating TYPE of the two (packages: numbers; libm)
+# `**` with a floating exponent is C's pow in the floating TYPE of the two (packages: number; libm)
 PowerReal:
     return: int
     run:

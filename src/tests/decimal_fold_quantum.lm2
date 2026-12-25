@@ -2,7 +2,7 @@ include: "<stddef.h>"
 include: "<string.h>"
 
 # THE BUILDER'S RESULT KEEPS THE QUANTUM (opus, 24 December; LMX_semantics :181): a subexpression of written numbers folded while the graph is built is the number decimal arithmetic
-# gives, its exponent too (packages: numbers). Each place is compared, byte for byte, with the same number read by decNumber from its spelling
+# gives, its exponent too (packages: number). Each place is compared, byte for byte, with the same number read by decNumber from its spelling
 Sums:
     a :decimal -1.50
     b :decimal 1.25 + 0.25
@@ -25,7 +25,7 @@ FoldQuantum:
         return: int
         run:
             text :[43]char
-            Decimal\decimal_to_text\write(value @text[0])
+            number.decimal\decimal_to_text\write(value @text[0])
             if: c.strcmp(@text[0] spelled) != 0
                 c.printf("%s is %s\n" spelled @text[0])
                 return: 1

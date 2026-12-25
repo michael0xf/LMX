@@ -3,7 +3,7 @@ include: "<decContext.h>"
 include: "<decQuad.h>"
 include: "<string.h>"
 
-# `decimal` as a `case:` branch chosen by the TYPE, and as the element of an Array (packages: numbers)
+# `decimal` as a `case:` branch chosen by the TYPE, and as the element of an Array (packages: number)
 DecimalCaseArray:
     half:
         case:

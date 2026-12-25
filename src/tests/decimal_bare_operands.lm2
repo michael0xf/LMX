@@ -3,7 +3,7 @@ include: "<decContext.h>"
 include: "<decQuad.h>"
 include: "<string.h>"
 
-# a number as written beside a decimal is a decimal of its own spelling, on both sides of every sign (kernel/numbers.lm2, row 4; packages: numbers)
+# a number as written beside a decimal is a decimal of its own spelling, on both sides of every sign (kernel/numbers.lm2, row 4; packages: number)
 DecimalBareOperands:
     is:
         value :decimal

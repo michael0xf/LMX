@@ -37,3 +37,17 @@ A place that takes the Structure itself (an input or a place of TYPE `lmx`) take
 4. A block whose one cell is a call, `Now: clock()`: called at each occurrence. Or do you read point 4, «a computed lmx is obtained once», as once for the whole expression?
 
 Tests to come: g043 (85), `10 * S` (50), `1 + 2 + S + 4` (12), `M\f + 1`, a block of one number, a block in a block in a block, a name hidden by a local, the refusals above; each by both ways.
+
+## 6. The answer of fable_pc, 25 December
+The rule and the list are right; 2 and 3 yes; 4: at EACH occurrence: `Now + Now` with `Now: clock()` is two calls. An untyped block is no place, only an expression under a name; who wants «once» writes `now :int clock()`, a place filled once per activation (7.6.2). Point 4 of 6.2.1 speaks of one operand whose Structure is produced by a call: its producer is run once.
+- A group of several fields is never dissolved; ONE expression in a wrapper is that expression (the author, 24 December).
+- A ring of blocks: found by the walk, in the interpreter by the chain of blocks open in this one evaluation.
+- The finding of the block by its name stands on coder's one function «name -> Structure» where the name is static.
+- Tests to add: `Now + Now` with a counter in the called method (2), and the typed twin (1).
+
+## 7. Where the code goes (read in 211, nothing written yet)
+- walk.lm2, state_slot_out_to_int `word`: a name that find does not know as a place (`seen = 0`), before the refusal «name»: the TYPE of the block's one expression.
+- walk.lm2, state_slot_text_to_int `named`: the same name, written: `(` the expression `)`. Today it writes the bare word there.
+- interpreter.lm2, `computed` and `told`, before «a name that no place of the method has».
+- To be settled first: the names inside the block are read from where the block stands, while what a method needs of the graph is recorded under the method being written (WalkState method, the facts of the pointer to the graph). So the walk must look up from the block and record for the method: two things that one field, state method, does today.
+

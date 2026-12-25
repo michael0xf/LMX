@@ -1,0 +1,761 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<limits.h>"
+os:
+    win:
+        include: "<windows.h>"
+        include: "<direct.h>"
+        include: "<io.h>"
+        include: "<fcntl.h>"
+    mac:
+        include: "<dirent.h>"
+        include: "<pthread.h>"
+        include: "<sched.h>"
+        include: "<time.h>"
+        include: "<unistd.h>"
+        include: "<errno.h>"
+        include: "<mach-o/dyld.h>"
+    default:
+        include: "<dirent.h>"
+        include: "<pthread.h>"
+        include: "<sched.h>"
+        include: "<time.h>"
+        include: "<unistd.h>"
+        include: "<errno.h>"
+
+immutable:
+    Platform:
+        import: @layout
+        # THE STACK OF A THREAD: the kernel asks for its size itself, one for every platform, and does not take what the
+        # system would give by itself (8 MiB on Linux, 512 KiB on macOS, the executable's own on Windows). 8 MiB is what
+        # the main thread of a program has on Linux and macOS, so a Thread goes as deep as the main one; it is a
+        # reservation of addresses and not of memory
+        thread_stack:
+            bytes :size_t 8388608U
+        text:
+            text :@char
+            line:
+                c.puts(text)
+            # a line for whoever runs the program, not part of what it writes
+            warn:
+                c.fflush(c.stdout)
+                c.fputs(text c.stderr)
+                c.fputs("\n" c.stderr)
+                c.fflush(c.stderr)
+            abort:
+                c.fputs(text c.stderr)
+                c.fflush(c.NULL)
+                c.abort()
+            ---
+        text_count:
+            text :@char
+            count :size_t
+            line:
+                if: count != 0U
+                    Platform\stream_bytes_count\write(c.stdout text count)
+                c.putchar('\n')
+            ---
+        text_code:
+            text :@char
+            code :int
+            line:
+                c.printf("%s %d\n" text code)
+            ---
+        code:
+            code :int
+            exit:
+                c.exit(code)
+            ---
+        name:
+            name :@char
+            return: @char
+            environment:
+                return: c.getenv(name)
+            ---
+        path_mode:
+            path :@char
+            mode :@char
+            return: @
+            open:
+                return: c.fopen(path mode)
+            ---
+        stream:
+            stream :@
+            close:
+                c.fclose(stream)
+            rewind:
+                c.rewind(stream)
+            ---
+        stream_bytes_count:
+            stream :@
+            bytes :@
+            count :size_t
+            return: size_t
+            read:
+                return: c.fread(bytes 1U count stream)
+            write:
+                return: c.fwrite(bytes 1U count stream)
+            ---
+        stream_text:
+            stream :@
+            text :@char
+            return: int
+            write:
+                return: c.fputs(text stream)
+            ---
+        # the whole file of a path read into an allocation of exactly its size (a read past the end stays visible);
+        # its byte count in out_count@, and 0 where it cannot be opened or read or the memory is short. The caller frees.
+        path_out_count:
+            path :@char
+            out_count :@size_t
+            return: @char
+            read:
+                stream :@ Platform\path_mode\open(path "rb")
+                if: stream = 0
+                    return: 0
+                capacity :size_t 4096U
+                bytes :size_t 0U
+                buffer :@char (cast: (@char) Memory\count_size\allocate(capacity 1U))
+                if: buffer = 0
+                    Platform\stream\close(stream)
+                    return: 0
+                while: 1
+                    got :size_t Platform\stream_bytes_count\read(stream, buffer + bytes, capacity - bytes)
+                    if: got = 0U
+                        break
+                    bytes := bytes + got
+                    if: bytes = capacity
+                        if: capacity > (cast: (size_t) -1) / 2U
+                            Memory\address\free(buffer)
+                            Platform\stream\close(stream)
+                            return: 0
+                        grown :@char (cast: (@char) Memory\count_size\allocate(capacity * 2U, 1U))
+                        if: grown = 0
+                            Memory\address\free(buffer)
+                            Platform\stream\close(stream)
+                            return: 0
+                        Memory\destination_source_count\copy(grown buffer bytes)
+                        Memory\address\free(buffer)
+                        buffer := grown
+                        capacity := capacity * 2U
+                Platform\stream\close(stream)
+                room :size_t bytes
+                if: room = 0U
+                    room := 1U
+                whole :@char (cast: (@char) Memory\count_size\allocate(room 1U))
+                if: whole = 0
+                    Memory\address\free(buffer)
+                    return: 0
+                Memory\destination_source_count\copy(whole buffer bytes)
+                Memory\address\free(buffer)
+                out_count@ := bytes
+                return: whole
+            ---
+        # count bytes written as the file folder/name, through a temporary file beside it that takes its place;
+        # 0 written, 1 where anything fails. `name` is a KernelLmx char Array: its bytes sit at name\storage,
+        # length(name) of them, with no closing zero. The separator is the chosen branch's own.
+        # the one end of a method whose local place finds no memory in the arena of its Thread: it says so and ends the process;
+        # not written yet: a Thread ends alone on its memory
+        no_local_memory:
+            return: int
+            end:
+                c.fputs("lmx: the arena of this Thread cannot give a local place its memory\n" c.stderr)
+                c.abort()
+                return: 1
+            ---
+        ---
+        # how much of the stack of the current thread is left below this call, in bytes, from the bound the system gave that thread
+        # (LMX_semantics, the limit of automatic checks: the end of the stack); 0 where the system does not say
+        stack_left:
+            return: size_t
+            read:
+                if: c.lmx_stack_low = 0
+                    c.lmx_stack_low := (cast: (@) Platform\stack_low\read())
+                if: c.lmx_stack_low = 0
+                    return: 0U
+                here :char 0
+                return: (cast: (size_t) ((cast: (uintptr_t) (cast: (@) @here)) - (cast: (uintptr_t) c.lmx_stack_low)))
+            ---
+        ---
+        folder_name_bytes_count:
+            folder :@char
+            name :@KernelLmx
+            bytes :@char
+            count :size_t
+            return: int
+            write:
+                if: folder = 0 || bytes = 0
+                    return: 1
+                fsize :size_t Memory\text\measure(folder)
+                nsize :size_t length(name)
+                # no second separator after one: `out/` and `out` name the same folder
+                marks :size_t 1U
+                if: fsize != 0U && (folder[fsize - 1U] = 47 || folder[fsize - 1U] = 92)
+                    marks := 0U
+                total :size_t fsize + marks + nsize
+                joined :@char (cast: (@char) Memory\count_size\allocate(total + 1U, 1U))
+                tmp :@char (cast: (@char) Memory\count_size\allocate(total + 5U, 1U))
+                if: joined = 0 || tmp = 0
+                    Memory\address\free(joined)
+                    Memory\address\free(tmp)
+                    return: 1
+                Memory\destination_source_count\copy(joined folder fsize)
+                if: marks = 1U
+                    joined[fsize] := Platform\separator_byte\read()
+                Memory\destination_source_count\copy(joined + fsize + marks, (cast: (@char) name\storage), nsize)
+                joined[total] := 0
+                Memory\destination_source_count\copy(tmp joined total)
+                Memory\destination_source_count\copy(tmp + total, ".tmp", 4U)
+                tmp[total + 4U] := 0
+                stream :@ Platform\path_mode\open(tmp "wb")
+                if: stream = 0
+                    Memory\address\free(joined)
+                    Memory\address\free(tmp)
+                    return: 1
+                wrote :size_t Platform\stream_bytes_count\write(stream, bytes, count)
+                Platform\stream\close(stream)
+                if: wrote != count
+                    Memory\address\free(joined)
+                    Memory\address\free(tmp)
+                    return: 1
+                failed :int L1Platform\replace_file\run(tmp joined)
+                Memory\address\free(joined)
+                Memory\address\free(tmp)
+                return: failed
+            ---
+        # THE BLOCK OF THE RUNNING THREAD'S PLACES (the place macro the receiver sys\c\tls prints calls it): made zeroed at its
+        # first use, given back by the last act of the thread's entry and, for the first thread, by the stub's finish
+        tls_block:
+            return: @
+            current:
+                block :@ Platform\tls_slot_to_ref\read()
+                if: block = 0
+                    block := Memory\count_size\allocate(1U sizeof(c.LmThreadState))
+                    if: block = 0 || Platform\tls_ref_to_int\write(block) != 0
+                        Platform\text\abort("lmx: the block of thread-local places is not made\n")
+                return: block
+            ---
+        tls_release:
+            return: int
+            run:
+                block :@ Platform\tls_slot_to_ref\read()
+                if: block = 0
+                    return: 0
+                if: Platform\tls_ref_to_int\write(0) != 0
+                    return: 1
+                Memory\address\free(block)
+                return: 0
+            ---
+        path_line_text_detail:
+            path :@char
+            line :size_t
+            text :@char
+            detail :@char
+            report:
+                c.printf("%s:%lu: %s%s\n", path, (cast: (ulong) line), text, detail)
+            ---
+        callback_release:
+            callback :@
+            return: int
+            # 1 while the OS thread of the packet has not run it: the packet is kept, and a join must come first
+            release:
+                return: Callback\packet\retire((cast: (@KernelLmx) callback))
+            ---
+            done:
+                return: Callback\packet\done((cast: (@KernelLmx) callback))
+            ---
+        os:
+            win:
+                # THE BELL (dev/k3-actors/fable/WAITING-FOR-A-LETTER-20261223.md): one bit and a way to sleep until it is set or a time comes. It guards no data: who rings makes the
+                # change first, and who has waited reads the state again. A ring when nobody sleeps is kept, and the next wait returns at once. Here it is an event that resets itself
+                bell_made:
+                    return: @
+                    open:
+                        return: (cast: (@) c.CreateEventA(c.NULL 0 0 c.NULL))
+                    ---
+                bell:
+                    bell :@
+                    return: int
+                    ring:
+                        return: (cast: (int) (c.SetEvent((cast: (c.HANDLE) bell)) = 0))
+                    close:
+                        return: (cast: (int) (c.CloseHandle((cast: (c.HANDLE) bell)) = 0))
+                    ---
+                bell_waiter:
+                    bell :@
+                    milliseconds :uint
+                    return: int
+                    # 1 rung, 0 the time came, -1 the system refused
+                    wait:
+                        got :c.DWORD c.WaitForSingleObject((cast: (c.HANDLE) bell) (cast: (c.DWORD) milliseconds))
+                        if: got = c.WAIT_OBJECT_0
+                            return: 1
+                        if: got = c.WAIT_TIMEOUT
+                            return: 0
+                        return: -1
+                    ---
+                stack_low:
+                    return: uintptr_t
+                    read:
+                        # a place of the stack itself: its allocation begins at the lowest address the stack may grow to
+                        probe :c.MEMORY_BASIC_INFORMATION sys.c\zero(c.MEMORY_BASIC_INFORMATION)
+                        if: c.VirtualQuery(@probe @probe sizeof(c.MEMORY_BASIC_INFORMATION)) = 0
+                            return: 0U
+                        return: (cast: (uintptr_t) probe\AllocationBase)
+                    ---
+                size_t:
+                    return: size_t
+                    id:
+                        return: (cast: (size_t) c.GetCurrentThreadId())
+                    ---
+                uint64_t:
+                    return: uint64_t
+                    # milliseconds of a clock that does not step back: the performance counter over its frequency (GetTickCount64 is not
+                    # in TinyCC's list of kernel32, and GetTickCount wraps)
+                    read:
+                        moment :c.LARGE_INTEGER sys.c\zero(c.LARGE_INTEGER)
+                        rate :c.LARGE_INTEGER sys.c\zero(c.LARGE_INTEGER)
+                        if: c.QueryPerformanceFrequency(@rate) = 0 || c.QueryPerformanceCounter(@moment) = 0
+                            return: 0U
+                        ticks :uint64_t (cast: (uint64_t) moment\QuadPart)
+                        per :uint64_t (cast: (uint64_t) rate\QuadPart)
+                        return: ticks / per * 1000U + ticks % per * 1000U / per
+                    ---
+                # the standard output takes bytes as they are: in the text mode of the C library a line would end in CR LF here and in LF elsewhere. 0, or 1 where it cannot
+                output_to_int:
+                    return: int
+                    binary:
+                        c.fflush(c.stdout)
+                        if: c._setmode(c._fileno(c.stdout) c._O_BINARY) = -1
+                            return: 1
+                        return: 0
+                    ---
+                # what stands at the standard input, up to count bytes: how many came, 0 where the input is over, -1 where it failed. It waits till there is something. Not by the stream `stdin`: a lane that waits in
+                # it holds its lock, and the end of the program in another lane would wait for that lock
+                bytes_count_to_longlong:
+                    bytes :@
+                    count :size_t
+                    return: longlong
+                    input:
+                        came :c.DWORD 0
+                        # a pipe whose writer is gone is the end of the input
+                        if: c.ReadFile(c.GetStdHandle(c.STD_INPUT_HANDLE) bytes (cast: (c.DWORD) count) @came c.NULL) = 0
+                            if: c.GetLastError() = c.ERROR_BROKEN_PIPE
+                                return: 0LL
+                            return: -1LL
+                        return: (cast: (longlong) came)
+                    ---
+                ms:
+                    ms :uint
+                    return: int
+                    returned:
+                        return: int
+                        yield:
+                            c.Sleep(0U)
+                            return: 0
+                        ---
+                    milliseconds:
+                        if: ms = 0U
+                            return: returned\yield()
+                        c.Sleep(ms)
+                        return: 0
+                    ---
+                ref:
+                    return: @
+                    create:
+                        return: Memory\count_size\allocate(1U sizeof(c.HANDLE))
+                    ---
+                carrier_callback:
+                    carrier :@
+                    callback :@KernelLmx
+                    return: int
+                    start:
+                        slot :@c.HANDLE (cast: (@c.HANDLE) carrier)
+                        Callback\packet\arm(callback)
+                        slot@ := c.CreateThread(c.NULL Platform\thread_stack\bytes @(Callback\thread_entry_to_ulong\win32) callback c.STACK_SIZE_PARAM_IS_A_RESERVATION c.NULL)
+                        created :@ (cast: (@) slot@)
+                        if: created = 0
+                            Callback\packet\disarm(callback)
+                        ---
+                        # the thread is detached at its start: the kernel never joins it, and its handle is closed here (the thread runs on)
+                        if: created != 0
+                            c.CloseHandle(slot@)
+                        ---
+                        return: (cast: (int) (created = 0))
+                    ---
+                buffer_size:
+                    buffer :@char
+                    size :size_t
+                    return: @char
+                    current:
+                        return: c._getcwd(buffer, (cast: (int) size))
+                    # the running binary, as the system knows it, with its closing zero; 0 where it says none or the buffer does not take it
+                    binary:
+                        got :ulong c.GetModuleFileNameA(0, buffer, (cast: (ulong) size))
+                        if: got = 0 || (cast: (size_t) got) >= size
+                            return: 0
+                        return: buffer
+                    ---
+                tls_key:
+                    return: int
+                    # the key of the block of thread-local places: made once, by the start of the binary, while the process has one
+                    # thread; 0 made, 1 not made. The system calls nothing at a thread's end: the thread's entry releases its block
+                    make:
+                        key :c.DWORD c.TlsAlloc()
+                        if: key = c.TLS_OUT_OF_INDEXES
+                            return: 1
+                        c.lm_tls_key := key
+                        return: 0
+                    ---
+                tls_slot_to_ref:
+                    return: @
+                    read:
+                        return: c.TlsGetValue(c.lm_tls_key)
+                    ---
+                tls_ref_to_int:
+                    block :@
+                    return: int
+                    # 0 written, 1 not
+                    write:
+                        return: (cast: (int) (c.TlsSetValue(c.lm_tls_key block) = 0))
+                    ---
+                # a folder is listed through FindFirstFileA, for msvcrt has no opendir: the block holds the handle, 1 while the
+                # name found by the opening is not taken yet, and the found record
+                path:
+                    path :@char
+                    return: @
+                    open_directory:
+                        length_of :size_t Memory\text\measure(path)
+                        pattern :@char (cast: (@char) Memory\count_size\allocate(length_of + 3U 1U))
+                        block :@byte (cast: (@byte) Memory\count_size\allocate(16U + sizeof(c.WIN32_FIND_DATAA) 1U))
+                        if: pattern = 0 || block = 0
+                            Memory\address\free(pattern)
+                            Memory\address\free(block)
+                            return: 0
+                        Memory\destination_source_count\copy(pattern path length_of)
+                        Memory\destination_source_count\copy(pattern + length_of "\\*" 2U)
+                        data :@c.WIN32_FIND_DATAA (cast: (@c.WIN32_FIND_DATAA) (block + 16U))
+                        handle :@ c.FindFirstFileA(pattern data)
+                        Memory\address\free(pattern)
+                        if: handle = c.INVALID_HANDLE_VALUE
+                            Memory\address\free(block)
+                            return: 0
+                        held :@@ (cast: (@@) block)
+                        held@ := handle
+                        pending :@int (cast: (@int) (block + 8U))
+                        pending@ := 1
+                        return: (cast: (@) block)
+                    ---
+                directory:
+                    directory :@
+                    close:
+                        held :@@ (cast: (@@) directory)
+                        c.FindClose(held@)
+                        Memory\address\free(directory)
+                    ---
+                directory_to_ref_char:
+                    directory :@
+                    return: @char
+                    next_name:
+                        block :@byte (cast: (@byte) directory)
+                        data :@c.WIN32_FIND_DATAA (cast: (@c.WIN32_FIND_DATAA) (block + 16U))
+                        held :@@ (cast: (@@) block)
+                        pending :@int (cast: (@int) (block + 8U))
+                        if: pending@ != 0
+                            pending@ := 0
+                            return: data\cFileName
+                        if: c.FindNextFileA(held@ data) = 0
+                            return: 0
+                        return: data\cFileName
+                    ---
+                separator_byte:
+                    return: int
+                    read:
+                        return: 92
+                    ---
+                ---
+            # macOS has all of `default:` but two calls: what is not written here is default's
+            mac:
+                bell_made:
+                    return: @
+                    open:
+                        block :@byte (cast: (@byte) Memory\count_size\allocate(1U sizeof(c.pthread_mutex_t) + sizeof(c.pthread_cond_t) + sizeof(int)))
+                        if: block = 0
+                            return: 0
+                        if: c.pthread_mutex_init((cast: (@c.pthread_mutex_t) block) c.NULL) != 0
+                            Memory\address\free(block)
+                            return: 0
+                        if: c.pthread_cond_init((cast: (@c.pthread_cond_t) (block + sizeof(c.pthread_mutex_t))) c.NULL) != 0
+                            c.pthread_mutex_destroy((cast: (@c.pthread_mutex_t) block))
+                            Memory\address\free(block)
+                            return: 0
+                        rung :@int (cast: (@int) (block + sizeof(c.pthread_mutex_t) + sizeof(c.pthread_cond_t)))
+                        rung@ := 0
+                        return: (cast: (@) block)
+                    ---
+                bell_waiter:
+                    bell :@
+                    milliseconds :uint
+                    return: int
+                    # 1 rung, 0 the time came (or the system woke early: the caller reads the state again in any case), -1 the system refused
+                    wait:
+                        block :@byte (cast: (@byte) bell)
+                        lock :@c.pthread_mutex_t (cast: (@c.pthread_mutex_t) block)
+                        ringing :@c.pthread_cond_t (cast: (@c.pthread_cond_t) (block + sizeof(c.pthread_mutex_t)))
+                        rung :@int (cast: (@int) (block + sizeof(c.pthread_mutex_t) + sizeof(c.pthread_cond_t)))
+                        if: c.pthread_mutex_lock(lock) != 0
+                            return: -1
+                        if: rung@ = 0
+                            # there is no steady clock for a condition here: the time is given as a length
+                            c.timespec: span := sys.c\zero(c.timespec)
+                            span\tv_sec := (cast: (c.time_t) (milliseconds / 1000U))
+                            span\tv_nsec := (cast: (long) ((milliseconds % 1000U) * 1000000U))
+                            c.pthread_cond_timedwait_relative_np(ringing lock @span)
+                        answer :int rung@
+                        rung@ := 0
+                        c.pthread_mutex_unlock(lock)
+                        return: answer
+                    ---
+                stack_low:
+                    return: uintptr_t
+                    read:
+                        # macOS says the top of the stack of a thread and its size, not its lowest address
+                        self :c.pthread_t c.pthread_self()
+                        top :uintptr_t (cast: (uintptr_t) c.pthread_get_stackaddr_np(self))
+                        return: top - (cast: (uintptr_t) c.pthread_get_stacksize_np(self))
+                    ---
+                buffer_size:
+                    buffer :@char
+                    size :size_t
+                    return: @char
+                    # the running binary: there is no /proc here
+                    binary:
+                        if: size = 0U
+                            return: 0
+                        room :uint (cast: (uint) size)
+                        if: c._NSGetExecutablePath(buffer @room) != 0
+                            return: 0
+                        return: buffer
+                    ---
+            default:
+                bell_made:
+                    return: @
+                    open:
+                        block :@byte (cast: (@byte) Memory\count_size\allocate(1U sizeof(c.pthread_mutex_t) + sizeof(c.pthread_cond_t) + sizeof(int)))
+                        if: block = 0
+                            return: 0
+                        if: c.pthread_mutex_init((cast: (@c.pthread_mutex_t) block) c.NULL) != 0
+                            Memory\address\free(block)
+                            return: 0
+                        # the time of a wait is counted by the clock that does not step back
+                        attributes :c.pthread_condattr_t sys.c\zero(c.pthread_condattr_t)
+                        if: c.pthread_condattr_init(@attributes) != 0 || c.pthread_condattr_setclock(@attributes c.CLOCK_MONOTONIC) != 0 || c.pthread_cond_init((cast: (@c.pthread_cond_t) (block + sizeof(c.pthread_mutex_t))) @attributes) != 0
+                            c.pthread_mutex_destroy((cast: (@c.pthread_mutex_t) block))
+                            Memory\address\free(block)
+                            return: 0
+                        c.pthread_condattr_destroy(@attributes)
+                        rung :@int (cast: (@int) (block + sizeof(c.pthread_mutex_t) + sizeof(c.pthread_cond_t)))
+                        rung@ := 0
+                        return: (cast: (@) block)
+                    ---
+                bell:
+                    bell :@
+                    return: int
+                    ring:
+                        block :@byte (cast: (@byte) bell)
+                        lock :@c.pthread_mutex_t (cast: (@c.pthread_mutex_t) block)
+                        if: c.pthread_mutex_lock(lock) != 0
+                            return: 1
+                        rung :@int (cast: (@int) (block + sizeof(c.pthread_mutex_t) + sizeof(c.pthread_cond_t)))
+                        rung@ := 1
+                        c.pthread_cond_signal((cast: (@c.pthread_cond_t) (block + sizeof(c.pthread_mutex_t))))
+                        c.pthread_mutex_unlock(lock)
+                        return: 0
+                    close:
+                        block :@byte (cast: (@byte) bell)
+                        c.pthread_cond_destroy((cast: (@c.pthread_cond_t) (block + sizeof(c.pthread_mutex_t))))
+                        c.pthread_mutex_destroy((cast: (@c.pthread_mutex_t) block))
+                        Memory\address\free(block)
+                        return: 0
+                    ---
+                bell_waiter:
+                    bell :@
+                    milliseconds :uint
+                    return: int
+                    # 1 rung, 0 the time came (or the system woke early: the caller reads the state again in any case), -1 the system refused
+                    wait:
+                        block :@byte (cast: (@byte) bell)
+                        lock :@c.pthread_mutex_t (cast: (@c.pthread_mutex_t) block)
+                        ringing :@c.pthread_cond_t (cast: (@c.pthread_cond_t) (block + sizeof(c.pthread_mutex_t)))
+                        rung :@int (cast: (@int) (block + sizeof(c.pthread_mutex_t) + sizeof(c.pthread_cond_t)))
+                        if: c.pthread_mutex_lock(lock) != 0
+                            return: -1
+                        if: rung@ = 0
+                            c.timespec: until := sys.c\zero(c.timespec)
+                            c.clock_gettime(c.CLOCK_MONOTONIC @until)
+                            nano :long (until\tv_nsec + (cast: (long) ((milliseconds % 1000U) * 1000000U)))
+                            until\tv_sec := until\tv_sec + (cast: (c.time_t) (milliseconds / 1000U))
+                            if: nano >= 1000000000
+                                nano := nano - 1000000000
+                                until\tv_sec := until\tv_sec + 1
+                            until\tv_nsec := nano
+                            c.pthread_cond_timedwait(ringing lock @until)
+                        answer :int rung@
+                        rung@ := 0
+                        c.pthread_mutex_unlock(lock)
+                        return: answer
+                    ---
+                stack_low:
+                    return: uintptr_t
+                    read:
+                        attributes :c.pthread_attr_t sys.c\zero(c.pthread_attr_t)
+                        if: c.pthread_getattr_np(c.pthread_self() @attributes) != 0
+                            return: 0U
+                        low :@ 0
+                        size :size_t 0U
+                        outcome :int c.pthread_attr_getstack(@attributes @low @size)
+                        c.pthread_attr_destroy(@attributes)
+                        if: outcome != 0
+                            return: 0U
+                        return: (cast: (uintptr_t) low)
+                    ---
+                size_t:
+                    return: size_t
+                    id:
+                        return: (cast: (size_t) c.pthread_self())
+                    ---
+                uint64_t:
+                    return: uint64_t
+                    read:
+                        c.timespec: reading := sys.c\zero(c.timespec)
+                        if: c.clock_gettime(c.CLOCK_MONOTONIC @reading) != 0
+                            return: 0U
+                        return: (cast: (uint64_t) reading\tv_sec) * 1000U + (cast: (uint64_t) reading\tv_nsec) / 1000000U
+                    ---
+                # the standard output takes bytes as they are: it has no other mode here
+                output_to_int:
+                    return: int
+                    binary:
+                        return: 0
+                    ---
+                # what stands at the standard input, up to count bytes: how many came, 0 where the input is over, -1 where it failed. It waits till there is something. Not by the stream `stdin`: a lane that waits in
+                # it holds its lock, and the end of the program in another lane would wait for that lock
+                bytes_count_to_longlong:
+                    bytes :@
+                    count :size_t
+                    return: longlong
+                    input:
+                        while: 1
+                            came :longlong (cast: (longlong) c.read(0 bytes count))
+                            if: came >= 0LL || c.errno != c.EINTR
+                                return: came
+                        return: -1LL
+                    ---
+                ms:
+                    ms :uint
+                    return: int
+                    returned:
+                        return: int
+                        yield:
+                            return: c.sched_yield()
+                        ---
+                    milliseconds:
+                        if: ms = 0U
+                            return: returned\yield()
+                        c.timespec: interval := sys.c\zero(c.timespec)
+                        interval\tv_sec := (cast: (c.time_t) (ms / 1000U))
+                        interval\tv_nsec := (cast: (long) ((ms % 1000U) * 1000000U))
+                        c.nanosleep(@interval c.NULL)
+                        return: 0
+                    ---
+                ref:
+                    return: @
+                    create:
+                        return: Memory\count_size\allocate(1U sizeof(c.pthread_t))
+                    ---
+                carrier_callback:
+                    carrier :@
+                    callback :@KernelLmx
+                    return: int
+                    start:
+                        handle :@c.pthread_t (cast: (@c.pthread_t) carrier)
+                        Callback\packet\arm(callback)
+                        attributes :c.pthread_attr_t sys.c\zero(c.pthread_attr_t)
+                        chosen :@c.pthread_attr_t 0
+                        if: c.pthread_attr_init(@attributes) = 0
+                            chosen := @attributes
+                            # a refused size leaves the attributes as the system made them: the Thread starts, and it is said
+                            if: c.pthread_attr_setstacksize(chosen Platform\thread_stack\bytes) != 0
+                                c.fputs("lmx: the system refuses the stack the kernel asks for a Thread; it has what the system gives\n" c.stderr)
+                        status :int c.pthread_create(handle chosen @(Callback\thread_entry\posix) callback)
+                        if: chosen != 0
+                            c.pthread_attr_destroy(chosen)
+                        # the thread is detached at its start: the kernel never joins it (CORE §7, mail-only-synchronization)
+                        if: status = 0
+                            c.pthread_detach(handle@)
+                        ---
+                        if: status != 0
+                            Callback\packet\disarm(callback)
+                        ---
+                        return: status
+                    ---
+                buffer_size:
+                    buffer :@char
+                    size :size_t
+                    return: @char
+                    current:
+                        return: c.getcwd(buffer size)
+                    # the running binary, as the system knows it, with its closing zero; 0 where it says none or the buffer does not take it
+                    binary:
+                        if: size = 0U
+                            return: 0
+                        got :long c.readlink("/proc/self/exe", buffer, size - 1U)
+                        if: got <= 0 || (cast: (size_t) got) >= size - 1U
+                            return: 0
+                        buffer[got] := 0
+                        return: buffer
+                    ---
+                tls_key:
+                    return: int
+                    make:
+                        if: c.pthread_key_create(@c.lm_tls_key c.NULL) != 0
+                            return: 1
+                        return: 0
+                    ---
+                tls_slot_to_ref:
+                    return: @
+                    read:
+                        return: c.pthread_getspecific(c.lm_tls_key)
+                    ---
+                tls_ref_to_int:
+                    block :@
+                    return: int
+                    write:
+                        return: (cast: (int) (c.pthread_setspecific(c.lm_tls_key block) != 0))
+                    ---
+                path:
+                    path :@char
+                    return: @
+                    open_directory:
+                        return: c.opendir(path)
+                    ---
+                directory:
+                    directory :@
+                    close:
+                        c.closedir(directory)
+                    ---
+                # the next name of an open directory, or 0; it stays valid until the next call on the same directory
+                directory_to_ref_char:
+                    directory :@
+                    return: @char
+                    next_name:
+                        entry :@c.dirent c.readdir(directory)
+                        if: entry = 0
+                            return: 0
+                        return: entry\d_name
+                    ---
+                separator_byte:
+                    return: int
+                    read:
+                        return: 47
+                    ---

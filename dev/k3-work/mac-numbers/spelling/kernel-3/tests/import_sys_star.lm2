@@ -1,0 +1,7 @@
+# `import: sys.platform.*` (LMX_grammar :1087 by the path: the first step is the dot whatever the root): the members of sys\platform stand by their bare names
+ImportSysStar:
+    import: sys.platform.*
+    return: int
+    run:
+        text_code\line("sys star" 7)
+        return: 0

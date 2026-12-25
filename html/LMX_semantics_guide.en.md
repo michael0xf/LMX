@@ -1541,9 +1541,9 @@ destination :@ (copy(@Source))
 
 ![Immediately after copy, Source and destination hold the same addresses in separate slots.](figures/LMX_semantics_guide-shared.en.svg)
 
-Both `@[]@` variables point to existing slots. Corresponding slots initially hold the same addresses. Writing `destinationSlots[0] := sourceSlots[1]` replaces the address in destination slot `x` and preserves its name. Now `destination\x := 9` changes the record `Source\y`. The value at `Source\x` stays 5.
+Both `@[]@` variables point to existing slots. Corresponding slots initially hold the same addresses. Writing `destinationSlots[0] := sourceSlots[1]` replaces the address in destination slot 0. Code compiled before this store keeps going to that slot until an [explicit compilation](LMX_semantics.en.md#explicit-compilation) at `endturn`: there `destination\x := 9` changes the record `Source\y`. The value at `Source\x` stays 5.
 
-The names belong to the owning slots, rather than their shared primitive record. In the example, `destination :@ (copy(@Source))` obtains a new group of slots with shared target values. Storing `Destination: copy(@Source)` as data would retain copy as a written Structure: reading the graph directly does not compute its result.
+The name belongs to the record: a lookup by name in the graph now finds `y` in both slots. In the example, `destination :@ (copy(@Source))` obtains a new group of slots with shared target values. Storing `Destination: copy(@Source)` as data would retain copy as a written Structure: reading the graph directly does not compute its result.
 
 The example uses two kinds of write: `destination\x := 9` preserves the selected place’s type, while writing a destinationSlots cell replaces an address. Address replacement follows the current execution mode’s Array rules; the previous target record’s type is not imposed on the new target.
 

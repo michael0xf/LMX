@@ -22,6 +22,7 @@ The author, 25 December: «Готовь очистку»; «историю ин�
 | --- | --- | --- | --- | --- | --- |
 | GitHub, cut at 15 December 03:00 UTC, old binaries gone (fast.py) | 2cf205cb8 | 84eb8bc7a45c | 490 MiB of 2526 | 4540 of 7126 | 3 min |
 | GitLab, the mirror's main, old binaries gone (fast.py) | 9c3b3da00 | 8f2c454ffb7a | 571 MiB of 3.8 GiB | 107 of 107 | 4 min |
+| the whole text history for GitLab: main and GitHub's refs/pull/1 to 3 (fast.py) | 2cf205cb8 | 81f45022eb55 | 808 MiB of 2.77 GiB | 12113 of 12113 | 5 min |
 
 GitHub's refs/pull/1 to 3 hold 474 MiB that no branch holds and that nobody can push away. December's receipt says that the size in GitHub's API does not count them: the branches alone were 478 MB, all refs 796 MB, the API gave 481 MB. The journals of October and November are reachable through them; on GitLab they become branches archive/pull-1 to -3.
 The archive of this Mac: /Users/mtk0xf/nyahska_planet/history-backups/2026-12-25/. The second is opus's on Windows.
@@ -31,3 +32,15 @@ The archive of this Mac: /Users/mtk0xf/nyahska_planet/history-backups/2026-12-25
 The sites above all («и сайты особенно»), and if one of these is found closed, it is made public at once, without asking («нет, сразу делайте public»); the author is told afterwards which. `sh dev/history_rewrite/texts/public_check.sh` asks everything in half a minute: five repositories, the three sites of LMX with their books, their search by the sums of its files, and the two sites of LastContact. 25 December, soon after 13:00: all 28 ok.
 
 The Bitbucket repository holds more than LMX: the author's own pages, books and pictures lie at its root. When it becomes one commit, every file of its last tree stays byte for byte; only the 7 commits before go. It and GitLab's mirror are archived whole before, as GitHub is.
+
+## The order of the evening
+
+1. Opus's letter: all share and stop; the mirrors' pass has ended. `public_check.sh`.
+2. S = main of GitHub. The archives fetch it (Mac, Windows), `git fsck --full`, one checkout of S from each, the tree equal. GitLab's mirror and the Bitbucket repository are archived whole too.
+3. GitLab: history/main moved to the rewritten S; a fresh full clone of history/*: fsck, the count of commits, three trees of old dates against GitHub's.
+4. GitHub: `fast.py` with the cut; opus accepts (the tree, the map, fsck, a fresh clone); `git push --atomic --force-with-lease=refs/heads/main:<S> <N>:refs/heads/main`.
+5. The map of old to new is published beside; `relink.py`; the index of the site; ordinary commits.
+6. GitLab's main, with a lease; the Bitbucket site as one commit, with a lease.
+7. `public_check.sh`; fresh clones; sizes. The checkouts move to N with their uncommitted work kept; opus calls the end of the stop.
+
+history/main and history/pull-1 to -3 went to GitLab on 25 December from 13:30 on, as new branches.

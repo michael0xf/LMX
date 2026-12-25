@@ -1,0 +1,10 @@
+Unselected:
+    return: int
+    fail:
+        throws: NotChosen
+        throw: NotChosen()
+Probe:
+    return: int
+    run:
+        throws: copy(@(Unselected\fail\throws))
+        return: 0 ? 42 : Unselected\fail()

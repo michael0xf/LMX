@@ -1,0 +1,15 @@
+Step:
+    run:
+        throws: Lost
+        throw: Lost()
+Probe:
+    return: int
+    run:
+        Step\run()
+        catch:
+            Lost:
+                return: 3
+        catch:
+            Lost:
+                return: 5
+        return: 0

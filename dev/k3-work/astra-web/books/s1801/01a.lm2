@@ -1,0 +1,16 @@
+Step:
+    run:
+        throws: Left Right
+        throw: Left()
+Probe:
+    return: int
+    run:
+        n :int 0
+        Step\run()
+        catch:
+            Left:
+                n += 1
+            Right:
+                n += 2
+        n += 10
+        return: n

@@ -1,0 +1,10 @@
+Probe:
+    return: int
+    run:
+        checks :int 0
+        bodies :int 0
+        while: ++checks < 2
+            bodies += 1
+            if: bodies = 1
+                redo
+        return: checks * 10 + bodies

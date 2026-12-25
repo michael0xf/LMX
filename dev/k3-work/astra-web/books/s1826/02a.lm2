@@ -1,0 +1,15 @@
+Step:
+    run:
+        throws: Again Skip
+        throw: Again()
+Probe:
+    return: int
+    run:
+        Step\run()
+        catch:
+            detail :int
+            Again:
+                return: 5
+            Skip:
+                return: detail
+        return: 0

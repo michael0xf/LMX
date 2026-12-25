@@ -1,0 +1,9 @@
+Probe:
+    return: int
+    run:
+        tries :int 0
+        retryable:
+            tries += 1
+            if: tries = 1
+                retry
+        return: tries

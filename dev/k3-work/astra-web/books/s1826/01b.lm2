@@ -1,0 +1,18 @@
+Step:
+    calls :int 0
+    run:
+        throws: Again Skip
+        \calls += 1
+        if: \calls = 1
+            throw: Again()
+Probe:
+    return: int
+    run:
+        n :int 0
+        Step\run()
+        catch:
+            Again:
+                n += 1
+            Skip:
+                n += 2
+        return: 10 * Step\calls + n

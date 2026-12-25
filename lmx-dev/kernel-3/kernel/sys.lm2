@@ -52,3 +52,32 @@ immutable:
             if: arena = 0 || operand = 0
                 return: 0
             return: Translator\arena_entries_to_ref_lmx\compile(arena operand)
+        ---
+        # `sys.priority(name)` (LMX_semantics :739-743): the priority of the operation that the bytes of `name` spell, by the table of the signs of the language: the number
+        # of its use with two arguments. The operations a program adds of its own, and the signs that take one argument only, are not answered yet: the program is stopped
+        # by words, never given a number that no rule gives. An operator whose result is not the group's @KernelLmx stands in a group of its own, under its name, with its
+        # result: `sys.name` calls the method of that group
+        priority:
+            arena :@KernelArena
+            operand :[]char
+            return: int
+            priority:
+                if: arena = 0
+                    return: 0
+                spelled :@KernelLmx Names\arena_bytes_count\intern(arena @operand[0] length(operand))
+                count :size_t 0U
+                signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @count)
+                if: spelled = 0 || signs = 0
+                    Platform\text\warn("sys.priority: memory is short")
+                    c.abort()
+                at :size_t 0U
+                while: at < count
+                    if: signs[at]\name = spelled && signs[at]\priority != 0
+                        found :int signs[at]\priority
+                        Memory\address\free(signs)
+                        return: found
+                    at := at + 1U
+                Memory\address\free(signs)
+                Platform\text\warn("sys.priority: no operation of two arguments is spelled so (LMX_semantics, expression priority)")
+                c.abort()
+                return: 0

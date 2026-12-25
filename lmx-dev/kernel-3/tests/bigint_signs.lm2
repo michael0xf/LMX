@@ -71,7 +71,8 @@ BigintSigns:
         if: t - t != 0 || t * 0 != 0 || -(t - t) != 0
             return: 16
         # a machine integer of any TYPE goes into bigint exactly: into a place, beside a sign, in a comparison, by op=
-        deep :long -9000000000000000000
+        # a 64-bit value needs longlong: C's long is 32 bits on Windows (haiku, 24 December 2026)
+        deep :longlong -9000000000000000000
         wide :ulonglong 18446744073709551615
         y1 :bigint deep
         y2 :bigint wide

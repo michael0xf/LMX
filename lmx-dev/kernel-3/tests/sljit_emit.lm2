@@ -74,7 +74,7 @@ SljitEmit:
     cell_of:
         slot :@@
         return: int
-        real:
+        floating:
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
             field :int Printer\arena_place\field(arena slot)
             if: field != Printer\field\comment && field != Printer\field\skip && field != Printer\field\mark && field != Printer\field\string_mark
@@ -406,7 +406,7 @@ SljitEmit:
                 return: 3
             return: 3 | c.SLJIT_ENTER_FLOAT(2)
     ---
-    real:
+    floating:
         kind :int
         return: int
         narrow:
@@ -424,17 +424,17 @@ SljitEmit:
                 op :int c.SLJIT_CONV_F64_FROM_SW
                 if: held = 1
                     op := c.SLJIT_CONV_F64_FROM_S32
-                c.sljit_emit_fop1(s[0], op | SljitEmit\real\narrow(wanted), fr, 0, reg, 0)
+                c.sljit_emit_fop1(s[0], op | SljitEmit\floating\narrow(wanted), fr, 0, reg, 0)
             else:
-                c.sljit_emit_fcopy(s[0], c.SLJIT_COPY_TO_F64 | SljitEmit\real\narrow(held), fr, reg)
+                c.sljit_emit_fcopy(s[0], c.SLJIT_COPY_TO_F64 | SljitEmit\floating\narrow(held), fr, reg)
                 if: held != wanted
-                    c.sljit_emit_fop1(s[0], c.SLJIT_CONV_F64_FROM_F32 | SljitEmit\real\narrow(wanted), fr, 0, fr, 0)
+                    c.sljit_emit_fop1(s[0], c.SLJIT_CONV_F64_FROM_F32 | SljitEmit\floating\narrow(wanted), fr, 0, fr, 0)
     ---
     pack:
         s :@@
         int: kind reg
         bits:
-            c.sljit_emit_fcopy(s[0], c.SLJIT_COPY_FROM_F64 | SljitEmit\real\narrow(kind), c.SLJIT_FR0, reg)
+            c.sljit_emit_fcopy(s[0], c.SLJIT_COPY_FROM_F64 | SljitEmit\floating\narrow(kind), c.SLJIT_FR0, reg)
     ---
     # A written decimal is still open. Read its exact record at float precision
     # where a float operand selects the working precision.
@@ -501,7 +501,7 @@ SljitEmit:
         int: held wanted
         emit:
             SljitEmit\unpack\into(s held held c.SLJIT_R0 c.SLJIT_FR0)
-            narrow :int SljitEmit\real\narrow(held)
+            narrow :int SljitEmit\floating\narrow(held)
             op :int c.SLJIT_CONV_S32_FROM_F64
             limit :double 2147483648.0
             if: wanted = 2
@@ -540,7 +540,7 @@ SljitEmit:
             predicate :int c.SLJIT_ORDERED_EQUAL
             if: asked = c.SLJIT_NOT_EQUAL
                 predicate := c.SLJIT_UNORDERED_OR_NOT_EQUAL
-            return: c.sljit_emit_fcmp(s[0], predicate | SljitEmit\real\narrow(kind), c.SLJIT_FR0, 0, c.SLJIT_FR1, 0)
+            return: c.sljit_emit_fcmp(s[0], predicate | SljitEmit\floating\narrow(kind), c.SLJIT_FR0, 0, c.SLJIT_FR1, 0)
     ---
     real_step:
         s :@@
@@ -554,7 +554,7 @@ SljitEmit:
             op :int c.SLJIT_ADD_F64
             if: operation = c.SLJIT_SUB
                 op := c.SLJIT_SUB_F64
-            c.sljit_emit_fop2(s[0], op | SljitEmit\real\narrow(kind), c.SLJIT_FR0, 0, c.SLJIT_FR0, 0, c.SLJIT_FR1, 0)
+            c.sljit_emit_fop2(s[0], op | SljitEmit\floating\narrow(kind), c.SLJIT_FR0, 0, c.SLJIT_FR0, 0, c.SLJIT_FR1, 0)
             SljitEmit\pack\bits(s kind c.SLJIT_R1)
     ---
     real_binary:
@@ -595,7 +595,7 @@ SljitEmit:
                 return: 15
             SljitEmit\unpack\into(s a kind c.SLJIT_R1 c.SLJIT_FR0)
             SljitEmit\unpack\into(s b kind c.SLJIT_R0 c.SLJIT_FR1)
-            narrow :int SljitEmit\real\narrow(kind)
+            narrow :int SljitEmit\floating\narrow(kind)
             op :int 0
             if: code = Static\operators\add
                 op := c.SLJIT_ADD_F64
@@ -837,7 +837,7 @@ SljitEmit:
                 fields :@@ (cast: (@@) path\storage)
                 while: tail > 0U
                     tail := tail - 1U
-                    if: SljitEmit\cell_of\real(fields + tail) != 0
+                    if: SljitEmit\cell_of\floating(fields + tail) != 0
                         if: Printer\arena_place\field(arena fields + tail) != Printer\field\frame
                             return: -1
                         break
@@ -941,7 +941,7 @@ SljitEmit:
                 at :size_t length(node)
                 while: at > 0U
                     at := at - 1U
-                    if: SljitEmit\cell_of\real(cells + at) != 0
+                    if: SljitEmit\cell_of\floating(cells + at) != 0
                         return: SljitEmit\conditional\emit(s n left right (cells + at) (depth + 1) typed)
                 return: 15
             if: name = 0 || operands = 0U || operands > 2U
@@ -1016,7 +1016,7 @@ SljitEmit:
                     if: invert != 0
                         return: 15
                     SljitEmit\unpack\into(s held held c.SLJIT_R0 c.SLJIT_FR0)
-                    c.sljit_emit_fop1(s[0], c.SLJIT_NEG_F64 | SljitEmit\real\narrow(held), c.SLJIT_FR0, 0, c.SLJIT_FR0, 0)
+                    c.sljit_emit_fop1(s[0], c.SLJIT_NEG_F64 | SljitEmit\floating\narrow(held), c.SLJIT_FR0, 0, c.SLJIT_FR0, 0)
                     SljitEmit\pack\bits(s held c.SLJIT_R0)
                     return: 0
                 if: invert != 0
@@ -1394,7 +1394,7 @@ SljitEmit:
             sole :@@ 0
             at :size_t from
             while: at < length(node)
-                if: SljitEmit\cell_of\real(cells + at) != 0
+                if: SljitEmit\cell_of\floating(cells + at) != 0
                     held := held + 1U
                     sole := cells + at
                 at := at + 1U
@@ -1403,9 +1403,9 @@ SljitEmit:
             scope_kept :size_t n[0]
             at := from
             while: at < length(node)
-                if: SljitEmit\cell_of\real(cells + at) != 0
+                if: SljitEmit\cell_of\floating(cells + at) != 0
                     next :size_t at + 1U
-                    while: next < length(node) && SljitEmit\cell_of\real(cells + next) = 0
+                    while: next < length(node) && SljitEmit\cell_of\floating(cells + next) = 0
                         next := next + 1U
                     other :@@ 0
                     post :int 0
@@ -1505,7 +1505,7 @@ SljitEmit:
                     return: 15
                 base :@@ (cast: (@@) node\storage)
                 step :size_t (cast: (size_t) (second - base)) + 1U
-                while: step < length(node) && SljitEmit\cell_of\real(base + step) = 0
+                while: step < length(node) && SljitEmit\cell_of\floating(base + step) = 0
                     step += 1U
                 saved :size_t n[0]
                 init :int SljitEmit\clause\write(s n first 1)
@@ -1912,7 +1912,7 @@ SljitStructures:
             while: i < length(model)
                 slot :@@ cells + i
                 i := i + 1U
-                if: SljitEmit\cell_of\real(slot) = 0
+                if: SljitEmit\cell_of\floating(slot) = 0
                     continue
                 if: slot@ = 0 || Names\arena_slot\lookup(arena slot) = 0
                     return: 0
@@ -2050,7 +2050,7 @@ SljitStructures:
             found :size_t end
             i :size_t 0U
             while: i < end
-                if: Names\arena_slot\lookup(arena cells + i) = word && SljitEmit\cell_of\real(cells + i) != 0
+                if: Names\arena_slot\lookup(arena cells + i) = word && SljitEmit\cell_of\floating(cells + i) != 0
                     if: occurrence = 0
                         return: i
                     if: occurrence > 0
@@ -3007,7 +3007,7 @@ SljitSignatures:
             while: at < length(source)
                 operand :@@ cells + at
                 at := at + 1U
-                if: SljitEmit\cell_of\real(operand) = 0
+                if: SljitEmit\cell_of\floating(operand) = 0
                     continue
                 if: Walk\state_slot_name_to_ref_lmx\exposed(walk operand name) != 0
                     ordinary := 1

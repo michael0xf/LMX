@@ -1,0 +1,7 @@
+include: "<stddef.h>"
+RealSuffix:
+    return: int
+    run:
+        x :real 1.0f
+        return: 0
+end: RealSuffix

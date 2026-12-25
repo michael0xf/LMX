@@ -137,7 +137,7 @@ immutable:
                 if: index = 40U
                     return: Types\arena_to_ref_lmx\long_integer(arena)
                 if: index = 41U
-                    return: Types\arena_to_ref_lmx\real(arena)
+                    return: Types\arena_to_ref_lmx\double_type(arena)
                 if: index = 42U
                     return: Types\arena_to_ref_lmx\characters(arena)
                 if: index = 43U
@@ -188,6 +188,11 @@ immutable:
                     return: bigint_roots\bigint_type
                 if: index = 66U
                     return: Types\arena_to_ref_lmx\bigint_class(arena)
+                if: index = 67U
+                    real_roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                    return: Types\system_types_offset\description(real_roots\types 35U)
+                if: index = 68U
+                    return: Types\arena_to_ref_lmx\real_class(arena)
                 if: index < 100U
                     return: 0
                 return: (cast: (@KernelLmx) held[index - 100U])

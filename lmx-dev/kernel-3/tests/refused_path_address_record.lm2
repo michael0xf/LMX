@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# `@p\field` is `(@p)\field`: a prefix `@` binds before a path (LMX_grammar :745). p is a pointer, so `@p` is the address of its place, and no field is reached from there; the address of the field is `@(p\field)`.
+# p points to a record of C
+RefusedPathAddressRecord:
+    import: @layout
+    return: int
+    run:
+        p :@WalkState (cast: (@WalkState) Memory\count_size\allocate(1U sizeof(WalkState)))
+        q :@@ @p\owner_index_slot
+        return: (cast: (int) (q != 0))
+end: RefusedPathAddressRecord

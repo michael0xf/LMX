@@ -131,7 +131,7 @@ class TypeSourceLinksTests(unittest.TestCase):
                                  r'^LMX_DK_ADAPTER\(' + symbol + ', ' + scalar + ', ' + scalar + r' complex,')
                 self.assertEqual(evidence.adapter.path, 'docs/core_catalog/bindings/typed/polynomial.lm2')
                 self.assertEqual(self.sources.lines(evidence.adapter.path)[evidence.adapter.line - 1].strip(),
-                                 '@[]' + name + ': roots')
+                                 'roots :@[]' + name)
 
     def test_library_typedef_is_followed_by_its_actual_lmx_description(self):
         for name, path in (
@@ -160,7 +160,7 @@ class TypeSourceLinksTests(unittest.TestCase):
         timespec = self.sources.resolve('timespec')
         self.assertTrue(timespec.native[0].path.endswith('/minmea/minmea.h'))
         self.assertEqual(self.sources.lines(timespec.adapter.path)[timespec.adapter.line - 1].strip(),
-                         '@timespec: ts')
+                         'ts :@timespec')
         least = self.sources.resolve('int_least16_t')
         self.assertIn('LMX_ABI_DECLARE(least16, int_least16_t)',
                       self.sources.lines(least.native[0].path)[least.native[0].line - 1])
@@ -188,7 +188,7 @@ class TypeSourceLinksTests(unittest.TestCase):
         self.assertGreater(evidence.adapter.line, method['data_line'])
         self.assertLess(evidence.adapter.line, method['body_line'])
         self.assertEqual(self.sources.lines(evidence.adapter.path)[evidence.adapter.line - 1].strip(),
-                         parameter['type'] + ': algs')
+                         'const: algs :' + parameter['type'].removeprefix('const: '))
 
     def test_pointer_to_array_example_keeps_its_inner_extent(self):
         evidence = self.sources.resolve('const_uchar_array_32_ptr')
@@ -266,7 +266,8 @@ class TypeSourceLinksTests(unittest.TestCase):
         block = render.BEGIN + '\n' + friendly + '\n' + render.END
         content = '# Types\n\n' + block + '\n\n' + ordinary + '\n'
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            # the tool's ROOT is resolved; a temporary folder of macOS stands behind a link
+            root = Path(directory).resolve()
             bindings = root / 'docs/core_catalog/bindings'
             bindings.mkdir(parents=True)
             (bindings / 'index.json.gz').write_bytes(gzip.compress(json.dumps(index).encode()))

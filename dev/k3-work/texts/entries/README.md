@@ -11,7 +11,7 @@ C, or machine code, calls a method by its address. Where the method reads the gr
    - the Thread has a graph of its own (`sys.thread`): not written yet, for the machine code reads by the places of the program's root. The question is asked of the graph (`arena\program_graph`, set at the start), never whether the Thread is the first.
 
 ## What stays refused
-`method_ref_hidden`: a method that writes the INPUTS of the method that calls C. I had let the entry make those places for any signature and took it back: `calls := calls + 1` then went to the graph's cell, while the same method called directly writes the caller's own; the program built and gave another number in silence (`refused_callback_hidden`). For the general signatures the entry has done so since before; whether it should is asked of fable_pc.
+`method_ref_hidden`: a method that writes the INPUTS of the method that calls C. I had let the entry make those places for any signature and took it back: `calls := calls + 1` then went to the graph's cell, while the same method called directly writes the caller's own; the program built and gave another number in silence (`refused_callback_hidden`). fable_pc, 25 December, by 17.2, 17.3 and 17.3.2: it stays refused, for the owner may be active and machine code cannot find its frame. For the two general signatures no owner can be active (a new lane), so the entry is right to exist; but what it hands must be a place of the call's own, filled by the usual sources, and never the cell of the graph: only a path written with `\` writes the graph. That is the next part, after the count of who leans on it (dev/k3-work/mac-finder/entries-hidden.md).
 
 ## How
 - `walk.lm2` writes after the name of a method whose address is taken its usual mark and then a second one, with the entry's name; `unit.lm2` keeps the one that is due, after the closure over what is written. When all is written, the methods addressed that read the graph get their entries, which may put more on the work list.
@@ -25,4 +25,4 @@ C, or machine code, calls a method by its address. Where the method reads the gr
 - The MCP server in its form of this morning (the input `letter` left out), which 212 refused: builds, three entries, its own check.sh ends 0.
 - NOT run: the stop in a Thread made by `sys.thread`. By reading, the interpreter refuses earlier, for the copied method has no row.
 
-PROOF (RP22): running, not ended.
+PROOF (RP22, macOS, 25 December, over 213, 6487dcdc4, by the short way): generations equal, C a50655924a84d987; 264 cases asked, 264 passed. The C of main differs from that by 213 in nothing but the field `address` of the rows (one line of the struct, one value a row: taken off, the two are equal); its text is the same.

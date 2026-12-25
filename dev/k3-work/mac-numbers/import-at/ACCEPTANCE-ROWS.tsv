@@ -1,0 +1,3 @@
+import_at_sys	import_at_sys.lm2	ImportAtSys\run	0	import: @sys.platform opens the members of sys\platform
+import_at_db	import_at_db.lm2	ImportAtDb\run	0	packages: db; import: @db.sqlite
+import_at_deep	import_at_deep.lm2	ImportAtDeep\run	0	packages: db; import: @db.sqlite\code, a step further

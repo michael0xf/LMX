@@ -1,0 +1,1 @@
+fd4d6a9c3 (215) + 216 sys members. `import: @sys.platform`, `@db.sqlite`, `@db.sqlite\code` (LMX_blog/2026-12-25-import-star-is-for-a-package.md), for 217: kernel-3/kernel/walk.lm2 (only the exposed operand and the walker arena_named_path_to_ref_ref), tests, ACCEPTANCE-ROWS.tsv. `import: sys.platform.*` is not a form any more.

@@ -1,0 +1,709 @@
+include: "<stddef.h>"
+
+# THE ROWS OF THE CATALOGUE of a program (html/LMX_semantics 15.15.2; tools/lmx_dev/catalogue.py stores them): what the sources hold and what the walk by reach learnt of them, as text, a row a line. Asked by the line `catalogue: "lmx.rows"` of a recipe
+# the tool writes them beside the product, from the walk that writes the C (kernel/tool.lm2, unit.lm2); with no such line nothing here runs. The two programs of tests/, catalogue_rows and catalogue_calls, print the same rows for files and entries at will.
+#   F <file> <code>                                          0 read, 2 refused by the parser, 3 a form the Reader does not write, 1 not read
+#   D <file> <line> <column> <message>                        what the Reader refused, with its place in the TEXT (the graph keeps no line)
+#   N <file> <id> <parent> <index> <kind> <number> <ref> <name> <type> <value>
+# Fields are separated by a tab; a backslash, a tab, a line feed and a carriage return in a field are written \\ \t \n \r. id numbers the cells of a file from 1 in the
+# order of the walk, parent is 0 for a cell of the root, index is the place among the cells of the parent. kind is the word of the field (atom, record, frame, ...). number is the
+# number of the cell's address in the walk; ref is 1 where the cell is a Structure whose home is elsewhere: it is named there and not walked here.
+#   Q <number> <path>                                   a method the walk reached; number from 1, path the names from the root joined by `\`, modifiers left out
+#   C <from> <to>                                       a call: the numbers of the caller and the called. The walk records none made by the code of the root or by an
+#                                                       entry's own stub, and records an address taken as a call
+#   P <number> <index> <name> <type>                    the signature of the method number: its inputs, index from 1, and at index 0, with no name, its result; a TYPE as its source writes it. A method with one
+#                                                       TYPE that has no whole text has none
+#   K <number> <root|entry>                             a call of the method number that no method makes: by the code of the root, or by the stub of its own, the entry, through which a pointer calls it
+#   R <outcome> <errors> <unwritten> <methods> <calls>  one row at the end: 0 the walk went over everything, and what it refused
+#   T <from> <path>                                     a call of a kernel's method whose C was taken ready: what that one calls is not in these rows; `catalogue: "lmx.rows" whole` has all of it walked
+#   S <number> <hash> <length> <path>                                     the file that the rows F, D, N of the number are of (the tool alone writes it)
+#   B|module|group|method|name|kind|place|index;...     the names that the walk resolved in one root of a method
+immutable:
+    Catalogue:
+        import: @layout
+        # A PACKAGE OF ONE FILE, named as its folder (`db/db.lm2`): THE FILE IS THE STRUCTURE of that name (the author, 25 December). The tool joins such a file under the line `name:`
+        # (kernel/tool.lm2), and the rows of the file read alone begin with that name too, so that a path of the catalogue is the path a program writes
+        file_name_to_int:
+            file :@char
+            name :@KernelLmx
+            return: int
+            # 1 where file is `<name>.lm2`, name the last part of the folder's path (`modules/db`)
+            package_file:
+                size :size_t length(name)
+                word :@char (cast: (@char) name\storage)
+                from :size_t size
+                while: from > 0U && word[from - 1U] != '/'
+                    from := from - 1U
+                size := size - from
+                if: Memory\text\measure(file) != size + 4U
+                    return: 0
+                if: Memory\left_right_count\compare(file word + from size) != 0 || Memory\left_right_count\compare(file + size ".lm2" 4U) != 0
+                    return: 0
+                return: 1
+        ---
+        text_name_bytes_count_to_int:
+            text :@LowerText
+            name :@char
+            named :size_t
+            bytes :@char
+            count :size_t
+            return: int
+            # `name:` and under it the bytes of a file, each line that holds anything one level in: as many line ends as the bytes have and one more. 0, else 1
+            under:
+                if: LowerOut\text_bytes_count_to_int\add(text name named) != 0 || LowerOut\text_word_to_int\add(text ":\n") != 0
+                    return: 1
+                from :size_t 0U
+                while: from < count
+                    stop :size_t from
+                    while: stop < count && bytes[stop] != '\n'
+                        stop := stop + 1U
+                    # an empty line would close the block that the name opens: a comment stands in its place, so that the lines keep their numbers
+                    held :size_t from
+                    while: held < stop && (bytes[held] = ' ' || bytes[held] = '\t' || bytes[held] = '\r')
+                        held := held + 1U
+                    if: LowerOut\text_word_to_int\add(text "    ") != 0
+                        return: 1
+                    if: held = stop && LowerOut\text_char_to_int\put(text '#') != 0
+                        return: 1
+                    if: held != stop && LowerOut\text_bytes_count_to_int\add(text bytes + from stop - from) != 0
+                        return: 1
+                    if: LowerOut\text_char_to_int\put(text '\n') != 0
+                        return: 1
+                    from := stop + 1U
+                return: 0
+        ---
+        path_out_to_int:
+            path :@char
+            named :@size_t
+            return: size_t
+            # where path is `.../NAME/NAME.lm2` and the folder holds no other source: the place in path where NAME stands, its length in named@; else 0
+            packaged:
+                named@ := 0U
+                end :size_t Memory\text\measure(path)
+                slash :size_t end
+                while: slash > 0U && path[slash - 1U] != '/' && path[slash - 1U] != '\\'
+                    slash := slash - 1U
+                if: slash < 2U || end - slash < 5U || Memory\left_right_count\compare(path + end - 4U ".lm2" 4U) != 0
+                    return: 0U
+                size :size_t end - slash - 4U
+                from :size_t slash - 1U
+                while: from > 0U && path[from - 1U] != '/' && path[from - 1U] != '\\'
+                    from := from - 1U
+                if: slash - 1U - from != size || Memory\left_right_count\compare(path + from path + slash size) != 0
+                    return: 0U
+                folder :@char (cast: (@char) Memory\count_size\allocate(slash 1U))
+                if: folder = 0
+                    return: 0U
+                Memory\destination_source_count\copy(folder path slash - 1U)
+                folder[slash - 1U] := 0
+                directory :@ Platform\path\open_directory(folder)
+                Memory\address\free(folder)
+                if: directory = 0
+                    return: 0U
+                sources :size_t 0U
+                entry :@char Platform\directory_to_ref_char\next_name(directory)
+                while: entry != 0
+                    long :size_t Memory\text\measure(entry)
+                    if: long > 4U && (Memory\left_right_count\compare(entry + long - 4U ".lm2" 4U) = 0 || Memory\left_right_count\compare(entry + long - 4U ".lm3" 4U) = 0 || Memory\left_right_count\compare(entry + long - 4U ".lmx" 4U) = 0)
+                        sources := sources + 1U
+                    entry := Platform\directory_to_ref_char\next_name(directory)
+                Platform\directory\close(directory)
+                if: sources != 1U
+                    return: 0U
+                named@ := size
+                return: from
+        ---
+        number_path_text:
+            number :size_t
+            path :@char
+            sink :@LowerText
+            shown :int
+            return: int
+            # the rows of one file, read in an arena of its own, so that a refusal of one does not touch the next: `F`, then `D` or its `N`.
+            # `shown` 1: the producer reads the file itself and its row S comes first, with the hash and the length of the bytes it read;
+            # 0: the tool wrote the row S from the bytes it read (kernel/tool.lm2), and this writes none
+            told:
+                count :size_t 0U
+                text :@char Platform\path_out_count\read(path @count)
+                # the row S comes before the document (and its arena): a memory shortage of it gives the text back and 9, which is no row
+                # code (0 to 3); a producer that reads the file itself (shown 1, CatalogueRows) turns 9 into its own failure
+                if: shown != 0 && text != 0
+                    # the row S of a file this producer read: `S<TAB><number><TAB><hash><TAB><length><TAB><path>`, the CRC-32 of the bytes read
+                    # (8 hexadecimal digits, Catalogue\crc32) and their length
+                    read_crc :uint32_t 0U
+                    if: Catalogue\crc32\hash(text count @read_crc) != 0 || LowerOut\text_word_to_int\add(sink "S\t") != 0 || LowerOut\text_number_to_int\write(sink number) != 0 || LowerOut\text_char_to_int\put(sink '\t') != 0 || Catalogue\hex8\write(sink read_crc) != 0 || LowerOut\text_char_to_int\put(sink '\t') != 0 || LowerOut\text_number_to_int\write(sink count) != 0 || LowerOut\text_char_to_int\put(sink '\t') != 0 || LowerOut\text_word_to_int\add(sink path) != 0 || LowerOut\text_char_to_int\put(sink '\n') != 0
+                        Memory\address\free(text)
+                        return: 9
+                arena :@KernelArena 0
+                document :@P0Document 0
+                code :int 1
+                # the file of a package is read as the Structure of its name; `under` keeps the text the document stands on
+                under :@LowerText 0
+                if: text != 0
+                    named :size_t 0U
+                    at :size_t Catalogue\path_out_to_int\packaged(path @named)
+                    if: named != 0U
+                        under := LowerOut\to_ref_text\new()
+                        if: under != 0 && Catalogue\text_name_bytes_count_to_int\under(under path + at named text count) != 0
+                            LowerOut\text_to_int\release(under)
+                            under := 0
+                    arena := Arena\chunk_size\create(4096U)
+                    if: arena != 0 && Types\arena_to_int\start(arena) = 0 && (named = 0U || under != 0)
+                        if: under != 0
+                            document := Reader\arena_source_count\read(arena under\bytes under\used)
+                        else:
+                            document := Reader\arena_source_count\read(arena text count)
+                if: document != 0
+                    code := 0
+                    if: document\code != 0
+                        code := 2
+                        if: document\code = 99
+                            code := 3
+                    else:
+                        if: Builder\arena_root\graph(arena document\root) != 0
+                            code := 1
+                LowerOut\text_word_to_int\add(sink "F ")
+                LowerOut\text_number_to_int\write(sink number)
+                LowerOut\text_char_to_int\put(sink ' ')
+                LowerOut\text_number_to_int\write(sink (cast: (size_t) code))
+                LowerOut\text_char_to_int\put(sink '\n')
+                if: document != 0
+                    if: code = 2 || code = 3
+                        # the line of a refusal is told in the lines of the file, not of the text under its name
+                        if: under != 0 && document\line > 1U
+                            document\line := document\line - 1U
+                        Catalogue\arena_number_document_text\refusal(arena number document sink)
+                    if: code = 0
+                        Catalogue\arena_number_structure_text\rows(arena number document\root sink)
+                    Document\document\close(document)
+                if: under != 0
+                    LowerOut\text_to_int\release(under)
+                if: text != 0
+                    Memory\address\free(text)
+                if: arena != 0
+                    Arena\arena\release(arena)
+                return: code
+            ---
+        page_field:
+            line :@PrinterState
+            field :@PrinterState
+            return: int
+            # the field's text goes to the line, after a tab, with its backslashes, tabs and line breaks written as two characters
+            append:
+                Printer\state_bytes_count\write(line "\t" 1U)
+                i :size_t 0U
+                while: i < field\used
+                    one :char field\out[i]
+                    escaped :@char 0
+                    if: one = '\\'
+                        escaped := "\\\\"
+                    if: one = '\t'
+                        escaped := "\\t"
+                    if: one = '\n'
+                        escaped := "\\n"
+                    if: one = '\r'
+                        escaped := "\\r"
+                    if: escaped != 0
+                        Printer\state_bytes_count\write(line escaped 2U)
+                    else:
+                        Printer\state_bytes_count\write(line field\out + i 1U)
+                    i := i + 1U
+                field\used := 0U
+                return: 0
+        ---
+        page_number:
+            line :@PrinterState
+            value :size_t
+            return: int
+            # a number after a tab
+            append:
+                Printer\state_bytes_count\write(line "\t" 1U)
+                Printer\state_number\base_ten(line (cast: (ulonglong) value))
+                return: 0
+        ---
+        printer_int:
+            field :@PrinterState
+            value :int
+            return: int
+            # the kind of a field (Printer field) as a word; a number the table does not name is written as it is
+            kind:
+                word :@char 0
+                if: value = Printer\field\atom
+                    word := "atom"
+                if: value = Printer\field\literal
+                    word := "literal"
+                if: value = Printer\field\skip
+                    word := "skip"
+                if: value = Printer\field\comment
+                    word := "comment"
+                if: value = Printer\field\record
+                    word := "record"
+                if: value = Printer\field\group
+                    word := "group"
+                if: value = Printer\field\square
+                    word := "square"
+                if: value = Printer\field\mark
+                    word := "mark"
+                if: value = Printer\field\string_mark
+                    word := "string_mark"
+                if: value = Printer\field\disabled_group
+                    word := "disabled_group"
+                if: value = Printer\field\disabled_square
+                    word := "disabled_square"
+                if: value = Printer\field\disabled_mark
+                    word := "disabled_mark"
+                if: value = Printer\field\depth
+                    word := "depth"
+                if: value = Printer\field\frame
+                    word := "frame"
+                if: value = Printer\field\declaration
+                    word := "declaration"
+                if: value = Printer\field\composite
+                    word := "composite"
+                if: word = 0
+                    Printer\state_number\base_ten(field (cast: (ulonglong) value))
+                    return: 0
+                Printer\state_bytes_count\write(field word Memory\text\measure(word))
+                return: 0
+        ---
+        arena_page:
+            arena :@KernelArena
+            return: @PrinterState
+            # a page of its own for text; 0 where memory is short
+            open:
+                state :@PrinterState (cast: (@PrinterState) Memory\count_size\allocate(1U sizeof(PrinterState)))
+                if: state = 0
+                    return: 0
+                state\arena := arena
+                state\digits := (cast: (@char) Memory\count_size\allocate(96U 1U))
+                if: state\digits = 0
+                    Memory\address\free(state)
+                    return: 0
+                return: state
+        ---
+        page:
+            state :@PrinterState
+            return: int
+            close:
+                Memory\address\free(state\digits)
+                if: state\out != 0
+                    Memory\address\free(state\out)
+                Memory\address\free(state)
+                return: 0
+        ---
+        arena_number_document_text:
+            arena :@KernelArena
+            number :size_t
+            @P0Document: document
+            sink :@LowerText
+            return: int
+            refusal:
+                line :@PrinterState Catalogue\arena_page\open(arena)
+                field :@PrinterState Catalogue\arena_page\open(arena)
+                if: line = 0 || field = 0
+                    return: 1
+                Printer\state_bytes_count\write(line "D" 1U)
+                Catalogue\page_number\append(line number)
+                Catalogue\page_number\append(line document\line)
+                Catalogue\page_number\append(line document\column)
+                message :@char document\message
+                if: message != 0
+                    Printer\state_bytes_count\write(field message Memory\text\measure(message))
+                Catalogue\page_field\append(line field)
+                LowerOut\text_bytes_count_to_int\add(sink line\out line\used)
+                LowerOut\text_char_to_int\put(sink '\n')
+                Catalogue\page\close(line)
+                Catalogue\page\close(field)
+                return: 0
+        ---
+        arena_number_structure_text:
+            arena :@KernelArena
+            number :size_t
+            root :@KernelLmx
+            sink :@LowerText
+            return: int
+            # one N row for every cell of the graph; a Structure whose home is elsewhere is a row with ref 1 and is not walked, so that a ring of links ends
+            rows:
+                walk :@GraphWalkState GraphWalk\arena_structure\open(arena root)
+                line :@PrinterState Catalogue\arena_page\open(arena)
+                field :@PrinterState Catalogue\arena_page\open(arena)
+                writer :@WriterState (cast: (@WriterState) Memory\count_size\allocate(1U sizeof(WriterState)))
+                capacity :size_t 64U
+                ids :@size_t (cast: (@size_t) Memory\count_size\allocate(capacity sizeof(size_t)))
+                counts :@size_t (cast: (@size_t) Memory\count_size\allocate(capacity sizeof(size_t)))
+                failed :int 0
+                # the Writer writes a name as it stands, and a composite one asks its table of signs
+                signs_count :size_t 0U
+                signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @signs_count)
+                if: walk = 0 || line = 0 || field = 0 || writer = 0 || ids = 0 || counts = 0 || signs = 0
+                    return: 1
+                list :@OperationList Operations\arena_signs_count_to_ref_list\open(arena signs signs_count)
+                if: list = 0
+                    return: 1
+                writer\page := field
+                writer\signs := list
+                if: GraphWalk\walk_address\met(walk root) = 0
+                    return: 1
+                ids[0] := 0U
+                counts[0] := 0U
+                depth :size_t 1U
+                id :size_t 0U
+                while: depth != 0U && failed = 0
+                    step :int GraphWalk\walk_to_int\step(walk)
+                    if: step = GraphWalk\step\over
+                        break
+                    if: step = GraphWalk\step\short
+                        failed := 1
+                        continue
+                    if: step = GraphWalk\step\end
+                        depth := depth - 1U
+                        continue
+                    id := id + 1U
+                    parent :size_t ids[depth - 1U]
+                    index :size_t counts[depth - 1U]
+                    counts[depth - 1U] := index + 1U
+                    reference :size_t 0U
+                    if: step = GraphWalk\step\begin
+                        cell :@KernelLmx walk\place
+                        holder :@KernelLmx walk\open[walk\count - 2U]
+                        if: cell\parent != holder
+                            reference := 1U
+                            GraphWalk\walk\skip(walk)
+                    Printer\state_bytes_count\write(line "N" 1U)
+                    Catalogue\page_number\append(line number)
+                    Catalogue\page_number\append(line id)
+                    Catalogue\page_number\append(line parent)
+                    Catalogue\page_number\append(line index)
+                    Catalogue\printer_int\kind(field walk\kind)
+                    Catalogue\page_field\append(line field)
+                    Catalogue\page_number\append(line walk\number)
+                    Catalogue\page_number\append(line reference)
+                    name :@KernelLmx walk\name
+                    if: name != 0
+                        Writer\state_name\spelled(writer name)
+                    Catalogue\page_field\append(line field)
+                    if: walk\kind = Printer\field\record && walk\type != walk\structure
+                        Printer\state_value\type(field, (cast: (@byte) Printer\arena_value\head(arena walk\value)))
+                    Catalogue\page_field\append(line field)
+                    if: walk\kind = Printer\field\record && walk\type != walk\structure && Printer\arena_value_to_int\written(arena walk\value) != 0
+                        Printer\state_value\declared(field walk\value)
+                    if: walk\kind = Printer\field\literal && walk\type != walk\structure
+                        Printer\state_value\literal(field walk\value)
+                    Catalogue\page_field\append(line field)
+                    LowerOut\text_bytes_count_to_int\add(sink line\out line\used)
+                    if: LowerOut\text_char_to_int\put(sink '\n') != 0
+                        failed := 1
+                    line\used := 0U
+                    if: step = GraphWalk\step\begin && reference = 0U
+                        if: depth = capacity
+                            wider_ids :@size_t (cast: (@size_t) Memory\count_size\allocate(2U * capacity, sizeof(size_t)))
+                            wider_counts :@size_t (cast: (@size_t) Memory\count_size\allocate(2U * capacity, sizeof(size_t)))
+                            if: wider_ids = 0 || wider_counts = 0
+                                failed := 1
+                                continue
+                            Memory\destination_source_count\copy(wider_ids ids depth * sizeof(size_t))
+                            Memory\destination_source_count\copy(wider_counts counts depth * sizeof(size_t))
+                            Memory\address\free(ids)
+                            Memory\address\free(counts)
+                            ids := wider_ids
+                            counts := wider_counts
+                            capacity := 2U * capacity
+                        ---
+                        ids[depth] := id
+                        counts[depth] := 0U
+                        depth := depth + 1U
+                GraphWalk\walk\close(walk)
+                Catalogue\page\close(line)
+                Catalogue\page\close(field)
+                Memory\address\free(writer)
+                Operations\list_to_int\release(list)
+                Memory\address\free(signs)
+                Memory\address\free(ids)
+                Memory\address\free(counts)
+                return: failed
+        ---
+        state_outcome_text:
+            state :@WalkState
+            outcome :int
+            sink :@LowerText
+            return: int
+            # what the walk by reach knows at its end: every method it reached, every call, and the row that counts them
+            walked:
+                number :size_t 1U
+                while: number <= state\reach_count
+                    LowerOut\text_word_to_int\add(sink "Q\t")
+                    LowerOut\text_number_to_int\write(sink number)
+                    LowerOut\text_char_to_int\put(sink '\t')
+                    Catalogue\arena_node_text\path(state\arena (cast: (@KernelLmx) state\reach[number - 1U]) sink)
+                    LowerOut\text_char_to_int\put(sink '\n')
+                    number := number + 1U
+                number := 1U
+                while: number <= state\reach_count
+                    Catalogue\state_number_text\signed(state number sink)
+                    number := number + 1U
+                if: state\outside != 0
+                    LowerOut\text_bytes_count_to_int\add(sink state\outside\bytes state\outside\used)
+                # a method whose address is taken has a stub of its own, the entry, by which a pointer calls it: `K<TAB>number<TAB>entry`
+                entry_at :size_t 0U
+                while: entry_at < state\entry_count
+                    number := 1U
+                    while: number <= state\reach_count
+                        if: (cast: (@byte) state\reach[number - 1U]) = (cast: (@byte) state\entries[entry_at])
+                            LowerOut\text_char_to_int\put(sink 'K')
+                            Catalogue\text_size_t\field(sink number)
+                            LowerOut\text_word_to_int\add(sink "\tentry\n")
+                        number := number + 1U
+                    entry_at := entry_at + 1U
+                call :size_t 0U
+                while: call < state\call_count
+                    LowerOut\text_char_to_int\put(sink 'C')
+                    Catalogue\text_size_t\field(sink state\call_from[call])
+                    Catalogue\text_size_t\field(sink state\call_to[call])
+                    LowerOut\text_char_to_int\put(sink '\n')
+                    call := call + 1U
+                LowerOut\text_char_to_int\put(sink 'R')
+                Catalogue\text_size_t\field(sink (cast: (size_t) outcome))
+                Catalogue\text_size_t\field(sink length(state\refused))
+                Catalogue\text_size_t\field(sink length(state\unwritten))
+                Catalogue\text_size_t\field(sink state\reach_count)
+                Catalogue\text_size_t\field(sink state\call_count)
+                return: LowerOut\text_char_to_int\put(sink '\n')
+            # a call of a method of the kernel whose C stands ready in the running tool: it is not walked and has no number (kernel/splice.lm2)
+            ready:
+                if: state\writing = 0U
+                    return: 0
+                LowerOut\text_char_to_int\put(sink 'T')
+                Catalogue\text_size_t\field(sink state\writing)
+                LowerOut\text_char_to_int\put(sink '\t')
+                Catalogue\arena_node_text\path(state\arena state\callee sink)
+                return: LowerOut\text_char_to_int\put(sink '\n')
+        ---
+        state_number_text:
+            state :@WalkState
+            number :size_t
+            sink :@LowerText
+            return: int
+            # THE SIGNATURE of the method number: `P<TAB>number<TAB>index<TAB>name<TAB>type` for each input, index from 1 in the order the calls take them, and `P<TAB>number<TAB>0<TAB><TAB>type` for its result. A TYPE
+            # stands as its source writes it, extents and counts included (`[4]int` is not `[]int`); where one TYPE has no whole text, the method has no row at all. Hidden places are no inputs of the signature
+            signed:
+                arena :@KernelArena state\arena
+                method :@KernelLmx (cast: (@KernelLmx) state\reach[number - 1U])
+                group :@KernelLmx method\parent
+                if: group = 0
+                    return: 0
+                places :@PlaceList Walk\state_places_ensure\ensure(state group)
+                rows :@LowerText LowerOut\to_ref_text\new()
+                if: places = 0 || rows = 0
+                    LowerOut\text_to_int\release(rows)
+                    return: 0
+                whole :int 1
+                index :size_t 0U
+                while: index < places\count && whole != 0
+                    Walk\state_places_restore\restore(state places index)
+                    if: state\want_name = 0
+                        break
+                    index := index + 1U
+                    Catalogue\text_size_t_size_t\row(rows number index)
+                    LowerOut\text_name_to_int\add(rows state\want_name)
+                    LowerOut\text_char_to_int\put(rows '\t')
+                    wanted :@@ state\want_cell
+                    if: state\want_head != 0 || wanted = 0
+                        state\origin := group
+                        if: Walk\state_text_to_int\wanted_type(state rows) != 0
+                            whole := 0
+                        state\origin := 0
+                    else:
+                        type :@KernelLmx 0
+                        field :int Printer\arena_place\field(arena wanted)
+                        if: field = Printer\field\declaration
+                            body :@KernelLmx (cast: (@KernelLmx) wanted@)
+                            if: length(body) > 1U
+                                type := WalkText\arena_slot_to_lmx\item(arena (cast: (@@) body\storage) + 1U)
+                        if: field = Printer\field\record
+                            value :@byte Printer\arena_slot_to_ref_byte\recorded(arena wanted)
+                            type := Printer\arena_record_part_to_ref_lmx\text(arena value Printer\part\type 0U)
+                        if: type = 0 || length(type) = 0U
+                            whole := 0
+                        else:
+                            LowerOut\text_lmx_to_int\add(rows type)
+                    LowerOut\text_char_to_int\put(rows '\n')
+                cells :@@ (cast: (@@) group\storage)
+                at :size_t 0U
+                while: at < length(group) && whole != 0
+                    if: Printer\arena_place\field(arena cells + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "return") != 0
+                        holder :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+                        if: length(holder) = 1U
+                            type :@KernelLmx WalkText\arena_slot_to_lmx\item(arena (cast: (@@) holder\storage))
+                            if: type = 0 || length(type) = 0U
+                                whole := 0
+                            else:
+                                Catalogue\text_size_t_size_t\row(rows number 0U)
+                                LowerOut\text_char_to_int\put(rows '\t')
+                                LowerOut\text_lmx_to_int\add(rows type)
+                                LowerOut\text_char_to_int\put(rows '\n')
+                    at := at + 1U
+                if: whole != 0
+                    LowerOut\text_bytes_count_to_int\add(sink rows\bytes rows\used)
+                LowerOut\text_to_int\release(rows)
+                return: 0
+        ---
+        text_size_t_size_t:
+            sink :@LowerText
+            number :size_t
+            index :size_t
+            return: int
+            # `P<TAB>number<TAB>index<TAB>`, the head of a row of a signature
+            row:
+                LowerOut\text_char_to_int\put(sink 'P')
+                LowerOut\text_char_to_int\put(sink '\t')
+                LowerOut\text_number_to_int\write(sink number)
+                LowerOut\text_char_to_int\put(sink '\t')
+                LowerOut\text_number_to_int\write(sink index)
+                return: LowerOut\text_char_to_int\put(sink '\t')
+        ---
+        text_size_t:
+            sink :@LowerText
+            value :size_t
+            return: int
+            # a tab and a number
+            field:
+                LowerOut\text_char_to_int\put(sink '\t')
+                return: LowerOut\text_number_to_int\write(sink value)
+        ---
+        arena_node_text:
+            arena :@KernelArena
+            node :@KernelLmx
+            sink :@LowerText
+            return: int
+            # the names from the root to the node joined by `\`, the modifiers left out
+            path:
+                # the ancestors, from the node up, in a stack that grows by doubling as the depth stack of the rows does (kernel 225-290): no ceiling, so a deep name is written whole
+                capacity :size_t 64U
+                chain :@@KernelLmx (cast: (@@KernelLmx) Memory\count_size\allocate(capacity, sizeof(@)))
+                if: chain = 0
+                    return: 1
+                at :@KernelLmx node
+                depth :size_t 0U
+                while: at != 0 && at\parent != 0
+                    if: depth = capacity
+                        wider :@@KernelLmx (cast: (@@KernelLmx) Memory\count_size\allocate(2U * capacity, sizeof(@)))
+                        if: wider = 0
+                            Memory\address\free(chain)
+                            return: 1
+                        Memory\destination_source_count\copy(wider chain depth * sizeof(@))
+                        Memory\address\free(chain)
+                        chain := wider
+                        capacity := 2U * capacity
+                    chain[depth] := at
+                    depth := depth + 1U
+                    at := at\parent
+                written :int 0
+                while: depth != 0U
+                    depth := depth - 1U
+                    name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) chain[depth]))
+                    if: name != 0 && Modifiers\arena_name_to_int\modifier(arena name) = 0
+                        if: written != 0
+                            LowerOut\text_char_to_int\put(sink '\\')
+                        LowerOut\text_lmx_to_int\add(sink name)
+                        written := 1
+                Memory\address\free(chain)
+                return: 0
+        ---
+        # zlib's CRC-32 of count bytes of path: the reflected polynomial 0xEDB88320 (3988292384), the start 0xFFFFFFFF and the end XOR
+        # 0xFFFFFFFF, so that value is zlib.crc32 of the same bytes. A table of its 256 values is made for each call, and each byte is
+        # one look-up in it. The value goes to value@; 0, or 3 where memory is short (the value is then not written)
+        crc32:
+            path :@char
+            count :size_t
+            value :@uint32_t
+            return: int
+            hash:
+                table :@uint32_t (cast: (@uint32_t) Memory\count_size\allocate(256U sizeof(uint32_t)))
+                if: table = 0
+                    return: 3
+                k :size_t 0U
+                while: k < 256U
+                    entry :uint32_t (cast: (uint32_t) k)
+                    bit :size_t 0U
+                    while: bit < 8U
+                        if: (entry & 1U) != 0U
+                            entry := 3988292384U ^ (entry >> 1U)
+                        else:
+                            entry := entry >> 1U
+                        bit := bit + 1U
+                    table[k] := entry
+                    k := k + 1U
+                crc :uint32_t 4294967295U
+                n :size_t 0U
+                while: n < count
+                    crc := table[(crc ^ (cast: (uint32_t) ((cast: (@byte) path)[n]))) & 255U] ^ (crc >> 8U)
+                    n := n + 1U
+                value@ := crc ^ 4294967295U
+                Memory\address\free(table)
+                return: 0
+        ---
+        # the eight lowercase hexadecimal digits of value, the most significant first, at the end of sink; 0, or 1 where memory is short
+        hex8:
+            sink :@LowerText
+            value :uint32_t
+            return: int
+            write:
+                k :size_t 0U
+                while: k < 8U
+                    nibble :int (cast: (int) ((value >> (28U - 4U * (cast: (uint) k))) & 15U))
+                    digit :char (cast: (char) (48 + nibble))
+                    if: nibble > 9
+                        digit := (cast: (char) (87 + nibble))
+                    if: LowerOut\text_char_to_int\put(sink digit) != 0
+                        return: 1
+                    k := k + 1U
+                return: 0
+        ---
+        index_text_to_int:
+            index :@LowerText
+            layout :@LowerText
+            sink :@LowerText
+            rows :int
+            return: int
+            # the rows of every file that the tool has read, a path a line of its index, each under a row of its own that names it:
+            # `S <number> <hash> <length> <path>`, the hash and the length taken from `layout` (one line a file, in the order of the index,
+            # written where the tool read the file: kernel/tool.lm2), and the path last. Where rows is not 0, the rows F, D and N of each
+            # file follow its row S (number_path_text); where it is 0, the row S alone is written (the calls producer's sources)
+            files:
+                at :size_t 0U
+                number :size_t 0U
+                lat :size_t 0U
+                while: at < index\used
+                    stop :size_t at
+                    while: stop < index\used && index\bytes[stop] != '\n'
+                        stop := stop + 1U
+                    path :@char (cast: (@char) Memory\count_size\allocate(stop - at + 1U, 1U))
+                    if: path = 0
+                        return: 1
+                    Memory\destination_source_count\copy(path index\bytes + at, stop - at)
+                    number := number + 1U
+                    # the line of `layout` of this file: `<hash><TAB><length>`, up to its line end; there is one line for each line of the index
+                    if: lat >= layout\used
+                        return: 1
+                    line_end :size_t lat
+                    while: line_end < layout\used && layout\bytes[line_end] != '\n'
+                        line_end := line_end + 1U
+                    LowerOut\text_char_to_int\put(sink 'S')
+                    Catalogue\text_size_t\field(sink number)
+                    LowerOut\text_char_to_int\put(sink '\t')
+                    LowerOut\text_bytes_count_to_int\add(sink layout\bytes + lat, line_end - lat)
+                    lat := line_end + 1U
+                    LowerOut\text_char_to_int\put(sink '\t')
+                    LowerOut\text_word_to_int\add(sink path)
+                    scarce :int LowerOut\text_char_to_int\put(sink '\n')
+                    if: rows != 0
+                        Catalogue\number_path_text\told(number path sink 0)
+                    Memory\address\free(path)
+                    if: scarce != 0
+                        return: 1
+                    at := stop + 1U
+                # every line of the layout is the row of a line of the index: a layout with lines left over is no answer
+                if: lat != layout\used
+                    return: 1
+                return: 0
+    end: Catalogue

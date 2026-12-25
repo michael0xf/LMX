@@ -14,4 +14,4 @@ Why, beside 17.2: a name comes from the caller only where `context` is written (
 
 The same sources of the kernel, translated by the tool before the mend and by the tool after it: the texts are byte-equal, and of the 97957 lines of C one differs, line 2, the stamp of the tool itself. So nothing in the kernel leaned on the old way.
 
-PROOF (RP28, macOS, 25 December, over 214, 94b9d978d, after the six): generations equal, C 807d6764a9b0e142; the 304 cases wait for the window.
+PROOF (RP28, macOS, 25 December, over 214, 94b9d978d, after the six): generations equal, C 807d6764a9b0e142; 301 cases asked, 301 passed, own_input_kept and own_input_shared among them. The kernel 215 (fd4d6a9c3) has it.

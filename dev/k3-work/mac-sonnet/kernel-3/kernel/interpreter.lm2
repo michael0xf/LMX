@@ -1437,6 +1437,12 @@ immutable:
                 any :@KernelLmx Types\arena_to_ref_lmx\pointer(state\arena)
                 if: place = any || given = any
                     return: 1
+                # what `sys.thread` answers is the address of a Structure that is a Thread's: it goes where `@KernelLmx` is asked, and `@Thread` and `@Message` take the address of a
+                # record, as the translator has it (walk.lm2)
+                thread_to :@KernelLmx Types\arena_to_ref_lmx\thread_pointer(state\arena)
+                message_to :@KernelLmx Types\arena_to_ref_lmx\message_pointer(state\arena)
+                if: (given = thread_to && Interpreter\state_type_to_int\header(state place) != 0) || ((place = thread_to || place = message_to) && Interpreter\state_type_to_int\header(state given) != 0) || (place = message_to && given = thread_to)
+                    return: 1
                 # `@KernelLmx` is the header that every Structure has: the address of any of them is one, and the other way
                 if: (Interpreter\state_type_to_int\header(state place) != 0 && Interpreter\state_type_to_ref_lmx_record\described(state given) != 0) || (Interpreter\state_type_to_int\header(state given) != 0 && Interpreter\state_type_to_ref_lmx_record\described(state place) != 0)
                     return: 1
@@ -2793,9 +2799,15 @@ immutable:
                             return: Interpreter\flows\next
                 # a root run as the code of a program: its code is the program file's lines; the cells before them are the system's, up to the boundary that the read keeps with
                 # the arena (KernelArena system_end; kernel/tool.lm2)
-                if: state\frame != 0 && state\frame\rooted != 0 && arena\system_end != 0U
-                    if: slot >= (cast: (@@) state\frame\group\storage) && slot < (cast: (@@) state\frame\group\storage) + arena\system_end
+                if: state\frame != 0 && state\frame\rooted != 0 && arena\interpreted = 1
+                    # the program's root in a graph with a kernel, and nothing told where the kernel ends: its cells are not walked for the program's
+                    if: state\system_end = 0U && arena\kernel_end != 0U
+                        return: Interpreter\state_rule_to_int\refuse(state "a root of a graph whose system has no told end is not interpreted")
+                    if: slot >= (cast: (@@) state\frame\group\storage) && slot < (cast: (@@) state\frame\group\storage) + state\system_end
                         return: Interpreter\flows\next
+                # the program's own `include:` says what its C is read with, and does nothing when the root runs
+                if: state\frame != 0 && state\frame\rooted != 0 && word != 0 && Printer\arena_name_word\equals(arena word "include") != 0
+                    return: Interpreter\flows\next
                 # a place of the root whose value was finished when the graph was built stands there already, as a field of the root
                 if: state\frame != 0 && state\frame\rooted != 0 && Printer\arena_place\field(arena slot) = Printer\field\record
                     if: slot >= (cast: (@@) state\frame\group\storage) && slot < (cast: (@@) state\frame\group\storage) + length(state\frame\group)
@@ -5559,6 +5571,12 @@ immutable:
                 signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @signed)
                 state\arena := arena
                 arena\interpreted := arena\interpreted + 1
+                # the outer run takes the boundary of the system for itself, as the `main` of a running program does (kernel/stub.lm2): a text that the run reads into
+                # the graph has no system cells
+                state\system_end := 0U
+                if: arena\interpreted = 1
+                    state\system_end := arena\system_end
+                    arena\system_end := 0U
                 began :@KernelLmx Thread\ref_lmx\current()
                 state\own_top := 0
                 state\began := began
@@ -5670,6 +5688,8 @@ immutable:
                 Memory\address\free(state\answer)
                 Memory\address\free(state\values)
                 Memory\address\free(state\payload)
+                if: arena\interpreted = 1
+                    arena\system_end := state\system_end
                 Memory\address\free(state)
                 arena\interpreted := arena\interpreted - 1
                 return: flow

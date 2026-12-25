@@ -799,6 +799,8 @@ immutable:
             age :size_t
             # the top of the graph of the Thread that began this run: a program may make another Thread current, and its text stays its own (Interpreter owned)
             own_top :@KernelLmx
+            # where the system ends in the graph's root (KernelArena system_end), taken by the outer run: what an inner run reads is no system
+            system_end :size_t
             # that Thread itself: whether it still runs is asked between the statements
             began :@KernelLmx
             heads :@InterpreterHead

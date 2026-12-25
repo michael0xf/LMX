@@ -1,0 +1,10 @@
+# the program calls the getter of a Thread's graph itself and holds the running root as a value: whole (the callee reads it)
+include: "<stddef.h>"
+
+GetterCall:
+    import: @layout
+    return: int
+    run:
+        g :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+        return: (cast: (int) (g = 0))
+end: GetterCall

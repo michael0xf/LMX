@@ -1,0 +1,13 @@
+# two inputs of one name with values of their own: the second is given by its number, the first is left to its place (refused until kernel 218)
+DefaultNamedOne:
+    import: @layout
+    Dupin:
+        a :int 1
+        a :int 2
+        return: int
+        calc:
+            return: (0)a * 10 + (1)a
+    ---
+    return: int
+    run:
+        return: Dupin\calc((1)a := 9)

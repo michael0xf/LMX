@@ -1,0 +1,14 @@
+# the getter's address is handed on: whole
+include: "<stddef.h>"
+
+GetterHanded:
+    import: @layout
+    keep:
+        entry :@
+        return: int
+        given:
+            return: (cast: (int) (entry = 0))
+    return: int
+    run:
+        return: keep\given((cast: (@) @(Thread\item_to_ref_lmx\graph)))
+end: GetterHanded

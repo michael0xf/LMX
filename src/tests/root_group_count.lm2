@@ -1,12 +1,12 @@
 # 25 December 2026, mac-haiku (for mac-sonnet, the nine refusal-word rows): the translator of kernel 213 (self-built generation 3) says:
 # exit 11: the two sides of a group assignment have different numbers of places (count is checked before the first store) in GroupReturnB\run.
-# Book: LMX_semantics.en.md line 1440 ("Place count, shape and admission are checked before writing"); the line 2322 cited below is stale. The check is a
+# Book: LMX_semantics.en.md:2451 (the group assignment): "then checks count, shape and admission before the first store".
 # rule refusal, not a form not written yet, so the expected exit is 11 (the table's expectation). The 15 below is the coder's guess, which the book does not
 # state. MATCH on the words; the comment's exit is corrected here to 11.
 include: "<stddef.h>"
 
 # group-return-b: f gives two values, the left group has three names (count mismatch).
-# Book: LMX_semantics.en.md section 14.2 (line 2322): count, shape and admission are checked
+# Book: LMX_semantics.en.md:2451, the same sentence (the count is checked before the first store).
 # before the first store. The book gives no numeric refusal code.
 # docs/spec/examples/assignment_forms negative example 014 (a shape mismatch) is a diagnostic
 # with catchable_lmx_exception: false; section 10.3 (line 1712) keeps some diagnostics outside catch.

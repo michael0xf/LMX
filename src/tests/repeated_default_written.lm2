@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# repeated_default_written: a group declares `x` twice and a call leaves an input out; the place of the second written before the call
+Model:
+    x :int 5
+    x :int 8
+    return: int
+    read:
+        return: (0)x * 10 + (1)x
+REPEATED_DEFAULT_WRITTEN:
+    import: @layout
+    return: int
+    run:
+        Model\(1)x := 2
+        return: Model\read()

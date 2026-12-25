@@ -56,5 +56,7 @@ pair_refused:
             ("a dot joins a name and its first member only" "207" "9" "A dot joins a name and its first member only, so a dot glued to any other form is refused by the rules of the operations (code 207).")
             ("a question mark needs its own colon, both spaced" "207" "5" "A question mark of a conditional needs its own colon with a space on both sides, and a call is no head (LMX_grammar :1006) (code 207).")
             ("a sign of two operands is separated from both" "207" "10" "A sign of two operands is separated from both of them, so no operation holds them (code 207).")
-            ("an expression that the rules of the operations refuse" "207" "60" "An expression that the rules of the operations refuse: a depth modifier's group waits for the operation or call that follows it, and any other expression that breaks the rules stops here (code 207).")
+            ("`==` is no operator of LMX" "207" "2" "The sign == of C is no operation of LMX, which writes the equality as = (LMX_semantics :517), and the refusal names the sign (code 207).")
+            ("`:::` is no operator of LMX" "207" "1" "The table of the operations holds no sign of three colons, and the refusal names the sign (code 207).")
+            ("an expression that the rules of the operations refuse" "207" "57" "An expression that the rules of the operations refuse: a depth modifier's group waits for the operation or call that follows it, and any other expression that breaks the rules stops here (code 207).")
             ("no sign is spelled .." "207" "1" "The sign of two dots is spelled nowhere in the rules, so it is refused (code 207).")

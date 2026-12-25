@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+# repeated_default_running: a group declares `x` twice and a call leaves an input out; a method that calls itself: the one left out is the running call's
+Model:
+    x :int 5
+    x :int 8
+    return: int
+    read:
+        if: (0)x = 3
+            return: (0)x * 10 + (1)x
+        return: read((0)x := (0)x - 1)
+REPEATED_DEFAULT_RUNNING:
+    import: @layout
+    return: int
+    run:
+        return: Model\read((0)x := 5, (1)x := 2)

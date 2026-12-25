@@ -2,8 +2,12 @@
 # Integration check, run from the repository root with a built directory.
 # Only this external test client uses Node. The application and provider run with an empty PATH.
 set -eu
-[ "$#" = 1 ] || { [ "$#" = 2 ] && [ "$2" = --development ]; } || exit 2
-[ -x "$1/product/lmx" ] || { echo "check.sh BUILD_DIRECTORY [--development]" >&2; exit 2; }
+usage() { echo "check.sh BUILD_DIRECTORY [--development | --bootstrap]" >&2; exit 2; }
+case "$#:${2-}" in
+    1:|2:--development|2:--bootstrap) ;;
+    *) usage ;;
+esac
+[ -x "$1/product/lmx" ] || usage
 exec node --input-type=module - "$@" <<'NODE'
 import assert from 'node:assert/strict'
 import {spawn} from 'node:child_process'
@@ -15,7 +19,8 @@ import {resolve} from 'node:path'
 import {createInterface} from 'node:readline'
 
 const cwd = resolve(process.argv[2])
-const development = process.argv[3] === '--development'
+const bootstrap = process.argv[3] === '--bootstrap'
+const development = bootstrap || process.argv[3] === '--development'
 const token = randomBytes(24).toString('hex')
 const env = {...process.env}
 for (const key of Object.keys(env)) if (/^LMX_(AI|MCP)_/.test(key)) delete env[key]
@@ -26,10 +31,10 @@ env.PATH = ''
 const app = spawn('./product/lmx', [], {cwd, env, stdio: ['ignore', 'pipe', 'inherit']})
 const exited = once(app, 'close')
 const lines = createInterface({input: app.stdout})[Symbol.asyncIterator]()
-const deadline = setTimeout(() => app.kill('SIGKILL'), development ? 360000 : 90000)
+const deadline = setTimeout(() => app.kill('SIGKILL'), bootstrap ? 980000 : development ? 360000 : 90000)
 let address
 
-async function exchange(path, body, status = 200, auth = token) {
+async function exchange(path, body, status = 200, auth = token, signal) {
     const response = await new Promise((accept, reject) => {
         const headers = {}
         if (auth) headers.Authorization = 'Bearer ' + auth
@@ -38,7 +43,7 @@ async function exchange(path, body, status = 200, auth = token) {
             headers['Content-Length'] = Buffer.byteLength(body)
         }
         const req = request(new URL(path, address), {
-            method: body == null ? 'GET' : 'POST', headers, agent: false
+            method: body == null ? 'GET' : 'POST', headers, agent: false, signal
         }, accept)
         req.on('error', reject)
         req.setTimeout(25000, () => req.destroy(Error('HTTP timeout')))
@@ -79,6 +84,45 @@ async function tool(name, args = '') {
     return response.structuredContent
 }
 
+// Only an explicit --bootstrap run may submit a build. Use the published
+// message verbatim, including the original id on both replays.
+async function checkBootstrap(body) {
+    assert.match(body, /^    id: "build-seed"$/m)
+    assert.match(body, /^            background: true$/m)
+    assert.match(body, /^                    profile: "smoke"$/m)
+    const rejected = result(await post('invalid-build',
+        'invoke:\n            method: "tools/call"\n            params:\n                name: "bootstrap"\n' +
+        '                arguments:\n                    profile: "smoke"\n                    command: "/not/a/build-command"'))
+    assert.equal(rejected.isError, true)
+    assert.equal(rejected.structuredContent.execution, 'protocolError')
+
+    const signal = AbortSignal.timeout(620000)
+    const send = async message => result((await exchange('/agent', message, 200, token, signal)).toString())
+    const pending = await send(body)
+    assert.equal(pending.pending, true)
+    assert.equal(pending.requestId, 'build-seed')
+    // Poll by replaying one request, without filling the session ledger.
+    let reply = await send(body)
+    while (reply.pending) {
+        assert.deepEqual(reply, pending)
+        await new Promise(done => setTimeout(done, 500))
+        reply = await send(body)
+    }
+    assert.equal(reply.isError, false, JSON.stringify(reply).slice(0, 600))
+    const data = reply.structuredContent
+    assert.equal(data.operation, 'bootstrap')
+    assert.equal(data.profile, 'smoke')
+    assert.equal(data.execution, 'completed')
+    assert.equal(data.result, 'passed')
+    assert.equal(data.seedMatched, true)
+    assert.equal(data.exitCode, 0)
+    const receipt = await send(packet('build-result',
+        'invoke:\n            method: "receipt/read"\n            params:\n                requestId: "build-seed"'))
+    assert.deepEqual(receipt, reply)
+    assert.deepEqual(await send(body), reply)
+    console.log('bootstrap smoke passed: command rejected, seed matched, receipt and replay agree')
+}
+
 try {
     assert.match((await lines.next()).value, /F5/)
     const port = Number((await lines.next()).value)
@@ -116,7 +160,7 @@ try {
     assert.equal(samples.total, 2)
     const examples = readFileSync('tools/astra_mcp/native/README.md', 'utf8')
     const packets = [...examples.matchAll(/^```lmx\n([\s\S]*?)^```$/gm)].map(m => m[1])
-    assert.equal(packets.length, 2)
+    assert(packets.length >= 2)
     const built = result((await exchange('/agent', packets[0])).toString())
     assert.equal(built.structuredContent.files, 1)
     const found = result((await exchange('/agent', packets[1])).toString())
@@ -173,6 +217,10 @@ try {
             if (name === 'query_catalogue') assert.equal(data.items[0].path, 'docs/runtime_server/src/text_api.lmx')
             console.log(name, data.result)
         }
+    }
+    if (bootstrap) {
+        assert.equal(packets.length, 3)
+        await checkBootstrap(packets[2])
     }
     await exchange('/finish', '')
     assert.deepEqual(await exited, [0, null])

@@ -21,6 +21,9 @@ mcp_server:
         seen :@ 0
         pending :@ 0
         db :@char 0
+        build :@char 0
+        building :int 0
+        bound :uint64_t 0U
         running :@ 0
         child :int 0
         output :@ 0
@@ -79,46 +82,12 @@ mcp_server:
             c.cJSON_Delete(source)
             c.cJSON_AddBoolToObject(obj "pipelineBusy" (s\child != 0))
             c.cJSON_AddBoolToObject(obj "catalogue" (c.access(s\db c.R_OK) = 0))
-            runner :@char c.getenv("LMX_MCP_BOOTSTRAP")
-            c.cJSON_AddBoolToObject(obj "bootstrapConfigured" (runner != 0 && runner[0] = '/' && c.access(runner c.X_OK) = 0))
+            mcp_build.status\add(obj)
             checks :@c.cJSON c.cJSON_AddObjectToObject(obj "sourceChecks")
             c.cJSON_AddStringToObject(checks "name" "kernel-3")
             c.cJSON_AddBoolToObject(checks "executesProgram" 0)
             c.cJSON_AddStringToObject(checks "syntax" "Reader")
             return: obj
-    bootstrap:
-        args :@c.cJSON
-        return: @c.cJSON
-        run:
-            # Only the operator may configure this separately authorized
-            # executable. A client cannot change its path, flags, or grants.
-            program :@char c.getenv("LMX_MCP_BOOTSTRAP")
-            profile :@char mcp_registry.text\get(args "profile")
-            if: program = 0 || program[0] != '/' || c.access(program c.X_OK) != 0
-                return: mcp_registry.reply\unavailable("bootstrap" "No owner-approved build runner configured")
-            if: profile = 0 || (c.strcmp(profile "smoke") != 0 && c.strcmp(profile "selfHost") != 0)
-                return: 0
-            child :int c.fork()
-            if: child = 0
-                c.execl(program program profile (cast: (@char) 0))
-                c._exit(127)
-            if: child < 0
-                return: 0
-            status :int 0
-            while: c.waitpid(child @status 0) < 0
-                if: c.errno != c.EINTR
-                    return: 0
-            out :@c.cJSON c.cJSON_CreateObject()
-            c.cJSON_AddStringToObject(out "operation" "bootstrap")
-            c.cJSON_AddStringToObject(out "profile" profile)
-            c.cJSON_AddNumberToObject(out "waitStatus" status)
-            if: status = 0
-                c.cJSON_AddStringToObject(out "result" "passed")
-                c.cJSON_AddStringToObject(out "execution" "completed")
-            else:
-                c.cJSON_AddStringToObject(out "result" "failed")
-                c.cJSON_AddStringToObject(out "execution" "crash")
-            return: out
     dispatch:
         s :@Session
         name :@char
@@ -132,7 +101,7 @@ mcp_server:
             if: c.strcmp(name "catalogue_build") = 0 || c.strcmp(name "query_catalogue") = 0
                 return: mcp_index.call\run(s\root s\db name args)
             if: c.strcmp(name "bootstrap") = 0
-                return: mcp_server.bootstrap\run(args)
+                return: mcp_build.request\run(s\root s\build args)
             return: 0
     work:
         s :@Session
@@ -152,6 +121,14 @@ mcp_server:
             name :@char mcp_registry.text\get(params "name")
             args :@c.cJSON mcp_registry.json\get(params "arguments")
             s\cancelled := 0
+            s\building := (cast: (int) (c.strcmp(name "bootstrap") = 0))
+            if: s\building
+                s\bound := 600000U
+                profile :@char mcp_registry.text\get(args "profile")
+                if: profile != 0 && c.strcmp(profile "selfHost") = 0
+                    s\bound := 21600000U
+                if: mcp_build.owner\adopt() != 0 || mcp_build.cleanup\remove(s\build) != 0
+                    return: mcp_server.done\reply(s 1)
             s\began := Platform.uint64_t\read()
             fd :int c.fileno(s\output)
             c.fcntl(fd c.F_SETFD c.FD_CLOEXEC)
@@ -188,11 +165,16 @@ mcp_server:
             status :int 0
             pid :int c.waitpid(s\child @status c.WNOHANG)
             if: pid = 0
+                if: s\building && s\cancelled = 0 && Platform.uint64_t\read() - s\began > s\bound
+                    s\cancelled := 2
+                    c.kill(0 - s\child c.SIGKILL)
                 if: s\cancelled && Platform.uint64_t\read() - s\began > 500U
                     c.kill(0 - s\child c.SIGKILL)
                 return: 1
             if: pid < 0
                 return: c.errno = c.EINTR
+            if: s\building && s\cancelled
+                c.kill(0 - s\child c.SIGKILL)
             s\child := 0
             return: mcp_server.done\reply(s status)
     done:
@@ -201,6 +183,14 @@ mcp_server:
         return: int
         reply:
             ok :int 1
+            if: s\building
+                mcp_build.owner\reap()
+                mcp_build.cleanup\remove(s\build)
+                if: s\cancelled = 2
+                    timeout :@c.cJSON mcp_registry.reply\unavailable("bootstrap" "Build time limit exceeded")
+                    c.cJSON_ReplaceItemInObject(timeout "execution" c.cJSON_CreateString("timeout"))
+                    ok := mcp_server.emit\send(mcp_registry.json\get(s\running "id") mcp_registry.tool\wrap(timeout) 0 "")
+                s\building := 0
             if: s\cancelled = 0
                 id :@c.cJSON mcp_registry.json\get(s\running "id")
                 result :@c.cJSON 0
@@ -390,6 +380,15 @@ mcp_server:
     start:
         return: int
         run:
+            launch :@KernelLmx Thread.item_to_ref_lmx\launch(Thread.ref_lmx\current())
+            if: launch != 0
+                settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) launch\storage)
+                args :@KernelLmx settings\mainArgs
+                if: args != 0 && length(args) > 1U
+                    words :@@ (cast: (@@) args\storage)
+                    flag :@KernelLmx (cast: (@KernelLmx) words[1])
+                    if: length(flag) = 14U && c.memcmp(flag\storage "--case-closure" 14U) = 0
+                        return: mcp_closure.start\run()
             requested :@char c.getenv("LMX_MCP_ROOT")
             if: requested = 0
                 requested := "."
@@ -403,9 +402,12 @@ mcp_server:
                 return: 3
             s\pending := c.cJSON_CreateArray()
             s\seen := c.cJSON_CreateObject()
-            folder :@char c.strdup("/tmp/lmx-mcp.XXXXXX")
+            folder :@char c.strdup("/tmp/k3-coder-astra.XXXXXX")
             if: folder = 0 || c.mkdtemp(folder) = 0
                 return: 4
+            build :[128]char
+            c.snprintf(@build[0] 128U "%s/build" folder)
+            s\build := @build[0]
             db :[128]char
             report :[128]char
             file :[128]char
@@ -420,7 +422,11 @@ mcp_server:
             if: s\child > 0
                 c.kill(0 - s\child c.SIGKILL)
                 status :int 0
-                c.waitpid(s\child @status 0)
+                while: c.waitpid(s\child @status 0) < 0 && c.errno = c.EINTR
+                    continue
+                if: s\building
+                    mcp_build.owner\reap()
+                    mcp_build.cleanup\remove(s\build)
                 c.fclose(s\output)
             c.unlink(s\db)
             c.snprintf(@file[0] 128U "%s-journal" s\db)

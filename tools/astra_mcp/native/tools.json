@@ -69,7 +69,7 @@
     },
     {
       "name": "bootstrap",
-      "description": "Request an explicitly configured build from the owner. The request cannot choose an executable or grant permission.",
+      "description": "Run the project build. smoke reproduces seed/linux from src twice. selfHost runs kernel generations, form checks and acceptance on WSL Ubuntu. Check service_status for prerequisites. Use a background receipt over HTTP.",
       "inputSchema": {
         "type": "object",
         "properties": {

@@ -50,7 +50,11 @@ if [ "$folder" != "$(cd "$KERNEL3/kernel" && pwd)" ]; then
     case $folder in */libraries/*/tests) library=${folder%/tests} ;; esac
     # a package of the recipe brings the modules of the library itself
     case " $packages " in *" ${library##*/} "*) library= ;; esac
-    needed=$(python3 -B "$here/case_closure.py" "$folder" "$name" ${library:+"$library"}) || exit 2
+    if [ -n "${LMX_CASE_CLOSURE:-}" ]; then
+        needed=$("$LMX_CASE_CLOSURE" --case-closure "$folder" "$name" ${library:+"$library"}) || exit 2
+    else
+        needed=$(python3 -B "$here/case_closure.py" "$folder" "$name" ${library:+"$library"}) || exit 2
+    fi
     for need in $needed; do
         # the program file itself is not also a file of the test component
         [ -z "$ENTRY" ] && [ "$need" = "$name" ] && continue

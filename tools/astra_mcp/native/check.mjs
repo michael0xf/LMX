@@ -1,7 +1,7 @@
 // Run from the repository root. Node is only the external protocol client.
 // node tools/astra_mcp/native/check.mjs /absolute/path/to/lmx
 import assert from 'node:assert/strict'
-import { spawn } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { once } from 'node:events'
 import { readFileSync, realpathSync } from 'node:fs'
@@ -11,7 +11,12 @@ import { createInterface } from 'node:readline'
 const root = realpathSync('.')
 const read = path => readFileSync(root + '/' + path, 'utf8')
 const registry = JSON.parse(read('tools/astra_mcp/native/tools.json'))
-const child = spawn(realpathSync(process.argv[2]), [], {
+const binary = realpathSync(process.argv[2])
+// Exercise the same native entry point as prepare_case.sh, with no interpreter on PATH.
+const closure = execFileSync(binary, ['--case-closure', 'lmx-dev/kernel-3/tests', 'atoms_in_graph.lm2'],
+  {env: {PATH: ''}, encoding: 'utf8', timeout: 30000})
+assert.deepEqual(closure.trim().split('\n'), ['atoms_in_graph.lm2', 'test_file.lm2'])
+const child = spawn(binary, [], {
   env: { LMX_MCP_ROOT: root, PATH: '' },
   cwd: tmpdir(),
   stdio: ['pipe', 'pipe', 'inherit'],
@@ -86,10 +91,14 @@ try {
   await reply(7, -32602)
   await reply(8, -32602)
   const status = await tool(9)
-  assert.equal(status.bootstrapConfigured, false)
+  assert.equal(status.bootstrapConfigured, status.bootstrap.smoke || status.bootstrap.selfHost)
+  if (!status.bootstrap.smoke) assert(status.bootstrap.smokeReason)
+  if (!status.bootstrap.selfHost) assert(status.bootstrap.selfHostReason)
   assert.equal(status.server.protocolVersion, init.protocolVersion)
   assert.equal(status.server.stale, false)
   assert.equal(status.pipelineBusy, false)
+  send(call('bad-profile', 'bootstrap', { profile: 'all' }))
+  assert.equal((await tool('bad-profile', true)).execution, 'protocolError')
 
   const file = 'lmx-dev/libraries/ai/ai.lm2'
   const files = ['html/commander-service.ru.md']

@@ -1,0 +1,394 @@
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<stdlib.h>"
+include: "<unistd.h>"
+include: "<sys/file.h>"
+include: "<sys/wait.h>"
+include: "<signal.h>"
+include: "<errno.h>"
+include: "<cJSON.h>"
+os:
+    mac:
+        include: "<unistd.h>"
+    default:
+        include: "<sys/prctl.h>"
+
+# The only inputs from MCP are the two names in tools.json. A build runs
+# from the trusted checkout, in the foreground of one cancellable worker.
+mcp_build:
+    host:
+        return: @char
+        compiler:
+            if: mcp_build.platform\wsl()
+                return: "/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/bin/tcc"
+            if: c.access("/usr/bin/tcc" c.X_OK) = 0
+                return: "/usr/bin/tcc"
+            if: c.access("/usr/bin/cc" c.X_OK) = 0
+                return: "/usr/bin/cc"
+            if: c.access("/usr/bin/gcc" c.X_OK) = 0
+                return: "/usr/bin/gcc"
+            return: 0
+    platform:
+        return: int
+        wsl:
+            if: mcp_build.system\contains("/proc/sys/kernel/osrelease" "microsoft")
+                return: 1
+            return: mcp_build.system\contains("/proc/sys/kernel/osrelease" "Microsoft")
+    system:
+        file :@char
+        text :@char
+        return: int
+        contains:
+            input :@ c.fopen(file "r")
+            if: input = 0
+                return: 0
+            line :[1024]char
+            found :int 0
+            while: c.fgets(@line[0] 1024 input) != 0
+                if: c.strstr(@line[0] text) != 0
+                    found := 1
+                    break
+            c.fclose(input)
+            return: found
+    available:
+        full :int
+        return: @char
+        reason:
+            if: c.access("build/lmx_dev/machine.lock.d" c.F_OK) = 0
+                return: "The development service holds the build lock"
+            if: c.access("seed/linux/lmx.c" c.R_OK) != 0 || c.access("seed/linux/lmx.lmx" c.R_OK) != 0 || c.access("seed/linux/lmx.build" c.R_OK) != 0
+                return: "Missing seed/linux/lmx.c, lmx.lmx or lmx.build"
+            if: c.access("/bin/sh" c.X_OK) != 0 || c.access("/bin/rm" c.X_OK) != 0 || c.access("tools/lmx_dev/target_row.sh" c.R_OK) != 0
+                return: "Missing system tools or tools/lmx_dev/target_row.sh"
+            wsl :int mcp_build.platform\wsl()
+            if: full && (wsl = 0 || mcp_build.system\contains("/etc/os-release" "ID=ubuntu") = 0)
+                return: "The full kernel build runs on WSL Ubuntu"
+            if: wsl
+                if: c.access(mcp_build.host\compiler() c.X_OK) != 0 || c.access("/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0" c.R_OK) != 0
+                    return: "The WSL build requires the project's pinned TinyCC and libatomic"
+                if: c.access("/bin/bash" c.X_OK) != 0 || c.access("tools/lmx_dev/room_wsl.sh" c.R_OK) != 0 || c.access("tools/lmx_dev/room_wsl_q.sh" c.R_OK) != 0
+                    return: "Missing bash or the WSL build queue"
+            if: full = 0
+                if: mcp_build.host\compiler() = 0
+                    return: "No system C compiler (tcc, cc or gcc)"
+                if: c.access("tools/build_from_seed.sh" c.R_OK) != 0 || c.access("src/tool/recipe.lm2" c.R_OK) != 0 || c.access("src/tool/tool-program.lm2" c.R_OK) != 0 || c.access("src/kernel" c.X_OK) != 0
+                    return: "The seed check needs tools/build_from_seed.sh and src/"
+                return: 0
+            if: c.access("/usr/bin/time" c.X_OK) != 0
+                return: "The WSL build requires GNU time"
+            if: c.access("tools/lmx_dev/generations_wsl.sh" c.R_OK) != 0 || c.access("tools/lmx_dev/form_gate_wsl.sh" c.R_OK) != 0 || c.access("tools/lmx_dev/acceptance_by_tool_wsl.sh" c.R_OK) != 0 || c.access("lmx-dev/kernel-3/recipe.lm2" c.R_OK) != 0
+                return: "Missing kernel-3 or a WSL build stage"
+            return: 0
+    status:
+        out :@c.cJSON
+        return: int
+        add:
+            profiles :@c.cJSON c.cJSON_AddObjectToObject(out "bootstrap")
+            short :@char mcp_build.available\reason(0)
+            full :@char mcp_build.available\reason(1)
+            c.cJSON_AddBoolToObject(out "bootstrapConfigured" (short = 0 || full = 0))
+            c.cJSON_AddBoolToObject(profiles "smoke" (short = 0))
+            c.cJSON_AddBoolToObject(profiles "selfHost" (full = 0))
+            if: short != 0
+                c.cJSON_AddStringToObject(profiles "smokeReason" short)
+            else:
+                c.cJSON_AddStringToObject(profiles "compiler" mcp_build.host\compiler())
+            if: full != 0
+                c.cJSON_AddStringToObject(profiles "selfHostReason" full)
+            return: 0
+    # Standard output and diagnostics must never share the MCP stream.
+    # Give each stage its own arguments and a minimal, known environment.
+    command:
+        phase :int
+        root :@char
+        folder :@char
+        fd :int
+        return: int
+        start:
+            if: c.dup2(fd 1) < 0 || c.dup2(fd 2) < 0
+                return: 126
+            c.close(fd)
+            argv :[16]@char
+            env :[8]@char
+            env[0] := "PATH=/usr/bin:/bin"
+            env[1] := "LC_ALL=C"
+            env[2] := "ROOM_WHO=astra-mcp"
+            env[3] := 0
+            dest :[256]char
+            tool :[256]char
+            config :[320]char
+            if: phase = 0
+                i :int 0
+                env[3] := @config[0]
+                env[4] := 0
+                if: mcp_build.platform\wsl()
+                    argv[0] := "/bin/bash"
+                    argv[1] := "tools/lmx_dev/room_wsl.sh"
+                    i := 2
+                    c.snprintf(@config[0] 320U "CC=%s -B/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/lib/x86_64-linux-gnu/tcc" mcp_build.host\compiler())
+                    env[4] := "ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0"
+                    env[5] := 0
+                else:
+                    c.snprintf(@config[0] 320U "CC=%s" mcp_build.host\compiler())
+                argv[i] := "/bin/sh"
+                argv[i + 1] := "tools/build_from_seed.sh"
+                argv[i + 2] := "seed/linux"
+                argv[i + 3] := "src"
+                argv[i + 4] := folder
+                argv[i + 5] := 0
+            else:
+                # The detached fast_check and the daily publication job are
+                # not request/response interfaces. Use their synchronous stages.
+                argv[0] := "/bin/bash"
+                argv[1] := "tools/lmx_dev/room_wsl.sh"
+                c.snprintf(@tool[0] 256U "%s/gens/b/3/lmx" folder)
+                if: phase = 1
+                    c.snprintf(@dest[0] 256U "%s/gens" folder)
+                    argv[2] := "/bin/sh"
+                    argv[3] := "tools/lmx_dev/generations_wsl.sh"
+                    argv[4] := root
+                    argv[5] := @dest[0]
+                    argv[6] := 0
+                if: phase = 2
+                    c.snprintf(@config[0] 320U "LMX_GATE_TOOL=%s" @tool[0])
+                    env[3] := @config[0]
+                    env[4] := 0
+                    c.snprintf(@dest[0] 256U "%s/gate" folder)
+                    argv[2] := "/bin/sh"
+                    argv[3] := "tools/lmx_dev/form_gate_wsl.sh"
+                    argv[4] := root
+                    argv[5] := @dest[0]
+                    argv[6] := 0
+                if: phase = 3
+                    exe :@char c.realpath("/proc/self/exe" 0)
+                    if: exe = 0
+                        return: 126
+                    env[3] := c.sqlite3_mprintf("LMX_CASE_CLOSURE=%s" exe)
+                    if: env[3] = 0
+                        return: 126
+                    env[4] := 0
+                    c.snprintf(@dest[0] 256U "%s/acceptance" folder)
+                    argv[2] := "--whole"
+                    argv[3] := "/bin/bash"
+                    argv[4] := "tools/lmx_dev/acceptance_by_tool_wsl.sh"
+                    argv[5] := root
+                    argv[6] := @tool[0]
+                    argv[7] := @dest[0]
+                    argv[8] := "--jobs"
+                    argv[9] := "8"
+                    argv[10] := 0
+            c.execve(argv[0] @argv[0] @env[0])
+            return: 127
+    log:
+        fd :int
+        obj :@c.cJSON
+        return: int
+        tail:
+            end :longlong (cast: (longlong) c.lseek(fd 0 c.SEEK_END))
+            start :longlong 0LL
+            if: end > 8192LL
+                start := end - 8192LL
+            if: end <= 0LL || c.lseek(fd start c.SEEK_SET) < 0
+                return: 0
+            buf :[8193]char
+            n :longlong (cast: (longlong) c.read(fd @buf[0] 8192U))
+            if: n <= 0LL
+                return: 0
+            count :size_t (cast: (size_t) n)
+            buf[count] := 0
+            c.cJSON_AddBoolToObject(obj "truncated" (start != 0LL))
+            text :@char @buf[0]
+            if: start != 0LL
+                next :@char c.strchr(text 10)
+                if: next != 0 && next[1] != 0
+                    text := next + 1U
+            if: mcp_files.utf8\valid(text c.strlen(text))
+                c.cJSON_AddStringToObject(obj "log" text)
+            else:
+                c.cJSON_AddStringToObject(obj "log" "Non-UTF-8 diagnostic output")
+            return: 0
+    stage:
+        root :@char
+        folder :@char
+        phase :int
+        steps :@c.cJSON
+        return: int
+        run:
+            info :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddItemToArray(steps info)
+            name :@char "seed"
+            if: phase = 1
+                name := "generations"
+            if: phase = 2
+                name := "forms"
+            if: phase = 3
+                name := "acceptance"
+            c.cJSON_AddStringToObject(info "name" name)
+            began :uint64_t Platform.uint64_t\read()
+            log :@ c.tmpfile()
+            if: log = 0
+                return: 126
+            fd :int c.fileno(log)
+            child :int c.fork()
+            if: child = 0
+                c._exit(mcp_build.command\start(phase root folder fd))
+            if: child < 0
+                c.fclose(log)
+                return: 126
+            status :int 0
+            got :int c.waitpid(child @status 0)
+            while: got < 0 && c.errno = c.EINTR
+                got := c.waitpid(child @status 0)
+            rc :int 126
+            if: got = child
+                if: c.WIFEXITED(status)
+                    rc := c.WEXITSTATUS(status)
+                else:
+                    if: c.WIFSIGNALED(status)
+                        rc := 128 + c.WTERMSIG(status)
+                        c.cJSON_AddNumberToObject(info "signal" c.WTERMSIG(status))
+            c.cJSON_AddNumberToObject(info "exitCode" rc)
+            c.cJSON_AddNumberToObject(info "elapsedMs" (cast: (double) (Platform.uint64_t\read() - began)))
+            mcp_build.log\tail(fd info)
+            c.fclose(log)
+            return: rc
+    # An exit of zero alone is insufficient evidence of reproducibility.
+    pair:
+        left :@char
+        right :@char
+        return: int
+        same:
+            a :size_t 0U
+            b :size_t 0U
+            x :@char mcp_files.path_size\read(left @a)
+            y :@char mcp_files.path_size\read(right @b)
+            ok :int (cast: (int) (x != 0 && y != 0 && a > 0U && b = a && c.memcmp(x y a) = 0))
+            c.free(x)
+            c.free(y)
+            return: ok
+    evidence:
+        dir :@char
+        part :@char
+        return: int
+        seed:
+            path :[256]char
+            seed :[128]char
+            c.snprintf(@seed[0] 128U "seed/linux/%s" part)
+            c.snprintf(@path[0] 256U "%s/2/%s" dir part)
+            if: mcp_build.pair\same(@seed[0] @path[0]) = 0
+                return: 0
+            c.snprintf(@path[0] 256U "%s/3/%s" dir part)
+            return: mcp_build.pair\same(@seed[0] @path[0])
+        products:
+            a :[256]char
+            b :[256]char
+            c.snprintf(@a[0] 256U "%s/gens/b/3/%s" dir part)
+            c.snprintf(@b[0] 256U "%s/gens/b/4/%s" dir part)
+            return: mcp_build.pair\same(@a[0] @b[0])
+    request:
+        root :@char
+        folder :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        run:
+            profile :@char mcp_registry.text\get(args "profile")
+            if: profile = 0
+                return: 0
+            full :int (cast: (int) (c.strcmp(profile "selfHost") = 0))
+            if: full = 0 && c.strcmp(profile "smoke") != 0
+                return: 0
+            reason :@char mcp_build.available\reason(full)
+            lock :int -1
+            if: reason = 0
+                lock := c.open("." c.O_RDONLY)
+                if: lock < 0 || c.flock(lock, c.LOCK_EX | c.LOCK_NB) != 0
+                    reason := "Another bootstrap is running in this checkout"
+            if: reason != 0
+                unavailable :@c.cJSON mcp_registry.reply\unavailable("bootstrap" reason)
+                c.cJSON_AddStringToObject(unavailable "profile" profile)
+                return: unavailable
+            out :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddStringToObject(out "operation" "bootstrap")
+            c.cJSON_AddStringToObject(out "profile" profile)
+            steps :@c.cJSON c.cJSON_AddArrayToObject(out "steps")
+            code :int mcp_build.stage\run(root folder full steps)
+            if: full = 0
+                c.cJSON_AddStringToObject(out "compiler" mcp_build.host\compiler())
+                ok :int (cast: (int) (code = 0 && mcp_build.evidence\seed(folder "lmx.c") && mcp_build.evidence\seed(folder "lmx.lmx") && mcp_build.evidence\seed(folder "lmx.build")))
+                c.cJSON_AddBoolToObject(out "seedMatched" ok)
+                if: code = 0 && ok = 0
+                    code := 1
+            else:
+                equal :int (cast: (int) (code = 0 && mcp_build.evidence\products(folder "lmx.c") && mcp_build.evidence\products(folder "lmx.lmx")))
+                c.cJSON_AddBoolToObject(out "generationsEqual" equal)
+                if: code = 0 && equal = 0
+                    code := 1
+                if: code = 0
+                    code := mcp_build.stage\run(root folder 2 steps)
+                if: code = 0
+                    code := mcp_build.stage\run(root folder 3 steps)
+            c.close(lock)
+            c.cJSON_AddNumberToObject(out "exitCode" code)
+            if: code = 0
+                c.cJSON_AddStringToObject(out "execution" "completed")
+                c.cJSON_AddStringToObject(out "result" "passed")
+            else:
+                c.cJSON_AddStringToObject(out "execution" "completed")
+                c.cJSON_AddStringToObject(out "result" "failed")
+            return: out
+    # A single worker is active at a time. On Linux become its subreaper
+    # so descendants of timeout(1) in their own process groups can be reaped
+    # after cancellation. No other jobs share this process.
+    os:
+        mac:
+            owner:
+                return: int
+                adopt:
+                    return: 0
+                reap:
+                    return: 0
+                ---
+            ---
+        default:
+            owner:
+                return: int
+                adopt:
+                    return: c.prctl(c.PR_SET_CHILD_SUBREAPER 1 0 0 0)
+                reap:
+                    status :int 0
+                    while: 1
+                        pid :int c.waitpid(-1 @status c.WNOHANG)
+                        if: pid < 0
+                            if: c.errno = c.EINTR
+                                continue
+                            return: 0
+                        if: pid = 0
+                            file :@ c.fopen("/proc/thread-self/children" "r")
+                            if: file = 0
+                                return: 1
+                            orphan :int 0
+                            while: c.fscanf(file "%d" @orphan) = 1
+                                if: orphan > 1
+                                    c.kill(orphan c.SIGKILL)
+                            c.fclose(file)
+                            c.usleep(10000U)
+                    return: 0
+                ---
+            ---
+    cleanup:
+        folder :@char
+        return: int
+        remove:
+            if: folder = 0 || c.access(folder c.F_OK) != 0
+                return: 0
+            child :int c.fork()
+            if: child = 0
+                c.execl("/bin/rm" "rm" "-rf" "--" folder (cast: (@char) 0))
+                c._exit(127)
+            if: child < 0
+                return: 1
+            status :int 0
+            while: c.waitpid(child @status 0) < 0
+                if: c.errno != c.EINTR
+                    return: 1
+            return: status != 0

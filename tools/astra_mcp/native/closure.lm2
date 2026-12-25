@@ -1,0 +1,232 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+
+# CLI helper for prepare_case.sh. The case may intentionally be invalid,
+# so choose files without requiring that the case itself parses. This is
+# not an MCP operation. The driver starts it in a separate process.
+mcp_closure:
+    import: @layout
+    item:
+        obj :@c.cJSON
+        name :@char
+        return: @c.cJSON
+        get:
+            return: c.cJSON_GetObjectItemCaseSensitive(obj name)
+    key:
+        obj :@c.cJSON
+        name :@char
+        return: int
+        add:
+            return: mcp_closure.item\get(obj name) != 0 || c.cJSON_AddBoolToObject(obj name 1) != 0
+    words:
+        word :@char
+        return: int
+        modifier:
+            return: c.strcmp(word "const") = 0 || c.strcmp(word "context") = 0 || c.strcmp(word "required") = 0 || c.strcmp(word "immutable") = 0 || c.strcmp(word "independent") = 0 || c.strcmp(word "uninit") = 0
+        # Skip a quoted string only if its closing quote is on this line.
+        # Unclosed strings occur in negative tests.
+        quote:
+            i :int 1
+            while: word[i] != 0
+                if: word[i] = '"'
+                    return: i + 1
+                if: word[i] = '\\' && word[i + 1] != 0
+                    i += 1
+                i += 1
+            return: 1
+    scan:
+        owners :@c.cJSON
+        files :@c.cJSON
+        name :@char
+        bytes :@char
+        return: int
+        source:
+            file :@c.cJSON c.cJSON_AddObjectToObject(files name)
+            if: file = 0
+                return: 1
+            own :@c.cJSON c.cJSON_AddObjectToObject(file "own")
+            inner :@c.cJSON c.cJSON_AddObjectToObject(file "inner")
+            uses :@c.cJSON c.cJSON_AddObjectToObject(file "uses")
+            if: own = 0 || inner = 0 || uses = 0
+                return: 1
+            # Only the outermost non-modifier can hide a module head.
+            nested :int 0
+            outer :size_t 0U
+            chars :@char "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_0123456789"
+            cursor :@char bytes
+            while: cursor != 0
+                line :@char cursor
+                cursor := c.strchr(line '\n')
+                if: cursor != 0
+                    cursor[0] := 0
+                    cursor := cursor + 1U
+                space :size_t c.strspn(line " \t\r\v\f")
+                if: line[space] = '#'
+                    continue
+                indent :size_t c.strspn(line " ")
+                head :@char line + indent
+                n :size_t c.strspn(head chars)
+                if: n > 0U && head[n] = ':' && (head[0] < '0' || head[0] > '9')
+                    tail :@char head + n + 1U
+                    trailing :size_t c.strspn(tail " \t\r\v\f")
+                    if: tail[trailing] = 0
+                        head[n] := 0
+                        if: nested && indent <= outer
+                            nested := 0
+                        if: nested = 0 && head[0] >= 'A' && head[0] <= 'Z'
+                            if: mcp_closure.item\get(owners head) = 0 && c.cJSON_AddStringToObject(owners head name) = 0
+                                return: 1
+                            if: mcp_closure.key\add(own head) = 0
+                                return: 1
+                        else:
+                            if: mcp_closure.key\add(inner head) = 0
+                                return: 1
+                        if: nested = 0 && mcp_closure.words\modifier(head) = 0
+                            nested := 1
+                            outer := indent
+                        continue
+                p :@char head
+                while: p[0] != 0
+                    if: p[0] = '"'
+                        p := p + mcp_closure.words\quote(p)
+                        continue
+                    n := c.strspn(p chars)
+                    if: n = 0U
+                        p := p + 1U
+                        continue
+                    if: p[n] = '\\' && (p[0] < '0' || p[0] > '9')
+                        p[n] := 0
+                        if: mcp_closure.key\add(uses p) = 0
+                            return: 1
+                        p[n] := '\\'
+                    p := p + n
+            return: 0
+    ordered:
+        names :@c.cJSON
+        name :@char
+        return: int
+        insert:
+            item :@c.cJSON c.cJSON_GetArrayItem(names 0)
+            index :int 0
+            while: item != 0 && c.strcmp(c.cJSON_GetStringValue(item) name) < 0
+                index += 1
+                item := item\next
+            return: c.cJSON_InsertItemInArray(names index c.cJSON_CreateString(name)) = 0
+    directory:
+        owners :@c.cJSON
+        files :@c.cJSON
+        folder :@char
+        prefix :@char
+        return: int
+        read:
+            dir :@ Platform.path\open_directory(folder)
+            names :@c.cJSON c.cJSON_CreateArray()
+            if: dir = 0 || names = 0
+                return: 1
+            while: 1
+                part :@char Platform.directory_to_ref_char\next_name(dir)
+                if: part = 0
+                    break
+                suffix :@char c.strrchr(part '.')
+                if: suffix != 0 && c.strcmp(suffix ".lm2") = 0
+                    if: c.strpbrk(part " \t\r\n*?[") != 0 || mcp_closure.ordered\insert(names part)
+                        return: 1
+            Platform.directory\close(dir)
+            next :@c.cJSON c.cJSON_GetArrayItem(names 0)
+            while: next != 0
+                leaf :@char c.cJSON_GetStringValue(next)
+                path :[4096]char
+                relative :[4096]char
+                a :int c.snprintf(@path[0] 4096U "%s/%s" folder leaf)
+                b :int c.snprintf(@relative[0] 4096U "%s%s" prefix leaf)
+                if: a < 1 || b < 1 || a >= 4096 || b >= 4096
+                    return: 1
+                size :size_t 0U
+                bytes :@char mcp_files.path_size\read(@path[0] @size)
+                if: bytes = 0
+                    return: 1
+                bad :int mcp_closure.scan\source(owners files @relative[0] bytes)
+                c.free(bytes)
+                if: bad
+                    return: 1
+                next := next\next
+            c.cJSON_Delete(names)
+            return: 0
+    visit:
+        files :@c.cJSON
+        seen :@c.cJSON
+        stack :@c.cJSON
+        provided :@c.cJSON
+        name :@char
+        return: int
+        add:
+            file :@c.cJSON mcp_closure.item\get(files name)
+            if: file = 0 || mcp_closure.ordered\insert(seen name)
+                return: 1
+            if: c.cJSON_AddBoolToObject(file "taken" 1) = 0 || c.cJSON_AddItemToArray(stack c.cJSON_CreateString(name)) = 0
+                return: 1
+            mod :@c.cJSON c.cJSON_GetArrayItem(mcp_closure.item\get(file "own") 0)
+            while: mod != 0
+                if: mcp_closure.key\add(provided mod\string) = 0
+                    return: 1
+                mod := mod\next
+            return: 0
+    select:
+        files :@c.cJSON
+        owners :@c.cJSON
+        first :@char
+        return: int
+        emit:
+            seen :@c.cJSON c.cJSON_CreateArray()
+            stack :@c.cJSON c.cJSON_CreateArray()
+            provided :@c.cJSON c.cJSON_CreateObject()
+            if: seen = 0 || stack = 0 || provided = 0 || mcp_closure.visit\add(files seen stack provided first)
+                return: 1
+            while: c.cJSON_GetArraySize(stack) > 0
+                last :int c.cJSON_GetArraySize(stack) - 1
+                next :@char c.cJSON_GetStringValue(c.cJSON_GetArrayItem(stack last))
+                current :@c.cJSON mcp_closure.item\get(files next)
+                c.cJSON_DeleteItemFromArray(stack last)
+                uses :@c.cJSON mcp_closure.item\get(current "uses")
+                inner :@c.cJSON mcp_closure.item\get(current "inner")
+                module :@c.cJSON c.cJSON_GetArrayItem(owners 0)
+                while: module != 0
+                    key :@char module\string
+                    if: mcp_closure.item\get(uses key) != 0 && mcp_closure.item\get(inner key) = 0 && mcp_closure.item\get(provided key) = 0
+                        owner :@char c.cJSON_GetStringValue(module)
+                        if: mcp_closure.visit\add(files seen stack provided owner)
+                            return: 1
+                    module := module\next
+            item :@c.cJSON c.cJSON_GetArrayItem(seen 0)
+            while: item != 0
+                if: c.puts(c.cJSON_GetStringValue(item)) < 0
+                    return: 1
+                item := item\next
+            return: c.fflush(c.stdout) != 0
+    start:
+        return: int
+        run:
+            launch :@KernelLmx Thread.item_to_ref_lmx\launch(Thread.ref_lmx\current())
+            if: launch = 0
+                return: 2
+            settings :@ExecutorSettingsFields (cast: (@ExecutorSettingsFields) launch\storage)
+            arguments :@KernelLmx settings\mainArgs
+            if: arguments = 0 || length(arguments) < 4U || length(arguments) > 5U
+                return: 2
+            words :@@ (cast: (@@) arguments\storage)
+            folder :@char Tool.word\text((cast: (@KernelLmx) words[2]))
+            first :@char Tool.word\text((cast: (@KernelLmx) words[3]))
+            owners :@c.cJSON c.cJSON_CreateObject()
+            files :@c.cJSON c.cJSON_CreateObject()
+            if: folder = 0 || first = 0 || owners = 0 || files = 0
+                return: 2
+            if: mcp_closure.directory\read(owners files folder "")
+                return: 2
+            if: length(arguments) = 5U
+                # In prepare_case.sh the optional library is the parent of tests/.
+                library :@char Tool.word\text((cast: (@KernelLmx) words[4]))
+                if: library = 0 || mcp_closure.directory\read(owners files library "../")
+                    return: 2
+            return: mcp_closure.select\emit(files owners first)

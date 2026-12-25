@@ -1,0 +1,117 @@
+diff --git a/kernel-3/kernel/interpreter.lm2 b/kernel-3/kernel/interpreter.lm2
+index 1c03148..b06dda1 100644
+--- a/kernel-3/kernel/interpreter.lm2
++++ b/kernel-3/kernel/interpreter.lm2
+@@ -7722,14 +7722,14 @@ immutable:
+                     if: (state\heads + at)\method = method
+                         head := state\heads + at
+                     at := at + 1U
+-                print :ulonglong 0ULL
+                 if: head != 0 && head\cells = method\storage && head\length = length(method)
+-                    if: head\age = state\age
++                    # a list stands as taken while no machine code has returned and nothing derived in the arena was dropped
++                    if: head\age = state\age && head\forgets = state\arena\forgets
+                         return: head
+-                    print := Interpreter\arena_group_method_named_to_ulonglong\printed(state\arena group method 0)
+-                    if: print = head\print
+-                        # while nothing is bound in the arena, no cell has another name; else the names themselves are asked
+-                        if: head\binds != state\arena\binds && Interpreter\arena_group_method_named_to_ulonglong\printed(state\arena group method 1) = head\named
++                    # the levels above may hold another method or another Structure under a name: their cells are compared; their names only where
++                    # something was bound; a drop of what the arena derived makes the list anew
++                    if: head\forgets = state\arena\forgets && Interpreter\arena_group_levels_to_ulonglong\printed(state\arena group 0) = head\print
++                        if: head\binds != state\arena\binds && Interpreter\arena_group_levels_to_ulonglong\printed(state\arena group 1) = head\named
+                             head\binds := state\arena\binds
+                         if: head\binds = state\arena\binds
+                             head\age := state\age
+@@ -7755,8 +7755,9 @@ immutable:
+                 head\count := 0U
+                 head\open_count := 0U
+                 head\binds := state\arena\binds
+-                head\print := Interpreter\arena_group_method_named_to_ulonglong\printed(state\arena group method 0)
+-                head\named := Interpreter\arena_group_method_named_to_ulonglong\printed(state\arena group method 1)
++                head\forgets := state\arena\forgets
++                head\print := Interpreter\arena_group_levels_to_ulonglong\printed(state\arena group 0)
++                head\named := Interpreter\arena_group_levels_to_ulonglong\printed(state\arena group 1)
+                 head\age := state\age
+                 # the names of the outer levels that the code bears are listed: a root has none above it, and its code is the whole graph of the program, the kernel's with it
+                 if: method\parent != 0 && Interpreter\state_group_method_code_head_to_int\gathered(state group method method head) != 0
+@@ -7768,16 +7769,15 @@ immutable:
+                     return: 0
+                 return: head
+         ---
+-        # A PRINT OF ALL THAT THE LIST OF A METHOD IS READ FROM: every cell of its code at any depth, and every cell of the levels above it. With named 0 what each holds, and the TYPE of that;
+-        # with named 1 the name of each. Machine code may put another value into a cell and bind no name, and may bind names elsewhere
+-        arena_group_method_named_to_ulonglong:
++        # A PRINT OF THE LEVELS ABOVE A METHOD, from which the names that its code bears are listed: with named 0 what each cell holds, and the TYPE of that; with
++        # named 1 the name of each. Machine code may put another value into a cell and bind no name, and may bind a name elsewhere
++        arena_group_levels_to_ulonglong:
+             arena :@KernelArena
+             group :@KernelLmx
+-            method :@KernelLmx
+             named :int
+             return: ulonglong
+             printed:
+-                sum :ulonglong Interpreter\arena_code_deep_named_sum_to_ulonglong\added(arena method 1 named 14695981039346656037ULL)
++                sum :ulonglong 14695981039346656037ULL
+                 here :@KernelLmx group\parent
+                 while: here != 0
+                     sum := Interpreter\arena_code_deep_named_sum_to_ulonglong\added(arena here 0 named sum)
+diff --git a/kernel-3/kernel/layout.lm2 b/kernel-3/kernel/layout.lm2
+index e4a7e59..f29c9d7 100644
+--- a/kernel-3/kernel/layout.lm2
++++ b/kernel-3/kernel/layout.lm2
+@@ -360,6 +360,8 @@ immutable:
+             grown :size_t
+             # the steps of the relation of names (kernel/names.lm2 bind, forget, chain_attach): an answer read through a name holds while this number stands
+             binds :size_t
++            # the drops of what was derived from the relation of names (revert, collection, join)
++            forgets :size_t
+             # while L1Unit writes a unit: the names of the functions whose prototypes stand in it (KernelSet of the interned words), noted where each is written
+             # (kernel/l1_emit_fn.lm2) and asked by the constant tables; 0 at every other time
+             prototyped :@
+@@ -818,9 +820,11 @@ immutable:
+             # for each name how a `copy` or `merge` of an outer level gives it: 0 not by one, 1 the source's record, 2 a copy of it for the activation, 3 given twice, 4 not interpreted
+             kinds :@int
+             count :size_t, room :size_t
+-            # what the list was read from: the print of the cells, and that of their names, with the count of the names bound in the arena when it was taken; and the age of the run at which
+-            # both were last found to stand
++            # what the list was read from: the print of the levels above the method (their cells as addresses), that of the names in those levels, the counts of
++            # the arena's binds and drops when they were taken, and the age of the run at which they were last found to stand. The method's own code is read when
++            # the list is made and after a drop: an edit of executable code by machine code within a turn takes effect at an unspecified time (LMX_semantics)
+             binds :size_t
++            forgets :size_t
+             print :ulonglong
+             named :ulonglong
+             age :size_t
+diff --git a/kernel-3/kernel/arena.lm2 b/kernel-3/kernel/arena.lm2
+index ef383ec..5959c4a 100644
+--- a/kernel-3/kernel/arena.lm2
++++ b/kernel-3/kernel/arena.lm2
+@@ -32,6 +32,7 @@ immutable:
+                 arena\pages := 0
+                 arena\grown := 0U
+                 arena\binds := 0U
++                arena\forgets := 0U
+                 arena\prototyped := 0
+                 arena\memo := 0
+                 arena\listed := 0
+diff --git a/kernel-3/kernel/names.lm2 b/kernel-3/kernel/names.lm2
+index 9e41afa..20ed336 100644
+--- a/kernel-3/kernel/names.lm2
++++ b/kernel-3/kernel/names.lm2
+@@ -229,6 +229,7 @@ immutable:
+                 if: arena = 0 || target = 0 || source = 0
+                     return: 1
+                 arena\binds := arena\binds + 1U
++                arena\forgets := arena\forgets + 1U
+                 previous :@@ source
+                 row :@KernelLmx (cast: (@KernelLmx) source@)
+                 while: row != 0
+@@ -760,6 +761,7 @@ immutable:
+                 (roots\root_marks)@ := 0
+                 (roots\signs_cache)@ := 0
+                 arena\binds := arena\binds + 1U
++                arena\forgets := arena\forgets + 1U
+                 # the remembered answers (kernel/printer.lm2 field) are emptied too: after this an address can be given out again
+                 if: arena\memo != 0
+                     Memory\destination_value_count\fill(arena\memo 0 1024U * sizeof(KernelCellMemo))

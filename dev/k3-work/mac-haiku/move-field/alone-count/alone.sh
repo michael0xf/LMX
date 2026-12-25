@@ -17,5 +17,5 @@ for x in os.listdir(d):
     if x.endswith('.lm2') and x!=os.path.basename(f) and set(re.findall(r'^([A-Z]\w*):',open(os.path.join(d,x),errors='replace').read(),re.M))&m: os.remove(os.path.join(d,x))
 P
 G=$(OWN_TABLE="$TAB" OWN_TESTS="$K/tests" python3 -B "$M/own_count.py" "$K/tests" "$c" 2>&1 | tail -1 | sed 's/.* //; s/.run$//')
-sed "s#ARGV' 60 ./lmx#ARGV' $2 ./lmx#" "$M/run.sh" > "$M/r_$c.sh"
-sh "$M/r_$c.sh" "$N" "$T" "$K" "$c" "$G"
+sed "s#ARGV' 60 ./lmx#ARGV' $2 ./lmx#" "$M/run.sh" > "$N/r_$c.sh"
+sh "$N/r_$c.sh" "$N" "$T" "$K" "$c" "$G"

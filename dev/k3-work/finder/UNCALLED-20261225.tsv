@@ -1,0 +1,307 @@
+# UNCALLED METHODS, main 8665615e2 (kernel-3 kernel). Methods = labels at indent 8 under a capital module at indent 4 (1990 in 98 modules; methods under sub-structures are not enumerated).
+# A reference: `Module\method` or `Module.method` (also with the doubled backslash of generated C text) or a quoted name "method" in kernel code; KERNEL = referenced in the kernel (tool modules excluded), TOOL-ONLY = only tool.lm2, graph_tool.lm2, catalogue.lm2, TESTS-ONLY = only tests or programs, NOWHERE = none.
+# counts: total 1990; KERNEL 1562; TOOL-ONLY 104; TESTS-ONLY 75; NOWHERE 249
+# book_word: the method name appears as a whole word in html/LMX_semantics.en.md, html/LMX_grammar.en.md or docs/spec (a promise of the books, marked not dead; no check of meaning). commit = the commit that wrote the declaration line (git blame, HEAD).
+class	file	module	method	lines	commit	date	commit_subject	refs	book_word
+NOWHERE	builder.lm2	Builder	arena_head_status_to_int	635-641	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	builder.lm2	Builder	text_char_used_to_size_t	643-652	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	builder.lm2	Builder	text_word_used_to_size_t	654-668	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	builder.lm2	Builder	text_number_used_to_size_t	670-689	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	builder.lm2	Builder	arena_head_status_template_to_ref_lmx	691-695	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	builder.lm2	Builder	arena_square_to_int	1063-1066	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	callback.lm2	Callback	packet_to_ref_CallbackFields	42-49	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	cdoor_records.lm2	CDoorRecords	stdout	10-12	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	cdoor_records.lm2	CDoorRecords	stderr	14-16	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	child.lm2	Child	status	4-4	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/CORE.md;docs/spec/L2_spec_en.md
+NOWHERE	clock.lm2	Clock	start	24-32	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	collection.lm2	Collection	set_value_to_size_t	508-518	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	collection.lm2	Collection	state_chunk	569-583	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	collection.lm2	Collection	state_index	606-615	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	collection.lm2	Collection	state_address_count	617-627	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	collection.lm2	Collection	state_address	629-666	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	collection.lm2	Collection	state_value_ref_byte_to_int	690-807	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	collection.lm2	Collection	state_item_width	809-826	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	conversion_index.lm2	ConversionIndex	head_index	127-128	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	conversion_index.lm2	ConversionIndex	arena_head_index_row	130-133	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	conversion_index.lm2	ConversionIndex	head_to_size_t	135-136	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	deliver.lm2	Deliver	postman	183-222	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	deliver.lm2	Deliver	arena_lexical_result	242-253	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	executor.lm2	Executor	bit	263-268	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_address_name	518-527	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_target_offset_name	529-542	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_target_storage_offset_name	544-557	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_target_offset_name	592-604	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_target_storage_offset_name	606-618	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_address_name	620-628	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_schar_name	655-663	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_uchar_name	665-673	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_short_name	675-683	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_ushort_name	685-693	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_int_name	695-703	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_uint_name	705-713	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_long_name	715-723	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_ulong_name	725-733	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_longlong_name	735-743	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_ulonglong_name	745-753	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_size_t_name	755-763	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_ptrdiff_t_name	765-773	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_intptr_t_name	775-783	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_uintptr_t_name	785-793	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_wchar_t_name	795-803	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_int8_t_name	805-813	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_uint8_t_name	815-823	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_int16_t_name	825-833	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_uint16_t_name	835-843	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_int32_t_name	845-853	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_uint32_t_name	855-863	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_int64_t_name	865-873	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_uint64_t_name	875-883	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_b0_b1_b2_b3_name	885-903	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_b0_b1_b2_b3_b4_b5_b6_b7_name	905-927	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_type_b0_b1_b2_b3_b4_b5_b6_b7_b8_b9_b10_b11_b12_b13_b14_b15_name	929-959	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_number_index_address	1069-1073	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_number_index_target_offset	1075-1079	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_put.lm2	GraphPut	put_number_index_target_offset_storage	1081-1085	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	graph_transfer.lm2	GraphTransfer	sets_value	58-71	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_cname.lm2	L1CName	buffer_start	14-25	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_cname.lm2	L1CName	grow	27-42	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_cname.lm2	L1CName	bytes	44-56	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_cname.lm2	L1CName	word	58-63	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_cname.lm2	L1CName	digit_table	65-71	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_cname.lm2	L1CName	hex16	88-103	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_cname.lm2	L1CName	readable	105-123	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		docs/spec/CORE_SEQUENCES_REGEX.en.md;docs/spec/TYPE_DECLARATION_FORMS.md;docs/spec/kernel-implementation.en.md
+NOWHERE	l1_emit_decl.lm2	L1EmitDecl	rule	31-67	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_decl.lm2	L1EmitDecl	refusal	69-80	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/BRACKET_SUBPARSER.en.md;docs/spec/CORE.md
+NOWHERE	l1_emit_decl.lm2	L1EmitDecl	owner	82-96	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_decl.lm2	L1EmitDecl	buffer_start	98-110	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_decl.lm2	L1EmitDecl	grow	112-127	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_decl.lm2	L1EmitDecl	bytes	129-141	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_decl.lm2	L1EmitDecl	text_put	143-148	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_decl.lm2	L1EmitDecl	ident_put	150-183	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_decl.lm2	L1EmitDecl	word	185-210	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_decl.lm2	L1EmitDecl	absence	212-225	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/ARRAY_EXPRESSIONS.en.md;docs/spec/ARRAY_STORAGE.en.md
+NOWHERE	l1_emit_decl.lm2	L1EmitDecl	modifier	227-246	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;html/LMX_grammar.en.md;docs/spec/ARRAY_EXPRESSIONS.en.md
+NOWHERE	l1_emit_decl.lm2	L1EmitDecl	params	379-399	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_decl.lm2	L1EmitDecl	fields	401-416	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;html/LMX_grammar.en.md;docs/spec/ARRAY_EXPRESSIONS.en.md
+NOWHERE	l1_emit_decl.lm2	L1EmitDecl	struct_name	418-425	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_decl.lm2	L1EmitDecl	struct_forward	427-439	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_decl.lm2	L1EmitDecl	struct_def	441-456	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_decl.lm2	L1EmitDecl	fnptr_def	458-500	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_decl.lm2	L1EmitDecl	type_alias	502-532	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_decl.lm2	L1EmitDecl	digit_table	534-539	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_decl.lm2	L1EmitDecl	decimal_put	541-555	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_decl.lm2	L1EmitDecl	enum_value	557-587	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_decl.lm2	L1EmitDecl	enum_def	589-633	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_decl.lm2	L1EmitDecl	signature	683-729	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;html/LMX_grammar.en.md;docs/spec/ARROW_EXAMPLES.md
+NOWHERE	l1_emit_decl.lm2	L1EmitDecl	prototype_def	746-795	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_decl.lm2	L1EmitDecl	prototypes	797-815	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		docs/spec/CORE.md;docs/spec/patterns/LMX_Fn_Receivers/CORE_STANDARD_OBJECTS_CONTRACT.md;docs/spec/patterns/LMX_Fn_Receivers/CORE_STANDARD_OBJECTS_TZ.md
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	refusal	108-119	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/BRACKET_SUBPARSER.en.md;docs/spec/CORE.md
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	buffer_start	121-133	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	grow	135-149	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	bytes	151-162	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	word	164-170	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	operator_list	172-183	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	push	185-212	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	frame_close	214-239	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	push_operation	241-256	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	operation_write	258-300	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	place_sign	302-315	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	operation_infix	317-334	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	operand_done	336-348	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	operand_begin	350-361	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	ident_operand	363-412	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	tls_place	414-424	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	call_name	426-447	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	quoted_literal	467-477	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	quoted_text	479-493	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	quoted_bytes	495-526	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	byte_spelled	528-545	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	literal_number	547-563	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	spelled_number	565-598	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	exact_number	600-639	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	floating_number	641-694	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	integer_suffix	696-713	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	digits	715-876	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_grammar.en.md;docs/spec/CORE_FUNCTIONS.md;docs/spec/CORE_SEQUENCES_REGEX.en.md
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	cast_value_here	902-907	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	job_ops_up	1040-1044	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	one	1046-1312	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	type_text	1314-1357	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	type_base	1359-1376	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	type_cells	1378-1389	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	named_cell	1391-1404	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	sys_call	1406-1419	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	sys_form	1421-1452	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	type_argument	1454-1470	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	sys_write	1472-1505	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	sizeof_form	1507-1537	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_expr.lm2	L1EmitExpr	frame_run	1539-1565	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_fn.lm2	L1EmitFn	rule	38-55	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_fn.lm2	L1EmitFn	refusal	57-70	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/BRACKET_SUBPARSER.en.md;docs/spec/CORE.md
+NOWHERE	l1_emit_fn.lm2	L1EmitFn	collision	72-112	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/LMX_semantics.en.md;docs/spec/patterns/LMX_Fn_Receivers/SEQUENCES_IMPLEMENTATION.md
+NOWHERE	l1_emit_fn.lm2	L1EmitFn	buffer_start	114-125	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_fn.lm2	L1EmitFn	grow	127-141	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_fn.lm2	L1EmitFn	bytes	143-154	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_fn.lm2	L1EmitFn	word	156-161	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_fn.lm2	L1EmitFn	bytes_equal	163-174	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_fn.lm2	L1EmitFn	remember	176-190	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/patterns/05_observer_comparison.en.md;docs/spec/patterns/05_observer_comparison.md
+NOWHERE	l1_emit_fn.lm2	L1EmitFn	method_text	192-227	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_fn.lm2	L1EmitFn	prototype_of	229-259	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_fn.lm2	L1EmitFn	listed	282-296	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/CORE.md;docs/spec/LMX_semantics.en.md
+NOWHERE	l1_emit_fn.lm2	L1EmitFn	exported_by	298-309	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_fn.lm2	L1EmitFn	in_parent	311-326	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_fn.lm2	L1EmitFn	stacked	328-336	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_fn.lm2	L1EmitFn	pushing	338-361	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_fn.lm2	L1EmitFn	return_child	363-380	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_fn.lm2	L1EmitFn	twin	610-627	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_fn.lm2	L1EmitFn	holder_wanted	629-645	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_header.lm2	L1EmitHeader	buffer_start	37-49	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_header.lm2	L1EmitHeader	refuse	51-61	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/LMX_semantics.en.md;docs/spec/README.md
+NOWHERE	l1_emit_header.lm2	L1EmitHeader	grow	63-78	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_header.lm2	L1EmitHeader	say	94-99	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_header.lm2	L1EmitHeader	put	101-111	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_header.lm2	L1EmitHeader	hexdigit	113-120	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_header.lm2	L1EmitHeader	escaped	122-141	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		docs/spec/L2_spec_en.md;docs/spec/LMX_semantics.en.md;docs/spec/implementation-notes.en.md
+NOWHERE	l1_emit_header.lm2	L1EmitHeader	dependency	143-181	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/L2_L3_CODING_INSTRUCTION.md;docs/spec/L2_spec_en.md
+NOWHERE	l1_emit_header.lm2	L1EmitHeader	cycle	183-191	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_header.lm2	L1EmitHeader	named	193-206	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_header.lm2	L1EmitHeader	parts	208-425	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	refusal	90-100	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/BRACKET_SUBPARSER.en.md;docs/spec/CORE.md
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	buffer_start	102-113	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	grow	115-129	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	bytes	131-142	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	word	144-149	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	spaces	151-159	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;html/LMX_grammar.en.md;docs/spec/BRACKET_SUBPARSER.en.md
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	name_is	172-188	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	step	190-201	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	square_head	217-233	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	assign_at	235-248	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	call_at	250-271	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	prefix	273-351	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;html/LMX_grammar.en.md;docs/spec/ARRAY_EXPRESSIONS.en.md
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	assign_statement	353-399	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	declared_head	401-408	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	nameless_target	410-423	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	local_at	441-531	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	call_statement	533-583	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	bare_word	585-596	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	control_target	598-616	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	control_equal	618-626	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	control_context_check	628-641	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	control_record	643-678	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	control_finish	680-701	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	empty_operand	703-719	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	statement_at	721-829	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	push_frame	831-857	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	block_open	859-893	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	else_follows	895-913	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	else_open	915-940	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_emit_stmt.lm2	L1EmitStmt	operation_statement	942-956	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_graph.lm2	L1Graph	control_declared	562-571	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_graph.lm2	L1Graph	control_same	573-583	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_graph.lm2	L1Graph	control_rooted	585-601	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_path.lm2	L1Path	holding	18-30	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/ARRAY_STORAGE.en.md;docs/spec/CORE.md
+NOWHERE	l1_path.lm2	L1Path	refusal	32-42	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/BRACKET_SUBPARSER.en.md;docs/spec/CORE.md
+NOWHERE	l1_receivers.lm2	L1Receivers	rule	20-38	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_receivers.lm2	L1Receivers	refusal	40-50	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/BRACKET_SUBPARSER.en.md;docs/spec/CORE.md
+NOWHERE	l1_receivers.lm2	L1Receivers	buffer_start	52-64	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_receivers.lm2	L1Receivers	grow	66-81	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_receivers.lm2	L1Receivers	say	97-102	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_receivers.lm2	L1Receivers	member	104-121	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;html/LMX_grammar.en.md;docs/spec/CORE_FUNCTIONS.md
+NOWHERE	l1_receivers.lm2	L1Receivers	first	123-135	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_receivers.lm2	L1Receivers	scalar_check	156-204	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_receivers.lm2	L1Receivers	tls_fields	260-278	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	l1_unit.lm2	L1Unit	join	292-320	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	lower_text.lm2	LowerOut	text_text_start_bytes_indent_to_int	171-174	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	manager.lm2	Manager	item_to_size_t	113-120	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	manager.lm2	Manager	item_now	122-150	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	memory.lm2	Memory	orders	13-13	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/CORE_SEQUENCES_REGEX.en.md;docs/spec/LMX_semantics_guide.en.md
+NOWHERE	message.lm2	Message	arena_graph_view_description_count	89-140	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	modifiers.lm2	Modifiers	arena_head_children	92-107	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	numbers.lm2	Numbers	buffer_count_value_to_int	1082-1089	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	operand.lm2	Operand	arena_slot_to_lmx	18-21	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	operand.lm2	Operand	arena_data_name_to_int	23-26	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	operand.lm2	Operand	row_to_int	28-30	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	operand.lm2	Operand	left_right_allowed_to_int	43-55	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	orphan.lm2	Orphan	ledger_to_ref_OrphanFields	26-32	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	post.lm2	Post	arena_target_to_int	298-314	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	post.lm2	Post	arena_target	452-459	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	post.lm2	Post	cursor_fields_to_int	554-574	d91c2a7328c9ba038f11fd7ac377cd06b2b671ee	2026-12-23	kernel-3: sys.translate(@S) asked by a running program; the letter that was chosen is the letter that is taken		
+NOWHERE	records.lm2	Records	owner_index_to_ref_ref	237-245	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	records.lm2	Records	arena_value_source	389-393	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	reparent.lm2	Reparent	arena_items_value	10-66	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	retention.lm2	Retention	scratch_records_value_description_count	75-104	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	retention.lm2	Retention	scratch_owner_records_value	106-117	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	running_lane.lm2	RunningLane	payload	56-89	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/ARRAY_STORAGE.en.md;docs/spec/ARRAY_STORAGE.ru.md
+NOWHERE	scan.lm2	Scan	region	379-379	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;html/LMX_grammar.en.md;docs/spec/ARRAY_EXPRESSIONS.en.md
+NOWHERE	scan.lm2	Scan	token	381-386	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	scan.lm2	Scan	stage	388-388	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	scan.lm2	Scan	kind	390-390	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	scan.lm2	Scan	dash	397-400	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	service.lm2	Service	service_index	102-105	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	service.lm2	Service	service_address_to_size_t	107-139	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	static.lm2	Static	arena_type_result_to_int	577-581	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	thread.lm2	Thread	arena_item_graph_mail_schedule_view	228-260	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	thread.lm2	Thread	activation	743-747	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;html/LMX_grammar.en.md;docs/spec/ARRAY_STORAGE.en.md
+NOWHERE	thread.lm2	Thread	arena_graph	873-887	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	thread_mail.lm2	ThreadMail	payload	141-141	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		html/LMX_semantics.en.md;docs/spec/ARRAY_STORAGE.en.md;docs/spec/ARRAY_STORAGE.ru.md
+NOWHERE	tool.lm2	Tool	arena_launch	73-106	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	tool.lm2	Tool	arena_recipe_sources_program_product	637-883	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	types.lm2	Types	arena_word_lmx_to_int	737-753	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	unit.lm2	Unit	state_root_to_int	570-580	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	unit_check.lm2	UnitCheck	text_count_to_int	9-12	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	unit_text.lm2	UnitText	unit_start_to_int	11-14	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	walk.lm2	Walk	state_route_to_int	4436-4449	1523b296347b696170adbda328670eac96de0b2a	2026-12-23	kernel-3: EVERY MODULE OF THE KERNEL STANDS UNDER `immutable:`, as it is: no operator of the kernel changes it		
+NOWHERE	walk.lm2	Walk	state_places_local	5965-5976	75ae908aacf3e5179682600d143de1270ab675bb	2026-12-23	kernel-3: THE INTERPRETER HAS POINTERS: `@x`, `p@`, writes through them, each address looked at once in the Th		
+NOWHERE	exchange.lm2	Exchange	arena_to_ulong	119-130	420db36901241f6c5171e6fdba879d9f6add19b0	2026-12-24	kernel-3: every part of `post:` that the book names; decimal compares, and stands beside an int; the interpret		
+
+TESTS-ONLY by module	module	count							
+TESTS-ONLY-COUNT	Deliver	8							
+TESTS-ONLY-COUNT	Executor	5							
+TESTS-ONLY-COUNT	ExecutorMail	5							
+TESTS-ONLY-COUNT	Names	4							
+TESTS-ONLY-COUNT	Orphan	4							
+TESTS-ONLY-COUNT	GraphTool	3							
+TESTS-ONLY-COUNT	ThreadMail	3							
+TESTS-ONLY-COUNT	Arrays	2							
+TESTS-ONLY-COUNT	Calls	2							
+TESTS-ONLY-COUNT	L1EmitFn	2							
+TESTS-ONLY-COUNT	L1Graph	2							
+TESTS-ONLY-COUNT	Manager	2							
+TESTS-ONLY-COUNT	ParserService	2							
+TESTS-ONLY-COUNT	Records	2							
+TESTS-ONLY-COUNT	Reparent	2							
+TESTS-ONLY-COUNT	Service	2							
+TESTS-ONLY-COUNT	Static	2							
+TESTS-ONLY-COUNT	Tables	2							
+TESTS-ONLY-COUNT	Thread	2							
+TESTS-ONLY-COUNT	Builder	1							
+TESTS-ONLY-COUNT	Callback	1							
+TESTS-ONLY-COUNT	Child	1							
+TESTS-ONLY-COUNT	Clock	1							
+TESTS-ONLY-COUNT	L1EmitStmt	1							
+TESTS-ONLY-COUNT	L1Headers	1							
+TESTS-ONLY-COUNT	L1Platform	1							
+TESTS-ONLY-COUNT	L1Receivers	1							
+TESTS-ONLY-COUNT	L1Text	1							
+TESTS-ONLY-COUNT	Memory	1							
+TESTS-ONLY-COUNT	Modifiers	1							
+TESTS-ONLY-COUNT	NativeRows	1							
+TESTS-ONLY-COUNT	Platform	1							
+TESTS-ONLY-COUNT	Post	1							
+TESTS-ONLY-COUNT	Retention	1							
+TESTS-ONLY-COUNT	Splice	1							
+TESTS-ONLY-COUNT	Tool	1							
+TESTS-ONLY-COUNT	Types	1							
+TESTS-ONLY-COUNT	Writer	1							
+
+TOOL-ONLY by module	module	count							
+TOOL-ONLY-COUNT	GraphTool	49							
+TOOL-ONLY-COUNT	GraphPut	19							
+TOOL-ONLY-COUNT	Tool	14							
+TOOL-ONLY-COUNT	Catalogue	13							
+TOOL-ONLY-COUNT	Platform	2							
+TOOL-ONLY-COUNT	Recipe	2							
+TOOL-ONLY-COUNT	Arrays	1							
+TOOL-ONLY-COUNT	Interpreter	1							
+TOOL-ONLY-COUNT	Schedule	1							
+TOOL-ONLY-COUNT	Splice	1							
+TOOL-ONLY-COUNT	Translator	1							

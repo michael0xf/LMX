@@ -6,4 +6,4 @@
 
 PROOF (RP18, macOS, 25 December, over 0e2ced3a1 by the short way, with ../suffix-type, ../control-words and ../address-row): generations equal; the C and text of main by the two tools the same; 121 cases asked, 121 passed.
 
-A PLATFORM: where wchar_t is unsigned and as wide as int (Linux on ARM), C promotes it to uint, and the checks `type(c + i) = type(i)`, `type(c + c) = type(1)`, `type(-c) = type(1)` and `type(i ? c : i) = type(i)` of the test would be red there by the test's fault. On Linux x86, macOS and Windows the promoted TYPE is int.
+A PLATFORM: where wchar_t has no sign and is as wide as int (Linux on ARM), C promotes it to uint. The test asks the compiled program which it is, by C's own rule, `(w * 0 - 1) > 0`, and wants the interpreter to say the same: int or uint, eighteen cases. The uint side can be seen only on such a platform and has NOT been run.

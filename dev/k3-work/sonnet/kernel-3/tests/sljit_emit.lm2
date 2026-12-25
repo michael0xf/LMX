@@ -1052,9 +1052,14 @@ SljitEmit:
             if: name = 0 || operands = 0U || operands > 2U
                 return: 15
             if: operands = 1U && Printer\arena_name_word\equals(arena name "@") != 0
-                if: Printer\arena_place\field(arena left) = Printer\field\frame && Names\arena_slot\lookup(arena left) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena left) "\\") != 0
+                # `@(x\field)`: the group stands between the two
+                pointed_at :@@ left
+                @@: first := 0, second := 0
+                while: Printer\arena_place\field(arena pointed_at) = Printer\field\group && pointed_at@ != 0 && SljitEmit\node_cells\carried((cast: (@KernelLmx) pointed_at@) @first @second) = 1U
+                    pointed_at := first
+                if: Printer\arena_place\field(arena pointed_at) = Printer\field\frame && Names\arena_slot\lookup(arena pointed_at) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena pointed_at) "\\") != 0
                     stood_field :@KernelLmx 0
-                    of_field :int SljitRecords\path\address(s n (cast: (@KernelLmx) left@) (depth + 1) @stood_field)
+                    of_field :int SljitRecords\path\address(s n (cast: (@KernelLmx) pointed_at@) (depth + 1) @stood_field)
                     if: of_field > 0
                         return: of_field
                     if: of_field = 0
@@ -3727,7 +3732,18 @@ SljitRecords:
         word :@KernelLmx
         return: @KernelLmx
         made:
-            return: Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Literal\arena_spelled\system(arena "void") 0U 1U word 0 0 0 0)
+            family :@KernelLmx Literal\arena_spelled\system(arena "void")
+            existing :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\find(arena family 0U 1U word 0 0 0 0)
+            if: existing != 0
+                return: existing
+            # `intern` takes no description of the family void with a target, so the row is made as `intern` makes its own after its checks
+            canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
+            if: canonical = 0
+                return: 0
+            item :@KernelLmx Records\arena_description_parent_count\create(canonical, Types\arena_to_ref_lmx\meta(canonical), canonical\root, sizeof(KernelTypeFields) / sizeof(@))
+            if: item = 0 || Types\arena_item_family_bytes_alignment_target_axes\link(canonical item family 0U 1U word 0 0 0 0) != 0
+                return: 0
+            return: item
     ---
     # the name of the record a pointer of TYPE type points to; 0 where it points to none
     pointed:
@@ -3786,18 +3802,21 @@ SljitRecords:
                     continue
                 block :@KernelLmx (cast: (@KernelLmx) slot@)
                 items :@@ (cast: (@@) block\storage)
-                named :int 0
+                # the block holds the record's name, then the group of its declarations
+                if: length(block) != 2U || Names\arena_slot\lookup(arena items) != record
+                    continue
+                lines :@@ (items + 1U)
+                if: Printer\arena_place\field(arena lines) != Printer\field\group || lines@ = 0
+                    continue
+                body :@KernelLmx (cast: (@KernelLmx) lines@)
+                rows :@@ (cast: (@@) body\storage)
                 j :size_t 0U
-                while: j < length(block)
-                    item :@@ (items + j)
+                while: j < length(body)
+                    item :@@ (rows + j)
                     j := j + 1U
-                    word :@KernelLmx Names\arena_slot\lookup(arena item)
+                    if: Names\arena_slot\lookup(arena item) != field
+                        continue
                     kind :int Printer\arena_place\field(arena item)
-                    if: word = record && kind = Printer\field\atom
-                        named := 1
-                        continue
-                    if: named = 0 || word != field
-                        continue
                     if: kind = Printer\field\record
                         return: WalkText\arena_slot_to_lmx\recorded(arena item)
                     if: kind = Printer\field\declaration

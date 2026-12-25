@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+# moveField, case 13: the program's own method named moveField. The program declares its own method moveField (one input, the value n + 5);
+# its call moveField(2) is that method's call, and the word is not taken for the kernel's move. 0 where all are right; 1 otherwise.
+MF13:
+    import: @layout
+    Item:
+        value :int 1
+    moveField:
+        n :int
+        return: int
+        change:
+            return: n + 5
+    return: int
+    run:
+        if: moveField\change(2) != 7
+            return: 1
+        return: 0

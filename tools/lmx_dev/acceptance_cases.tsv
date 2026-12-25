@@ -488,13 +488,13 @@ post_timeout	post_timeout.lm2	PostTimeout\turn	0	timeout: and unanswered: of a p
 root_kernel_name	../programs/root_kernel_name.lm2	RootKernelName\run	0	a root name that a kernel method uses for itself
 decimal_compare_signs	decimal_compare_signs.lm2	DecimalCompareSigns\run	0	packages: number; comparisons of two decimals and the signs of one by the library
 group_return_not_written	group_return_not_written.lm2	GroupReturnNotWritten\run	refused:15 a call that can fail inside a larger expression) run in GroupReturnNotWritten\run	a group return assigned to a group of locals, from e099: the group is taken since 198, the call that throws before it is not written yet
-nil_not_written	nil_not_written.lm2	NilNotWritten\run	refused:15 a form is not written yet: name nil in operators\acceleration	nil in an operator, from e074: a form not written yet (refused 11 on d91c2a732: the name is not declared nil)
+nil_not_written	nil_not_written.lm2	NilNotWritten\run	0	nil in an operator (e074): the left side is supplied, so `left = nil` is no: 8 times 2 is 16
 catalogue_calls_start	catalogue_calls_start.lm2	CatalogueCallsStart\run	0	the program behind the calls of the catalogue is translated and starts
 rows_interpreted	rows_interpreted.lm2	RowsInterpreted\run	0	the interpreter calls kernel methods by their rows
 kw_dot	../programs/kw_dot.lm2	KwDot\run	refused:11 the place is immutable: nothing writes it in KwDot\run	by the dot
 kw_dot_compound	../programs/kw_dot_compound.lm2	KwDotCompound\run	refused:11 the place is immutable: nothing writes it in KwDotCompound\run	a compound write by the dot
-kw_bare	../programs/kw_bare.lm2	KwBare\run	refused:15	by the backslash path; the bare path is not a form of a program today (15), after slice 4 the name is not found
-kw_bare_compound	../programs/kw_bare_compound.lm2	KwBareCompound\run	refused:15	a compound write by the backslash path; the bare path is not a form of a program today (15), after slice 4 the name is not found
+kw_bare	../programs/kw_bare.lm2	KwBare\run	refused:15	not written yet: path_level status (the write under immutable by the backslash path is not reached)
+kw_bare_compound	../programs/kw_bare_compound.lm2	KwBareCompound\run	refused:15	not written yet: path_level status (the compound write under immutable by the backslash path is not reached)
 at_group_input	at_group_input.lm2	AtGroupInput\run	0	`@: x` alone in a group is an input
 lmx_field	lmx_field.lm2	LmxField\run	0	a field of the TYPE lmx: nothing, compared with 0; takes @Structure and is compared with it
 post_catch_values	post_catch_values.lm2	PostCatchValues\turn	0	the values of a failure that comes back from a post, in their order
@@ -558,7 +558,7 @@ root_until_forms	root_until_forms.lm2	RootUntil\run	0	until: at least once, brea
 root_for_forms	root_for_forms.lm2	RootFor\run	0	for: the step after continue, no pass, break, nested, two beside each other with an i of their own
 root_until_none	root_until_none.lm2	RootNone\run	refused:11 until closes no block in RootNone\run	until closes no block
 root_until_call	root_until_call.lm2	RootCall\run	refused:11 until closes no block bump in RootCall\run	a call is not taken as a loop body
-bare_thread_path	../programs/bare_thread_path.lm2	BareThreadPath\run	refused:15	Thread is a TYPE of the language: the bare path to the kernel group is refused
+bare_thread_path	../programs/bare_thread_path.lm2	BareThreadPath\run	refused:15	not written yet: path_level status (the bare path to a kernel group is not reached)
 power_fold	power_fold.lm2	PowerFold\run	0	packages: number; ** of written numbers folded, the fold and the run agree; **= of a place once
 power_fold_constants	power_fold_constants.lm2	PowerFoldConstants\run	0	** of written numbers needs no library
 power_real	power_real.lm2	PowerReal\run	0	packages: number; ** with a floating exponent: C pow, powf, powl
@@ -623,7 +623,7 @@ sqlite_methods	../programs/sqlite_methods.lm2	SqliteMethods\run	0	packages: db; 
 bigint_print	bigint_print.lm2	BigintPrintCheck\run	0	bigint fields of any length printed as their digits, read back the same
 bigint_method_local	bigint_method_local.lm2	BigintMethodLocal\run	0	packages: number sljit; a method declares x :bigint 5 (step 3)
 bigint_into_int	bigint_into_int.lm2	BigintIntoInt\run	refused:11 the conversion table has no route from the TYPE of the initial value to the declared TYPE n in BigintIntoInt\run	a data field of type bigint read into an int place: the conversion table has no route
-bigint_into_pointer	bigint_into_pointer.lm2	BigintIntoPointer\run	refused:15	a data field of type bigint read into a pointer place of uint32_t Arrays (p :@[]uint32_t Amounts\big): refused; no row of the conversion table for these TYPEs
+bigint_into_pointer	bigint_into_pointer.lm2	BigintIntoPointer\run	refused:15	not written yet: a view is taken of a Structure or an Array 0 (the admission through the conversion table is not reached)
 type_block_of_structure	type_block_of_structure.lm2	TypeBlockOfStructure\run	0	T bound to pointers to a Structure in a block declaration: fields read by the target, C holds records
 root_cast_forms	root_cast_forms.lm2	RootCast\run	0	one cast in three writings
 atoms_in_graph	atoms_in_graph.lm2	Atoms\run	0	every atom and literal of the reader's material is found in the graph the Builder makes, counted by field and spelled text; the exceptions are only comment, fence and closing mark (dev/k3-work/helper/atoms-in-graph/README.md)
@@ -649,10 +649,10 @@ interpreter_kept	interpreter_kept.lm2	InterpreterKept\run	0	machine code changes
 os_native_rows	os_native_rows.lm2	OsNativeRows\run	0	the native rows of the methods under os: go to the branch of the platform of the program, and to default where it lacks the name
 root_e099	root_e099.lm2	E099\run	refused:15	a returned group behind a call that throws, not written yet
 root_group_count	root_group_count.lm2	GroupReturnB\run	refused:11	a group returned by a call, assigned to a group
-root_group_next	root_group_next.lm2	GroupReturnE\run	refused:15	an operation whose operands only a conversion joins, not written yet
+root_group_next	root_group_next.lm2	GroupReturnE\run	0	one method called twice: the first result held keeps its elements
 root_group_swap	root_group_swap.lm2	GroupReturnC\run	0	a group returned by a call, assigned to a group
 root_group_three	root_group_three.lm2	GroupReturnA\run	0	a group returned by a call, assigned to a group
-root_group_twice	root_group_twice.lm2	GroupReturnD\run	refused:15	an operation whose operands only a conversion joins, not written yet
+root_group_twice	root_group_twice.lm2	GroupReturnD\run	0	the second element of a group result, through its slot
 interpreter_owner	interpreter_owner.lm2	InterpreterOwner\run	0	a method in a group that no call has entered reads the inputs of the nearest active owner, a nearer name of the group between first; compared with the same text compiled
 root_book_p_e099	root_book_p_e099.lm2	P_E099_NOTHROWS\run	0	example 99 without throws: a group of three elements returned (book :1857)
 refused_named_group	refused_named_group.lm2	RefusedNamedGroup\run	refused:11 the call names an input the method does not have in RefusedNamedGroup\run	a round group of one assignment is the named actual, refused where there is no such input
@@ -906,8 +906,47 @@ interpreter_power	../programs/interpreter_power.lm2	-	0	packages: number; ** and
 sljit_calls	sljit_calls.lm2	SljitCalls\run	0	packages: sljit; SLJIT: calls inside a unit (chains, recursion, narrow and four actuals), C, interpreter and SLJIT
 c_call_one_actual	c_call_one_actual.lm2	CDoorProbe\run	7	a call of C with one actual, c.labs, its result received by a place
 stale_computed	stale_computed.lm2	StaleComputed\run	refused:15 a declared value that names another input, to be computed in the method's frame n in StaleComputed\run	owed: a declared value computed from a place that a store changes; when it is written the answer is 11
-refused_left_out	refused_left_out.lm2	RefusedLeftOut\run	refused:15 the address of a method that reads the program graph is taken: it cannot be handed the pointer to the graph; it reads the graph for the input letter that a call of count\change leaves out in RefusedLeftOut\handle\change	mac: the refusal of the address of a method that reads the graph names the input that a call leaves out
 big_numeral_without_place	../programs/big_numeral_without_place.lm2	BigNumeral\run	refused:11 a whole number past the widest machine TYPE has a TYPE only as a bigint, in a program that writes `bigint`: write it into a bigint place in BigNumeral\run	a whole number past 2^64 with no typed place: the words of the refusal
 c_pointer_result	c_pointer_result.lm2	CPointerResult\run	0	mac: the interpreter takes the pointer that a call of C returns, of a TYPE the registry does not hold, and passes it back to C
 c_name_value	c_name_value.lm2	CNameValue\run	0	the value of a C name in the interpreter: macros (INT_MAX, LONG_MAX, UINT_MAX, DBL_EPSILON, CHAR_BIT), the errno variable, four places and five operations; guards (c.stdout, a C pointer plus 1) compile and the interpreter refuses them with words
 mcp_message	../programs/mcp_message.lm2	McpMessage\run	0	packages: door mcp; one good message reaches the handler with its id, method and tool arguments, and the method answers the handler code (7); the dump of the permitted node reads back into an equal one; a repeated method is no method (the handler gets none and answers 9); a repeated id, two expressions and a text cut in the middle give 0 and call nothing
+block_path	block_path.lm2	BlockPath\run	0	a path to a named block of numbers, and to a block inside a Structure inside another
+refused_block_path	refused_block_path.lm2	RefusedBlockPath\run	refused:15 a form is not written yet: a named block with a name that is seen otherwise from the method h in RefusedBlockPath\run	a path to a block that reads a place: not written yet in the translator
+callback_graph	callback_graph.lm2	CallbackGraph\run	0	qsort calls a method that reads the graph by its address: the entry asks the running Thread
+callback_foreign	callback_foreign.lm2	CallbackForeign\run	16	C calls such a method on a thread of its own: stopped by words
+callback_plain	callback_plain.lm2	CallbackPlain\run	7	a method that reads no graph is given by its own address, on any thread
+refused_callback_hidden	refused_callback_hidden.lm2	CallbackHidden\run	refused:15 a form is not written yet: method_ref_hidden order	the inputs of the method that calls C are handed by no address
+block_e115	../programs/book/e115.lm2	E115\run	0	the author's block, example 117 (LMX_semantics.en.md:2958)
+package_dot_shadow	package_dot_shadow.lm2	PackageDotShadow\run	0	a package is written with the dot, so no input, field or local of its name can hide it (the author, 25 December)
+nil_zero	nil_zero.lm2	NilZero\run	0	a side written as 0 is not nil
+nil_explicit	nil_explicit.lm2	NilExplicit\run	refused:15 a form is not written yet: name nil in NilExplicit\run	OPEN: an explicit nil as an actual is not written; 0 when it is
+nil_omitted_again	nil_omitted_again.lm2	NilOmittedAgain\run	refused:9 missing separator	OPEN: the unary notation `of`8 is not read yet; 0 when the registered forms are written
+block_e074	../programs/book/e074.lm2	E074\run	0	the author's block, example 74 (LMX_semantics.en.md:635)
+sljit_pointers	sljit_pointers.lm2	SljitPointers\run	0	packages: sljit; SLJIT: pointer TYPEs, loads and stores of every width through them, C and SLJIT
+own_name_hides	own_name_hides.lm2	OwnNameHides\run	0	an input that bears the name of a group is the input: the group is not called by it
+address_handed	address_handed.lm2	AddressHanded\run	7	an address with a place of an owner is handed to a call of a method; one without is kept and called
+refused_address_kept	refused_address_kept.lm2	AddressKept\run	refused:15 a form is not written yet: the address of a method that needs a place of an owner above is kept, called or given to C, and not handed to a call of a method: bump, the place calls	kept in a place, called while the owner is active
+refused_address_to_c	refused_address_to_c.lm2	AddressToC\run	refused:15 a form is not written yet: the address of a method that needs a place of an owner above is kept, called or given to C, and not handed to a call of a method: bump, the place calls	given to a function of C
+cell_store	cell_store.lm2	CellStore\run	0	a cell of a Structure by its number, by a place of TYPE lmx and by its name: the address in the slot, read and stored
+from_lmx_after_refusal	from_lmx_after_refusal.lm2	FromLmxAfterRefusal\run	0	sys.fromLmx after a text the Reader refuses: the next reading of a right text is the same graph; 1..7 tell which check
+owner_entered	owner_entered.lm2	OwnerEntered\run	0	one place of a free name for the whole call that enters its owner from outside
+interpreter_owner_entered	interpreter_owner_entered.lm2	InterpreterOwnerEntered\run	0	the same six, by the interpreter
+move_field_01	mf01.lm2	MF01\run	0	moveField (semantics, moves and copies): into an empty element
+move_field_02	mf02.lm2	MF02\run	0	moveField (semantics, moves and copies): into an occupied element: the old occupant keeps its parent
+move_field_03	mf03.lm2	MF03\run	0	moveField (semantics, moves and copies): from a parent of 0
+move_field_04	mf04.lm2	MF04\run	0	moveField (semantics, moves and copies): from a parent that holds the Structure nowhere
+move_field_05	mf05.lm2	MF05\run	0	moveField (semantics, moves and copies): within one parent
+move_field_06	mf06.lm2	MF06\run	0	moveField (semantics, moves and copies): onto its own slot: nothing changes
+move_field_07	mf07.lm2	MF07\run	16	moveField (semantics, moves and copies): refused: a move of a field held twice in its former parent
+move_field_08	mf08.lm2	MF08\run	16	moveField (semantics, moves and copies): refused: a move of a field into itself or into a descendant
+move_field_09	mf09.lm2	MF09\run	16	moveField (semantics, moves and copies): refused: a move of a field into itself or into a descendant
+move_field_10	mf10.lm2	MF10\run	16	moveField (semantics, moves and copies): refused: a move of a field past the length of its new parent
+move_field_11	mf11.lm2	MF11\run	16	moveField (semantics, moves and copies): refused: a move of a field past the length of its new parent (a negative index)
+move_field_12	mf12.lm2	MF12\run	16	moveField (semantics, moves and copies): refused: a dereference of a null pointer (a null parent)
+move_field_13	mf13.lm2	MF13\run	0	moveField (semantics, moves and copies): the program's own method moveField is its own: the word is not taken
+move_field_14	mf14.lm2	MF14\run	refused:11	moveField (semantics, moves and copies): refused by the translator: moveField takes three arguments
+move_field_15	mf15.lm2	MF15\run	0	moveField (semantics, moves and copies): within one parent into an occupied cell: the occupant is put out, keeps its parent
+move_field_16	mf16.lm2	MF16\run	0	moveField (semantics, moves and copies): the call stands inside an if: (true): Item into Box cell 1, its parent is Box (mac-opus, 25 December 2026)
+move_field_17	mf17.lm2	MF17\run	0	moveField (semantics, moves and copies): two calls in one method: Item into cell 0, Other into cell 1, both parents are Box
+own_input_kept	own_input_kept.lm2	OwnInputKept\run	87	a caller whose input bears the name of a place of the owner does not hand its input down for it: 41 and 5
+left_out_by_address	left_out_by_address.lm2	LeftOutByAddress\run	0	a method that leaves an input out of a call is handed over by its address: C calls it, and the input is what the graph holds at the time

@@ -1,3 +1,7 @@
+# 25 December 2026, mac-haiku (for mac-sonnet, the nine refusal-word rows): the translator of kernel 213 (self-built generation 3) says:
+# exit 9 at line 7 of this file: an expression that the rules of the operations refuse. Line 7 is the == expression, as the comment below says.
+# Book: LMX_semantics.en.md line 1162: "`==` itself is not an LMX operation, and the translator refuses it". The words are generic (they do not name ==);
+# reading MATCH on the place, generic words.
 # "The correspondence follows the operation's meaning: LMX `:=` matches C assignment `=`, and LMX `=` matches C equality `==`; `==` itself is not an LMX operation, and the translator refuses it." (html/LMX_semantics.en.md:517); expected refused:9: the tool refuses `==` at the Reader (exit 9, "an expression that the rules of the operations refuse"), and that meets the sentence
 RefusedEq:
     import: @layout

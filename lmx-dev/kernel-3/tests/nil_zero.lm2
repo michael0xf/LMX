@@ -1,0 +1,24 @@
+include: "<stddef.h>"
+
+# nil_zero (examples, 25 December 2026; asked by opus): a side written as 0 is supplied, it is not `nil` («Zero and explicit nil count as supplied values»,
+# LMX_semantics, user operators). `left = nil` is 0 and `right != nil` is 1 for the calls (0, 0) and (5, 0). 0 where so; the number of the check otherwise.
+pick:
+    left :int
+    right :int
+    return: int
+    of:
+        if: left = nil
+            return: 1
+        if: right != nil
+            return: 0
+        return: 2
+
+NilZero:
+    import: @layout
+    return: int
+    run:
+        if: pick\of(0, 0) != 0
+            return: 1
+        if: pick\of(5, 0) != 0
+            return: 2
+        return: 0

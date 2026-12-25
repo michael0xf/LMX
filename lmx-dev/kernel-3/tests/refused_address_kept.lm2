@@ -1,0 +1,19 @@
+# kept in a place and called while run, the owner of calls, is active: the active place is due (LMX_semantics 17.2), and an entry cannot find it
+AddressKeptData:
+    x :int 1
+AddressKept:
+    import: @layout
+    calls :int 5
+    lexical:
+        lexical :@KernelLmx
+        return: int
+        bump:
+            calls := calls + 1
+            return: calls
+        plain:
+            return: 7
+    return: int
+    run:
+        entry :@Calls\Host @(lexical\bump)
+        return: entry(@AddressKeptData)
+end: AddressKept

@@ -1,0 +1,36 @@
+include: "<stdlib.h>"
+# the method writes the inputs of the method that calls C, which no address hands over: refused by words, 15
+CallbackHidden:
+    import: @layout
+    sign :int 1
+    calls :int 0
+    pair:
+        a :@
+        b :@
+        return: int
+        order:
+            left :@int (cast: (@int) a)
+            right :@int (cast: (@int) b)
+            calls := calls + 1
+            return: (left@ - right@) * sign
+        plain:
+            left :@int (cast: (@int) a)
+            right :@int (cast: (@int) b)
+            return: left@ - right@
+    return: int
+    run:
+        x :[4]int [3 1 4 2]
+        c.qsort(@x[0] 4U sizeof(int) (cast: (@) @(pair\order)))
+        if: x[0] != 1 || x[1] != 2 || x[2] != 3 || x[3] != 4
+            return: 1
+        if: calls = 0
+            return: 2
+        sign := 0 - 1
+        c.qsort(@x[0] 4U sizeof(int) (cast: (@) @(pair\order)))
+        if: x[0] != 4 || x[1] != 3 || x[2] != 2 || x[3] != 1
+            return: 3
+        c.qsort(@x[0] 4U sizeof(int) (cast: (@) @(pair\plain)))
+        if: x[0] != 1 || x[3] != 4
+            return: 4
+        return: 0
+end: CallbackHidden

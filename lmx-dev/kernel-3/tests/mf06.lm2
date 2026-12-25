@@ -1,0 +1,26 @@
+include: "<stddef.h>"
+
+# moveField, case 6: onto its own slot. Item is Box's cell 0 and its parent is Box; moveField(item box 0) changes nothing: cell 0 still holds Item,
+# the parent is still Box. 0 where all are right; 1..2 name the failed check.
+MF06:
+    import: @layout
+    Item:
+        value :int 1
+    Box:
+        first :@ 0
+        second :@ 0
+    return: int
+    run:
+        item :lmx @Item
+        box :lmx @Box
+        sys.changeParent(item box)
+        itemp :@KernelLmx (cast: (@KernelLmx) @Item)
+        boxp :@KernelLmx (cast: (@KernelLmx) @Box)
+        bcells :@@ (cast: (@@) boxp\storage)
+        bcells[0] := (cast: (@) @Item)
+        moveField(item box 0)
+        if: bcells[0] != (cast: (@) @Item)
+            return: 1
+        if: itemp\parent != boxp
+            return: 2
+        return: 0

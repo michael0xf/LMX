@@ -1,0 +1,20 @@
+include: "<pthread.h>"
+# the same on a method that reads no graph: its own address, on any thread
+CallbackPlain:
+    import: @layout
+    body:
+        argument :@
+        return: @
+        read:
+            place :@int (cast: (@int) argument)
+            place[0] := 7
+            return: 0
+    return: int
+    run:
+        thread :c.pthread_t sys.c\zero(c.pthread_t)
+        got :int 0
+        if: c.pthread_create(@thread 0 (cast: (@) @(body\read)) (cast: (@) @got)) != 0
+            return: 1
+        c.pthread_join(thread 0)
+        return: got
+end: CallbackPlain

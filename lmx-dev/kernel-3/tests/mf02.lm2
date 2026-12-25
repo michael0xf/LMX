@@ -1,0 +1,41 @@
+include: "<stddef.h>"
+
+# moveField, case 2: into an occupied element. Box's cell 0 holds Old (its parent is Box); moveField(item box 0) puts Item there, Old keeps its
+# own parent header (Box), Item's parent becomes Box, and Former's cell 0 is emptied. 0 where all are right; 1..4 name the failed check.
+MF02:
+    import: @layout
+    Item:
+        value :int 1
+    Old:
+        value :int 2
+    Former:
+        cell :@ 0
+    Box:
+        first :@ 0
+        second :@ 0
+    return: int
+    run:
+        item :lmx @Item
+        old :lmx @Old
+        former :lmx @Former
+        box :lmx @Box
+        sys.changeParent(item former)
+        sys.changeParent(old box)
+        itemp :@KernelLmx (cast: (@KernelLmx) @Item)
+        oldp :@KernelLmx (cast: (@KernelLmx) @Old)
+        formerp :@KernelLmx (cast: (@KernelLmx) @Former)
+        boxp :@KernelLmx (cast: (@KernelLmx) @Box)
+        fcells :@@ (cast: (@@) formerp\storage)
+        fcells[0] := (cast: (@) @Item)
+        bcells :@@ (cast: (@@) boxp\storage)
+        bcells[0] := (cast: (@) @Old)
+        moveField(item box 0)
+        if: bcells[0] != (cast: (@) @Item)
+            return: 1
+        if: oldp\parent != boxp
+            return: 2
+        if: itemp\parent != boxp
+            return: 3
+        if: fcells[0] != 0
+            return: 4
+        return: 0

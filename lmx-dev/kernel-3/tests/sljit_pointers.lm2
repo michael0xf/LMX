@@ -1,0 +1,471 @@
+include: "<stddef.h>"
+include: "<string.h>"
+
+# SLJIT, pointer TYPEs (design slice 3, step 1): each method gives one number, and leaves one store, by the C of the program and by the code SLJIT made of its L1 text.
+# A pointee the module does not describe is void: the pointer is a word, and nothing is read through it. The interpreter has no C pointer to be handed here.
+Probe:
+    g_bytes:
+        @byte: p
+        int: i
+        return: int
+        bytes:
+            return: p[i] + p[i + 1] * 256
+    ---
+    g_signed:
+        @schar: p
+        int: i
+        return: int
+        signed:
+            return: p[i] * 3 + p[i + 2]
+    ---
+    g_halves:
+        @short: p
+        int: i
+        return: int
+        halves:
+            return: p[i] - p[i + 1]
+    ---
+    g_unsigned_halves:
+        @ushort: p
+        int: i
+        return: int
+        unsigned_halves:
+            return: p[i] + p[i + 1]
+    ---
+    g_words:
+        @uint: p
+        int: i
+        return: int
+        words:
+            return: (cast: (int) (p[i] >> 4))
+    ---
+    g_recast:
+        @int: p
+        int: i
+        return: int
+        recast:
+            q :@byte (cast: (@byte) p)
+            r :@ q
+            s :@int (cast: (@int) r)
+            return: q[i] + q[i + 1] * 256 + s[i]
+    ---
+    g_opaque:
+        @KernelLmx: x
+        @KernelLmx: y
+        return: int
+        opaque:
+            return: x = y ? 1 : 2
+    ---
+    g_unnamed:
+        @@: table
+        int: i
+        return: int
+        unnamed:
+            q :@ table[i]
+            return: q = 0 ? 5 : 7
+    ---
+    g_null:
+        @byte: p
+        int: i
+        return: int
+        null:
+            q :@byte 0
+            if: i > 3
+                q := p
+            return: q = 0 ? 11 : q[i]
+    ---
+    g_stores:
+        @uchar: p
+        int: v
+        return: int
+        stores:
+            p[1] := v
+            p[2] := v * 3
+            p[3] += 250
+            p[4]++
+            return: p[1] + p[2] * 256 + p[3] * 65536
+    ---
+    g_short_stores:
+        @short: p
+        int: v
+        return: int
+        short_stores:
+            p[0] := v
+            p[1] := v - 40000
+            p[2] += v
+            return: p[0] + p[1] + p[2]
+    ---
+
+SljitPointers:
+    import: @layout
+    Shape0:
+        @byte: p
+        int: i
+        return: int
+    S0 :: @Shape0
+    Shape1:
+        @schar: p
+        int: i
+        return: int
+    S1 :: @Shape1
+    Shape2:
+        @short: p
+        int: i
+        return: int
+    S2 :: @Shape2
+    Shape3:
+        @ushort: p
+        int: i
+        return: int
+    S3 :: @Shape3
+    Shape4:
+        @uint: p
+        int: i
+        return: int
+    S4 :: @Shape4
+    Shape5:
+        @int: p
+        int: i
+        return: int
+    S5 :: @Shape5
+    Shape6:
+        @KernelLmx: x
+        @KernelLmx: y
+        return: int
+    S6 :: @Shape6
+    Shape7:
+        @@: table
+        int: i
+        return: int
+    S7 :: @Shape7
+    Shape8:
+        @byte: p
+        int: i
+        return: int
+    S8 :: @Shape8
+    Shape9:
+        @uchar: p
+        int: v
+        return: int
+    S9 :: @Shape9
+    Shape10:
+        @short: p
+        int: v
+        return: int
+    S10 :: @Shape10
+    node_word:
+        structure :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        named:
+            return: SljitEmit\node_word\named(structure word)
+    ---
+    # a buffer of 64 bytes, the same for both roads: no byte of it is 0 and both signs of a byte stand in it
+    filled:
+        to :@byte
+        return: int
+        with:
+            i :int 0
+            while: i < 64
+                to[i] := (cast: (byte) (i * 37 + 201))
+                i += 1
+            return: 0
+    ---
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "Probe:\n    g_bytes:\n        @byte: p\n        int: i\n        return: int\n        bytes:\n            return: p[i] + p[i + 1] * 256\n    ---\n    g_signed:\n        @schar: p\n        int: i\n        return: int\n        signed:\n            return: p[i] * 3 + p[i + 2]\n    ---\n    g_halves:\n        @short: p\n        int: i\n        return: int\n        halves:\n            return: p[i] - p[i + 1]\n    ---\n    g_unsigned_halves:\n        @ushort: p\n        int: i\n        return: int\n        unsigned_halves:\n            return: p[i] + p[i + 1]\n    ---\n    g_words:\n        @uint: p\n        int: i\n        return: int\n        words:\n            return: (cast: (int) (p[i] >> 4))\n    ---\n    g_recast:\n        @int: p\n        int: i\n        return: int\n        recast:\n            q :@byte (cast: (@byte) p)\n            r :@ q\n            s :@int (cast: (@int) r)\n            return: q[i] + q[i + 1] * 256 + s[i]\n    ---\n    g_opaque:\n        @KernelLmx: x\n        @KernelLmx: y\n        return: int\n        opaque:\n            return: x = y ? 1 : 2\n    ---\n    g_unnamed:\n        @@: table\n        int: i\n        return: int\n        unnamed:\n            q :@ table[i]\n            return: q = 0 ? 5 : 7\n    ---\n    g_null:\n        @byte: p\n        int: i\n        return: int\n        null:\n            q :@byte 0\n            if: i > 3\n                q := p\n            return: q = 0 ? 11 : q[i]\n    ---\n    g_stores:\n        @uchar: p\n        int: v\n        return: int\n        stores:\n            p[1] := v\n            p[2] := v * 3\n            p[3] += 250\n            p[4]++\n            return: p[1] + p[2] * 256 + p[3] * 65536\n    ---\n    g_short_stores:\n        @short: p\n        int: v\n        return: int\n        short_stores:\n            p[0] := v\n            p[1] := v - 40000\n            p[2] += v\n            return: p[0] + p[1] + p[2]\n    ---\nProbe\\g_bytes\\bytes(0, 0)\nProbe\\g_signed\\signed(0, 0)\nProbe\\g_halves\\halves(0, 0)\nProbe\\g_unsigned_halves\\unsigned_halves(0, 0)\nProbe\\g_words\\words(0, 0)\nProbe\\g_recast\\recast(0, 0)\nProbe\\g_opaque\\opaque(0, 0)\nProbe\\g_unnamed\\unnamed(0, 0)\nProbe\\g_null\\null(0, 0)\nProbe\\g_stores\\stores(0, 0)\nProbe\\g_short_stores\\short_stores(0, 0)\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 2
+        made :@KernelLmx sys.translate(graph)
+        if: made = 0
+            return: 3
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) != 0U || answer\l1 = 0
+            return: 4
+        lowered :@KernelLmx sys.fromLmx(arena answer\l1)
+        if: lowered = 0
+            return: 5
+        probe :@KernelLmx SljitPointers\node_word\named(lowered "Probe")
+        if: probe = 0
+            return: 6
+        one :@byte (cast: (@byte) Memory\count_size\allocate(64U 1U))
+        other :@byte (cast: (@byte) Memory\count_size\allocate(64U 1U))
+        if: one = 0 || other = 0
+            return: 7
+        fault :int 0
+        wrong :int 0
+        group_bytes :@KernelLmx SljitPointers\node_word\named(probe "g_bytes")
+        if: group_bytes = 0
+            return: 100
+        fault := 0
+        code_bytes :@ SljitEmit\method\compile(group_bytes, SljitPointers\node_word\named(group_bytes "bytes"), @fault)
+        if: code_bytes = 0 || fault != 0
+            c.printf("bytes: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_bytes :@S0 code_bytes
+            k_bytes :int 0
+            seen_bytes :int 0
+            while: k_bytes < 8 && seen_bytes = 0
+                k :int k_bytes
+                SljitPointers\filled\with(one)
+                SljitPointers\filled\with(other)
+                expected :int Probe\g_bytes\bytes((cast: (@byte) one), k)
+                got :int f_bytes((cast: (@byte) other), k)
+                if: got != expected || c.memcmp(one other 64U) != 0
+                    c.printf("bytes(%d): C %d, SLJIT %d\n" k expected got)
+                    seen_bytes := 1
+                k_bytes += 1
+            wrong += seen_bytes
+            c.sljit_free_code(code_bytes, 0)
+        group_signed :@KernelLmx SljitPointers\node_word\named(probe "g_signed")
+        if: group_signed = 0
+            return: 101
+        fault := 0
+        code_signed :@ SljitEmit\method\compile(group_signed, SljitPointers\node_word\named(group_signed "signed"), @fault)
+        if: code_signed = 0 || fault != 0
+            c.printf("signed: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_signed :@S1 code_signed
+            k_signed :int 0
+            seen_signed :int 0
+            while: k_signed < 8 && seen_signed = 0
+                k :int k_signed
+                SljitPointers\filled\with(one)
+                SljitPointers\filled\with(other)
+                expected :int Probe\g_signed\signed((cast: (@schar) one), k)
+                got :int f_signed((cast: (@schar) other), k)
+                if: got != expected || c.memcmp(one other 64U) != 0
+                    c.printf("signed(%d): C %d, SLJIT %d\n" k expected got)
+                    seen_signed := 1
+                k_signed += 1
+            wrong += seen_signed
+            c.sljit_free_code(code_signed, 0)
+        group_halves :@KernelLmx SljitPointers\node_word\named(probe "g_halves")
+        if: group_halves = 0
+            return: 102
+        fault := 0
+        code_halves :@ SljitEmit\method\compile(group_halves, SljitPointers\node_word\named(group_halves "halves"), @fault)
+        if: code_halves = 0 || fault != 0
+            c.printf("halves: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_halves :@S2 code_halves
+            k_halves :int 0
+            seen_halves :int 0
+            while: k_halves < 8 && seen_halves = 0
+                k :int k_halves
+                SljitPointers\filled\with(one)
+                SljitPointers\filled\with(other)
+                expected :int Probe\g_halves\halves((cast: (@short) one), k)
+                got :int f_halves((cast: (@short) other), k)
+                if: got != expected || c.memcmp(one other 64U) != 0
+                    c.printf("halves(%d): C %d, SLJIT %d\n" k expected got)
+                    seen_halves := 1
+                k_halves += 1
+            wrong += seen_halves
+            c.sljit_free_code(code_halves, 0)
+        group_unsigned_halves :@KernelLmx SljitPointers\node_word\named(probe "g_unsigned_halves")
+        if: group_unsigned_halves = 0
+            return: 103
+        fault := 0
+        code_unsigned_halves :@ SljitEmit\method\compile(group_unsigned_halves, SljitPointers\node_word\named(group_unsigned_halves "unsigned_halves"), @fault)
+        if: code_unsigned_halves = 0 || fault != 0
+            c.printf("unsigned_halves: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_unsigned_halves :@S3 code_unsigned_halves
+            k_unsigned_halves :int 0
+            seen_unsigned_halves :int 0
+            while: k_unsigned_halves < 8 && seen_unsigned_halves = 0
+                k :int k_unsigned_halves
+                SljitPointers\filled\with(one)
+                SljitPointers\filled\with(other)
+                expected :int Probe\g_unsigned_halves\unsigned_halves((cast: (@ushort) one), k)
+                got :int f_unsigned_halves((cast: (@ushort) other), k)
+                if: got != expected || c.memcmp(one other 64U) != 0
+                    c.printf("unsigned_halves(%d): C %d, SLJIT %d\n" k expected got)
+                    seen_unsigned_halves := 1
+                k_unsigned_halves += 1
+            wrong += seen_unsigned_halves
+            c.sljit_free_code(code_unsigned_halves, 0)
+        group_words :@KernelLmx SljitPointers\node_word\named(probe "g_words")
+        if: group_words = 0
+            return: 104
+        fault := 0
+        code_words :@ SljitEmit\method\compile(group_words, SljitPointers\node_word\named(group_words "words"), @fault)
+        if: code_words = 0 || fault != 0
+            c.printf("words: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_words :@S4 code_words
+            k_words :int 0
+            seen_words :int 0
+            while: k_words < 8 && seen_words = 0
+                k :int k_words
+                SljitPointers\filled\with(one)
+                SljitPointers\filled\with(other)
+                expected :int Probe\g_words\words((cast: (@uint) one), k)
+                got :int f_words((cast: (@uint) other), k)
+                if: got != expected || c.memcmp(one other 64U) != 0
+                    c.printf("words(%d): C %d, SLJIT %d\n" k expected got)
+                    seen_words := 1
+                k_words += 1
+            wrong += seen_words
+            c.sljit_free_code(code_words, 0)
+        group_recast :@KernelLmx SljitPointers\node_word\named(probe "g_recast")
+        if: group_recast = 0
+            return: 105
+        fault := 0
+        code_recast :@ SljitEmit\method\compile(group_recast, SljitPointers\node_word\named(group_recast "recast"), @fault)
+        if: code_recast = 0 || fault != 0
+            c.printf("recast: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_recast :@S5 code_recast
+            k_recast :int 0
+            seen_recast :int 0
+            while: k_recast < 8 && seen_recast = 0
+                k :int k_recast
+                SljitPointers\filled\with(one)
+                SljitPointers\filled\with(other)
+                expected :int Probe\g_recast\recast((cast: (@int) one), k)
+                got :int f_recast((cast: (@int) other), k)
+                if: got != expected || c.memcmp(one other 64U) != 0
+                    c.printf("recast(%d): C %d, SLJIT %d\n" k expected got)
+                    seen_recast := 1
+                k_recast += 1
+            wrong += seen_recast
+            c.sljit_free_code(code_recast, 0)
+        group_opaque :@KernelLmx SljitPointers\node_word\named(probe "g_opaque")
+        if: group_opaque = 0
+            return: 106
+        fault := 0
+        code_opaque :@ SljitEmit\method\compile(group_opaque, SljitPointers\node_word\named(group_opaque "opaque"), @fault)
+        if: code_opaque = 0 || fault != 0
+            c.printf("opaque: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_opaque :@S6 code_opaque
+            k_opaque :int 0
+            seen_opaque :int 0
+            while: k_opaque < 8 && seen_opaque = 0
+                k :int k_opaque
+                SljitPointers\filled\with(one)
+                SljitPointers\filled\with(other)
+                expected :int Probe\g_opaque\opaque((cast: (@KernelLmx) one), (cast: (@KernelLmx) (one + k)))
+                got :int f_opaque((cast: (@KernelLmx) one), (cast: (@KernelLmx) (one + k)))
+                if: got != expected || c.memcmp(one other 64U) != 0
+                    c.printf("opaque(%d): C %d, SLJIT %d\n" k expected got)
+                    seen_opaque := 1
+                k_opaque += 1
+            wrong += seen_opaque
+            c.sljit_free_code(code_opaque, 0)
+        group_unnamed :@KernelLmx SljitPointers\node_word\named(probe "g_unnamed")
+        if: group_unnamed = 0
+            return: 107
+        fault := 0
+        code_unnamed :@ SljitEmit\method\compile(group_unnamed, SljitPointers\node_word\named(group_unnamed "unnamed"), @fault)
+        if: code_unnamed = 0 || fault != 0
+            c.printf("unnamed: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_unnamed :@S7 code_unnamed
+            k_unnamed :int 0
+            seen_unnamed :int 0
+            while: k_unnamed < 8 && seen_unnamed = 0
+                k :int k_unnamed
+                SljitPointers\filled\with(one)
+                SljitPointers\filled\with(other)
+                expected :int Probe\g_unnamed\unnamed((cast: (@@) one), k)
+                got :int f_unnamed((cast: (@@) other), k)
+                if: got != expected || c.memcmp(one other 64U) != 0
+                    c.printf("unnamed(%d): C %d, SLJIT %d\n" k expected got)
+                    seen_unnamed := 1
+                k_unnamed += 1
+            wrong += seen_unnamed
+            c.sljit_free_code(code_unnamed, 0)
+        group_null :@KernelLmx SljitPointers\node_word\named(probe "g_null")
+        if: group_null = 0
+            return: 108
+        fault := 0
+        code_null :@ SljitEmit\method\compile(group_null, SljitPointers\node_word\named(group_null "null"), @fault)
+        if: code_null = 0 || fault != 0
+            c.printf("null: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_null :@S8 code_null
+            k_null :int 0
+            seen_null :int 0
+            while: k_null < 8 && seen_null = 0
+                k :int k_null
+                SljitPointers\filled\with(one)
+                SljitPointers\filled\with(other)
+                expected :int Probe\g_null\null((cast: (@byte) one), k)
+                got :int f_null((cast: (@byte) other), k)
+                if: got != expected || c.memcmp(one other 64U) != 0
+                    c.printf("null(%d): C %d, SLJIT %d\n" k expected got)
+                    seen_null := 1
+                k_null += 1
+            wrong += seen_null
+            c.sljit_free_code(code_null, 0)
+        group_stores :@KernelLmx SljitPointers\node_word\named(probe "g_stores")
+        if: group_stores = 0
+            return: 109
+        fault := 0
+        code_stores :@ SljitEmit\method\compile(group_stores, SljitPointers\node_word\named(group_stores "stores"), @fault)
+        if: code_stores = 0 || fault != 0
+            c.printf("stores: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_stores :@S9 code_stores
+            k_stores :int 0
+            seen_stores :int 0
+            while: k_stores < 8 && seen_stores = 0
+                k :int k_stores
+                SljitPointers\filled\with(one)
+                SljitPointers\filled\with(other)
+                expected :int Probe\g_stores\stores((cast: (@uchar) one), k * 119)
+                got :int f_stores((cast: (@uchar) other), k * 119)
+                if: got != expected || c.memcmp(one other 64U) != 0
+                    c.printf("stores(%d): C %d, SLJIT %d\n" k expected got)
+                    seen_stores := 1
+                k_stores += 1
+            wrong += seen_stores
+            c.sljit_free_code(code_stores, 0)
+        group_short_stores :@KernelLmx SljitPointers\node_word\named(probe "g_short_stores")
+        if: group_short_stores = 0
+            return: 110
+        fault := 0
+        code_short_stores :@ SljitEmit\method\compile(group_short_stores, SljitPointers\node_word\named(group_short_stores "short_stores"), @fault)
+        if: code_short_stores = 0 || fault != 0
+            c.printf("short_stores: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_short_stores :@S10 code_short_stores
+            k_short_stores :int 0
+            seen_short_stores :int 0
+            while: k_short_stores < 8 && seen_short_stores = 0
+                k :int k_short_stores
+                SljitPointers\filled\with(one)
+                SljitPointers\filled\with(other)
+                expected :int Probe\g_short_stores\short_stores((cast: (@short) one), k * 9001)
+                got :int f_short_stores((cast: (@short) other), k * 9001)
+                if: got != expected || c.memcmp(one other 64U) != 0
+                    c.printf("short_stores(%d): C %d, SLJIT %d\n" k expected got)
+                    seen_short_stores := 1
+                k_short_stores += 1
+            wrong += seen_short_stores
+            c.sljit_free_code(code_short_stores, 0)
+        Memory\address\free(one)
+        Memory\address\free(other)
+        if: wrong != 0
+            c.printf("sljit pointers: %d methods wrong\n" wrong)
+            return: 1
+        c.printf("sljit pointers: 11 methods, C = SLJIT, values and stores\n")
+        return: 0
+end: SljitPointers

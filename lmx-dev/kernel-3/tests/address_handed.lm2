@@ -1,0 +1,31 @@
+# the address of a method that needs a place of an owner above, handed to calls of a method, bare and under a cast; one that needs none is kept and called
+AddressHandedData:
+    x :int 1
+AddressHanded:
+    import: @layout
+    calls :int 5
+    lexical:
+        lexical :@KernelLmx
+        return: int
+        bump:
+            calls := calls + 1
+            return: calls
+    bare:
+        lexical :@KernelLmx
+        return: int
+        plain:
+            return: 7
+    keep:
+        entry :@
+        return: int
+        given:
+            return: (cast: (int) (entry = 0))
+    return: int
+    run:
+        entry :@Calls\Host @(bare\plain)
+        if: keep\given((cast: (@) @(lexical\bump))) != 0
+            return: 1
+        if: keep\given(@(lexical\bump)) != 0
+            return: 2
+        return: entry(@AddressHandedData)
+end: AddressHanded

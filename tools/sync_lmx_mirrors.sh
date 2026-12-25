@@ -132,10 +132,25 @@ def repo_links(text):
                   "https://gitlab.com/michael0xf/lmx", text)
 
 
+# Читатель берёт недостающий файл с опубликованного сайта GitHub. Строка const publishedSite сохраняет этот адрес
+# на всех зеркалах: замены сайтов и репозитория её не трогают.
+PUBLISHED_LINE = re.compile(r"^[ \t]*const publishedSite = new URL\(\"https://michael0xf\.github\.io/LMX/\"\);[^\n]*$", re.M)
+
+
 def fix(text):
+    kept = []
+
+    def keep(match):
+        kept.append(match.group(0))
+        return f"__LMX_PUBLISHED_SITE_{len(kept) - 1}__"
+
+    text = PUBLISHED_LINE.sub(keep, text)
     for old, new in sites:
         text = text.replace(old, new)
-    return repo_links(text)
+    text = repo_links(text)
+    for index, line in enumerate(kept):
+        text = text.replace(f"__LMX_PUBLISHED_SITE_{index}__", line)
+    return text
 
 
 targets = [root / name for name in ("index.html", "404.html", "robots.txt", "LICENSE")]
@@ -312,6 +327,8 @@ if missing:
 # citations in operator pages (upstream source links) are intentional content.
 # Ссылки на коммит (blob/tree и 40 знаков) остаются на GitHub по правилу: их не считаем ошибкой.
 site_needle = "https://michael0xf.github.io/"
+# Адрес опубликованного сайта GitHub в строке const publishedSite (html/reader.js) оставлен намеренно: это не забытый адрес.
+published_line = re.compile(r"^[ \t]*const publishedSite = new URL\(\"https://michael0xf\.github\.io/LMX/\"\);[^\n]*$", re.M)
 github_link = re.compile(r"https://github\.com/michael0xf/[^\s\"'<>)\]\\`]*")
 commit_path = re.compile(r"/(?:blob|tree)/[0-9a-f]{40}(?![0-9a-f])")
 src_html = source / "html"
@@ -335,7 +352,8 @@ for label, root in (("bitbucket mirror", bitbucket), ("gitlab/lmx", gitlab), ("p
                 text = path.read_text(encoding="utf-8")
             except (UnicodeDecodeError, OSError):
                 continue
-            if site_needle in text or any(not commit_path.search(link) for link in github_link.findall(text)):
+            checked = published_line.sub("", text)
+            if site_needle in checked or any(not commit_path.search(link) for link in github_link.findall(checked)):
                 hits.append(rel.as_posix())
     if extras:
         sample = ", ".join(extras[:8])
@@ -414,6 +432,12 @@ for dirpath, dirnames, filenames in os.walk(mirror, topdown=True):
 print(f"pruned {removed} stale mirror files not in source")
 PY
     localize_mirror "$mirror" "$host" "$source_dir"
+    # Строка const publishedSite в html/reader.js должна остаться с адресом опубликованного сайта GitHub на каждом зеркале:
+    # иначе читатель искал бы недостающий файл у самого зеркала. Проверка до сборки и отправки: при ошибке выход.
+    if ! grep -Fq 'const publishedSite = new URL("https://michael0xf.github.io/LMX/");' "$mirror/html/reader.js"; then
+        printf '%s: в html/reader.js пропал адрес опубликованного сайта GitHub (const publishedSite). Ничего не отправлено.\n' "$mirror" >&2
+        exit 1
+    fi
     # Sitemap берёт базовый адрес из локализованного robots.txt зеркала.
     build_index "$mirror"
 done

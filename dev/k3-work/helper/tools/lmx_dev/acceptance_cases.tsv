@@ -488,7 +488,7 @@ root_dot_seven	root_dot_seven.lm2	-	7	a root line that calls by the dot runs: th
 post_timeout	post_timeout.lm2	PostTimeout\turn	0	timeout: and unanswered: of a post: in time, late, by names, a Thread that stopped
 root_kernel_name	../programs/root_kernel_name.lm2	RootKernelName\run	0	a root name that a kernel method uses for itself
 decimal_compare_signs	decimal_compare_signs.lm2	DecimalCompareSigns\run	0	packages: numbers; comparisons of two decimals and the signs of one by the library
-group_return_not_written	group_return_not_written.lm2	GroupReturnNotWritten\run	refused:15 a group returned by a call, assigned to a group in GroupReturnNotWritten\run	a group return assigned to a group of locals, from e099: a form not written yet (refused 11 on d91c2a732: different numbers of places)
+group_return_not_written	group_return_not_written.lm2	GroupReturnNotWritten\run	refused:15 a call that can fail inside a larger expression) run in GroupReturnNotWritten\run	a group return assigned to a group of locals, from e099: the group is taken since 198, the call that throws before it is not written yet
 nil_not_written	nil_not_written.lm2	NilNotWritten\run	refused:15 a form is not written yet: name nil in operators\acceleration	nil in an operator, from e074: a form not written yet (refused 11 on d91c2a732: the name is not declared nil)
 catalogue_calls_start	catalogue_calls_start.lm2	CatalogueCallsStart\run	0	the program behind the calls of the catalogue is translated and starts
 rows_interpreted	rows_interpreted.lm2	RowsInterpreted\run	0	the interpreter calls kernel methods by their rows
@@ -622,8 +622,8 @@ root_field_copy	../programs/root_field_copy.lm2	RootFieldCopy\run	0	an Array fie
 type_written	type_written.lm2	TypeWritten\run	0	a TYPE written as a value is the shared description that type(x) reads (:2054)
 sqlite_methods	../programs/sqlite_methods.lm2	SqliteMethods\run	0	packages: sqlite; one case for each method of the package on ":memory:"
 bigint_print	bigint_print.lm2	BigintPrintCheck\run	0	bigint fields of any length printed as their digits, read back the same
-bigint_method_local	bigint_method_local.lm2	BigintMethodLocal\run	refused:15 a bigint is not written in the code of a method yet in BigintMethodLocal\Probe\calc	a method declares x :bigint 5: a bigint is not written in the code of a method yet
-bigint_into_int	bigint_into_int.lm2	BigintIntoInt\run	refused:15 a bigint is not written in the code of a method yet in BigintIntoInt\run	a data field of type bigint read into an int place (n :int Amounts\big): refused, never an address; no row of the conversion table for these TYPEs
+bigint_method_local	bigint_method_local.lm2	BigintMethodLocal\run	0	packages: numbers sljit; a method declares x :bigint 5 (step 3)
+bigint_into_int	bigint_into_int.lm2	BigintIntoInt\run	refused:11	a data field of type bigint read into an int place: the conversion table has no route
 bigint_into_pointer	bigint_into_pointer.lm2	BigintIntoPointer\run	refused:15	a data field of type bigint read into a pointer place of uint32_t Arrays (p :@[]uint32_t Amounts\big): refused; no row of the conversion table for these TYPEs
 type_block_of_structure	type_block_of_structure.lm2	TypeBlockOfStructure\run	0	T bound to pointers to a Structure in a block declaration: fields read by the target, C holds records
 root_cast_forms	root_cast_forms.lm2	RootCast\run	0	one cast in three writings
@@ -645,3 +645,42 @@ level_wide	level_wide.lm2	LevelWide\run	0	Fifth: a method of the interpreter wit
 interpreter_index	interpreter_index.lm2	InterpreterIndex\run	0	an index after an expression, (cast: (@T) x)[i], parent(p) and sys.alignof(T) in the interpreter
 interpreter_heads	interpreter_heads.lm2	InterpreterHeads\run	0	a block of declarations under a pointer TYPE of any level, @@: and @@int:, and a text with braces, in the interpreter
 interpreter_sizeof	interpreter_sizeof.lm2	InterpreterSizeof\run	0	the sizeof of an expression: computed for its TYPE where nothing changes, refused in words where it calls, a path, assigns, steps, or divides by what is not a written number other than zero
+array_two_axes_index	array_two_axes_index.lm2	ArrayTwoAxesIndex\run	0	an Array of two axes, `m :[2][3]int`, by adjacent indices `m[i][j]` (the spec's rule of canonical Array types: row-major linear index k = i * 3 + j, a single index is flat, so `m[0][3]` is `m[1][0]`): read and written by a variable first index (`m[i][2]`), a variable second index (`m[1][j]`) and both (`m[i][j]`); such an element as the actual of a call (`Echo	ake(m[i][2])`); `m[k]` of the same element as `m[r][c]`; `m[0][3]` against `m[1][0]`; run returns 0, else the number of the check
+interpreter_through	interpreter_through.lm2	InterpreterThrough\run	0	a call inside of a path, a\f(x)\field, and a text with braces among the actuals, in the interpreter
+interpreter_kept	interpreter_kept.lm2	InterpreterKept\run	0	machine code changes the graph between two calls of one interpreted method, whose outer names the interpreter keeps
+os_native_rows	os_native_rows.lm2	OsNativeRows\run	0	the native rows of the methods under os: go to the branch of the platform of the program, and to default where it lacks the name
+root_e099	root_e099.lm2	E099\run	refused:15	a returned group behind a call that throws, not written yet
+root_group_count	root_group_count.lm2	GroupReturnB\run	refused:11	a group returned by a call, assigned to a group
+root_group_next	root_group_next.lm2	GroupReturnE\run	refused:15	an operation whose operands only a conversion joins, not written yet
+root_group_swap	root_group_swap.lm2	GroupReturnC\run	0	a group returned by a call, assigned to a group
+root_group_three	root_group_three.lm2	GroupReturnA\run	0	a group returned by a call, assigned to a group
+root_group_twice	root_group_twice.lm2	GroupReturnD\run	refused:15	an operation whose operands only a conversion joins, not written yet
+interpreter_owner	interpreter_owner.lm2	InterpreterOwner\run	0	a method in a group that no call has entered reads the inputs of the nearest active owner, a nearer name of the group between first; compared with the same text compiled
+root_book_p_e099	root_book_p_e099.lm2	P_E099_NOTHROWS\run	0	example 99 without throws: a group of three elements returned (book :1857)
+refused_named_group	refused_named_group.lm2	RefusedNamedGroup\run	refused:11 the call names an input the method does not have in RefusedNamedGroup\run	a round group of one assignment is the named actual, refused where there is no such input
+interpreter_parent	interpreter_parent.lm2	InterpreterParent\run	0	sys.changeParent, after which a method reads the DATA of its new parent, and a field that a group declares with an address, in the interpreter
+interpreter_stopped	interpreter_stopped.lm2	InterpreterStopped\run	0	a run of the interpreter on a Thread that is stopped already is refused in words; one asked to stop on the way ends its turn and answers 0
+refused_named_line	refused_named_line.lm2	RefusedNamedLine\run	refused:11 the call names an input the method does not have in RefusedNamedLine\run	a line of one assignment under a head with a field is the named actual, refused where there is no such input
+bigint_signs	bigint_signs.lm2	BigintSigns\run	0	packages: numbers; the signs of bigint, op=, ++ and --, **, numerals of any length, an int beside
+bigint_add_sub	bigint_add_sub.lm2	BigintAddSub\run	0	packages: numbers; the signs of bigint under + - and += -=, carries across the 32-bit limbs
+bigint_mul	bigint_mul.lm2	BigintMul\run	0	packages: numbers; the signs of bigint under *, zero is 0 and not -0, *=
+bigint_divide	bigint_divide.lm2	BigintDivide\run	0	packages: numbers; bigint / and % truncate toward zero as in C, the identity of division, /=
+bigint_compare	bigint_compare.lm2	BigintCompare\run	0	packages: numbers; the six comparisons of bigint over signs, lengths and equal values
+bigint_unary_place	bigint_unary_place.lm2	BigintUnaryPlace\run	0	packages: numbers; unary - and +, -0 is 0, ++ and -- of places, a copy is not changed, one 0x numeral
+bigint_int_beside	bigint_int_beside.lm2	BigintIntBeside\run	0	packages: numbers; a bigint beside an int (the int goes to bigint), op= with an int, one octal numeral
+bigint_methods	bigint_methods.lm2	BigintMethods\run	0	packages: numbers; bigint parameters and a bigint return, recursion 30 deep (30!)
+bigint_power	bigint_power.lm2	BigintPower\run	0	packages: numbers; ** with an int exponent, n = 0 gives 1, the grouping of the book
+sodium_vectors	../../libraries/sodium/tests/sodium_vectors.lm2	SodiumVectors\run	0	packages: sodium; libsodium 1.0.22 by TinyCC, 13 checks: RFC 8439 (Poly1305), the XChaCha draft, BLAKE2b-512 of "abc", witnesses of Ubuntu 1.0.18 (Argon2id, XChaCha), the page protection of sodium_malloc
+array_three_axes	array_three_axes.lm2	ArrayThreeAxes\run	0	three and four coordinates are one flat row-major index (:2038), read, written, as an actual, with variable indexes
+c_rows_forms	c_rows_forms.lm2	CRowsForms\run	0	mac: a wrapper and a row for each form of a call of C that a program writes
+iterate_square	iterate_square.lm2	IterateSquare\run	0	the book's iterate with a body of one expression in square brackets: 6
+refused_iterate_line	refused_iterate_line.lm2	RefusedIterateLine\run	refused:11 the call names an input the method does not have total in numbers\demo	one line of a block is the named actual; told by the name before the right side
+refused_iterate_seven	refused_iterate_seven.lm2	RefusedIterateSeven\run	refused:11 the call names an input the method does not have total in numbers\demo	`total := 7` as the one line of a block is the named actual, not a body
+owner_lent	owner_lent.lm2	OwnerLent\run	0	the parent of the translated text is only lent: a program place above it is refused by words
+owner_given	owner_given.lm2	OwnerGiven\run	0	the program gives the text its parent first: the l1, S an input of its R0
+interpreter_alias	interpreter_alias.lm2	InterpreterAlias\run	0	a TYPE named by a path or by an alias of a path, and a pointer of one signature given into a place of another, in the interpreter
+interpreter_live	interpreter_live.lm2	InterpreterLive\run	0	a method of the live graph with two actuals, by its machine code: its answer has no word of a TYPE before it (seen under guarded memory)
+interpreter_standing	interpreter_standing.lm2	InterpreterStanding\run	0	the arena of a run of the interpreter is not collected under it
+interpreter_turns_hold	interpreter_turns_hold.lm2	TurnsHold\run	0	a Thread whose interpreted algorithm ends each turn by sys.endturn() holds after 40 turns what it held after 2
+interpreter_bigint	../programs/interpreter_bigint.lm2	-	0	packages: numbers; bigint in the interpreter: locals, an input, a result, the signs, a made Thread
+ai_message	../programs/ai_message.lm2	AiMessage\run	0	packages: ai; one good message reaches the handler with its id, method and tool arguments, and the method answers the handler code (7); the dump of the permitted node reads back into an equal one; a repeated method is no method (the handler gets none and answers 9); a repeated id, two expressions and a text cut in the middle give 0 and call nothing

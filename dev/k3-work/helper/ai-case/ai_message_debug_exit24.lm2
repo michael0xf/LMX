@@ -1,0 +1,154 @@
+include: "<string.h>"
+
+# DEBUG COPY (helper, 24 December 2026), not shared: the same case as programs/ai_message.lm2, with a line printed at the start of the
+# handler and before each block of run, to see where the exit 24 comes from.
+AiMessage:
+    import: @layout
+    import: @ai
+    return: int
+    Message:
+        client :@
+        arena :@KernelArena
+        action :@KernelLmx
+        id :@char
+        return: int
+        dispatch:
+            Platform.text\line("dispatch: entered")
+            out :@char (cast: (@char) client)
+            out[1] := '1'
+            out[2] := '0'
+            out[3] := '0'
+            AiMessage\Chars\copy(@out[40U] id)
+            Platform.text\line("dispatch: id copied")
+            call :@KernelLmx ai.field\read(arena action "invoke")
+            if: call = 0
+                Platform.text\line("dispatch: no invoke")
+                return: 9
+            params :@KernelLmx 0
+            method :@KernelLmx ai.invocation\read(arena call @params)
+            if: method = 0
+                out[3] := '1'
+                Platform.text\line("dispatch: no method")
+                return: 9
+            Platform.text\line("dispatch: method read")
+            AiMessage\Copy\bytes(@out[72U] method)
+            if: params != 0
+                args :@KernelLmx 0
+                name :@KernelLmx ai.tool\read(arena params @args)
+                AiMessage\Copy\bytes(@out[104U] name)
+                if: args != 0
+                    topic :@KernelLmx ai.field\text(arena args "topic")
+                    AiMessage\Copy\bytes(@out[136U] topic)
+                    limit :@KernelLmx ai.field\read(arena args "max_chars")
+                    digits :@KernelLmx sys.toLmx(arena limit)
+                    AiMessage\Copy\bytes(@out[168U] digits)
+            Platform.text\line("dispatch: arguments copied")
+            dumped :@KernelLmx ai.graph\dump(arena action)
+            AiMessage\Copy\bytes(@out[256U] dumped)
+            Platform.text\line("dispatch: dump copied")
+            back :@KernelLmx sys.fromLmx(arena dumped)
+            if: back != 0
+                reread :@KernelLmx ai.field\read(arena back "invoke")
+                dumped_again :@KernelLmx ai.graph\dump(arena back)
+                method_again :@KernelLmx ai.field\text(arena reread "method")
+                if: reread != 0 && AiMessage\Same\equal(dumped_again dumped) = 1 && AiMessage\Same\equal(method_again method) = 1
+                    out[2] := '1'
+            Platform.text\line("dispatch: returns 7")
+            return: 7
+    Copy:
+        target :@char
+        source :@KernelLmx
+        return: int
+        bytes:
+            target[0] := 0
+            if: source = 0
+                return: 1
+            chars :@char (cast: (@char) source\storage)
+            i :size_t 0U
+            while: i < length(source)
+                target[i] := chars[i]
+                i := i + 1U
+            target[i] := 0
+            return: 1
+    Chars:
+        target :@char
+        source :@char
+        return: int
+        copy:
+            i :size_t 0U
+            while: source[i] != 0
+                target[i] := source[i]
+                i := i + 1U
+            target[i] := 0
+            return: 1
+    Same:
+        left :@KernelLmx
+        right :@KernelLmx
+        return: int
+        equal:
+            if: left = 0 || right = 0 || length(left) != length(right)
+                return: 0
+            a :@char (cast: (@char) left\storage)
+            b :@char (cast: (@char) right\storage)
+            i :size_t 0U
+            while: i < length(left)
+                if: a[i] != b[i]
+                    return: 0
+                i := i + 1U
+            return: 1
+    Clear:
+        buffer :@char
+        return: int
+        all:
+            i :size_t 0U
+            while: i < 1024U
+                buffer[i] := 0
+                i := i + 1U
+            return: 1
+    Send:
+        text :@char
+        buffer :@char
+        return: int
+        deliver:
+            return: ai.message\send(text c.strlen(text) (cast: (@) buffer) @(AiMessage\Message\dispatch))
+    run:
+        return: int
+        buffer :[1024]char
+        Platform.text\line("run: block 1")
+        AiMessage\Clear\all(@buffer[0])
+        if: AiMessage\Send\deliver("message:\n    id: \"list-1\"\n    expression:\n        invoke:\n            method: \"tools/list\"\n", @buffer[0]) != 7
+            Platform.text\line("run: block 1 deliver refused")
+            return: 1
+        if: buffer[1] != '1' || c.strcmp(@buffer[40U] "list-1") != 0 || c.strcmp(@buffer[72U] "tools/list") != 0 || buffer[104U] != 0
+            return: 2
+        Platform.text\line("run: block 1 checks passed")
+        if: buffer[2] != '1' || buffer[256U] = 0
+            return: 3
+        Platform.text\line("run: block 2 start")
+        AiMessage\Clear\all(@buffer[0])
+        if: AiMessage\Send\deliver("message:\n    id: \"rule-1\"\n    expression:\n        invoke:\n            method: \"tools/call\"\n            params:\n                name: \"get_spec_rule\"\n                arguments:\n                    topic: \"runtime.text_api\"\n                    max_chars: 8000\n", @buffer[0]) != 7
+            return: 4
+        if: buffer[1] != '1' || c.strcmp(@buffer[40U] "rule-1") != 0 || c.strcmp(@buffer[72U] "tools/call") != 0
+            return: 5
+        if: c.strcmp(@buffer[104U] "get_spec_rule") != 0 || c.strcmp(@buffer[136U] "runtime.text_api") != 0 || c.strcmp(@buffer[168U] "8000") != 0
+            return: 6
+        Platform.text\line("run: block 3 start")
+        AiMessage\Clear\all(@buffer[0])
+        if: AiMessage\Send\deliver("message:\n    id: \"rep-1\"\n    expression:\n        invoke:\n            method: \"tools/list\"\n            method: \"tools/call\"\n", @buffer[0]) != 9
+            return: 7
+        if: buffer[1] != '1' || buffer[3] != '1' || buffer[72U] != 0
+            return: 8
+        Platform.text\line("run: block 4 start")
+        AiMessage\Clear\all(@buffer[0])
+        if: AiMessage\Send\deliver("message:\n    id: \"a\"\n    id: \"b\"\n", @buffer[0]) != 0 || buffer[1] != 0
+            return: 9
+        Platform.text\line("run: block 5 start")
+        AiMessage\Clear\all(@buffer[0])
+        if: AiMessage\Send\deliver("message:\n    id: \"c\"\n    expression:\n        invoke:\n            method: \"tools/list\"\n    expression:\n        invoke:\n            method: \"tools/list\"\n", @buffer[0]) != 0 || buffer[1] != 0
+            return: 10
+        Platform.text\line("run: block 6 start")
+        AiMessage\Clear\all(@buffer[0])
+        if: AiMessage\Send\deliver("message:\n    id: \"d\"\n    expression:\n        invo", @buffer[0]) != 0 || buffer[1] != 0
+            return: 11
+        Platform.text\line("run: all blocks passed")
+        return: 0

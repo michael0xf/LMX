@@ -1,0 +1,9 @@
+Group:
+    items :@
+    return: int
+    count:
+        return: length(items)
+Probe:
+    return: int
+    run:
+        return: Group\count(((())))

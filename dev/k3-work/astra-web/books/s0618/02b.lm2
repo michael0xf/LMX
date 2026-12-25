@@ -1,0 +1,11 @@
+Select:
+    T :lmx
+    n :int
+    return: T
+    get:
+        return: n
+Probe:
+    return: int
+    run:
+        x :int 6
+        return: Select\get(n := x)

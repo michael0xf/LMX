@@ -1,0 +1,12 @@
+S1: 3 +
+S2: 5
+Two:
+    x :int
+    y :int
+    return: int
+    sum:
+        return: x + y
+Probe:
+    return: int
+    run:
+        return: Two\sum(1 + 2 + S1 S2 + 4)

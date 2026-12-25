@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        int: a := 0, b := 0, c := 0
+        (a b c) := (((1 2 3)))
+        return: 10 * a + b + c

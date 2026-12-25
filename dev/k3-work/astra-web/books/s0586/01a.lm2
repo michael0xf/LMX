@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        v :int 10 * 2 + 3
+        v := v + 1
+        return: v

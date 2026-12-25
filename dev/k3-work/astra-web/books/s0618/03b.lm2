@@ -1,0 +1,13 @@
+Select:
+    T :lmx
+    x :T
+    weight :double
+    return: int
+    testType:
+        return: T = type(weight)
+Probe:
+    return: int
+    run:
+        i :int 6
+        d :double 6.0
+        return: Select\testType(d d)

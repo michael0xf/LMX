@@ -1,0 +1,13 @@
+Probe:
+    return: int
+    run:
+        throws: copy(@(math.linear\norm\throws)) copy(@(math.linear\cond\throws)) copy(@(math.linear\slogdet\throws))
+        a :[2][2]double [1.0 2.0 0.0 -1.0]
+        n :double math.linear\norm(a)
+        cnd :double math.linear\cond(a)
+        d :@ math.linear\slogdet(a)
+        if: n < 2.449 || n > 2.450 || cnd < 5.828 || cnd > 5.829
+            return: 0
+        if: d\logAbsDet < -0.000001 || d\logAbsDet > 0.000001
+            return: 0
+        return: 2 + d\sign

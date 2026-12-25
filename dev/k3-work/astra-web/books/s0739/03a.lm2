@@ -1,0 +1,9 @@
+Probe:
+    return: int
+    run:
+        throws: copy(@(replaceRange\throws)) ReceiverIndex
+        a :[]int [1 2 3]
+        addition :[]int [9]
+        result :@[]int replaceRange(@a, 1, 2, @addition)
+        a[0] := 5
+        return: 10 * length(result) + result[0]

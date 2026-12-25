@@ -1,0 +1,9 @@
+Count:
+    required: data :lmx
+    return: int
+    present:
+        return: 1
+Probe:
+    return: int
+    run:
+        return: Count\present()

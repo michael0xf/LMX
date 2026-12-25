@@ -51,7 +51,7 @@ def run_one(source, root, negative):
         (folder / 'examples/probe.lm2').write_text(source)
         recipe = RECIPE
         # Like prepare_case.sh, internal Thread tests use kernel names.
-        if root == DIRECT and 'import: @layout' in source and 'Thread\\arena_graph_limit' in source:
+        if root == DIRECT and 'import: @layout' in source:
             recipe = RECIPE.replace('program: examples', 'packages: examples')
             root = 'Probe.run()\n'
         (folder / 'program.lm2').write_text(root)

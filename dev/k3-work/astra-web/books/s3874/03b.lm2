@@ -1,0 +1,12 @@
+G:
+    a :int 5
+    return: int
+    g:
+        a := 9
+        if: 0
+            required: a
+        return: a
+Probe:
+    return: int
+    run:
+        return: G\g()

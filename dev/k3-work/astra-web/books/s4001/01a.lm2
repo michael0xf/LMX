@@ -1,0 +1,9 @@
+D:
+    value :int 6
+    set:
+        value := 10
+Probe:
+    return: int
+    run:
+        D\set()
+        return: D\value

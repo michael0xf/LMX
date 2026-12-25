@@ -1,0 +1,12 @@
+Inbox:
+    context: x :int
+    Inner:
+        return: int
+        write:
+            x := 8
+            return: x
+Probe:
+    return: int
+    run:
+        x :int 3
+        return: Inbox\Inner\write()

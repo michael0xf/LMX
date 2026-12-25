@@ -1,0 +1,10 @@
+D:
+    field :int 5
+    return: int
+    read:
+        field := 9
+        return: field
+Probe:
+    return: int
+    run:
+        return: D\read()

@@ -1,0 +1,10 @@
+Probe:
+    seen :int 2
+    return: int
+    Main:
+        \seen := 9
+        return: 7
+    run:
+        if: 0
+            Main()
+        return: Probe\seen

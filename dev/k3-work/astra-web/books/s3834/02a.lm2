@@ -1,0 +1,12 @@
+Inbox:
+    context: x :int
+    return: int
+    read:
+        x += 1
+        return: x
+Probe:
+    return: int
+    run:
+        x :int 5
+        changed :int Inbox\read()
+        return: changed

@@ -1,0 +1,10 @@
+Recipient:
+    context: x :int
+    return: int
+    read:
+        return: x
+Probe:
+    return: int
+    run:
+        context: x :int 6
+        return: Recipient\read()

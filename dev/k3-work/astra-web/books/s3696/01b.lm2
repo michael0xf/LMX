@@ -1,0 +1,10 @@
+Select:
+    T :lmx
+    x :T
+    return: int
+    read:
+        return: x
+Probe:
+    return: int
+    run:
+        return: Select\read()

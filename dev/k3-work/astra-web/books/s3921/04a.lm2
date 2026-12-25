@@ -1,0 +1,18 @@
+D:
+    field :int Meter\f()
+Meter:
+    calls :int 0
+    return: int
+    f:
+        \calls += 10
+        return: 5
+Pick:
+    return: @D
+    get:
+        Meter\calls += 1
+        return: @D
+Probe:
+    return: int
+    run:
+        record :lmx Pick\get()\field
+        return: Meter\calls

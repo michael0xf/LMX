@@ -1,0 +1,11 @@
+D:
+    context: x :int 4
+    Worker:
+        return: int
+        set:
+            x := 9
+            return: x
+Probe:
+    return: int
+    run:
+        return: D\Worker\set()

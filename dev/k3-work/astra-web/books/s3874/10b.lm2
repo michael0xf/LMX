@@ -1,0 +1,10 @@
+Read:
+    x :int
+    return: int
+    f:
+        return: x
+Probe:
+    return: int
+    run:
+        x :int 17
+        return: Read\f()

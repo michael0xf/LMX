@@ -1,0 +1,10 @@
+Callee:
+    context: x :int
+    work:
+        x := 9
+Probe:
+    return: int
+    run:
+        x :int 5
+        Callee\work()
+        return: x

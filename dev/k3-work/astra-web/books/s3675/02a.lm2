@@ -1,0 +1,11 @@
+Receiver:
+    context: x :int
+    Worker:
+        write:
+            x := 9
+Probe:
+    return: int
+    run:
+        context: x :int 5
+        Receiver\Worker\write()
+        return: x

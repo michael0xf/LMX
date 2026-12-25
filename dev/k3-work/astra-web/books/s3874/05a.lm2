@@ -1,0 +1,9 @@
+F:
+    required: a :int 5
+    return: int
+    f:
+        return: a
+Probe:
+    return: int
+    run:
+        return: F\f(7)

@@ -1,0 +1,19 @@
+Example:
+    x :int 1
+    return: int
+    change:
+        x := 10
+        return: x
+    Nested:
+        return: int
+        change:
+            x := 10
+            return: x
+    outer:
+        x := 5
+        Nested\change()
+        return: x
+Probe:
+    return: int
+    run:
+        return: Example\outer()

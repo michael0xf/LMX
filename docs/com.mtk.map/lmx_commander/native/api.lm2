@@ -358,7 +358,7 @@ NcApi:
             NcApi\field\text("operation" "delete source")
             NcApi\field\text("fields" "op, side, source and target are strings. Use side \"left\" or \"right\" and absolute paths. offset and limit are integers, starting at 0 and 1 respectively.")
             NcApi\field\text("response" "reply.status: ok, invalid, busy, pending or tooLarge. pending only means that a proposal is on screen.")
-            NcApi\field\text("statusFields" "side, left, right, phase (0 idle, 1 confirm, 2 running, 3 conflict), sessions, visible")
+            NcApi\field\text("statusFields" "side, left, right, phase (0 idle, 1 confirm, 2 running, 3 conflict, 4 skipped entries), sessions, visible")
             NcApi\field\text("listFields" "path, count, cursor and repeated item with index (zero based), name, directory (1 or 0)")
             NcApi\field\text("confirmation" "Writes require local confirmation. The API cannot confirm, type keys or launch commands.")
     # Read only a single literal in each field. Reject unexpected fields,

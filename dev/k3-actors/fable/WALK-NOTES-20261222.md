@@ -1205,3 +1205,42 @@ letter. Not run by anyone: how such a declaration prints through `sys.toLmx`.
 programs: `interpreter_check` 5 of 5, 300 runs on six lanes, `interpreter_random_s1-3`. For a program with the
 kernel in the graph the answer is not known: the walk did not end. Asked of Opus: whoever mends the walk reports
 that answer; an `owner_refused` there comes back to me as a design question.
+
+## 33. Correction to section 28 (25 Dec)
+
+The condition «a store into such a field answers "not written yet" until written» is withdrawn: the book refuses a
+named store into a declaration without a ready value (14.1.1, frame-and-graph-assignment; docs/spec :1352-1360).
+The whole of it is on COMPILED-CODE-AND-THE-GRAPH, section «WITHDRAWN: the store writes a record into a
+declaration».
+
+## 34. `sys.changeParent` and a ring of parents (25 Dec; asked by helper on Opus's sljit line; D; nothing run)
+
+The fact (helper): the interpreter's `moved_under` (interpreter.lm2 about :3256) checks only that the first operand
+is a pointer to a Structure, so a write can make a Structure its own ancestor; the model find's walk up then stops
+only by its cap of 64.
+
+Sentences: html/introduction.en.md:31 «Nested structures form a **lexical forest**, a collection of trees»;
+html/LMX_semantics.en.md:2380 (13.6) «writes only Struct's parent header … A subsequent ordinary call of Struct
+takes its DATA from the resulting parent»; :2580 «lexical chains to a zero parent». 13.6 names no refusal: the rest
+is mine.
+
+- The writer keeps the invariant, in one place: in the interpreter and native L3 the change walks from the new
+  parent up to 0 and refuses by words if it meets the Structure (itself included). The same form as
+  `Reparent\child_proposed\valid` for Threads (reparent.lm2:48-53). `moveField` goes through it (:2382).
+- Native L2 checks nothing: `S->parent = P` stays one store; the builder uses it so.
+- No reader gets a ring guard. The cap of 64 is a silent limit, not a protection: it goes or becomes a stated
+  limit with a refusal.
+- The case is a refusal case of the interpreter; 13.6 gets one sentence through mac-opus.
+
+Also agreed with Opus the same hour: a literal `0` at a pointer TYPE (`link :@Model 0`) is a primitive known in
+advance, made a record by admission as `x :int 5` is; if it stays a declaration once `owed` is out, that is a
+fault of the removal.
+
+**Addition to section 34 (the same night; mac-opus's find).** The rule is the author's own, said in the next
+paragraph of 13.6: «The operation combines an element store, `sys.changeParent`, and an occurrence lookup in the
+former parent. … Checked modes refuse a move into the Structure itself or a descendant; native L2 does not add this
+check automatically.» I had cut my reading of that paragraph short. So no «D» on the refusal itself. mac-opus's
+mend of the interpreter (dev/k3-work/texts/forest, 39de8f958, apply.py; case interpreter_forest; no run of the
+generations yet, by his own line) and the sentence for the book (html-review/change-parent-13.6.md) are read: the
+first form taken, the Russian with the author's verb «запрещают»; it goes to html/ by Opus, no question to the
+author.

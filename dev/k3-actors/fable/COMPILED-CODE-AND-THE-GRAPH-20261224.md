@@ -516,3 +516,78 @@ once per activation, into the activation's frame at the declaration's level. fif
 naming (91 of 92, his run); its fault is that a fill made inside a block is dropped with the block: it may be laid
 once the fill lands in the activation's frame. Compiled code may fill at the head only where that cannot be seen
 (no call and no store before the first naming), else a mark that the place is filled.
+
+## WITHDRAWN: «the store writes a record into a declaration» (25 Dec; mine; the book opened; nothing run)
+
+Above («The replacement, read … Taken») I accepted point 2 of coder's ROOT-FRAME-VALUE: an explicit store `\x := v`
+into a cell that holds a declaration writes a record there and the written form is gone. Its «:2878» was a line of
+walk.lm2, not of the book, and I had not opened 14.1.1. The sentences:
+
+- html/LMX_semantics.en.md, anchor frame-and-graph-assignment: «A source declaration `novalue :int` has no
+  initialized payload to receive a graph store. … `S\novalue := 5` cannot write a missing payload or change its
+  absence type to int and is rejected by the translator and interpreter.»
+- the same file :3361: «Writing a value into the graph changes the existing `value` bytes in a `{type value}`
+  record. An uninitialized primitive leaf has no value cell to receive such a write.»
+- docs/spec/LMX_semantics.en.md :1352-1360: «The same holds for any non-Array declaration whose type admits
+  absence»; «A computed declaration `i :int f()` retains the written computation rather than an initialized int
+  leaf; `struct\i := 5` is rejected under the ordinary named-place/admission rules.»
+- the case tests/absent_store.lm2.
+
+**The rule (the book's).** A named store changes the value bytes of a record that exists, and nothing else. A
+declaration with no value, and a declaration that retains its written value, receive no named store: refused. The
+cell gets another record only by the slot replacement through an admitted `[]@` view.
+
+**What it gives (D).** The record of a place never moves under a named store, so an address of a place taken at
+any time of an activation stays its address: the caller's head may take the hidden input's address (fifth's
+store_bare, exit 139, was the store replacing the record, not the head). No «first need» for an address; «filled
+when first needed» (7.6.2) stays the rule of a declared VALUE that must be computed.
+
+**What changes.** fifth's store slices 1-2 are not laid. coder's share is the READ of a graph place of either kind
+and the path through a pointer field as written; no store of the «as written» kind. A case that wants a pointer
+field it can store into declares it with a record: `p :@X 0`. With `aimed` out, `p :@X @X` stands as written and a
+store by name into it is refused where it was taken before: a consequence of the author's «зачем построителю
+указатели» and the sentences, to be said in the share's note. Also withdrawn: my condition in WALK-NOTES 28 «a store
+into such a field answers "not written yet" until written».
+
+## CORRECTION of «What it gives» above: the head hands a COPY, and that is the compiled side's fault (25 Dec; fifth's run on the base; the book opened; nothing run by me)
+
+Above I wrote that the caller's head takes the hidden input's ADDRESS and that it therefore stays good. Wrong in
+fact. fifth (main 10c3b39fc, no slice): store_bare with `p :@int 0` is still red; the caller's head has
+`int * lm_h1 = *((int **)…chosen(…p…));` and the call gets `&lm_h1`: a copy of the VALUE, made before the caller's
+statements. I had read `chosen(…)` in the walk and not the dereference after it.
+
+**The book** (html/LMX_semantics.en.md). 17.2 :3635: «Each call, including recursive and reentrant calls, owns the
+inputs declared in its DATA, CODE locals, control state and result»; «In the absence of an active owner the usual
+value source rules apply»; «Once the owning DATA activation ends, a later call creates new places from ordinary
+sources». 17.3: «Writing an explicit graph path changes the graph.» 17.3.2: source 3, «A ready initial value or
+retained computation description». 7.6.2 :1249: «`i :int (2 * 3)` already holds `6` by the time of the call. In
+`j :int f()` … It runs in the frame if the initial value of `j` is needed.»
+
+**The rule.** The call's own place for an owner's place, where the owner has no active frame, is made per call. A
+ready value is taken from the record as it stands AT THE CALL; a retained computation runs at first need (the
+filled mark is for that kind only). Every TYPE alike.
+
+**Where compiled code departs (D).** (a) The copy is taken at the caller's head: a store by path before the call
+is missed (fifth's case). (b) One copy serves the caller's whole activation: two calls would share one «own
+place» — a prediction, asked of fifth as one case on the base (`n := n + 1` on the owner's place, called twice:
+the book gives 2 and 2).
+
+**The mend.** The copy at the call site, a fresh local per call. The head is an optimisation only where it cannot
+be seen. A count first (asked of Opus to place): the number of such head copies in the tool's ready C and the
+added graph reads of one translation with the copies at the calls.
+
+**Stands from the section above:** the refusal of a named store into a declaration without a ready value, and
+all that follows from it for fifth's slices and coder's share.
+
+**Beside it:** store_through with `link :@Model 0` prints C that does not compile (fifth's run): the translator
+must refuse by words what it cannot write.
+
+**Departure (b) refuted (fifth's run on the base 10c3b39fc).** The two-calls case gives a = 2, b = 2, `Shared\n` = 1:
+the own place is per call already. Only (a) stands: the copy is taken too early. The same fault for an int
+(`n :int 5`, `Shared\n := 7`, the callee reads 5 on 204), so no kind is special. The author's own words on it, 20
+December (LMX_blog/2026-12-20-graph-is-built-before-native-code.md): «компиляция не имеет никакого отношения к
+публикации в граф». The mend (ordered by Opus, fifth's): the copy moves into the call for values read through an
+address. My condition: «a computed declared value stays at the head» only for a value kernel operators give with
+no call and no read of a place; an initializer that calls or reads a place is not run at the head (7.6.2). Asked
+with the result: the call count of one translation before and after; the int case and the two-calls case stay in
+the table.

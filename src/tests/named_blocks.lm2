@@ -1,0 +1,59 @@
+include: "<stddef.h>"
+
+# AN EXPRESSION MADE OF NAMED BLOCKS (LMX_grammar 3.7, LMX_semantics 6.2.1; 25 December 2026): the name of a Structure where a value is due is its contents in round brackets. The number of the check that failed
+NbWidth: 8 + 2
+
+NbHeight: 3 + 1
+
+NbArea: NbWidth * NbHeight
+
+NbOne: 7
+
+NbS: 2 + 3
+
+NbWrapped: ((4 + 1))
+
+NbQuarter: 1.0 / 4
+
+NbBits: 1 << 3 | 1
+
+NbFloat: 1.0F * 2.0F
+
+NamedBlocks:
+    import: @layout
+    return: int
+    run:
+        if: 2 * NbArea + 5 != 85
+            return: 1
+        if: 10 * NbS != 50
+            return: 2
+        if: 1 + 2 + NbS + 4 != 12
+            return: 3
+        if: NbOne + 1 != 8
+            return: 4
+        if: NbWrapped * 2 != 10
+            return: 5
+        if: (cast: (int) (NbQuarter * 8.0)) != 2
+            return: 6
+        x :int NbArea
+        if: x != 40
+            return: 7
+        if: -NbS != 0 - 5
+            return: 8
+        if: NbBits != 9
+            return: 9
+        x := NbS
+        x += NbOne
+        if: x != 12
+            return: 10
+        # a place nearer than the block hides it for the method, and not for the block that names it
+        NbWidth :int 3
+        if: NbWidth + NbArea != 43
+            return: 11
+        # a block keeps the TYPE of its contents: what the same expression in brackets has, on every platform
+        if: sizeof(NbQuarter * 1.0) != sizeof((1.0 / 4) * 1.0)
+            return: 12
+        if: sizeof(NbFloat) != sizeof(float)
+            return: 13
+        return: 0
+end: NamedBlocks

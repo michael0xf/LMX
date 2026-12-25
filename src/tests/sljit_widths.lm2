@@ -1,0 +1,848 @@
+include: "<stddef.h>"
+
+# SLJIT, the integer widths (dev/k3-work/sonnet/SLJIT-CENSUS-20261225.md): each method gives one number by the C of the program, by the interpreter and by the code
+# SLJIT made of its L1 text, over a table of arguments at the edges of each width. Every integer TYPE is declared, converted to, stepped, compared and shifted here;
+# the values are the low bits of the TYPE a value is put into, as the two other roads keep them.
+Probe:
+    g_stored:
+        int: a b
+        return: int
+        stored:
+            c :schar a
+            d :uchar a
+            e :short a
+            f :ushort a
+            g :char b
+            return: c + d * 1000 + e * 7 + f * 3 + g
+    ---
+    g_promoted:
+        int: a b
+        return: int
+        promoted:
+            c :schar a
+            d :uchar b
+            s :short a
+            w :ushort b
+            return: (c + d) * (d + 1) - s + (w - s) + (c < d) * 2 + (s < w) * 4
+    ---
+    g_unary:
+        int: a b
+        return: int
+        unary:
+            d :uchar a
+            c :schar b
+            return: (d << 4) + (d >> 1) + (~d) * 3 + (-d) + (~c) * 5 + (-c) * 7 + (!d) + (c >> 2)
+    ---
+    g_stepped:
+        int: a b
+        return: int
+        stepped:
+            c :schar a
+            d :uchar a
+            s :ushort a
+            c += b
+            d++
+            ++d
+            s -= b
+            e :uchar 255
+            e++
+            h :schar 127
+            h++
+            k :short 0
+            k--
+            r :int c + d * 1000 + s + e * 100000 + h * 3 + k
+            d += 250
+            d--
+            --d
+            r += d++ * 10
+            r += ++c
+            r += s--
+            return: r + d + c + s
+    ---
+    g_compared:
+        int: a b
+        return: int
+        compared:
+            u :uint a
+            v :uint b
+            return: (u < v) + (u <= v) * 2 + (u > v) * 4 + (u >= v) * 8 + (u = v) * 16 + (u != v) * 32 + (a < v) * 64 + (u < b) * 128 + (a < b) * 256
+    ---
+    g_wrapped:
+        int: a b
+        return: int
+        wrapped:
+            u :uint a
+            v :uint b
+            w :uint u * v + u - v
+            t :uint ~u
+            n :uint -u
+            r :int (cast: (int) (w >> 7)) + (cast: (int) (t >> 9)) + (cast: (int) (n >> 11))
+            u >>= 3
+            u += v
+            u ^= w
+            return: r + (cast: (int) (u >> 1))
+    ---
+    g_widened:
+        int: a b
+        return: int
+        widened:
+            u :uint a
+            w :ulonglong u
+            x :longlong a
+            y :ulonglong a
+            z :longlong u
+            r :int (cast: (int) ((w * 3ULL + y) >> 30))
+            r += (x < w) * 5 + (y > w) * 11 + (z > x) * 17
+            r += (cast: (int) ((z + b) >> 3))
+            q :ulonglong b
+            q <<= 20
+            return: r + (cast: (int) (q >> 40))
+    ---
+    g_sized:
+        int: a b
+        return: int
+        sized:
+            n :size_t a
+            k :size_t b
+            p :ptrdiff_t a
+            g :ulong b
+            return: (n > k) + (cast: (int) (n >> 20)) * 2 + (p < 0) * 8 + (cast: (int) ((g * 5UL) >> 4)) + (n - k < n) * 16
+    ---
+    g_long_long:
+        int: a b
+        return: int
+        long_long:
+            x :longlong a
+            x := x * b
+            x := x * 1000LL
+            y :longlong x >> 12
+            return: (cast: (int) y) + (x < 0) * 7 + (x > a) * 13
+    ---
+    g_casted:
+        int: a b
+        return: int
+        casted:
+            return: (cast: (schar) a) + (cast: (uchar) b) * 512 + (cast: (int) ((cast: (uint) a) >> 9)) + (cast: (short) (a + b)) * 3 + (cast: (int) ((cast: (ushort) b) * 2))
+    ---
+    g_chosen:
+        int: a b
+        return: int
+        chosen:
+            c :schar a
+            d :uchar b
+            u :uint a
+            return: (c < 0 ? c - d : (a > b ? d : c)) + (cast: (int) ((a > 0 ? u : d) >> 5))
+    ---
+    g_initial:
+        int: a b
+        return: int
+        initial:
+            c :schar 200
+            e :uchar 300
+            s :short 70000
+            t :ushort 70000
+            u :uint 4294967295U
+            q :ulonglong 18446744073709551615ULL
+            r :int c + e * 1000 + s + t * 7
+            if: u > a
+                r += 1000000
+            if: q > b
+                r += 2000000
+            return: r + (cast: (int) (u >> 28)) + (cast: (int) (q >> 60)) * 100 + a
+    ---
+    g_counted:
+        int: a b
+        return: int
+        counted:
+            k :int 0
+            s :int 0
+            i :uchar 250
+            j :schar 120
+            while: k < b && k < 300
+                i++
+                j += 1
+                k += 1
+                s += i + j
+            return: s + a
+    ---
+    g_formals:
+        schar: a
+        uchar: b
+        return: short
+        formals:
+            return: a * b + a
+    ---
+    g_narrow_result:
+        int: a b
+        return: uchar
+        narrow_result:
+            return: a + b
+    ---
+    g_wide_formals:
+        uint: a b
+        return: int
+        wide_formals:
+            return: (cast: (int) ((a + b) >> 2)) + (a < b) * 3
+    ---
+
+SljitWidths:
+    import: @layout
+    ShapeS0:
+        int: a b
+        return: int
+    S0 :: @ShapeS0
+    ShapeS1:
+        schar: a
+        uchar: b
+        return: short
+    S1 :: @ShapeS1
+    ShapeS2:
+        int: a b
+        return: uchar
+    S2 :: @ShapeS2
+    ShapeS3:
+        uint: a b
+        return: int
+    S3 :: @ShapeS3
+    node_word:
+        structure :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        named:
+            return: SljitEmit\node_word\named(structure word)
+    ---
+    # the value the interpreter gives for method of group with two actuals of TYPE int; 1 where it returned it
+    walked:
+        group :@KernelLmx
+        method :@KernelLmx
+        a :int
+        b :int
+        answer :@longlong
+        return: int
+        asked:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            result :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            arguments :@KernelLmx Graph\arena_parent_count\create(arena 0 2U)
+            if: result = 0 || arguments = 0
+                return: 0
+            slots :@@ (cast: (@@) arguments\storage)
+            number :@KernelLmx Literal\arena_spelled\system(arena "int")
+            negative_a :int 0
+            magnitude_a :longlong (cast: (longlong) a)
+            if: a < 0
+                negative_a := 1
+                magnitude_a := 0 - magnitude_a
+            negative_b :int 0
+            magnitude_b :longlong (cast: (longlong) b)
+            if: b < 0
+                negative_b := 1
+                magnitude_b := 0 - magnitude_b
+            slots[0] := Types\arena_type_negative_magnitude_to_ref_byte\kept(arena number negative_a (cast: (ulonglong) magnitude_a))
+            slots[1] := Types\arena_type_negative_magnitude_to_ref_byte\kept(arena number negative_b (cast: (ulonglong) magnitude_b))
+            said :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method arguments result @said)
+            if: flow != Interpreter\flows\returned
+                return: 0
+            answer@ := (cast: (longlong) result\magnitude)
+            if: result\negative != 0
+                answer@ := 0 - answer@
+            return: 1
+    ---
+    # the argument at place i of the table of edges
+    edge:
+        i :int
+        return: int
+        at:
+            if: i = 0
+                return: 0 - 100000
+            if: i = 1
+                return: 0 - 65537
+            if: i = 2
+                return: 0 - 32768
+            if: i = 3
+                return: 0 - 300
+            if: i = 4
+                return: 0 - 129
+            if: i = 5
+                return: 0 - 128
+            if: i = 6
+                return: 0 - 1
+            if: i = 7
+                return: 0
+            if: i = 8
+                return: 1
+            if: i = 9
+                return: 127
+            if: i = 10
+                return: 128
+            if: i = 11
+                return: 255
+            if: i = 12
+                return: 256
+            if: i = 13
+                return: 32767
+            if: i = 14
+                return: 32768
+            if: i = 15
+                return: 65535
+            return: 100000
+    ---
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "Probe:\n    g_stored:\n        int: a b\n        return: int\n        stored:\n            c :schar a\n            d :uchar a\n            e :short a\n            f :ushort a\n            g :char b\n            return: c + d * 1000 + e * 7 + f * 3 + g\n    ---\n    g_promoted:\n        int: a b\n        return: int\n        promoted:\n            c :schar a\n            d :uchar b\n            s :short a\n            w :ushort b\n            return: (c + d) * (d + 1) - s + (w - s) + (c < d) * 2 + (s < w) * 4\n    ---\n    g_unary:\n        int: a b\n        return: int\n        unary:\n            d :uchar a\n            c :schar b\n            return: (d << 4) + (d >> 1) + (~d) * 3 + (-d) + (~c) * 5 + (-c) * 7 + (!d) + (c >> 2)\n    ---\n    g_stepped:\n        int: a b\n        return: int\n        stepped:\n            c :schar a\n            d :uchar a\n            s :ushort a\n            c += b\n            d++\n            ++d\n            s -= b\n            e :uchar 255\n            e++\n            h :schar 127\n            h++\n            k :short 0\n            k--\n            r :int c + d * 1000 + s + e * 100000 + h * 3 + k\n            d += 250\n            d--\n            --d\n            r += d++ * 10\n            r += ++c\n            r += s--\n            return: r + d + c + s\n    ---\n    g_compared:\n        int: a b\n        return: int\n        compared:\n            u :uint a\n            v :uint b\n            return: (u < v) + (u <= v) * 2 + (u > v) * 4 + (u >= v) * 8 + (u = v) * 16 + (u != v) * 32 + (a < v) * 64 + (u < b) * 128 + (a < b) * 256\n    ---\n    g_wrapped:\n        int: a b\n        return: int\n        wrapped:\n            u :uint a\n            v :uint b\n            w :uint u * v + u - v\n            t :uint ~u\n            n :uint -u\n            r :int (cast: (int) (w >> 7)) + (cast: (int) (t >> 9)) + (cast: (int) (n >> 11))\n            u >>= 3\n            u += v\n            u ^= w\n            return: r + (cast: (int) (u >> 1))\n    ---\n    g_widened:\n        int: a b\n        return: int\n        widened:\n            u :uint a\n            w :ulonglong u\n            x :longlong a\n            y :ulonglong a\n            z :longlong u\n            r :int (cast: (int) ((w * 3ULL + y) >> 30))\n            r += (x < w) * 5 + (y > w) * 11 + (z > x) * 17\n            r += (cast: (int) ((z + b) >> 3))\n            q :ulonglong b\n            q <<= 20\n            return: r + (cast: (int) (q >> 40))\n    ---\n    g_sized:\n        int: a b\n        return: int\n        sized:\n            n :size_t a\n            k :size_t b\n            p :ptrdiff_t a\n            g :ulong b\n            return: (n > k) + (cast: (int) (n >> 20)) * 2 + (p < 0) * 8 + (cast: (int) ((g * 5UL) >> 4)) + (n - k < n) * 16\n    ---\n    g_long_long:\n        int: a b\n        return: int\n        long_long:\n            x :longlong a\n            x := x * b\n            x := x * 1000LL\n            y :longlong x >> 12\n            return: (cast: (int) y) + (x < 0) * 7 + (x > a) * 13\n    ---\n    g_casted:\n        int: a b\n        return: int\n        casted:\n            return: (cast: (schar) a) + (cast: (uchar) b) * 512 + (cast: (int) ((cast: (uint) a) >> 9)) + (cast: (short) (a + b)) * 3 + (cast: (int) ((cast: (ushort) b) * 2))\n    ---\n    g_chosen:\n        int: a b\n        return: int\n        chosen:\n            c :schar a\n            d :uchar b\n            u :uint a\n            return: (c < 0 ? c - d : (a > b ? d : c)) + (cast: (int) ((a > 0 ? u : d) >> 5))\n    ---\n    g_initial:\n        int: a b\n        return: int\n        initial:\n            c :schar 200\n            e :uchar 300\n            s :short 70000\n            t :ushort 70000\n            u :uint 4294967295U\n            q :ulonglong 18446744073709551615ULL\n            r :int c + e * 1000 + s + t * 7\n            if: u > a\n                r += 1000000\n            if: q > b\n                r += 2000000\n            return: r + (cast: (int) (u >> 28)) + (cast: (int) (q >> 60)) * 100 + a\n    ---\n    g_counted:\n        int: a b\n        return: int\n        counted:\n            k :int 0\n            s :int 0\n            i :uchar 250\n            j :schar 120\n            while: k < b && k < 300\n                i++\n                j += 1\n                k += 1\n                s += i + j\n            return: s + a\n    ---\n    g_formals:\n        schar: a\n        uchar: b\n        return: short\n        formals:\n            return: a * b + a\n    ---\n    g_narrow_result:\n        int: a b\n        return: uchar\n        narrow_result:\n            return: a + b\n    ---\n    g_wide_formals:\n        uint: a b\n        return: int\n        wide_formals:\n            return: (cast: (int) ((a + b) >> 2)) + (a < b) * 3\n    ---\nProbe\\g_stored\\stored(1, 2)\nProbe\\g_promoted\\promoted(1, 2)\nProbe\\g_unary\\unary(1, 2)\nProbe\\g_stepped\\stepped(1, 2)\nProbe\\g_compared\\compared(1, 2)\nProbe\\g_wrapped\\wrapped(1, 2)\nProbe\\g_widened\\widened(1, 2)\nProbe\\g_sized\\sized(1, 2)\nProbe\\g_long_long\\long_long(1, 2)\nProbe\\g_casted\\casted(1, 2)\nProbe\\g_chosen\\chosen(1, 2)\nProbe\\g_initial\\initial(1, 2)\nProbe\\g_counted\\counted(1, 2)\nProbe\\g_formals\\formals(1, 2)\nProbe\\g_narrow_result\\narrow_result(1, 2)\nProbe\\g_wide_formals\\wide_formals(1, 2)\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 2
+        made :@KernelLmx sys.translate(graph)
+        if: made = 0
+            return: 3
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) != 0U || answer\l1 = 0
+            return: 4
+        lowered :@KernelLmx sys.fromLmx(arena answer\l1)
+        if: lowered = 0
+            return: 5
+        probe :@KernelLmx SljitWidths\node_word\named(lowered "Probe")
+        live :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+        own_probe :@KernelLmx SljitWidths\node_word\named(live "Probe")
+        if: probe = 0 || own_probe = 0
+            return: 6
+        fault :int 0
+        edges :int 17
+        wrong :int 0
+        group_stored :@KernelLmx SljitWidths\node_word\named(probe "g_stored")
+        live_stored :@KernelLmx SljitWidths\node_word\named(own_probe "g_stored")
+        if: group_stored = 0 || live_stored = 0
+            return: 100
+        method_stored :@KernelLmx SljitWidths\node_word\named(live_stored "stored")
+        fault := 0
+        code_stored :@ SljitEmit\method\compile(group_stored, SljitWidths\node_word\named(group_stored "stored"), @fault)
+        if: code_stored = 0 || fault != 0 || method_stored = 0
+            c.printf("stored: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_stored :@S0 code_stored
+            i_stored :int 0
+            seen_stored :int 0
+            while: i_stored < edges && seen_stored = 0
+                x :int SljitWidths\edge\at(i_stored)
+                j :int 0
+                while: j < edges && seen_stored = 0
+                    y :int SljitWidths\edge\at(j)
+                    expected :int Probe\g_stored\stored(x y)
+                    got :int f_stored(x y)
+                    other :longlong 0LL
+                    if: SljitWidths\walked\asked(live_stored method_stored x y @other) = 0
+                        c.printf("stored(%d %d): the interpreter gives no value\n" x y)
+                        seen_stored := 1
+                    else:
+                        if: got != expected || other != (cast: (longlong) expected)
+                            c.printf("stored(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+                            seen_stored := 1
+                    j += 1
+                i_stored += 1
+            wrong += seen_stored
+            c.sljit_free_code(code_stored, 0)
+        group_promoted :@KernelLmx SljitWidths\node_word\named(probe "g_promoted")
+        live_promoted :@KernelLmx SljitWidths\node_word\named(own_probe "g_promoted")
+        if: group_promoted = 0 || live_promoted = 0
+            return: 101
+        method_promoted :@KernelLmx SljitWidths\node_word\named(live_promoted "promoted")
+        fault := 0
+        code_promoted :@ SljitEmit\method\compile(group_promoted, SljitWidths\node_word\named(group_promoted "promoted"), @fault)
+        if: code_promoted = 0 || fault != 0 || method_promoted = 0
+            c.printf("promoted: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_promoted :@S0 code_promoted
+            i_promoted :int 0
+            seen_promoted :int 0
+            while: i_promoted < edges && seen_promoted = 0
+                x :int SljitWidths\edge\at(i_promoted)
+                j :int 0
+                while: j < edges && seen_promoted = 0
+                    y :int SljitWidths\edge\at(j)
+                    expected :int Probe\g_promoted\promoted(x y)
+                    got :int f_promoted(x y)
+                    other :longlong 0LL
+                    if: SljitWidths\walked\asked(live_promoted method_promoted x y @other) = 0
+                        c.printf("promoted(%d %d): the interpreter gives no value\n" x y)
+                        seen_promoted := 1
+                    else:
+                        if: got != expected || other != (cast: (longlong) expected)
+                            c.printf("promoted(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+                            seen_promoted := 1
+                    j += 1
+                i_promoted += 1
+            wrong += seen_promoted
+            c.sljit_free_code(code_promoted, 0)
+        group_unary :@KernelLmx SljitWidths\node_word\named(probe "g_unary")
+        live_unary :@KernelLmx SljitWidths\node_word\named(own_probe "g_unary")
+        if: group_unary = 0 || live_unary = 0
+            return: 102
+        method_unary :@KernelLmx SljitWidths\node_word\named(live_unary "unary")
+        fault := 0
+        code_unary :@ SljitEmit\method\compile(group_unary, SljitWidths\node_word\named(group_unary "unary"), @fault)
+        if: code_unary = 0 || fault != 0 || method_unary = 0
+            c.printf("unary: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_unary :@S0 code_unary
+            i_unary :int 0
+            seen_unary :int 0
+            while: i_unary < edges && seen_unary = 0
+                x :int SljitWidths\edge\at(i_unary)
+                j :int 0
+                while: j < edges && seen_unary = 0
+                    y :int SljitWidths\edge\at(j)
+                    expected :int Probe\g_unary\unary(x y)
+                    got :int f_unary(x y)
+                    other :longlong 0LL
+                    if: SljitWidths\walked\asked(live_unary method_unary x y @other) = 0
+                        c.printf("unary(%d %d): the interpreter gives no value\n" x y)
+                        seen_unary := 1
+                    else:
+                        if: got != expected || other != (cast: (longlong) expected)
+                            c.printf("unary(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+                            seen_unary := 1
+                    j += 1
+                i_unary += 1
+            wrong += seen_unary
+            c.sljit_free_code(code_unary, 0)
+        group_stepped :@KernelLmx SljitWidths\node_word\named(probe "g_stepped")
+        live_stepped :@KernelLmx SljitWidths\node_word\named(own_probe "g_stepped")
+        if: group_stepped = 0 || live_stepped = 0
+            return: 103
+        method_stepped :@KernelLmx SljitWidths\node_word\named(live_stepped "stepped")
+        fault := 0
+        code_stepped :@ SljitEmit\method\compile(group_stepped, SljitWidths\node_word\named(group_stepped "stepped"), @fault)
+        if: code_stepped = 0 || fault != 0 || method_stepped = 0
+            c.printf("stepped: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_stepped :@S0 code_stepped
+            i_stepped :int 0
+            seen_stepped :int 0
+            while: i_stepped < edges && seen_stepped = 0
+                x :int SljitWidths\edge\at(i_stepped)
+                j :int 0
+                while: j < edges && seen_stepped = 0
+                    y :int SljitWidths\edge\at(j)
+                    expected :int Probe\g_stepped\stepped(x y)
+                    got :int f_stepped(x y)
+                    other :longlong 0LL
+                    if: SljitWidths\walked\asked(live_stepped method_stepped x y @other) = 0
+                        c.printf("stepped(%d %d): the interpreter gives no value\n" x y)
+                        seen_stepped := 1
+                    else:
+                        if: got != expected || other != (cast: (longlong) expected)
+                            c.printf("stepped(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+                            seen_stepped := 1
+                    j += 1
+                i_stepped += 1
+            wrong += seen_stepped
+            c.sljit_free_code(code_stepped, 0)
+        group_compared :@KernelLmx SljitWidths\node_word\named(probe "g_compared")
+        live_compared :@KernelLmx SljitWidths\node_word\named(own_probe "g_compared")
+        if: group_compared = 0 || live_compared = 0
+            return: 104
+        method_compared :@KernelLmx SljitWidths\node_word\named(live_compared "compared")
+        fault := 0
+        code_compared :@ SljitEmit\method\compile(group_compared, SljitWidths\node_word\named(group_compared "compared"), @fault)
+        if: code_compared = 0 || fault != 0 || method_compared = 0
+            c.printf("compared: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_compared :@S0 code_compared
+            i_compared :int 0
+            seen_compared :int 0
+            while: i_compared < edges && seen_compared = 0
+                x :int SljitWidths\edge\at(i_compared)
+                j :int 0
+                while: j < edges && seen_compared = 0
+                    y :int SljitWidths\edge\at(j)
+                    expected :int Probe\g_compared\compared(x y)
+                    got :int f_compared(x y)
+                    other :longlong 0LL
+                    if: SljitWidths\walked\asked(live_compared method_compared x y @other) = 0
+                        c.printf("compared(%d %d): the interpreter gives no value\n" x y)
+                        seen_compared := 1
+                    else:
+                        if: got != expected || other != (cast: (longlong) expected)
+                            c.printf("compared(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+                            seen_compared := 1
+                    j += 1
+                i_compared += 1
+            wrong += seen_compared
+            c.sljit_free_code(code_compared, 0)
+        group_wrapped :@KernelLmx SljitWidths\node_word\named(probe "g_wrapped")
+        live_wrapped :@KernelLmx SljitWidths\node_word\named(own_probe "g_wrapped")
+        if: group_wrapped = 0 || live_wrapped = 0
+            return: 105
+        method_wrapped :@KernelLmx SljitWidths\node_word\named(live_wrapped "wrapped")
+        fault := 0
+        code_wrapped :@ SljitEmit\method\compile(group_wrapped, SljitWidths\node_word\named(group_wrapped "wrapped"), @fault)
+        if: code_wrapped = 0 || fault != 0 || method_wrapped = 0
+            c.printf("wrapped: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_wrapped :@S0 code_wrapped
+            i_wrapped :int 0
+            seen_wrapped :int 0
+            while: i_wrapped < edges && seen_wrapped = 0
+                x :int SljitWidths\edge\at(i_wrapped)
+                j :int 0
+                while: j < edges && seen_wrapped = 0
+                    y :int SljitWidths\edge\at(j)
+                    expected :int Probe\g_wrapped\wrapped(x y)
+                    got :int f_wrapped(x y)
+                    other :longlong 0LL
+                    if: SljitWidths\walked\asked(live_wrapped method_wrapped x y @other) = 0
+                        c.printf("wrapped(%d %d): the interpreter gives no value\n" x y)
+                        seen_wrapped := 1
+                    else:
+                        if: got != expected || other != (cast: (longlong) expected)
+                            c.printf("wrapped(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+                            seen_wrapped := 1
+                    j += 1
+                i_wrapped += 1
+            wrong += seen_wrapped
+            c.sljit_free_code(code_wrapped, 0)
+        group_widened :@KernelLmx SljitWidths\node_word\named(probe "g_widened")
+        live_widened :@KernelLmx SljitWidths\node_word\named(own_probe "g_widened")
+        if: group_widened = 0 || live_widened = 0
+            return: 106
+        method_widened :@KernelLmx SljitWidths\node_word\named(live_widened "widened")
+        fault := 0
+        code_widened :@ SljitEmit\method\compile(group_widened, SljitWidths\node_word\named(group_widened "widened"), @fault)
+        if: code_widened = 0 || fault != 0 || method_widened = 0
+            c.printf("widened: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_widened :@S0 code_widened
+            i_widened :int 0
+            seen_widened :int 0
+            while: i_widened < edges && seen_widened = 0
+                x :int SljitWidths\edge\at(i_widened)
+                j :int 0
+                while: j < edges && seen_widened = 0
+                    y :int SljitWidths\edge\at(j)
+                    expected :int Probe\g_widened\widened(x y)
+                    got :int f_widened(x y)
+                    other :longlong 0LL
+                    if: SljitWidths\walked\asked(live_widened method_widened x y @other) = 0
+                        c.printf("widened(%d %d): the interpreter gives no value\n" x y)
+                        seen_widened := 1
+                    else:
+                        if: got != expected || other != (cast: (longlong) expected)
+                            c.printf("widened(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+                            seen_widened := 1
+                    j += 1
+                i_widened += 1
+            wrong += seen_widened
+            c.sljit_free_code(code_widened, 0)
+        group_sized :@KernelLmx SljitWidths\node_word\named(probe "g_sized")
+        live_sized :@KernelLmx SljitWidths\node_word\named(own_probe "g_sized")
+        if: group_sized = 0 || live_sized = 0
+            return: 107
+        method_sized :@KernelLmx SljitWidths\node_word\named(live_sized "sized")
+        fault := 0
+        code_sized :@ SljitEmit\method\compile(group_sized, SljitWidths\node_word\named(group_sized "sized"), @fault)
+        if: code_sized = 0 || fault != 0 || method_sized = 0
+            c.printf("sized: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_sized :@S0 code_sized
+            i_sized :int 0
+            seen_sized :int 0
+            while: i_sized < edges && seen_sized = 0
+                x :int SljitWidths\edge\at(i_sized)
+                j :int 0
+                while: j < edges && seen_sized = 0
+                    y :int SljitWidths\edge\at(j)
+                    expected :int Probe\g_sized\sized(x y)
+                    got :int f_sized(x y)
+                    other :longlong 0LL
+                    if: SljitWidths\walked\asked(live_sized method_sized x y @other) = 0
+                        c.printf("sized(%d %d): the interpreter gives no value\n" x y)
+                        seen_sized := 1
+                    else:
+                        if: got != expected || other != (cast: (longlong) expected)
+                            c.printf("sized(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+                            seen_sized := 1
+                    j += 1
+                i_sized += 1
+            wrong += seen_sized
+            c.sljit_free_code(code_sized, 0)
+        group_long_long :@KernelLmx SljitWidths\node_word\named(probe "g_long_long")
+        live_long_long :@KernelLmx SljitWidths\node_word\named(own_probe "g_long_long")
+        if: group_long_long = 0 || live_long_long = 0
+            return: 108
+        method_long_long :@KernelLmx SljitWidths\node_word\named(live_long_long "long_long")
+        fault := 0
+        code_long_long :@ SljitEmit\method\compile(group_long_long, SljitWidths\node_word\named(group_long_long "long_long"), @fault)
+        if: code_long_long = 0 || fault != 0 || method_long_long = 0
+            c.printf("long_long: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_long_long :@S0 code_long_long
+            i_long_long :int 0
+            seen_long_long :int 0
+            while: i_long_long < edges && seen_long_long = 0
+                x :int SljitWidths\edge\at(i_long_long)
+                j :int 0
+                while: j < edges && seen_long_long = 0
+                    y :int SljitWidths\edge\at(j)
+                    expected :int Probe\g_long_long\long_long(x y)
+                    got :int f_long_long(x y)
+                    other :longlong 0LL
+                    if: SljitWidths\walked\asked(live_long_long method_long_long x y @other) = 0
+                        c.printf("long_long(%d %d): the interpreter gives no value\n" x y)
+                        seen_long_long := 1
+                    else:
+                        if: got != expected || other != (cast: (longlong) expected)
+                            c.printf("long_long(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+                            seen_long_long := 1
+                    j += 1
+                i_long_long += 1
+            wrong += seen_long_long
+            c.sljit_free_code(code_long_long, 0)
+        group_casted :@KernelLmx SljitWidths\node_word\named(probe "g_casted")
+        live_casted :@KernelLmx SljitWidths\node_word\named(own_probe "g_casted")
+        if: group_casted = 0 || live_casted = 0
+            return: 109
+        method_casted :@KernelLmx SljitWidths\node_word\named(live_casted "casted")
+        fault := 0
+        code_casted :@ SljitEmit\method\compile(group_casted, SljitWidths\node_word\named(group_casted "casted"), @fault)
+        if: code_casted = 0 || fault != 0 || method_casted = 0
+            c.printf("casted: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_casted :@S0 code_casted
+            i_casted :int 0
+            seen_casted :int 0
+            while: i_casted < edges && seen_casted = 0
+                x :int SljitWidths\edge\at(i_casted)
+                j :int 0
+                while: j < edges && seen_casted = 0
+                    y :int SljitWidths\edge\at(j)
+                    expected :int Probe\g_casted\casted(x y)
+                    got :int f_casted(x y)
+                    other :longlong 0LL
+                    if: SljitWidths\walked\asked(live_casted method_casted x y @other) = 0
+                        c.printf("casted(%d %d): the interpreter gives no value\n" x y)
+                        seen_casted := 1
+                    else:
+                        if: got != expected || other != (cast: (longlong) expected)
+                            c.printf("casted(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+                            seen_casted := 1
+                    j += 1
+                i_casted += 1
+            wrong += seen_casted
+            c.sljit_free_code(code_casted, 0)
+        group_chosen :@KernelLmx SljitWidths\node_word\named(probe "g_chosen")
+        live_chosen :@KernelLmx SljitWidths\node_word\named(own_probe "g_chosen")
+        if: group_chosen = 0 || live_chosen = 0
+            return: 110
+        method_chosen :@KernelLmx SljitWidths\node_word\named(live_chosen "chosen")
+        fault := 0
+        code_chosen :@ SljitEmit\method\compile(group_chosen, SljitWidths\node_word\named(group_chosen "chosen"), @fault)
+        if: code_chosen = 0 || fault != 0 || method_chosen = 0
+            c.printf("chosen: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_chosen :@S0 code_chosen
+            i_chosen :int 0
+            seen_chosen :int 0
+            while: i_chosen < edges && seen_chosen = 0
+                x :int SljitWidths\edge\at(i_chosen)
+                j :int 0
+                while: j < edges && seen_chosen = 0
+                    y :int SljitWidths\edge\at(j)
+                    expected :int Probe\g_chosen\chosen(x y)
+                    got :int f_chosen(x y)
+                    other :longlong 0LL
+                    if: SljitWidths\walked\asked(live_chosen method_chosen x y @other) = 0
+                        c.printf("chosen(%d %d): the interpreter gives no value\n" x y)
+                        seen_chosen := 1
+                    else:
+                        if: got != expected || other != (cast: (longlong) expected)
+                            c.printf("chosen(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+                            seen_chosen := 1
+                    j += 1
+                i_chosen += 1
+            wrong += seen_chosen
+            c.sljit_free_code(code_chosen, 0)
+        group_initial :@KernelLmx SljitWidths\node_word\named(probe "g_initial")
+        live_initial :@KernelLmx SljitWidths\node_word\named(own_probe "g_initial")
+        if: group_initial = 0 || live_initial = 0
+            return: 111
+        method_initial :@KernelLmx SljitWidths\node_word\named(live_initial "initial")
+        fault := 0
+        code_initial :@ SljitEmit\method\compile(group_initial, SljitWidths\node_word\named(group_initial "initial"), @fault)
+        if: code_initial = 0 || fault != 0 || method_initial = 0
+            c.printf("initial: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_initial :@S0 code_initial
+            i_initial :int 0
+            seen_initial :int 0
+            while: i_initial < edges && seen_initial = 0
+                x :int SljitWidths\edge\at(i_initial)
+                j :int 0
+                while: j < edges && seen_initial = 0
+                    y :int SljitWidths\edge\at(j)
+                    expected :int Probe\g_initial\initial(x y)
+                    got :int f_initial(x y)
+                    other :longlong 0LL
+                    if: SljitWidths\walked\asked(live_initial method_initial x y @other) = 0
+                        c.printf("initial(%d %d): the interpreter gives no value\n" x y)
+                        seen_initial := 1
+                    else:
+                        if: got != expected || other != (cast: (longlong) expected)
+                            c.printf("initial(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+                            seen_initial := 1
+                    j += 1
+                i_initial += 1
+            wrong += seen_initial
+            c.sljit_free_code(code_initial, 0)
+        group_counted :@KernelLmx SljitWidths\node_word\named(probe "g_counted")
+        live_counted :@KernelLmx SljitWidths\node_word\named(own_probe "g_counted")
+        if: group_counted = 0 || live_counted = 0
+            return: 112
+        method_counted :@KernelLmx SljitWidths\node_word\named(live_counted "counted")
+        fault := 0
+        code_counted :@ SljitEmit\method\compile(group_counted, SljitWidths\node_word\named(group_counted "counted"), @fault)
+        if: code_counted = 0 || fault != 0 || method_counted = 0
+            c.printf("counted: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_counted :@S0 code_counted
+            i_counted :int 0
+            seen_counted :int 0
+            while: i_counted < edges && seen_counted = 0
+                x :int SljitWidths\edge\at(i_counted)
+                j :int 0
+                while: j < edges && seen_counted = 0
+                    y :int SljitWidths\edge\at(j)
+                    expected :int Probe\g_counted\counted(x y)
+                    got :int f_counted(x y)
+                    other :longlong 0LL
+                    if: SljitWidths\walked\asked(live_counted method_counted x y @other) = 0
+                        c.printf("counted(%d %d): the interpreter gives no value\n" x y)
+                        seen_counted := 1
+                    else:
+                        if: got != expected || other != (cast: (longlong) expected)
+                            c.printf("counted(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+                            seen_counted := 1
+                    j += 1
+                i_counted += 1
+            wrong += seen_counted
+            c.sljit_free_code(code_counted, 0)
+        group_formals :@KernelLmx SljitWidths\node_word\named(probe "g_formals")
+        live_formals :@KernelLmx SljitWidths\node_word\named(own_probe "g_formals")
+        if: group_formals = 0 || live_formals = 0
+            return: 113
+        method_formals :@KernelLmx SljitWidths\node_word\named(live_formals "formals")
+        fault := 0
+        code_formals :@ SljitEmit\method\compile(group_formals, SljitWidths\node_word\named(group_formals "formals"), @fault)
+        if: code_formals = 0 || fault != 0 || method_formals = 0
+            c.printf("formals: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_formals :@S1 code_formals
+            i_formals :int 0
+            seen_formals :int 0
+            while: i_formals < edges && seen_formals = 0
+                x :int SljitWidths\edge\at(i_formals)
+                j :int 0
+                while: j < edges && seen_formals = 0
+                    y :int SljitWidths\edge\at(j)
+                    expected :int Probe\g_formals\formals((cast: (schar) x) (cast: (uchar) y))
+                    got :int f_formals((cast: (schar) x) (cast: (uchar) y))
+                    other :longlong 0LL
+                    if: SljitWidths\walked\asked(live_formals method_formals x y @other) = 0
+                        c.printf("formals(%d %d): the interpreter gives no value\n" x y)
+                        seen_formals := 1
+                    else:
+                        if: got != expected || other != (cast: (longlong) expected)
+                            c.printf("formals(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+                            seen_formals := 1
+                    j += 1
+                i_formals += 1
+            wrong += seen_formals
+            c.sljit_free_code(code_formals, 0)
+        group_narrow_result :@KernelLmx SljitWidths\node_word\named(probe "g_narrow_result")
+        live_narrow_result :@KernelLmx SljitWidths\node_word\named(own_probe "g_narrow_result")
+        if: group_narrow_result = 0 || live_narrow_result = 0
+            return: 114
+        method_narrow_result :@KernelLmx SljitWidths\node_word\named(live_narrow_result "narrow_result")
+        fault := 0
+        code_narrow_result :@ SljitEmit\method\compile(group_narrow_result, SljitWidths\node_word\named(group_narrow_result "narrow_result"), @fault)
+        if: code_narrow_result = 0 || fault != 0 || method_narrow_result = 0
+            c.printf("narrow_result: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_narrow_result :@S2 code_narrow_result
+            i_narrow_result :int 0
+            seen_narrow_result :int 0
+            while: i_narrow_result < edges && seen_narrow_result = 0
+                x :int SljitWidths\edge\at(i_narrow_result)
+                j :int 0
+                while: j < edges && seen_narrow_result = 0
+                    y :int SljitWidths\edge\at(j)
+                    expected :int Probe\g_narrow_result\narrow_result(x y)
+                    got :int f_narrow_result(x y)
+                    other :longlong 0LL
+                    if: SljitWidths\walked\asked(live_narrow_result method_narrow_result x y @other) = 0
+                        c.printf("narrow_result(%d %d): the interpreter gives no value\n" x y)
+                        seen_narrow_result := 1
+                    else:
+                        if: got != expected || other != (cast: (longlong) expected)
+                            c.printf("narrow_result(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+                            seen_narrow_result := 1
+                    j += 1
+                i_narrow_result += 1
+            wrong += seen_narrow_result
+            c.sljit_free_code(code_narrow_result, 0)
+        group_wide_formals :@KernelLmx SljitWidths\node_word\named(probe "g_wide_formals")
+        live_wide_formals :@KernelLmx SljitWidths\node_word\named(own_probe "g_wide_formals")
+        if: group_wide_formals = 0 || live_wide_formals = 0
+            return: 115
+        method_wide_formals :@KernelLmx SljitWidths\node_word\named(live_wide_formals "wide_formals")
+        fault := 0
+        code_wide_formals :@ SljitEmit\method\compile(group_wide_formals, SljitWidths\node_word\named(group_wide_formals "wide_formals"), @fault)
+        if: code_wide_formals = 0 || fault != 0 || method_wide_formals = 0
+            c.printf("wide_formals: not written, %d\n" fault)
+            wrong += 1
+        else:
+            f_wide_formals :@S3 code_wide_formals
+            i_wide_formals :int 0
+            seen_wide_formals :int 0
+            while: i_wide_formals < edges && seen_wide_formals = 0
+                x :int SljitWidths\edge\at(i_wide_formals)
+                j :int 0
+                while: j < edges && seen_wide_formals = 0
+                    y :int SljitWidths\edge\at(j)
+                    expected :int Probe\g_wide_formals\wide_formals((cast: (uint) x) (cast: (uint) y))
+                    got :int f_wide_formals((cast: (uint) x) (cast: (uint) y))
+                    other :longlong 0LL
+                    if: SljitWidths\walked\asked(live_wide_formals method_wide_formals x y @other) = 0
+                        c.printf("wide_formals(%d %d): the interpreter gives no value\n" x y)
+                        seen_wide_formals := 1
+                    else:
+                        if: got != expected || other != (cast: (longlong) expected)
+                            c.printf("wide_formals(%d %d): C %d, SLJIT %d, interpreter %lld\n" x y expected got other)
+                            seen_wide_formals := 1
+                    j += 1
+                i_wide_formals += 1
+            wrong += seen_wide_formals
+            c.sljit_free_code(code_wide_formals, 0)
+        if: wrong != 0
+            c.printf("sljit widths: %d methods wrong\n" wrong)
+            return: 1
+        c.printf("sljit widths: 16 methods, C = interpreter = SLJIT over every pair of edges\n")
+        return: 0
+end: SljitWidths

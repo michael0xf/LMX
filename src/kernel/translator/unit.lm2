@@ -1864,6 +1864,9 @@ immutable:
                 arena :@KernelArena state\arena
                 if: state\rows = 0
                     state\rows := LowerOut\to_ref_text\new()
+                else:
+                    state\rows\used := 0U
+                    state\rows\bytes[0] := 0
                 state\form := 0
                 state\ruled := 0
                 state\top := 0U

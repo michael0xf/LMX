@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+R5k :int 4
+R5: R5k * 2
+RefusedBlockPlace:
+    import: @layout
+    return: int
+    run:
+        return: R5 + 1
+end: RefusedBlockPlace

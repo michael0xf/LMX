@@ -1,0 +1,73 @@
+include: "<stddef.h>"
+
+# NAMED BLOCKS THAT READ PLACES AND CALL (LMX_grammar 3.7, LMX_semantics 6.2.1; 25 December 2026). A block is a part of the text of the method that names it: what the block reads, the method reads, so a declared value
+# that is read only through a block is computed at the call. The number of the check that failed
+NrTick:
+    n :int 0
+    return: int
+    next:
+        NrTick\n := NrTick\n + 1
+        return: NrTick\n
+
+NrNow: NrTick\next()
+
+NrSource:
+    return: int
+    five:
+        return: 5
+    plus:
+        a :int
+        return: int
+        one:
+            return: a + 1
+
+NrBase:
+    k :int NrSource\five()
+    m :int k + 1
+    twice: k * 2
+    both: m * 10 + k
+    over: twice + both
+    called: NrSource\plus\one(k)
+    return: int
+    by:
+        return: twice + 1
+    deep:
+        return: over
+    set:
+        k := 9
+        return: both
+    handed:
+        return: called
+    branch:
+        if: k > 100
+            return: both
+        return: twice
+
+NamedBlocksRead:
+    import: @layout
+    return: int
+    run:
+        # each occurrence is a call of its own; a typed place is filled once
+        if: NrNow + NrNow * 10 != 21
+            return: 1
+        now :int NrNow
+        if: now + now * 10 != 33
+            return: 2
+        if: NrTick\n != 3
+            return: 3
+        if: NrBase\by() != 11
+            return: 4
+        if: NrBase\by(3) != 7
+            return: 5
+        if: NrBase\deep() != 75
+            return: 6
+        if: NrBase\set() != 69
+            return: 7
+        if: NrBase\handed() != 6
+            return: 8
+        if: NrBase\branch() != 10
+            return: 9
+        if: NrBase\deep(k := 2, m := 1) != 16
+            return: 10
+        return: 0
+end: NamedBlocksRead

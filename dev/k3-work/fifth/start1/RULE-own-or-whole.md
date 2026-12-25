@@ -23,3 +23,9 @@ root (R0's own taking is the start's), an open climb by `parent` (counted apart)
 The guard by words stays.
 Beside it (fable_pc, from mac-opus): a method called from C inside a Thread of `sys.thread` is refused today because machine code reads the program's
 root; lifting it is machine code that reads from the actor's own Structure — the same change of base as a product's own-graph numbering. One design.
+
+## ACCEPTED by fable_pc (25 December, with the judge of FOUND-COUNT.md)
+WHOLE: asks the kernel's graph BY NUMBER, or reaches a HOLDER of the root value (finder's 1a, 1b, 1c), or is in doubt. Else own.
+`Calls\lexical_graph\root` is no holder. Open: whether `Builder...aimed` can climb to the running root (finder is tracing it): if never, no door.
+The 49 products not built for package flags are UNJUDGED, not passed: the translator writes no own product for a program with packages until judged.
+THE JUDGE IS NOT ONE-TIME: «own by the rule and not alike when cut» belongs in the regular full acceptance on WSL as a number that must be 0.

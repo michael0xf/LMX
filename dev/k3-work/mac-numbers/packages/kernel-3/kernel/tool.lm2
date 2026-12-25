@@ -233,7 +233,11 @@ immutable:
                             outcome := 8
                         if: outcome = 0 && wrapped = 0 && (LowerOut\text_bytes_count_to_int\add(text bytes size) != 0 || LowerOut\text_char_to_int\put(text '\n') != 0)
                             outcome := 3
-                        if: outcome = 0 && wrapped != 0 && Catalogue\text_name_bytes_count_to_int\under(text (cast: (@char) name\storage) length(name) bytes size) != 0
+                        # the Structure takes the last part of the folder's path for its name
+                        last :size_t length(name)
+                        while: last > 0U && ((cast: (@char) name\storage))[last - 1U] != '/'
+                            last := last - 1U
+                        if: outcome = 0 && wrapped != 0 && Catalogue\text_name_bytes_count_to_int\under(text (cast: (@char) name\storage) + last length(name) - last bytes size) != 0
                             outcome := 3
                         if: outcome = 0 && wraps != 0 && LowerOut\text_char_to_int\put(wraps (cast: (char) (48 + wrapped))) != 0
                             outcome := 3
@@ -489,7 +493,19 @@ immutable:
                     at :size_t 0U
                     # a request without folders names its program file alone
                     while: named != 0 && at < length(named)
-                        gathered :int Tool\folder_name_text_index\sources(sources_folder, Names\arena_slot\lookup(listed, (cast: (@@) named\storage) + at), whole, index, layout, wraps, (cast: (int) (part = 2)))
+                        # a folder is named by a word, `number`, or by a text where the name holds a sign, `"modules/db"`
+                        folder_name :@KernelLmx Names\arena_slot\lookup(listed, (cast: (@@) named\storage) + at)
+                        if: folder_name = 0
+                            written :@@ (cast: (@@) named\storage) + at
+                            if: written@ != 0 && Records\value\type_of((cast: (@byte) written@)) = Types\arena_to_ref_lmx\characters(listed)
+                                folder_name := (cast: (@KernelLmx) written@)
+                        if: folder_name = 0 || length(folder_name) = 0U
+                            Platform\text\line("tool: the recipe: a folder of `components`, `packages` or `program` is named by a word or by a text in quotes")
+                            return: 6
+                        gathered :int Tool\folder_name_text_index\sources(sources_folder, folder_name, whole, index, layout, wraps, (cast: (int) (part = 2)))
+                        if: gathered = 8
+                            Platform\text\line("tool: a folder that the recipe names, or a file in it, is not read:")
+                            Platform\text_count\line((cast: (@char) folder_name\storage) length(folder_name))
                         if: gathered != 0
                             return: gathered
                         at := at + 1U

@@ -1,0 +1,50 @@
+include: "<stddef.h>"
+
+# THE ALIAS CHAIN AND ITS CYCLE, IN THE INTERPRETER (helper, 24 December 2026). The interpreter followed aliases with a count and
+# refused silently past sixteen, so a lawful chain of seventeen read as naming no TYPE. Now a read is refused by name when it meets
+# the same alias from the same method again (a true cycle), and any lawful chain is followed. Case 1: seventeen aliases, each naming
+# the one before, to the signature `data`; f(4) is 5. Case 2: two aliases naming each other; refused with its one text. Shape: as
+# tests/interpreter_alias.lm2. 0 where all are right; 1 and 2 the number of the case that failed.
+InterpreterAliasChain:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        # 1 a lawful chain of seventeen aliases reaches the signature at its end: f(4) is 5
+        if: InterpreterAliasChain\text_expected\gives("main:\n    import: @layout\n    shapes:\n        data:\n            a :int\n            return: int\n        L0 :: @(shapes\\data)\n        L1 :: @(shapes\\L0)\n        L2 :: @(shapes\\L1)\n        L3 :: @(shapes\\L2)\n        L4 :: @(shapes\\L3)\n        L5 :: @(shapes\\L4)\n        L6 :: @(shapes\\L5)\n        L7 :: @(shapes\\L6)\n        L8 :: @(shapes\\L7)\n        L9 :: @(shapes\\L8)\n        L10 :: @(shapes\\L9)\n        L11 :: @(shapes\\L10)\n        L12 :: @(shapes\\L11)\n        L13 :: @(shapes\\L12)\n        L14 :: @(shapes\\L13)\n        L15 :: @(shapes\\L14)\n        L16 :: @(shapes\\L15)\n    ---\n    add:\n        a :int\n        return: int\n        of:\n            return: a + 1\n    ---\n    return: int\n    run:\n        f :@shapes\\L16 @(add\\of)\n        return: f(4)\n", 5ULL) = 0
+            return: 1
+        # 2 a true cycle of two aliases is refused by name, with the text the interpreter gives for it
+        if: InterpreterAliasChain\text_expected\gives("main:\n    import: @layout\n    shapes:\n        data:\n            a :int\n            return: int\n        C0 :: @(shapes\\C1)\n        C1 :: @(shapes\\C0)\n    ---\n    add:\n        a :int\n        return: int\n        of:\n            return: a + 1\n    ---\n    return: int\n    run:\n        f :@shapes\\C0 @(add\\of)\n        return: f(4)\n", 0ULL, "an alias that leads back to itself from the same method is not interpreted") = 0
+            return: 2
+        return: 0
+end: InterpreterAliasChain

@@ -114,3 +114,10 @@ Expected: one start (about 5.4 s) plus the gate's own work for each file. That w
 - R (21 items): judged-list lines are drafted in the result of workflow `wf_7f2ae8c9-474` (its result file holds the `mend` field of every item). They are not written into `tests/form-gate-judged.tsv`, which is the lead's file.
 - Not verified by helper line by line: the S2 analysis (medium confidence), and the nine M items individually.
 - The reader that should have measured the batching cost returned no items; the measurements in section 5 are helper's own.
+
+## Update, 24 Dec (Opus: the S2 and the exit 24)
+
+- S2 at interpreter.lm2:1553 (alias limit 16): replaced by a cycle check with no number; patch and cases in alias-cycle/ (see its README). Lines of the sljit S2 items still wait for sonnet.
+- M sites (nine): all silent, lawful per the book in most cases: M-SITES.md.
+- Exit 24: a return of the TYPE int in CODE, translated as the TYPE record address; the translator should refuse it by name, exit 11: return-line/ANSWER.md.
+- Judged lines (not written into tests/form-gate-judged.tsv): judged-lines.tsv. interpreter_numbers.lm2 (extent_in_word) cannot be excused by the list.

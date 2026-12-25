@@ -1,0 +1,143 @@
+--- a/lmx-dev/kernel-3/kernel/interpreter.lm2
++++ b/lmx-dev/kernel-3/kernel/interpreter.lm2
+@@ -1500,7 +1500,7 @@
+                     ats := Builder\word\ats(word)
+                     if: ats = 0U || ats >= length(word)
+                         return: 0
+-                    shape := Interpreter\state_bytes_count_depth_to_ref_lmx\pathed(state (cast: (@char) word\storage) + ats length(word) - ats 0)
++                    shape := Interpreter\state_bytes_count_above_to_ref_lmx\pathed(state (cast: (@char) word\storage) + ats length(word) - ats (cast: (@PathVisit) 0))
+                 else:
+                     # the sign binds the first name: the Frame of the path holds the Frame of the sign over that name, then the steps
+                     only :@@ (cast: (@@) word\storage)
+@@ -1529,7 +1529,7 @@
+                             LowerOut\text_lmx_to_int\add(joined step)
+                         at := at + 1U
+                     if: whole = 1 && ats != 0U
+-                        shape := Interpreter\state_bytes_count_depth_to_ref_lmx\pathed(state joined\bytes joined\used 0)
++                        shape := Interpreter\state_bytes_count_above_to_ref_lmx\pathed(state joined\bytes joined\used (cast: (@PathVisit) 0))
+                     LowerOut\text_to_int\release(joined)
+                 walking\method := stands
+                 if: shape = 0
+@@ -1539,18 +1539,19 @@
+                     return: 0
+                 return: Builder\arena_type_count\pointers(arena described ats 0)
+         ---
+-        state_bytes_count_depth_to_ref_lmx:
++        state_bytes_count_above_to_ref_lmx:
+             state :@InterpreterState
+             bytes :@char
+             count :size_t
+-            # how many aliases have been followed
+-            depth :int
++            # the alias reads being followed, the nearest first; 0 at the top (layout PathVisit). A read that meets the same name from the
++            # same method as one of them has gone round a ring: it is refused by name, so no count of aliases is kept
++            above :@PathVisit
+             return: @KernelLmx
+             # the Structure that the steps in bytes lead to, `Calls\Body`, each a Structure of the one before or an alias that stands in it, `Body :: @(Calls\body_data)`; an alias is read from where it stands. 0 where there
+             # is none. The walk's place of asking (method) is moved by this and set back by who asks
+             pathed:
+                 walking :@WalkState state\names
+-                if: walking = 0 || depth > 16 || count = 0U
++                if: walking = 0 || count = 0U
+                     return: 0
+                 holder :@KernelLmx 0
+                 at :size_t 0U
+@@ -1569,13 +1570,29 @@
+                     if: found = 0
+                         if: holder != 0
+                             walking\method := holder
++                        # the read of this name from this method, and the reads above it: the same read again is a ring, refused by name
++                        ring :@PathVisit above
++                        while: ring != 0
++                            if: ring\given = step && ring\method = walking\method
++                                # these words stand, whatever the place that asked says after them (state library_rule, as at the method address above)
++                                words :@char "an alias that leads back to itself from the same method is not interpreted"
++                                kept :@KernelLmx Names\arena_bytes_count\intern(state\arena words Memory\text\measure(words) + 1U)
++                                if: kept != 0
++                                    state\library_rule := (cast: (@char) kept\storage)
++                                Interpreter\state_rule_to_int\refuse(state "an alias that leads back to itself from the same method is not interpreted")
++                                return: 0
++                            ring := ring\above
++                        here :c.PathVisit sys.c\zero(c.PathVisit)
++                        here\given := step
++                        here\method := walking\method
++                        here\above := above
+                         given :@KernelLmx Walk\state_name_to_ref_lmx\aliased(walking step)
+                         if: given = 0
+                             return: 0
+                         given_ats :size_t Builder\word\ats(given)
+                         if: given_ats >= length(given)
+                             return: 0
+-                        found := Interpreter\state_bytes_count_depth_to_ref_lmx\pathed(state (cast: (@char) given\storage) + given_ats length(given) - given_ats depth + 1)
++                        found := Interpreter\state_bytes_count_above_to_ref_lmx\pathed(state (cast: (@char) given\storage) + given_ats length(given) - given_ats @here)
+                         if: found = 0
+                             return: 0
+                     holder := found
+--- a/lmx-dev/kernel-3/kernel/layout.lm2
++++ b/lmx-dev/kernel-3/kernel/layout.lm2
+@@ -1018,6 +1018,12 @@
+         FailureVisit:
+             method :@KernelLmx
+             above :@FailureVisit
++        # an alias read that is being followed, a local of that read: the name it reads, the method it reads from, and the read it was
++        # reached from (above); a read that meets the same name from the same method again has gone round a ring
++        PathVisit:
++            given :@KernelLmx
++            method :@KernelLmx
++            above :@PathVisit
+         # the names of the failures that a method declares, in the order of its `throws:` (Walk state_method_faults_to_int); visits are the methods whose lists are being read
+         FailureList:
+             names :@@
+--- /dev/null
++++ b/lmx-dev/kernel-3/tests/interpreter_alias_chain.lm2
+@@ -0,0 +1,50 @@
++include: "<stddef.h>"
++
++# THE ALIAS CHAIN AND ITS CYCLE, IN THE INTERPRETER (helper, 24 December 2026). The interpreter followed aliases with a count and
++# refused silently past sixteen, so a lawful chain of seventeen read as naming no TYPE. Now a read is refused by name when it meets
++# the same alias from the same method again (a true cycle), and any lawful chain is followed. Case 1: seventeen aliases, each naming
++# the one before, to the signature `data`; f(4) is 5. Case 2: two aliases naming each other; refused with its one text. Shape: as
++# tests/interpreter_alias.lm2. 0 where all are right; 1 and 2 the number of the case that failed.
++InterpreterAliasChain:
++    import: @layout
++    text_expected:
++        text :@char
++        expected :ulonglong
++        # the words of a refusal, 0 where a value is expected
++        words :@char 0
++        return: int
++        # 1 where the text gives what is expected
++        gives:
++            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
++            refused :@P0Document 0
++            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
++            if: graph = 0
++                return: 0
++            cells :@@ (cast: (@@) graph\storage)
++            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
++            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
++            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
++            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
++            if: value = 0
++                return: 0
++            rule :@char 0
++            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
++            right :int 0
++            if: words = 0
++                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
++            else:
++                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
++            if: right = 0 && rule != 0
++                Platform\text\line(rule)
++            Memory\address\free(value)
++            return: right
++    return: int
++    run:
++        # 1 a lawful chain of seventeen aliases reaches the signature at its end: f(4) is 5
++        if: InterpreterAliasChain\text_expected\gives("main:\n    import: @layout\n    shapes:\n        data:\n            a :int\n            return: int\n        L0 :: @(shapes\\data)\n        L1 :: @(shapes\\L0)\n        L2 :: @(shapes\\L1)\n        L3 :: @(shapes\\L2)\n        L4 :: @(shapes\\L3)\n        L5 :: @(shapes\\L4)\n        L6 :: @(shapes\\L5)\n        L7 :: @(shapes\\L6)\n        L8 :: @(shapes\\L7)\n        L9 :: @(shapes\\L8)\n        L10 :: @(shapes\\L9)\n        L11 :: @(shapes\\L10)\n        L12 :: @(shapes\\L11)\n        L13 :: @(shapes\\L12)\n        L14 :: @(shapes\\L13)\n        L15 :: @(shapes\\L14)\n        L16 :: @(shapes\\L15)\n    ---\n    add:\n        a :int\n        return: int\n        of:\n            return: a + 1\n    ---\n    return: int\n    run:\n        f :@shapes\\L16 @(add\\of)\n        return: f(4)\n", 5ULL) = 0
++            return: 1
++        # 2 a true cycle of two aliases is refused by name, with the text the interpreter gives for it
++        if: InterpreterAliasChain\text_expected\gives("main:\n    import: @layout\n    shapes:\n        data:\n            a :int\n            return: int\n        C0 :: @(shapes\\C1)\n        C1 :: @(shapes\\C0)\n    ---\n    add:\n        a :int\n        return: int\n        of:\n            return: a + 1\n    ---\n    return: int\n    run:\n        f :@shapes\\C0 @(add\\of)\n        return: f(4)\n", 0ULL, "an alias that leads back to itself from the same method is not interpreted") = 0
++            return: 2
++        return: 0
++end: InterpreterAliasChain

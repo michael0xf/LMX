@@ -1,0 +1,25 @@
+include: "<stddef.h>"
+Root:
+    X:
+        v :int 7
+    Holder:
+        p :@X 0
+        q :@X 0
+SharedRef1:
+    import: @layout
+    return: int
+    run:
+        fresh :@KernelArena Arena\chunk_size\create(4096U)
+        if: fresh = 0 || Types\arena_to_int\start(fresh) != 0
+            return: 1
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        Root\Holder\p := @(Root\X)
+        Root\Holder\q := @(Root\X)
+        text :@KernelLmx sys.toLmx(arena @Root)
+        other :@KernelLmx sys.toLmx(fresh @Root)
+        if: text = 0 || other = 0
+            return: 4
+        if: length(text) != length(other) || Memory\left_right_count\compare((cast: (@char) text\storage) (cast: (@char) other\storage) length(text)) != 0
+            return: 5
+        return: 0

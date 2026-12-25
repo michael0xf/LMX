@@ -140,15 +140,24 @@ immutable:
             refusal:
                 text@ := 0
                 place@ := 0
+                # `sys.toLmx(@S)` prints S's graph (LMX_semantics :3006): its TYPEs and names are read by the arena the graph belongs to, the given arena takes the text alone. A graph of the
+                # running program stands in the Thread's arena
+                read :@KernelArena arena
+                if: structure != 0 && Arena\arena_address\held_value(arena (cast: (@byte) structure)) = 0
+                    current :@KernelLmx Thread\ref_lmx\current()
+                    if: current != 0
+                        of_thread :@KernelArena Thread\item_to_ref_KernelArena\arena(current)
+                        if: of_thread != 0 && Arena\arena_address\held_value(of_thread (cast: (@byte) structure)) != 0
+                            read := of_thread
                 signs_count :size_t 0U
-                signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @signs_count)
+                signs :@ExpressionSign Operations\arena_to_ref_sign\table(read @signs_count)
                 if: signs = 0
                     return: Writer\failure\memory
-                list :@OperationList Operations\arena_signs_count_to_ref_list\open(arena signs signs_count)
+                list :@OperationList Operations\arena_signs_count_to_ref_list\open(read signs signs_count)
                 if: list = 0
                     Memory\address\free(signs)
                     return: Writer\failure\memory
-                failed :int Writer\arena_list\write(arena structure list text place saved)
+                failed :int Writer\arena_list\write(read arena structure list text place saved)
                 Operations\list_to_int\release(list)
                 # the list holds the table until it is released
                 Memory\address\free(signs)
@@ -156,6 +165,7 @@ immutable:
         ---
         arena_list:
             arena :@KernelArena
+            into :@KernelArena
             structure :@KernelLmx
             list :@OperationList
             text :@@KernelLmx
@@ -194,7 +204,7 @@ immutable:
                     if: state\page\failed != 0
                         failed := state\page\failed
                     else:
-                        text@ := (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena state\page\out state\page\used))
+                        text@ := (cast: (@KernelLmx) Literal\arena_bytes_count\text(into state\page\out state\page\used))
                         if: text@ = 0
                             failed := Writer\failure\memory
                 if: failed != 0 && state\walk != 0
@@ -1262,7 +1272,7 @@ immutable:
                 top[0] := (cast: (@) one)
                 text :@KernelLmx 0
                 place :@KernelLmx 0
-                failed :int Writer\arena_list\write(state\page\arena root state\signs @text @place 0)
+                failed :int Writer\arena_list\write(state\page\arena state\page\arena root state\signs @text @place 0)
                 if: failed != 0 || text = 0
                     state\page\failed := failed
                     return: 1

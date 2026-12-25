@@ -1,52 +1,51 @@
 # Native adapter for the mcp package. One owner supplies a provider and its
 # opaque handle. No program graph, tool names, routes or credentials are global.
-mcp:
-    import: @layout
-    # A method is an opaque provider name (including slash or dots).
-    # Protocol adapters can reuse this for any method, without a name list.
-    invocation:
-        arena :@KernelArena
-        call :@KernelLmx
-        parameters :@@KernelLmx
-        return: @KernelLmx
-        read:
-            method :@KernelLmx door.field\text(arena call "method")
-            if: method = 0 || length(method) = 0U || parameters = 0
+import: @layout
+# A method is an opaque provider name (including slash or dots).
+# Protocol adapters can reuse this for any method, without a name list.
+invocation:
+    arena :@KernelArena
+    call :@KernelLmx
+    parameters :@@KernelLmx
+    return: @KernelLmx
+    read:
+        method :@KernelLmx door.field\text(arena call "method")
+        if: method = 0 || length(method) = 0U || parameters = 0
+            return: 0
+        params :@KernelLmx door.field\read(arena call "params")
+        if: params = 0
+            if: length(call) != 1U
                 return: 0
-            params :@KernelLmx door.field\read(arena call "params")
-            if: params = 0
-                if: length(call) != 1U
-                    return: 0
-            else:
-                if: length(call) != 2U
-                    return: 0
-            parameters@ := params
-            return: method
-    # The restricted tools/call profile accepts a name and optional arguments.
-    # Never convert a missing or malformed name into a default action.
-    tool:
-        arena :@KernelArena
-        params :@KernelLmx
-        arguments :@@KernelLmx
-        return: @KernelLmx
-        read:
-            name :@KernelLmx door.field\text(arena params "name")
-            if: name = 0 || length(name) = 0U || arguments = 0
+        else:
+            if: length(call) != 2U
                 return: 0
-            args :@KernelLmx door.field\read(arena params "arguments")
-            if: args = 0
-                if: length(params) != 1U
-                    return: 0
-            else:
-                if: length(params) != 2U
-                    return: 0
-            arguments@ := args
-            return: name
-    # The caller has already selected a permitted root on the owner's turn.
-    # A refusal to serialize it must never be replaced with a partial dump.
-    graph:
-        arena :@KernelArena
-        node :@KernelLmx
-        return: @KernelLmx
-        dump:
-            return: sys.toLmx(arena node)
+        parameters@ := params
+        return: method
+# The restricted tools/call profile accepts a name and optional arguments.
+# Never convert a missing or malformed name into a default action.
+tool:
+    arena :@KernelArena
+    params :@KernelLmx
+    arguments :@@KernelLmx
+    return: @KernelLmx
+    read:
+        name :@KernelLmx door.field\text(arena params "name")
+        if: name = 0 || length(name) = 0U || arguments = 0
+            return: 0
+        args :@KernelLmx door.field\read(arena params "arguments")
+        if: args = 0
+            if: length(params) != 1U
+                return: 0
+        else:
+            if: length(params) != 2U
+                return: 0
+        arguments@ := args
+        return: name
+# The caller has already selected a permitted root on the owner's turn.
+# A refusal to serialize it must never be replaced with a partial dump.
+graph:
+    arena :@KernelArena
+    node :@KernelLmx
+    return: @KernelLmx
+    dump:
+        return: sys.toLmx(arena node)

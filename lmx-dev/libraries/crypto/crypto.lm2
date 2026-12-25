@@ -6,14 +6,13 @@ include: "<stddef.h>"
 # the C only where a method here is reached. The rights check (docs/com.mtk.map/rights) calls the C names directly (`c.`) and reaches none of these.
 
 # `crypto.sodium`: the package `crypto` and its member `sodium`. A package is written with the dot everywhere, here too: no input or local of the name `crypto` can hide it
-crypto:
-    sodium:
-        import: @layout
-        # written into a product only where a method here is reached
-        include: "<sodium.h>"
-        # the state of the library
-        start:
-            return: int
-            # sodium_init: 0 or 1 where the library is ready, -1 where it is not
-            init:
-                return: c.sodium_init()
+sodium:
+    import: @layout
+    # written into a product only where a method here is reached
+    include: "<sodium.h>"
+    # the state of the library
+    start:
+        return: int
+        # sodium_init: 0 or 1 where the library is ready, -1 where it is not
+        init:
+            return: c.sodium_init()

@@ -16,17 +16,29 @@ APP=$ROOT/docs/com.mtk.map/http/app
 sources=${APPLICATION_ROOT:-$ROOT}
 unset APPLICATION_ROOT
 cp "$APP/http.lm2" "$OUT/src/modules/" || exit 2
-for module in ${MODULES:-docs/com.mtk.map/http/app/check/site.lm2}; do
+for module in ${MODULES-docs/com.mtk.map/http/app/check/site.lm2}; do
     cp "$sources/$module" "$OUT/src/modules/" || exit 2
 done
+# a package of one file, named as its folder, is read as the Structure of that name: it keeps a folder of its own under src/
+own=
 for package in ${EXTRA_PACKAGES:-}; do
-    cp "$ROOT/lmx-dev/libraries/$package/"*.lm2 "$OUT/src/modules/" || exit 2
+    from=$ROOT/lmx-dev/libraries/$package
+    if [ "$(echo "$from"/*.lm2)" = "$from/$package.lm2" ]; then
+        mkdir -p "$OUT/src/$package" && cp "$from/$package.lm2" "$OUT/src/$package/" || exit 2
+        own="$own $package"
+        continue
+    fi
+    cp "$from/"*.lm2 "$OUT/src/modules/" || exit 2
     if [ "$package" = wwm ]; then
         sh "$ROOT/docs/com.mtk.map/src/native/bind.sh" "$OUT/src/modules" || exit 2
     fi
 done
 recipe=$APP/check/recipe.lm2
 program=$sources/${PROGRAM:-docs/com.mtk.map/http/app/check/program.lm2}
+if [ -n "$own" ]; then
+    sed "s|^    packages: modules|&$own|" "$recipe" > "$OUT/src/recipe.base" || exit 2
+    recipe=$OUT/src/recipe.base
+fi
 if [ "${BUILD_CATALOGUE:-0}" = 1 ]; then
     cp "$program" "$OUT/src/program.lm2" || exit 2
     awk '{print} /^    product:/ {print "    catalogue: \"lmx.rows\""}' "$recipe" > "$OUT/src/recipe.lm2" || exit 2

@@ -40,12 +40,14 @@ lmx_target() {
 lmx_catalogue() {
     [ -f "$3/lmx.rows" ] || return 0
     lmx_module=$1/lmx-dev/libraries/catalogue
-    lmx_program=$(dirname "$2")/catalogue-$(cksum < "$lmx_module/catalogue_store.lm2" | cut -d' ' -f1)
+    lmx_program=$(dirname "$2")/catalogue-$(cksum < "$lmx_module/catalogue.lm2" | cut -d' ' -f1)
     if [ ! -x "$lmx_program/product/lmx" ]; then
         # it runs on the machine that builds: where the target is another one (TARGET=win from Linux or macOS), HOSTCC is that machine's compiler, tcc where it is not named
         lmx_host_cc=${CC:-tcc}
         case ${TARGET:-}:$(command uname -s) in win:Linux|win:Darwin) lmx_host_cc=${HOSTCC:-tcc} ;; esac
-        ( cd "$1" && unset TARGET && CC=$lmx_host_cc && export CC && sh lmx-dev/libraries/catalogue/build.sh "$2" "$lmx_program" ) || return 1
+        ( cd "$1" && unset TARGET && CC=$lmx_host_cc && export CC && sh lmx-dev/libraries/catalogue/build.sh "$2" "$lmx_program.$$" ) || return 1
+        # builds that run side by side want the same program: each makes its own, and the first that is ready stands under the common name
+        if [ -e "$lmx_program" ] || ! mv "$lmx_program.$$" "$lmx_program" 2>/dev/null; then rm -rf "$lmx_program.$$"; fi
     fi
     ( cd "$(dirname "$3")" && "$lmx_program/product/lmx" )
 }

@@ -8,10 +8,6 @@ include: "<stddef.h>"
 immutable:
     UnitText:
         import: @layout
-        unit_start_to_int:
-            unit :@LowerText
-            start :size_t
-            return: int
         ---
         unit_text_to_int:
             unit :@LowerText

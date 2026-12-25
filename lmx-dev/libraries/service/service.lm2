@@ -2,111 +2,110 @@ include: "<stdio.h>"
 include: "<string.h>"
 
 # Shared by the generated applications. No graph reader or build catalogue in the server.
-service:
-    import: @layout
-    import: @db.sqlite
-    text:
-        value :@char
-        alphabet :@char
-        minimum :int
-        maximum :int
-        return: int
-        valid:
-            if: value = 0
-                return: 0
-            n :size_t c.strlen(value)
-            if: n < (cast: (size_t) minimum) || n > (cast: (size_t) maximum)
-                return: 0
-            if: c.strspn(value alphabet) != n
-                return: 0
-            return: 1
-    # Up to nine decimal digits. A negative result always means an invalid field.
-    decimal:
-        value :@char
-        minimum :int
-        maximum :int
-        return: int
-        read:
-            if: value = 0 || value[0] = 0
+import: @layout
+import: @db.sqlite
+text:
+    value :@char
+    alphabet :@char
+    minimum :int
+    maximum :int
+    return: int
+    valid:
+        if: value = 0
+            return: 0
+        n :size_t c.strlen(value)
+        if: n < (cast: (size_t) minimum) || n > (cast: (size_t) maximum)
+            return: 0
+        if: c.strspn(value alphabet) != n
+            return: 0
+        return: 1
+# Up to nine decimal digits. A negative result always means an invalid field.
+decimal:
+    value :@char
+    minimum :int
+    maximum :int
+    return: int
+    read:
+        if: value = 0 || value[0] = 0
+            return: -1
+        total :int 0
+        digits :int 0
+        while: value[0] != 0
+            if: digits >= 9 || value[0] < '0' || value[0] > '9'
                 return: -1
-            total :int 0
-            digits :int 0
-            while: value[0] != 0
-                if: digits >= 9 || value[0] < '0' || value[0] > '9'
-                    return: -1
-                total := total * 10 + value[0] - '0'
-                value := value + 1U
-                digits := digits + 1
-            if: total < minimum || total > maximum
-                return: -1
-            return: total
-    # Check data read from an existing database before copying or encoding it.
-    column:
-        stmt :@
-        index :int
-        minimum :int
-        maximum :int
-        return: int
-        integer:
-            if: c.sqlite3_column_type((cast: (@c.sqlite3_stmt) stmt) index) != c.SQLITE_INTEGER
-                return: -1
-            number :longlong db.sqlite\statement_column_to_longlong\column(stmt index)
-            if: number < minimum || number > maximum
-                return: -1
-            return: (cast: (int) number)
-    characters:
-        stmt :@
-        index :int
-        target :@char
-        alphabet :@char
-        minimum :int
-        maximum :int
-        return: int
-        copy:
-            source :@c.sqlite3_stmt (cast: (@c.sqlite3_stmt) stmt)
-            if: c.sqlite3_column_type(source index) != c.SQLITE_TEXT
-                return: 0
-            value :@char (cast: (@char) c.sqlite3_column_text(source index))
-            if: service.text\valid(value alphabet minimum maximum) = 0
-                return: 0
-            if: c.strlen(value) != (cast: (size_t) c.sqlite3_column_bytes(source index))
-                return: 0
-            c.strcpy(target value)
-            return: 1
-    connection:
-        path :@char
-        schema :@char
-        insertSql :@char
-        findSql :@char
-        return: @
-        # Preparing both statements also checks a pre-existing table and key.
-        open:
-            database :@ db.sqlite\path_to_ref\open(path)
-            if: database = 0
-                return: 0
-            if: db.sqlite\db_text_to_int\exec(database schema) = 0
-                stmt :@ db.sqlite\db_text_to_ref\prepare(database insertSql)
+            total := total * 10 + value[0] - '0'
+            value := value + 1U
+            digits := digits + 1
+        if: total < minimum || total > maximum
+            return: -1
+        return: total
+# Check data read from an existing database before copying or encoding it.
+column:
+    stmt :@
+    index :int
+    minimum :int
+    maximum :int
+    return: int
+    integer:
+        if: c.sqlite3_column_type((cast: (@c.sqlite3_stmt) stmt) index) != c.SQLITE_INTEGER
+            return: -1
+        number :longlong db.sqlite\statement_column_to_longlong\column(stmt index)
+        if: number < minimum || number > maximum
+            return: -1
+        return: (cast: (int) number)
+characters:
+    stmt :@
+    index :int
+    target :@char
+    alphabet :@char
+    minimum :int
+    maximum :int
+    return: int
+    copy:
+        source :@c.sqlite3_stmt (cast: (@c.sqlite3_stmt) stmt)
+        if: c.sqlite3_column_type(source index) != c.SQLITE_TEXT
+            return: 0
+        value :@char (cast: (@char) c.sqlite3_column_text(source index))
+        if: service.text\valid(value alphabet minimum maximum) = 0
+            return: 0
+        if: c.strlen(value) != (cast: (size_t) c.sqlite3_column_bytes(source index))
+            return: 0
+        c.strcpy(target value)
+        return: 1
+connection:
+    path :@char
+    schema :@char
+    insertSql :@char
+    findSql :@char
+    return: @
+    # Preparing both statements also checks a pre-existing table and key.
+    open:
+        database :@ db.sqlite\path_to_ref\open(path)
+        if: database = 0
+            return: 0
+        if: db.sqlite\db_text_to_int\exec(database schema) = 0
+            stmt :@ db.sqlite\db_text_to_ref\prepare(database insertSql)
+            if: stmt != 0
+                db.sqlite\statement_to_int\finalize(stmt)
+                stmt := db.sqlite\db_text_to_ref\prepare(database findSql)
                 if: stmt != 0
                     db.sqlite\statement_to_int\finalize(stmt)
-                    stmt := db.sqlite\db_text_to_ref\prepare(database findSql)
-                    if: stmt != 0
-                        db.sqlite\statement_to_int\finalize(stmt)
-                        return: database
+                    return: database
+        db.sqlite\db_to_int\close(database)
+        return: 0
+listener:
+    port :int
+    database :@
+    return: int
+    run:
+        if: port = 0
             db.sqlite\db_to_int\close(database)
-            return: 0
-    listener:
-        port :int
-        database :@
-        return: int
-        run:
-            if: port = 0
-                db.sqlite\db_to_int\close(database)
-                return: 3
-            c.printf("%d\n" port)
-            c.fflush(c.stdout)
-            while: http.loop\poll() > 0
-                continue
-            stopped :int http.loop\close()
-            if: db.sqlite\db_to_int\close(database) != 0 || stopped = 0
-                return: 4
-            return: 0
+            return: 3
+        c.printf("%d\n" port)
+        c.fflush(c.stdout)
+        while: http.loop\poll() > 0
+            continue
+        stopped :int http.loop\close()
+        if: db.sqlite\db_to_int\close(database) != 0 || stopped = 0
+            return: 4
+        return: 0

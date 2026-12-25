@@ -451,11 +451,6 @@ immutable:
                     return: 0
                 return: arena_description_source\write(arena description 0)
             ---
-        arena_value_source:
-            arena :@KernelArena
-            value :@byte
-            source :@
-            return: int
         ---
         value_destination_capacity:
             value :@byte

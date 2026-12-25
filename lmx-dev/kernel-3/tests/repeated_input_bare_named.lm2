@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# repeated_input_bare_named: a group that declares `x` twice takes two inputs; a bare x := 5 is ambiguous (7.2.1)
+Model:
+    x :int 5
+    x :int 8
+    return: int
+    read:
+        return: (1)x
+REPEATED_INPUT_BARE_NAMED:
+    import: @layout
+    return: int
+    run:
+        return: Model\read(x := 5)

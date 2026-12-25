@@ -91,7 +91,7 @@ RefusedRowsE:
             if: bad = 0
                 Platform\text_code\line("the first row that differs: group_occurrence_missing", 0)
             bad := bad + 1
-        if: RefusedRowsE\first\ask("include: \"<stddef.h>\"\n\n# block 109: S has two fields `field` of different TYPEs (int, char) and the occurrence is a variable, so the TYPE is not known.\n# expect: not written yet (the exit of the forms that are not written yet)\nGroupOccurrenceTypes:\n    import: @layout\n    return: int\n    run:\n        S :@ (\n            field :int 10\n            field :char 'a'\n        )\n        i :size_t 1\n        selected :int S\\(i)field\n        return: 0\nGroupOccurrenceTypes\\run()\n", 15, "a form is not written yet: a number of the run over occurrences of different TYPEs field") != 1
+        if: RefusedRowsE\first\ask("include: \"<stddef.h>\"\n\n# block 109: S has two fields `field` of different TYPEs (int, char) and the occurrence is a variable, so the TYPE is not known.\n# expect: not written yet (the exit of the forms that are not written yet)\nGroupOccurrenceTypes:\n    import: @layout\n    return: int\n    run:\n        S :@ (\n            field :int 10\n            field :char 'a'\n        )\n        i :size_t 1\n        selected :int S\\(i)field\n        return: 0\nGroupOccurrenceTypes\\run()\n", 15, "a number of the run over occurrences of different TYPEs field") != 1
             if: bad = 0
                 Platform\text_code\line("the first row that differs: group_occurrence_types", 0)
             bad := bad + 1

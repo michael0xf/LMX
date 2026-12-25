@@ -1079,11 +1079,6 @@ immutable:
                     return: 0
                 return: (cast: (int) at)
         ---
-        buffer_count_value_to_int:
-            buffer :@char
-            count :size_t
-            value :ldouble
-            return: int
         ---
         # THE DIGITS OF A FLOATING VALUE, by integer arithmetic alone: no printf and no parse of the machine that writes, so one value is
         # written the same on every machine (fable_pc, 22 December 2026). A number is taken apart into sign, mantissa and power of

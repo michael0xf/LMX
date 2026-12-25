@@ -6,7 +6,7 @@ set -eu
 [ "$#" = 3 ] && [ ! -e "$2" ] || exit 2
 input=$(cd "$1" && pwd)
 tool=$(cd "$3" && pwd)
-sum=$(cksum < lmx-dev/libraries/catalogue/catalogue_store.lm2 | cut -d' ' -f1)
+sum=$(cksum < lmx-dev/libraries/catalogue/catalogue.lm2 | cut -d' ' -f1)
 store=$tool/catalogue-$sum/product/lmx
 if [ ! -x "$store" ] && [ -x "$store.exe" ]; then store=$store.exe; fi
 [ -x "$store" ] || exit 2

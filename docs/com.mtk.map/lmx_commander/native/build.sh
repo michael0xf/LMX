@@ -16,7 +16,7 @@ for name in document syntax tools playlist list shell terminal viewer; do
     cp "$docs/$name.lm2" "$dir/src/modules/"
 done
 cp "$docs/ports/vterm.lm2" "$dir/src/modules/"
-for name in window directory console embedded sessions switcher marks tools_ui operations api text find; do
+for name in window directory console embedded sessions switcher marks tools_ui operations api text find archive; do
     cp "$here/$name.lm2" "$dir/src/modules/"
 done
 # Keep the original UTF-8 bytes. The LMX Reader interprets these on startup.
@@ -38,6 +38,9 @@ audio=
 if [ "${LMX_TEST_AUDIO:-0}" = 1 ]; then audio=-DLMX_TEST_AUDIO; fi
 ${CC:-tcc} $CFLAGS -I"$vt/include" -std=c99 $audio -DDECNUMDIGITS=34 \
     -I"$vendor/miniaudio" -I"$vendor/decnumber" \
+    -I"$vendor/miniz" -I"$root/docs/core_catalog/examples" \
+    -DMINIZ_NO_DEFLATE_APIS -DMINIZ_NO_ZLIB_APIS -DMINIZ_NO_ZLIB_COMPATIBLE_NAMES \
+    "$vendor/miniz/miniz.c" "$vendor/miniz/miniz_tinfl.c" "$vendor/miniz/miniz_zip.c" \
     "$vendor/decnumber/decNumber.c" "$vendor/decnumber/decContext.c" \
     -I"$dir" -I"$here" -o "$dir/lmx_commander" "$dir/bin/lmx.c" "$vt/src/"*.c -ldl $LIBS
 mv -f "$dir/bin/lmx.lmx" "$out/lmx_commander.lmx"

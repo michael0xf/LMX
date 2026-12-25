@@ -7,6 +7,7 @@ NcWindow:
         folder :@ 0
         sample :@ 0
         resumeNotes :int 0
+        archive :@@char 0
         trailKeys :@@char 0
         trailPositions :@int 0
         trailAt :int -1
@@ -37,10 +38,24 @@ NcWindow:
         y :int 0
         w :int 0
         h :int 0
+    Journal:
+        rows :@@char 0
+        commands :int 0
+        plans :int 0
     Pad:
         rows :@@char 0
         count :int 0
         room :int 0
+    Names:
+        owner :@ 0
+        list :@ 0
+        files :int 0
+        shown :int 0
+        command :@char 0
+        suffix :int 0
+        input :@char 0
+        previous :@char 0
+        render :@char 0
     State:
         left :@ 0
         right :@ 0
@@ -260,10 +275,14 @@ NcWindow:
         open:
             if: c.strcmp(key "TERMINALS") = 0
                 return: terminals\show(p)
+            if: c.strcmp(key "PLANS") = 0 || c.strcmp(key "HISTORY") = 0
+                return: records\show(p key)
             if: c.strcmp(key "MARKS") = 0
                 return: review\show(p 0)
             if: c.strcmp(key "APPS") = 0
                 return: provider\applications(p)
+            if: c.strncmp(key "ZIP/" 4U) = 0
+                return: archive\show(p key + 4)
             if: c.strcmp(key "NOTES") = 0
                 return: notebook\show(p)
             if: c.strcmp(key "PLAYER") = 0
@@ -287,12 +306,18 @@ NcWindow:
                 if: leaf[1] = 0
                     return: "/"
                 return: leaf + 1
+            if: c.strcmp(key "PLANS") = 0
+                return: "Планы"
+            if: c.strcmp(key "HISTORY") = 0
+                return: "История команд"
             if: c.strcmp(key "MARKS") = 0
                 return: "Выделения"
             if: c.strcmp(key "SAMPLE") = 0
                 return: "Документ"
             if: c.strcmp(key "NOTES") = 0
                 return: "Блокнот"
+            if: c.strncmp(key "ZIP/" 4U) = 0
+                return: key + 4
             section :@KernelLmx data\item(State\menus key)
             if: section = 0
                 return: key
@@ -418,7 +443,7 @@ NcWindow:
         edit:
             line :@char State\line
             n :int (cast: (int) c.strlen(line))
-            if: State\suffix > n || (State\inputMode != 0 && State\inputMode != 11)
+            if: State\suffix > n || (State\inputMode != 0 && State\inputMode != 11 && State\inputMode != 12)
                 State\suffix := 0
             at :int n - State\suffix
             prev :int at
@@ -503,6 +528,8 @@ NcWindow:
                 if: sent != 0
                     State\note := "Input queue full"
             else:
+                if: s[0] != 0
+                    record\add(0 s)
                 if: c.strcmp(s "pty less") = 0
                     return: pager\open(p)
                 if: c.strncmp(s "pty " 4U) = 0
@@ -732,6 +759,8 @@ NcWindow:
             unrelated :int (data\item(entries pending) != 0)
             if: c.strcmp(pending "F3") = 0 || c.strcmp(pending "F4") = 0 || c.strcmp(pending "F7") = 0
                 unrelated := 1
+            if: c.strcmp(pending "ADDRESS") = 0
+                unrelated := 1
             if: c.strcmp(pending "TERMINALS") = 0 || c.strcmp(pending "RUN") = 0 || c.strcmp(pending "SAMPLE") = 0
                 unrelated := 1
             if: MixaShell\guard\review(n unrelated State\approved)
@@ -845,6 +874,7 @@ NcWindow:
                     text :@char NcConsole\text\key()
                     if: text[0] = 'y' || text[0] = 'Y'
                         if: NcConsole\measure\length(State\source) <= NcConsole\device\width() && NcConsole\measure\length(State\target) <= NcConsole\device\width() && NcConsole\device\height() >= 10
+                            plan\accept()
                             State\phase := 2
                 return: 1
             if: State\phase = 3 && k = 2000
@@ -1441,11 +1471,9 @@ NcWindow:
                 State\detached := 0
                 result :int CmdText\control\key(code)
             return: 1
-    operation:
-        return: int
-        paint:
-            w :int NcConsole\device\width()
-            y :int NcConsole\device\height() / 2 - 2
+    planTitle:
+        return: @char
+        name:
             label :@char "DELETE"
             if: State\op = 4
                 label := "SAVE"
@@ -1457,6 +1485,13 @@ NcWindow:
                 label := "MOVE"
             if: State\op = 7
                 label := "MKDIR"
+            return: label
+    operation:
+        return: int
+        paint:
+            w :int NcConsole\device\width()
+            y :int NcConsole\device\height() / 2 - 2
+            label :@char planTitle\name()
             origin :@char "Keyboard"
             if: State\agent
                 origin := "Agent"
@@ -1569,6 +1604,7 @@ NcWindow:
                 if: State\op = 9
                     State\phase := 0
                     return: reader\close((cast: (@Page) State\reader))
+                plan\accept()
                 State\phase := 2
                 if: State\op = 4
                     if: c.strlen(State\target) = 0U
@@ -1607,10 +1643,46 @@ NcWindow:
             return: 1
     # The trusted Tools menu supplies the action. Desktop files contribute
     # only display metadata. The terminal never executes a launcher.
+    archive:
+        p :@Page
+        leaf :@char
+        return: int
+        show:
+            if: leaf = 0 || leaf[0] = 0 || c.strchr(leaf '/') != 0
+                State\note := "Select a ZIP file"
+                return: 0
+            path :@char NcDirectory\child\join(p\folder leaf)
+            count :int 0
+            names :@@char NcArchive\path\open(path @count)
+            if: names = 0
+                State\note := "Cannot list ZIP   Check file, names and size"
+                return: 0
+            label :@char c.strdup(leaf)
+            if: label = 0
+                NcArchive\rows\close(names)
+                State\note := "Cannot allocate ZIP title"
+                return: 0
+            listing\close(p)
+            p\saved := p\focus
+            p\oldTop := p\top
+            p\mode := 8
+            p\caption := label
+            p\archive := names
+            p\count := count
+            shift\move(p 10)
+            key :[260]char
+            c.snprintf(@key[0] 260U "ZIP/%s" label)
+            trail\visit(p @key[0])
+            return: 1
     provider:
         p :@Page
         return: int
         close:
+            if: p\archive != 0
+                NcArchive\rows\close(p\archive)
+                p\archive := 0
+                c.free(p\caption)
+                p\caption := 0
             if: p\provider != 0
                 CommanderTools\rows\close(p\provider)
                 p\provider := 0
@@ -1703,6 +1775,15 @@ NcWindow:
         out :@char
         return: int
         paint:
+            if: p\mode = 9 || p\mode = 10
+                records :@@char Journal\rows
+                index :int i
+                if: p\mode = 10
+                    index += 256
+                return: c.snprintf(out 4128U "%3d  %s" (i + 1) records[index])
+            if: p\mode = 8
+                names :@@char p\archive
+                return: c.snprintf(out 4128U "%3d  %s" (i + 1) names[i])
             if: p\mode = 7
                 if: i = Pad\count
                     return: c.snprintf(out 512U "%3d  + Новая строка" (i + 1))
@@ -1751,8 +1832,96 @@ NcWindow:
             if: current >= 0
                 p\focus := current
             return: 1
-    # Both panels view one session notebook. Each retains its own cursor
-    # and history entry. Only Enter publishes the current edit to the list.
+    # These two bounded lists contain only actual command submissions and
+    # explicitly accepted plans. Process output is never parsed as a command.
+    record:
+        category :int
+        text :@char
+        add:
+            items :@@char Journal\rows
+            if: items = 0
+                items := (cast: (@@char) c.calloc(512U sizeof(@)))
+                if: items = 0
+                    return
+                Journal\rows := items
+            copy :@char c.strdup(text)
+            if: copy = 0
+                return
+            n :int Journal\commands
+            if: category
+                n := Journal\plans
+                items := items + 256
+            if: n = 256
+                c.free(items[0])
+                c.memmove(items items + 1 255U * sizeof(@))
+                n -= 1
+            items[n] := copy
+            if: category
+                Journal\plans := n + 1
+            else:
+                Journal\commands := n + 1
+    plan:
+        accept:
+            buf :[4128]char
+            if: State\group
+                c.snprintf(@buf[0] 4128U "%s  Group (%d)  %s" planTitle\name() CmdMarks\list\count(State\side) State\target)
+            else:
+                c.snprintf(@buf[0] 4128U "%s  %s  %s" planTitle\name() State\source State\target)
+            record\add(1 @buf[0])
+    records:
+        p :@Page
+        key :@char
+        return: int
+        show:
+            listing\close(p)
+            p\saved := p\focus
+            p\oldTop := p\top
+            p\mode := 9
+            p\count := Journal\commands
+            p\caption := "История команд"
+            if: c.strcmp(key "PLANS") = 0
+                p\mode := 10
+                p\count := Journal\plans
+                p\caption := "Подтверждённые планы"
+            shift\move(p 10)
+            trail\visit(p key)
+            return: 1
+    # Only insert a quoted path in an empty command line. Enter is separate.
+    selectedPath:
+        p :@Page
+        return: int
+        insert:
+            listing\close(p)
+            if: c.strlen(State\line) != 0U
+                State\note := "Clear the command line first"
+                return: 1
+            if: p\focus < 0 || p\focus >= p\count
+                return: 1
+            path :@char NcDirectory\child\join(p\folder NcDirectory\row\name(p\folder p\focus))
+            if: NcDirectory\check\safe(path) = 0
+                State\note := "Cannot insert this path"
+                return: 1
+            out :@char State\line
+            out[0] := 39
+            i :int 0
+            j :int 1
+            while: path[i] != 0
+                if: j > 4089
+                    out[0] := 0
+                    State\note := "Path too long"
+                    return: 1
+                if: path[i] = 39
+                    out[j] := 39
+                    out[j + 1] := 92
+                    out[j + 2] := 39
+                    j += 3
+                out[j] := path[i]
+                i += 1
+                j += 1
+            out[j] := 39
+            out[j + 1] := 0
+            State\suffix := 0
+            return: 1
     notebook:
         p :@Page
         return: int
@@ -1834,7 +2003,14 @@ NcWindow:
             text[at] := last
             NcConsole\line\put(row 0 2 4 "? ")
             NcConsole\line\put(row 2 (width - 2) 3 text + start)
-            NcConsole\line\put(row + 1 0 width 4 "Блокнот   Enter Save    Esc Cancel")
+            hint :@char "Блокнот   Enter Save    Esc Cancel"
+            if: State\inputMode = 12
+                hint := "Find rows   Enter Next   Up Previous   Tab List   Esc Cancel"
+                if: Names\files
+                    hint := "Find names   Enter List   Tab Both panels   Esc Cancel"
+                if: Names\shown
+                    hint := "Enter Go to row   Ctrl+G Edit query   Esc Cancel"
+            NcConsole\line\put(row + 1 0 width 4 hint)
             if: State\note != 0
                 NcConsole\line\put(row + 1 0 width 5 State\note)
             NcConsole\cursor\finish(row (2 + col))
@@ -1868,9 +2044,17 @@ NcWindow:
                 return: provider\player(p)
             if: action = 4
                 return: notebook\show(p)
-            if: action = 0
-                State\note := "Unknown tool action"
+            if: action = 5
+                index :int p\focus
+                if: p\mode != 0 || p\menu != 0
+                    index := p\saved
+                if: index < 0 || NcDirectory\info\folder(p\folder index)
+                    State\note := "Select a ZIP file"
+                    return: 1
+                archive\show(p NcDirectory\row\name(p\folder index))
                 return: 1
+            if: action = 0
+                return: preferences\notice(key)
             return: 0
     listing:
         p :@Page
@@ -1930,17 +2114,181 @@ NcWindow:
                 if: c.strcmp(key "RIGHTMENU") = 0
                     return: "Bottom"
             return: literal\read(row "caption")
+    # Use the current label, including portrait and compact menu aliases.
+    caption:
+        p :@Page
+        i :int
+        return: @char
+        text:
+            if: Names\files || (p\mode = 0 && p\menu = 0)
+                return: NcDirectory\row\name(p\folder i)
+            # The ordinary renderer already knows how to obtain each
+            # provider's display label. Skip just the generated row number.
+            s :@char Names\render
+            representation\paint(p i s)
+            s := s + c.strspn(s " ")
+            s := s + c.strspn(s "0123456789")
+            return: s + c.strspn(s " ")
+    names:
+        p :@Page
+        return: int
+        collect:
+            n :int p\count
+            if: Names\files
+                n := NcDirectory\count\size(p\folder)
+            i :int 0
+            while: i < n && NcFind\State\partial = 0
+                text :@char caption\text(p i)
+                if: (Names\files = 0 || c.strcmp(text "..") != 0) && NcFind\caption\contains(text State\line)
+                    if: NcFind\hit\add(0 i 0 text text + c.strlen(text)) = 0
+                        return: 0
+                    h :@NcFind.Hit NcFind\row\get(NcFind\State\used - 1)
+                    h\owner := p
+                i += 1
+            return: 1
+        paint:
+            list :@Page (cast: (@Page) Names\list)
+            list\h := p\h
+            shift\move(list 9)
+            title :@char "Matching rows"
+            if: Names\files
+                title := "Matching names"
+            NcConsole\line\put(p\y p\x p\w 1 title)
+            buf :[512]char
+            i :int list\top
+            while: i < list\count && i - list\top < p\h - 2
+                h :@NcFind.Hit NcFind\row\get(i)
+                if: Names\files
+                    c.snprintf(@buf[0] 512U "%3d  %d.%d  %s" (i + 1) (1 + (h\owner = State\right)) (h\index + 1) h\label)
+                else:
+                    c.snprintf(@buf[0] 512U "%3d  %d  %s" (i + 1) (h\index + 1) h\label)
+                NcConsole\line\put(p\y + 1 + i - list\top p\x p\w (i = list\focus) @buf[0])
+                i += 1
+            c.snprintf(@buf[0] 512U "Matches %d" list\count)
+            if: NcFind\State\partial
+                c.snprintf(@buf[0] 512U "First %d matches   Refine query" list\count)
+            NcConsole\line\put(p\y + p\h - 1 p\x p\w 6 @buf[0])
+            return: 1
+    namePrompt:
+        p :@Page
+        key :int
+        return: int
+        show:
+            if: key != 0 && (p\mode = 1 || p\mode = 3 || p\mode = 6)
+                return: 0
+            if: Names\list = 0
+                Names\list := Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Page))
+                if: Names\list = 0
+                    return: 0
+            Names\files := (key = 0)
+            Names\owner := p
+            Names\shown := 0
+            Names\command := State\line
+            Names\suffix := State\suffix
+            State\line := Names\input
+            State\suffix := 0
+            c.strcpy(State\line "")
+            State\inputMode := 12
+            if: key = 14 || key = 16
+                return: nameKey\press(key)
+            return: 1
+    nameSearch:
+        return: int
+        close:
+            State\inputMode := 0
+            State\line := Names\command
+            State\suffix := Names\suffix
+            Names\shown := 0
+            return: NcFind\results\clear()
+        select:
+            list :@Page (cast: (@Page) Names\list)
+            h :@NcFind.Hit NcFind\row\get(list\focus)
+            if: h = 0
+                return: 1
+            p :@Page (cast: (@Page) h\owner)
+            if: Names\files
+                State\side := (p = State\right)
+                listing\close(p)
+            p\focus := h\index
+            shift\move(p 9)
+            return: nameSearch\close()
+    nameKey:
+        k :int
+        return: int
+        press:
+            if: k = 27
+                return: nameSearch\close()
+            list :@Page (cast: (@Page) Names\list)
+            if: Names\shown
+                if: k = 13
+                    return: nameSearch\select()
+                if: k >= 1101 && k <= 1106
+                    return: shift\move(list k - 1100)
+                if: k = 1203 || k = 1204
+                    return: shift\move(list k - 1196)
+                if: k = 7
+                    Names\shown := 0
+                return: 1
+            if: k = 8 || k = 2000 || k = 1110 || (k >= 1105 && k <= 1108)
+                return: commandLine\edit(k)
+            if: k != 13 && k != 7 && k != 9 && k != 14 && k != 16 && k != 1101 && k != 1102
+                return: 1
+            p :@Page (cast: (@Page) Names\owner)
+            if: c.strlen(State\line) = 0U && Names\files = 0
+                c.strcpy(State\line Names\previous)
+                if: c.strlen(State\line) = 0U
+                    return: 1
+            fresh :int (c.strcmp(State\line Names\previous) != 0)
+            c.strcpy(Names\previous State\line)
+            if: Names\files || k = 9
+                NcFind\results\clear()
+                if: Names\files && k = 9
+                    names\collect(side\get(0))
+                    names\collect(side\get(1))
+                else:
+                    names\collect(p)
+                list\count := NcFind\State\used
+                list\h := p\h
+                shift\move(list 10)
+                Names\shown := 1
+                return: 1
+            direction :int 1
+            if: k = 1101 || k = 16
+                direction := -1
+            at :int p\focus
+            if: fresh
+                at := p\top - 1
+                if: direction < 0
+                    at := p\top + p\h - 2
+                    if: at > p\count
+                        at := p\count
+            remaining :int p\count
+            while: remaining > 0
+                at := MixaViewer\search\advance(p\count at direction)
+                if: NcFind\caption\contains(caption\text(p at) State\line)
+                    p\focus := at
+                    shift\move(p 9)
+                    return: nameSearch\close()
+                remaining -= 1
+            State\note := "No matching row"
+            return: nameSearch\close()
     panel:
         p :@Page
         selected :int
         return: int
         paint:
+            if: State\inputMode = 12 && Names\shown && Names\owner = p
+                return: names\paint(p)
             if: p\mode = 7
                 p\count := Pad\count + 1
             if: p\mode = 6
                 return: NcEmbed\view\paint(p\sample p\x p\y p\w p\h (p = side\get(State\side)))
             if: p\mode = 3
                 return: reader\paint(p)
+            if: p\mode = 9
+                p\count := Journal\commands
+            if: p\mode = 10
+                p\count := Journal\plans
             if: p\mode = 1
                 synced :int terminals\sync(p)
                 p\choice := NcPins\key\at(p\focus)
@@ -1961,7 +2309,7 @@ NcWindow:
                 if: p\mode = 1
                     terminalRow\paint(i @buf[0])
                 else:
-                    if: p\menu != 0 || p\mode = 4 || p\mode = 5 || p\mode = 7
+                    if: p\menu != 0 || p\mode = 4 || p\mode = 5 || p\mode = 7 || p\mode = 8 || p\mode = 9 || p\mode = 10
                         representation\paint(p i @buf[0])
                     else:
                         leaf :@char NcDirectory\row\name(p\folder i)
@@ -1977,10 +2325,12 @@ NcWindow:
                     style := 8
                     if: selected
                         style := 1
-                NcConsole\line\put(p\y + 1 + i - p\top p\x p\w style @buf[0])
+                NcConsole\line\put(p\y + 1 + i - p\top p\x p\w (40 + style) @buf[0])
                 i += 1
             c.snprintf(@buf[0] 512U " %d / %d  %s" (p\focus + 1) p\count State\title)
             count :int CmdMarks\list\count((p = State\right))
+            if: p\mode = 8
+                c.snprintf(@buf[0] 512U "ZIP   %d entries   List only   Esc Back" p\count)
             if: p\mode = 7
                 c.snprintf(@buf[0] 512U "Enter Edit   Ins New   Esc Back    %d" Pad\count)
             if: p\mode = 5
@@ -1992,7 +2342,7 @@ NcWindow:
             if: p\mode = 4
                 if: CommanderTools\line\draw(p\provider p\w @buf[0] 512U) <= 0
                     c.strcpy(@buf[0] "Enter Play   Space Pause   Ctrl+X Stop")
-            NcConsole\line\put(p\y + p\h - 1 p\x p\w 6 @buf[0])
+            NcConsole\line\put(p\y + p\h - 1 p\x p\w 46 @buf[0])
             return: ok
     buttons:
         bar :@KernelLmx
@@ -2073,11 +2423,14 @@ NcWindow:
                     q\y := 2
                     q\w := w
                     q\h := space
-                    shown :int panel\paint(q 1)
+                    if: State\popup = 2
+                        appearance\paint(q)
+                    else:
+                        shown :int panel\paint(q 1)
             else:
                 if: console\paint()
                     return: 0
-            if: State\inputMode = 11
+            if: State\inputMode = 11 || State\inputMode = 12
                 return: noteLine\paint(prompt w)
             NcConsole\line\put(prompt 0 2 3 "> ")
             NcConsole\line\put(prompt 2 w - 2 3 State\line)
@@ -2105,6 +2458,121 @@ NcWindow:
             reverse :int NcConsole\measure\length(State\line + n - State\suffix)
             NcConsole\cursor\finish(prompt 2 + NcConsole\measure\length(State\line) - reverse)
             return: 0
+    # A settings page belongs to the workspace. Leave both panel documents
+    # and their navigation histories intact, including on a narrow terminal.
+    preferences:
+        key :@char
+        return: int
+        open:
+            count :int 2
+            if: c.strcmp(key "FONT") = 0
+                font :@KernelLmx MixaData\lookup\get(State\arena State\layoutDoc "font" 0U)
+                while: rows\at(font count - 2) != 0
+                    count += 1
+            else:
+                if: c.strcmp(key "COLORS") = 0
+                    NcConsole\Screen\light := 1 - NcConsole\Screen\light
+                else:
+                    if: c.strcmp(key "POINTER") = 0
+                        NcConsole\Screen\large := 1 - NcConsole\Screen\large
+                    else:
+                        if: c.strcmp(key "RESET") != 0
+                            return: 0
+                        NcConsole\Screen\light := 0
+                        NcConsole\Screen\large := 0
+            q :@Page (cast: (@Page) State\overlay)
+            q\caption := key
+            q\count := count
+            q\top := 0
+            q\focus := 0
+            State\shown := 1
+            State\popup := 2
+            return: 1
+        notice:
+            message :@char support\text(key)
+            if: message = 0
+                c.snprintf(State\details 1024U "Команда %s недоступна в этом окне" key)
+                message := State\details
+            State\note := message
+            return: 1
+    support:
+        key :@char
+        return: @char
+        text:
+            if: c.strcmp(key "ABOUT") = 0
+                return: "LMX Commander   Документ Mix с двумя панелями и терминалом   F1 Справка"
+            if: c.strcmp(key "PROTECTED") = 0
+                return: "Выберите поле у владельца документа Mix. Ключи остаются у владельца."
+            if: c.strcmp(key "GRANTS") = 0
+                return: "Права на поле и срок их действия ограничены родительским разрешением."
+            if: c.strcmp(key "REVOKE") = 0
+                return: "Владелец Mix может отозвать разрешение для всей ветви."
+            if: c.strcmp(key "ACCESS") = 0
+                return: "Для проверки пароля нужен локальный поставщик Mix."
+            if: c.strcmp(key "SYSTEM") = 0
+                return: "Управление разрешениями приложений на этом устройстве недоступно."
+            if: c.strcmp(key "SERVICE") = 0
+                return: "Служба устройства не подключена."
+            if: c.strcmp(key "STARTUP") = 0
+                return: "Для автозапуска нужна системная служба."
+            if: c.strcmp(key "CAMERA") = 0
+                return: "Для съёмки нужны камера и разрешение на доступ к ней."
+            if: c.strcmp(key "LOCATION") = 0
+                return: "Для определения местоположения нужна служба геолокации."
+            if: c.strcmp(key "NOTIFY") = 0
+                return: "Служба уведомлений не подключена."
+            if: c.strcmp(key "PHONE") = 0
+                return: "Адресная книга не подключена."
+            if: c.strcmp(key "CALL") = 0
+                return: "Телефония не подключена."
+            if: c.strcmp(key "SMS") = 0
+                return: "Отправка SMS недоступна."
+            if: c.strcmp(key "EMAIL") = 0
+                return: "Почтовый клиент не подключён."
+            if: c.strcmp(key "SEND") = 0
+                return: "Нет подключённых приложений для передачи."
+            if: c.strcmp(key "CANCEL") = 0
+                return: "Нет активного процесса для остановки."
+            return: 0
+    appearance:
+        p :@Page
+        return: int
+        paint:
+            isFont :int c.strcmp(p\caption "FONT") = 0
+            title :@char "Оформление"
+            if: isFont
+                title := "Шрифт"
+            NcConsole\line\put(p\y p\x p\w 1 title)
+            font :@KernelLmx MixaData\lookup\get(State\arena State\layoutDoc "font" 0U)
+            buf :[256]char
+            i :int p\top
+            while: i < p\count && i - p\top < p\h - 2
+                text :@char ""
+                if: isFont
+                    if: i = 0
+                        text := "Шрифт и размер символов задаёт эмулятор терминала."
+                    if: i = 1
+                        c.snprintf(@buf[0] 256U "Высота по документу LMX — %s px. Шрифты перечислены по приоритету." literal\read(font "height"))
+                        text := @buf[0]
+                    if: i >= 2
+                        row :@KernelLmx rows\at(font i - 2)
+                        text := literal\read(row "caption")
+                else:
+                    if: i = 0
+                        text := "Синяя палитра"
+                        if: NcConsole\Screen\light
+                            text := "Светлая палитра"
+                    else:
+                        text := "Указатель · обычный"
+                        if: NcConsole\Screen\large
+                            text := "Указатель · крупный"
+                style :int 40
+                if: p\focus = i
+                    style := 41
+                NcConsole\line\put(p\y + 1 + i - p\top p\x p\w style text)
+                i += 1
+            NcConsole\line\put(p\y + p\h - 1 p\x p\w 46 "Esc   Вернуться")
+            return: 1
     # General commands have their own list. Opening it must not release a
     # provider, change a selection, or replace the path on either side.
     shared:
@@ -2122,15 +2590,16 @@ NcWindow:
             return: 0
         open:
             q :@Page (cast: (@Page) State\overlay)
-            if: c.strcmp(key "F1") = 0
+            if: preferences\open(key)
+                return: 1
+            if: c.strcmp(key "F1") = 0 || c.strcmp(key "KEYS") = 0
                 q\menu := State\bottom
                 q\caption := "Справка   Enter Run   Esc Back"
                 q\count := 10
                 shift\move(q 10)
             else:
                 if: menuOpen\show(q key) = 0
-                    State\note := "No menu document"
-                    return: 1
+                    return: preferences\notice(key)
             State\shown := 1
             State\popup := 1
             return: 1
@@ -2168,6 +2637,9 @@ NcWindow:
                     p\focus := i
                     return: 1
                 k := 13
+            if: State\popup = 2 && k = 13
+                State\popup := 0
+                return: 1
             if: k = 13 || (k >= 1001 && k <= 1010)
                 row :@KernelLmx rows\at(p\menu p\focus)
                 if: k != 13
@@ -2185,6 +2657,12 @@ NcWindow:
             if: p\backToTerms && c.strcmp(key "F9") != 0 && c.strcmp(key "LEFTMENU") != 0 && c.strcmp(key "RIGHTMENU") != 0 && c.strcmp(key "SORT") != 0 && c.strcmp(key "SORTNAME") != 0 && c.strcmp(key "SORTORIGINAL") != 0
                 p\backToTerms := 0
             if: shared\choose(key)
+                return: 1
+            if: (p\mode = 7 || p\mode = 9 || p\mode = 10) && key[0] = 'F' && key[1] >= '3' && key[1] <= '8' && key[2] = 0
+                State\note := "Return to the directory with Esc"
+                return: 1
+            if: p\mode = 8 && key[0] = 'F' && key[1] >= '3' && key[1] <= '8' && key[2] = 0
+                State\note := "ZIP list only   Esc Back"
                 return: 1
             if: review\needed(p key)
                 return: 1
@@ -2217,12 +2695,20 @@ NcWindow:
                 return: listing\close(p)
             if: c.strcmp(key "TERMINALS") = 0
                 return: terminals\show(p)
-            if: c.strcmp(key "RUN") = 0 || c.strcmp(key "OUTPUT") = 0 || c.strcmp(key "HISTORY") = 0
+            if: c.strcmp(key "PACKAGE") = 0
+                return: review\show(p 0)
+            if: c.strcmp(key "ADDRESS") = 0
+                return: selectedPath\insert(p)
+            if: c.strcmp(key "PLANS") = 0 || c.strcmp(key "HISTORY") = 0
+                return: records\show(p key)
+            if: c.strcmp(key "RUN") = 0 || c.strcmp(key "OUTPUT") = 0
                 State\active := 0
                 State\shown := 0
                 return: 1
             if: c.strcmp(key "CANCEL") = 0
                 stopped :int NcSessions\job\stop(State\active)
+                if: stopped < 0
+                    return: preferences\notice(key)
                 return: 1
             if: c.strcmp(key "PTYCAT") = 0
                 return: program\start(p "cat -n" 1)
@@ -2238,6 +2724,8 @@ NcWindow:
                 return: files\prepare(p 7)
             if: c.strcmp(key "F8") = 0
                 return: files\prepare(p 8)
+            if: c.strcmp(key "FIND") = 0
+                return: namePrompt\show(p 0)
             if: c.strcmp(key "BROWSE") = 0
                 return: listing\close(p)
             if: c.strcmp(key "ROOT") = 0
@@ -2249,12 +2737,14 @@ NcWindow:
                 return: 1
             if: menuOpen\show(p key)
                 return: 1
-            State\note := "F2 Menu   Tab Panel   Ctrl+O Terminal   F9 Menu   F10 Quit"
-            return: 1
+            return: preferences\notice(key)
     entry:
         p :@Page
         return: int
         open:
+            if: p\mode = 8
+                State\note := "ZIP list only   Esc Back"
+                return: 1
             if: p\mode = 7
                 return: notebook\edit(p)
             if: p\mode = 5
@@ -2320,6 +2810,14 @@ NcWindow:
                 return: 1
             if: State\phase != 0
                 return: consent\press(k)
+            if: State\inputMode = 12
+                return: nameKey\press(k)
+            if: State\shown && State\popup != 2 && State\inputMode = 0 && State\reader = 0 && (k = 7 || k = 14 || k = 16)
+                ownerList :@Page side\get(State\side)
+                if: State\popup
+                    ownerList := (cast: (@Page) State\overlay)
+                if: namePrompt\show(ownerList k)
+                    return: 1
             if: State\popup
                 return: overlay\press(k)
             if: State\results
@@ -2402,6 +2900,8 @@ NcWindow:
                     return: noteKey\press(k)
                 return: 1
             if: k = 1109 && State\shown
+                if: p\mode = 8 || p\mode = 9 || p\mode = 10
+                    return: 1
                 return: collection\toggle(p)
             if: route = 3
                 return: child\forward(k)
@@ -2517,6 +3017,13 @@ NcWindow:
             query :[4096]char
             query[0] := 0
             State\query := @query[0]
+            nameLine :[4096]char
+            previous :[4096]char
+            captionLine :[4128]char
+            Names\render := @captionLine[0]
+            previous[0] := 0
+            Names\input := @nameLine[0]
+            Names\previous := @previous[0]
             src :[8192]char
             dst :[8192]char
             filename :[8192]char
@@ -2572,6 +3079,13 @@ NcWindow:
             cleared :int CmdFiles\drive\clear()
             endpoint :int NcApi\tick\close()
             NcFind\results\close()
+            logRows :@@char Journal\rows
+            if: logRows != 0
+                k :int 0
+                while: k < 512
+                    c.free(logRows[k])
+                    k += 1
+                c.free(logRows)
             unpinned :int NcPins\list\close()
             stopped :int NcSessions\tick\close()
             NcConsole\device\leave()

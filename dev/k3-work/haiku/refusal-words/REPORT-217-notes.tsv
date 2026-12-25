@@ -71,12 +71,12 @@ line	key	second_argument	origin	printed
 7286	array_library_array	"Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3)."	list	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
 7297	array_library_array	"Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3)."	list	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
 7345	a Structure written as an element of a TYPE that is no link	0	sentence key	a Structure written as an element of a TYPE that is no link
-7378	square	"An Array written as a square block is not written in this form."	list	An Array written as a square block is not written in this form.
-7390	square	"A square region used to construct an Array is not written in this form."	list	A square region used to construct an Array is not written in this form.
-7401	square	"An Array written as a square block is not written in this form."	list	An Array written as a square block is not written in this form.
-7410	square	"A square region used to construct an Array is not written in this form."	list	A square region used to construct an Array is not written in this form.
-7413	square	"A square region used to construct an Array is not written in this form."	list	A square region used to construct an Array is not written in this form.
-7416	square	"An Array written as a square block is not written in this form."	list	An Array written as a square block is not written in this form.
+7378	square	"An empty square block [] is not written in this form."	list particular	An empty square block [] is not written in this form.
+7390	square	"A square block whose item is a Structure value is written only as the reference @Name with one value; this item is not written in this form."	list particular	A square block whose item is a Structure value is written only as the reference @Name with one value; this item is not written in this form.
+7401	square	"The TYPE of this Array is not one the translator writes yet, so its square block is not written in this form."	list particular	The TYPE of this Array is not one the translator writes yet, so its square block is not written in this form.
+7410	square	"Each item of this square block must be a named pair name := [...]; this item is not one such pair."	list particular	Each item of this square block must be a named pair name := [...]; this item is not one such pair.
+7413	square	"The value of each named item of this square block must itself be a square block [...]; this value is not one."	list particular	The value of each named item of this square block must itself be a square block [...]; this value is not one.
+7416	square	"A named item of this square block has no plain name the translator reads (name := [...]); it is not written in this form."	list particular	A named item of this square block has no plain name the translator reads (name := [...]); it is not written in this form.
 7434	the check of running: the tree has no Thread\\work_to_int\\again	0	sentence key	the check of running: the tree has no Thread\\work_to_int\\again
 7501	test (a check that the build-test phase would execute)	0	sentence key	test (a check that the build-test phase would execute)
 7584	statement_word	"A statement that is a bare word is not written yet."	list	A statement that is a bare word is not written yet.
@@ -143,7 +143,7 @@ line	key	second_argument	origin	printed
 10991	header_type	"The TYPE of this method's header or result is not written yet."	list	The TYPE of this method's header or result is not written yet.
 11974	declaration	"This single declaration is not written yet in this position."	list	This single declaration is not written yet in this position.
 11976	declaration	"A declaration written as a value in this position is not written yet."	list	A declaration written as a value in this position is not written yet.
-11983	square	"A square operation (indexing or an axis list) in this position is not written yet."	list	A square operation (indexing or an axis list) in this position is not written yet.
+11983	square	"A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet."	list particular	A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet.
 11986	operand_string_mark	"A string mark operand is not written yet in this position."	list	A string mark operand is not written yet in this position.
 11988	operand_mark	"A mark operand (`@` or a similar mark) is not written yet in this position."	list	A mark operand (`@` or a similar mark) is not written yet in this position.
 11990	operand_skip	"A skipped operand is not written yet in this position."	list	A skipped operand is not written yet in this position.
@@ -167,7 +167,7 @@ line	key	second_argument	origin	printed
 12291	path_use	"A path used in this way is not written yet."	list	A path used in this way is not written yet.
 12339	frame_nogroup	"A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet."	list	A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet.
 12358	square	"A square suffix `[..]` on a path step, with this number of steps, is not written yet."	list	A square suffix `[..]` on a path step, with this number of steps, is not written yet.
-12361	square	"A square operation (indexing or an axis list) in this position is not written yet."	list	A square operation (indexing or an axis list) in this position is not written yet.
+12361	square	"The base of this index base[i] names no place here, so the index is not written yet."	list particular	The base of this index base[i] names no place here, so the index is not written yet.
 12373	name	"A name that is not declared here is not written yet."	list	A name that is not declared here is not written yet.
 12378	depth	"Internal limit: the translator's table for depth has no room here (not a form of the language)."	list	Internal limit: the translator's table for depth has no room here (not a form of the language).
 12408	square	"Indexing an Array whose shape (axes) is not known here is not written yet."	list	Indexing an Array whose shape (axes) is not known here is not written yet.
@@ -213,7 +213,7 @@ line	key	second_argument	origin	printed
 13071	depth	"The depth modifier (depth:) of a path is not written in this position."	list	The depth modifier (depth:) of a path is not written in this position.
 13085	sign	"This operator sign in a prefix or suffix position is not written yet."	list	This operator sign in a prefix or suffix position is not written yet.
 13087	depth	"Internal limit: the translator's table for depth has no room here (not a form of the language)."	list	Internal limit: the translator's table for depth has no room here (not a form of the language).
-13091	array	"This Array operation is not written yet."	list	This Array operation is not written yet.
+13091	array	"A suffix operator (the dereference p@ or an increment) applied to a whole Array is not written yet."	list particular	A suffix operator (the dereference p@ or an increment) applied to a whole Array is not written yet.
 13106	depth	"Internal limit: the translator's table for depth has no room here (not a form of the language)."	list	Internal limit: the translator's table for depth has no room here (not a form of the language).
 13117	array	"An operator applied to a whole Array is not written yet."	list	An operator applied to a whole Array is not written yet.
 13119	lmx	"The TYPE `lmx` (a link) in this operation is not written yet."	list	The TYPE `lmx` (a link) in this operation is not written yet.
@@ -237,7 +237,7 @@ line	key	second_argument	origin	printed
 14810	no memory for the transfers of a piece	0	sentence key	no memory for the transfers of a piece
 14846	no memory for the names a piece declares	0	sentence key	no memory for the names a piece declares
 15393	a TYPE as a value without the Thread library	0	sentence key	a TYPE as a value without the Thread library
-15597	square	"A square operation (indexing or an axis list) in this position is not written yet."	list	A square operation (indexing or an axis list) in this position is not written yet.
+15597	square	"An axis list [i, j] needs the extent of each axis as a size; this extent is not one here."	list particular	An axis list [i, j] needs the extent of each axis as a size; this extent is not one here.
 15866	a path to a named block that reads a place or calls	0	sentence key	a path to a named block that reads a place or calls
 15925	a named block of several expressions in an operation	0	sentence key	a named block of several expressions in an operation
 15931	a named block with a name that is seen otherwise from the method	0	sentence key	a named block with a name that is seen otherwise from the method

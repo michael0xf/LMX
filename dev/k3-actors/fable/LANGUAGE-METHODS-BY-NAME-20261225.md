@@ -95,3 +95,45 @@ package explicitly.
 Not settled here, and to be settled by the pilot and not by me in advance: where the package lies for the
 kernel's own tree and at what moment its registrations are made for a product that uses one form of it (an own
 product must not pay for 216 registrations it does not use).
+
+## 5. What the library asks of the kernel (finder's table, 25 December; the contract is owed)
+
+dev/k3-work/finder/LIBRARY-ASKS-KERNEL.tsv (9856ae0df9): 67 names asked in 690 places of 46 files; 7 are in kernel
+217 by their name (length, sys.resize, parent, sys.operators, sys.name, sys.fromLmx, sys.reserve). Missing and
+most asked: merge (23 files), FxArity (15), FxKernel\signature (11), FxIndex (7), FxKernel\arrayWrite (6).
+partial's file alone asks 11.
+The kernel's real list is therefore `merge` and the bridge `FxKernel`: 19 methods that src/kernel_contracts.lmx
+DECLARES as signatures («INTERNAL INTERFACES TO THE EXISTING KERNEL, NOT IMPLEMENTED KERNEL BODIES … hooks to bind
+to the real kernel»). Three groups by the declarations: a signature read as a record (signature, signatureData,
+normalizeType, acceptsRequirement, callable, fieldNames, renameFields); a call made from records (currentCall,
+frameSlot, prepare, enter, releaseCall, attempt, attemptAccepted, operandDepthContext, raise) — the base form
+`call(code, args)` seen from inside; Arrays (arrayInfo, arrayRead, arrayAdmit, arrayWrite).
+Owed by me (Opus's request, after mac-haiku's count of translating files): the contract of partial's pilot as a
+page of NAMES, no code — for each `FxKernel` name the method or record of the kernel that answers it today under
+another name, and which are truly new. finder is finding the candidates
+(dev/k3-work/finder/FXKERNEL-CANDIDATES.tsv), the five of partial first: signature, normalizeType, signatureData,
+frameSlot, callable.
+
+**finder's candidates are in (dev/k3-work/finder/FXKERNEL-CANDIDATES.tsv, d104b4c039; read by me: the five rows).**
+For each `FxKernel` name: the declaration and its comment word for word, the library's calls, the kernel's
+candidates. For partial's five: `signature` — interpreter.lm2 :806 («the signature that a pointer of the TYPE aims
+at: a Structure that gives inputs and a `return:`») and walk.lm2 :8914 (the inputs of a group as its header writes
+them); `normalizeType` — types.lm2 :1926 (the canonical intern of a family); `signatureData` — NO candidate: no
+kernel method builds a signature record from inputs, result and labels; `frameSlot` — interpreter.lm2 :98 (the
+place a slot's cell declared under a name in a frame) and :7297 (one activation); `callable` — only neighbours
+(calls.lm2 :9 the thunk of a C signature, :26, :38), nothing that publishes owner → DATA → CODE.
+A first thought to test when the contract is written, not a ruling: the library's `signature` wants a RECORD
+{inputTypes, resultType, hasResult, names, throws, declarations, explicitArity}, while in the kernel a signature
+IS a Structure (its DATA). Such a record may be writable in LMX itself over the base forms the kernel has
+(`parent`, `length`, a cell by its number, `sys.name`, `type`), so that part of the bridge would be a file of LMX
+and not kernel methods under other names.
+Seventeen names the library uses and does not declare (FxArity, FxIndex, SequenceSize, …): asked of finder in which
+FORM each stands — after `throw:` and in `throws:` they are failure names, which LMX does not declare and which are
+no ask of the kernel; a TYPE or a step of a path would be a true gap.
+
+**The seventeen undeclared names are failure names (finder, dev/k3-work/finder/LIBRARY-FORMS-17.tsv, 8a25ac3716).**
+All 260 occurrences: after `throw:` 97, in a `throws:` list 64, as bare names in the groups of `FxThrows` in
+failures.lmx 53, inside a string 6 (`fx_engine` is a local name inside a string of generated code). No TYPE, no
+step of a path, no call outside `throw:`. So none of the 17 is an ask of the kernel; the kernel's list for the
+library stays `merge` and the 19 methods of the bridge `FxKernel`. finder's caution, kept: the bare names in
+failures.lmx are an enumeration, not a declaration.

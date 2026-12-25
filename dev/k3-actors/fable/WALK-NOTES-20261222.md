@@ -1918,3 +1918,61 @@ The set is guarded by the counters of the labels asked, not by one stamp for the
 Beside it, for Opus's list of places that decide by a word of the program: `called_in` makes «is this input called
 anywhere in the method's code» decide how an actual given to it is taken — the book's line to be named, or it is
 an inference of ours.
+
+## 54. Implicit `interpreter` failures in compiled code (fifth's design, 25 Dec; ruled, D mine)
+
+Today the compiled checks abort or exit(16): an Array length not admitted or a resize; an Array copied through
+null; a null or missing place read; `required:` not supplied; a value named before it is computed. The book: an
+implicit failure uses «the same named handler mechanism, but catching [is] optional»; unhandled it «reaches the
+executing Message's root and stops that object's execution (`running = 0`)» (:1818); compiled L2 fails with the
+implicit `interpreter` failure too (:2106).
+His design: one kernel `raise(reason)`; a method with `catch: interpreter` sets a landing at entry (setjmp), linked
+in its Thread and unlinked at every leave; `raise` leaps to the innermost landing, or to the Thread's turn landing
+marked failed (reason printed, that Thread `running = 0`, the others go on); `volatile` added to L1 for the locals
+of a catching method (C99 7.13.2.1); explicit `throw` stays by returns.
+Ruled: no objection — nothing is paid where nobody catches, and the kernel already leaps so for the turn
+(thread.lm2 :472-489, :901-909). Conditions:
+1. a handler covers a REGION, not a method (:1810-1814): the page says how the landing knows the live region, and
+   that a raise outside every region of the method goes outward;
+2. the borders a leap must not cross silently, each named: interpreter ↔ compiled (the interpreter has its own
+   point, interpreter.lm2 :8401); a kernel method that calls program code; a C library calling back — never a leap
+   over foreign frames, the entry by address is the last landing with today's words and exit. And `raise` only from
+   the generated code of a program method after the kernel's helper returned, never from inside a kernel method;
+3. at the landing unlink first, then the handler (:1816); nothing rolled back;
+4. the same name, data and continuation as interpreted; the five checks as five rows both ways;
+5. what `endturn` runs as «finalizers» (:3347) runs for the frames leapt over — or the page says there are none;
+6. `volatile` also for formals the method writes; the setjmp spelling of the turn's landing;
+7. the process's exit when R0's Thread is the one stopped: as today; another Thread stopped — that one alone.
+The page before the code.
+
+**Section 54, the page read and the word given (fifth's dev/k3-work/fifth/fail2106/FAILURE-LEAP.md, 8f25c88236).**
+All seven answered. The handler is chosen by region with the walk's SAME resolution of the covering handler that
+it does for explicit failures: `lm_region := N` written only where the value changes, 0 = raise again, outward; at
+the landing unlink first, then handler N, then link again. `raise` only from code written for a program method.
+Borders: interpreted → compiled at the call by thunks (its own point exists for endturn), compiled → interpreted as
+a returned code, a C library by address — the last landing, today's words and exit. No per-frame finalizers in
+compiled code; frames' places are in the Thread's arena and the turn's collection takes them.
+My word: go, with two sentences added — (1) a kernel method calling program code: the call by thunk is itself a
+landing, the kernel caller gets a code and ends its own work by its own road; a kernel frame is never leapt over;
+the Thread's turn landing is the outermost such border; (2) a kernel helper's code received by a KERNEL caller is
+no `interpreter` failure but a kernel invariant with today's words (:1823). Rows added: a served mail call whose
+target fails unhandled (that Thread stops, the server's state whole, the other goes on); a covered call inside a
+handler's own body. Proof: generations equal, the table unchanged but for the new rows, product 3's seconds beside
+the last tree's.
+
+**Section 54, changed the same evening: the guard (G) instead of `volatile` (fifth's proposal; accepted).** The
+fault of the page: a `volatile` local whose address is handed on is read through a plain lvalue on the other side,
+undefined by C99 6.7.3 — and pieces and hidden places are addresses handed on. (G): `setjmp` stands not in the
+catching method but in a small guard function around each COVERED call — link the landing, setjmp, the call,
+unlink; it answers «raised» and the method jumps to the handler that covers that call site, known when the method
+is written. The method's function never calls setjmp, so 7.13.2.1 says nothing of its locals: no `volatile`, no
+casts, no change of L1, no `lm_region`. A failure found by the method's own written code inside a covered region is
+a written jump to the handler; outside every region, `raise`. Every landing is then one shape, a guard around a
+call — as the borders are. Price: a setjmp for each execution of a covered call, only where `catch: interpreter` is
+written (a number owed). Limit: a covered call in a loop condition is «not written yet», as for declared failures.
+My condition 2 restated: its purpose is that no kernel frame is leapt over in the middle of its work, not that the
+kernel never raises. A kernel method may call `raise` when it is its FIRST act (no store, allocation, link or call
+before) AND its caller is code written for a program method — so the raising check stands in the helper's door for
+program code; a kernel caller reaches the work without the door and keeps today's words (:1823). No compare on the
+good path. Inside a covered region the door is a covered call through the guard. Rows: a hidden place by address
+changed in the callee and read in the handler; the loop-condition refusal; a door raising with and without a catch.

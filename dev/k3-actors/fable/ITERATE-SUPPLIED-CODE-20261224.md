@@ -356,3 +356,25 @@ Texts: the book at 7ab4dd786 (the patch 78f0a2e1b, read by me twice; reverse-app
 Kernel, by sonnet's report (not run by me): a one-line body without brackets is refused, 11 (881a89835); a square
 group to an input `[]int` gives values; a square group to an input `@:` is refused today, 15 («square [»), and is
 sonnet's slice by Opus's order.
+
+## Section 7.7, form 3: the declared place in the receiver's CODE namespace (examples's DESIGN.md, a545f93707; ruled 25 Dec, D mine)
+
+The book (7.7, :1262): «When the receiving method executes the supplied declaration, the declared place joins its
+root CODE namespace». Programs astra-web/books/s1242/05a (`step()`, then `return: item` — the RECEIVER's text reads
+a name it does not declare) and 06a. Two ways: A — a variant of the receiver for each tuple «name → TYPE, and the
+input that declares it», as a method with an automatic TYPE (`lmw_`); B — one receiver, the name searched in the
+frame at run time.
+Ruled: A for the translator, B for the interpreter — and A is not a choice by cost: native L2 «performs no runtime
+name lookup» (:1540), so B does not exist for compiled code; for the interpreter B is 7.7 read as written.
+A in one sentence, so that it has no rules of its own: in a variant, the execution of an input that carries a
+declaration stands as that declaration written at that point. Every question about the name is then the ordinary
+one of a CODE local (:902-905): the order of the text, shadowing, two places of one level and `(i)name`, a repeated
+execution updates the same place.
+The judge: a twin of every program with the declaration written in place of `step()`; equal answers on both roads.
+Where the roads differ on the twin itself, that is not this form's — a record of rule, expected, observed for Opus.
+Conditions: the place is in the RECEIVER's frame, one for each activation (a row with a receiver that calls
+itself); the key and the names of variants as for the automatic TYPE; a call that hands a declaration of another
+name is refused at translation with words naming the CALL; a call through a reference with a signature and
+`step := @S` are «not written yet» (15) where the receiver reads such a name, with no promise of a signature form;
+a receiver that does not read the name (`cycles\iterate`) follows the same rule — if the iterator's `item` lies in
+the caller's frame today, that is the same divergence and is mended with this step.

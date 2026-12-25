@@ -20,4 +20,6 @@ Checked on macOS over db1799ad2 with both patches: the C of the unpatched kernel
 
 An input of a repeated name that the call leaves out takes what a single input takes: the active frame's own when the method calls itself, else its place of the graph (so `Model\(1)x := 2` before the call is seen). Without the second fix the body's `(1)x` did not count as naming the input and the declared value was given silently. Rows: `ACCEPTANCE-ROWS-DEFAULT.tsv`. With all three patches over db1799ad2 (macOS): the C of the unpatched kernel differs only by the mark, generations 2 and 3 equal, 78 rows pass.
 
-Not written yet either: a method below the owner reading the owner's repeated place as `(i)x` (refused 15).
+## The owner's repeated place (`apply_owner.py`, over kernel 217 and `apply_default.py`)
+
+A method below the owner reads and writes `(i)x` of the owner: the hidden formals are `lm_x`, `lm_lm_1_x`, a call passes each, and the test whether a method needs a place now looks inside the composite word. The interpreter did it already. Rows: `ACCEPTANCE-ROWS-OWNER.tsv`. Over 217 with the two patches (macOS): the C of the unpatched kernel differs only by the mark, generations 2 and 3 equal, 84 rows pass. Linux not run.

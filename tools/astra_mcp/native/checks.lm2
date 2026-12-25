@@ -500,7 +500,7 @@ mcp_checks:
             if: raw = 0
                 return: 0
             hash :[65]char
-            result :int CatalogueStore.digest\sha256(raw c.strlen(raw) @hash[0])
+            result :int catalogue.digest\sha256(raw c.strlen(raw) @hash[0])
             c.cJSON_free(raw)
             if: result != 0
                 return: 0

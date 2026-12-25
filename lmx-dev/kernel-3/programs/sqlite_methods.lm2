@@ -1,7 +1,7 @@
 include: "<stdio.h>"
 include: "<string.h>"
 
-# sqlite_methods.lm2 (mac-haiku, 24 December 2026): one case for each method of the package sqlite (lmx-dev/libraries/sqlite/sqlite.lm2) in a database of
+# sqlite_methods.lm2 (mac-haiku, 24 December 2026): one case for each method of the package db (lmx-dev/libraries/db/db.lm2) in a database of
 # ":memory:", and the edges: an empty text, a text in Cyrillic, a NULL and `empty`, a number above 2^32 and a negative one, an SQL error (errcode and errmsg),
 # a second run after reset, a question with no row, and a close while a statement is not finished. Every expected value is SQLite's own: the codes (ok 0,
 # row 100, done 101, error 1, busy 5); the low 32 bits that column_int gives for a 64-bit value (SQLite truncates it); the text "not an error" that errmsg gives
@@ -10,247 +10,247 @@ SqliteMethods:
     return: int
     run:
         # 1 open: a database of ":memory:" is made
-        db :@ Sqlite.path_to_ref\open(":memory:")
+        db :@ db.sqlite\path_to_ref\open(":memory:")
         if: db = 0
             return: 1
         # 2 exec: a statement with no result runs and gives SQLite's OK
-        if: Sqlite.db_text_to_int\exec(db "create table t(id integer primary key, n integer, x real, s text)") != Sqlite.code\ok()
+        if: db.sqlite\db_text_to_int\exec(db "create table t(id integer primary key, n integer, x real, s text)") != db.sqlite\code\ok()
             return: 2
         # 3 prepare: a valid question gives a statement; finalize gives OK
-        p3 :@ Sqlite.db_text_to_ref\prepare(db "select n from t")
+        p3 :@ db.sqlite\db_text_to_ref\prepare(db "select n from t")
         if: p3 = 0
             return: 3
-        if: Sqlite.statement_to_int\finalize(p3) != Sqlite.code\ok()
+        if: db.sqlite\statement_to_int\finalize(p3) != db.sqlite\code\ok()
             return: 3
         # 4 bind int, step and column int: 42 comes back
-        b4 :@ Sqlite.db_text_to_ref\prepare(db "select ?1")
+        b4 :@ db.sqlite\db_text_to_ref\prepare(db "select ?1")
         if: b4 = 0
             return: 4
-        if: Sqlite.statement_place_int_to_int\bind(b4 1 42) != Sqlite.code\ok()
+        if: db.sqlite\statement_place_int_to_int\bind(b4 1 42) != db.sqlite\code\ok()
             return: 4
-        if: Sqlite.statement_to_int\step(b4) != Sqlite.code\row()
+        if: db.sqlite\statement_to_int\step(b4) != db.sqlite\code\row()
             return: 4
-        if: Sqlite.statement_column_to_int\column(b4 0) != 42
+        if: db.sqlite\statement_column_to_int\column(b4 0) != 42
             return: 4
-        if: Sqlite.statement_to_int\finalize(b4) != Sqlite.code\ok()
+        if: db.sqlite\statement_to_int\finalize(b4) != db.sqlite\code\ok()
             return: 4
         # 5 bind longlong and column longlong: 5000000000 and -5000000000 come back whole, above 2^32 and below zero
-        l5 :@ Sqlite.db_text_to_ref\prepare(db "select ?1")
+        l5 :@ db.sqlite\db_text_to_ref\prepare(db "select ?1")
         if: l5 = 0
             return: 5
-        if: Sqlite.statement_place_longlong_to_int\bind(l5 1 5000000000LL) != Sqlite.code\ok()
+        if: db.sqlite\statement_place_longlong_to_int\bind(l5 1 5000000000LL) != db.sqlite\code\ok()
             return: 5
-        if: Sqlite.statement_to_int\step(l5) != Sqlite.code\row()
+        if: db.sqlite\statement_to_int\step(l5) != db.sqlite\code\row()
             return: 5
-        if: Sqlite.statement_column_to_longlong\column(l5 0) != 5000000000LL
+        if: db.sqlite\statement_column_to_longlong\column(l5 0) != 5000000000LL
             return: 5
-        if: Sqlite.statement_to_int\finalize(l5) != Sqlite.code\ok()
+        if: db.sqlite\statement_to_int\finalize(l5) != db.sqlite\code\ok()
             return: 5
-        m5 :@ Sqlite.db_text_to_ref\prepare(db "select ?1")
+        m5 :@ db.sqlite\db_text_to_ref\prepare(db "select ?1")
         if: m5 = 0
             return: 5
-        if: Sqlite.statement_place_longlong_to_int\bind(m5 1 0LL - 5000000000LL) != Sqlite.code\ok()
+        if: db.sqlite\statement_place_longlong_to_int\bind(m5 1 0LL - 5000000000LL) != db.sqlite\code\ok()
             return: 5
-        if: Sqlite.statement_to_int\step(m5) != Sqlite.code\row()
+        if: db.sqlite\statement_to_int\step(m5) != db.sqlite\code\row()
             return: 5
-        if: Sqlite.statement_column_to_longlong\column(m5 0) != 0LL - 5000000000LL
+        if: db.sqlite\statement_column_to_longlong\column(m5 0) != 0LL - 5000000000LL
             return: 5
-        if: Sqlite.statement_to_int\finalize(m5) != Sqlite.code\ok()
+        if: db.sqlite\statement_to_int\finalize(m5) != db.sqlite\code\ok()
             return: 5
         # 6 bind double and column double: 2.5 comes back
-        d6 :@ Sqlite.db_text_to_ref\prepare(db "select ?1")
+        d6 :@ db.sqlite\db_text_to_ref\prepare(db "select ?1")
         if: d6 = 0
             return: 6
-        if: Sqlite.statement_place_double_to_int\bind(d6 1 2.5) != Sqlite.code\ok()
+        if: db.sqlite\statement_place_double_to_int\bind(d6 1 2.5) != db.sqlite\code\ok()
             return: 6
-        if: Sqlite.statement_to_int\step(d6) != Sqlite.code\row()
+        if: db.sqlite\statement_to_int\step(d6) != db.sqlite\code\row()
             return: 6
-        if: Sqlite.statement_column_to_double\column(d6 0) != 2.5
+        if: db.sqlite\statement_column_to_double\column(d6 0) != 2.5
             return: 6
-        if: Sqlite.statement_to_int\finalize(d6) != Sqlite.code\ok()
+        if: db.sqlite\statement_to_int\finalize(d6) != db.sqlite\code\ok()
             return: 6
         # 7 bind text and column text: "tea" comes back as "tea"
-        t7 :@ Sqlite.db_text_to_ref\prepare(db "select ?1")
+        t7 :@ db.sqlite\db_text_to_ref\prepare(db "select ?1")
         if: t7 = 0
             return: 7
-        if: Sqlite.statement_place_text_to_int\bind(t7 1 "tea") != Sqlite.code\ok()
+        if: db.sqlite\statement_place_text_to_int\bind(t7 1 "tea") != db.sqlite\code\ok()
             return: 7
-        if: Sqlite.statement_to_int\step(t7) != Sqlite.code\row()
+        if: db.sqlite\statement_to_int\step(t7) != db.sqlite\code\row()
             return: 7
-        if: c.strcmp(Sqlite.statement_column_to_ref_char\column(t7 0) "tea") != 0
+        if: c.strcmp(db.sqlite\statement_column_to_ref_char\column(t7 0) "tea") != 0
             return: 7
-        if: Sqlite.statement_to_int\finalize(t7) != Sqlite.code\ok()
+        if: db.sqlite\statement_to_int\finalize(t7) != db.sqlite\code\ok()
             return: 7
         # 8 step: two rows give ROW and ROW, then DONE where there is no row
-        s8 :@ Sqlite.db_text_to_ref\prepare(db "select 7 union all select 8 order by 1")
+        s8 :@ db.sqlite\db_text_to_ref\prepare(db "select 7 union all select 8 order by 1")
         if: s8 = 0
             return: 8
-        if: Sqlite.statement_to_int\step(s8) != Sqlite.code\row() || Sqlite.statement_column_to_int\column(s8 0) != 7
+        if: db.sqlite\statement_to_int\step(s8) != db.sqlite\code\row() || db.sqlite\statement_column_to_int\column(s8 0) != 7
             return: 8
-        if: Sqlite.statement_to_int\step(s8) != Sqlite.code\row() || Sqlite.statement_column_to_int\column(s8 0) != 8
+        if: db.sqlite\statement_to_int\step(s8) != db.sqlite\code\row() || db.sqlite\statement_column_to_int\column(s8 0) != 8
             return: 8
-        if: Sqlite.statement_to_int\step(s8) != Sqlite.code\done()
+        if: db.sqlite\statement_to_int\step(s8) != db.sqlite\code\done()
             return: 8
-        if: Sqlite.statement_to_int\finalize(s8) != Sqlite.code\ok()
+        if: db.sqlite\statement_to_int\finalize(s8) != db.sqlite\code\ok()
             return: 8
         # 9 reset: after DONE, reset gives OK and the rows come again (a second pass); a bound value is kept by reset
-        r9 :@ Sqlite.db_text_to_ref\prepare(db "select 7 union all select 8 order by 1")
+        r9 :@ db.sqlite\db_text_to_ref\prepare(db "select 7 union all select 8 order by 1")
         if: r9 = 0
             return: 9
-        if: Sqlite.statement_to_int\step(r9) != Sqlite.code\row() || Sqlite.statement_to_int\step(r9) != Sqlite.code\row() || Sqlite.statement_to_int\step(r9) != Sqlite.code\done()
+        if: db.sqlite\statement_to_int\step(r9) != db.sqlite\code\row() || db.sqlite\statement_to_int\step(r9) != db.sqlite\code\row() || db.sqlite\statement_to_int\step(r9) != db.sqlite\code\done()
             return: 9
-        if: Sqlite.statement_to_int\reset(r9) != Sqlite.code\ok()
+        if: db.sqlite\statement_to_int\reset(r9) != db.sqlite\code\ok()
             return: 9
-        if: Sqlite.statement_to_int\step(r9) != Sqlite.code\row() || Sqlite.statement_column_to_int\column(r9 0) != 7
+        if: db.sqlite\statement_to_int\step(r9) != db.sqlite\code\row() || db.sqlite\statement_column_to_int\column(r9 0) != 7
             return: 9
-        if: Sqlite.statement_to_int\step(r9) != Sqlite.code\row() || Sqlite.statement_column_to_int\column(r9 0) != 8
+        if: db.sqlite\statement_to_int\step(r9) != db.sqlite\code\row() || db.sqlite\statement_column_to_int\column(r9 0) != 8
             return: 9
-        if: Sqlite.statement_to_int\finalize(r9) != Sqlite.code\ok()
+        if: db.sqlite\statement_to_int\finalize(r9) != db.sqlite\code\ok()
             return: 9
-        k9 :@ Sqlite.db_text_to_ref\prepare(db "select ?1")
+        k9 :@ db.sqlite\db_text_to_ref\prepare(db "select ?1")
         if: k9 = 0
             return: 9
-        if: Sqlite.statement_place_int_to_int\bind(k9 1 42) != Sqlite.code\ok()
+        if: db.sqlite\statement_place_int_to_int\bind(k9 1 42) != db.sqlite\code\ok()
             return: 9
-        if: Sqlite.statement_to_int\step(k9) != Sqlite.code\row()
+        if: db.sqlite\statement_to_int\step(k9) != db.sqlite\code\row()
             return: 9
-        if: Sqlite.statement_to_int\reset(k9) != Sqlite.code\ok()
+        if: db.sqlite\statement_to_int\reset(k9) != db.sqlite\code\ok()
             return: 9
-        if: Sqlite.statement_to_int\step(k9) != Sqlite.code\row() || Sqlite.statement_column_to_int\column(k9 0) != 42
+        if: db.sqlite\statement_to_int\step(k9) != db.sqlite\code\row() || db.sqlite\statement_column_to_int\column(k9 0) != 42
             return: 9
-        if: Sqlite.statement_to_int\finalize(k9) != Sqlite.code\ok()
+        if: db.sqlite\statement_to_int\finalize(k9) != db.sqlite\code\ok()
             return: 9
         # 10 finalize: a statement that is done gives OK
-        f10 :@ Sqlite.db_text_to_ref\prepare(db "select 1")
+        f10 :@ db.sqlite\db_text_to_ref\prepare(db "select 1")
         if: f10 = 0
             return: 10
-        if: Sqlite.statement_to_int\step(f10) != Sqlite.code\row() || Sqlite.statement_to_int\step(f10) != Sqlite.code\done()
+        if: db.sqlite\statement_to_int\step(f10) != db.sqlite\code\row() || db.sqlite\statement_to_int\step(f10) != db.sqlite\code\done()
             return: 10
-        if: Sqlite.statement_to_int\finalize(f10) != Sqlite.code\ok()
+        if: db.sqlite\statement_to_int\finalize(f10) != db.sqlite\code\ok()
             return: 10
         # 11 column int: a bound -42 comes back as -42; a bound 5000000000 comes back as its low 32 bits, 705032704 (SQLite truncates)
-        c11 :@ Sqlite.db_text_to_ref\prepare(db "select ?1")
+        c11 :@ db.sqlite\db_text_to_ref\prepare(db "select ?1")
         if: c11 = 0
             return: 11
-        if: Sqlite.statement_place_int_to_int\bind(c11 1 0 - 42) != Sqlite.code\ok()
+        if: db.sqlite\statement_place_int_to_int\bind(c11 1 0 - 42) != db.sqlite\code\ok()
             return: 11
-        if: Sqlite.statement_to_int\step(c11) != Sqlite.code\row() || Sqlite.statement_column_to_int\column(c11 0) != 0 - 42
+        if: db.sqlite\statement_to_int\step(c11) != db.sqlite\code\row() || db.sqlite\statement_column_to_int\column(c11 0) != 0 - 42
             return: 11
-        if: Sqlite.statement_to_int\reset(c11) != Sqlite.code\ok()
+        if: db.sqlite\statement_to_int\reset(c11) != db.sqlite\code\ok()
             return: 11
-        if: Sqlite.statement_place_longlong_to_int\bind(c11 1 5000000000LL) != Sqlite.code\ok()
+        if: db.sqlite\statement_place_longlong_to_int\bind(c11 1 5000000000LL) != db.sqlite\code\ok()
             return: 11
-        if: Sqlite.statement_to_int\step(c11) != Sqlite.code\row() || Sqlite.statement_column_to_int\column(c11 0) != 705032704
+        if: db.sqlite\statement_to_int\step(c11) != db.sqlite\code\row() || db.sqlite\statement_column_to_int\column(c11 0) != 705032704
             return: 11
-        if: Sqlite.statement_to_int\finalize(c11) != Sqlite.code\ok()
+        if: db.sqlite\statement_to_int\finalize(c11) != db.sqlite\code\ok()
             return: 11
         # 12 Cyrillic: the bytes of "Привет" come back whole, 12 of them
-        ru12 :@ Sqlite.db_text_to_ref\prepare(db "select ?1")
+        ru12 :@ db.sqlite\db_text_to_ref\prepare(db "select ?1")
         if: ru12 = 0
             return: 12
-        if: Sqlite.statement_place_text_to_int\bind(ru12 1 "Привет") != Sqlite.code\ok()
+        if: db.sqlite\statement_place_text_to_int\bind(ru12 1 "Привет") != db.sqlite\code\ok()
             return: 12
-        if: Sqlite.statement_to_int\step(ru12) != Sqlite.code\row()
+        if: db.sqlite\statement_to_int\step(ru12) != db.sqlite\code\row()
             return: 12
-        if: c.strcmp(Sqlite.statement_column_to_ref_char\column(ru12 0) "Привет") != 0 || c.strlen(Sqlite.statement_column_to_ref_char\column(ru12 0)) != 12U
+        if: c.strcmp(db.sqlite\statement_column_to_ref_char\column(ru12 0) "Привет") != 0 || c.strlen(db.sqlite\statement_column_to_ref_char\column(ru12 0)) != 12U
             return: 12
-        if: Sqlite.statement_to_int\finalize(ru12) != Sqlite.code\ok()
+        if: db.sqlite\statement_to_int\finalize(ru12) != db.sqlite\code\ok()
             return: 12
         # 13 empty and NULL: an empty text is a value (empty gives 0); a NULL is nothing (empty gives 1); both read back as a text of length 0
-        e13 :@ Sqlite.db_text_to_ref\prepare(db "select ?1, NULL")
+        e13 :@ db.sqlite\db_text_to_ref\prepare(db "select ?1, NULL")
         if: e13 = 0
             return: 13
-        if: Sqlite.statement_place_text_to_int\bind(e13 1 "") != Sqlite.code\ok()
+        if: db.sqlite\statement_place_text_to_int\bind(e13 1 "") != db.sqlite\code\ok()
             return: 13
-        if: Sqlite.statement_to_int\step(e13) != Sqlite.code\row()
+        if: db.sqlite\statement_to_int\step(e13) != db.sqlite\code\row()
             return: 13
-        if: Sqlite.statement_column_to_int\empty(e13 0) != 0 || c.strlen(Sqlite.statement_column_to_ref_char\column(e13 0)) != 0U
+        if: db.sqlite\statement_column_to_int\empty(e13 0) != 0 || c.strlen(db.sqlite\statement_column_to_ref_char\column(e13 0)) != 0U
             return: 13
-        if: Sqlite.statement_column_to_int\empty(e13 1) != 1 || c.strlen(Sqlite.statement_column_to_ref_char\column(e13 1)) != 0U
+        if: db.sqlite\statement_column_to_int\empty(e13 1) != 1 || c.strlen(db.sqlite\statement_column_to_ref_char\column(e13 1)) != 0U
             return: 13
-        if: Sqlite.statement_to_int\finalize(e13) != Sqlite.code\ok()
+        if: db.sqlite\statement_to_int\finalize(e13) != db.sqlite\code\ok()
             return: 13
         # 14 column_count: a question with two columns gives 2
-        cc14 :@ Sqlite.db_text_to_ref\prepare(db "select 1, 2")
+        cc14 :@ db.sqlite\db_text_to_ref\prepare(db "select 1, 2")
         if: cc14 = 0
             return: 14
-        if: Sqlite.statement_to_int\column_count(cc14) != 2
+        if: db.sqlite\statement_to_int\column_count(cc14) != 2
             return: 14
-        if: Sqlite.statement_to_int\finalize(cc14) != Sqlite.code\ok()
+        if: db.sqlite\statement_to_int\finalize(cc14) != db.sqlite\code\ok()
             return: 14
         # 15 changes: three rows inserted give 3; an update of the two rows above 1 gives 2
-        if: Sqlite.db_text_to_int\exec(db "create table t15(v integer)") != Sqlite.code\ok()
+        if: db.sqlite\db_text_to_int\exec(db "create table t15(v integer)") != db.sqlite\code\ok()
             return: 15
-        if: Sqlite.db_text_to_int\exec(db "insert into t15 values (1), (2), (3)") != Sqlite.code\ok() || Sqlite.db_to_int\changes(db) != 3
+        if: db.sqlite\db_text_to_int\exec(db "insert into t15 values (1), (2), (3)") != db.sqlite\code\ok() || db.sqlite\db_to_int\changes(db) != 3
             return: 15
-        if: Sqlite.db_text_to_int\exec(db "update t15 set v = v + 10 where v > 1") != Sqlite.code\ok() || Sqlite.db_to_int\changes(db) != 2
+        if: db.sqlite\db_text_to_int\exec(db "update t15 set v = v + 10 where v > 1") != db.sqlite\code\ok() || db.sqlite\db_to_int\changes(db) != 2
             return: 15
         # 16 get_autocommit: 1 outside a transaction, 0 inside one (begin), 1 again after commit
-        if: Sqlite.db_to_int\get_autocommit(db) != 1
+        if: db.sqlite\db_to_int\get_autocommit(db) != 1
             return: 16
-        if: Sqlite.db_text_to_int\exec(db "begin") != Sqlite.code\ok() || Sqlite.db_to_int\get_autocommit(db) != 0
+        if: db.sqlite\db_text_to_int\exec(db "begin") != db.sqlite\code\ok() || db.sqlite\db_to_int\get_autocommit(db) != 0
             return: 16
-        if: Sqlite.db_text_to_int\exec(db "commit") != Sqlite.code\ok() || Sqlite.db_to_int\get_autocommit(db) != 1
+        if: db.sqlite\db_text_to_int\exec(db "commit") != db.sqlite\code\ok() || db.sqlite\db_to_int\get_autocommit(db) != 1
             return: 16
         # 17 errcode: a question that does not parse gives SQLite's error (1); a later success gives OK (0)
-        bad17 :@ Sqlite.db_text_to_ref\prepare(db "selec 1")
+        bad17 :@ db.sqlite\db_text_to_ref\prepare(db "selec 1")
         if: bad17 != 0
             return: 17
-        if: Sqlite.db_to_int\errcode(db) != 1
+        if: db.sqlite\db_to_int\errcode(db) != 1
             return: 17
-        if: Sqlite.db_text_to_int\exec(db "select 1") != Sqlite.code\ok() || Sqlite.db_to_int\errcode(db) != 0
+        if: db.sqlite\db_text_to_int\exec(db "select 1") != db.sqlite\code\ok() || db.sqlite\db_to_int\errcode(db) != 0
             return: 17
         # 18 errmsg: the question that does not parse gives a text that names a syntax error; after a success it says "not an error"
-        bad18 :@ Sqlite.db_text_to_ref\prepare(db "selec 1")
+        bad18 :@ db.sqlite\db_text_to_ref\prepare(db "selec 1")
         if: bad18 != 0
             return: 18
-        msg18 :@char Sqlite.db_to_ref_char\errmsg(db)
+        msg18 :@char db.sqlite\db_to_ref_char\errmsg(db)
         if: c.strlen(msg18) = 0U || c.strstr(msg18 "syntax error") = 0
             return: 18
-        if: Sqlite.db_text_to_int\exec(db "select 1") != Sqlite.code\ok() || c.strcmp(Sqlite.db_to_ref_char\errmsg(db) "not an error") != 0
+        if: db.sqlite\db_text_to_int\exec(db "select 1") != db.sqlite\code\ok() || c.strcmp(db.sqlite\db_to_ref_char\errmsg(db) "not an error") != 0
             return: 18
         # 19 backup: the whole database of one connection copied over another gives OK, and its rows come over
-        src19 :@ Sqlite.path_to_ref\open(":memory:")
+        src19 :@ db.sqlite\path_to_ref\open(":memory:")
         if: src19 = 0
             return: 19
-        if: Sqlite.db_text_to_int\exec(src19 "create table t19(v integer); insert into t19 values (1), (2)") != Sqlite.code\ok()
+        if: db.sqlite\db_text_to_int\exec(src19 "create table t19(v integer); insert into t19 values (1), (2)") != db.sqlite\code\ok()
             return: 19
-        dst19 :@ Sqlite.path_to_ref\open(":memory:")
+        dst19 :@ db.sqlite\path_to_ref\open(":memory:")
         if: dst19 = 0
             return: 19
-        if: Sqlite.from_to_to_int\backup(src19 dst19) != Sqlite.code\ok()
+        if: db.sqlite\from_to_to_int\backup(src19 dst19) != db.sqlite\code\ok()
             return: 19
-        q19 :@ Sqlite.db_text_to_ref\prepare(dst19 "select count(*) from t19")
+        q19 :@ db.sqlite\db_text_to_ref\prepare(dst19 "select count(*) from t19")
         if: q19 = 0
             return: 19
-        if: Sqlite.statement_to_int\step(q19) != Sqlite.code\row() || Sqlite.statement_column_to_int\column(q19 0) != 2
+        if: db.sqlite\statement_to_int\step(q19) != db.sqlite\code\row() || db.sqlite\statement_column_to_int\column(q19 0) != 2
             return: 19
-        if: Sqlite.statement_to_int\finalize(q19) != Sqlite.code\ok() || Sqlite.db_to_int\close(dst19) != Sqlite.code\ok() || Sqlite.db_to_int\close(src19) != Sqlite.code\ok()
+        if: db.sqlite\statement_to_int\finalize(q19) != db.sqlite\code\ok() || db.sqlite\db_to_int\close(dst19) != db.sqlite\code\ok() || db.sqlite\db_to_int\close(src19) != db.sqlite\code\ok()
             return: 19
         # 20 codes: ok 0, row 100, done 101
-        if: Sqlite.code\ok() != 0 || Sqlite.code\row() != 100 || Sqlite.code\done() != 101
+        if: db.sqlite\code\ok() != 0 || db.sqlite\code\row() != 100 || db.sqlite\code\done() != 101
             return: 20
         # 21 a question with no row: the first step gives DONE, and column_count still gives 1
-        if: Sqlite.db_text_to_int\exec(db "create table t21(n integer); insert into t21 values (1), (2), (3)") != Sqlite.code\ok()
+        if: db.sqlite\db_text_to_int\exec(db "create table t21(n integer); insert into t21 values (1), (2), (3)") != db.sqlite\code\ok()
             return: 21
-        q21 :@ Sqlite.db_text_to_ref\prepare(db "select n from t21 where n = 999")
+        q21 :@ db.sqlite\db_text_to_ref\prepare(db "select n from t21 where n = 999")
         if: q21 = 0
             return: 21
-        if: Sqlite.statement_to_int\step(q21) != Sqlite.code\done() || Sqlite.statement_to_int\column_count(q21) != 1
+        if: db.sqlite\statement_to_int\step(q21) != db.sqlite\code\done() || db.sqlite\statement_to_int\column_count(q21) != 1
             return: 21
-        if: Sqlite.statement_to_int\finalize(q21) != Sqlite.code\ok()
+        if: db.sqlite\statement_to_int\finalize(q21) != db.sqlite\code\ok()
             return: 21
         # 22 close: a connection with a statement not finished gives BUSY (5) and stays open; once the statement is finalized it closes with OK
-        d22 :@ Sqlite.path_to_ref\open(":memory:")
+        d22 :@ db.sqlite\path_to_ref\open(":memory:")
         if: d22 = 0
             return: 22
-        s22 :@ Sqlite.db_text_to_ref\prepare(d22 "select 1")
+        s22 :@ db.sqlite\db_text_to_ref\prepare(d22 "select 1")
         if: s22 = 0
             return: 22
-        if: Sqlite.db_to_int\close(d22) != 5
+        if: db.sqlite\db_to_int\close(d22) != 5
             return: 22
-        if: Sqlite.statement_to_int\finalize(s22) != Sqlite.code\ok() || Sqlite.db_to_int\close(d22) != Sqlite.code\ok()
+        if: db.sqlite\statement_to_int\finalize(s22) != db.sqlite\code\ok() || db.sqlite\db_to_int\close(d22) != db.sqlite\code\ok()
             return: 22
-        if: Sqlite.db_to_int\close(db) != Sqlite.code\ok()
+        if: db.sqlite\db_to_int\close(db) != db.sqlite\code\ok()
             return: 22
         return: 0

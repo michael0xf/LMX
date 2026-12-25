@@ -30,7 +30,8 @@ def write(p, text):
 def names(text, inside=None):
     # `inside`: the package file itself, where a member names the others by `\` (they are in one Structure)
     for folder, root, old, member in PACKAGES:
-        dotted = root + ('\\' if inside == root else '.') + member
+        # a package is written with the dot everywhere, in its own file too: nothing can hide it (the author, 25 December)
+        dotted = root + '.' + member
         # `Sqlite.x` (the dot of the first step) and `Sqlite\x`, also doubled in a text inside a text
         text = re.sub(r'(?<![\w.\\])import: ' + old + r'\.', 'import: ' + root + '.' + member + '.', text)
         text = re.sub(r'(?<![\w.\\])' + old + r'\.(?=[A-Za-z_])', lambda m: dotted + '\\', text)
@@ -80,7 +81,7 @@ for folder, root, old, member in PACKAGES:
     if not sep:
         sys.exit('%s: no line `%s:`' % (module, old))
     lines = [head.rstrip('\n'), '',
-             '# `%s.%s`: the package `%s` and its member `%s`. Inside this file the members of `%s` are named by `\\`; a program that includes nothing writes the dot' % (root, member, root, member, root),
+             '# `%s.%s`: the package `%s` and its member `%s`. A package is written with the dot everywhere, here too: no input or local of the name `%s` can hide it' % (root, member, root, member, root),
              root + ':', '    ' + member + ':']
     lines += [('    ' + l) if l.strip() else '' for l in body.rstrip('\n').split('\n')]
     target = os.path.join(ROOT, 'lmx-dev/libraries', root)

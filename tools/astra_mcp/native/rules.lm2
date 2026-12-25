@@ -331,7 +331,7 @@ mcp_rules:
                     c.free(blob)
                     return: 0
                 item := item\next
-            result :int CatalogueStore.digest\sha256(blob used revision)
+            result :int catalogue.digest\sha256(blob used revision)
             c.free(blob)
             return: result = 0
     alias:
@@ -467,7 +467,7 @@ mcp_rules:
             title :@char mcp_rules.text\get(row "title")
             body :@char mcp_rules.text\get(row "text")
             hex :[65]char
-            if: body = 0 || CatalogueStore.digest\sha256(body c.strlen(body) @hex[0]) != 0
+            if: body = 0 || catalogue.digest\sha256(body c.strlen(body) @hex[0]) != 0
                 return: 0
             c.cJSON_AddStringToObject(out "ruleId" mcp_rules.text\get(row "ruleId"))
             c.cJSON_AddStringToObject(out "title" title)

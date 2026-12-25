@@ -31,22 +31,22 @@ mcp_index:
             if: dir = 0
                 if: mcp_index.source\accepted(name) = 0
                     return: depth = 0
-                insert :@ Sqlite.db_text_to_ref\prepare(db "INSERT OR IGNORE INTO scope(path) VALUES(?1)")
+                insert :@ db.sqlite\db_text_to_ref\prepare(db "INSERT OR IGNORE INTO scope(path) VALUES(?1)")
                 if: insert = 0
                     return: 1
-                code :int CatalogueStore.put\text(insert 1 name 0LL) | CatalogueStore.stepped\write(insert)
-                Sqlite.statement_to_int\finalize(insert)
+                code :int catalogue.put\text(insert 1 name 0LL) | catalogue.stepped\write(insert)
+                db.sqlite\statement_to_int\finalize(insert)
                 return: code
             # Remove entries of a directory which is about to be re-read,
             # including files which have since disappeared. All in one transaction.
             bad :int 0
             if: depth = 0
-                drop :@ Sqlite.db_text_to_ref\prepare(db "DELETE FROM file WHERE substr(path,1,length(?1)+1)=?1||'/'")
+                drop :@ db.sqlite\db_text_to_ref\prepare(db "DELETE FROM file WHERE substr(path,1,length(?1)+1)=?1||'/'")
                 if: drop = 0
                     bad := 1
                 else:
-                    bad := CatalogueStore.put\text(drop 1 name 0LL) | CatalogueStore.stepped\write(drop)
-                    Sqlite.statement_to_int\finalize(drop)
+                    bad := catalogue.put\text(drop 1 name 0LL) | catalogue.stepped\write(drop)
+                    db.sqlite\statement_to_int\finalize(drop)
             while: bad = 0
                 part :@char Platform.directory_to_ref_char\next_name(dir)
                 if: part = 0
@@ -65,7 +65,7 @@ mcp_index:
         size :size_t
         return: int
         save:
-            node :@ Sqlite.db_text_to_ref\prepare(db "INSERT INTO node VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)")
+            node :@ db.sqlite\db_text_to_ref\prepare(db "INSERT INTO node VALUES(?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)")
             if: node = 0
                 return: 1
             start :size_t 0U
@@ -86,12 +86,12 @@ mcp_index:
                 stmt :@ node
                 want :int 10
                 if: line[0] = 'S'
-                    stmt := Sqlite.db_text_to_ref\prepare(db "UPDATE file SET hash=?2,length=?3 WHERE id=?1")
+                    stmt := db.sqlite\db_text_to_ref\prepare(db "UPDATE file SET hash=?2,length=?3 WHERE id=?1")
                     want := 3
                     seen += 2
                 else:
                     if: line[0] = 'D'
-                        stmt := Sqlite.db_text_to_ref\prepare(db "INSERT INTO diag VALUES(?1,?2,?3,?4)")
+                        stmt := db.sqlite\db_text_to_ref\prepare(db "INSERT INTO diag VALUES(?1,?2,?3,?4)")
                         want := 4
                     else:
                         if: line[0] != 'N'
@@ -100,7 +100,7 @@ mcp_index:
                 if: stmt = 0
                     bad := 1
                     break
-                bad := CatalogueStore.put\number(stmt 1 0 file)
+                bad := catalogue.put\number(stmt 1 0 file)
                 at :size_t 2U
                 field :int 1
                 while: at <= n
@@ -108,21 +108,21 @@ mcp_index:
                     while: end < n && line[end] != 9
                         end += 1U
                     if: field > 1 && field <= want
-                        value :@char CatalogueStore.text\unescaped(line + at end - at)
+                        value :@char catalogue.text\unescaped(line + at end - at)
                         if: value = 0
                             bad := 1
                             break
-                        bad := bad | CatalogueStore.put\text(stmt field value 0LL)
+                        bad := bad | catalogue.put\text(stmt field value 0LL)
                         c.free(value)
                     field += 1
                     at := end + 1U
                 if: field != want + 1 && (line[0] != 'S' || field != 5)
                     bad := 1
                 if: bad = 0
-                    bad := CatalogueStore.stepped\write(stmt)
+                    bad := catalogue.stepped\write(stmt)
                 if: stmt != node
-                    Sqlite.statement_to_int\finalize(stmt)
-            Sqlite.statement_to_int\finalize(node)
+                    db.sqlite\statement_to_int\finalize(stmt)
+            db.sqlite\statement_to_int\finalize(node)
             return: bad || seen != 3
     ingest:
         root :@char
@@ -141,13 +141,13 @@ mcp_index:
             c.free(absolute)
             if: status != 0 && status != 2 && status != 3
                 return: -1
-            stmt :@ Sqlite.db_text_to_ref\prepare(db "INSERT OR REPLACE INTO file(path,producer,code,nodes,indexedAt) VALUES(?1,'kernel-3',?2,0,datetime('now'))")
+            stmt :@ db.sqlite\db_text_to_ref\prepare(db "INSERT OR REPLACE INTO file(path,producer,code,nodes,indexedAt) VALUES(?1,'kernel-3',?2,0,datetime('now'))")
             if: stmt = 0
                 return: -1
-            bad :int CatalogueStore.put\text(stmt 1 path 0LL) | CatalogueStore.put\number(stmt 2 0 (cast: (longlong) status))
+            bad :int catalogue.put\text(stmt 1 path 0LL) | catalogue.put\number(stmt 2 0 (cast: (longlong) status))
             if: bad = 0
-                bad := CatalogueStore.stepped\write(stmt)
-            Sqlite.statement_to_int\finalize(stmt)
+                bad := catalogue.stepped\write(stmt)
+            db.sqlite\statement_to_int\finalize(stmt)
             file :longlong (cast: (longlong) c.sqlite3_last_insert_rowid(db))
             if: bad = 0
                 bad := mcp_index.rows\save(db file output\bytes output\used)
@@ -159,47 +159,47 @@ mcp_index:
         db :@
         return: int
         schema:
-            if: CatalogueStore.db\run(db "PRAGMA foreign_keys=ON;BEGIN IMMEDIATE;CREATE TEMP TABLE scope(path TEXT PRIMARY KEY);")
+            if: catalogue.db\run(db "PRAGMA foreign_keys=ON;BEGIN IMMEDIATE;CREATE TEMP TABLE scope(path TEXT PRIMARY KEY);")
                 return: 1
-            if: CatalogueStore.db\run(db "CREATE TABLE IF NOT EXISTS file(id INTEGER PRIMARY KEY, path TEXT NOT NULL UNIQUE, hash TEXT, length INTEGER, producer TEXT NOT NULL, code INTEGER NOT NULL, nodes INTEGER NOT NULL, indexedAt TEXT NOT NULL)")
+            if: catalogue.db\run(db "CREATE TABLE IF NOT EXISTS file(id INTEGER PRIMARY KEY, path TEXT NOT NULL UNIQUE, hash TEXT, length INTEGER, producer TEXT NOT NULL, code INTEGER NOT NULL, nodes INTEGER NOT NULL, indexedAt TEXT NOT NULL)")
                 return: 1
-            if: CatalogueStore.db\run(db "CREATE TABLE IF NOT EXISTS node(file INTEGER NOT NULL REFERENCES file(id) ON DELETE CASCADE, id INTEGER NOT NULL, parent INTEGER NOT NULL, idx INTEGER NOT NULL, kind TEXT NOT NULL, number INTEGER NOT NULL, ref INTEGER NOT NULL, name TEXT NOT NULL, type TEXT NOT NULL, value TEXT NOT NULL, PRIMARY KEY(file, id))")
+            if: catalogue.db\run(db "CREATE TABLE IF NOT EXISTS node(file INTEGER NOT NULL REFERENCES file(id) ON DELETE CASCADE, id INTEGER NOT NULL, parent INTEGER NOT NULL, idx INTEGER NOT NULL, kind TEXT NOT NULL, number INTEGER NOT NULL, ref INTEGER NOT NULL, name TEXT NOT NULL, type TEXT NOT NULL, value TEXT NOT NULL, PRIMARY KEY(file, id))")
                 return: 1
-            if: CatalogueStore.db\run(db "CREATE TABLE IF NOT EXISTS diag(file INTEGER NOT NULL REFERENCES file(id) ON DELETE CASCADE, line INTEGER NOT NULL, col INTEGER NOT NULL, message TEXT NOT NULL)")
+            if: catalogue.db\run(db "CREATE TABLE IF NOT EXISTS diag(file INTEGER NOT NULL REFERENCES file(id) ON DELETE CASCADE, line INTEGER NOT NULL, col INTEGER NOT NULL, message TEXT NOT NULL)")
                 return: 1
-            if: CatalogueStore.db\run(db "CREATE INDEX IF NOT EXISTS node_name ON node(name, kind)")
+            if: catalogue.db\run(db "CREATE INDEX IF NOT EXISTS node_name ON node(name, kind)")
                 return: 1
-            if: CatalogueStore.db\run(db "CREATE INDEX IF NOT EXISTS node_parent ON node(file, parent, idx)")
+            if: catalogue.db\run(db "CREATE INDEX IF NOT EXISTS node_parent ON node(file, parent, idx)")
                 return: 1
-            if: CatalogueStore.db\run(db "CREATE TABLE IF NOT EXISTS walk(id INTEGER PRIMARY KEY CHECK(id = 1), tree TEXT NOT NULL, producer TEXT NOT NULL, hash TEXT NOT NULL, entries TEXT NOT NULL, outcome INTEGER NOT NULL, errors INTEGER NOT NULL, unwritten INTEGER NOT NULL, unknown TEXT NOT NULL, indexedAt TEXT NOT NULL)")
+            if: catalogue.db\run(db "CREATE TABLE IF NOT EXISTS walk(id INTEGER PRIMARY KEY CHECK(id = 1), tree TEXT NOT NULL, producer TEXT NOT NULL, hash TEXT NOT NULL, entries TEXT NOT NULL, outcome INTEGER NOT NULL, errors INTEGER NOT NULL, unwritten INTEGER NOT NULL, unknown TEXT NOT NULL, indexedAt TEXT NOT NULL)")
                 return: 1
-            if: CatalogueStore.db\run(db "CREATE TABLE IF NOT EXISTS method(number INTEGER PRIMARY KEY, path TEXT NOT NULL)")
+            if: catalogue.db\run(db "CREATE TABLE IF NOT EXISTS method(number INTEGER PRIMARY KEY, path TEXT NOT NULL)")
                 return: 1
-            if: CatalogueStore.db\run(db "CREATE TABLE IF NOT EXISTS call(caller INTEGER NOT NULL, callee INTEGER NOT NULL)")
+            if: catalogue.db\run(db "CREATE TABLE IF NOT EXISTS call(caller INTEGER NOT NULL, callee INTEGER NOT NULL)")
                 return: 1
-            if: CatalogueStore.db\run(db "CREATE TABLE IF NOT EXISTS binding(module TEXT NOT NULL, holder TEXT NOT NULL, method TEXT NOT NULL, name TEXT NOT NULL, level INTEGER NOT NULL, idx INTEGER NOT NULL)")
+            if: catalogue.db\run(db "CREATE TABLE IF NOT EXISTS binding(module TEXT NOT NULL, holder TEXT NOT NULL, method TEXT NOT NULL, name TEXT NOT NULL, level INTEGER NOT NULL, idx INTEGER NOT NULL)")
                 return: 1
-            if: CatalogueStore.db\run(db "CREATE INDEX IF NOT EXISTS binding_name ON binding(module, holder, method, name)")
+            if: catalogue.db\run(db "CREATE INDEX IF NOT EXISTS binding_name ON binding(module, holder, method, name)")
                 return: 1
-            if: CatalogueStore.db\run(db "CREATE INDEX IF NOT EXISTS method_path ON method(path)")
+            if: catalogue.db\run(db "CREATE INDEX IF NOT EXISTS method_path ON method(path)")
                 return: 1
-            if: CatalogueStore.db\run(db "CREATE INDEX IF NOT EXISTS call_callee ON call(callee)")
+            if: catalogue.db\run(db "CREATE INDEX IF NOT EXISTS call_callee ON call(callee)")
                 return: 1
-            if: CatalogueStore.db\run(db "CREATE INDEX IF NOT EXISTS call_caller ON call(caller)")
+            if: catalogue.db\run(db "CREATE INDEX IF NOT EXISTS call_caller ON call(caller)")
                 return: 1
-            if: CatalogueStore.db\run(db "CREATE TABLE IF NOT EXISTS kernel_call(caller INTEGER NOT NULL, path TEXT NOT NULL)")
+            if: catalogue.db\run(db "CREATE TABLE IF NOT EXISTS kernel_call(caller INTEGER NOT NULL, path TEXT NOT NULL)")
                 return: 1
-            if: CatalogueStore.db\run(db "CREATE TABLE IF NOT EXISTS signature(method INTEGER NOT NULL, idx INTEGER NOT NULL, name TEXT NOT NULL, type TEXT NOT NULL)")
+            if: catalogue.db\run(db "CREATE TABLE IF NOT EXISTS signature(method INTEGER NOT NULL, idx INTEGER NOT NULL, name TEXT NOT NULL, type TEXT NOT NULL)")
                 return: 1
-            if: CatalogueStore.db\run(db "CREATE INDEX IF NOT EXISTS signature_method ON signature(method,idx)")
+            if: catalogue.db\run(db "CREATE INDEX IF NOT EXISTS signature_method ON signature(method,idx)")
                 return: 1
-            if: CatalogueStore.db\run(db "CREATE TABLE IF NOT EXISTS outside_call(method INTEGER NOT NULL, origin TEXT NOT NULL)")
+            if: catalogue.db\run(db "CREATE TABLE IF NOT EXISTS outside_call(method INTEGER NOT NULL, origin TEXT NOT NULL)")
                 return: 1
-            if: CatalogueStore.db\run(db "CREATE TABLE IF NOT EXISTS walk_source(number INTEGER NOT NULL, path TEXT PRIMARY KEY, hash TEXT, length INTEGER)")
+            if: catalogue.db\run(db "CREATE TABLE IF NOT EXISTS walk_source(number INTEGER NOT NULL, path TEXT PRIMARY KEY, hash TEXT, length INTEGER)")
                 return: 1
-            if: CatalogueStore.db\run(db "CREATE TABLE IF NOT EXISTS walk_listing(path TEXT PRIMARY KEY)")
+            if: catalogue.db\run(db "CREATE TABLE IF NOT EXISTS walk_listing(path TEXT PRIMARY KEY)")
                 return: 1
-            if: CatalogueStore.db\run(db "CREATE TABLE IF NOT EXISTS walk_recipe(path TEXT NOT NULL, hash TEXT NOT NULL, length INTEGER NOT NULL)")
+            if: catalogue.db\run(db "CREATE TABLE IF NOT EXISTS walk_recipe(path TEXT NOT NULL, hash TEXT NOT NULL, length INTEGER NOT NULL)")
                 return: 1
             return: 0
     build:
@@ -220,7 +220,7 @@ mcp_index:
                     if: mcp_index.scope\add(root db c.cJSON_GetStringValue(item) 0)
                         return: 0
                     item := item\next
-            cursor :@ Sqlite.db_text_to_ref\prepare(db "SELECT path FROM scope ORDER BY path")
+            cursor :@ db.sqlite\db_text_to_ref\prepare(db "SELECT path FROM scope ORDER BY path")
             if: cursor = 0
                 return: 0
             files :int 0
@@ -229,7 +229,7 @@ mcp_index:
             refused :@c.cJSON c.cJSON_AddArrayToObject(out "refused")
             offset :int mcp_registry.number\get(args "offset")
             limit :int mcp_registry.number\get(args "limit")
-            rc :int Sqlite.statement_to_int\step(cursor)
+            rc :int db.sqlite\statement_to_int\step(cursor)
             while: rc = c.SQLITE_ROW
                 path :@char (cast: (@char) c.sqlite3_column_text(cursor 0))
                 code :int mcp_index.ingest\file(root db path)
@@ -243,11 +243,11 @@ mcp_index:
                         c.cJSON_AddItemToArray(refused info)
                     failed += 1
                 files += 1
-                rc := Sqlite.statement_to_int\step(cursor)
-            Sqlite.statement_to_int\finalize(cursor)
+                rc := db.sqlite\statement_to_int\step(cursor)
+            db.sqlite\statement_to_int\finalize(cursor)
             if: files = 0 || rc != c.SQLITE_DONE
                 return: 0
-            if: CatalogueStore.db\run(db "UPDATE file SET nodes=(SELECT count(*) FROM node n WHERE n.file=file.id) WHERE path IN (SELECT path FROM scope)")
+            if: catalogue.db\run(db "UPDATE file SET nodes=(SELECT count(*) FROM node n WHERE n.file=file.id) WHERE path IN (SELECT path FROM scope)")
                 return: 0
             phase :@char mcp_registry.text\get(args "phase")
             entry :@char mcp_registry.text\get(args "entry")
@@ -259,7 +259,7 @@ mcp_index:
             else:
                 if: entry[0] != 0 || c.strcmp(phase "syntax") != 0
                     return: 0
-            if: CatalogueStore.db\run(db "PRAGMA user_version=6; COMMIT")
+            if: catalogue.db\run(db "PRAGMA user_version=6; COMMIT")
                 return: 0
             c.cJSON_AddStringToObject(out "operation" "catalogue_build")
             c.cJSON_AddStringToObject(out "result" "passed")

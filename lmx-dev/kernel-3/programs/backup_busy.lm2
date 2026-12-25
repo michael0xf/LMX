@@ -6,33 +6,33 @@ BackupBusy:
     return: int
     run:
         c.remove("backup_busy.db")
-        source :@ Sqlite.path_to_ref\open("backup_busy.db")
-        closing :@ Sqlite.path_to_ref\open("backup_busy.db")
-        kept :@ Sqlite.path_to_ref\open(":memory:")
+        source :@ db.sqlite\path_to_ref\open("backup_busy.db")
+        closing :@ db.sqlite\path_to_ref\open("backup_busy.db")
+        kept :@ db.sqlite\path_to_ref\open(":memory:")
         if: source = 0 || closing = 0 || kept = 0
             return: 1
-        if: Sqlite.db_text_to_int\exec(source "CREATE TABLE t(n INT); INSERT INTO t VALUES(7)") != Sqlite.code\ok()
+        if: db.sqlite\db_text_to_int\exec(source "CREATE TABLE t(n INT); INSERT INTO t VALUES(7)") != db.sqlite\code\ok()
             return: 2
-        if: Sqlite.db_text_to_int\exec(closing "BEGIN EXCLUSIVE") != Sqlite.code\ok()
+        if: db.sqlite\db_text_to_int\exec(closing "BEGIN EXCLUSIVE") != db.sqlite\code\ok()
             return: 3
-        busy :int Sqlite.from_to_to_int\backup(source kept)
+        busy :int db.sqlite\from_to_to_int\backup(source kept)
         c.printf("while it is closed: %d\n" busy)
         # SQLITE_BUSY is 5
         if: busy != 5
             return: 4
-        if: Sqlite.db_text_to_int\exec(closing "ROLLBACK") != Sqlite.code\ok()
+        if: db.sqlite\db_text_to_int\exec(closing "ROLLBACK") != db.sqlite\code\ok()
             return: 5
-        if: Sqlite.from_to_to_int\backup(source kept) != Sqlite.code\ok()
+        if: db.sqlite\from_to_to_int\backup(source kept) != db.sqlite\code\ok()
             return: 6
-        query :@ Sqlite.db_text_to_ref\prepare(kept "SELECT n FROM t")
+        query :@ db.sqlite\db_text_to_ref\prepare(kept "SELECT n FROM t")
         if: query = 0
             return: 7
-        if: Sqlite.statement_to_int\step(query) != Sqlite.code\row() || Sqlite.statement_column_to_int\column(query 0) != 7
+        if: db.sqlite\statement_to_int\step(query) != db.sqlite\code\row() || db.sqlite\statement_column_to_int\column(query 0) != 7
             return: 8
-        Sqlite.statement_to_int\finalize(query)
-        Sqlite.db_to_int\close(kept)
-        Sqlite.db_to_int\close(closing)
-        Sqlite.db_to_int\close(source)
+        db.sqlite\statement_to_int\finalize(query)
+        db.sqlite\db_to_int\close(kept)
+        db.sqlite\db_to_int\close(closing)
+        db.sqlite\db_to_int\close(source)
         c.remove("backup_busy.db")
         return: 0
 BackupBusy\run()

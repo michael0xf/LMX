@@ -6,5 +6,5 @@ P=tools/astra_mcp/native
 MODULES="$P/files.lm2 $P/registry.lm2 $P/rules.lm2 $P/checks.lm2 $P/index.lm2 $P/query.lm2 $P/walk.lm2 $P/closure.lm2 $P/bootstrap.lm2 $P/provider.lm2"
 MODULES="$MODULES lmx-dev/libraries/catalogue/catalogue_store.lm2 lmx-dev/libraries/door/json/values.lm2"
 export MODULES
-PROGRAM="$P/program.lm2" APP_PACKAGE="$P" EXTRA_PACKAGES="sqlite" BUILD_CATALOGUE=0 \
+PROGRAM="$P/program.lm2" APP_PACKAGE="$P" EXTRA_PACKAGES="db" BUILD_CATALOGUE=0 \
     sh docs/com.mtk.map/http/app/check/build.sh "$1/lmx" "$2"

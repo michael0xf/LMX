@@ -7,7 +7,7 @@ include: "<stdio.h>"
 # supplied program. The caller owns the database and the transaction.
 mcp_walk:
     import: @layout
-    import: @Sqlite
+    import: @db.sqlite
     # An older walk can still have unchanged bytes for every S row even
     # after a new source has been added. Record and check the names too.
     scan:
@@ -30,12 +30,12 @@ mcp_walk:
                 suffix :@char c.strrchr(relative '.')
                 if: suffix = 0 || (c.strcasecmp(suffix ".lm2") != 0 && c.strcasecmp(suffix ".lm3") != 0 && c.strcasecmp(suffix ".lmx") != 0)
                     return: 0
-                if: CatalogueStore.put\text(statement 1 relative 0LL) != 0
+                if: catalogue.put\text(statement 1 relative 0LL) != 0
                     return: 1
                 seen@ += 1
                 if: checking = 0
-                    return: CatalogueStore.stepped\write(statement)
-                return: Sqlite.statement_to_int\step(statement) != Sqlite.code\row() || Sqlite.statement_to_int\reset(statement) != Sqlite.code\ok()
+                    return: catalogue.stepped\write(statement)
+                return: db.sqlite\statement_to_int\step(statement) != db.sqlite\code\row() || db.sqlite\statement_to_int\reset(statement) != db.sqlite\code\ok()
             bad :int 0
             while: bad = 0
                 name :@char Platform.directory_to_ref_char\next_name(dir)
@@ -55,18 +55,18 @@ mcp_walk:
         # A read-only operation. Checking both membership and size detects
         # renamed, deleted and newly added source files.
         fresh:
-            row :@ Sqlite.db_text_to_ref\prepare(db "select tree,(select count(*) from walk_listing) from walk where id=1")
+            row :@ db.sqlite\db_text_to_ref\prepare(db "select tree,(select count(*) from walk_listing) from walk where id=1")
             if: row = 0
                 return: 1
             bad :int 1
-            if: Sqlite.statement_to_int\step(row) = Sqlite.code\row()
-                tree :@char Sqlite.statement_column_to_ref_char\column(row 0)
-                check :@ Sqlite.db_text_to_ref\prepare(db "select 1 from walk_listing where path=?1")
+            if: db.sqlite\statement_to_int\step(row) = db.sqlite\code\row()
+                tree :@char db.sqlite\statement_column_to_ref_char\column(row 0)
+                check :@ db.sqlite\db_text_to_ref\prepare(db "select 1 from walk_listing where path=?1")
                 if: check != 0 && tree != 0 && (c.strcmp(tree "src") = 0 || c.strcmp(tree "lmx-dev/kernel-3") = 0)
                     seen :int 0
                     bad := mcp_walk.scan\listing(root tree check 0 1 @seen) || seen = 0 || seen != c.sqlite3_column_int(row 1)
-                Sqlite.statement_to_int\finalize(check)
-            Sqlite.statement_to_int\finalize(row)
+                db.sqlite\statement_to_int\finalize(check)
+            db.sqlite\statement_to_int\finalize(row)
             return: bad
     # Check every component and source before Tool loads the tree. A component
     # must be a single name in the selected kernel, never a relative path.
@@ -78,12 +78,12 @@ mcp_walk:
         check:
             if: name = 0 || length(name) = 0U || length(name) > 128U
                 return: 1
-            word :@char CatalogueStore.text\kept((cast: (@char) name\storage) length(name))
+            word :@char catalogue.text\kept((cast: (@char) name\storage) length(name))
             if: word = 0
                 return: 1
             folder :[256]char
             n :int c.snprintf(@folder[0] 256U "%s/%s" prefix word)
-            valid :int CatalogueStore.named\word(word length(name))
+            valid :int catalogue.named\word(word length(name))
             c.free(word)
             if: valid = 0 || n <= 0 || n >= 256
                 return: 1
@@ -120,11 +120,11 @@ mcp_walk:
         size :longlong
         return: int
         store:
-            if: CatalogueStore.put\number(insert 1 0 (cast: (longlong) number)) != 0 || CatalogueStore.put\text(insert 2 relative 0LL) != 0
+            if: catalogue.put\number(insert 1 0 (cast: (longlong) number)) != 0 || catalogue.put\text(insert 2 relative 0LL) != 0
                 return: 1
-            if: CatalogueStore.put\text(insert 3 hash 0LL) != 0 || CatalogueStore.put\number(insert 4 0 size) != 0
+            if: catalogue.put\text(insert 3 hash 0LL) != 0 || catalogue.put\number(insert 4 0 size) != 0
                 return: 1
-            return: CatalogueStore.stepped\write(insert)
+            return: catalogue.stepped\write(insert)
     sources:
         root :@char
         insert :@
@@ -183,13 +183,13 @@ mcp_walk:
                 # The sink belongs to this walk. Its newline also provides
                 # a terminator for the last field. Keep empty result names.
                 line[end] := 0
-                if: column > fields || CatalogueStore.put\text(insert column (line + from) 0LL) != 0
+                if: column > fields || catalogue.put\text(insert column (line + from) 0LL) != 0
                     return: 1
                 column += 1
                 from := end + 1U
             if: column != fields + 1
                 return: 1
-            return: CatalogueStore.stepped\write(insert)
+            return: catalogue.stepped\write(insert)
     graph:
         db :@
         state :@WalkState
@@ -198,14 +198,14 @@ mcp_walk:
         store:
             if: Catalogue.state_outcome_text\walked(state 0 sink) != 0
                 return: 1
-            if: CatalogueStore.db\run(db "create unique index if not exists walk_binding_distinct on binding(module,holder,method,name,level,idx)") != 0
+            if: catalogue.db\run(db "create unique index if not exists walk_binding_distinct on binding(module,holder,method,name,level,idx)") != 0
                 return: 1
-            names :@ Sqlite.db_text_to_ref\prepare(db "insert or ignore into binding(module,holder,method,name,level,idx) select ?1,?2,?3,?4,?5,?6 where ?7 in (0,1)")
-            methods :@ Sqlite.db_text_to_ref\prepare(db "insert into method(number,path) values(?1,?2)")
-            calls :@ Sqlite.db_text_to_ref\prepare(db "insert into call(caller,callee) values(?1,?2)")
-            signature :@ Sqlite.db_text_to_ref\prepare(db "insert into signature(method,idx,name,type) values(?1,?2,?3,?4)")
-            outside :@ Sqlite.db_text_to_ref\prepare(db "insert into outside_call(method,origin) select ?1,?2 where not exists(select 1 from outside_call where method=?1 and origin=?2)")
-            kernel :@ Sqlite.db_text_to_ref\prepare(db "insert into kernel_call(caller,path) values(?1,?2)")
+            names :@ db.sqlite\db_text_to_ref\prepare(db "insert or ignore into binding(module,holder,method,name,level,idx) select ?1,?2,?3,?4,?5,?6 where ?7 in (0,1)")
+            methods :@ db.sqlite\db_text_to_ref\prepare(db "insert into method(number,path) values(?1,?2)")
+            calls :@ db.sqlite\db_text_to_ref\prepare(db "insert into call(caller,callee) values(?1,?2)")
+            signature :@ db.sqlite\db_text_to_ref\prepare(db "insert into signature(method,idx,name,type) values(?1,?2,?3,?4)")
+            outside :@ db.sqlite\db_text_to_ref\prepare(db "insert into outside_call(method,origin) select ?1,?2 where not exists(select 1 from outside_call where method=?1 and origin=?2)")
+            kernel :@ db.sqlite\db_text_to_ref\prepare(db "insert into kernel_call(caller,path) values(?1,?2)")
             bad :int names = 0 || methods = 0 || calls = 0 || signature = 0 || outside = 0 || kernel = 0
             start :size_t 0U
             reached :size_t 0U
@@ -222,7 +222,7 @@ mcp_walk:
                     bad := 1
                     break
                 if: line[0] = 'B' && line[1] = '|'
-                    bad := CatalogueStore.rows\names(names line size)
+                    bad := catalogue.rows\names(names line size)
                     continue
                 if: line[1] != 9
                     bad := 1
@@ -248,12 +248,12 @@ mcp_walk:
                     ended := 1
                     continue
                 bad := 1
-            Sqlite.statement_to_int\finalize(names)
-            Sqlite.statement_to_int\finalize(methods)
-            Sqlite.statement_to_int\finalize(calls)
-            Sqlite.statement_to_int\finalize(signature)
-            Sqlite.statement_to_int\finalize(outside)
-            Sqlite.statement_to_int\finalize(kernel)
+            db.sqlite\statement_to_int\finalize(names)
+            db.sqlite\statement_to_int\finalize(methods)
+            db.sqlite\statement_to_int\finalize(calls)
+            db.sqlite\statement_to_int\finalize(signature)
+            db.sqlite\statement_to_int\finalize(outside)
+            db.sqlite\statement_to_int\finalize(kernel)
             return: bad || ended = 0 || reached != state\reach_count || sites != state\call_count
     summary:
         db :@
@@ -261,23 +261,23 @@ mcp_walk:
         entry :@char
         return: int
         store:
-            lines :@ Sqlite.db_text_to_ref\prepare(db "select group_concat(path || char(9) || hash || char(10), '') from (select path,hash from walk_source where number>0 order by path)")
+            lines :@ db.sqlite\db_text_to_ref\prepare(db "select group_concat(path || char(9) || hash || char(10), '') from (select path,hash from walk_source where number>0 order by path)")
             if: lines = 0
                 return: 1
             hash :[65]char
             valid :int 0
-            if: Sqlite.statement_to_int\step(lines) = Sqlite.code\row()
-                bytes :@char Sqlite.statement_column_to_ref_char\column(lines 0)
-                if: bytes != 0 && CatalogueStore.digest\sha256(bytes c.strlen(bytes) @hash[0]) = 0
+            if: db.sqlite\statement_to_int\step(lines) = db.sqlite\code\row()
+                bytes :@char db.sqlite\statement_column_to_ref_char\column(lines 0)
+                if: bytes != 0 && catalogue.digest\sha256(bytes c.strlen(bytes) @hash[0]) = 0
                     valid := 1
-            Sqlite.statement_to_int\finalize(lines)
+            db.sqlite\statement_to_int\finalize(lines)
             if: valid = 0
                 return: 1
-            row :@ Sqlite.db_text_to_ref\prepare(db "insert into walk(id,tree,producer,hash,entries,outcome,errors,unwritten,unknown,indexedAt) values(1,?1,'kernel-3/Unit',?2,?3,0,0,0,'',datetime('now'))")
+            row :@ db.sqlite\db_text_to_ref\prepare(db "insert into walk(id,tree,producer,hash,entries,outcome,errors,unwritten,unknown,indexedAt) values(1,?1,'kernel-3/Unit',?2,?3,0,0,0,'',datetime('now'))")
             if: row = 0
                 return: 1
-            bad :int CatalogueStore.put\text(row 1 tree 0LL) != 0 || CatalogueStore.put\text(row 2 @hash[0] 0LL) != 0 || CatalogueStore.put\text(row 3 entry 0LL) != 0 || CatalogueStore.stepped\write(row) != 0
-            Sqlite.statement_to_int\finalize(row)
+            bad :int catalogue.put\text(row 1 tree 0LL) != 0 || catalogue.put\text(row 2 @hash[0] 0LL) != 0 || catalogue.put\text(row 3 entry 0LL) != 0 || catalogue.stepped\write(row) != 0
+            db.sqlite\statement_to_int\finalize(row)
             return: bad
     reach:
         arena :@KernelArena
@@ -351,7 +351,7 @@ mcp_walk:
         select:
             n :size_t 1U
             if: entry[0] != 0
-                if: c.strlen(entry) > 384U || CatalogueStore.named\path(entry c.strlen(entry)) = 0
+                if: c.strlen(entry) > 384U || catalogue.named\path(entry c.strlen(entry)) = 0
                     return: 0
                 n := 2U
             items :@KernelLmx RuntimeRecords.arena_parent_count\create_array(arena 0 n)
@@ -437,11 +437,11 @@ mcp_walk:
                 if: components != 0 && length(components) > 0U && Catalogue.crc32\hash(raw n @crc) = 0
                     hash :[9]char
                     c.snprintf(@hash[0] 9U "%08x" (cast: (uint) crc))
-                    insert :@ Sqlite.db_text_to_ref\prepare(db "insert into walk_source(number,path,hash,length) values(?1,?2,?3,?4)")
+                    insert :@ db.sqlite\db_text_to_ref\prepare(db "insert into walk_source(number,path,hash,length) values(?1,?2,?3,?4)")
                     if: insert != 0
                         if: mcp_walk.source\store(insert 0 recipe @hash[0] (cast: (longlong) n)) = 0
                             code := mcp_walk.program\read(arena root db prefix components file entry insert)
-                        Sqlite.statement_to_int\finalize(insert)
+                        db.sqlite\statement_to_int\finalize(insert)
             c.free(raw)
             c.free(file)
             return: code
@@ -452,7 +452,7 @@ mcp_walk:
         entry :@char
         return: int
         run:
-            if: root = 0 || db = 0 || tree = 0 || entry = 0 || Sqlite.db_to_int\get_autocommit(db) != 0
+            if: root = 0 || db = 0 || tree = 0 || entry = 0 || db.sqlite\db_to_int\get_autocommit(db) != 0
                 return: 1
             prefix :@char "lmx-dev/kernel-3"
             recipe :@char "lmx-dev/kernel-3/recipe.lm2"
@@ -464,14 +464,14 @@ mcp_walk:
             else:
                 if: c.strcmp(tree prefix) != 0
                     return: 2
-            if: CatalogueStore.db\run(db "delete from walk; delete from walk_source; delete from walk_listing; delete from walk_recipe; delete from method; delete from call; delete from binding; delete from kernel_call; delete from signature; delete from outside_call") != 0
+            if: catalogue.db\run(db "delete from walk; delete from walk_source; delete from walk_listing; delete from walk_recipe; delete from method; delete from call; delete from binding; delete from kernel_call; delete from signature; delete from outside_call") != 0
                 return: 4
-            names :@ Sqlite.db_text_to_ref\prepare(db "insert into walk_listing(path) values(?1)")
+            names :@ db.sqlite\db_text_to_ref\prepare(db "insert into walk_listing(path) values(?1)")
             if: names = 0
                 return: 4
             seen :int 0
             bad :int mcp_walk.scan\listing(root tree names 0 0 @seen)
-            Sqlite.statement_to_int\finalize(names)
+            db.sqlite\statement_to_int\finalize(names)
             if: bad != 0 || seen = 0
                 return: 4
             home :@KernelArena Thread.item_to_ref_KernelArena\arena(Thread.ref_lmx\current())
@@ -482,6 +482,6 @@ mcp_walk:
             Arena.arena\release(arena)
             if: rc != 0
                 return: rc
-            if: CatalogueStore.db\run(db "insert into walk_recipe(path,hash,length) select path,hash,length from walk_source where number=0; delete from walk_source where number=0") != 0
+            if: catalogue.db\run(db "insert into walk_recipe(path,hash,length) select path,hash,length from walk_source where number=0; delete from walk_source where number=0") != 0
                 return: 4
             return: mcp_walk.summary\store(db tree entry)

@@ -4,7 +4,7 @@ include: "<string.h>"
 # the ordered rows belong to that statement's snapshot, including an empty hit.
 HelpCatalogue:
     import: @layout
-    import: @Sqlite
+    import: @db.sqlite
     import: http.*
     field:
         writer :@c.sqlite3_str
@@ -58,7 +58,7 @@ HelpCatalogue:
                     if: HelpCatalogue\field\quoted(writer (cast: (@char) c.sqlite3_column_text(statement 4))) = 0
                         return: 0
                 step := c.sqlite3_step(statement)
-            return: step = c.SQLITE_DONE && c.sqlite3_str_errcode(writer) = Sqlite.code\ok()
+            return: step = c.SQLITE_DONE && c.sqlite3_str_errcode(writer) = db.sqlite\code\ok()
     database:
         db :@c.sqlite3
         key :@KernelLmx
@@ -67,16 +67,16 @@ HelpCatalogue:
         read:
             sql :@char "WITH entries AS (SELECT f.ordinal,n.name AS name,n.value_text AS caption,t.value_text AS body FROM lmx_catalogue f JOIN lmx_catalogue n ON n.record_key=f.object_key JOIN lmx_catalogue t ON t.subject_key=n.record_key AND t.record_kind='text' AND t.predicate='article' WHERE f.subject_key='document' AND f.record_kind='field' AND n.record_kind='node' AND n.type_name='HelpArticle' AND (?1 IS NULL OR n.name=?1)) SELECT s.value_text,(SELECT count(*) FROM entries),e.name,e.caption,e.body FROM lmx_catalogue s LEFT JOIN entries e ON 1 WHERE s.record_key='@snapshot' AND s.name='Commander.keys' ORDER BY e.ordinal"
             statement :@c.sqlite3_stmt 0
-            if: c.sqlite3_prepare_v2(db sql -1 @statement 0) != Sqlite.code\ok()
+            if: c.sqlite3_prepare_v2(db sql -1 @statement 0) != db.sqlite\code\ok()
                 return: 0
             if: key != 0
-                if: c.sqlite3_bind_text(statement 1 (cast: (@char) key\storage) (cast: (int) length(key)) c.SQLITE_TRANSIENT) != Sqlite.code\ok()
+                if: c.sqlite3_bind_text(statement 1 (cast: (@char) key\storage) (cast: (int) length(key)) c.SQLITE_TRANSIENT) != db.sqlite\code\ok()
                     c.sqlite3_finalize(statement)
                     return: 0
             writer :@c.sqlite3_str c.sqlite3_str_new(db)
             ok :int HelpCatalogue\result\write(writer statement id)
             reply :@char c.sqlite3_str_finish(writer)
-            if: c.sqlite3_finalize(statement) != Sqlite.code\ok() || ok = 0
+            if: c.sqlite3_finalize(statement) != db.sqlite\code\ok() || ok = 0
                 c.sqlite3_free(reply)
                 return: 0
             return: reply
@@ -93,9 +93,9 @@ HelpCatalogue:
                     return: http.reply\text(req 400 "Expected catalogue or catalogue with one key")
             db :@c.sqlite3 0
             reply :@char 0
-            if: c.sqlite3_open_v2("keys.sqlite" @db c.SQLITE_OPEN_READONLY 0) = Sqlite.code\ok()
+            if: c.sqlite3_open_v2("keys.sqlite" @db c.SQLITE_OPEN_READONLY 0) = db.sqlite\code\ok()
                 reply := HelpCatalogue\database\read(db key id)
-            if: c.sqlite3_close(db) != Sqlite.code\ok() || reply = 0
+            if: c.sqlite3_close(db) != db.sqlite\code\ok() || reply = 0
                 c.sqlite3_free(reply)
                 return: http.reply\text(req 503 "Catalogue unavailable")
             sent :int http.reply\document(req 200 reply)

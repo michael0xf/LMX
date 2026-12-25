@@ -12,7 +12,7 @@ os:
         include: "<unistd.h>"
 
 # THE CATALOGUE OF ONE APPLICATION FOR AN AGENT (work_plan item 20; its conditions stand in README.md beside this file): the rows its translation
-# wrote (product/lmx.rows, kernel/catalogue.lm2) into build.sqlite, the working tables of tools/lmx_dev/catalogue.py, by the package `sqlite`. It is run in the folder of
+# wrote (product/lmx.rows, kernel/catalogue.lm2) into build.sqlite, the working tables of tools/lmx_dev/catalogue.py, by the package `db`. It is run in the folder of
 # the build: src/ is the input tree of the application, product/lmx.rows the rows.
 #
 # WHAT AN AGENT MAY SEE, said here once. Of the rows only the public inputs of the application, its files src/program.lm2, src/recipe.lm2 and src/modules/NAME.lm2, with
@@ -23,13 +23,13 @@ os:
 # the literals of DATA and of code, never the spelling of a TYPE. The walk must have gone over everything with nothing refused, unwritten or unknown, the reader
 # must have read every file, and the files must stand as the walk read them.
 #
-# THE READER OF lmx.rows IS SCAFFOLDING: the rows are a private line format of the tool, read in one method (CatalogueStore rows), which goes when the rows come as data
+# THE READER OF lmx.rows IS SCAFFOLDING: the rows are a private line format of the tool, read in one method (catalogue rows), which goes when the rows come as data
 # from the compilation in the same process. It does not grow.
 #
 # PUBLICATION: the base is written whole into build.sqlite.new and put over build.sqlite in one call of the system, so a reader never sees half of it (book 15.15.2).
-CatalogueStore:
+catalogue:
     import: @layout
-    import: @Sqlite
+    import: @db.sqlite
     # a failure said once, and the code of the run
     said:
         what :@char
@@ -61,7 +61,7 @@ CatalogueStore:
             i :size_t 0U
             while: i <= count
                 if: i = count || bytes[i] = '\\'
-                    if: CatalogueStore\named\word(bytes + start i - start) = 0
+                    if: catalogue\named\word(bytes + start i - start) = 0
                         return: 0
                     parts += 1
                     start := i + 1U
@@ -257,7 +257,7 @@ CatalogueStore:
         const: sql :@char
         return: int
         run:
-            return: (cast: (int) (Sqlite.db_text_to_int\exec(db sql) != Sqlite.code\ok()))
+            return: (cast: (int) (db.sqlite\db_text_to_int\exec(db sql) != db.sqlite\code\ok()))
     put:
         statement :@
         place :int
@@ -265,17 +265,17 @@ CatalogueStore:
         count :longlong
         return: int
         text:
-            return: (cast: (int) (Sqlite.statement_place_text_to_int\bind(statement place value) != Sqlite.code\ok()))
+            return: (cast: (int) (db.sqlite\statement_place_text_to_int\bind(statement place value) != db.sqlite\code\ok()))
         number:
-            return: (cast: (int) (Sqlite.statement_place_longlong_to_int\bind(statement place count) != Sqlite.code\ok()))
+            return: (cast: (int) (db.sqlite\statement_place_longlong_to_int\bind(statement place count) != db.sqlite\code\ok()))
     stepped:
         statement :@
         return: int
         # a row written: 0, the statement ready for the next
         write:
-            if: Sqlite.statement_to_int\step(statement) != Sqlite.code\done()
+            if: db.sqlite\statement_to_int\step(statement) != db.sqlite\code\done()
                 return: 1
-            if: Sqlite.statement_to_int\reset(statement) != Sqlite.code\ok()
+            if: db.sqlite\statement_to_int\reset(statement) != db.sqlite\code\ok()
                 return: 1
             return: 0
     # THE ONE READER OF lmx.rows (scaffolding, see the head): the rows of the whole file into the tables of the private base in memory, only what the public base needs
@@ -285,16 +285,16 @@ CatalogueStore:
         size :size_t
         return: int
         read:
-            frame :@ Sqlite.db_text_to_ref\prepare(db "insert into cell(file,id,idx,number,name) values(?1,?2,?3,?4,?5)")
-            source :@ Sqlite.db_text_to_ref\prepare(db "insert into source(number,hash,length,path) values(?1,?2,?3,?4)")
-            filed :@ Sqlite.db_text_to_ref\prepare(db "insert into filed(number,code) values(?1,0)")
-            counted :@ Sqlite.db_text_to_ref\prepare(db "insert into cells(file,id) values(?1,?2)")
-            method :@ Sqlite.db_text_to_ref\prepare(db "insert into method(number,path,named) values(?1,?2,?3)")
-            call :@ Sqlite.db_text_to_ref\prepare(db "insert into call(caller,callee) values(?1,?2)")
-            name :@ Sqlite.db_text_to_ref\prepare(db "insert into binding(module,holder,method,name,level,idx,named) values(?1,?2,?3,?4,?5,?6,?7)")
-            ended :@ Sqlite.db_text_to_ref\prepare(db "insert into ended(outcome,errors,unwritten,methods,calls) values(?1,?2,?3,?4,?5)")
-            signed :@ Sqlite.db_text_to_ref\prepare(db "insert into signature(method,idx,name,type,named) values(?1,?2,?3,?4,?5)")
-            outside :@ Sqlite.db_text_to_ref\prepare(db "insert into outside_call(method,origin) values(?1,?2)")
+            frame :@ db.sqlite\db_text_to_ref\prepare(db "insert into cell(file,id,idx,number,name) values(?1,?2,?3,?4,?5)")
+            source :@ db.sqlite\db_text_to_ref\prepare(db "insert into source(number,hash,length,path) values(?1,?2,?3,?4)")
+            filed :@ db.sqlite\db_text_to_ref\prepare(db "insert into filed(number,code) values(?1,0)")
+            counted :@ db.sqlite\db_text_to_ref\prepare(db "insert into cells(file,id) values(?1,?2)")
+            method :@ db.sqlite\db_text_to_ref\prepare(db "insert into method(number,path,named) values(?1,?2,?3)")
+            call :@ db.sqlite\db_text_to_ref\prepare(db "insert into call(caller,callee) values(?1,?2)")
+            name :@ db.sqlite\db_text_to_ref\prepare(db "insert into binding(module,holder,method,name,level,idx,named) values(?1,?2,?3,?4,?5,?6,?7)")
+            ended :@ db.sqlite\db_text_to_ref\prepare(db "insert into ended(outcome,errors,unwritten,methods,calls) values(?1,?2,?3,?4,?5)")
+            signed :@ db.sqlite\db_text_to_ref\prepare(db "insert into signature(method,idx,name,type,named) values(?1,?2,?3,?4,?5)")
+            outside :@ db.sqlite\db_text_to_ref\prepare(db "insert into outside_call(method,origin) values(?1,?2)")
             if: frame = 0 || source = 0 || filed = 0 || counted = 0 || method = 0 || call = 0 || name = 0 || ended = 0 || signed = 0 || outside = 0
                 return: 1
             start :size_t 0U
@@ -310,7 +310,7 @@ CatalogueStore:
                 if: length < 2U
                     return: 1
                 if: line[0] = 'B' && line[1] = '|'
-                    bad := CatalogueStore\rows\names(name line length)
+                    bad := catalogue\rows\names(name line length)
                     continue
                 # the fields of a tab row
                 f :[12]@char
@@ -331,7 +331,7 @@ CatalogueStore:
                     digits :size_t c.strspn(line + 2 "0123456789")
                     if: digits = 0U || digits > 18U || digits + 4U != length || line[length - 2U] != ' ' || line[length - 1U] != '0'
                         return: 1
-                    bad := CatalogueStore\put\number(filed 1 0 CatalogueStore\number_of\read(line + 2)) | CatalogueStore\stepped\write(filed)
+                    bad := catalogue\put\number(filed 1 0 catalogue\number_of\read(line + 2)) | catalogue\stepped\write(filed)
                     continue
                 if: line[1] != '\t' || count < 2
                     return: 1
@@ -343,76 +343,76 @@ CatalogueStore:
                             return: 1
                     field += 1
                 if: kind = 'S' && count = 5
-                    hash :@char CatalogueStore\text\kept(f[2] n[2])
-                    path :@char CatalogueStore\text\kept(f[4] n[4])
-                    bad := CatalogueStore\put\number(source 1 0 CatalogueStore\number_of\read(f[1])) | CatalogueStore\put\text(source 2 hash 0LL) | CatalogueStore\put\number(source 3 0 CatalogueStore\number_of\read(f[3])) | CatalogueStore\put\text(source 4 path 0LL) | CatalogueStore\stepped\write(source)
+                    hash :@char catalogue\text\kept(f[2] n[2])
+                    path :@char catalogue\text\kept(f[4] n[4])
+                    bad := catalogue\put\number(source 1 0 catalogue\number_of\read(f[1])) | catalogue\put\text(source 2 hash 0LL) | catalogue\put\number(source 3 0 catalogue\number_of\read(f[3])) | catalogue\put\text(source 4 path 0LL) | catalogue\stepped\write(source)
                     c.free(hash)
                     c.free(path)
                     continue
                 if: kind = 'N' && count = 11
-                    bad := CatalogueStore\put\number(counted 1 0 CatalogueStore\number_of\read(f[1])) | CatalogueStore\put\number(counted 2 0 CatalogueStore\number_of\read(f[2])) | CatalogueStore\stepped\write(counted)
+                    bad := catalogue\put\number(counted 1 0 catalogue\number_of\read(f[1])) | catalogue\put\number(counted 2 0 catalogue\number_of\read(f[2])) | catalogue\stepped\write(counted)
                     # only a root Frame of a file can be public
                     if: n[5] = 5U && c.memcmp(f[5] "frame" 5U) = 0 && n[3] = 1U && f[3][0] = '0' && n[7] = 1U && f[7][0] = '0'
-                        word :@char CatalogueStore\text\unescaped(f[8] n[8])
+                        word :@char catalogue\text\unescaped(f[8] n[8])
                         if: word = 0
                             return: 1
-                        if: CatalogueStore\named\word(word c.strlen(word)) != 0 && c.strcmp(word "include") != 0 && c.strcmp(word "import") != 0
-                            bad := bad | CatalogueStore\put\number(frame 1 0 CatalogueStore\number_of\read(f[1])) | CatalogueStore\put\number(frame 2 0 CatalogueStore\number_of\read(f[2])) | CatalogueStore\put\number(frame 3 0 CatalogueStore\number_of\read(f[4]))
-                            bad := bad | CatalogueStore\put\number(frame 4 0 CatalogueStore\number_of\read(f[6])) | CatalogueStore\put\text(frame 5 word 0LL) | CatalogueStore\stepped\write(frame)
+                        if: catalogue\named\word(word c.strlen(word)) != 0 && c.strcmp(word "include") != 0 && c.strcmp(word "import") != 0
+                            bad := bad | catalogue\put\number(frame 1 0 catalogue\number_of\read(f[1])) | catalogue\put\number(frame 2 0 catalogue\number_of\read(f[2])) | catalogue\put\number(frame 3 0 catalogue\number_of\read(f[4]))
+                            bad := bad | catalogue\put\number(frame 4 0 catalogue\number_of\read(f[6])) | catalogue\put\text(frame 5 word 0LL) | catalogue\stepped\write(frame)
                         c.free(word)
                     continue
                 if: kind = 'Q' && count = 3
                     methods += 1LL
-                    if: CatalogueStore\number_of\read(f[1]) != methods
+                    if: catalogue\number_of\read(f[1]) != methods
                         return: 1
-                    path :@char CatalogueStore\text\kept(f[2] n[2])
-                    bad := CatalogueStore\put\number(method 1 0 CatalogueStore\number_of\read(f[1])) | CatalogueStore\put\text(method 2 path 0LL) | CatalogueStore\put\number(method 3 0 (cast: (longlong) CatalogueStore\named\path(f[2] n[2]))) | CatalogueStore\stepped\write(method)
+                    path :@char catalogue\text\kept(f[2] n[2])
+                    bad := catalogue\put\number(method 1 0 catalogue\number_of\read(f[1])) | catalogue\put\text(method 2 path 0LL) | catalogue\put\number(method 3 0 (cast: (longlong) catalogue\named\path(f[2] n[2]))) | catalogue\stepped\write(method)
                     c.free(path)
                     continue
                 if: kind = 'C' && count = 3
-                    bad := CatalogueStore\put\number(call 1 0 CatalogueStore\number_of\read(f[1])) | CatalogueStore\put\number(call 2 0 CatalogueStore\number_of\read(f[2])) | CatalogueStore\stepped\write(call)
+                    bad := catalogue\put\number(call 1 0 catalogue\number_of\read(f[1])) | catalogue\put\number(call 2 0 catalogue\number_of\read(f[2])) | catalogue\stepped\write(call)
                     continue
                 if: kind = 'R' && count = 6
-                    bad := CatalogueStore\put\number(ended 1 0 CatalogueStore\number_of\read(f[1])) | CatalogueStore\put\number(ended 2 0 CatalogueStore\number_of\read(f[2])) | CatalogueStore\put\number(ended 3 0 CatalogueStore\number_of\read(f[3])) | CatalogueStore\put\number(ended 4 0 CatalogueStore\number_of\read(f[4])) | CatalogueStore\put\number(ended 5 0 CatalogueStore\number_of\read(f[5])) | CatalogueStore\stepped\write(ended)
+                    bad := catalogue\put\number(ended 1 0 catalogue\number_of\read(f[1])) | catalogue\put\number(ended 2 0 catalogue\number_of\read(f[2])) | catalogue\put\number(ended 3 0 catalogue\number_of\read(f[3])) | catalogue\put\number(ended 4 0 catalogue\number_of\read(f[4])) | catalogue\put\number(ended 5 0 catalogue\number_of\read(f[5])) | catalogue\stepped\write(ended)
                     continue
                 # The Tool emits Q rows first, in order. P and K must
                 # name one of these methods, even for non-public modules.
                 if: kind = 'P' || kind = 'K'
-                    owner :longlong CatalogueStore\number_of\read(f[1])
+                    owner :longlong catalogue\number_of\read(f[1])
                     if: owner < 1LL || owner > methods
                         return: 1
                 if: kind = 'P' && count = 5
-                    if: n[4] = 0U || (CatalogueStore\number_of\read(f[2]) = 0LL && n[3] != 0U)
+                    if: n[4] = 0U || (catalogue\number_of\read(f[2]) = 0LL && n[3] != 0U)
                         return: 1
-                    word :@char CatalogueStore\text\kept(f[3] n[3])
-                    spelled :@char CatalogueStore\text\kept(f[4] n[4])
-                    named :int (cast: (int) (n[3] = 0U || CatalogueStore\named\word(f[3] n[3]) != 0))
-                    bad := CatalogueStore\put\number(signed 1 0 CatalogueStore\number_of\read(f[1])) | CatalogueStore\put\number(signed 2 0 CatalogueStore\number_of\read(f[2])) | CatalogueStore\put\text(signed 3 word 0LL)
-                    bad := bad | CatalogueStore\put\text(signed 4 spelled 0LL) | CatalogueStore\put\number(signed 5 0 (cast: (longlong) named)) | CatalogueStore\stepped\write(signed)
+                    word :@char catalogue\text\kept(f[3] n[3])
+                    spelled :@char catalogue\text\kept(f[4] n[4])
+                    named :int (cast: (int) (n[3] = 0U || catalogue\named\word(f[3] n[3]) != 0))
+                    bad := catalogue\put\number(signed 1 0 catalogue\number_of\read(f[1])) | catalogue\put\number(signed 2 0 catalogue\number_of\read(f[2])) | catalogue\put\text(signed 3 word 0LL)
+                    bad := bad | catalogue\put\text(signed 4 spelled 0LL) | catalogue\put\number(signed 5 0 (cast: (longlong) named)) | catalogue\stepped\write(signed)
                     c.free(word)
                     c.free(spelled)
                     continue
                 if: kind = 'K' && count = 3
                     if: ((n[2] = 4U && c.memcmp(f[2] "root" 4U) = 0) || (n[2] = 5U && c.memcmp(f[2] "entry" 5U) = 0)) = 0
                         return: 1
-                    word :@char CatalogueStore\text\kept(f[2] n[2])
-                    bad := CatalogueStore\put\number(outside 1 0 CatalogueStore\number_of\read(f[1])) | CatalogueStore\put\text(outside 2 word 0LL) | CatalogueStore\stepped\write(outside)
+                    word :@char catalogue\text\kept(f[2] n[2])
+                    bad := catalogue\put\number(outside 1 0 catalogue\number_of\read(f[1])) | catalogue\put\text(outside 2 word 0LL) | catalogue\stepped\write(outside)
                     c.free(word)
                     continue
                 # A T row names a call into the kernel. Never publish it.
                 # Diagnostics, unresolved names and malformed rows stop publication.
                 if: kind != 'T' || count != 3
                     return: 1
-            Sqlite.statement_to_int\finalize(frame)
-            Sqlite.statement_to_int\finalize(source)
-            Sqlite.statement_to_int\finalize(filed)
-            Sqlite.statement_to_int\finalize(counted)
-            Sqlite.statement_to_int\finalize(method)
-            Sqlite.statement_to_int\finalize(call)
-            Sqlite.statement_to_int\finalize(name)
-            Sqlite.statement_to_int\finalize(ended)
-            Sqlite.statement_to_int\finalize(signed)
-            Sqlite.statement_to_int\finalize(outside)
+            db.sqlite\statement_to_int\finalize(frame)
+            db.sqlite\statement_to_int\finalize(source)
+            db.sqlite\statement_to_int\finalize(filed)
+            db.sqlite\statement_to_int\finalize(counted)
+            db.sqlite\statement_to_int\finalize(method)
+            db.sqlite\statement_to_int\finalize(call)
+            db.sqlite\statement_to_int\finalize(name)
+            db.sqlite\statement_to_int\finalize(ended)
+            db.sqlite\statement_to_int\finalize(signed)
+            db.sqlite\statement_to_int\finalize(outside)
             return: bad
         # `B|module|group|method|name|1|level|place;...`: a name of a variable with its place
         names:
@@ -439,10 +439,10 @@ CatalogueStore:
             flags :int 1
             k :int 0
             while: k < 3
-                words[k] := CatalogueStore\text\kept(part[k] many[k])
+                words[k] := catalogue\text\kept(part[k] many[k])
                 if: words[k] = 0
                     return: 1
-                if: many[k] != 0U && CatalogueStore\named\word(part[k] many[k]) = 0
+                if: many[k] != 0U && catalogue\named\word(part[k] many[k]) = 0
                     flags := 0
                 k += 1
             bad :int 0
@@ -461,16 +461,16 @@ CatalogueStore:
                         bars += 1
                     j += 1U
                 if: bars = 3 && cut[1] = cut[0] + 2U && line[cut[0] + 1U] = '1'
-                    level :longlong CatalogueStore\number_of\read(line + cut[1] + 1U)
-                    place :longlong CatalogueStore\number_of\read(line + cut[2] + 1U)
+                    level :longlong catalogue\number_of\read(line + cut[1] + 1U)
+                    place :longlong catalogue\number_of\read(line + cut[2] + 1U)
                     digits :int (cast: (int) (line[cut[1] + 1U] >= '0' && line[cut[1] + 1U] <= '9' && line[cut[2] + 1U] >= '0' && line[cut[2] + 1U] <= '9'))
                     if: digits != 0 && place < 2147483648LL
-                        word :@char CatalogueStore\text\kept(line + at cut[0] - at)
+                        word :@char catalogue\text\kept(line + at cut[0] - at)
                         named :int flags
-                        if: cut[0] != at && CatalogueStore\named\word(line + at cut[0] - at) = 0
+                        if: cut[0] != at && catalogue\named\word(line + at cut[0] - at) = 0
                             named := 0
-                        bad := CatalogueStore\put\text(statement 1 words[0] 0LL) | CatalogueStore\put\text(statement 2 words[1] 0LL) | CatalogueStore\put\text(statement 3 words[2] 0LL) | CatalogueStore\put\text(statement 4 word 0LL)
-                        bad := bad | CatalogueStore\put\number(statement 5 0 level) | CatalogueStore\put\number(statement 6 0 place) | CatalogueStore\put\number(statement 7 0 (cast: (longlong) named)) | CatalogueStore\stepped\write(statement)
+                        bad := catalogue\put\text(statement 1 words[0] 0LL) | catalogue\put\text(statement 2 words[1] 0LL) | catalogue\put\text(statement 3 words[2] 0LL) | catalogue\put\text(statement 4 word 0LL)
+                        bad := bad | catalogue\put\number(statement 5 0 level) | catalogue\put\number(statement 6 0 place) | catalogue\put\number(statement 7 0 (cast: (longlong) named)) | catalogue\stepped\write(statement)
                         c.free(word)
                 at := stop + 1U
             k := 0
@@ -504,7 +504,7 @@ CatalogueStore:
                 if: below != 0
                     Platform\directory\close(below)
                     if: c.strcmp(@path[0] "src/modules") = 0
-                        bad := CatalogueStore\listed\tree(db @path[0] statement)
+                        bad := catalogue\listed\tree(db @path[0] statement)
                     else:
                         if: c.strcmp(@path[0] "src/tests") != 0
                             bad := 1
@@ -512,7 +512,7 @@ CatalogueStore:
                 length :size_t c.strlen(entry)
                 source :int (cast: (int) (length > 4U && (c.strcmp(entry + length - 4U ".lm2") = 0 || c.strcmp(entry + length - 4U ".lm3") = 0 || c.strcmp(entry + length - 4U ".lmx") = 0)))
                 if: source != 0 && c.strcmp(@path[0] "src/recipe.lm2") != 0
-                    bad := CatalogueStore\put\text(statement 1 @path[0] 0LL) | CatalogueStore\stepped\write(statement)
+                    bad := catalogue\put\text(statement 1 @path[0] 0LL) | catalogue\stepped\write(statement)
             Platform\directory\close(open)
             return: bad
     # the CRC-32 (8 hex digits) and the length of a file as it stands; 1 where it cannot be read
@@ -539,39 +539,39 @@ CatalogueStore:
             size :size_t 0U
             bytes :@char Platform\path_out_count\read("product/lmx.rows" @size)
             if: bytes = 0
-                return: CatalogueStore\said\line("no product/lmx.rows here" 2)
-            text :@char CatalogueStore\text\kept(bytes size)
+                return: catalogue\said\line("no product/lmx.rows here" 2)
+            text :@char catalogue\text\kept(bytes size)
             Memory\address\free(bytes)
             if: text = 0
-                return: CatalogueStore\said\line("no memory" 3)
+                return: catalogue\said\line("no memory" 3)
             if: size = 0U || text[size - 1U] != '\n' || c.memchr(text 0 size) != 0
-                return: CatalogueStore\said\line("incomplete product/lmx.rows" 4)
-            db :@ Sqlite.path_to_ref\open(":memory:")
+                return: catalogue\said\line("incomplete product/lmx.rows" 4)
+            db :@ db.sqlite\path_to_ref\open(":memory:")
             if: db = 0
-                return: CatalogueStore\said\line("no base in memory" 3)
+                return: catalogue\said\line("no base in memory" 3)
             private :@char "pragma foreign_keys=on; create table cell(file integer, id integer, idx integer, number integer, name text); create table source(number integer unique, hash text, length integer, path text); create table filed(number integer unique, code integer); create table cells(file integer, id integer check(id>0), primary key(file,id)); create table method(number integer primary key, path text, named integer); create table call(caller integer, callee integer); create table binding(module text, holder text, method text, name text, level integer, idx integer, named integer); create table ended(outcome integer, errors integer, unwritten integer, methods integer, calls integer); create table signature(method integer, idx integer, name text, type text, named integer); create table outside_call(method integer, origin text); create table listing(path text); create table stood(number integer primary key, relative text, hash text, length integer); create table recipe(path text, hash text, length integer)"
-            if: CatalogueStore\db\run(db private) != 0 || CatalogueStore\db\run(db "begin") != 0 || CatalogueStore\rows\read(db text size) != 0
-                return: CatalogueStore\said\line("the rows are not read" 4)
+            if: catalogue\db\run(db private) != 0 || catalogue\db\run(db "begin") != 0 || catalogue\rows\read(db text size) != 0
+                return: catalogue\said\line("the rows are not read" 4)
             # every file of the rows is a source under this folder, read as the walk read it
             here :[4096]char
-            if: CatalogueStore\full_path\resolve("." @here[0]) != 0
-                return: CatalogueStore\said\line("no current folder" 4)
-            if: CatalogueStore.direct\present("src") = 0 || CatalogueStore.direct\present("src/modules") = 0 || CatalogueStore.direct\present("src/recipe.lm2") = 0
-                return: CatalogueStore\said\line("the build tree must contain its own inputs" 5)
+            if: catalogue\full_path\resolve("." @here[0]) != 0
+                return: catalogue\said\line("no current folder" 4)
+            if: catalogue.direct\present("src") = 0 || catalogue.direct\present("src/modules") = 0 || catalogue.direct\present("src/recipe.lm2") = 0
+                return: catalogue\said\line("the build tree must contain its own inputs" 5)
             base :size_t c.strlen(@here[0])
-            each :@ Sqlite.db_text_to_ref\prepare(db "select number,hash,length,path from source order by number")
-            stand :@ Sqlite.db_text_to_ref\prepare(db "insert into stood(number,relative,hash,length) values(?1,?2,?3,?4)")
+            each :@ db.sqlite\db_text_to_ref\prepare(db "select number,hash,length,path from source order by number")
+            stand :@ db.sqlite\db_text_to_ref\prepare(db "insert into stood(number,relative,hash,length) values(?1,?2,?3,?4)")
             if: each = 0 || stand = 0
-                return: CatalogueStore\said\line("a statement is refused" 4)
-            while: Sqlite.statement_to_int\step(each) = Sqlite.code\row()
-                number :longlong Sqlite.statement_column_to_longlong\column(each 0)
-                hash :@char Sqlite.statement_column_to_ref_char\column(each 1)
-                length :longlong Sqlite.statement_column_to_longlong\column(each 2)
-                given :@char Sqlite.statement_column_to_ref_char\column(each 3)
+                return: catalogue\said\line("a statement is refused" 4)
+            while: db.sqlite\statement_to_int\step(each) = db.sqlite\code\row()
+                number :longlong db.sqlite\statement_column_to_longlong\column(each 0)
+                hash :@char db.sqlite\statement_column_to_ref_char\column(each 1)
+                length :longlong db.sqlite\statement_column_to_longlong\column(each 2)
+                given :@char db.sqlite\statement_column_to_ref_char\column(each 3)
                 real :[4096]char
                 separator :char (cast: (char) Platform\separator_byte\read())
-                if: CatalogueStore\full_path\resolve(given @real[0]) != 0 || c.strncmp(@real[0] @here[0] base) != 0 || real[base] != separator
-                    return: CatalogueStore\said\line("a file of the rows is no source of this build" 5)
+                if: catalogue\full_path\resolve(given @real[0]) != 0 || c.strncmp(@real[0] @here[0] base) != 0 || real[base] != separator
+                    return: catalogue\said\line("a file of the rows is no source of this build" 5)
                 relative :@char @real[base + 1U]
                 # the base holds names with `/`, as the listing and the gate do
                 slash :size_t 0U
@@ -581,80 +581,80 @@ CatalogueStore:
                     slash += 1U
                 now :[16]char
                 count :size_t 0U
-                if: CatalogueStore.direct\present(relative) = 0 || CatalogueStore\stood\read(relative @now[0] @count) != 0 || c.strcmp(@now[0] hash) != 0 || (cast: (longlong) count) != length
-                    return: CatalogueStore\said\line("a source changed since it was translated" 5)
-                if: (CatalogueStore\put\number(stand 1 0 number) | CatalogueStore\put\text(stand 2 relative 0LL) | CatalogueStore\put\text(stand 3 hash 0LL) | CatalogueStore\put\number(stand 4 0 length) | CatalogueStore\stepped\write(stand)) != 0
-                    return: CatalogueStore\said\line("a source is not written" 4)
-            Sqlite.statement_to_int\finalize(each)
-            Sqlite.statement_to_int\finalize(stand)
-            listing :@ Sqlite.db_text_to_ref\prepare(db "insert into listing(path) values(?1)")
-            if: listing = 0 || CatalogueStore\listed\tree(db "src" listing) != 0
-                return: CatalogueStore\said\line("the tree src is not listed" 5)
-            Sqlite.statement_to_int\finalize(listing)
+                if: catalogue.direct\present(relative) = 0 || catalogue\stood\read(relative @now[0] @count) != 0 || c.strcmp(@now[0] hash) != 0 || (cast: (longlong) count) != length
+                    return: catalogue\said\line("a source changed since it was translated" 5)
+                if: (catalogue\put\number(stand 1 0 number) | catalogue\put\text(stand 2 relative 0LL) | catalogue\put\text(stand 3 hash 0LL) | catalogue\put\number(stand 4 0 length) | catalogue\stepped\write(stand)) != 0
+                    return: catalogue\said\line("a source is not written" 4)
+            db.sqlite\statement_to_int\finalize(each)
+            db.sqlite\statement_to_int\finalize(stand)
+            listing :@ db.sqlite\db_text_to_ref\prepare(db "insert into listing(path) values(?1)")
+            if: listing = 0 || catalogue\listed\tree(db "src" listing) != 0
+                return: catalogue\said\line("the tree src is not listed" 5)
+            db.sqlite\statement_to_int\finalize(listing)
             recipe_hash :[16]char
             recipe_length :size_t 0U
-            if: CatalogueStore\stood\read("src/recipe.lm2" @recipe_hash[0] @recipe_length) = 0
-                put :@ Sqlite.db_text_to_ref\prepare(db "insert into recipe(path,hash,length) values('src/recipe.lm2',?1,?2)")
-                if: put = 0 || (CatalogueStore\put\text(put 1 @recipe_hash[0] 0LL) | CatalogueStore\put\number(put 2 0 (cast: (longlong) recipe_length)) | CatalogueStore\stepped\write(put)) != 0
-                    return: CatalogueStore\said\line("the recipe is not written" 4)
-                Sqlite.statement_to_int\finalize(put)
+            if: catalogue\stood\read("src/recipe.lm2" @recipe_hash[0] @recipe_length) = 0
+                put :@ db.sqlite\db_text_to_ref\prepare(db "insert into recipe(path,hash,length) values('src/recipe.lm2',?1,?2)")
+                if: put = 0 || (catalogue\put\text(put 1 @recipe_hash[0] 0LL) | catalogue\put\number(put 2 0 (cast: (longlong) recipe_length)) | catalogue\stepped\write(put)) != 0
+                    return: catalogue\said\line("the recipe is not written" 4)
+                db.sqlite\statement_to_int\finalize(put)
             # the gate of a public base: the walk whole, every file read, every path an input of the application
             # Equal counts would still allow one file to be substituted for another.
             # Match the walk's sources, file numbers and cell owners before publication.
-            sources :@ Sqlite.db_text_to_ref\prepare(db "select (select min(number)=1 and max(number)=count(*) from stood) and not exists(select number from stood except select number from filed) and not exists(select file from cells except select number from stood) and not exists(select file from cells group by file having max(id)<>count(*)) and not exists(select path from listing except select relative from stood) and not exists(select relative from stood except select path from listing) and not exists(select caller from call except select number from method) and not exists(select callee from call except select number from method)")
-            if: sources = 0 || Sqlite.statement_to_int\step(sources) != Sqlite.code\row() || Sqlite.statement_column_to_int\column(sources 0) != 1
-                return: CatalogueStore\said\line("the translation and the inputs do not agree" 6)
-            Sqlite.statement_to_int\finalize(sources)
-            gate :@ Sqlite.db_text_to_ref\prepare(db "select (select count(*) from ended)=1 and (select outcome=0 and errors=0 and unwritten=0 and methods=(select count(*) from method) and calls=(select count(*) from call) from ended) and (select count(*) from stood)>0 and (select count(*) from recipe)=1 and (select count(*) from filed)=(select count(*) from stood) and (select count(*) from filed where code<>0)=0 and (select count(*) from (select relative as path from stood union select path from listing union select path from recipe) where not (path in ('src/program.lm2','src/recipe.lm2') or (path glob 'src/modules/[A-Za-z_]*.lm2' and substr(path,13,length(path)-16) not glob '*[^A-Za-z0-9_]*')))=0")
-            if: gate = 0 || Sqlite.statement_to_int\step(gate) != Sqlite.code\row() || Sqlite.statement_column_to_int\column(gate 0) != 1
-                return: CatalogueStore\said\line("no complete, current walk over the public inputs" 6)
-            Sqlite.statement_to_int\finalize(gate)
+            sources :@ db.sqlite\db_text_to_ref\prepare(db "select (select min(number)=1 and max(number)=count(*) from stood) and not exists(select number from stood except select number from filed) and not exists(select file from cells except select number from stood) and not exists(select file from cells group by file having max(id)<>count(*)) and not exists(select path from listing except select relative from stood) and not exists(select relative from stood except select path from listing) and not exists(select caller from call except select number from method) and not exists(select callee from call except select number from method)")
+            if: sources = 0 || db.sqlite\statement_to_int\step(sources) != db.sqlite\code\row() || db.sqlite\statement_column_to_int\column(sources 0) != 1
+                return: catalogue\said\line("the translation and the inputs do not agree" 6)
+            db.sqlite\statement_to_int\finalize(sources)
+            gate :@ db.sqlite\db_text_to_ref\prepare(db "select (select count(*) from ended)=1 and (select outcome=0 and errors=0 and unwritten=0 and methods=(select count(*) from method) and calls=(select count(*) from call) from ended) and (select count(*) from stood)>0 and (select count(*) from recipe)=1 and (select count(*) from filed)=(select count(*) from stood) and (select count(*) from filed where code<>0)=0 and (select count(*) from (select relative as path from stood union select path from listing union select path from recipe) where not (path in ('src/program.lm2','src/recipe.lm2') or (path glob 'src/modules/[A-Za-z_]*.lm2' and substr(path,13,length(path)-16) not glob '*[^A-Za-z0-9_]*')))=0")
+            if: gate = 0 || db.sqlite\statement_to_int\step(gate) != db.sqlite\code\row() || db.sqlite\statement_column_to_int\column(gate 0) != 1
+                return: catalogue\said\line("no complete, current walk over the public inputs" 6)
+            db.sqlite\statement_to_int\finalize(gate)
             # the hash of the walk: `path TAB hash NEWLINE` of its sources, in the order of their paths
-            lines :@ Sqlite.db_text_to_ref\prepare(db "select group_concat(relative || char(9) || hash || char(10), '') from (select relative,hash from stood order by relative)")
-            if: lines = 0 || Sqlite.statement_to_int\step(lines) != Sqlite.code\row()
-                return: CatalogueStore\said\line("no hash of the walk" 4)
-            joined :@char Sqlite.statement_column_to_ref_char\column(lines 0)
+            lines :@ db.sqlite\db_text_to_ref\prepare(db "select group_concat(relative || char(9) || hash || char(10), '') from (select relative,hash from stood order by relative)")
+            if: lines = 0 || db.sqlite\statement_to_int\step(lines) != db.sqlite\code\row()
+                return: catalogue\said\line("no hash of the walk" 4)
+            joined :@char db.sqlite\statement_column_to_ref_char\column(lines 0)
             walk_hash :[65]char
             rows_hash :[65]char
-            if: CatalogueStore\digest\sha256(joined c.strlen(joined) @walk_hash[0]) != 0 || CatalogueStore\digest\sha256(text size @rows_hash[0]) != 0
-                return: CatalogueStore\said\line("no memory" 3)
-            Sqlite.statement_to_int\finalize(lines)
-            if: CatalogueStore\db\run(db "commit") != 0
-                return: CatalogueStore\said\line("the base in memory is not written" 4)
+            if: catalogue\digest\sha256(joined c.strlen(joined) @walk_hash[0]) != 0 || catalogue\digest\sha256(text size @rows_hash[0]) != 0
+                return: catalogue\said\line("no memory" 3)
+            db.sqlite\statement_to_int\finalize(lines)
+            if: catalogue\db\run(db "commit") != 0
+                return: catalogue\said\line("the base in memory is not written" 4)
             c.remove("build.sqlite.new")
-            attach :@ Sqlite.db_text_to_ref\prepare(db "attach database 'build.sqlite.new' as pub")
-            if: attach = 0 || Sqlite.statement_to_int\step(attach) != Sqlite.code\done()
-                return: CatalogueStore\said\line("build.sqlite.new is not made" 7)
-            Sqlite.statement_to_int\finalize(attach)
+            attach :@ db.sqlite\db_text_to_ref\prepare(db "attach database 'build.sqlite.new' as pub")
+            if: attach = 0 || db.sqlite\statement_to_int\step(attach) != db.sqlite\code\done()
+                return: catalogue\said\line("build.sqlite.new is not made" 7)
+            db.sqlite\statement_to_int\finalize(attach)
             now :c.time_t c.time(0)
             stamp :[32]char
             c.strftime(@stamp[0] 32U "%Y-%m-%dT%H:%M:%S" c.localtime(@now))
             schema :@char "begin; CREATE TABLE pub.file(id INTEGER PRIMARY KEY, path TEXT NOT NULL UNIQUE, hash TEXT, length INTEGER, producer TEXT NOT NULL, code INTEGER NOT NULL, nodes INTEGER NOT NULL, indexedAt TEXT NOT NULL); CREATE TABLE pub.node(file INTEGER NOT NULL REFERENCES file(id) ON DELETE CASCADE, id INTEGER NOT NULL, parent INTEGER NOT NULL, idx INTEGER NOT NULL, kind TEXT NOT NULL, number INTEGER NOT NULL, ref INTEGER NOT NULL, name TEXT NOT NULL, type TEXT NOT NULL, value TEXT NOT NULL, PRIMARY KEY(file, id)); CREATE TABLE pub.diag(file INTEGER NOT NULL REFERENCES file(id) ON DELETE CASCADE, line INTEGER NOT NULL, col INTEGER NOT NULL, message TEXT NOT NULL); CREATE INDEX pub.node_name ON node(name, kind); CREATE INDEX pub.node_parent ON node(file, parent, idx); CREATE TABLE pub.walk(id INTEGER PRIMARY KEY CHECK(id = 1), tree TEXT NOT NULL, producer TEXT NOT NULL, hash TEXT NOT NULL, entries TEXT NOT NULL, outcome INTEGER NOT NULL, errors INTEGER NOT NULL, unwritten INTEGER NOT NULL, unknown TEXT NOT NULL, indexedAt TEXT NOT NULL); CREATE TABLE pub.method(number INTEGER PRIMARY KEY, path TEXT NOT NULL); CREATE TABLE pub.call(caller INTEGER NOT NULL, callee INTEGER NOT NULL); CREATE TABLE pub.binding(module TEXT NOT NULL, holder TEXT NOT NULL, method TEXT NOT NULL, name TEXT NOT NULL, level INTEGER NOT NULL, idx INTEGER NOT NULL); CREATE INDEX pub.binding_name ON binding(module, holder, method, name); CREATE INDEX pub.method_path ON method(path); CREATE INDEX pub.call_callee ON call(callee); CREATE INDEX pub.call_caller ON call(caller); CREATE TABLE pub.kernel_call(caller INTEGER NOT NULL, path TEXT NOT NULL); CREATE TABLE pub.walk_source(number INTEGER NOT NULL, path TEXT PRIMARY KEY, hash TEXT, length INTEGER); CREATE TABLE pub.walk_listing(path TEXT PRIMARY KEY); CREATE TABLE pub.walk_recipe(path TEXT NOT NULL, hash TEXT NOT NULL, length INTEGER NOT NULL); CREATE TABLE pub.signature(method INTEGER NOT NULL, idx INTEGER NOT NULL, name TEXT NOT NULL, type TEXT NOT NULL); CREATE INDEX pub.signature_method ON signature(method, idx); CREATE TABLE pub.outside_call(method INTEGER NOT NULL, origin TEXT NOT NULL); PRAGMA pub.user_version = 6"
-            if: CatalogueStore\db\run(db schema) != 0
-                return: CatalogueStore\said\line("the tables are not made" 7)
-            filled :@ Sqlite.db_text_to_ref\prepare(db "insert into pub.file(id,path,hash,length,producer,code,nodes,indexedAt) select s.number, s.relative, s.hash, s.length, ?1, f.code, (select count(*) from cells c where c.file=s.number), ?2 from stood s join filed f on f.number=s.number order by s.number")
-            walked :@ Sqlite.db_text_to_ref\prepare(db "insert into pub.walk select 1, 'src', ?1, ?2, '', outcome, errors, unwritten, '', ?3 from ended")
+            if: catalogue\db\run(db schema) != 0
+                return: catalogue\said\line("the tables are not made" 7)
+            filled :@ db.sqlite\db_text_to_ref\prepare(db "insert into pub.file(id,path,hash,length,producer,code,nodes,indexedAt) select s.number, s.relative, s.hash, s.length, ?1, f.code, (select count(*) from cells c where c.file=s.number), ?2 from stood s join filed f on f.number=s.number order by s.number")
+            walked :@ db.sqlite\db_text_to_ref\prepare(db "insert into pub.walk select 1, 'src', ?1, ?2, '', outcome, errors, unwritten, '', ?3 from ended")
             if: filled = 0 || walked = 0
-                return: CatalogueStore\said\line("a statement is refused" 7)
-            bad :int CatalogueStore\put\text(filled 1 @rows_hash[0] 0LL) | CatalogueStore\put\text(filled 2 @stamp[0] 0LL) | CatalogueStore\stepped\write(filled)
-            bad := bad | CatalogueStore\put\text(walked 1 @rows_hash[0] 0LL) | CatalogueStore\put\text(walked 2 @walk_hash[0] 0LL) | CatalogueStore\put\text(walked 3 @stamp[0] 0LL) | CatalogueStore\stepped\write(walked)
-            Sqlite.statement_to_int\finalize(filled)
-            Sqlite.statement_to_int\finalize(walked)
+                return: catalogue\said\line("a statement is refused" 7)
+            bad :int catalogue\put\text(filled 1 @rows_hash[0] 0LL) | catalogue\put\text(filled 2 @stamp[0] 0LL) | catalogue\stepped\write(filled)
+            bad := bad | catalogue\put\text(walked 1 @rows_hash[0] 0LL) | catalogue\put\text(walked 2 @walk_hash[0] 0LL) | catalogue\put\text(walked 3 @stamp[0] 0LL) | catalogue\stepped\write(walked)
+            db.sqlite\statement_to_int\finalize(filled)
+            db.sqlite\statement_to_int\finalize(walked)
             public :@char "insert into pub.walk_source select number, relative, hash, length from stood order by number; insert into pub.walk_listing select path from listing; insert into pub.walk_recipe select path, hash, length from recipe; insert into pub.node select file, id, 0, idx, 'frame', number, 0, name, '', '' from cell; insert into pub.method select number, path from method where named=1 and substr(path,1,instr(path,char(92))-1) in (select name from cell) order by rowid; insert into pub.call select caller, callee from call where caller in (select number from pub.method) and callee in (select number from pub.method) order by rowid; insert into pub.binding select module, holder, method, name, level, idx from (select distinct module, holder, method, name, level, idx from binding where named=1 and module in (select name from cell)) order by 1,2,3,4,5,6; insert into pub.signature select method, idx, name, type from signature where method in (select number from pub.method) and method not in (select method from signature where named=0) order by method, idx; insert into pub.outside_call select distinct method, origin from outside_call where method in (select number from pub.method) order by method, origin"
-            if: bad != 0 || CatalogueStore\db\run(db public) != 0
-                return: CatalogueStore\said\line("the rows are not published" 7)
-            counted :@ Sqlite.db_text_to_ref\prepare(db "select (select count(*) from pub.file), (select count(*) from pub.method), (select count(*) from pub.call), (select count(*) from pub.binding)")
-            if: counted = 0 || Sqlite.statement_to_int\step(counted) != Sqlite.code\row() || Sqlite.statement_column_to_int\column(counted 1) = 0
-                return: CatalogueStore\said\line("no method of a module is reached" 7)
-            c.printf("catalogue: files %d, methods %d, calls %d, names %d\n" Sqlite.statement_column_to_int\column(counted 0) Sqlite.statement_column_to_int\column(counted 1) Sqlite.statement_column_to_int\column(counted 2) Sqlite.statement_column_to_int\column(counted 3))
-            Sqlite.statement_to_int\finalize(counted)
-            check :@ Sqlite.db_text_to_ref\prepare(db "pragma pub.integrity_check")
-            if: check = 0 || Sqlite.statement_to_int\step(check) != Sqlite.code\row() || c.strcmp(Sqlite.statement_column_to_ref_char\column(check 0) "ok") != 0
-                return: CatalogueStore\said\line("the base does not hold together" 7)
-            Sqlite.statement_to_int\finalize(check)
-            if: CatalogueStore\db\run(db "commit; detach database pub") != 0 || Sqlite.db_to_int\close(db) != Sqlite.code\ok()
-                return: CatalogueStore\said\line("the base is not committed" 7)
-            if: CatalogueStore\moved\over("build.sqlite.new" "build.sqlite") != 0
-                return: CatalogueStore\said\line("build.sqlite is not replaced" 7)
+            if: bad != 0 || catalogue\db\run(db public) != 0
+                return: catalogue\said\line("the rows are not published" 7)
+            counted :@ db.sqlite\db_text_to_ref\prepare(db "select (select count(*) from pub.file), (select count(*) from pub.method), (select count(*) from pub.call), (select count(*) from pub.binding)")
+            if: counted = 0 || db.sqlite\statement_to_int\step(counted) != db.sqlite\code\row() || db.sqlite\statement_column_to_int\column(counted 1) = 0
+                return: catalogue\said\line("no method of a module is reached" 7)
+            c.printf("catalogue: files %d, methods %d, calls %d, names %d\n" db.sqlite\statement_column_to_int\column(counted 0) db.sqlite\statement_column_to_int\column(counted 1) db.sqlite\statement_column_to_int\column(counted 2) db.sqlite\statement_column_to_int\column(counted 3))
+            db.sqlite\statement_to_int\finalize(counted)
+            check :@ db.sqlite\db_text_to_ref\prepare(db "pragma pub.integrity_check")
+            if: check = 0 || db.sqlite\statement_to_int\step(check) != db.sqlite\code\row() || c.strcmp(db.sqlite\statement_column_to_ref_char\column(check 0) "ok") != 0
+                return: catalogue\said\line("the base does not hold together" 7)
+            db.sqlite\statement_to_int\finalize(check)
+            if: catalogue\db\run(db "commit; detach database pub") != 0 || db.sqlite\db_to_int\close(db) != db.sqlite\code\ok()
+                return: catalogue\said\line("the base is not committed" 7)
+            if: catalogue\moved\over("build.sqlite.new" "build.sqlite") != 0
+                return: catalogue\said\line("build.sqlite is not replaced" 7)
             c.free(text)
             return: 0

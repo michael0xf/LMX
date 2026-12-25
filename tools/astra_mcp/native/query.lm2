@@ -37,11 +37,11 @@ mcp_query:
             sql :@char "SELECT path, hash, length FROM file"
             if: calls
                 sql := "SELECT path, hash, length FROM walk_source UNION ALL SELECT path, hash, length FROM walk_recipe"
-            st :@ Sqlite.db_text_to_ref\prepare(db sql)
+            st :@ db.sqlite\db_text_to_ref\prepare(db sql)
             if: st = 0
                 return: -1
             stale :int 0
-            rc :int Sqlite.statement_to_int\step(st)
+            rc :int db.sqlite\statement_to_int\step(st)
             while: rc = c.SQLITE_ROW
                 key :@char (cast: (@char) c.sqlite3_column_text(st 0))
                 hash :@char (cast: (@char) c.sqlite3_column_text(st 1))
@@ -57,8 +57,8 @@ mcp_query:
                         stale += 1
                     c.free(bytes)
                 c.free(path)
-                rc := Sqlite.statement_to_int\step(st)
-            Sqlite.statement_to_int\finalize(st)
+                rc := db.sqlite\statement_to_int\step(st)
+            db.sqlite\statement_to_int\finalize(st)
             if: rc != c.SQLITE_DONE
                 return: -1
             return: stale
@@ -91,7 +91,7 @@ mcp_query:
                 key :@char c.sqlite3_mprintf(":%s" member\string)
                 pos :int c.sqlite3_bind_parameter_index(st key)
                 c.sqlite3_free(key)
-                if: pos = 0 || CatalogueStore.put\text(st pos c.cJSON_GetStringValue(member) 0LL)
+                if: pos = 0 || catalogue.put\text(st pos c.cJSON_GetStringValue(member) 0LL)
                     return: 1
                 member := member\next
             if: c.sqlite3_bind_parameter_index(st ":name") && mcp_registry.text\get(args "name") = 0
@@ -107,20 +107,20 @@ mcp_query:
         add:
             file :longlong (cast: (longlong) c.sqlite3_column_int64(st 5))
             node :longlong (cast: (longlong) c.sqlite3_column_int64(st 6))
-            up :@ Sqlite.db_text_to_ref\prepare(db "SELECT parent,idx,coalesce(nullif(name,''),'('||kind||')') FROM node WHERE file=?1 AND id=?2")
+            up :@ db.sqlite\db_text_to_ref\prepare(db "SELECT parent,idx,coalesce(nullif(name,''),'('||kind||')') FROM node WHERE file=?1 AND id=?2")
             if: up = 0
                 return: 1
             names :@c.cJSON c.cJSON_AddArrayToObject(row "path")
             places :@c.cJSON c.cJSON_AddArrayToObject(row "places")
             while: node != 0LL && c.cJSON_GetArraySize(names) < 512
-                if: CatalogueStore.put\number(up 1 0 file) || CatalogueStore.put\number(up 2 0 node) || Sqlite.statement_to_int\step(up) != c.SQLITE_ROW
+                if: catalogue.put\number(up 1 0 file) || catalogue.put\number(up 2 0 node) || db.sqlite\statement_to_int\step(up) != c.SQLITE_ROW
                     break
                 node := (cast: (longlong) c.sqlite3_column_int64(up 0))
                 value :@char (cast: (@char) c.sqlite3_column_text(up 2))
                 c.cJSON_InsertItemInArray(names 0 c.cJSON_CreateString(value))
                 c.cJSON_InsertItemInArray(places 0 c.cJSON_CreateNumber(c.sqlite3_column_int(up 1)))
-                Sqlite.statement_to_int\reset(up)
-            Sqlite.statement_to_int\finalize(up)
+                db.sqlite\statement_to_int\reset(up)
+            db.sqlite\statement_to_int\finalize(up)
             c.cJSON_AddBoolToObject(row "resolved" 0)
             return: node != 0LL
     result:
@@ -139,7 +139,7 @@ mcp_query:
                 count := 5
             seen :int 0
             bytes :size_t 0U
-            rc :int Sqlite.statement_to_int\step(st)
+            rc :int db.sqlite\statement_to_int\step(st)
             while: rc = c.SQLITE_ROW && c.cJSON_GetArraySize(rows) < limit
                 if: seen >= offset
                     row :@c.cJSON c.cJSON_CreateObject()
@@ -171,7 +171,7 @@ mcp_query:
                     if: path && mcp_query.path\add(db row st)
                         return: 0
                 seen += 1
-                rc := Sqlite.statement_to_int\step(st)
+                rc := db.sqlite\statement_to_int\step(st)
             if: rc = c.SQLITE_ROW
                 c.cJSON_AddNumberToObject(out "nextOffset" ((cast: (double) offset) + (cast: (double) limit)))
             else:
@@ -206,17 +206,17 @@ mcp_query:
                 if: mcp_walk.listing\fresh(root db) != 0
                     return: 0
                 tree :@char mcp_registry.text\get(args "tree_root")
-                walk :@ Sqlite.db_text_to_ref\prepare(db "SELECT 1 FROM walk WHERE id=1 AND tree=?1 AND EXISTS(SELECT 1 FROM walk_source)")
+                walk :@ db.sqlite\db_text_to_ref\prepare(db "SELECT 1 FROM walk WHERE id=1 AND tree=?1 AND EXISTS(SELECT 1 FROM walk_source)")
                 if: walk = 0
                     return: 0
-                wrong :int CatalogueStore.put\text(walk 1 tree 0LL) || Sqlite.statement_to_int\step(walk) != c.SQLITE_ROW
-                Sqlite.statement_to_int\finalize(walk)
+                wrong :int catalogue.put\text(walk 1 tree 0LL) || db.sqlite\statement_to_int\step(walk) != c.SQLITE_ROW
+                db.sqlite\statement_to_int\finalize(walk)
                 if: wrong
                     return: 0
             timeout :int mcp_registry.number\get(args "timeout_ms")
             if: timeout < 1 || timeout > 30000
                 return: 0
-            if: CatalogueStore.db\run(db "PRAGMA query_only=ON; PRAGMA trusted_schema=OFF")
+            if: catalogue.db\run(db "PRAGMA query_only=ON; PRAGMA trusted_schema=OFF")
                 return: 0
             c.sqlite3_limit(db c.SQLITE_LIMIT_LENGTH 1048576)
             c.sqlite3_limit(db c.SQLITE_LIMIT_SQL_LENGTH 131072)

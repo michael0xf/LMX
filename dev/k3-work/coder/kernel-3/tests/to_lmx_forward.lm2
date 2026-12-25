@@ -1,0 +1,28 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+Root:
+    p :@B 0
+    B:
+        v :int 7
+ToLmxForward:
+    import: @layout
+    return: int
+    run:
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        Root\p := @(Root\B)
+        text :@KernelLmx sys.toLmx(arena @Root)
+        if: text = 0
+            return: 4
+        c.fputs((cast: (@char) text\storage) c.stderr)
+        again :@KernelLmx sys.fromLmx(arena text)
+        if: again = 0
+            return: 6
+        text2 :@KernelLmx sys.toLmx(arena again)
+        if: text2 = 0
+            return: 7
+        c.fputs("\n== again\n" c.stderr)
+        c.fputs((cast: (@char) text2\storage) c.stderr)
+        if: length(text2) != length(text) || Memory\left_right_count\compare((cast: (@char) text2\storage) (cast: (@char) text\storage) length(text)) != 0
+            return: 8
+        return: 0

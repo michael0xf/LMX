@@ -65,3 +65,4 @@ include_file	include_file.lm2	IncFile\run	refused:15	an include of a file is not
 decl_zero_method	decl_zero_method.lm2	DeclZeroMethod\run	134	a read through a null owner stops in the words of a null pointer
 to_lmx_fresh	to_lmx_fresh.lm2	SharedRef1\run	0	sys.toLmx(@S) into a fresh arena: the same text as with the arena of the Thread (was exit 139)
 copy_path_stored	copy_path_stored.lm2	PostCopyStored\turn	0	an explicit store into a pointer declared with 0, before the Thread is made: it aims at the copy's cell
+to_lmx_forward	to_lmx_forward.lm2	ToLmxForward\run	0	a reference to a Structure declared later in the printed one is written @(\B) and read back

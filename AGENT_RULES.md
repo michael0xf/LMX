@@ -52,7 +52,7 @@ Mandatory startup: read [LMX development services](tools/lmx_dev/USAGE.md). Use 
 20. **Sol (из Codex)** ведёт перенос ядра по [своей инструкции](to_sol.md), когда запущен.
 21. **fable и opus_cloud (из списка Claude, облачные сеансы)** получают задачу от автора или Opus при запуске; постоянной роли у них нет.
 22. **mac-numbers, Sonnet high (из списка Claude, на Mac автора)** пишет библиотеку чисел, которых нет в C: `decimal`, `real`, большие целые и степень `**`. [Начальная страница](dev/k3-work/mac-numbers/START.md) · [Дизайн](dev/k3-actors/fable/NUMBERS-LIBRARY-20261223.md).
-23. **speed, Sonnet high (из списка Claude, Windows)** ускоряет переводчик: измеряет и убирает лишнюю работу при том же C. [Начальная страница](dev/k3-work/speed/START.md).
+23. **speed, Sonnet high (из списка Claude, Windows)** ускоряет код на LMX по кругу: находит в нём самое медленное место, ускоряет его при том же результате, измеряет снова и берёт следующее. Слова автора, 25 декабря: «надо сначала искать самые медленные участки вообще проекта, оптимизировать их, и так далее по кругу»; «ускоряем только LMX, Python не ускоряем а переписываем на LMX». [Начальная страница](dev/k3-work/speed/START.md).
 
 <a id="delegation-chain"></a>
 **Цепочка делегирования по моделям.** Автор, 24 декабря 2026 года (дословно): «все агенты знают об обязанности разбиения своих задач на подзадачи для делегирования вниз по цепочке моделей: Fable->Opus->Sonnet->Haiku Max Ultracode->Haiku high (модели указаны для агентов)».
@@ -133,6 +133,9 @@ Mandatory startup: read [LMX development services](tools/lmx_dev/USAGE.md). Use 
 
 1. Решение, ответ помощнику и одобрение плана приводят фразу документа, которая решает вопрос. Решающий сам открывает её в документе: пересказ в чужой записке источник не заменяет. Если такой фразы нет, ответ помечают как вывод решающего и показывают автору; по такому выводу не строят.
 2. Новый механизм строят, только если его требует фраза документа или поручение автора. Если такой фразы нет, а из документов следует, что механизм не нужен, его не строят. Ограничение затравки или инструмента не становится правилом ядра.
+
+<a id="speed-up-lmx-only"></a>
+**Only LMX is made faster; a script is rewritten in LMX.** The author, 25 December 2026 (verbatim): «ускоряем только LMX, Python не ускоряем а переписываем на LMX». No Python, shell, PowerShell or JavaScript of the project is optimised. A slow script goes up in the queue of [item 19 of the plan](work_plan.md); what the sites cannot work without stays. [The author's words](LMX_blog/2026-12-23-scripts-to-lm3-tests-to-test.md).
 
 <a id="write-l2-not-l1"></a>
 

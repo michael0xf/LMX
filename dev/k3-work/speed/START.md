@@ -9,8 +9,9 @@ The author's words: «Раз на оптимизацию выделили аге
 медленные участки вообще проекта, оптимизировать их, и так далее по кругу.»
 
 Measure the whole project, take the slowest place, mend it with the same answers and the same C, measure again, take the next. The whole
-project is the translator, the start of a program, the translation of a small program, the interpreter, the collector, the acceptance, the
-tools everybody waits for and the site's index. `SLOWEST.md` in this folder holds the ten slowest things with their measured time, how often
+project is the translator, the start of a program, the translation of a small program, the interpreter, the collector, and of the acceptance
+what is LMX. ONLY LMX IS MADE FASTER (the author, 25 December: «ускоряем только LMX, Python не ускоряем а переписываем на LMX»): a slow script
+is named in a list of its own with its seconds, and is rewritten in LMX by item 19 of the plan. `SLOWEST.md` in this folder holds the ten slowest things with their measured time, how often
 each is paid and by whom; it gets a line after every mend.
 
 ## The first piece, as it was given: the time of the translator

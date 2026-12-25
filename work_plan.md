@@ -976,7 +976,7 @@ struct\choose(type(a b))\field
 Связный выбор и выдача кода остаются этапами приёмки затравки и ядра 2.0.
 [Правило и формы](lmx-dev/redesign/OCCURRENCES.ru.md#choose-type) ·
 [Выбор в ядре](lmx-dev/redesign/finally/README.md#choose-type) ·
-[Проект реализации](lmx-dev/redesign/astra/LMX-choose-plan.ru.md#ordered-keys)
+[Проект реализации](lmx-dev/redesign/astra/LMX-choose-plan.ru.md)
 
 <a id="wsl-tinycc-first-20261211"></a>
 ## Переход штатной WSL-сборки на TinyCC — принят 11 декабря 2026 года
@@ -991,7 +991,7 @@ TinyCC; отдельный профиль `checked` на GCC — явный фл
 На Ubuntu 22.04 пакет TinyCC `0.9.27+git20200814.62c30a4a-1` при сборке
 сохранённого C для `base` на `708878ccf` останавливается на объявлении
 `static LMX_THREAD_LOCAL void * lmx_thread_current = 0` с раскрытием
-`LMX_THREAD_LOCAL` в `__thread`. Код компиляции 1. [Квитанция](lmx-dev/kernel-draft/VERIFICATION.md#последовательные-проверки-на-wsl-11-декабря-2026-года)
+`LMX_THREAD_LOCAL` в `__thread`. Код компиляции 1. [Квитанция](https://github.com/michael0xf/LMX/blob/621ca8bc6/lmx-dev/kernel-draft/VERIFICATION.md#последовательные-проверки-на-wsl-11-декабря-2026-года)
 
 1. Проверить у этого пакета POSIX pthread ABI и изоляцию типизированных мест на
    двух одновременно живых потоках и в main. Реализовать передачу выбранного
@@ -1038,15 +1038,15 @@ P6 внутренний вход, карта адресов, `l1/errors`, Thread
 На принятом `cf65b4961` тест `a1430dafc` исполнялся в `lower`.
 Следующий срез — передача массива в `sys.compile` и `sys.translate`.
 `parser_set` на `d0e7fb4da` прошёл на WSL тем же TinyCC. [Статус P6](#p6-request-20261211)
-[Квитанции TLS](lmx-dev/kernel-draft/VERIFICATION.md#p2-posix-tls-wsl-20261211) ·
-[Полный повтор TinyCC](lmx-dev/kernel-draft/VERIFICATION.md#wsl-tinycc-full-repeat-20261211) ·
-[Сравнение с контролем](lmx-dev/kernel-draft/VERIFICATION.md#wsl-tinycc-checked-comparison-20261211) ·
+[Квитанции TLS](https://github.com/michael0xf/LMX/blob/621ca8bc6/lmx-dev/kernel-draft/VERIFICATION.md#p2-posix-tls-wsl-20261211) ·
+[Полный повтор TinyCC](https://github.com/michael0xf/LMX/blob/621ca8bc6/lmx-dev/kernel-draft/VERIFICATION.md#wsl-tinycc-full-repeat-20261211) ·
+[Сравнение с контролем](https://github.com/michael0xf/LMX/blob/621ca8bc6/lmx-dev/kernel-draft/VERIFICATION.md#wsl-tinycc-checked-comparison-20261211) ·
 [Договор P6](design/stage-3-translator/DESIGN.md#selected-call-translation)
 
 <a id="coordination-20261211"></a>
 ## Параллельная работа с 11 декабря 2026 года
 
-Запущенные проверки завершаются на закреплённых входах. [Переход на TinyCC](#wsl-tinycc-first-20261211) принят по короткому и полному WSL-прогонам. Для `@M` проверены 21 исходная проба и восемь отказов при отключённом сравнении сигнатур. Дальше P6 принимает адреса входов и обходит известные вызовы. Два наблюдения по общему парсеру повторены на полных исходных текстах, а новые проверки Mix прошли `parser_set` на Windows и WSL. [Дизайн ускорения](design/acceptance-speed/PROJECT.md) · [Результаты WSL по `@M`](lmx-dev/kernel-draft/VERIFICATION.md) · [Обход от выбранного адреса](design/stage-3-translator/DESIGN.md#selected-call-translation) · [Два входа парсера](lmx-dev/redesign/haiku/handoff-20261210/facts-mix-root-and-empty-quote.md)
+Запущенные проверки завершаются на закреплённых входах. [Переход на TinyCC](#wsl-tinycc-first-20261211) принят по короткому и полному WSL-прогонам. Для `@M` проверены 21 исходная проба и восемь отказов при отключённом сравнении сигнатур. Дальше P6 принимает адреса входов и обходит известные вызовы. Два наблюдения по общему парсеру повторены на полных исходных текстах, а новые проверки Mix прошли `parser_set` на Windows и WSL. [Дизайн ускорения](design/acceptance-speed/PROJECT.md) · [Результаты WSL по `@M`](https://github.com/michael0xf/LMX/blob/621ca8bc6/lmx-dev/kernel-draft/VERIFICATION.md) · [Обход от выбранного адреса](design/stage-3-translator/DESIGN.md#selected-call-translation) · [Два входа парсера](lmx-dev/redesign/haiku/handoff-20261210/facts-mix-root-and-empty-quote.md)
 
 Для обратных вызовов этапа 3 определены владелец пакета, его удержание при сборке мусора и вход в Thread из C. Приёмка включает передачу донорской арены и повтор после ошибки `join`. [Решение и критерии приёмки](design/stage-3-translator/P2-CALLBACK-CARRIER.md#callback-owner-lifetime).
 
@@ -1076,7 +1076,7 @@ P6 внутренний вход, карта адресов, `l1/errors`, Thread
 `TranslationServiceStartCheck` в `lower` проверяет дочерний Thread/lane
 Executor и два запроса; `mail` — общий почтовый контроль. В принятом
 `cf65b4961` также исполнены `a1430dafc` и owner-side packet. Полные данные
-и SHA находятся в [VERIFICATION](lmx-dev/kernel-draft/VERIFICATION.md).
+и SHA находятся в [VERIFICATION](https://github.com/michael0xf/LMX/blob/621ca8bc6/lmx-dev/kernel-draft/VERIFICATION.md).
 У `sys.compile` один аргумент-массив. Проверить `sys.compile([@A, @B])`, `sys.compile(@(@A, @B))` и передачу готовой переменной-массива с теми же двумя адресами. Для одной точки использовать `sys.compile([@A])`. У метода с тремя подходящими полями проверить `method(@(@A, @B) @(@A, @B) [@A, @B])`. Проверить оба объявления DATA с одним исходным `myArray`. После замены его первого слота `lmx: entries` читает новый адрес, а `[]@: entries` сохраняет скопированный адрес в собственном `storage`. Подключить к тому же пути `sys.translate`.
 
 Проверить копию массива при успешном выделении памяти и при отказе аллокатора. Для сквозной проверки реализовать общую доставку именованных отказов в нативном P5. Затем воспроизвести тот же отказ при подготовке аргумента и проверить порядок `finally` и обработку `OutOfMemory()` обычным `catch` вызывающего. [Проверка P5](design/stage-3-translator/P5-LOWERING.md#array-actual-copy)
@@ -1358,7 +1358,7 @@ graph export того же parser/semantic/backend прохода. Измене�
 арене до её уничтожения. Это не особое хранилище R0 и не освобождение по последнему заимствованию.
 Владение, квалификация и глубокий `merge` имеют разные обязанности; их готовность отмечается отдельно.
 
-Результат поручения оценивается по [проверкам](lmx-dev/kernel-draft/VERIFICATION.md) и
+Результат поручения оценивается по [проверкам](https://github.com/michael0xf/LMX/blob/621ca8bc6/lmx-dev/kernel-draft/VERIFICATION.md) и
 [передаче](lmx-dev/kernel-draft/HANDOFF.md). Черновик, даже исполняемый, не закрывает этап 1 целиком и
 не является B1: parser, общий binding, интерпретатор и переводчик самого ядра ещё должны быть перенесены.
 B1/B2/B3 и восстановление нового seed остаются NOT_RUN. Продвижение в `src/` требует отдельной приёмки
@@ -1558,7 +1558,7 @@ DATA, возврат внутри метода и обычный return посл
 
 1. До правок повторить на WSL Ubuntu приёмочный прогон черновика на `HEAD`
    (`python -B lmx-dev/bootstrap/check_kernel_draft.py`) и сверить с
-   [отчётом](lmx-dev/kernel-draft/VERIFICATION.md): 53 файла, 14 нативных случаев.
+   [отчётом](https://github.com/michael0xf/LMX/blob/621ca8bc6/lmx-dev/kernel-draft/VERIFICATION.md): 53 файла, 14 нативных случаев.
 2. После каждой правки А и Б — фазы `syntax`, `static`, `translate` службы `lmx-dev` и нативный прогон
    затронутых случаев; в конце пункта — полный прогон.
 
@@ -2506,7 +2506,7 @@ PARSER-SUITE 715/0); документы редакции 24 ноября; кат
 
    Сопоставить аргумент `@Entries` у `f(@Entries)` и `sys\compile(@Entries)`, где `Entries` — именованная Structure с адресами входов. P0 и Expression должны сохранить одинаковую форму аргумента при смене головы. Проверить, что `sys\compile(p)` при указателе `p` на ту же Structure получает тот же аргумент. В контрольных примерах оставить ссылку-атом `T: S`, группу `10 * S` при `S: 2 + 3` (результат 50) и примитивные типы в `f :: int -> (int int)`.
 
-   **Разделитель `;` (P0 и Expression).** В круглой группе, в области `[]`, которую разбирает общий парсер, и в блоке каждый сегмент образует безымянную структуру. Голова кадра не меняет форму тела. Только внутри открытой короткой формы `;` закрывает эту форму. Проверить корень файла и корень Mix, завершение открытых форм пустой строкой и совпадение с таким же блоком. В поддерживаемом старом коде заменить `;` между обычными полями пробелом или запятой по границе Expression. Проверить один результат цепочки с инфиксным `myOperator` и два результата при запятой либо соседних значениях. [Три примера](docs/spec/EXPRESSION_GROUPING.md#1-бинарные-и-унарные-операции). Сверить поддеревья `f(1;2)`, `(1;2)`, `[1;2]` и блока. Проверить вложенный вызов, другое имя головы, `f(1 2;3 4)` и короткую форму `f(a := 1; b := 2)`. В исполнении `f(1;2)`, `f((1) (2))`, `f((1), (2))` и `f(1,2)` должны дать один вход в `f` с числами 1 и 2. Контроль с побочными эффектами считает обращения к каждому производителю. [Грамматика](docs/spec/LMX_grammar.ru.md#separators) · [Базовый дамп](steps/witnesses/expression-grouping-20261203/p0-semicolon.txt) · [Эталон P0](tests/parser/current/semicolon_call_groups.tree) · [Проверка числовых вызовов](steps/witnesses/expression-grouping-20261203/check_call_forms.py)
+   **Разделитель `;` (P0 и Expression).** В круглой группе, в области `[]`, которую разбирает общий парсер, и в блоке каждый сегмент образует безымянную структуру. Голова кадра не меняет форму тела. Только внутри открытой короткой формы `;` закрывает эту форму. Проверить корень файла и корень Mix, завершение открытых форм пустой строкой и совпадение с таким же блоком. В поддерживаемом старом коде заменить `;` между обычными полями пробелом или запятой по границе Expression. Проверить один результат цепочки с инфиксным `myOperator` и два результата при запятой либо соседних значениях. [Три примера](docs/spec/EXPRESSION_GROUPING.md#1-один-метод-и-зарегистрированные-формы). Сверить поддеревья `f(1;2)`, `(1;2)`, `[1;2]` и блока. Проверить вложенный вызов, другое имя головы, `f(1 2;3 4)` и короткую форму `f(a := 1; b := 2)`. В исполнении `f(1;2)`, `f((1) (2))`, `f((1), (2))` и `f(1,2)` должны дать один вход в `f` с числами 1 и 2. Контроль с побочными эффектами считает обращения к каждому производителю. [Грамматика](docs/spec/LMX_grammar.ru.md#separators) · [Базовый дамп](steps/witnesses/expression-grouping-20261203/p0-semicolon.txt) · [Эталон P0](tests/parser/current/semicolon_call_groups.tree) · [Проверка числовых вызовов](steps/witnesses/expression-grouping-20261203/check_call_forms.py)
 
    В `s5p0seg2` все четыре записи вызова `f` прошли с литералами и производителями в interp, native и forced. [24 результата](steps/witnesses/expression-grouping-20261203/calls-s5p0seg2.tsv).
 

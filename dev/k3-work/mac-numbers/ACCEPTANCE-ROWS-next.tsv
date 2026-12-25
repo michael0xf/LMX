@@ -10,4 +10,6 @@ bigint_into_int	bigint_into_int.lm2	BigintIntoInt\run	refused:11	a data field of
 bigint_into_pointer	bigint_into_pointer.lm2	BigintIntoPointer\run	refused:15	a data field of type bigint read into a pointer place of uint32_t Arrays (p :@[]uint32_t Amounts\big): refused; no row of the conversion table for these TYPEs
 bigint_signs	bigint_signs.lm2	BigintSigns\run	0	packages: numbers; the signs of bigint, op=, ++ and --, **, numerals of any length, an int beside
 interpreter_bigint	../programs/interpreter_bigint.lm2	-	0	packages: numbers; bigint in the interpreter: locals, an input, a result, the signs, a made Thread
-bigint_integers	bigint_integers.lm2	BigintIntegers\run	0	packages: numbers; a machine integer of any TYPE into bigint exactly, the edges of long long and unsigned long long
+real_places	real_places.lm2	RealPlaces\run	0	packages: numbers; the TYPE real: places, a copy, an assignment, an input, a result, elements of an Array, the text of a value
+real_suffix_refused	real_suffix_refused.lm2	RealSuffix\run	refused:11 a real takes a written number without a suffix 1.0f in RealSuffix\run	packages: numbers; a suffix at a real place
+real_no_package	real_places.lm2	RealPlaces\run	refused:11 the library of this method is not among the components of the build (packages: numbers): Real 0.1 in RealPlaces\run	a real without its library

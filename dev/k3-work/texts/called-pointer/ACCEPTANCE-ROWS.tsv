@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_called_pointer	interpreter_called_pointer.lm2	InterpreterCalledPointer\run	0	a call by a place that holds the address of a method reads that place

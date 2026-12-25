@@ -19,6 +19,7 @@ MixGuard:
         text :@char 0
         reply :@char 0
         done :int 0
+        history :@@char 0
     ---
     start:
         return: int
@@ -28,7 +29,9 @@ MixGuard:
             State\service := s
             if: MixReceipts.storage\open(s) = 0 || MapDocumentMessage.action\run(s 0) = 0
                 return: 0
-            return: MixRoster.start\init()
+            # At most one new revision per committed receipt (4096 slots).
+            State\history := (cast: (@@char) c.calloc(4097U sizeof(@)))
+            return: State\history != 0 && MixRoster.start\init()
     # Check field names as whole words, including duplicate keys. Only grant
     # has a mask: it describes the recipient's proposed rights, never the actor.
     grammar:
@@ -51,6 +54,8 @@ MixGuard:
                 permitted := " id op cursor position "
             if: c.strcmp(op "snapshot") = 0 || c.strcmp(op "close") = 0
                 permitted := " id op cursor "
+            if: c.strcmp(op "history") = 0
+                permitted := " id op revision "
             if: c.strcmp(op "edit") = 0
                 permitted := " id op cursor baseRevision remove cells "
             if: permitted = 0
@@ -77,9 +82,55 @@ MixGuard:
                 return: mask != 0
             if: c.strcmp(op "edit") = 0
                 return: mask & 2
-            if: c.strcmp(op "snapshot") = 0
+            if: c.strcmp(op "snapshot") = 0 || c.strcmp(op "history") = 0
                 return: mask & 1
             return: mask & 3
+    # The same owner turn builds this private index during normal operation
+    # and verified vault replay. Only committed edits can survive a restart.
+    # Do not retain an editor's cursor, bias, ticket or position in this view.
+    version:
+        revision :int
+        actor :int
+        cells :@c.cJSON
+        return: @c.cJSON
+        make:
+            row :@c.cJSON c.cJSON_CreateObject()
+            if: row = 0 || c.cJSON_AddBoolToObject(row "ok" 1) = 0 || c.cJSON_AddNumberToObject(row "revision" revision) = 0 || c.cJSON_AddNumberToObject(row "author" actor) = 0 || cells = 0 || c.cJSON_AddItemToObject(row "cells" cells) = 0
+                c.cJSON_Delete(row)
+                c.cJSON_Delete(cells)
+                return: 0
+            return: row
+    record:
+        revision :int
+        actor :int
+        out :@c.cJSON
+        return: int
+        save:
+            rows :@@char State\history
+            if: revision < 1 || revision > 4096 || rows[revision] != 0
+                return: 0
+            cells :@c.cJSON MixWire.field\get(out "cells")
+            if: c.cJSON_IsArray(cells) = 0
+                return: 0
+            row :@c.cJSON version\make(revision actor c.cJSON_Duplicate(cells 1))
+            if: row = 0
+                return: 0
+            rows[revision] := c.cJSON_PrintUnformatted(row)
+            c.cJSON_Delete(row)
+            return: rows[revision] != 0
+    historical:
+        revision :int
+        current :int
+        return: @c.cJSON
+        read:
+            if: revision < 0 || revision > current || revision > 4096
+                return: MixWire.error\make("unknownRevision" current)
+            if: revision = 0
+                return: version\make(0 1 c.cJSON_CreateArray())
+            rows :@@char State\history
+            if: rows[revision] = 0
+                return: 0
+            return: c.cJSON_Parse(rows[revision])
     action:
         actor :int
         mask :int
@@ -117,7 +168,16 @@ MixGuard:
                     return: MixWire.error\make("unknownCursor" 0)
             s :@Service (cast: (@Service) State\service)
             doc :@Doc (cast: (@Doc) s\root)
+            if: c.strcmp(op "history") = 0
+                return: historical\read(MixWire.number\read(args "revision" -1) doc\revision)
+            before :int doc\revision
             out :@c.cJSON MixCursor.operation\apply(doc handle peer "" op args)
+            # A blind writer may change the document but must not receive
+            # the cells. Keep the new version inside the owner before redaction.
+            if: doc\revision != before
+                if: out = 0 || record\save(doc\revision actor out) = 0
+                    c.cJSON_Delete(out)
+                    return: 0
             if: out != 0 && (mask & 1) = 0
                 c.cJSON_DeleteItemFromObjectCaseSensitive(out "cells")
             return: out

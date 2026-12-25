@@ -461,6 +461,11 @@ immutable:
             callback_packet :@@
         # a row of the constant table of native methods (kernel/calls.lm2; fable_pc, 23 December): the method's real entry and the number of the machine shape of its C
         # signature (one thunk for each shape). A row is named by its number in the table, which the graph's descriptor of the method holds (`row`)
+        # a row of a call of C of a program (kernel/native_thunks.lm2): the name without `c.`, the key and the wrapper
+        KernelCRow:
+            name :@char
+            key :@char
+            thunk :@
         KernelNativeRow:
             entry :@
             shape :uint
@@ -784,6 +789,9 @@ immutable:
             length :size_t
             slots :@@
             labels :@@
+            # for each name the cell that declares it under a `context:` of the nearest level that declares it, else 0; and how many names have one
+            opens :@@
+            open_count :size_t
             count :size_t, room :size_t
             # what the list was read from: the print of the cells, and that of their names, with the count of the names bound in the arena when it was taken; and the age of the run at which
             # both were last found to stand
@@ -799,8 +807,14 @@ immutable:
             age :size_t
             # the top of the graph of the Thread that began this run: a program may make another Thread current, and its text stays its own (Interpreter owned)
             own_top :@KernelLmx
+            # where the system ends in the graph's root (KernelArena system_end), taken by the outer run: what an inner run reads is no system
+            system_end :size_t
             # that Thread itself: whether it still runs is asked between the statements
             began :@KernelLmx
+            # 1 where this run was begun by machine code that another run called: the caller of its first activation is not known to it
+            within :int
+            # how many links the frames of the run hold now
+            linked :size_t
             heads :@InterpreterHead
             head_count :size_t, head_room :size_t
             list :@OperationList
@@ -836,16 +850,31 @@ immutable:
             declarers :@@
             type :@KernelLmx
             parent :@InterpreterFrame
+            # the frame that made this activation, 0 for the first one of a run. No ordinary look-up of a name reads it: only `context:` does (LMX_semantics 17.3)
+            caller :@InterpreterFrame
+            # the caller's places that the names of this activation stand for: names declared with `context:` above its group (LMX_semantics 17.3.3)
+            links :@InterpreterLink
+            link_count :size_t, link_room :size_t
+            # at the number of a place: 1 where its declaration stands under `context:`, so that a callee may write it
+            opened :@byte
             # at the number of a place: 0 it holds its value, 1 its declared value is computed at this call, 3 it was declared with none, 4 left out and not read
             unmade :@byte
             # 1 where the group of the method describes no result: a procedure
             procedure :int
+            # 1 where the code run is the root of the program: it takes nothing, its lines are the program file's, and its last value is the file's exit value
+            rooted :int
             # whose text the group is, asked once and only where an address the arena does not hold is met: 0 not asked, 1 the program's own, 2 another (Interpreter owned)
             own :int
             # the blocks: depth is that of the block that runs, the inputs' being 1 and every block inside it one more; level, at the number of a place, is the depth
             # of the block the place stands in, 0 once that block is left
             depth :int
             level :@int
+        # a name of an activation that stands for a place of a caller: the frame that owns the place, its number there, and whether it may be written
+        InterpreterLink:
+            name :@KernelLmx
+            frame :@InterpreterFrame
+            position :size_t
+            writable :int
         # a sign of the language: its word, its built-in syntactic uses, its priority where it takes two arguments or one
         # before it, whether it binds to the right, the priority an argument of its prefix form must have at least, and the kind it types
         # as (Operations kinds)
@@ -1028,6 +1057,12 @@ immutable:
         FailureValues:
             names :@@, types :@@, numbers :@size_t
             count :size_t, room :size_t
+        # the places filled at the head of a method, once an activation: a row is a name, the number of its occurrence (two places of one name are two rows), the cell or
+        # written slot it is filled from (0 where the cell of the root is found by the name), and its kind: 0 the value of the place, 1 the address of the source's record
+        HeadPlaces:
+            names :@@, sources :@@
+            occurrences :@size_t, kinds :@int
+            count :size_t, room :size_t
         CallBinding:
             names :@@
             cells :@@
@@ -1052,8 +1087,8 @@ immutable:
             looping :int
             # 1 while the working place of a declaration of the root is filled from its cell
             root_cell :int
-            # the names of the declarations of the root that the method being written names, each closed by `|`
-            root_used :@LowerText
+            # the places that the method being written fills at its head (walk.lm2 state_head_place_to_int); 0 where none are gathered
+            head_places :@HeadPlaces
             ops :@OperationList
             # the room the walk's questions about an operation are answered into
             answer :@OperationAnswer
@@ -1228,6 +1263,11 @@ immutable:
             path_head :int
             # the name that the next step of a call has where the word written is `sys.name` and the module sys holds the method `name` (the operator is the kernel's own method of the group sys, spelled with the dot): 0 otherwise
             sys_name :@KernelLmx
+            # a step of a path by a written head, `int` in `S\(1)int\x` (LMX_semantics «A graph path follows the written head»): the head, its number (-1 any)
+            # and the Structure it stands in, for the one step after it
+            headed :@KernelLmx
+            headed_in :@KernelLmx
+            headed_number :int
             # 1 while the operand of an operation or the item of an index is written: a call there answers its own TYPE (a pointer is stepped by the size of what it points to, which `void *` does not know)
             cast_call :int
             graph_type :@KernelLmx

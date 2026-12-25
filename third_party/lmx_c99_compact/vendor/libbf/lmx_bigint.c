@@ -159,12 +159,14 @@ static size_t lmx_bigint_negate(const uint32_t *a, size_t a_count, uint32_t **ou
     return a_count;
 }
 
-static size_t lmx_bigint_from_int(int value, uint32_t **out)
+/* a machine integer of any TYPE, by its sign and magnitude: exact */
+static size_t lmx_bigint_from_magnitude(int negative, unsigned long long magnitude, uint32_t **out)
 {
-    uint32_t *words = malloc(2 * sizeof *words);
+    uint32_t *words = malloc(3 * sizeof *words);
+    size_t count = 1;
     if (!words) lmx_bigint_stop("no memory");
-    words[0] = value < 0;
-    words[1] = value < 0 ? 0U - (uint32_t)value : (uint32_t)value;
+    words[0] = negative && magnitude;
+    while (magnitude) { words[count++] = (uint32_t)magnitude; magnitude >>= 32; }
     *out = words;
-    return value ? 2 : 1;
+    return count;
 }

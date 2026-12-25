@@ -124,7 +124,7 @@ def rows_of(path):
     pairs = []
     for line in read_text(path).splitlines():
         kind, _, value = line.partition(TAB)
-        if kind in ('include', 'source'):
+        if kind in ('include', 'folder', 'source'):
             value = comparable(value)
         pairs.append((kind, value))
     return pairs
@@ -197,6 +197,24 @@ class PackageRows(PackageFixture):
         self.assertEqual(values(rows, 'defines'), ['-DONLY_DEFAULT'])
         self.assertEqual(values(rows, 'libraries'), ['onlylib'])
         self.assertEqual(values(rows, 'include'), [comparable(os.path.join(self.pkg, 'inc'))])
+
+    def test_library_with_a_def_beside_the_package_gives_one_folder_row_before_it(self):
+        # the win32 TinyCC has no advapi32: the .def that names it, as the library is named, lies beside the package
+        write_text(os.path.join(self.pkg, 'advapi32.lib.def'), 'LIBRARY advapi32.dll\nEXPORTS\n    SystemFunction036\n')
+        self.set_defines('default.libraries=advapi32.lib otherlib\n')
+        rows = self.write_rows()
+        self.assertEqual(rows, [('folder', comparable(self.pkg)), ('libraries', 'advapi32.lib'), ('libraries', 'otherlib')])
+
+    def test_two_libraries_with_a_def_beside_the_package_give_one_folder_row(self):
+        write_text(os.path.join(self.pkg, 'alpha.lib.def'), 'LIBRARY alpha.dll\nEXPORTS\n    a\n')
+        write_text(os.path.join(self.pkg, 'beta.lib.def'), 'LIBRARY beta.dll\nEXPORTS\n    b\n')
+        self.set_defines('default.libraries=alpha.lib beta.lib\n')
+        rows = self.write_rows()
+        self.assertEqual(rows, [('folder', comparable(self.pkg)), ('libraries', 'alpha.lib'), ('libraries', 'beta.lib')])
+
+    def test_library_without_a_def_beside_the_package_gives_no_folder_row(self):
+        self.set_defines('default.libraries=m\n')
+        self.assertEqual(self.write_rows(), [('libraries', 'm')])
 
     def test_rows_of_another_machine_are_not_taken(self):
         self.set_defines(f'default.defines=-DDEFAULT\n{OTHER_ROW}.defines=-DOTHER\n{OTHER_ROW}.libraries=otherlib\n')
@@ -299,6 +317,12 @@ class PackagesApply(PackageFixture):
                          ['-O2 -DOLD -DNEW=1 -DTWO -IC:/work/inc_one -IC:/work/inc_two',
                           '-lm -ldeclib',
                           'kernel.c C:/work/extra.c'])
+
+    def test_folder_row_gives_a_folder_to_search_before_its_library(self):
+        write_text(self.rows, 'folder\tC:/work/sodium\nlibraries\tadvapi32.lib\n')
+        result = run_bash(APPLY_SCRIPT, fwd(PACKAGES_SH), fwd(self.rows))
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.splitlines(), ['-O2 -DOLD', '-lm -LC:/work/sodium -ladvapi32.lib', 'kernel.c'])
 
     def test_missing_or_empty_rows_file_changes_nothing(self):
         unchanged = ['-O2 -DOLD', '-lm', 'kernel.c']

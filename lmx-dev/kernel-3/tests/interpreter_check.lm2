@@ -407,6 +407,9 @@ InterpreterCheck:
         failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Total:\n    return: int\n    run:\n        numbers :[]int [3 5 7]\n        total :int 0\n        each: (item :int) numbers\n            total := total + item\n        return: total\nLines:\n    return: int\n    run:\n        numbers :[]int [3 5 7 9]\n        total :int 0\n        each:\n            item :int\n            numbers\n            if: item = 5\n                continue\n            if: item = 9\n                break\n            total := total + item\n        return: total\nmain:\n    return: int\n    run:\n        if: Total\\run() != 15\n            return: 1\n        if: Lines\\run() != 10\n            return: 2\n        wide :long 0L\n        ys :[]int [1 2]\n        each: (y :long) ys\n            wide := wide + y\n        if: wide != 3L\n            return: 3\n        return: 0\n" 0 0)
         # an Array of no written length takes an Array of Structures: its elements are instances of its own (array_grown)
         failed := failed + InterpreterCheck\text_expected_rule_to_int\program("Point:\n    x :int 0\n    y :int 0\nmain:\n    return: int\n    run:\n        xs :[]Point\n        ys :[3]Point\n        ys[0]\\x := 1\n        ys[2]\\y := 9\n        xs := ys\n        if: length(xs) != 3 || xs[0]\\x != 1 || xs[2]\\y != 9\n            return: 1\n        ys[2]\\y := 4\n        if: xs[2]\\y != 9\n            return: 2\n        return: 0\n" 0 0)
+        # root programs: a bare return ends the program with 0; the last evaluated expression of the root is the exit value
+        failed := failed + InterpreterCheck\text_expected_to_int\root("Box:\n    a :int 0\nGive:\n    x :int\n    return: int\n    of:\n        return: x\nif: Box\\a = 0\n    return\nGive\\of(9)\n" 0)
+        failed := failed + InterpreterCheck\text_expected_to_int\root("Box:\n    a :int 1\nGive:\n    x :int\n    return: int\n    of:\n        return: x\nxs :[]int [1 2 3]\neach: (x :int) xs\n    Box\\a := Box\\a + x\nGive\\of(Box\\a)\n" 7)
         # the entry takes arguments that bear names, by the rule of a call: by, times with its default 2, plus with 0; the method answers by * 100 + times * 10 + plus
         failed := failed + InterpreterCheck\text_named_rule_to_int\given("plus" 5 "by" 3 325 0)
         failed := failed + InterpreterCheck\text_named_rule_to_int\given("by" 3 "plus" 7 327 0)
@@ -687,6 +690,39 @@ InterpreterCheck:
                     Platform\text\line(said)
                 if: flow = Interpreter\flows\returned
                     Platform\text_code\line("another value:" (cast: (int) result\magnitude))
+                Platform\text_code\line("flow" flow)
+            Memory\address\free(result)
+            Document\document\close(document)
+            if: good != 0
+                return: 0
+            return: 1
+    ---
+    # a program's ROOT run as its code: R0 takes nothing, and the last evaluated expression gives the exit value (html/LMX_semantics 17.1)
+    text_expected_to_int:
+        text :@char
+        expected :int
+        return: int
+        root:
+            own :@KernelArena Arena\chunk_size\create(4096U)
+            if: own = 0 || Types\arena_to_int\start(own) != 0
+                return: 1
+            document :@P0Document Reader\arena_source_count\read(own text Memory\text\measure(text))
+            if: document = 0 || document\code != 0 || Builder\arena_root\graph(own document\root) != 0
+                Platform\text\line("a root program of the check is refused:")
+                Platform\text\line(text)
+                return: 1
+            result :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: result = 0
+                return: 1
+            said :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(own document\root document\root 0 result @said)
+            good :int (cast: (int) (flow = Interpreter\flows\returned && result\magnitude = (cast: (ulonglong) expected)))
+            if: good = 0
+                Platform\text\line("failed program:")
+                Platform\text\line(text)
+                if: said != 0
+                    Platform\text\line(said)
+                Platform\text_code\line("another value:" (cast: (int) result\magnitude))
                 Platform\text_code\line("flow" flow)
             Memory\address\free(result)
             Document\document\close(document)

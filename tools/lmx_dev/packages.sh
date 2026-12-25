@@ -17,12 +17,18 @@
 #                  once (the package's own folder beside the library's common ones, and the machine row's beside default's), and each
 #                  folder is one more -I. `defines` and `libraries` REPLACE, because a set of switches is one whole: the switches of two
 #                  rows mixed compile what nobody wrote, and a machine row that names its switches means all of them.
+# A library the compiler has none of: a package may bring a file <library>.def beside its defines, named as the library is named in a
+# libraries row (advapi32.lib.def for advapi32.lib). The win32 TinyCC finds such a file in the -L folders by the name that a source's
+# #pragma comment(lib, "advapi32.lib") gives. So packages_write writes one folder row, the package's own folder, once and before the
+# libraries row of that library, and packages_apply turns it into -L<folder>. A library with no such file beside the package gives no folder row.
 # A path in either file is in one of two places: a path starting with ./ is in the package's own folder; any other path is from the folder
 # of the C libraries, LMX_LIBRARIES (the acceptance sets it; a package that names such a path without it is refused). A file or a folder
 # that is not there is refused, and so is a row the file cannot read. A folder or file name with a space is not taken.
 #
 # packages_write <package folder> <NAME> <rows file>  appends the resolved rows of the package to the rows file, one a line:
-#     defines<TAB>switches    include<TAB>folder    libraries<TAB>name    source<TAB>file
+#     defines<TAB>switches    include<TAB>folder    source<TAB>file
+#     folder<TAB>the package's own folder, once, before the libraries row of a library that has its .def beside the package
+#     libraries<TAB>name
 # packages_apply <rows file>  adds those rows to CFLAGS, LIBS and LMX_CSOURCES (the rows of an empty or missing file add nothing).
 
 TAB=$(printf '\t')
@@ -71,8 +77,13 @@ packages_write() (
             if [ "$kind" = defines ]; then
                 printf 'defines%s%s\n' "$TAB" "$value" >> "$pw_out" || return 2
             else
+                folder_row=0
                 for lib in $value; do
                     case $lib in */*|*\\*) echo "$pw_def: a library is a name, not a path: $lib" >&2; return 2 ;; esac
+                    if [ -f "$pw_dir/$lib.def" ] && [ "$folder_row" = 0 ]; then
+                        printf 'folder%s%s\n' "$TAB" "$pw_dir" >> "$pw_out" || return 2
+                        folder_row=1
+                    fi
                     printf 'libraries%s%s\n' "$TAB" "$lib" >> "$pw_out" || return 2
                 done
             fi
@@ -107,6 +118,7 @@ packages_apply() {
         case $pa_kind in
             defines) CFLAGS="$CFLAGS $pa_value" ;;
             include) CFLAGS="$CFLAGS -I$pa_value" ;;
+            folder) LIBS="$LIBS -L$pa_value" ;;
             libraries) LIBS="$LIBS -l$pa_value" ;;
             source) LMX_CSOURCES="$LMX_CSOURCES $pa_value" ;;
         esac

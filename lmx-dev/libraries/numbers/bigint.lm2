@@ -33,12 +33,23 @@ BigInt:
                 c.abort()
             made :bigint (cast: (bigint) ((cast: (@@) record))@)
             return: made
-    int_to_bigint:
-        value :int
+    # a machine integer beside a bigint or at its place, exactly: a signed one comes as longlong, an unsigned one as ulonglong
+    longlong_to_bigint:
+        value :longlong
+        return: bigint
+        from:
+            magnitude :ulonglong (cast: (ulonglong) value)
+            if: value < 0LL
+                magnitude := 0ULL - magnitude
+            words :@uint32_t 0
+            count :size_t c.lmx_bigint_from_magnitude((cast: (int) (value < 0LL)) magnitude @words)
+            return: BigInt\words_count_to_bigint\kept(words count)
+    ulonglong_to_bigint:
+        value :ulonglong
         return: bigint
         from:
             words :@uint32_t 0
-            count :size_t c.lmx_bigint_from_int(value @words)
+            count :size_t c.lmx_bigint_from_magnitude(0 value @words)
             return: BigInt\words_count_to_bigint\kept(words count)
     left_right_to_bigint:
         left :bigint
@@ -140,16 +151,16 @@ BigInt:
         value :@bigint
         return: bigint
         increment:
-            value@ := BigInt\left_right_to_bigint\add(value@ BigInt\int_to_bigint\from(1))
+            value@ := BigInt\left_right_to_bigint\add(value@ BigInt\longlong_to_bigint\from(1LL))
             return: value@
         decrement:
-            value@ := BigInt\left_right_to_bigint\subtract(value@ BigInt\int_to_bigint\from(1))
+            value@ := BigInt\left_right_to_bigint\subtract(value@ BigInt\longlong_to_bigint\from(1LL))
             return: value@
         take_increment:
             old :bigint value@
-            value@ := BigInt\left_right_to_bigint\add(value@ BigInt\int_to_bigint\from(1))
+            value@ := BigInt\left_right_to_bigint\add(value@ BigInt\longlong_to_bigint\from(1LL))
             return: old
         take_decrement:
             old :bigint value@
-            value@ := BigInt\left_right_to_bigint\subtract(value@ BigInt\int_to_bigint\from(1))
+            value@ := BigInt\left_right_to_bigint\subtract(value@ BigInt\longlong_to_bigint\from(1LL))
             return: old

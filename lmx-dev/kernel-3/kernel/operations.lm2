@@ -182,6 +182,11 @@ immutable:
                 left_big :int Types\arena_type_to_int\bigint_cell(arena left)
                 right_big :int Types\arena_type_to_int\bigint_cell(arena right)
                 answer\common := CommonTable\arena_left_right_to_ref_lmx\find(arena left right)
+                # an integer of any machine TYPE goes into bigint exactly, so beside a bigint the common TYPE is bigint
+                if: answer\common = 0 && left_big != 0 && right != 0 && Walk\arena_type_to_int\integral(arena right) != 0
+                    answer\common := left
+                if: answer\common = 0 && right_big != 0 && left != 0 && Walk\arena_type_to_int\integral(arena left) != 0
+                    answer\common := right
                 if: Walk\lmx_text_to_int\among(name "** **=") != 0
                     if: left_big != 0 && right != 0 && Walk\arena_type_to_int\number(arena right) != 0 && Walk\arena_type_to_ref_lmx\promoted(arena right) = Types\arena_to_ref_lmx\integer(arena)
                         answer\rule := "** is of the TYPE of its base with an int exponent"

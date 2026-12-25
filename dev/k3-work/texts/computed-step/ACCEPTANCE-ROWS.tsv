@@ -1,0 +1,5 @@
+# case	test file	entry	expected exit	note
+computed_step	computed_step.lm2	ComputedStep\run	0	a computed step of a path, p\(E)\x, p\(E), p\@f: the path goes on from the pointer that E gives in the current frame; E runs once
+refused_computed_after_call	refused_computed_after_call.lm2	RefusedComputedAfterCall\run	refused:15 a form is not written yet: a computed step after a step that runs	a step that runs before the computed one
+refused_computed_no_pointer	refused_computed_no_pointer.lm2	RefusedComputedNoPointer\run	refused:11 a computed step of a path gives no pointer	LMX_grammar, Paths, computed steps
+interpreter_computed_step	interpreter_computed_step.lm2	InterpreterComputedStep\run	0	the computed step of a path in the interpreter: read, written, its call runs once, and four refusals

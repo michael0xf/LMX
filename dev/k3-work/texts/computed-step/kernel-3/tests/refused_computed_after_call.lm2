@@ -1,0 +1,15 @@
+# a computed step begins the path anew, so a step before it that runs would run for nothing: not written yet
+RefusedComputedAfterCall:
+    import: @layout
+    Model:
+        n :int 3
+    took:
+        return: @Model
+        one:
+            return: @Model
+    ---
+    return: int
+    run:
+        f :int 5
+        return: RefusedComputedAfterCall\took\one()\(@f)
+end: RefusedComputedAfterCall

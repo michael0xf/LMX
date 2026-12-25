@@ -12,6 +12,6 @@
 
 Always this one check: `argument_expected_to_int\threaded`, the road of the build tool (Interpreter arena_tests_to_int checked): a graph made by the calling Thread in an arena of its own is run by the interpreter's Thread on another lane. In a good run the check is told by its name, `positive`; in a bad one the name is `?`, and the group shows no inputs: the interpreter's Thread does not find the names bound in that arena.
 
-Not known: the cause. A guess to be tried first: the names were written by one lane and are read by another with no barrier between (arm64 lets the reader see the letter before the writes it speaks of; x86-64 hides that). Not seen on Linux so far as I know.
+CAUSE AND MEND, by mac, 2b1527bec (dev/k3-work/mac): not a barrier, and not of the Mac. The interpreter's Thread was made on the program's arena with an empty graph of its own and started before its first letter; an empty turn ends in the collection, which swept the program's graph and its names, for nothing of that Thread held them. Now the root of the program is the graph of the Thread that runs it. After the mend, six lanes: 0 of 234. The case without a clock: interpreter_check, `idled`.
 
 `sh loop.sh FOLDER SECONDS LANE` runs `./lmx` of FOLDER again and again and counts; six of them at once show it in a minute. It appends the words to `bad.LANE` in the folder.

@@ -1,57 +1,65 @@
-# Implicit `interpreter` failures in compiled code (fifth, 25 December; for fable_pc, copy Opus) — before any code
+# Implicit `interpreter` failures in compiled code (fifth, 25 December) — approved by fable_pc, form (G)
 
 Rule: semantics :1818 (`interpreter` is an ordinary implicit failure; unhandled, it reaches the Message's root, `running = 0`), :2106 (an Array
 length not admitted fails with it in compiled L2 too), :1810-1816 (scope of a handler; rethrow from a handler goes outward).
 
-## Sites (today abort or `exit(16)`)
-Array length not admitted, or a failed resize (arrays.lm2 :531 :552 :555 :584 :586); Array copied through a null pointer (walk ~2350); null or
-missing place in a graph read (records.lm2 :294 :299 :313); `required:` input not supplied (walk ~7905); value named before computed, empty place
-read (walk ~4022, ~11068). Not failures, unchanged: no memory, a foreign thread by address, endturn outside a turn, the close deadline.
+## Sites
+Array length not admitted, or a failed resize (arrays.lm2); Array copied through a null pointer (walk); null or missing place in a graph read
+(records.lm2); `required:` input not supplied (walk); value named before computed, empty place read (walk). Not failures, unchanged: no memory,
+a foreign thread by address, endturn outside a turn, the close deadline.
 
-## Mechanism
-One kernel method `raise(reason)`, called ONLY by the code written for a program method: a kernel helper returns a code, the program's code raises
-(fable_pc 2). So no kernel work is leapt over half-done: «a graph being changed» is empty by construction.
-`raise`: the Thread's innermost catching landing → `longjmp` there; none → the Thread's turn landing (the sys.endturn road, thread.lm2 :472-489),
+## State
+Part (a), in main: a check in the method's OWN code that its own `catch` covers jumps to the handler's label (no setjmp).
+Part (b), this page: everything that has to cross calls.
+
+## Mechanism (b)
+One kernel method `raise(reason)`: the Thread's innermost landing → `longjmp` there; none → the Thread's turn landing (the sys.endturn road),
 marked failed: the reason printed, that Thread `running = 0`, the others go on; no Thread: words and exit as today.
 
-## Which handler (fable_pc 1): by region, not by method
-Only a method with a `catch: interpreter` has: `point :c.jmp_buf`, `volatile` `lm_region`, the previous landing kept. The landing is linked at
-entry and unlinked at every leave. The walk already resolves, at every call site, the handler whose scope covers it (explicit failures); it uses the
-SAME resolution at every site that may raise or call: it writes `lm_region := N` (N = that handler, 0 = none covers) where the value changes.
-At the landing: `lm_region = 0` → unlink and `raise` again (outward); else unlink FIRST (fable_pc 3, :1816), then jump to handler N's label;
-after the handler, link again and go on at the point the scope rule gives. Nothing is rolled back.
-`volatile` (fable_pc 6): L1 gets the word in declarations; every local AND formal the method writes in a catching method is volatile; places
-reached by address need nothing. `setjmp` spelled as the turn's landing (one way for Windows).
+**`setjmp` stands in a guard, never in the catching method.** For each call that stands in a region a `catch: interpreter` covers, the walk writes a
+small function: link the landing, `setjmp`, call, unlink; it answers «raised», and the method jumps to the handler covering THAT call site (known
+when the method is written). C99 7.13.2.1 speaks only of the locals of the function that calls `setjmp`; the guard changes none. So: no `volatile`
+(a `volatile` local whose address is handed on would be read through a plain lvalue, 6.7.3), no casts, no change to L1, no region marks; a failure
+thrown again from a handler goes outward by itself (no landing of this method is linked while a handler runs). A call inside an expression is taken
+out first, as calls with declared failures already are.
+Code of the method itself: inside a covered region — no leap at all, a written jump; outside every region — `raise`.
+**Not written yet** (words): a covered call in the CONDITION of a loop.
 
-## Borders a leap does not cross silently (fable_pc 2)
-- interpreted → compiled (interpreter.lm2 :8385-8410, the call by thunks, which already sets its own point for endturn): the same place links an
-  interpreter landing; a leap arrives there as the interpreter's `interpreter` failure and goes on by the interpreter's road.
-- compiled → interpreted: the interpreter returns its failure to the compiled caller as a code, which the caller's code raises.
-- THE CENTRE (fable_pc, go): a kernel method that calls program code (a served call, a piece) makes the call by thunk or by address, and that call
-  IS a landing. The leap ends THERE; the kernel caller receives a code, finishes its own work by its own road and passes the failure on by returns —
-  a kernel frame is never leapt over, whatever it holds (a letter in service, a reply owed). The Thread's turn landing is only the outermost such
-  border, not a second kind of thing. For the turn machinery serving a call: with that code the Thread stops by the turn's own path.
-- a kernel helper's code received by a KERNEL caller (a records.lm2 read asked by kernel code) is NOT an `interpreter` failure («violated kernel
-  invariants have their own diagnostics», :1823): today's words stay there. Only the code written for a program method raises.
-- a C library calling a method by its address (the entry, calls.lm2 `running`): NEVER a leap over foreign frames. The entry is the last landing;
-  what it does is today's words and exit: **not written yet** for anything better.
+## Every landing is one shape: a guard around a call
+- the guard of a covered call;
+- interpreted → compiled (interpreter.lm2, the call by thunks): a landing; the failure goes on by the interpreter's road;
+- a kernel method that calls program code (a served call, a piece): THAT call is a landing; the kernel caller receives a code, finishes its own work
+  by its own road and passes the failure on by returns — a kernel frame is never leapt over in the middle of its work. For the turn machinery
+  serving a call: the Thread stops by the turn's own path;
+- a C library calling a method by its address (calls.lm2 `running`): the entry is the last landing; what it does is today's words and exit —
+  anything better is **not written yet**. Never a leap over foreign frames.
+The Thread's turn landing is only the outermost such border.
 
-## What the leapt frames pushed, restored at the landing
-The landing chain (the landings inside are dropped by restoring the previous one). Compiled frames keep local places in the Thread's arena (no
-frame to pop; the turn's collection takes them). `running` is set only by the turn landing's path. No per-frame finalizers exist in compiled code:
-endturn runs none for the frames it abandons; a failure runs none either (the turn's end work runs after the turn's landing as after a return).
-I will re-read for held cells and the running-context row before the code and name them here if any compiled frame holds one.
+## Who may call `raise` (fable_pc, the corrected condition)
+A kernel method may `raise` only when both hold: it is its FIRST act (no store, allocation, link or call before it) and its caller is code written
+for a program method. Where a helper serves both a program and the kernel, a DOOR is split off for the program's code: check, raise, then the work;
+a kernel caller reaches the work without the door and keeps today's words (:1823). No compare on the good path anywhere. A door inside a covered
+region is a covered call like any other and goes through a guard.
 
-## Process exit (fable_pc 7)
+## What the leapt frames pushed
+Frames leapt over are those of program methods and of doors that did nothing yet. The landing chain: a guard restores the previous landing. Compiled
+frames keep local places in the Thread's arena (no frame to pop; the turn's collection takes them). `running` is set only by the turn landing's
+path. Compiled code has no per-frame finalizers: endturn runs none for the frames it abandons, and a failure runs none. Held cells and the
+running-context row: read before the code and named here, or «none».
+
+## Price
+Only where `catch: interpreter` is written: a `setjmp` for each execution of a covered call. To be given as a number: a covered call in a loop,
+nanoseconds per pass, Linux and Mac. Code without it pays nothing; product 3's seconds beside the last tree's.
+
+## Process exit
 A Thread stopped by an unhandled failure: in R0 the process ends with today's code (refused rows keep their numbers); another Thread stops alone.
 
-## Rows (each of the five kinds both interpreted and compiled, fable_pc 4)
+## Rows (each of the five kinds both interpreted and compiled)
 two handlers of `interpreter` at two levels of one method; a failure in the method's own code outside the region goes outward; caught two frames up;
-nested catchers, the inner takes; a local changed after entry and read in the handler, clang -O2 on the Mac (mac); a second Thread stopped alone
-while the first answers; a raise inside a method called by C: words and exit; a program method called by a served mail call fails unhandled — that
-Thread stops, the server's state is whole and the other Thread goes on; a handler whose own body holds a covered call that fails (a region inside a
-handler).
+nested catchers, the inner takes; a local changed after entry and read in the handler, clang -O2 on the Mac; a hidden place handed by address,
+changed in the callee and read in the handler; the loop-condition words; a door raising with no catch (the Thread stops) and with one; a second
+Thread stopped alone while the first answers; a raise inside a method called by C: words and exit; a program method called by a served mail call
+fails unhandled — that Thread stops, the server's state is whole, the other Thread goes on; a handler whose own body holds a covered call that fails.
 
 ## Proof
-Generations equal; the whole table with no row changing its answer but the new ones; the cost where nobody catches as a number — product 3's seconds
-beside the last tree's. Held cells and the running-context row: named here when read, or «none».
+Generations equal; the whole table with no row changing its answer but the new ones.

@@ -5,3 +5,10 @@
 2. value_type_of 5.7% own, no caller above 1.1% (field 1.1, name_to_ref inline 0.9, modifier 0.7, admission number 0.6, named_declared 0.6).
 3. lmx_text_to_int among 5.5%: type_word under slot_limit_into headed 2.0, node_slot_size_piece 1.4 (mended in join201).
 4. field 3.9%; NativeThunks name->number by text comparison 4.2% (text_to_int_shaped, text_text_to_int_ordered under write); words_among 1.7% (platform_name).
+
+## Tried and dropped (24 December, night): the name before the kind
+
+In declares_result and two loops of group_name_to_int_piece the cell's name asked before its kind, and no kind asked of a
+cell that is no Structure in node_slot_size_to_int_piece: fills 14.75 M -> 12.74 M, but asks of a slot's name 86.3 M ->
+94.1 M. The kind has its memo (arena\memo, 1024 entries) and a hit there asks no name, so the name first is the dearer
+order. Not shared. Call sites of cell_asked_fill: Printer field 6.4 M of 14.7 M (callers.py, callers.sh).

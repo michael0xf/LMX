@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_forms	interpreter_forms.lm2	InterpreterForms\run	0	p@\x, p[0]\x, a block headed by an Array TYPE and a call through a pointer of an outer level, in the interpreter

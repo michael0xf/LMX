@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        #Draft:
+            missing(4)
+        return: 6

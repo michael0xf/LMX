@@ -1,0 +1,9 @@
+Probe:
+    return: int
+    run:
+        n :int 0
+        ---
+            n += 1
+        ---
+        until: n >= 0
+        return: n

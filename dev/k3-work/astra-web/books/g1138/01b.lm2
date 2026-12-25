@@ -1,0 +1,9 @@
+Tree:
+    case:
+        int:
+            value :int 8
+Probe:
+    return: int
+    run:
+        x :int 1
+        return: Tree\(1 + 2)\value

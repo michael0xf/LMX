@@ -1,0 +1,17 @@
+Store:
+    calls :int 0
+    return: []int
+    make:
+        Store\calls += 1
+        return: [6 7]
+Step:
+    calls :int 0
+    return: int
+    i:
+        Step\calls += 1
+        return: 0
+Probe:
+    return: int
+    run:
+        p :@int @(Store\make()[Step\i()])
+        return: Store\calls * 10 + Step\calls

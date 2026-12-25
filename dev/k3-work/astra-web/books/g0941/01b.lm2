@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        row :[]int [2 3]
+        p :@()int @(row[0])
+        return: p@

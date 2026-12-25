@@ -1,0 +1,7 @@
+Width: 8 + 2
+Height: 3 + 2
+Area: Width * Height
+Probe:
+    return: int
+    run:
+        return: 2 * Area + 5

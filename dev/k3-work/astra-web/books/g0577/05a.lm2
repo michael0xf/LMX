@@ -1,0 +1,8 @@
+Sum:
+    return: int
+    get:
+        return: 3
+Probe:
+    return: int
+    run:
+        return: Sum\get()

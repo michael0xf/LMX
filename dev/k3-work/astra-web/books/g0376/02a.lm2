@@ -1,0 +1,9 @@
+Pack:
+    int: a b c
+    return: int
+    read:
+        return: a + 3 * b + c
+Probe:
+    return: int
+    run:
+        return: Pack\read(1 9 - 6, 4)

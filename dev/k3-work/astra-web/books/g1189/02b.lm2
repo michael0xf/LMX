@@ -1,0 +1,10 @@
+Store:
+    x :int 2
+    set:
+        Store\x := 5
+Probe:
+    return: int
+    run:
+        if: 1
+            Store\set()
+        return: Store\x

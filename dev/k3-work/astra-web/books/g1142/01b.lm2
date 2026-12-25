@@ -1,0 +1,12 @@
+Calc:
+    case:
+        int:
+            int: a b := 2
+            return: int
+            read:
+                return: a + b
+Probe:
+    return: int
+    run:
+        x :int 3
+        return: Calc\(choose(type(x)))\read(6)

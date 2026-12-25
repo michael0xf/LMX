@@ -1,0 +1,5 @@
+Doc: {title: }} a
+Probe:
+    return: int
+    run:
+        return: (cast: (int) length(@Doc))

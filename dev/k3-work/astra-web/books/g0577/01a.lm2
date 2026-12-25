@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        if: 1
+            return: 8
+        return: 2

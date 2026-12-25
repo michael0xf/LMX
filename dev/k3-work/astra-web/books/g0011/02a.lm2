@@ -1,0 +1,10 @@
+Probe:
+    return: int
+    run:
+        value :int 1
+        if: 1
+            value := 3
+        else:
+            value := 4
+        return: 0
+        return: value

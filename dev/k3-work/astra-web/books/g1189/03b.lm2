@@ -1,0 +1,10 @@
+Price:
+    qty :int
+    total :int qty * 2
+    return: int
+    read:
+        return: total
+Probe:
+    return: int
+    run:
+        return: Price\read(5)

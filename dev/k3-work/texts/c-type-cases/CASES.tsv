@@ -1,0 +1,21 @@
+# case	entry	expected	note: programs that the interpreter refused for a place or a cast of a TYPE of C (haiku, counts of 24 December: 18 for c.decContext, 1 for c.pthread_mutex_t; power_signs added by mac-numbers, a cast to @c.decQuad)
+zeroed_object	ZeroedObjectCheck\check\run	0	only: default mac; sys.c\zero gives a zeroed struct and union after a constant was read
+decimal_signs	DecimalSigns\run	0	packages: numbers; + - * / of two decimals by the library's methods; 1/3 is 34 threes
+decimal_result	NumbersDecimalResult\check\run	0	packages: numbers; a decimal as a result, received by a declaration and by :=
+decimal_places	DecimalPlaces\run	0	packages: numbers; op=, ++ and -- of a decimal place, the place computed once
+decimal_local	NumbersDecimalLocal\check\run	0	packages: numbers; a place of the system TYPE decimal: 16 bytes, by value as a local; a co
+decimal_input	NumbersDecimalInput\check\run	0	packages: numbers; a decimal as an input by value
+decimal_compare_signs	DecimalCompareSigns\run	0	packages: numbers; comparisons of two decimals and the signs of one by the library
+decimal_beside_int	DecimalBesideInt\run	0	packages: numbers; a decimal beside an int: the int to decimal by the library, then the si
+decimal_add	NumbersDecimalAdd\check\run	0	packages: numbers; two decimal inputs and a decimal result: 0.10 + 0.20 is 0.30 by the lib
+refused_no_common_type	RefusedNoCommonType\run	refused:11 there is no common TYPE for these two in RefusedNoCommonType\take\go	decimal + double: there is no common TYPE for these two
+decimal_values	NumbersDecimalValues\run	0	packages: numbers; decNumber through the C door on values of TYPE decimal
+decimal_type_keep	DecimalTypeKeep\run	0	packages: numbers; the same with a decimal returned through a sub-method
+decimal_type_array	DecimalTypeArray\run	0	packages: numbers; decimal values and decNumber called by the program, no method of the mo
+decimal_sum	NumbersDecimalSum\check\run	refused:11 the library of this method is not among the components of the build (packages: numbers) in NumbersDecimalSum\check\run	a + b on two decimals without the library in the recipe: refused by its true cause, the me
+decimal_ops	NumbersDecimalOps\run	0	packages: numbers; the library of decimal: every method, a value known beforehand
+decimal_field_minus	DecimalField\run	0	packages: numbers; negative numerals at decimal fields: the bytes decNumber makes of the s
+decimal_field	DecimalField\run	0	packages: numbers; a written value of a decimal field is a record of the bytes decNumber m
+decimal_compare	NumbersDecimalCompare\run	0	packages: numbers; decQuad compare against double: 0.1 + 0.2 = 0.3 in decimal
+operator_branches	NumbersOperatorBranches\run	0	packages: numbers; the case branches of + and < by the TYPE, chosen by choose
+power_signs	PowerSigns\run	0	packages: numbers; ** with an int exponent of every machine number and of decimal

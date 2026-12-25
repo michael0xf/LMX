@@ -35,6 +35,27 @@ CommanderCheck:
             if: CommanderCheck\expression\same("-." 0) = 0 || CommanderCheck\expression\same("sin(2)" 0) = 0
                 return: 7
             c.puts("November precedence, decimal128, invalid input OK")
+            launchers :@ CommanderTools\list\open("launchers" 1)
+            if: launchers = 0 || CommanderTools\rows\count(launchers) != 2
+                return: 50
+            if: c.strcmp(CommanderTools\entry\label(launchers 0) "Пример") != 0 || c.strcmp(CommanderTools\entry\file(launchers 0) "demo.desktop") != 0
+                return: 51
+            if: c.strcmp(CommanderTools\entry\icon(launchers 0) "demo") != 0 || c.strcmp(CommanderTools\entry\icon(launchers 1) "") != 0
+                return: 52
+            count :size_t 0U
+            image :@char CommanderTools\thumbnail\png(launchers 0 "theme" @count)
+            if: image = 0 || count != 68U
+                return: 53
+            file :@c.FILE c.fopen("chosen.png" "wb")
+            if: file = 0 || c.fwrite(image 1U count file) != count || c.fclose(file) != 0
+                return: 54
+            c.free(image)
+            if: CommanderTools\thumbnail\png(launchers 1 "theme" @count) != 0 || count != 0U
+                return: 55
+            if: CommanderTools\thumbnail\png(launchers 0 "invalid" @count) != 0 || CommanderTools\thumbnail\png(launchers 0 "escape" @count) != 0
+                return: 56
+            CommanderTools\rows\close(launchers)
+            c.puts("PNG bytes, dimension limit, icon path rejection and symlink filtering OK")
             apps :@ CommanderTools\list\open("apps" 1)
             if: apps = 0 || CommanderTools\rows\count(apps) != 2
                 return: 10

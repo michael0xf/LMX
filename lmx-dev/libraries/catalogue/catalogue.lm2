@@ -18,7 +18,7 @@ os:
 # WHAT AN AGENT MAY SEE, said here once. Of the rows only the public inputs of the application, its files src/program.lm2, src/recipe.lm2 and src/modules/NAME.lm2, with
 # their hashes. Of their cells only the roots of the modules: a Frame at the root of a file that is not `include` nor `import`, with no type and no value. The methods
 # under those roots whose paths are NAME\NAME and longer; the calls between such methods; the names resolved in those modules, each word a NAME or empty. No literal, no
-# diagnostic, no call of the kernel. Of signatures, those of the public methods with their inputs named by a NAME or by nothing; of the calls that no method makes, those
+# diagnostic, no call of the kernel. An explicit build opt-in adds the verified source lines. Of signatures, those of the public methods with their inputs named by a NAME or by nothing; of the calls that no method makes, those
 # to public methods. A NAME is [A-Za-z_][A-Za-z_0-9]*. A TYPE stands as its source writes it, extents and counts included (`[4]int` is not `[]int`): what is hidden is values,
 # the literals of DATA and of code, never the spelling of a TYPE. The walk must have gone over everything with nothing refused, unwritten or unknown, the reader
 # must have read every file, and the files must stand as the walk read them.
@@ -522,12 +522,50 @@ stood:
         bytes :@char Platform\path_out_count\read((cast: (@char) path) @size)
         if: bytes = 0
             return: 1
+        bad :int catalogue\fingerprint\write(bytes size hash)
+        Memory\address\free(bytes)
+        length@ := size
+        return: bad
+fingerprint:
+    bytes :@char
+    size :size_t
+    hash :@char
+    return: int
+    write:
         crc :uint32_t 0U
         if: Catalogue\crc32\hash(bytes size @crc) != 0
             return: 1
         c.snprintf(hash 9U "%08x" (cast: (uint) crc))
-        length@ := size
-        Memory\address\free(bytes)
+        return: 0
+source_lines:
+    statement :@
+    number :longlong
+    bytes :@char
+    size :size_t
+    return: int
+    save:
+        line :longlong 1LL
+        from :size_t 0U
+        while: from < size
+            stop :size_t from
+            while: stop < size && bytes[stop] != '\n'
+                stop += 1U
+            end :size_t stop
+            if: stop < size && end > from && bytes[end - 1U] = '\r'
+                end -= 1U
+            if: catalogue\put\number(statement 1 0 number) != 0 || catalogue\put\number(statement 2 0 line) != 0
+                return: 1
+            value :@char catalogue\text\kept(bytes + from end - from)
+            if: value = 0
+                return: 1
+            bad :int catalogue\put\text(statement 3 value 0LL)
+            c.free(value)
+            if: bad != 0
+                return: 1
+            if: catalogue\stepped\write(statement) != 0
+                return: 1
+            line += 1LL
+            from := stop + 1U
         return: 0
 start:
     return: int
@@ -555,6 +593,15 @@ start:
         if: catalogue.direct\present("src") = 0 || catalogue.direct\present("src/modules") = 0 || catalogue.direct\present("src/recipe.lm2") = 0
             return: catalogue\said\line("the build tree must contain its own inputs" 5)
         base :size_t c.strlen(@here[0])
+        setting :@char c.getenv("LMX_CATALOGUE_SOURCE")
+        publish_source :int (cast: (int) (setting != 0 && c.strcmp(setting "1") = 0))
+        save_lines :@ 0
+        if: publish_source
+            if: catalogue\db\run(db "create table source_line(file integer, line integer, text text not null, primary key(file,line))") != 0
+                return: catalogue\said\line("source lines cannot be prepared" 4)
+            save_lines := db.sqlite\db_text_to_ref\prepare(db "insert into source_line values(?1,?2,?3)")
+            if: save_lines = 0
+                return: catalogue\said\line("source lines cannot be prepared" 4)
         each :@ db.sqlite\db_text_to_ref\prepare(db "select number,hash,length,path from source order by number")
         stand :@ db.sqlite\db_text_to_ref\prepare(db "insert into stood(number,relative,hash,length) values(?1,?2,?3,?4)")
         if: each = 0 || stand = 0
@@ -577,12 +624,28 @@ start:
                 slash += 1U
             now :[16]char
             count :size_t 0U
-            if: catalogue.direct\present(relative) = 0 || catalogue\stood\read(relative @now[0] @count) != 0 || c.strcmp(@now[0] hash) != 0 || (cast: (longlong) count) != length
+            if: catalogue.direct\present(relative) = 0
                 return: catalogue\said\line("a source changed since it was translated" 5)
+            input :@char Platform\path_out_count\read(relative @count)
+            if: input = 0
+                return: catalogue\said\line("a source changed since it was translated" 5)
+            if: catalogue\fingerprint\write(input count @now[0]) != 0 || c.strcmp(@now[0] hash) != 0 || (cast: (longlong) count) != length
+                Memory\address\free(input)
+                return: catalogue\said\line("a source changed since it was translated" 5)
+            saved :int 0
+            if: publish_source
+                saved := 1
+                if: c.memchr(input 0 count) = 0
+                    saved := catalogue\source_lines\save(save_lines number input count)
+            Memory\address\free(input)
+            if: saved != 0
+                return: catalogue\said\line("source lines are not written" 4)
             if: (catalogue\put\number(stand 1 0 number) | catalogue\put\text(stand 2 relative 0LL) | catalogue\put\text(stand 3 hash 0LL) | catalogue\put\number(stand 4 0 length) | catalogue\stepped\write(stand)) != 0
                 return: catalogue\said\line("a source is not written" 4)
         db.sqlite\statement_to_int\finalize(each)
         db.sqlite\statement_to_int\finalize(stand)
+        if: publish_source
+            db.sqlite\statement_to_int\finalize(save_lines)
         listing :@ db.sqlite\db_text_to_ref\prepare(db "insert into listing(path) values(?1)")
         if: listing = 0 || catalogue\listed\tree(db "src" listing) != 0
             return: catalogue\said\line("the tree src is not listed" 5)
@@ -639,6 +702,9 @@ start:
         public :@char "insert into pub.walk_source select number, relative, hash, length from stood order by number; insert into pub.walk_listing select path from listing; insert into pub.walk_recipe select path, hash, length from recipe; insert into pub.node select file, id, 0, idx, 'frame', number, 0, name, '', '' from cell; insert into pub.method select number, case when substr(path,1,instr(path,char(92))-1) in (select c.name from cell c join stood s on s.number=c.file where s.relative='src/'||c.name||'/'||c.name||'.lm2') then substr(path,1,instr(path,char(92))-1)||'.'||substr(path,instr(path,char(92))+1) else path end from method where named=1 and substr(path,1,instr(path,char(92))-1) in (select name from cell) order by rowid; insert into pub.call select caller, callee from call where caller in (select number from pub.method) and callee in (select number from pub.method) order by rowid; insert into pub.binding select module, holder, method, name, level, idx from (select distinct module, holder, method, name, level, idx from binding where named=1 and module in (select name from cell)) order by 1,2,3,4,5,6; insert into pub.signature select method, idx, name, type from signature where method in (select number from pub.method) and method not in (select method from signature where named=0) order by method, idx; insert into pub.outside_call select distinct method, origin from outside_call where method in (select number from pub.method) order by method, origin"
         if: bad != 0 || catalogue\db\run(db public) != 0
             return: catalogue\said\line("the rows are not published" 7)
+        if: publish_source
+            if: catalogue\db\run(db "create table pub.source_line(file integer not null references file(id), line integer not null, text text not null, primary key(file,line)); insert into pub.source_line select file,line,text from main.source_line; pragma pub.user_version = 7") != 0
+                return: catalogue\said\line("source lines are not published" 7)
         counted :@ db.sqlite\db_text_to_ref\prepare(db "select (select count(*) from pub.file), (select count(*) from pub.method), (select count(*) from pub.call), (select count(*) from pub.binding)")
         if: counted = 0 || db.sqlite\statement_to_int\step(counted) != db.sqlite\code\row() || db.sqlite\statement_column_to_int\column(counted 1) = 0
             return: catalogue\said\line("no method of a module is reached" 7)

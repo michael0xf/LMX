@@ -1,20 +1,41 @@
-# apply.py KERNEL_DIR LIST [--write] (haiku, 25 December 2026; Opus's order: the plain sentences of the refusals of walk.lm2).
-# Each row of kind `site` in the finder's list (dev/k3-work/finder/REFUSAL-NAMES-20261225.tsv) names one refusal of walk.lm2 by its
-# decisive condition (the `if:` line) and its proposed sentence. The script finds that condition by its text (never by the line number,
-# which belongs to an older base), then replaces the string literal of the refusal that follows it (`state\rule := "..."` or
-# `note(state "...")`) within the next 12 lines. Nothing else in the file changes. Without --write it only reports.
-# A site whose condition is found 0 or 2+ times, or whose literal is not in reach, is reported and not changed.
+# apply.py KERNEL_DIR LIST [--write]   (haiku, 25 December 2026)
+#
+# Places finder's plain sentences (dev/k3-work/finder/REFUSAL-NAMES-20261225.tsv, rows of kind `site`) into walk.lm2, but only where
+# the refusal keeps its text as the message: the SENTENCE literal `state\rule := "..."` (state_rule_to_int: the refusal goes to `errors`).
+#
+# A KEY literal `note(state "word")` (state_form_to_int) is NOT changed. Its word is the form name stored as state\form and printed as
+# `unwritten`; kernel tests and the acceptance table name 27 of the 106 distinct words, so changing a key changes what they check.
+# Those sites are HELD and listed for a decision (REPORT-walk-20261225.tsv, status `held-key`).
+#
+# A site is placed only when (a) its decisive condition text is found exactly once in walk.lm2 (after narrowing by its method path),
+# (b) the first literal within the next 12 lines is a sentence literal, (c) that literal is not already taken by another site, and
+# (d) the proposed sentence has no backslash and no double quote (so the L2 string needs no escape). Nothing else is changed.
+# Without --write it only reports. Line numbers in the list are not used: they belong to an older base.
 import csv
 import os
 import re
 import sys
 
 KIND = "site"
-LITERAL = re.compile(r'(state\\rule := "|note\(state ")((?:[^"\\]|\\.)*)"')
+SENTENCE = re.compile(r'state\\rule := "((?:[^"\\]|\\.)*)"')
+KEY = re.compile(r'note\(state "((?:[^"\\]|\\.)*)"\)')
+HEADER = re.compile(r"^(\s*)([A-Za-z_][A-Za-z0-9_]*):\s*$")
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-def sentence_literal(text):
-    return text.replace("\\", "\\\\").replace('"', '\\"')
+def first_literal(lines, i):
+    for k in range(i + 1, min(i + 13, len(lines))):
+        s = SENTENCE.search(lines[k])
+        if s:
+            return k, "sentence", s
+        n = KEY.search(lines[k])
+        if n:
+            return k, "key", n
+    return None
+
+
+def unescaped_quotes(s):
+    return len(re.findall(r'(?<!\\)"', s))
 
 
 def main():
@@ -22,88 +43,90 @@ def main():
     write = "--write" in sys.argv
     walk_path = os.path.join(kernel_dir, "walk.lm2")
     with open(list_path, encoding="utf-8", newline="") as handle:
-        rows = list(csv.DictReader(handle, delimiter="\t"))
-    sites = [r for r in rows if r["kind"] == KIND]
+        sites = [r for r in csv.DictReader(handle, delimiter="\t") if r["kind"] == KIND]
     with open(walk_path, encoding="utf-8", newline="") as handle:
-        lines = handle.read().split("\n")
-    headers = re.compile(r"^(\s*)([A-Za-z_][A-Za-z0-9_]*):\s*$")
+        original = handle.read().split("\n")
+    lines = list(original)
     known = set()
     for line in lines:
-        m = headers.match(line)
+        m = HEADER.match(line)
         if m:
             known.add(m.group(2))
 
     def enclosing(i):
-        # the names of the headers above line i that enclose it (nearest first, by decreasing indentation)
+        # the header names above line i that enclose it (nearest first, by decreasing indentation)
         names = set()
-        threshold = len(lines[i]) - len(lines[i].lstrip())
+        indent = len(lines[i]) - len(lines[i].lstrip())
         for k in range(i - 1, -1, -1):
-            m = headers.match(lines[k])
-            if m and len(m.group(1)) < threshold:
+            m = HEADER.match(lines[k])
+            if m and len(m.group(1)) < indent:
                 names.add(m.group(2))
-                threshold = len(m.group(1))
-                if threshold == 0:
+                indent = len(m.group(1))
+                if indent == 0:
                     break
         return names
 
-    done, missing, ambiguous, unreached = [], [], [], []
-    used_lines = set()
-    # sites that share a condition and a method: the k-th of them (by the list's line order) takes the k-th hit (by file order)
-    groups = {}
-    for row in sites:
-        key = (row["condition_decisive"].strip(), row["method_of_note"])
-        groups.setdefault(key, []).append(row)
-    rank_of = {}
-    for key, members in groups.items():
-        members.sort(key=lambda r: int(r["line"]))
-        cond, method = key
-        path = [p.strip() for p in method.split(">") if p.strip()]
-        path = [p for p in path if p in known]
-        hits = [i for i, line in enumerate(lines) if cond and cond in line]
-        if len(hits) > 1:
-            hits = [i for i in hits if set(path) <= enclosing(i)]
-        if len(hits) == len(members):
-            for rank, row in enumerate(members):
-                rank_of[id(row)] = hits[rank]
+    report = []  # one row per site: word, list line, status, detail
+    used = set()
+    counts = {}
     for row in sites:
         cond = row["condition_decisive"].strip()
-        path = [p.strip() for p in row["method_of_note"].split(">") if p.strip()]
-        path = [p for p in path if p in known]
-        if id(row) in rank_of:
-            hits = [rank_of[id(row)]]
-        else:
-            hits = [i for i, line in enumerate(lines) if cond and cond in line]
-            if len(hits) > 1:
-                hits = [i for i in hits if set(path) <= enclosing(i)]
-        if len(hits) == 0:
-            missing.append(row["word"] + " " + cond[:80])
+        proposed = row["proposed_sentence"].strip()
+        path = {p.strip() for p in row["method_of_note"].split(">") if p.strip()} & known
+        hits = [i for i, line in enumerate(lines) if cond and cond in line]
+        if len(hits) > 1:
+            narrowed = [i for i in hits if path <= enclosing(i)]
+            if narrowed:
+                hits = narrowed
+        label = row["word"] + " / list line " + row["line"] + " / " + cond[:70]
+
+        def record(status, detail=""):
+            counts[status] = counts.get(status, 0) + 1
+            report.append((row["word"], row["line"], status, detail))
+
+        if not hits:
+            record("missing", label)
             continue
         if len(hits) > 1:
-            ambiguous.append(row["word"] + " " + cond[:80] + " x" + str(len(hits)))
+            record("ambiguous", label + " x" + str(len(hits)))
             continue
-        i = hits[0]
-        target = None
-        for j in range(i + 1, min(i + 13, len(lines))):
-            found = LITERAL.search(lines[j])
-            if found:
-                target = (j, found)
-                break
-        if target is None:
-            unreached.append(row["word"] + " " + cond[:80])
+        found = first_literal(lines, hits[0])
+        if found is None:
+            record("unreached", label)
             continue
-        j, found = target
-        if j in used_lines:
-            unreached.append("SHARED-LITERAL " + row["word"] + " line " + str(j + 1) + " " + cond[:60])
+        k, kind, match = found
+        if kind == "key":
+            record("held-key", "key " + match.group(1) + " at line " + str(k + 1) + " / " + proposed[:120])
             continue
-        used_lines.add(j)
-        new_literal = sentence_literal(row["proposed_sentence"].strip())
-        lines[j] = lines[j][:found.start(2)] + new_literal + lines[j][found.end(2):]
-        done.append((row["word"], j + 1, found.group(2)[:70], row["proposed_sentence"][:70]))
-    print("sites", len(sites), "found and replaced", len(done), "missing", len(missing), "ambiguous", len(ambiguous), "unreached", len(unreached))
-    for label, items in (("MISSING", missing), ("AMBIGUOUS", ambiguous), ("UNREACHED", unreached)):
-        for item in items[:12]:
-            print(label, item[:150])
+        if k in used:
+            record("shared-literal", "line " + str(k + 1) + " / " + label)
+            continue
+        if "\\" in proposed or '"' in proposed:
+            record("held-escape", proposed[:120])
+            continue
+        used.add(k)
+        old = match.group(1)
+        lines[k] = lines[k][:match.start(1)] + proposed + lines[k][match.end(1):]
+        record("placed", "line " + str(k + 1) + " / old " + old[:60] + " / new " + proposed[:80])
+
+    # the checks before anything is written: only the placed lines may differ, each keeps its quote count
+    changed = [k for k in range(len(lines)) if lines[k] != original[k]]
+    placed_n = counts.get("placed", 0)
+    bad = [k + 1 for k in changed if unescaped_quotes(lines[k]) != unescaped_quotes(original[k])]
+    print("sites", len(sites), " ".join(sorted(f"{s}={n}" for s, n in counts.items())))
+    print("changed lines", len(changed), "placed", placed_n, "quote mismatches", len(bad), bad[:5])
+    ok = len(changed) == placed_n and not bad
+    print("checks", "OK" if ok else "FAILED")
+    out = os.path.join(HERE, "REPORT-walk-20261225.tsv")
+    with open(out, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write("word\tlist_line\tstatus\tdetail\n")
+        for word, lst, status, detail in report:
+            handle.write("%s\t%s\t%s\t%s\n" % (word, lst, status, detail.replace("\t", " ").replace("\n", " ")))
+    print("report", out)
     if write:
+        if not ok:
+            print("NOT WRITTEN: checks failed")
+            return
         with open(walk_path, "w", encoding="utf-8", newline="") as handle:
             handle.write("\n".join(lines))
         print("written", walk_path)

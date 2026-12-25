@@ -1,0 +1,83 @@
+include: "<stddef.h>"
+
+# THE TYPE OF AN EXPRESSION TOLD WITHOUT EVALUATING IT, IN THE INTERPRETER (24 December 2026): for the branch of a conditional that is not chosen, and for `choose(type(EXPRESSION))`. A method named there is not
+# called: `h` counts. Each case is a text of its own. The number of the case that failed, 0 where all are right
+InterpreterTold:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        # choose name
+        if: InterpreterTold\text_expected\gives("kinds:\n    case:\n        int:\n            return: int\n            of:\n                return: 1\n        ---\n        long:\n            return: int\n            of:\n                return: 3\n        ---\n        longlong:\n            return: int\n            of:\n                return: 5\n        ---\n    ---\n---\nmain:\n    return: int\n    run:\n        a :long 1\n        return: kinds\\(choose(type(a)))\\of()\n" 3ULL) = 0
+            return: 1
+        # choose cast
+        if: InterpreterTold\text_expected\gives("kinds:\n    case:\n        int:\n            return: int\n            of:\n                return: 1\n        ---\n        long:\n            return: int\n            of:\n                return: 3\n        ---\n        longlong:\n            return: int\n            of:\n                return: 5\n        ---\n    ---\n---\nmain:\n    return: int\n    run:\n        a :int 1\n        return: kinds\\(choose(type((cast: (long) (a + 1)))))\\of()\n" 3ULL) = 0
+            return: 2
+        # choose a + w
+        if: InterpreterTold\text_expected\gives("kinds:\n    case:\n        int:\n            return: int\n            of:\n                return: 1\n        ---\n        long:\n            return: int\n            of:\n                return: 3\n        ---\n        longlong:\n            return: int\n            of:\n                return: 5\n        ---\n    ---\n---\nmain:\n    return: int\n    run:\n        a :int 1\n        w :longlong 2\n        return: kinds\\(choose(type(a + w)))\\of()\n" 5ULL) = 0
+            return: 3
+        # choose comparison
+        if: InterpreterTold\text_expected\gives("kinds:\n    case:\n        int:\n            return: int\n            of:\n                return: 1\n        ---\n        long:\n            return: int\n            of:\n                return: 3\n        ---\n        longlong:\n            return: int\n            of:\n                return: 5\n        ---\n    ---\n---\nmain:\n    return: int\n    run:\n        w :long 2\n        return: kinds\\(choose(type(w > 1)))\\of()\n" 1ULL) = 0
+            return: 4
+        # choose call, not called
+        if: InterpreterTold\text_expected\gives("kinds:\n    case:\n        int:\n            return: int\n            of:\n                return: 1\n        ---\n        long:\n            return: int\n            of:\n                return: 3\n        ---\n        longlong:\n            return: int\n            of:\n                return: 5\n        ---\n    ---\n---\nG:\n    n :int 0\n    v :long 8\n    get:\n        p :@int\n        return: long\n        one:\n            p@ := p@ + 1\n            return: 7\n    ---\n---\nmain:\n    return: int\n    run:\n        h :int 0\n        k :int kinds\\(choose(type(G\\get\\one(@h))))\\of()\n        return: k * 10 + h\n" 30ULL) = 0
+            return: 5
+        # ? call not chosen
+        if: InterpreterTold\text_expected\gives("G:\n    n :int 0\n    v :long 8\n    get:\n        p :@int\n        return: long\n        one:\n            p@ := p@ + 1\n            return: 7\n    ---\n---\nmain:\n    return: int\n    run:\n        h :int 0\n        x :long 1 ? 4 : G\\get\\one(@h)\n        return: (cast: (int) x) * 10 + h\n" 40ULL) = 0
+            return: 6
+        # ? call chosen
+        if: InterpreterTold\text_expected\gives("G:\n    n :int 0\n    v :long 8\n    get:\n        p :@int\n        return: long\n        one:\n            p@ := p@ + 1\n            return: 7\n    ---\n---\nmain:\n    return: int\n    run:\n        h :int 0\n        x :long 0 ? 4 : G\\get\\one(@h)\n        return: (cast: (int) x) * 10 + h\n" 71ULL) = 0
+            return: 7
+        # ? path
+        if: InterpreterTold\text_expected\gives("G:\n    n :int 0\n    v :long 8\n    get:\n        p :@int\n        return: long\n        one:\n            p@ := p@ + 1\n            return: 7\n    ---\n---\nmain:\n    return: int\n    run:\n        return: (cast: (int) (1 ? G\\v : 2))\n" 8ULL) = 0
+            return: 8
+        # ? casts
+        if: InterpreterTold\text_expected\gives("main:\n    return: int\n    run:\n        return: (cast: (char) 6) ? (cast: (char) 6) : (cast: (char) 4)\n" 6ULL) = 0
+            return: 9
+        # ? fractions
+        if: InterpreterTold\text_expected\gives("main:\n    return: int\n    run:\n        d :double (6.5 > 2.0) ? 6.5 : 2.0\n        return: (cast: (int) (d * 2.0))\n" 13ULL) = 0
+            return: 10
+        # ? fraction and int
+        if: InterpreterTold\text_expected\gives("main:\n    return: int\n    run:\n        d :double 1 ? 6.5 : 2\n        return: (cast: (int) (d * 2.0))\n" 13ULL) = 0
+            return: 11
+        # ? minus
+        if: InterpreterTold\text_expected\gives("main:\n    return: int\n    run:\n        x :int 4\n        return: (0 ? x : -x) + 9\n" 5ULL) = 0
+            return: 12
+        # ? unsigned common
+        if: InterpreterTold\text_expected\gives("main:\n    return: int\n    run:\n        u :uint 1U\n        x :int -1\n        return: (cast: (int) ((1 ? x : u) > 5))\n" 1ULL) = 0
+            return: 13
+        # a branch whose TYPE nobody can tell is refused, not guessed
+        if: InterpreterTold\text_expected\gives("main:\n    return: int\n    run:\n        x :int 1\n        return: x ? 4 : nowhere\n" 0ULL "a conditional whose other branch has no TYPE that is told without evaluating it is not interpreted yet") = 0
+            return: 14
+        return: 0
+end: InterpreterTold

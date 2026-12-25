@@ -132,4 +132,37 @@ lay('''                        if: Interpreter\\state_type_to_ref_lmx\\element(s
                                 return: Interpreter\\flows\\memory
                             made :int Interpreter\\state_slot_name_record_to_int\\declare(state slot label own)
 ''')
-open(p,'w',encoding='utf-8',newline='').write(t.replace('\n','\r\n') if crlf else t); print('interpreter.lm2 4')
+# a place that a frame holds for a declaration further up is not nearer than a record of the name that has come between meanwhile (machine code edits the graph: interpreter_kept)
+lay('''                at :@InterpreterFrame state\\frame
+                while: at != 0 && Interpreter\\frame_name_to_ref_ref\\place(state\\arena at label) = 0
+                    at := at\\parent
+                if: at = 0 || at = state\\frame
+                    return: 0
+''','''                at :@InterpreterFrame state\\frame
+                held :@InterpreterFrame 0
+                position :size_t 0U
+                while: at != 0 && held = 0
+                    placed :@@ Interpreter\\frame_name_to_ref_ref\\place(state\\arena at label)
+                    if: placed != 0
+                        held := at
+                        position := (cast: (size_t) (placed - (cast: (@@) at\\places\\storage)))
+                    else:
+                        link :@InterpreterLink Interpreter\\frame_name_to_ref_InterpreterLink\\bound(at label)
+                        if: link != 0
+                            held := link\\frame
+                            position := link\\position
+                        else:
+                            at := at\\parent
+                if: at = 0 || at = state\\frame
+                    return: 0
+                declared :@@ (cast: (@@) held\\declarers[position])
+                if: declared = slot
+                    return: 0
+                further :@KernelLmx held\\group\\parent
+                while: further != 0
+                    its_cells :@@ (cast: (@@) further\\storage)
+                    if: declared >= its_cells && declared < its_cells + length(further)
+                        return: 1
+                    further := further\\parent
+''')
+open(p,'w',encoding='utf-8',newline='').write(t.replace('\n','\r\n') if crlf else t); print('interpreter.lm2 5')

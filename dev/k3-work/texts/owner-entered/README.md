@@ -10,9 +10,12 @@
 ## How (interpreter.lm2)
 - At the start of an activation (`state_group_method_to_int` started) each outer name that no active owner has takes the place that a CALLER holds for the same declaring cell, by a link, as `context:` has it (`state_slot_label_to_int` shared); only where none holds it is a copy made from the graph.
 - The list of a method's outer names has also those that the methods it calls need and it does not name (`state_group_method_head_to_int` below), by the walk's own question `needed`, so that the entering call begins with them: a path that writes the graph meanwhile does not change them.
+- A record of the name that comes to stand NEARER while the call lasts (machine code edits the graph) wins over a place held for a further one (`nearer`).
 - Left as it was: a method that has an own place of that very name (an input `base`) holds nothing for the outer `base`: two calls below it make two places. Arrays of an outer level are refused by words, as before.
 
 ## Rows
 `owner_entered` (compiled) and `interpreter_owner_entered`: the write of the caller seen below (12); two calls below one outside call share (100); two outside calls do not (90); a path written before the bare read (40) and before a call below (45); a recursion (90). Before the mend the interpreter had four of the six wrong. `stale_*` of percall give the table's answers by the second count.
 
-PROOF: not begun.
+`interpreter_kept`, the fifth text, now wants 505 for 508: machine code puts 8 into the record while `run`, which has entered the owner's text from outside, lasts; the place begun with 5 is what `read` below it has. The compiled program answers so too (55 for 58 in a program of that shape). fable_pc and opus are told.
+
+PROOF (RP27, over 214, after the five): running, not ended.

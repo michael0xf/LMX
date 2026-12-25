@@ -1,0 +1,131 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+
+# MACHINE CODE CHANGES THE GRAPH BETWEEN TWO CALLS OF ONE INTERPRETED METHOD (24 December 2026): the interpreter keeps for a method the outer names its code has, and must see the change. The text calls the compiled method `changed`, which puts
+# another value into a record or gives a cell another name. The number of the case that failed, 0 where all are right
+InterpreterKept:
+    import: @layout
+    Held:
+        text :@KernelLmx 0
+        value :int 5
+        other :int 8
+        spare :int 6
+    ---
+    number_to_int:
+        number :int
+        return: int
+        # 0 where the change was made
+        changed:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            holder :@KernelLmx (cast: (@KernelLmx) @Held)
+            program :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) holder\storage))[0])
+            slot :@@ 0
+            word :@char 0
+            if: number = 1
+                slot := InterpreterKept\arena_holder_word_to_ref_ref\deep(arena holder "value" 0)
+                from :@@ InterpreterKept\arena_holder_word_to_ref_ref\deep(arena holder "other" 0)
+                if: from = 0 || slot = 0
+                    return: 1000
+                (cast: (@int) slot@)[0] := (cast: (@int) from@)[0]
+                return: 0
+            if: number = 2
+                slot := InterpreterKept\arena_holder_word_to_ref_ref\deep(arena holder "spare" 0)
+                word := "added"
+            if: number = 3
+                slot := InterpreterKept\arena_holder_word_to_ref_ref\deep(arena program "near" 0)
+                word := "value"
+            if: number = 4
+                slot := InterpreterKept\arena_holder_word_to_ref_ref\deep(arena program "value" 1)
+                word := "other"
+            if: number = 0
+                return: 0
+            if: slot = 0 || word = 0
+                return: 2000
+            if: Names\arena_slot_record\rename(arena slot Names\arena_bytes_count\intern(arena word Memory\text\measure(word))) != 0
+                return: 3000
+            return: 0
+    ---
+    arena_holder_word_to_ref_ref:
+        arena :@KernelArena
+        holder :@KernelLmx
+        word :@char
+        below :int
+        return: @@
+        # the first cell of the name in holder, and with below 1 in what stands under it; 0 where there is none
+        deep:
+            name :@KernelLmx Names\arena_bytes_count\intern(arena word Memory\text\measure(word))
+            cells :@@ (cast: (@@) holder\storage)
+            at :size_t 0U
+            while: at < length(holder)
+                if: Names\arena_slot\lookup(arena cells + at) = name
+                    return: cells + at
+                if: below != 0 && cells[at] != 0
+                    if: Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
+                        under :@@ InterpreterKept\arena_holder_word_to_ref_ref\deep(arena (cast: (@KernelLmx) cells[at]) word 1)
+                        if: under != 0
+                            return: under
+                at := at + 1U
+            return: 0
+    ---
+    text_first_second_expected:
+        text :@char
+        first :@
+        second :@
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        # 1 where the text comes from outside
+        outside :int 0
+        return: int
+        # 1 where the text, in which %llu stands for the two addresses, gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            written :@char (cast: (@char) Memory\count_size\allocate(2000U 1U))
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: written = 0 || value = 0
+                return: 0
+            c.snprintf(written 2000U text (cast: (ulonglong) (cast: (uintptr_t) first)) (cast: (ulonglong) (cast: (uintptr_t) second)))
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena written Memory\text\measure(written) @refused)
+            if: graph = 0
+                return: 0
+            group :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) graph\storage))[0])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            holder :@KernelLmx (cast: (@KernelLmx) @Held)
+            cells :@@ (cast: (@@) holder\storage)
+            before :@ cells[0]
+            group\parent := holder
+            if: outside = 0
+                cells[0] := (cast: (@) group)
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            cells[0] := before
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            Memory\address\free(written)
+            return: right
+    return: int
+    run:
+        if: InterpreterKept\text_first_second_expected\gives("main:\n    import: @layout\n    near :int 3\n    return: int\n    read:\n        which :int\n        return: int\n        of:\n            if: which = 1\n                return: added\n            return: value\n    ---\n    run:\n        a :int read\\of(0)\n        done :int InterpreterKept\\number_to_int\\changed(0)\n        return: a * 100 + read\\of(0) + done\n" (cast: (@) 0) (cast: (@) 0) 505ULL) = 0
+            return: 1
+        # a nearer record of the name: a cell of `main` takes the name `value`
+        if: InterpreterKept\text_first_second_expected\gives("main:\n    import: @layout\n    near :int 3\n    return: int\n    read:\n        which :int\n        return: int\n        of:\n            if: which = 1\n                return: added\n            return: value\n    ---\n    run:\n        a :int read\\of(0)\n        done :int InterpreterKept\\number_to_int\\changed(3)\n        return: a * 100 + read\\of(0) + done\n" (cast: (@) 0) (cast: (@) 0) 503ULL) = 0
+            return: 2
+        # a cell deep in the code of the method: it reads another name
+        if: InterpreterKept\text_first_second_expected\gives("main:\n    import: @layout\n    near :int 3\n    return: int\n    read:\n        which :int\n        return: int\n        of:\n            if: which = 1\n                return: added\n            return: value\n    ---\n    run:\n        a :int read\\of(0)\n        done :int InterpreterKept\\number_to_int\\changed(4)\n        return: a * 100 + read\\of(0) + done\n" (cast: (@) 0) (cast: (@) 0) 508ULL) = 0
+            return: 3
+        # a level above gets a name that the code has and nothing bore
+        if: InterpreterKept\text_first_second_expected\gives("main:\n    import: @layout\n    near :int 3\n    return: int\n    read:\n        which :int\n        return: int\n        of:\n            if: which = 1\n                return: added\n            return: value\n    ---\n    run:\n        a :int read\\of(0)\n        done :int InterpreterKept\\number_to_int\\changed(2)\n        return: a * 100 + read\\of(1) + done\n" (cast: (@) 0) (cast: (@) 0) 506ULL) = 0
+            return: 4
+        # the record in the cell has another value: `run` has entered the text of `value`'s owner from outside, and the place begun with 5 is what `read` below it has till `run` ends
+        # (LMX_semantics 17.2, 17.3; the compiled program has it so; it was 508 while each method made a place of its own)
+        if: InterpreterKept\text_first_second_expected\gives("main:\n    import: @layout\n    near :int 3\n    return: int\n    read:\n        which :int\n        return: int\n        of:\n            if: which = 1\n                return: added\n            return: value\n    ---\n    run:\n        a :int read\\of(0)\n        done :int InterpreterKept\\number_to_int\\changed(1)\n        return: a * 100 + read\\of(0) + done\n" (cast: (@) 0) (cast: (@) 0) 505ULL) = 0
+            return: 5
+        return: 0
+end: InterpreterKept

@@ -16,3 +16,7 @@ The author, 25 December: «Готовь очистку»; «историю ин�
 - `trial.py`: the rewriting with any day of the cut, by ../rewrite.py and its checks.
 
 **Every repository stays public** (the author, 25 December: «следите за тем что все репозитории public»): asked without signing in, before the replacement and after it: GitHub LMX and LastContact, GitLab lmx and lastcontact, Bitbucket mtkravchenko.bitbucket.io; by the API, by the page, and by `git ls-remote` with no credentials.
+
+The sites above all («и сайты особенно»), and if one of these is found closed, it is made public at once, without asking («нет, сразу делайте public»); the author is told afterwards which. `sh dev/history_rewrite/texts/public_check.sh` asks everything in half a minute: five repositories, the three sites of LMX with their books, their search by the sums of its files, and the two sites of LastContact. 25 December, 13:10: all 28 ok.
+
+The Bitbucket repository holds more than LMX: the author's own pages, books and pictures lie at its root. When it becomes one commit, every file of its last tree stays byte for byte; only the 7 commits before go. It and GitLab's mirror are archived whole before, as GitHub is.

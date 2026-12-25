@@ -1,0 +1,5 @@
+# a name of a package's root is not found bare: only the dot, or `import: parts.*`
+PackageFileBare:
+    return: int
+    run:
+        return: limit

@@ -1,0 +1,8 @@
+# case	test file	entry	expected exit	note
+refused_return_type	../programs/refused_return_type.lm2	RefusedReturnType\run	refused:11	return: int in CODE is a TYPE, not a value: the translator refuses it by name (red today: exit 24, the TYPE record address as the value)
+refused_return_structure	../programs/refused_return_structure.lm2	RefusedReturnStructure\run	refused:15	opus: the Structure mend is not applied; not written yet (15) is the honest refusal for this probe; the helper row said 11
+lawful_return_type	../programs/lawful_return_type.lm2	LawfulReturnType\run	0	return: int in a method whose result is a reference to a TYPE: lawful, a route exists
+refused_return_values	refused_return_values.lm2	RefusedReturn\run	refused:11 return: takes one value in RefusedReturn\run	return: a b is refused
+pointer_return	pointer_return.lm2	PointerReturn\run	0	a result @Model is a place of that requirement
+returned_cell	returned_cell.lm2	ReturnedCellCheck\run	0	the collector keeps a cell reached through a place of @int and drops an unreached one
+return_of_address	return_of_address.lm2	DfltCall\run	0	the address of a named Structure is one value in every spelling: returned, assigned, held

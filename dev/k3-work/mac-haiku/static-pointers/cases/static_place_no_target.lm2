@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# (3) NO TARGET (condition 3): the path names no place of the program. The builder refuses by words that name the path, and nothing runs.
+# The expectation is the refusal (its rule code is set with the rule); a program that runs and exits is a failure of the case.
+StaticPlaceNoTarget:
+    import: @layout
+    return: int
+    Shared:
+        cell :int 10
+        p :@int @(Shared\missing)
+    run:
+        return: 0

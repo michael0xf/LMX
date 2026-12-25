@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+# (5b) THE SAME TEXT THROUGH THE INTERPRETER: InterpreterCheck's helper reads the statements as a `small:` method and runs them with the interpreter.
+# It returns 0 where the interpreter gives the expected value 9, and 1 where it does not. Expected exit 0.
+SameTextInterpreter:
+    import: @layout
+    return: int
+    run:
+        return: InterpreterCheck\text_value_rule_to_int\one("cell :int 5\n        p :@int @cell\n        p@ := 9\n        return: cell" 9 0 "" 0 0)

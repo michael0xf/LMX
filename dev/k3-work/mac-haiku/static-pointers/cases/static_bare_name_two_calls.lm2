@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+
+# (4) A BARE NAME OF A PRIMITIVE SIBLING (`p :@int @cell`): not static (the book: the call's own place), so it stays as written and is filled in the frame.
+# Two calls get two places: each call writes its own cell and the second call does not see the first one's store. Expected exit 0.
+StaticBareName:
+    import: @layout
+    return: int
+    Pair:
+        one:
+            return: int
+            cell :int 0
+            p :@int @cell
+            p@ := 7
+            return: cell
+    run:
+        first :int Pair\one()
+        second :int Pair\one()
+        if: first != 7 || second != 7
+            return: 1
+        return: 0

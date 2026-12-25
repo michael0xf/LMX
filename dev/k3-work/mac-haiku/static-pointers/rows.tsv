@@ -1,0 +1,7 @@
+# case	test file	entry	expected exit	note
+static_place_round_trip	static_place_round_trip.lm2	StaticPlaceRoundTrip\run	0	a pointer to a place: the store reaches cell; sys.toLmx and sys.fromLmx round trip; the second print equals the first (book condition 1, 4)
+static_place_later_target	static_place_later_target.lm2	StaticPlaceLaterTarget\run	0	the target is declared later in the text: completed before any code runs (book condition 3)
+static_place_no_target	static_place_no_target.lm2	StaticPlaceNoTarget\run	refused:?	no target: a refusal by words that name the path (book condition 3); the rule code is set with the rule
+static_bare_name_two_calls	static_bare_name_two_calls.lm2	StaticBareName\run	0	a bare name of a sibling is the call's own place: two calls, two places (the book, 17.2 and 7.6.2)
+static_same_text_translator	static_same_text_translator.lm2	SameTextTranslator\run	9	the same text through the translator: the value of run is 9
+static_same_text_interpreter	static_same_text_interpreter.lm2	SameTextInterpreter\run	0	the same text through the interpreter: InterpreterCheck gives 9 (0 means the case gives what is expected)

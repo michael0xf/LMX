@@ -1,0 +1,12 @@
+include: "<stddef.h>"
+
+# (5a) THE SAME TEXT THROUGH THE TRANSLATOR. The statements are the text of static_same_text_interpreter.lm2, which the interpreter runs:
+# a bare name of a sibling (not static, the call's own place), a store through p, and the value of cell. Expected exit 9, as the interpreter gives 9.
+SameTextTranslator:
+    import: @layout
+    return: int
+    run:
+        cell :int 5
+        p :@int @cell
+        p@ := 9
+        return: cell

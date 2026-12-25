@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# (2) A TARGET DECLARED LATER IN THE TEXT (condition 3, slice 3): p is declared before cell; the record aims at cell once the Structure is built,
+# before any code runs. The store through p reaches cell. Expected exit 0.
+StaticPlaceLaterTarget:
+    import: @layout
+    return: int
+    Shared:
+        p :@int @(Shared\cell)
+        cell :int 10
+    run:
+        Shared\p@ := 20
+        if: Shared\cell != 20
+            return: 1
+        return: 0

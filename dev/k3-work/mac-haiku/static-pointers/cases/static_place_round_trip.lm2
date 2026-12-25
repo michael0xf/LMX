@@ -1,0 +1,26 @@
+include: "<stddef.h>"
+
+# (1) A POINTER TO THE PLACE OF A PRIMITIVE (the author, 25 December 2026: the builder computes static addresses; DESIGN-STATIC-POINTERS.md slice 2).
+# `p :@int @(Shared\cell)` is the record of the place `cell` (a static path, condition 1), not a copy of its value: the store through p reaches cell.
+# sys.toLmx prints the graph, sys.fromLmx reads it back, and the second print equals the first (the proof of the whole). Expected exit 0.
+StaticPlaceRoundTrip:
+    import: @layout
+    return: int
+    Shared:
+        cell :int 10
+        p :@int @(Shared\cell)
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        Shared\p@ := 20
+        if: Shared\cell != 20
+            return: 1
+        first :@KernelLmx sys.toLmx(arena @Shared)
+        graph :@KernelLmx sys.fromLmx(arena first)
+        if: graph = 0
+            return: 4
+        second :@KernelLmx sys.toLmx(arena graph)
+        if: length(first) != length(second)
+            return: 2
+        if: Memory\left_right_count\compare((cast: (@char) first\storage) (cast: (@char) second\storage) length(first)) != 0
+            return: 3
+        return: 0

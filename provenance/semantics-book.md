@@ -301,7 +301,7 @@ Half:
 <a id="system-change-parent"></a>
 #### Смена родителя и перенос Structure
 
-`sys.changeParent(@Struct, @Parent)` записывает `Parent` в поле `parent` заголовка Structure `Struct`. Больше ничего не меняется: элементы прежнего и нового родителя остаются как были, копии нет. С этого момента DATA исполняемой `Struct` — новый `parent(@Struct)`. `sys.changeParent(@Struct, 0)` снимает связь с родителем. Copy сохраняет существующие цели и parent. Merge создаёт новые записи и устанавливает соответствующие parent через общую карту, не меняя исходных родителей.
+`sys.changeParent(@Struct, @Parent)` записывает `Parent` в поле `parent` заголовка Structure `Struct`. Больше ничего не меняется: элементы прежнего и нового родителя остаются как были, копии нет. С этого момента DATA исполняемой `Struct` — новый `parent(@Struct)`. `sys.changeParent(@Struct, 0)` снимает связь с родителем. Проверяемые режимы запрещают назначать родителем саму Struct или её потомка; нативный L2 не добавляет эту проверку автоматически. Copy сохраняет существующие цели и parent. Merge создаёт новые записи и устанавливает соответствующие parent через общую карту, не меняя исходных родителей.
 
 Метод `moveField` переносит существующую Structure в выбранную ячейку целевого родителя. Он записывает туда адрес структуры, меняет её `parent` и очищает прежнюю ячейку. Имя структуры и индексы остальных элементов сохраняются. Операция объединяет запись элемента, `sys.changeParent` и поиск прежнего вхождения. Индекс назначения проверяется по правилам текущего уровня исполнения. Проверяемые режимы запрещают перенос структуры внутрь самой себя или своего потомка; нативный L2 не добавляет эту проверку автоматически. Для переноса уже именованной структуры новая запись в таблице имён не нужна.
 
@@ -500,7 +500,7 @@ elements. Reuse existing addressing; no reverse-index table or per-write mainten
 <a id="system-change-parent"></a>
 #### Changing the parent and moving a Structure
 
-`sys.changeParent(@Struct, @Parent)` stores `Parent` into the `parent` header field of the Structure `Struct`. Nothing else changes: the elements of the former and of the new parent stay as they were, and there is no copy. From then on the DATA of an executable `Struct` is its new `parent(@Struct)`. `sys.changeParent(@Struct, 0)` clears the parent link. Copy retains existing targets and parents. Merge constructs new records and initializes their corresponding parent links through its shared map, without mutating the source parents.
+`sys.changeParent(@Struct, @Parent)` stores `Parent` into the `parent` header field of the Structure `Struct`. Nothing else changes: the elements of the former and of the new parent stay as they were, and there is no copy. From then on the DATA of an executable `Struct` is its new `parent(@Struct)`. `sys.changeParent(@Struct, 0)` clears the parent link. Checked modes refuse a parent that is Struct itself or one of its descendants; native L2 does not add this check automatically. Copy retains existing targets and parents. Merge constructs new records and initializes their corresponding parent links through its shared map, without mutating the source parents.
 
 The `moveField` method moves an existing Structure to a selected element of the destination parent. It stores the Structure's address in that element, changes its `parent`, and empties its former slot. Its name and the indexes of other elements remain unchanged. The operation combines an element store, `sys.changeParent`, and an occurrence lookup in the former parent. The destination index is checked at the current execution level. Checked modes refuse a move into the Structure itself or a descendant; native L2 does not add this check automatically. Moving an already named Structure needs no new name-table entry.
 
@@ -5514,7 +5514,7 @@ destination[0] := source[0]
 | `arr :[]Model [Model Model]` | Два новых экземпляра, поля скопированы из Model | Меняется только элемент 0 |
 | `arr :[]Model [@Model @Model]` | Сама Model, дважды; её parent не меняется | Оба элемента и `Model\n` равны 5 |
 
-`arr[0] := Other` записывает поля Other в ту Structure, которая там стоит, в последней форме — в саму Model. В `[]@Model` элемент — указатель, и то же присваивание переставляет указатель. Последнюю форму ядро пока не пишет.
+`arr[0] := Other` записывает поля Other в ту Structure, которая там стоит, в последней форме — в саму Model. В `[]@Model` элемент — указатель, и то же присваивание переставляет указатель.
 
 Квадратная запись и явный вызов по точному имени `` `[]` `` (ключ `60 5B 5D 60`) используют общую подготовку аргументов и выбирают одну реализацию данного договора. `S\(myIndex())field` сохраняет выражение номера и написанное имя. Потребитель получает владельца и один раз вычисляет номер среди одноимённых полей, возвращая выбранное место. В TYPE, VALUE, срезах и матричных операциях действуют их договоры подготовки, роли и присутствия аргументов. Исходный разбор сохраняет выражения без исполнения. [Формы вызова и контроли](BRACKET_SUBPARSER.ru.md#square-receiver).
 
@@ -5805,7 +5805,7 @@ By contrast `S\x := value` writes the declared value place selected by that name
 | `arr :[]Model [Model Model]` | Two new instances, the fields copied from Model | Only the element 0 is changed |
 | `arr :[]Model [@Model @Model]` | Model itself, twice; its parent is not changed | Both elements and `Model\n` are 5 |
 
-`arr[0] := Other` writes the fields of Other into the Structure that stands there, in the last form into Model itself. In `[]@Model` an element is a pointer, and the same assignment turns the pointer. The kernel does not write the last form yet.
+`arr[0] := Other` writes the fields of Other into the Structure that stands there, in the last form into Model itself. In `[]@Model` an element is a pointer, and the same assignment turns the pointer.
 
 Bracket notation and an explicit call through the exact name `` `[]` `` (key `60 5B 5D 60`) share argument preparation and select the same implementation for the contract. `S\(myIndex())field` retains the occurrence expression and the written name. The consumer obtains the owner, evaluates the occurrence number among same-named fields once, and returns the selected place. TYPE, VALUE, slices and matrix operations retain their preparation contracts, roles and argument presence. Source parsing retains expressions without executing them. [Call forms and controls](BRACKET_SUBPARSER.en.md#square-receiver).
 

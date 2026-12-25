@@ -251,7 +251,7 @@ elements. Reuse existing addressing; no reverse-index table or per-write mainten
 <a id="system-change-parent"></a>
 #### Changing the parent and moving a Structure
 
-`sys.changeParent(@Struct, @Parent)` stores `Parent` into the `parent` header field of the Structure `Struct`. Nothing else changes: the elements of the former and of the new parent stay as they were, and there is no copy. From then on the DATA of an executable `Struct` is its new `parent(@Struct)`. `sys.changeParent(@Struct, 0)` clears the parent link. Copy retains existing targets and parents. Merge constructs new records and initializes their corresponding parent links through its shared map, without mutating the source parents.
+`sys.changeParent(@Struct, @Parent)` stores `Parent` into the `parent` header field of the Structure `Struct`. Nothing else changes: the elements of the former and of the new parent stay as they were, and there is no copy. From then on the DATA of an executable `Struct` is its new `parent(@Struct)`. `sys.changeParent(@Struct, 0)` clears the parent link. Checked modes refuse a parent that is Struct itself or one of its descendants; native L2 does not add this check automatically. Copy retains existing targets and parents. Merge constructs new records and initializes their corresponding parent links through its shared map, without mutating the source parents.
 
 The `moveField` method moves an existing Structure to a selected element of the destination parent. It stores the Structure's address in that element, changes its `parent`, and empties its former slot. Its name and the indexes of other elements remain unchanged. The operation combines an element store, `sys.changeParent`, and an occurrence lookup in the former parent. The destination index is checked at the current execution level. Checked modes refuse a move into the Structure itself or a descendant; native L2 does not add this check automatically. Moving an already named Structure needs no new name-table entry.
 
@@ -2969,7 +2969,7 @@ By contrast `S\x := value` writes the declared value place selected by that name
 | `arr :[]Model [Model Model]` | Two new instances, the fields copied from Model | Only the element 0 is changed |
 | `arr :[]Model [@Model @Model]` | Model itself, twice; its parent is not changed | Both elements and `Model\n` are 5 |
 
-`arr[0] := Other` writes the fields of Other into the Structure that stands there, in the last form into Model itself. In `[]@Model` an element is a pointer, and the same assignment turns the pointer. The kernel does not write the last form yet.
+`arr[0] := Other` writes the fields of Other into the Structure that stands there, in the last form into Model itself. In `[]@Model` an element is a pointer, and the same assignment turns the pointer.
 
 Bracket notation and an explicit call through the exact name `` `[]` `` (key `60 5B 5D 60`) share argument preparation and select the same implementation for the contract. `S\(myIndex())field` retains the occurrence expression and the written name. The consumer obtains the owner, evaluates the occurrence number among same-named fields once, and returns the selected place. TYPE, VALUE, slices and matrix operations retain their preparation contracts, roles and argument presence. Source parsing retains expressions without executing them. [Call forms and controls](BRACKET_SUBPARSER.en.md#square-receiver).
 

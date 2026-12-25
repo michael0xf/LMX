@@ -1,0 +1,17 @@
+include: "<stddef.h>"
+
+# moveField, case 14: two arguments. moveField(item box) gives no index: the translator refuses the call by words (exit 11) before any program is
+# built. The line after it is not reached.
+MF14:
+    import: @layout
+    Item:
+        value :int 1
+    Box:
+        first :@ 0
+        second :@ 0
+    return: int
+    run:
+        item :lmx @Item
+        box :lmx @Box
+        moveField(item box)
+        return: 1

@@ -123,8 +123,9 @@ InterpreterKept:
         # a level above gets a name that the code has and nothing bore
         if: InterpreterKept\text_first_second_expected\gives("main:\n    import: @layout\n    near :int 3\n    return: int\n    read:\n        which :int\n        return: int\n        of:\n            if: which = 1\n                return: added\n            return: value\n    ---\n    run:\n        a :int read\\of(0)\n        done :int InterpreterKept\\number_to_int\\changed(2)\n        return: a * 100 + read\\of(1) + done\n" (cast: (@) 0) (cast: (@) 0) 506ULL) = 0
             return: 4
-        # the record in the cell has another value
-        if: InterpreterKept\text_first_second_expected\gives("main:\n    import: @layout\n    near :int 3\n    return: int\n    read:\n        which :int\n        return: int\n        of:\n            if: which = 1\n                return: added\n            return: value\n    ---\n    run:\n        a :int read\\of(0)\n        done :int InterpreterKept\\number_to_int\\changed(1)\n        return: a * 100 + read\\of(0) + done\n" (cast: (@) 0) (cast: (@) 0) 508ULL) = 0
+        # the record in the cell has another value: `run` has entered the text of `value`'s owner from outside, and the place begun with 5 is what `read` below it has till `run` ends
+        # (LMX_semantics 17.2, 17.3; the compiled program has it so; it was 508 while each method made a place of its own)
+        if: InterpreterKept\text_first_second_expected\gives("main:\n    import: @layout\n    near :int 3\n    return: int\n    read:\n        which :int\n        return: int\n        of:\n            if: which = 1\n                return: added\n            return: value\n    ---\n    run:\n        a :int read\\of(0)\n        done :int InterpreterKept\\number_to_int\\changed(1)\n        return: a * 100 + read\\of(0) + done\n" (cast: (@) 0) (cast: (@) 0) 505ULL) = 0
             return: 5
         return: 0
 end: InterpreterKept

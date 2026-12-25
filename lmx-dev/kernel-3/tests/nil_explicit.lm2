@@ -1,0 +1,23 @@
+include: "<stddef.h>"
+
+# nil_explicit (examples, 25 December 2026; asked by opus): an explicit `nil` handed to a call is a supplied value, unlike an omitted side (LMX_semantics :2829,
+# «Explicit zero, `nil`, a null pointer … all differ from omission»). The translator does not write `nil` as an actual yet: an OPEN row, refused 15; when it
+# is written, the program returns 0 (the method sees `left = nil` true and `required` met).
+pick:
+    left :int
+    right :int
+    return: int
+    of:
+        if: left = nil
+            return: 1
+        if: right != nil
+            return: 0
+        return: 2
+
+NilExplicit:
+    import: @layout
+    return: int
+    run:
+        if: pick\of(nil, 3) != 1
+            return: 1
+        return: 0

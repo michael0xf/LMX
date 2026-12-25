@@ -1,3 +1,6 @@
+# 25 December 2026, mac-haiku (for mac-sonnet, the nine refusal-word rows): the translator of kernel 213 (self-built generation 3) says:
+# a form is not written yet: path_level status in KwBare\run (exit 15). The question below is NOT reached: whether a write to a place under `immutable`
+# by the backslash path is refused by the rule (LMX_semantics.en.md section 10: an immutable value cannot change) stays open. OBSTRUCTED; exit 15 kept.
 # a program writes a place of the kernel, which stands under `immutable`: by the backslash path
 KwBare:
     import: @layout

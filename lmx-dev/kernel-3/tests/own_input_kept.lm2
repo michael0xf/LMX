@@ -1,0 +1,21 @@
+# the input `base` of the caller is another declaration than the `base` of the owner above (LMX_semantics 17.2): what the called method writes into the owner's place does not touch the caller's input
+OwnInputBox:
+    base :int 40
+    inner:
+        x :int
+        return: int
+        raise:
+            base := base + x
+            return: base
+    outer:
+        base :int
+        return: int
+        asked:
+            got :int inner\raise(1)
+            return: got * 2 + base
+OwnInputKept:
+    import: @layout
+    return: int
+    run:
+        return: OwnInputBox\outer\asked(5)
+end: OwnInputKept

@@ -1,0 +1,30 @@
+include: "<stddef.h>"
+
+# moveField, case 3: from a parent of 0. Item has no parent (sys.changeParent(item 0)); moveField(item box 1) puts it into Box's cell 1,
+# its parent becomes Box, and nothing is emptied (there was no former slot). Box's cell 0 is kept as it was before the move: its value is
+# saved before the move and compared after it (a declared cell is not NULL). 0 where all are right; 1..3 name the failed check.
+MF03:
+    import: @layout
+    Item:
+        value :int 1
+    Box:
+        first :@ 0
+        second :@ 0
+    return: int
+    run:
+        item :lmx @Item
+        box :lmx @Box
+        sys.changeParent(item 0)
+        itemp :@KernelLmx (cast: (@KernelLmx) @Item)
+        boxp :@KernelLmx (cast: (@KernelLmx) @Box)
+        bcells :@@ (cast: (@@) boxp\storage)
+        before0 :@ 0
+        before0 := bcells[0]
+        moveField(item box 1)
+        if: bcells[1] != (cast: (@) @Item)
+            return: 1
+        if: itemp\parent != boxp
+            return: 2
+        if: bcells[0] != before0
+            return: 3
+        return: 0

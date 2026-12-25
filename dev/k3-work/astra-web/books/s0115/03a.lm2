@@ -1,0 +1,11 @@
+Decide:
+    required: n :int
+    return: int
+    check:
+        if: n
+            return: 7
+        return: 2
+Probe:
+    return: int
+    run:
+        return: Decide\check(0)

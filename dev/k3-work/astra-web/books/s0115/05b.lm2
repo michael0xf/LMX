@@ -1,0 +1,7 @@
+S:
+    x :int
+Probe:
+    return: int
+    run:
+        S\x := 8
+        return: S\x

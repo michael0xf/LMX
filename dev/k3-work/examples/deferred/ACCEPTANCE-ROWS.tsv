@@ -1,0 +1,4 @@
+declaration_actual_02a	declaration_actual_02a.lm2	DECLARATION_ACTUAL_02A\run	1	examples: the declaration to an input the method runs; a second one it never runs
+declaration_actual_03a	declaration_actual_03a.lm2	DECLARATION_ACTUAL_03A\run	0	examples: the first declaration is not run until the method runs it
+declaration_actual_03b	declaration_actual_03b.lm2	DECLARATION_ACTUAL_03B\run	1	examples: run, it counts the producer once
+interpreter_declaration_actual	interpreter_declaration_actual.lm2	InterpreterDeclarationActual\run	0	examples: the same texts asked of the interpreter

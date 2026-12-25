@@ -1,0 +1,19 @@
+include: "<stddef.h>"
+
+# declaration_actual_02a: the declaration to an input the method runs; a second one it never runs (LMX_semantics 7.7; astra s1242/02a)
+Source:
+    hits :int 0
+    return: int
+    next:
+        \hits += 1
+        return: 7
+Store:
+    @: a b
+    take:
+        a()
+DECLARATION_ACTUAL_02A:
+    import: @layout
+    return: int
+    run:
+        Store\take(b :int Source\next(), other :int 0)
+        return: Source\hits

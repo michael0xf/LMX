@@ -1164,3 +1164,44 @@ proof, ordinary binding applies.»
 - (2) is the ordinary binding and stays owed for a call through a reference. Until then a method that takes a
   context input, its own or handed on, carries a mark in its row and a call by the row answers «not written yet».
   Its keys, when written, are constants of the translation, never spellings looked up at run.
+
+## 31. mac's mend of the interpreter_check race, read (24 Dec, main 2b1527bec)
+
+Read by me: the diff of `interpreter.lm2` against mac's BASE 9dc9f361c, `dev/k3-work/mac/RACE-INTERPRETER-CHECK.md`,
+the case `InterpreterCheck\argument_expected_to_int\idled`, the one line of `tool.lm2`. I ran nothing; the numbers
+below are mac's (macOS): generations equal, 75 of 75 neighbours, the case 5 of 5 green and 5 of 5 red with the two
+cells left 0.
+
+The mend is variant (a): the program's root and the list of tests stand in two cells of the graph of the
+interpreter's Thread (`Interpreter\arena_root_tests_asker_to_ref_lmx\started`), so the collection of an empty turn
+finds them by the ordinary road. No flag, no pause. A cell and not the root as the graph itself: the graph carries
+the Thread's body, and the root's `parent` header stays 0 (`parent` is a header, not containment). The raw fill
+through `(cast: (@@) graph\storage)` is the kernel's own idiom (deliver.lm2:81, door.lm2:492). The case decides by
+the existing mark `arena\collected`, not by a clock. Accepted for 205.
+
+Two points, D (mine):
+
+1. The cells are filled AFTER `Thread\arena_parent_child\add`, because the registration's walk
+   (`Reparent\child_proposed\preflight`) over a program with its kernel did not end in a case's time. That order
+   keeps the walk from seeing what the cells hold; it is right only if the walk would answer ok. Asked of mac: one
+   line saying that with the cells filled before `add` the small programs of `interpreter_check` pass. The order is
+   a scaffolding: fill-then-register returns when the walk is linear.
+2. The square under that walk (`arena_items_value_append`) is a fault of its own: any Thread registered with a
+   large graph meets it. Sent to Opus for a row in the plan (a measure, then a visited mark).
+
+Not to be copied into kernel code: the case reads `own\collected` bare from another lane; a test with a bound may.
+
+## 32. A correction to my reading of 1118e79e0 (24 Dec)
+
+In `AGENT-API-20261223.md` I listed the check of `owner.lm2`'s `binding\install`
+(`Records\value\type_of(cells[0]) != Types\arena_item\absent(arena pointer)`) among the lines the removal of the
+builder's steps `owed`/`aimed` threatens. Wrong. fifth's fact (read in code, admission.lm2 `arena_type\uninitialized`,
+types.lm2 `absent`): a declaration with no value, as the port's inputs `handle :@` and `operation :int` are, is made
+by admission as an empty record whose TYPE is `absent(T)`, T kept; `owed` does not make it. So the check stands
+after the removal. It does read a cell as a record without asking; a note in the file is enough. Told to Opus by
+letter. Not run by anyone: how such a declaration prints through `sys.toLmx`.
+
+**mac's answer to point 1 of section 31 (his runs).** Filled before `add`, the preflight answers ok on small
+programs: `interpreter_check` 5 of 5, 300 runs on six lanes, `interpreter_random_s1-3`. For a program with the
+kernel in the graph the answer is not known: the walk did not end. Asked of Opus: whoever mends the walk reports
+that answer; an `owner_refused` there comes back to me as a design question.

@@ -18,7 +18,9 @@ os:
 # WHAT AN AGENT MAY SEE, said here once. Of the rows only the public inputs of the application, its files src/program.lm2, src/recipe.lm2 and src/modules/NAME.lm2, with
 # their hashes. Of their cells only the roots of the modules: a Frame at the root of a file that is not `include` nor `import`, with no type and no value. The methods
 # under those roots whose paths are NAME\NAME and longer; the calls between such methods; the names resolved in those modules, each word a NAME or empty. No literal, no
-# diagnostic, no call of the kernel. A NAME is [A-Za-z_][A-Za-z_0-9]*. The walk must have gone over everything with nothing refused, unwritten or unknown, the reader
+# diagnostic, no call of the kernel. Of signatures, those of the public methods with their inputs named by a NAME or by nothing; of the calls that no method makes, those
+# to public methods. A NAME is [A-Za-z_][A-Za-z_0-9]*. A TYPE stands as its source writes it, extents and counts included (`[4]int` is not `[]int`): what is hidden is values,
+# the literals of DATA and of code, never the spelling of a TYPE. The walk must have gone over everything with nothing refused, unwritten or unknown, the reader
 # must have read every file, and the files must stand as the walk read them.
 #
 # THE READER OF lmx.rows IS SCAFFOLDING: the rows are a private line format of the tool, read in one method (CatalogueStore rows), which goes when the rows come as data
@@ -276,7 +278,9 @@ CatalogueStore:
             name :@ Sqlite.db_text_to_ref\prepare(db "insert into binding(module,holder,method,name,level,idx,named) values(?1,?2,?3,?4,?5,?6,?7)")
             ended :@ Sqlite.db_text_to_ref\prepare(db "insert into ended(outcome,errors,unwritten,methods,calls) values(?1,?2,?3,?4,?5)")
             unknown :@ Sqlite.db_text_to_ref\prepare(db "insert into unknown(word) values(?1)")
-            if: frame = 0 || source = 0 || filed = 0 || counted = 0 || method = 0 || call = 0 || name = 0 || ended = 0 || unknown = 0
+            signed :@ Sqlite.db_text_to_ref\prepare(db "insert into signature(method,idx,name,type,named) values(?1,?2,?3,?4,?5)")
+            outside :@ Sqlite.db_text_to_ref\prepare(db "insert into outside_call(method,origin) values(?1,?2)")
+            if: frame = 0 || source = 0 || filed = 0 || counted = 0 || method = 0 || call = 0 || name = 0 || ended = 0 || unknown = 0 || signed = 0 || outside = 0
                 return: 1
             start :size_t 0U
             bad :int 0
@@ -341,6 +345,20 @@ CatalogueStore:
                 if: kind = 'R' && count = 6
                     bad := CatalogueStore\put\number(ended 1 0 CatalogueStore\number_of\read(f[1])) | CatalogueStore\put\number(ended 2 0 CatalogueStore\number_of\read(f[2])) | CatalogueStore\put\number(ended 3 0 CatalogueStore\number_of\read(f[3])) | CatalogueStore\put\number(ended 4 0 CatalogueStore\number_of\read(f[4])) | CatalogueStore\put\number(ended 5 0 CatalogueStore\number_of\read(f[5])) | CatalogueStore\stepped\write(ended)
                     continue
+                if: kind = 'P' && count = 5
+                    word :@char CatalogueStore\text\kept(f[3] n[3])
+                    spelled :@char CatalogueStore\text\kept(f[4] n[4])
+                    named :int (cast: (int) (n[3] = 0U || CatalogueStore\named\word(f[3] n[3]) != 0))
+                    bad := CatalogueStore\put\number(signed 1 0 CatalogueStore\number_of\read(f[1])) | CatalogueStore\put\number(signed 2 0 CatalogueStore\number_of\read(f[2])) | CatalogueStore\put\text(signed 3 word 0LL)
+                    bad := bad | CatalogueStore\put\text(signed 4 spelled 0LL) | CatalogueStore\put\number(signed 5 0 (cast: (longlong) named)) | CatalogueStore\stepped\write(signed)
+                    c.free(word)
+                    c.free(spelled)
+                    continue
+                if: kind = 'K' && count = 3
+                    word :@char CatalogueStore\text\kept(f[2] n[2])
+                    bad := CatalogueStore\put\number(outside 1 0 CatalogueStore\number_of\read(f[1])) | CatalogueStore\put\text(outside 2 word 0LL) | CatalogueStore\stepped\write(outside)
+                    c.free(word)
+                    continue
                 if: kind = 'E' && count = 2
                     word :@char CatalogueStore\text\kept(f[1] n[1])
                     bad := CatalogueStore\put\text(unknown 1 word 0LL) | CatalogueStore\stepped\write(unknown)
@@ -354,6 +372,8 @@ CatalogueStore:
             Sqlite.statement_to_int\finalize(name)
             Sqlite.statement_to_int\finalize(ended)
             Sqlite.statement_to_int\finalize(unknown)
+            Sqlite.statement_to_int\finalize(signed)
+            Sqlite.statement_to_int\finalize(outside)
             return: bad
         # `B|module|group|method|name|1|level|place;...`: a name of a variable with its place
         names:
@@ -482,7 +502,7 @@ CatalogueStore:
             db :@ Sqlite.path_to_ref\open(":memory:")
             if: db = 0
                 return: CatalogueStore\said\line("no base in memory" 3)
-            private :@char "create table cell(file integer, id integer, idx integer, number integer, name text); create table source(number integer unique, hash text, length integer, path text); create table filed(number integer unique, code integer); create table cells(file integer); create table method(number integer primary key, path text, named integer); create table call(caller integer, callee integer); create table binding(module text, holder text, method text, name text, level integer, idx integer, named integer); create table ended(outcome integer, errors integer, unwritten integer, methods integer, calls integer); create table unknown(word text); create table listing(path text); create table stood(number integer primary key, relative text, hash text, length integer); create table recipe(path text, hash text, length integer)"
+            private :@char "create table cell(file integer, id integer, idx integer, number integer, name text); create table source(number integer unique, hash text, length integer, path text); create table filed(number integer unique, code integer); create table cells(file integer); create table method(number integer primary key, path text, named integer); create table call(caller integer, callee integer); create table binding(module text, holder text, method text, name text, level integer, idx integer, named integer); create table ended(outcome integer, errors integer, unwritten integer, methods integer, calls integer); create table unknown(word text); create table signature(method integer, idx integer, name text, type text, named integer); create table outside_call(method integer, origin text); create table listing(path text); create table stood(number integer primary key, relative text, hash text, length integer); create table recipe(path text, hash text, length integer)"
             if: CatalogueStore\db\run(db private) != 0 || CatalogueStore\db\run(db "begin") != 0 || CatalogueStore\rows\read(db text size) != 0
                 return: CatalogueStore\said\line("the rows are not read" 4)
             # every file of the rows is a source under this folder, read as the walk read it
@@ -554,7 +574,7 @@ CatalogueStore:
             now :c.time_t c.time(0)
             stamp :[32]char
             c.strftime(@stamp[0] 32U "%Y-%m-%dT%H:%M:%S" c.localtime(@now))
-            schema :@char "begin; CREATE TABLE pub.file(id INTEGER PRIMARY KEY, path TEXT NOT NULL UNIQUE, hash TEXT, length INTEGER, producer TEXT NOT NULL, code INTEGER NOT NULL, nodes INTEGER NOT NULL, indexedAt TEXT NOT NULL); CREATE TABLE pub.node(file INTEGER NOT NULL REFERENCES file(id) ON DELETE CASCADE, id INTEGER NOT NULL, parent INTEGER NOT NULL, idx INTEGER NOT NULL, kind TEXT NOT NULL, number INTEGER NOT NULL, ref INTEGER NOT NULL, name TEXT NOT NULL, type TEXT NOT NULL, value TEXT NOT NULL, PRIMARY KEY(file, id)); CREATE TABLE pub.diag(file INTEGER NOT NULL REFERENCES file(id) ON DELETE CASCADE, line INTEGER NOT NULL, col INTEGER NOT NULL, message TEXT NOT NULL); CREATE INDEX pub.node_name ON node(name, kind); CREATE INDEX pub.node_parent ON node(file, parent, idx); CREATE TABLE pub.walk(id INTEGER PRIMARY KEY CHECK(id = 1), tree TEXT NOT NULL, producer TEXT NOT NULL, hash TEXT NOT NULL, entries TEXT NOT NULL, outcome INTEGER NOT NULL, errors INTEGER NOT NULL, unwritten INTEGER NOT NULL, unknown TEXT NOT NULL, indexedAt TEXT NOT NULL); CREATE TABLE pub.method(number INTEGER PRIMARY KEY, path TEXT NOT NULL); CREATE TABLE pub.call(caller INTEGER NOT NULL, callee INTEGER NOT NULL); CREATE TABLE pub.binding(module TEXT NOT NULL, holder TEXT NOT NULL, method TEXT NOT NULL, name TEXT NOT NULL, level INTEGER NOT NULL, idx INTEGER NOT NULL); CREATE INDEX pub.binding_name ON binding(module, holder, method, name); CREATE INDEX pub.method_path ON method(path); CREATE INDEX pub.call_callee ON call(callee); CREATE INDEX pub.call_caller ON call(caller); CREATE TABLE pub.kernel_call(caller INTEGER NOT NULL, path TEXT NOT NULL); CREATE TABLE pub.walk_source(number INTEGER NOT NULL, path TEXT PRIMARY KEY, hash TEXT, length INTEGER); CREATE TABLE pub.walk_listing(path TEXT PRIMARY KEY); CREATE TABLE pub.walk_recipe(path TEXT NOT NULL, hash TEXT NOT NULL, length INTEGER NOT NULL); PRAGMA pub.user_version = 5"
+            schema :@char "begin; CREATE TABLE pub.file(id INTEGER PRIMARY KEY, path TEXT NOT NULL UNIQUE, hash TEXT, length INTEGER, producer TEXT NOT NULL, code INTEGER NOT NULL, nodes INTEGER NOT NULL, indexedAt TEXT NOT NULL); CREATE TABLE pub.node(file INTEGER NOT NULL REFERENCES file(id) ON DELETE CASCADE, id INTEGER NOT NULL, parent INTEGER NOT NULL, idx INTEGER NOT NULL, kind TEXT NOT NULL, number INTEGER NOT NULL, ref INTEGER NOT NULL, name TEXT NOT NULL, type TEXT NOT NULL, value TEXT NOT NULL, PRIMARY KEY(file, id)); CREATE TABLE pub.diag(file INTEGER NOT NULL REFERENCES file(id) ON DELETE CASCADE, line INTEGER NOT NULL, col INTEGER NOT NULL, message TEXT NOT NULL); CREATE INDEX pub.node_name ON node(name, kind); CREATE INDEX pub.node_parent ON node(file, parent, idx); CREATE TABLE pub.walk(id INTEGER PRIMARY KEY CHECK(id = 1), tree TEXT NOT NULL, producer TEXT NOT NULL, hash TEXT NOT NULL, entries TEXT NOT NULL, outcome INTEGER NOT NULL, errors INTEGER NOT NULL, unwritten INTEGER NOT NULL, unknown TEXT NOT NULL, indexedAt TEXT NOT NULL); CREATE TABLE pub.method(number INTEGER PRIMARY KEY, path TEXT NOT NULL); CREATE TABLE pub.call(caller INTEGER NOT NULL, callee INTEGER NOT NULL); CREATE TABLE pub.binding(module TEXT NOT NULL, holder TEXT NOT NULL, method TEXT NOT NULL, name TEXT NOT NULL, level INTEGER NOT NULL, idx INTEGER NOT NULL); CREATE INDEX pub.binding_name ON binding(module, holder, method, name); CREATE INDEX pub.method_path ON method(path); CREATE INDEX pub.call_callee ON call(callee); CREATE INDEX pub.call_caller ON call(caller); CREATE TABLE pub.kernel_call(caller INTEGER NOT NULL, path TEXT NOT NULL); CREATE TABLE pub.walk_source(number INTEGER NOT NULL, path TEXT PRIMARY KEY, hash TEXT, length INTEGER); CREATE TABLE pub.walk_listing(path TEXT PRIMARY KEY); CREATE TABLE pub.walk_recipe(path TEXT NOT NULL, hash TEXT NOT NULL, length INTEGER NOT NULL); CREATE TABLE pub.signature(method INTEGER NOT NULL, idx INTEGER NOT NULL, name TEXT NOT NULL, type TEXT NOT NULL); CREATE INDEX pub.signature_method ON signature(method, idx); CREATE TABLE pub.outside_call(method INTEGER NOT NULL, origin TEXT NOT NULL); PRAGMA pub.user_version = 6"
             if: CatalogueStore\db\run(db schema) != 0
                 return: CatalogueStore\said\line("the tables are not made" 7)
             filled :@ Sqlite.db_text_to_ref\prepare(db "insert into pub.file(id,path,hash,length,producer,code,nodes,indexedAt) select s.number, s.relative, s.hash, s.length, ?1, f.code, (select count(*) from cells c where c.file=s.number), ?2 from stood s join filed f on f.number=s.number order by s.number")
@@ -565,7 +585,7 @@ CatalogueStore:
             bad := bad | CatalogueStore\put\text(walked 1 @rows_hash[0] 0LL) | CatalogueStore\put\text(walked 2 @walk_hash[0] 0LL) | CatalogueStore\put\text(walked 3 @stamp[0] 0LL) | CatalogueStore\stepped\write(walked)
             Sqlite.statement_to_int\finalize(filled)
             Sqlite.statement_to_int\finalize(walked)
-            public :@char "insert into pub.walk_source select number, relative, hash, length from stood order by number; insert into pub.walk_listing select path from listing; insert into pub.walk_recipe select path, hash, length from recipe; insert into pub.node select file, id, 0, idx, 'frame', number, 0, name, '', '' from cell; insert into pub.method select number, path from method where named=1 and substr(path,1,instr(path,char(92))-1) in (select name from cell) order by rowid; insert into pub.call select caller, callee from call where caller in (select number from pub.method) and callee in (select number from pub.method) order by rowid; insert into pub.binding select module, holder, method, name, level, idx from (select distinct module, holder, method, name, level, idx from binding where named=1 and module in (select name from cell)) order by 1,2,3,4,5,6"
+            public :@char "insert into pub.walk_source select number, relative, hash, length from stood order by number; insert into pub.walk_listing select path from listing; insert into pub.walk_recipe select path, hash, length from recipe; insert into pub.node select file, id, 0, idx, 'frame', number, 0, name, '', '' from cell; insert into pub.method select number, path from method where named=1 and substr(path,1,instr(path,char(92))-1) in (select name from cell) order by rowid; insert into pub.call select caller, callee from call where caller in (select number from pub.method) and callee in (select number from pub.method) order by rowid; insert into pub.binding select module, holder, method, name, level, idx from (select distinct module, holder, method, name, level, idx from binding where named=1 and module in (select name from cell)) order by 1,2,3,4,5,6; insert into pub.signature select method, idx, name, type from signature where method in (select number from pub.method) and method not in (select method from signature where named=0) order by method, idx; insert into pub.outside_call select distinct method, origin from outside_call where method in (select number from pub.method) order by method, origin"
             if: bad != 0 || CatalogueStore\db\run(db public) != 0
                 return: CatalogueStore\said\line("the rows are not published" 7)
             counted :@ Sqlite.db_text_to_ref\prepare(db "select (select count(*) from pub.file), (select count(*) from pub.method), (select count(*) from pub.call), (select count(*) from pub.binding)")

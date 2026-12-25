@@ -1,0 +1,68 @@
+#!/bin/sh
+# Builds the http check application: build.sh TOOL OUT, TOOL an LMX tool of this machine, OUT a new folder. The C compiler is $CC (tcc where it is not named),
+# ATOMIC the atomic library where the target needs one; TARGET=win takes the Windows rows from another machine, with a win32 compiler in CC. The product is OUT/product/lmx.
+# Another application over the package: MODULES its modules and PROGRAM its program, paths from the root of the checkout.
+# EXTRA_PACKAGES names libraries under lmx-dev/libraries. BUILD_CATALOGUE=1
+# records a self-contained input tree for the application's lmx.rows export.
+set -u
+[ $# = 2 ] || { echo "build.sh TOOL OUT" >&2; exit 2; }
+TOOL=$(cd "$(dirname "$1")" && pwd)/$(basename "$1") || exit 2
+[ ! -e "$2" ] || { echo "the folder is there already: $2" >&2; exit 2; }
+mkdir -p "$2/src/modules" "$2/product" || exit 2
+OUT=$(cd "$2" && pwd)
+ROOT=$(cd "$(dirname "$0")/../../../../.." && pwd)
+APP=$ROOT/docs/com.mtk.map/http/app
+cp "$APP/http.lm2" "$OUT/src/modules/" || exit 2
+for module in ${MODULES:-docs/com.mtk.map/http/app/check/site.lm2}; do
+    cp "$ROOT/$module" "$OUT/src/modules/" || exit 2
+done
+for package in ${EXTRA_PACKAGES:-}; do
+    cp "$ROOT/lmx-dev/libraries/$package/"*.lm2 "$OUT/src/modules/" || exit 2
+done
+recipe=$APP/check/recipe.lm2
+program=$ROOT/${PROGRAM:-docs/com.mtk.map/http/app/check/program.lm2}
+if [ "${BUILD_CATALOGUE:-0}" = 1 ]; then
+    cp "$program" "$OUT/src/program.lm2" || exit 2
+    awk '{print} /^    product:/ {print "    catalogue: \"lmx.rows\""}' "$recipe" > "$OUT/src/recipe.lm2" || exit 2
+    recipe=$OUT/src/recipe.lm2
+    program=$OUT/src/program.lm2
+fi
+(cd "$OUT" && "$TOOL" "$recipe" "$OUT/src" "$program" "$OUT/product") > "$OUT/tool.out" 2>&1 || { tail -n 5 "$OUT/tool.out"; exit 3; }
+[ "${TARGET:-}" != win ] || uname() { printf 'MINGW\n'; }
+. "$ROOT/tools/lmx_dev/target_row.sh"
+. "$ROOT/tools/lmx_dev/packages.sh"
+LMX_LIBRARIES=$ROOT/third_party/lmx_c99_compact/vendor
+export LMX_LIBRARIES
+# the flags are the product's where it wrote them, else those the tool was built with, as the acceptance takes them
+FLAGS=$OUT/product/lmx.build
+[ -f "$FLAGS" ] || FLAGS=$(dirname "$TOOL")/lmx.build
+[ -f "$FLAGS" ] || { echo "no lmx.build beside the tool: $FLAGS" >&2; exit 2; }
+lmx_target "$FLAGS" "${ATOMIC:-}"
+: > "$OUT/rows"
+packages_write "$APP" http "$OUT/rows" || exit 2
+for package in ${EXTRA_PACKAGES:-}; do
+    packages_write "$ROOT/lmx-dev/libraries/$package" "$package" "$OUT/rows" || exit 2
+done
+# Optional native application dependencies use the same .sources/.defines rows.
+if [ -n "${APP_PACKAGE:-}" ]; then
+    packages_write "$ROOT/$APP_PACKAGE" "$(basename "$APP_PACKAGE")" "$OUT/rows" || exit 2
+fi
+packages_apply "$OUT/rows"
+EXE=
+case $(uname -s) in MINGW*|MSYS*|CYGWIN*) EXE=.exe ;; esac
+# the C of the libraries stands as it came, so its warnings stay warnings: -Werror is of the C that LMX writes. TinyCC on Linux warns of llhttp_finish, which ends in abort()
+VENDOR_FLAGS=
+for flag in $CFLAGS; do
+    [ "$flag" = -Werror ] || VENDOR_FLAGS="$VENDOR_FLAGS $flag"
+done
+OBJECTS=
+mkdir -p "$OUT/objects" || exit 2
+for source in $LMX_CSOURCES; do
+    object=$OUT/objects/$(basename "$source" .c).o
+    ${CC:-tcc} $VENDOR_FLAGS -c -o "$object" "$source" || exit 4
+    OBJECTS="$OBJECTS $object"
+done
+${CC:-tcc} $CFLAGS -o "$OUT/product/lmx$EXE" "$OUT/product/lmx.c" $OBJECTS $LIBS || exit 4
+# an application whose recipe asks `catalogue:` gets its build.sqlite here (tools/lmx_dev/target_row.sh)
+lmx_catalogue "$ROOT" "$TOOL" "$OUT/product" || exit 5
+echo "built: $OUT/product/lmx$EXE"

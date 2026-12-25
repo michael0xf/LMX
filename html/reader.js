@@ -229,7 +229,7 @@
     el.title = labels[i];
   });
   controls.querySelector("[data-search-all]").addEventListener("click", async () => {
-    const { searchPageUrl } = await import(new URL("site-search.mjs?v=49", htmlDir).href);
+    const { searchPageUrl } = await import(new URL("site-search.mjs?v=50", htmlDir).href);
     const query = controls.querySelector("[data-find-input]").value.trim();
     const destinationTitle = t("Search all project files", "Поиск по всем файлам проекта") + (query ? ": " + query : "");
     location.href = navigationDestination(searchPageUrl(query, { htmlDir, language: lang }).href, { destinationTitle });
@@ -940,7 +940,7 @@
   async function load() {
     await loadNavigationTrail();
     if (page === "reader" && requested === "search") {
-      const { mountSiteSearch } = await import(new URL("site-search.mjs?v=49", htmlDir).href);
+      const { mountSiteSearch } = await import(new URL("site-search.mjs?v=50", htmlDir).href);
       const query = address.searchParams.get("q") || "";
       controls.querySelector("[data-find-input]").value = query;
       const searchTitle = t("Search all project files", "Поиск по всем файлам проекта") + (query ? ": " + query : "");

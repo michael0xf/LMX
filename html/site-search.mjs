@@ -81,7 +81,7 @@ export function mountSiteSearch({container, query, language = 'en', htmlDir = ne
   status.dataset.state = 'loading';
   status.textContent = t('Preparing search…', 'Подготовка поиска…');
   try {
-    worker = workerFactory(new URL('site-search-worker.mjs?v=46', htmlDir));
+    worker = workerFactory(new URL('site-search-worker.mjs?v=47', htmlDir));
     worker.onmessage = event => {
       const message = event.data;
       if (done || message.id !== id) return;

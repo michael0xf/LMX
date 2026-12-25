@@ -54,3 +54,8 @@ libsodium/src/libsodium/crypto_core/salsa/ref/core_salsa_ref.c
 # multiplication calls (ge25519_scalarmult_base, fe25519_*). Both are portable C; no fe_51 (TI mode) is chosen, the fe_25_5 headers are used.
 libsodium/src/libsodium/crypto_core/softaes/softaes.c
 libsodium/src/libsodium/crypto_core/ed25519/ref10/ed25519_ref10.c
+#
+# Group D (helper, 25 December 2026; Opus's order): sha256 of crypto_hash_sha256 (FIPS 180-4), portable C: cp/hash_sha256_cp.c defines it, with init,
+# update and final; hash_sha256.c gives crypto_hash_sha256_bytes and crypto_hash_sha256_statebytes. tests/sha256_vectors.lm2 checks the digests.
+libsodium/src/libsodium/crypto_hash/sha256/cp/hash_sha256_cp.c
+libsodium/src/libsodium/crypto_hash/sha256/hash_sha256.c

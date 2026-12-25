@@ -7,7 +7,7 @@ count_up:
     run:
         while: Counter\n >= 0 && Counter\n < 2000000000
             Counter\n := Counter\n + 1
-            Door\answered()
+            Door.answered()
         c.printf("the program ends at %d\n" Counter\n)
         return: 0
 count_up\run()

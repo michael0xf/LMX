@@ -5,6 +5,9 @@ test "$#" = 1
 tool=$(realpath "$1")
 port=$PWD/docs/com.mtk.map/lmx_commander/native
 . tools/lmx_dev/target_row.sh
+if [ -z "${ATOMIC:-}" ] && [ -f /usr/lib/x86_64-linux-gnu/libatomic.so.1 ]; then
+    ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1
+fi
 lmx_target "$(dirname "$tool")/lmx.build" "${ATOMIC:-}"
 work=$(mktemp -d)
 volume=

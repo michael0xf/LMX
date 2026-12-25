@@ -1,7 +1,7 @@
 include: "<unistd.h>"
 
-# Corresponding scenarios in validation/temporary/check.py are collections
-# and relative_paths. File contents and the final trees are checked in marks.sh.
+# The collections and relative_paths groups exercise persistent marks
+# and relative paths. File contents and the final trees are checked in marks.sh.
 MarksCheck:
     import: @layout
     State:

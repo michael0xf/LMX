@@ -1,7 +1,7 @@
 include: "<stdio.h>"
 include: "<string.h>"
 
-# Direct counterparts of source_view in validation/temporary/check.py.
+# Source roles for the source_view group described in CHECKS.md.
 # Compare one role per Unicode scalar and also check all continuation bytes.
 SourceCheck:
     sample:

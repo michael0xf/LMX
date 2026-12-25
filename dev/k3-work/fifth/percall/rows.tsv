@@ -1,0 +1,6 @@
+stale_int	stale_int.lm2	StaleInt\run	7	store then call
+stale_bump	stale_bump.lm2	StaleBump\run	221	two calls, each its own place
+stale_zero	stale_zero.lm2	StaleZero\run	0	store into a pointer declared with 0 then call
+stale_twice	stale_twice.lm2	StaleTwice\run	41	two calls in one expression, each its own place
+stale_loop	stale_loop.lm2	StaleLoop\run	6	a call inside of a loop whose body stores
+stale_actual	stale_actual.lm2	StaleActual\run	14	a call as an actual of another

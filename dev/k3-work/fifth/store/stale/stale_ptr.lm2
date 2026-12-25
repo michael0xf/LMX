@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+Shared:
+    cell :int 6
+    other :int 9
+    p :@int @(Shared\cell)
+    use:
+        return: int
+        one:
+            return: p@
+
+StalePtr:
+    import: @layout
+    return: int
+    run:
+        Shared\p := @(Shared\other)
+        return: Shared\use\one()
+end: StalePtr

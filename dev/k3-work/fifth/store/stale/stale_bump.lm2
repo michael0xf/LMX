@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+Shared:
+    n :int 1
+    use:
+        return: int
+        bump:
+            n := n + 1
+            return: n
+
+StaleBump:
+    import: @layout
+    return: int
+    run:
+        a :int Shared\use\bump()
+        b :int Shared\use\bump()
+        return: a * 100 + b * 10 + Shared\n
+end: StaleBump

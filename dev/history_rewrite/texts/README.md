@@ -43,4 +43,4 @@ The Bitbucket repository holds more than LMX: the author's own pages, books and 
 6. GitLab's main, with a lease; the Bitbucket site as one commit, with a lease.
 7. `public_check.sh`; fresh clones; sizes. The checkouts move to N with their uncommitted work kept; opus calls the end of the stop.
 
-history/main and history/pull-1 to -3 went to GitLab on 25 December from 13:30 on, as new branches.
+**Done, 25 December, 13:29-13:33: the history is on GitLab**, as the new branches history/main (81f45022eb55) and history/pull-1 to -3: up in under 3 minutes. Fetched back with no credentials in one minute, 849 MiB: fsck clean, 12113 commits, all those of the map. Six old days (30 September, 15 October, 15 November, 5, 10 and 20 December) compared with GitHub's own commits by `compare.py`: every file but the old binaries equal, author, times and message equal.

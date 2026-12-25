@@ -1,0 +1,106 @@
+--- a/html/language.ru.md
++++ b/html/language.ru.md
+@@ -1,5 +1,15 @@
+ # Язык LMX
+ 
++1. [Сравнительные примеры реализации на LMX шаблонов проектирования](patterns.html?lang=ru)
++2. [Грамматика](read.html?doc=grammar&lang=ru) — запись данных, выражений и разметки Mix.
++3. [Семантика](read.html?doc=semantics&lang=ru) — значения, типы, вызовы и исполнение.
++4. [Семантика на примерах](read.html?doc=guide&lang=ru) — от объявлений до изменения работающей программы.
++5. [Типы и реализации](read.html?doc=operators%2Ftypes.ru.md&lang=ru) — примитивные типы и код их реализации.
++6. [Примеры исходного кода](examples.html?lang=ru) — вызовы, связывание, массивы, выражения и обработка отказов.
++7. [Операторы языка](operators.html?lang=ru) — базовые операторы и справочник по группам.
++8. [Репозиторий проекта](https://github.com/michael0xf/LMX)
++9. [Документы проекта LMX](index.html?lang=ru#project-documents)
++
+ **Lingvamyxa (LMX)** позволяет изменять программу во время её выполнения. Этот подход называется **Live Programming**. Средствами самого языка можно, например, загрузить ещё один обработчик событий и подписать его на те же события, что и существующие обработчики. Реализация LMX написана на самом LMX. Это свойство называют **self-hosting**.
+ 
+ В следующем примере одно событие обрабатывают два метода.
+@@ -81,14 +91,3 @@
+ Для сравнения здесь используется **GoF** (Gang of Four) — классическая подборка 23 design patterns, повторяемых способов решения задач проектирования.
+ 
+ При явных контрактах, типизации и повсеместных операциях низкого уровня — таких как взятие адреса (@) — код на LMX для этих примеров в сумме на 15% короче кода на Python без необязательных аннотаций типов (5 817 против 6 870 непробельных символов).
+-
+-## Описание языка и примеры
+-
+-1. [Сравнительные примеры реализации на LMX шаблонов проектирования](patterns.html?lang=ru)
+-2. [Грамматика](read.html?doc=grammar&lang=ru)
+-3. [Семантика](read.html?doc=semantics&lang=ru)
+-4. [Семантика на примерах](read.html?doc=guide&lang=ru)
+-5. [Операторы языка](operators.html?lang=ru)
+-6. [API для агентов](read.html?doc=agents&lang=ru)
+-7. [Создание микросервиса](read.html?doc=microservice&lang=ru)
+-8. [Все документы проекта](index.html?lang=ru#project-documents)
+--- a/html/language.en.md
++++ b/html/language.en.md
+@@ -1,5 +1,15 @@
+ # The LMX language
+ 
++1. [Comparative examples of design pattern implementations in LMX](patterns.html?lang=en)
++2. [Grammar](read.html?doc=grammar&lang=en) — how to write data, expressions and Mix markup.
++3. [Semantics](read.html?doc=semantics&lang=en) — values, types, calls and execution.
++4. [Semantics through examples](read.html?doc=guide&lang=en) — from declarations to changes in a running program.
++5. [Types and implementations](read.html?doc=operators%2Ftypes.en.md&lang=en) — primitive types and their implementation code.
++6. [Source code examples](examples.html?lang=en) — calls, binding, arrays, expressions and failure handling.
++7. [Language operators](operators.html?lang=en) — basic operators and a reference organized by group.
++8. [Project repository](https://github.com/michael0xf/LMX)
++9. [LMX project documents](index.html?lang=en#project-documents)
++
+ **Lingvamyxa (LMX)** supports **Live Programming**, the practice of changing a program while it runs. For example, a program can load another event handler and subscribe it to the same events as its existing handlers. LMX is implemented in LMX itself, a property known as **self-hosting**.
+ 
+ In this example, two methods respond to the same event.
+@@ -81,14 +91,3 @@
+ The comparison uses **GoF** (Gang of Four), the classic collection of 23 design patterns: recurring solutions to software-design problems.
+ 
+ With explicit contracts, a type system, and pervasive low-level operations — such as taking an address (@) — the LMX implementations use 15% fewer non-whitespace characters in total than the Python implementations without optional type annotations (5,817 versus 6,870).
+-
+-## Language reference and examples
+-
+-1. [Comparative examples of design pattern implementations in LMX](patterns.html?lang=en)
+-2. [Grammar](read.html?doc=grammar&lang=en)
+-3. [Semantics](read.html?doc=semantics&lang=en)
+-4. [Semantics through examples](read.html?doc=guide&lang=en)
+-5. [Language operators](operators.html?lang=en)
+-6. [API for agents](read.html?doc=agents&lang=en)
+-7. [Building a microservice](read.html?doc=microservice&lang=en)
+-8. [All project documents](index.html?lang=en#project-documents)
+--- a/html/index.ru.md
++++ b/html/index.ru.md
+@@ -18,14 +18,6 @@
+ 2. [LMX Commander](read.html?doc=commander&lang=ru) — двухпанельный файловый менеджер, рабочая область которого сама является документом LMX.
+ 3. [API для агентов](read.html?doc=agents&lang=ru) — как подключить агента к приложению и поручить ему изменение.
+ 4. [Создание микросервиса](read.html?doc=microservice&lang=ru) — от структуры заказа до работающего HTTP-сервиса с базой данных.
+-5. [Сравнительные примеры реализации на LMX шаблонов проектирования](patterns.html?lang=ru)
+-6. [Грамматика](read.html?doc=grammar&lang=ru) — запись данных, выражений и разметки Mix.
+-7. [Семантика](read.html?doc=semantics&lang=ru) — значения, типы, вызовы и исполнение.
+-8. [Семантика на примерах](read.html?doc=guide&lang=ru) — от объявлений до изменения работающей программы.
+-9. [Типы и реализации](read.html?doc=operators%2Ftypes.ru.md&lang=ru) — примитивные типы и код их реализации.
+-10. [Примеры исходного кода](examples.html?lang=ru) — вызовы, связывание, массивы, выражения и обработка отказов.
+-11. [Операторы языка](operators.html?lang=ru) — базовые операторы и справочник по группам.
+-12. [Занимательное чтение](read.html?doc=html/reading/index.ru.md&lang=ru) — понятия и механизмы: от задачи к объяснениям, рисункам и источникам.
+-13. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru)
+-14. [Страница автора](https://michael0xf.github.io/lastcontact/michael0xf.html)
+-15. [Репозиторий проекта](https://github.com/michael0xf/LMX)
++5. [Занимательное чтение](read.html?doc=html/reading/index.ru.md&lang=ru) — понятия и механизмы: от задачи к объяснениям, рисункам и источникам.
++6. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru)
++7. [Страница автора](https://michael0xf.github.io/lastcontact/michael0xf.html)
+--- a/html/index.en.md
++++ b/html/index.en.md
+@@ -18,14 +18,6 @@
+ 2. [LMX Commander](read.html?doc=commander&lang=en) — a two-pane file manager whose workspace is itself an LMX document.
+ 3. [API for agents](read.html?doc=agents&lang=en) — connect an agent to an application and request a change.
+ 4. [Building a microservice](read.html?doc=microservice&lang=en) — from an order structure to a running HTTP service backed by a database.
+-5. [Comparative examples of design pattern implementations in LMX](patterns.html?lang=en)
+-6. [Grammar](read.html?doc=grammar&lang=en) — how to write data, expressions and Mix markup.
+-7. [Semantics](read.html?doc=semantics&lang=en) — values, types, calls and execution.
+-8. [Semantics through examples](read.html?doc=guide&lang=en) — from declarations to changes in a running program.
+-9. [Types and implementations](read.html?doc=operators%2Ftypes.en.md&lang=en) — primitive types and their implementation code.
+-10. [Source code examples](examples.html?lang=en) — calls, binding, arrays, expressions and failure handling.
+-11. [Language operators](operators.html?lang=en) — basic operators and a reference organized by group.
+-12. [Reading for the Curious](read.html?doc=html/reading/index.en.md&lang=en) — concepts and mechanisms, with explanations, diagrams and source passages.
+-13. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru) — a programming textbook in Russian.
+-14. [Author’s page](https://michael0xf.github.io/lastcontact/michael0xf.html)
+-15. [Project repository](https://github.com/michael0xf/LMX)
++5. [Reading for the Curious](read.html?doc=html/reading/index.en.md&lang=en) — concepts and mechanisms, with explanations, diagrams and source passages.
++6. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru) — a programming textbook in Russian.
++7. [Author’s page](https://michael0xf.github.io/lastcontact/michael0xf.html)

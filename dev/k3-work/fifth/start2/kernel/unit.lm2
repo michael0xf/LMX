@@ -1844,7 +1844,10 @@ immutable:
                 while: n < count
                     method :@KernelLmx (cast: (@KernelLmx) state\reach[n - 1U])
                     kernel[n] := (cast: (char) Walk\state_node_root_to_int\kernel_cell(state method))
-                    if: (n < state\asks_room && state\asks[n] != 0) || (kernel[n] != 0 && n < state\reads_graph_room && state\reads_graph[n] != 0) || Walk\state_node_member_to_int\reads_graph(state method 0U (cast: (int) (kernel[n] = 0))) != 0
+                    of_program :int 0
+                    if: kernel[n] = 0
+                        of_program := 1
+                    if: (n < state\asks_room && state\asks[n] != 0) || (kernel[n] != 0 && n < state\reads_graph_room && state\reads_graph[n] != 0) || Walk\state_node_member_to_int\reads_graph(state method 0U of_program) != 0
                         asked[n] := 1
                     n := n + 1U
                 changed :int 1

@@ -7,6 +7,6 @@ RootParentCall:
         n :int 1
     return: int
     run:
-        p :@KernelLmx (cast: (@KernelLmx) parent(Box))
-        return: (cast: (int) (p = 0))
+        a :@KernelLmx (cast: (@KernelLmx) @Box)
+        return: (cast: (int) (parent(a) = 0))
 end: RootParentCall

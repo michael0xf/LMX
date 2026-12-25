@@ -1,0 +1,656 @@
+include: "<port_operations.h>"
+# Persistent per-panel selections. A row is a sign followed by an absolute
+# path. The nearest sign wins. A '+' under a '-' is a separate selection
+# but keeps the relative path from the outermost selected directory.
+CmdMarks:
+    import: @layout
+    Book:
+        rows :@@char 0
+        used :int 0
+        capacity :int 0
+        selected :int 0
+    State:
+        left :@ 0
+        right :@ 0
+        side :int -1
+        action :int 0
+        index :int 0
+        phase :int 0
+        status :int 0
+        error :int 0
+        files :longlong 0
+        bytes :longlong 0
+        path :@ 0
+        source :@char 0
+        target :@char 0
+        directory :@char 0
+        expected :@@ 0
+        remaining :int 0
+    ---
+    panel:
+        side :int
+        return: @Book
+        get:
+            if: side = 0
+                return: (cast: (@Book) State\left)
+            if: side = 1
+                return: (cast: (@Book) State\right)
+            return: 0
+        open:
+            b :@Book panel\get(side)
+            if: b != 0 || side < 0 || side > 1
+                return: b
+            b := (cast: (@Book) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Book)))
+            if: side = 0
+                State\left := b
+            else:
+                State\right := b
+            return: b
+    normalized:
+        path :@char
+        return: int
+        absolute:
+            if: path = 0 || path[0] != '/' || c.strlen(path) >= 8192U
+                return: 0
+            i :int 1
+            while: 1
+                start :int i
+                while: path[i] != 0 && path[i] != '/'
+                    i += 1
+                if: i = start || i - start > 255
+                    return: 0
+                if: path[start] = '.'
+                    if: i = start + 1 || (i = start + 2 && path[start + 1] = '.')
+                        return: 0
+                if: path[i] = 0
+                    return: 1
+                i += 1
+            return: 0
+    prefix:
+        parent :@char
+        path :@char
+        return: int
+        covers:
+            n :size_t c.strlen(parent)
+            if: c.strncmp(parent path n) != 0
+                return: 0
+            return: path[n] = 0 || path[n] = '/'
+    where:
+        b :@Book
+        path :@char
+        skip :int
+        return: int
+        nearest:
+            rows :@@char b\rows
+            found :int -1
+            longest :size_t 0U
+            i :int 0
+            while: i < b\used
+                name :@char rows[i] + 1
+                if: i != skip && prefix\covers(name path) && c.strlen(name) > longest
+                    found := i
+                    longest := c.strlen(name)
+                i += 1
+            return: found
+    edit:
+        b :@Book
+        index :int
+        return: int
+        remove:
+            rows :@@char b\rows
+            c.free(rows[index])
+            b\used -= 1
+            while: index < b\used
+                rows[index] := rows[index + 1]
+                index += 1
+            return: 0
+    book:
+        b :@Book
+        return: int
+        # Merge a child selected before its parent, preserving the child's
+        # exclusions. Removing a root discards its orphaned exclusions.
+        fold:
+            rows :@@char b\rows
+            i :int 0
+            b\selected := 0
+            while: i < b\used
+                row :@char rows[i]
+                above :int where\nearest(b row + 1 i)
+                inherited :char '-'
+                if: above >= 0
+                    parent :@char rows[above]
+                    inherited := parent[0]
+                if: inherited = row[0]
+                    edit\remove(b i)
+                else:
+                    if: row[0] = '+'
+                        b\selected += 1
+                    i += 1
+            return: 0
+    change:
+        b :@Book
+        path :@char
+        return: int
+        toggle:
+            rows :@@char b\rows
+            at :int where\nearest(b path -1)
+            nested :int branch\mixed(b path)
+            sign :char '+'
+            if: at >= 0
+                parent :@char rows[at]
+                if: parent[0] = '+'
+                    sign := '-'
+                if: c.strcmp(parent + 1 path) = 0
+                    edit\remove(b at)
+                    if: nested
+                        book\fold(b)
+                    else:
+                        if: sign = '-'
+                            b\selected -= 1
+                    return: sign = '+'
+            if: b\used = b\capacity
+                if: b\capacity > 1000000000
+                    return: -1
+                room :int 2 * b\capacity + 16
+                rows := (cast: (@@char) c.realloc(rows ((cast: (size_t) room) * sizeof(@))))
+                if: rows = 0
+                    return: -1
+                b\rows := rows
+                b\capacity := room
+            row :@char (cast: (@char) c.malloc(c.strlen(path) + 2U))
+            if: row = 0
+                return: -1
+            row[0] := sign
+            c.strcpy(row + 1 path)
+            rows[b\used] := row
+            b\used += 1
+            if: nested
+                book\fold(b)
+            else:
+                if: sign = '+'
+                    b\selected += 1
+            return: sign = '+'
+    item:
+        side :int
+        path :@char
+        return: int
+        marked:
+            b :@Book panel\get(side)
+            if: b = 0 || normalized\absolute(path) = 0
+                return: 0
+            at :int where\nearest(b path -1)
+            if: at < 0
+                return: 0
+            rows :@@char b\rows
+            row :@char rows[at]
+            return: row[0] = '+'
+        toggle:
+            if: side = State\side || normalized\absolute(path) = 0
+                return: -1
+            b :@Book panel\open(side)
+            if: b = 0
+                return: -1
+            return: change\toggle(b path)
+    locate:
+        side :int
+        index :int
+        sign :char
+        return: @char
+        matching:
+            b :@Book panel\get(side)
+            if: b = 0 || index < 0 || index >= b\used
+                return: 0
+            rows :@@char b\rows
+            i :int 0
+            while: i < b\used
+                row :@char rows[i]
+                if: row[0] = sign
+                    if: index = 0
+                        return: row + 1
+                    index -= 1
+                i += 1
+            return: 0
+    entry:
+        side :int
+        index :int
+        return: @char
+        # Borrowed until the next edit of this panel. Each list keeps its
+        # own insertion order, even after navigation leaves the source folder.
+        path:
+            return: locate\matching(side index '+')
+        excluded:
+            return: locate\matching(side index '-')
+        parent:
+            name :@char locate\matching(side index '-')
+            if: name = 0
+                return: 0
+            b :@Book panel\get(side)
+            cut :int where\nearest(b name -1)
+            at :int where\nearest(b name cut)
+            if: at < 0
+                return: 0
+            rows :@@char b\rows
+            return: rows[at] + 1
+    drop:
+        side :int
+        index :int
+        return: int
+        one:
+            name :@char entry\path(side index)
+            if: name = 0
+                return: -1
+            return: item\toggle(side name)
+        restore:
+            name :@char entry\excluded(side index)
+            if: name = 0 || item\toggle(side name) != 1
+                return: -1
+            return: 0
+    list:
+        side :int
+        return: int
+        count:
+            b :@Book panel\get(side)
+            if: b = 0
+                return: 0
+            return: b\selected
+        excluded:
+            b :@Book panel\get(side)
+            if: b = 0
+                return: 0
+            return: b\used - b\selected
+        clear:
+            if: side < 0 || side > 1 || side = State\side
+                return: -1
+            b :@Book panel\get(side)
+            if: b != 0
+                while: b\used > 0
+                    edit\remove(b (b\used - 1))
+                c.free(b\rows)
+                b\rows := 0
+                b\capacity := 0
+                b\selected := 0
+            return: 0
+    # A fully selected subtree belongs to CmdFiles. Only mixed directories
+    # need a filtered walk. The scanner keeps a descriptor per ancestor.
+    branch:
+        b :@Book
+        name :@char
+        return: int
+        mixed:
+            rows :@@char b\rows
+            i :int 0
+            while: i < b\used
+                row :@char rows[i]
+                if: prefix\covers(name row + 1) && c.strcmp(name row + 1) != 0
+                    return: 1
+                i += 1
+            return: 0
+        nested:
+            rows :@@char b\rows
+            i :int 0
+            while: i < b\used
+                row :@char rows[i]
+                if: row[0] = '+' && prefix\covers(row + 1 name) && c.strcmp(name row + 1) != 0
+                    return: 1
+                i += 1
+            return: 0
+    combine:
+        out :@char
+        dest :@char
+        path :@char
+        return: int
+        project:
+            leaf :@char c.strrchr(path '/')
+            if: dest[1] = 0
+                c.strcpy(out leaf)
+            else:
+                if: c.strlen(dest) + c.strlen(leaf) >= 8192U
+                    return: -c.ENAMETOOLONG
+                c.strcpy(out dest)
+                c.strcat(out leaf)
+            return: 0
+    level:
+        path :@char
+        return: int
+        cut:
+            last :@char c.strrchr(path '/')
+            last[0] := 0
+            return: 0
+    frame:
+        path :@char
+        leaf :@char
+        return: int
+        append:
+            n :size_t c.strlen(path)
+            if: n + c.strlen(leaf) + 1U >= 8192U
+                return: -c.ENAMETOOLONG
+            path[n] := '/'
+            c.strcpy(path + n + 1 leaf)
+            return: 0
+    snapshot:
+        i :int
+        name :@char
+        return: int
+        # One identity per explicit selection, without one open descriptor
+        # per mark. A change between confirmation and transfer is an error.
+        save:
+            expected :@@ State\expected
+            p :@c.CmdFsPath c.cmd_fs_new()
+            if: p = 0
+                return: -c.ENOMEM
+            expected[i] := p
+            rc :int c.cmd_fs_path(p 0 name)
+            if: rc < 0
+                return: rc
+            rc := c.cmd_fs_stat(p)
+            c.close(p\src)
+            p\src := -1
+            if: rc < 0
+                return: rc
+            State\remaining += 1
+            return: 0
+    identity:
+        i :int
+        source :@c.CmdFsPath
+        return: int
+        same:
+            table :@@ State\expected
+            saved :@c.CmdFsPath (cast: (@c.CmdFsPath) table[i])
+            if: saved = 0
+                return: -c.ESTALE
+            saved\src := source\src
+            rc :int c.cmd_fs_same(saved 1)
+            saved\src := -1
+            return: rc
+        consumed:
+            table :@@ State\expected
+            saved :@c.CmdFsPath (cast: (@c.CmdFsPath) table[i])
+            table[i] := c.cmd_fs_close(saved)
+            State\remaining -= 1
+            return: 0
+    progress:
+        return: longlong
+        files:
+            if: State\phase = 4
+                return: State\files + CmdFiles\progress\files()
+            return: State\files
+        bytes:
+            if: State\phase = 4
+                return: State\bytes + CmdFiles\progress\bytes()
+            return: State\bytes
+    result:
+        code :int
+        return: int
+        stop:
+            if: code = -c.EEXIST
+                State\error := c.EEXIST
+                State\status := 2
+                return: 2
+            if: State\phase = 4
+                CmdFiles\drive\cancel()
+                State\files := progress\files()
+                State\bytes := progress\bytes()
+            p :@c.CmdFsPath (cast: (@c.CmdFsPath) State\path)
+            while: p != 0
+                p := c.cmd_fs_close(p)
+            expected :@@ State\expected
+            if: expected != 0
+                b :@Book panel\get(State\side)
+                i :int 0
+                while: i < b\used
+                    if: expected[i] != 0
+                        c.cmd_fs_close(expected[i])
+                    i += 1
+                c.free(expected)
+                State\expected := 0
+                State\remaining := 0
+            c.free(State\source)
+            c.free(State\target)
+            c.free(State\directory)
+            State\path := 0
+            State\source := 0
+            State\target := 0
+            State\directory := 0
+            State\phase := 0
+            side :int State\side
+            State\side := -1
+            State\status := code
+            State\error := 0
+            if: code = 0
+                list\clear(side)
+            if: code < 0
+                State\error := 0 - code
+                State\status := -1
+            return: State\status
+    job:
+        side :int
+        action :int
+        directory :@char
+        return: int
+        # target is a directory, not a replacement name. No writes before step.
+        start:
+            if: State\phase != 0
+                return: State\status
+            State\files := 0
+            State\bytes := 0
+            State\error := 0
+            if: CmdFiles\drive\status() = 1 || CmdFiles\drive\status() = 2
+                return: result\stop(-c.EBUSY)
+            if: list\count(side) < 1 || (action != 5 && action != 6 && action != 8)
+                return: result\stop(-c.EINVAL)
+            if: action != 8
+                if: directory = 0 || (normalized\absolute(directory) = 0 && c.strcmp(directory "/") != 0)
+                    return: result\stop(-c.EINVAL)
+                State\directory := c.strdup(directory)
+                State\target := (cast: (@char) c.malloc(8192U))
+                if: State\directory = 0 || State\target = 0
+                    return: result\stop(-c.ENOMEM)
+            State\source := (cast: (@char) c.malloc(8192U))
+            if: State\source = 0
+                return: result\stop(-c.ENOMEM)
+            b :@Book panel\get(side)
+            rows :@@char b\rows
+            State\side := side
+            length :int b\used
+            width :size_t (cast: (size_t) length)
+            State\expected := (cast: (@@) c.calloc(width sizeof(@)))
+            if: State\expected = 0
+                return: result\stop(-c.ENOMEM)
+            i :int 0
+            while: i < b\used
+                row :@char rows[i]
+                if: row[0] = '+'
+                    saved :int snapshot\save(i row + 1)
+                    if: saved < 0
+                        return: result\stop(saved)
+                if: action != 8 && row[0] = '+' && branch\nested(b row + 1) = 0
+                    if: prefix\covers(row + 1 directory)
+                        return: result\stop(-c.EINVAL)
+                    rc :int combine\project(State\target directory row + 1)
+                    if: rc != 0
+                        return: result\stop(rc)
+                    j :int 0
+                    while: j < b\used
+                        other :@char rows[j]
+                        if: other[0] = '+' && prefix\covers(State\target other + 1)
+                            return: result\stop(-c.EINVAL)
+                        j += 1
+                i += 1
+            State\action := action
+            State\index := 0
+            State\phase := 1
+            State\status := 1
+            return: 1
+    root:
+        return: int
+        next:
+            b :@Book panel\get(State\side)
+            if: State\index >= b\used
+                if: State\remaining > 0
+                    return: -c.ESTALE
+                return: 0
+            rows :@@char b\rows
+            row :@char rows[State\index]
+            State\index += 1
+            if: row[0] != '+' || branch\nested(b row + 1)
+                return: 1
+            p :@c.CmdFsPath c.cmd_fs_new()
+            if: p = 0
+                return: -c.ENOMEM
+            State\path := p
+            c.strcpy(State\source row + 1)
+            rc :int c.cmd_fs_path(p 0 State\source)
+            if: rc < 0
+                return: rc
+            if: State\action != 8
+                rc := combine\project(State\target State\directory State\source)
+                if: rc = 0
+                    rc := c.cmd_fs_path(p 1 State\target)
+                if: rc < 0
+                    return: rc
+            State\phase := 2
+            return: 1
+    node:
+        p :@c.CmdFsPath
+        return: int
+        done:
+            if: p\up = 0
+                State\path := c.cmd_fs_close(p)
+                State\phase := 1
+            else:
+                level\cut(State\source)
+                if: State\action != 8
+                    level\cut(State\target)
+                State\phase := 3
+            return: 1
+        next:
+            rc :int c.cmd_fs_next(p)
+            if: rc < 0
+                return: rc
+            if: rc = 0
+                parent :@c.CmdFsPath c.cmd_fs_close(p)
+                State\path := parent
+                State\files += 1
+                return: node\done(parent)
+            rc := frame\append(State\source p\source)
+            if: rc = 0 && State\action != 8
+                rc := frame\append(State\target p\target)
+            if: rc < 0
+                return: rc
+            State\phase := 2
+            return: 1
+        enter:
+            b :@Book panel\get(State\side)
+            mixed :int branch\mixed(b State\source)
+            if: mixed = 0 && item\marked(State\side State\source) = 0
+                return: node\done(p)
+            rc :int c.cmd_fs_stat(p)
+            if: rc < 0
+                return: rc
+            exact :int where\nearest(b State\source -1)
+            if: exact >= 0
+                rows :@@char b\rows
+                row :@char rows[exact]
+                if: row[0] != '+' || c.strcmp(row + 1 State\source) != 0
+                    exact := -1
+            if: exact >= 0
+                check :int identity\same(exact p)
+                if: check < 0
+                    return: check
+            if: mixed = 0
+                rc := CmdFiles\job\start(State\action State\source State\target)
+                if: rc != 1
+                    return: 0 - CmdFiles\drive\error()
+                State\phase := 4
+                rc := c.cmd_fs_same(p 1)
+                if: rc < 0
+                    return: rc
+                if: exact >= 0
+                    identity\consumed(exact p)
+                return: 1
+            if: rc != 2
+                return: -c.ENOTDIR
+            if: p\up = 0 && State\action != 8
+                rc := c.cmd_fs_overlap(p)
+                if: rc < 0
+                    return: rc
+            child :@c.CmdFsPath c.cmd_fs_new()
+            if: child = 0
+                return: -c.ENOMEM
+            rc := c.cmd_fs_scan(child p)
+            if: rc = 0 && State\action != 8
+                rc := c.cmd_fs_mkdir(p)
+                if: rc = 0 || rc = -c.EEXIST
+                    rc := c.cmd_fs_output_dir(child p)
+            if: rc < 0
+                c.cmd_fs_close(child)
+                return: rc
+            child\up := p
+            if: exact >= 0
+                identity\consumed(exact p)
+            State\path := child
+            State\phase := 3
+            return: 1
+        transfer:
+            rc :int CmdFiles\drive\step()
+            if: rc = 1
+                return: 1
+            if: rc = 2
+                return: -c.EEXIST
+            if: rc != 0
+                return: 0 - CmdFiles\drive\error()
+            State\files := progress\files()
+            State\bytes := progress\bytes()
+            return: node\done(p)
+    drive:
+        return: int
+        status:
+            return: State\status
+        error:
+            return: State\error
+        swap:
+            if: State\phase != 0
+                return: -1
+            saved :@ State\left
+            State\left := State\right
+            State\right := saved
+            return: 0
+        release:
+            if: State\phase != 0
+                result\stop(3)
+            list\clear(0)
+            list\clear(1)
+            return: 0
+        cancel:
+            if: State\phase = 0
+                return: State\status
+            return: result\stop(3)
+        retry:
+            if: State\status = 2
+                if: State\phase = 4
+                    CmdFiles\drive\retry()
+                State\error := 0
+                State\status := 1
+            return: State\status
+        step:
+            if: State\status != 1
+                return: State\status
+            left :int 128
+            while: left > 0
+                phase :int State\phase
+                p :@c.CmdFsPath (cast: (@c.CmdFsPath) State\path)
+                rc :int -c.EINVAL
+                if: phase = 1
+                    rc := root\next()
+                if: phase = 2
+                    rc := node\enter(p)
+                if: phase = 3
+                    rc := node\next(p)
+                if: phase = 4
+                    rc := node\transfer(p)
+                if: rc <= 0
+                    return: result\stop(rc)
+                if: phase = 4
+                    return: 1
+                left -= 1
+            return: 1

@@ -1,0 +1,191 @@
+include: "<unistd.h>"
+
+# Corresponding scenarios in validation/temporary/check.py are collections
+# and relative_paths. File contents and the final trees are checked in marks.sh.
+MarksCheck:
+    import: @layout
+    State:
+        root :@char 0
+        name :@char 0
+    ---
+    file:
+        relative :@char
+        return: @char
+        path:
+            c.snprintf(State\name 8192U "%s/%s" State\root relative)
+            return: State\name
+    row:
+        name :@char
+        return: int
+        change:
+            return: CmdMarks\item\toggle(0 file\path(name))
+        marked:
+            return: CmdMarks\item\marked(0 file\path(name))
+    job:
+        action :int
+        target :@char
+        return: int
+        finish:
+            rc :int CmdMarks\job\start(0 action file\path(target))
+            if: rc != 1
+                return: rc
+            return: test\drain()
+    test:
+        return: int
+        drain:
+            rc :int 1
+            while: rc = 1
+                rc := CmdMarks\drive\step()
+            if: rc != CmdMarks\drive\status()
+                return: -2
+            return: rc
+        collections:
+            if: row\change("left/tree") != 1 || row\marked("left/tree/a") != 1
+                return: 10
+            if: row\change("left/tree/a") != 0 || row\change("left/tree/a/again") != 1
+                return: 11
+            if: row\marked("left/tree/keep") != 1 || row\marked("left/tree/a/omit") != 0
+                return: 12
+            if: row\marked("left/tree/a/again") != 1 || row\change("left/single") != 1
+                return: 13
+            if: CmdMarks\list\count(0) != 3 || CmdMarks\list\count(1) != 0
+                return: 14
+            if: CmdMarks\list\excluded(0) != 1 || c.strcmp(CmdMarks\entry\excluded(0 0) file\path("left/tree/a")) != 0
+                return: 32
+            if: c.strcmp(CmdMarks\entry\parent(0 0) file\path("left/tree")) != 0
+                return: 33
+            if: CmdMarks\drop\restore(0 0) != 0 || CmdMarks\list\count(0) != 2 || CmdMarks\list\excluded(0) != 0
+                return: 34
+            if: CmdMarks\drop\one(0 1) != 0 || row\change("left/tree/a") != 0
+                return: 35
+            if: row\change("left/tree/a/again") != 1 || row\change("left/single") != 1
+                return: 36
+            if: CmdMarks\item\toggle(1 file\path("right/other")) != 1 || CmdMarks\drive\swap() != 0
+                return: 15
+            if: CmdMarks\list\count(0) != 1 || row\marked("right/other") != 1
+                return: 16
+            if: CmdMarks\drive\swap() != 0 || CmdMarks\list\count(0) != 3
+                return: 17
+            if: c.strcmp(CmdMarks\entry\path(0 2) file\path("left/single")) != 0
+                return: 18
+            if: CmdMarks\drop\one(0 2) != 0 || row\marked("left/single") != 0
+                return: 19
+            if: CmdMarks\entry\path(0 2) != 0 || CmdMarks\drop\one(0 2) != -1
+                return: 20
+            if: job\finish(5 "right") != 0 || CmdMarks\list\count(0) != 0
+                return: 21
+            if: CmdMarks\progress\bytes() != 150004 || CmdMarks\list\count(1) != 1
+                return: 22
+            if: row\change("left/single") != 1 || job\finish(5 "left/dest") != 0
+                return: 23
+            f :@c.FILE c.fopen("left/single" "wb")
+            if: f = 0
+                return: 24
+            c.fputs("changed" f)
+            c.fclose(f)
+            if: row\change("left/single") != 1 || job\finish(5 "left/dest") != 2
+                return: 25
+            if: CmdMarks\drive\error() != c.EEXIST || CmdMarks\list\count(0) != 1
+                return: 26
+            if: CmdMarks\list\clear(0) != -1 || CmdMarks\drive\cancel() != 3 || CmdMarks\list\count(0) != 1
+                return: 27
+            if: job\finish(5 "left/dest") != 2 || c.rename("left/dest/single" "left/dest/previous") != 0
+                return: 28
+            if: CmdMarks\drive\retry() != 1 || test\drain() != 0
+                return: 29
+            if: CmdMarks\list\count(0) != 0 || CmdMarks\list\count(1) != 1
+                return: 30
+            if: CmdMarks\list\clear(1) != 0 || CmdMarks\list\count(1) != 0
+                return: 31
+            c.puts("Independent panels, swap, review, opposite and current directories, retry OK")
+            return: 0
+        relative:
+            if: row\change("abc") != 1 || row\change("abc/skip") != 0
+                return: 40
+            if: row\change("abc/skip/under/with") != 1 || row\change("abc/skip/under/with/one") != 0
+                return: 41
+            if: row\change("abc/skip/under/with/one/same") != 1 || row\change("abc/skip/under/with/two/omit") != 0
+                return: 42
+            if: job\finish(5 "abc/skip") != -1 || CmdMarks\list\count(0) != 3
+                return: 43
+            if: job\finish(5 "target") != 2 || CmdMarks\list\count(0) != 3
+                return: 44
+            if: row\marked("abc/skip/under/with/two/omit") || row\marked("abc/skip/under/with/one/omit")
+                return: 45
+            if: c.unlink("target/abc") != 0 || CmdMarks\drive\retry() != 1 || test\drain() != 0
+                return: 46
+            if: CmdMarks\list\count(0) != 0
+                return: 47
+            if: row\change("abc/skip/under/with/one") != 1 || row\change("abc/skip/under/with/one/omit") != 0
+                return: 48
+            if: row\change("abc") != 1 || CmdMarks\list\count(0) != 1
+                return: 49
+            if: row\marked("abc/skip/under/with/one/omit") || job\finish(5 "reverse") != 0
+                return: 50
+            if: row\change("ab") != 1 || row\change("abc/skip/under/with/one/same") != 1
+                return: 51
+            if: job\finish(5 "direct") != 0 || CmdMarks\list\count(0) != 0
+                return: 52
+            c.puts("Ancestor, reselected descendant, equal basenames, reversed order and prefix boundary OK")
+            return: 0
+        partial:
+            if: row\change("group") != 1 || row\change("group/a") != 0 || row\change("group/a/again") != 1
+                return: 60
+            if: CmdMarks\job\start(0 6 file\path("moved")) != 1 || CmdMarks\drive\cancel() != 3
+                return: 61
+            if: CmdMarks\list\count(0) != 2 || job\finish(6 "moved") != 0
+                return: 62
+            if: row\change("remove") != 1 || row\change("remove/a/omit") != 0
+                return: 63
+            if: row\change("delete-one/first") != 1 || CmdMarks\job\start(0 8 0) != 1
+                return: 64
+            if: CmdMarks\drive\swap() != -1 || row\change("delete-one/second") != -1
+                return: 65
+            if: test\drain() != 0 || CmdMarks\list\count(0) != 0
+                return: 66
+            if: row\change("left/../left/single") != -1 || row\change("left//single") != -1
+                return: 67
+            if: row\change("left/link/single") != 1 || job\finish(8 "") != -1
+                return: 68
+            if: CmdMarks\list\count(0) != 1 || CmdMarks\drive\release() != 0
+                return: 69
+            return: 0
+        identities:
+            if: row\change("victim") != 1 || CmdMarks\job\start(0 8 0) != 1
+                return: 70
+            if: c.rename("new" "victim") != 0 || test\drain() != -1
+                return: 71
+            if: CmdMarks\drive\error() != c.ESTALE || CmdMarks\list\count(0) != 1
+                return: 72
+            if: CmdMarks\list\clear(0) != 0
+                return: 73
+            i :int 1
+            fileName :[32]char
+            while: i <= 96
+                c.snprintf(@fileName[0] 32U "many-%d" i)
+                if: row\change(@fileName[0]) != 1
+                    return: 74
+                i += 1
+            if: CmdMarks\list\count(0) != 96 || job\finish(5 "right") != 0
+                return: 75
+            if: CmdMarks\progress\files() != 96 || CmdMarks\list\count(0) != 0
+                return: 76
+            c.puts("Changed source retained, 96 independently selected files OK")
+            return: CmdMarks\drive\release()
+        run:
+            root :[4096]char
+            name :[8192]char
+            if: c.access(".test-created-here" 0) != 0 || c.getcwd(@root[0] 4096U) = 0
+                return: 90
+            State\root := @root[0]
+            State\name := @name[0]
+            rc :int test\collections()
+            if: rc = 0
+                rc := test\relative()
+            if: rc = 0
+                rc := test\partial()
+            if: rc = 0
+                rc := test\identities()
+            if: rc != 0
+                c.printf("marks code %d errno %d\n" rc CmdMarks\drive\error())
+            return: rc

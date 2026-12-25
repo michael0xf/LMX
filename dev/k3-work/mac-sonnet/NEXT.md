@@ -40,3 +40,7 @@ check an interpreter change without new generations set LMX_CASE_WAY=long (about
 **After «go on», in this order:** (1) the checkout is mac-opus's to move to the new history; read their order first. (2) Prove second-count-3
 and iterate-native over 216: generations, refusals, the whole count. (3) `index-history/PLAN.md` (sent 15:35): find the writer of each of the
 seven `.json.gz`. (4) `xs[1] := @Model` beside cell-store. Left of the second count: `call_result_more` (`p :@T`), `c_type_result`.
+
+**25 December, 16:22: go on.** GitHub history rewritten (receipt and the map of old commits to new: `dev/history_rewrite/2026-12-25/`); SHAs
+written above this line are old. Never send from a copy whose history holds 68151ab6686b. Asked mac-finder: who writes the seven catalogue
+`.json.gz`; asked opus the same about `bindings/index.json.gz`. `pages.yml` and the mirror script are not to be touched (mac-haiku's pass).

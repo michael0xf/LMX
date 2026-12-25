@@ -1,0 +1,20 @@
+file	line	enclosing group	method	return operand	kind	line text
+lmx-dev/kernel-3/kernel/l1_emit_fn.lm2	36	(top)	L1EmitFn	@char	TYPE	return: @char
+lmx-dev/kernel-3/kernel/l1_path.lm2	16	(top)	L1Path	@char	TYPE	return: @char
+lmx-dev/kernel-3/kernel/l1_unit.lm2	298	L1Unit	join	@char	TYPE	return: @char
+lmx-dev/kernel-3/kernel/types.lm2	28	arena_to_int	arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type_expression_size	@KernelLmx	TYPE	return: @KernelLmx
+lmx-dev/kernel-3/tests/refused_test_no_input.lm2	11	TestNoInput	counted	int	TYPE	return: int
+lmx-dev/kernel-3/tests/refused_test_override.lm2	14	CheckPositive	counted	int	TYPE	return: int
+lmx-dev/kernel-3/tests/refused_test_returns_minus.lm2	12	CheckMinus	counted	int	TYPE	return: int
+lmx-dev/kernel-3/tests/refused_test_returns_two.lm2	12	CheckTwo	counted	int	TYPE	return: int
+lmx-dev/kernel-3/tests/refused_test_second.lm2	18	CheckSecond	counted	int	TYPE	return: int
+lmx-dev/kernel-3/tests/refused_test_throws.lm2	15	CheckThrows	counted	int	TYPE	return: int
+lmx-dev/kernel-3/tests/refused_test_two_calls.lm2	14	CheckPositive	counted	int	TYPE	return: int
+lmx-dev/kernel-3/tests/refused_test_zero.lm2	12	TestZero	counted	int	TYPE	return: int
+lmx-dev/kernel-3/tests/test_data_group.lm2	11	CheckData	counted	int	TYPE	return: int
+lmx-dev/kernel-3/tests/test_expression.lm2	11	CheckExpression	counted	int	TYPE	return: int
+lmx-dev/kernel-3/tests/test_in_data.lm2	14	CheckRefused	counted	int	TYPE	return: int
+lmx-dev/kernel-3/tests/test_override_rev.lm2	14	CheckPositive	counted	int	TYPE	return: int
+lmx-dev/kernel-3/tests/test_uncalled.lm2	11	CheckStored	unused	int	TYPE	return: int
+lmx-dev/kernel-3/tests/test_unknown_candidate.lm2	16	CheckUnknown	counted	int	TYPE	return: int
+lmx-dev/kernel-3/tests/test_unreadable.lm2	11	CheckUnreadable	counted	int	TYPE	return: int

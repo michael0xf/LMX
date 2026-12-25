@@ -750,3 +750,45 @@ the clause on the last declaration went). Agreed. His own find, agreed and to be
 clause «повторные объявления переменных одного уровня запрещаем» — the book :2270 «Repeated declarations are
 allowed … selecting that name requires `(i)`». In the journal too: 2026-12-25-graph-mutations-are-not-forbidden.md.
 The measure of the ring check in native L2 is with speed.
+
+## The Writer from a nested Structure: a stated limit (25 Dec; coder's probe on join208; D; nothing run by me)
+
+coder's probe: `Root: A: next :@B @(parent(A)\B)` / `B: v :int 7`, read `p :@B Root\A\next`: the translator
+answers 15 «a form is not written yet: path_level next».
+
+- `parent(A)\B` is dropped whatever the translator answers: by condition 1 a step that is a call is a run-time
+  step, the builder leaves the reference as written, the restored cell is a declaration and refuses a named
+  store. It would restore the target but not the kind.
+- No other static writing exists. The static first segments of the book are a name back and up (:920), the scope
+  sign `\` (grammar 6.1) and a literal index. Inside a child A of the printed Structure the printed root has no
+  name, the scope sign is A, and a bare later name is no reference (:920, last sentence; condition 3 completes a
+  later field reached by a path with an available first segment, not a bare forward name). There is no static
+  step «one level up» past an unnamed root.
+- So slice 4 states the limit: a pointer record in a cell of a nested Structure whose target is declared later
+  and is reached by no named ancestor inside the printed text is refused by words that name the cell and the
+  target. All else prints: an earlier target; a target under a named ancestor; a later field of the printed
+  Structure from a direct cell (`@(\B)`).
+- **Open point of the language, not asked of the author yet:** a static step upward. To be taken to him only with
+  a real program that the limit bites (a Thread's own graph saved whole is the one to watch).
+
+## «One resolution of names»: one stateless function for the static part (25 Dec; coder's question on slice 1a; D; nothing run)
+
+coder's fact (join208): the translator's resolution of a Structure's name (`Walk\state_name_to_ref_lmx\structure`,
+inline, aliased) reaches 53 methods, writes 24 fields of the walk's state (caches, registries, diagnoses) and
+enters itself (structure → path → structure).
+
+The author's condition asks for one ANSWER for one name from one place; it does not ask that the builder resolve
+all the translator can. Taken: coder's (б).
+1. One function with no state, F(place, name) → cell | none | «not static». Domain: a name declared in the graph
+   as written, by the lexical levels back and up; the steps of a static path; a later field of an available
+   Structure.
+2. F answers «not static» wherever a composition (`copy`, `merge`, `import`, `include`) that could supply the name
+   stands on a level it climbs; the builder then leaves the reference as written. Composition is the frame.
+3. The translator calls the same F for that part and runs aliases, inline and composition only where F says none
+   or «not static»; its caches may remember F's answers.
+4. Proof before the builder's `upward`/`only` go: a counted comparison of F with the walk's final answer over the
+   whole table and one translation of the kernel: mismatches 0, with the number of comparisons.
+5. The module is linked by a product's builder at its start and by the walk in the tool; the start's call count
+   before and after.
+Rejected: (а) the whole machine as an object held by the builder — it would carry frame matters into the build and
+into every product's start.

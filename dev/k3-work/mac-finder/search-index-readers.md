@@ -21,7 +21,7 @@
 | tools/build_site_index.py:315 и :1388 | пропускает `SEARCH_INDEX` при индексации и в staging | ничего | не ломается |
 | tools/build_site_search.mjs:157 | при обходе входов пропускает `html/search-index` | ничего | не ломается |
 | tools/build_site_search.mjs:223 | пишет shards (`packed('shard', …)`) | пишет, не читает | не ломается |
-| tools/build_site_search.mjs:287 | выход по умолчанию `html/search-index` | — | неясно (вход в --check не проверен построчно) |
+| tools/build_site_search.mjs:287–289 | выход по умолчанию `html/search-index`; `--check` вызывает `checkIndex` (`:289`). Единственный вызывающий CLI с `--check` в репозитории — `build_site_index.py` `run_site_search(check=True)` (:428–446, аргумент добавляется там). Тесты импортируют функции `buildIndex`/`checkIndex` (`tests/viewer/site_search.test.mjs:12`), CLI не вызывают | сверка с диском; без файлов — падает, как у build_site_index.py | ломается (через build_site_index.py --check) |
 | tools/sync_lmx_mirrors.sh:344–350 | пропускает `html/search-index` при сравнении зеркала | ничего | не ломается |
 | tools/sync_lmx_mirrors.sh:466–470 и :509–512 | `git add -A -- html/search-index` для зеркала: коммитит сгенерированные shards | если файлы не закоммичены, зеркало будет добавлять их снова | меняется (решение для плана удаления) |
 
@@ -40,7 +40,7 @@
 | --- | --- | --- | --- |
 | tests/viewer/site_search.test.mjs:118–124 | пишет в временный каталог `root/html/search-index` | ничего | не ломается |
 | tests/viewer/navigation_trail_browser.mjs:42, :47 | подставляет фикстуры в память (`fixtureFiles`) | ничего | не ломается |
-| tests/viewer/site_search_browser.mjs:71, :104–108, :149–163 | следит за запросами `search-index/`; ждёт 404 при отсутствии manifest; ожидает результат `media_miniaudio.ru.md` (:100) | зависит от сервера, на котором открыта страница; без индекса тест с результатами упадёт | неясно (сервер не проверял) |
+| tests/viewer/site_search_browser.mjs:71, :104–108, :149–163 | следит за запросами `search-index/`; ждёт 404 при отсутствии manifest; ожидает результат `media_miniaudio.ru.md` (:100). Сервер: `createServer` на `127.0.0.1` (:28–42) отдаёт файлы из рабочей копии проекта по пути `/LMX/…` (`:30–36`), не из Pages и не из git; запросы идут с диска | тест смотрит на файлы на диске, а не в git: удаление из индекса git само по себе не ломает, пока файлы лежат на диске; если их нет на диске — manifest даёт 404 и тест с результатами падает | не ломается при наличии файлов на диске; без файлов на диске — ломается |
 | tests/viewer/test_site_search_publication.py:30 | фикстура `html/search-index/generated.json` во временном каталоге; проверяет, что индекс не индексирует сам себя | ничего | не ломается |
 
 ## Конфигурация и workflow

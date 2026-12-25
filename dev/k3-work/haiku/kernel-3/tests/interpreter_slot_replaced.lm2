@@ -1,0 +1,103 @@
+# A SLOT OF A DATA STRUCTURE REPLACED BY A MACHINE-CODE METHOD, AND A PATH THROUGH THE SLOT INTERPRETED IN THE SAME TURN (speed, 25 December 2026;
+# the conditions of fable_pc on the method lists; LMX_semantics :3005 «Interpretation uses this value immediately», :3037 «calls the native implementation
+# of a method where one exists»). DataBox is a DATA Structure whose slot `slot` is a method. MachineNew is a method made with the program, so it is machine
+# code. Reader is a method that the interpreter runs; it reads the path DataBox\slot. Before the replacement the path gives 1 both in the machine code and
+# in the interpreter. The slot then holds the address of MachineNew\slot, as the view of the slots stores an address (view_slots); in the same turn the
+# interpreter gives 8 through the path, and the machine code made before still gives 1. The number of the case that failed, 0 where all are right
+DataBox:
+    return: int
+    slot:
+        return: 1
+MachineNew:
+    return: int
+    slot:
+        return: 8
+Reader:
+    return: int
+    run:
+        return: DataBox\slot()
+InterpreterSlotReplaced:
+    import: @layout
+    holder_slot:
+        box :@KernelLmx
+        word :@char
+        return: size_t
+        # the index of the slot `word` in box; length(box) where it is not there
+        index:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            if: box = 0
+                return: 0U
+            cells :@@ (cast: (@@) box\storage)
+            at :size_t 0U
+            while: at < length(box)
+                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) word) != 0
+                    return: at
+                at := at + 1U
+            return: length(box)
+    ---
+    graph_first_second_third:
+        graph :@KernelLmx
+        first :@char
+        second :@char
+        third :@char
+        return: @KernelLmx
+        # the Structure that the names lead to, 0 where one is not there; third may be 0
+        node:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            at :@KernelLmx graph
+            each :int 0
+            while: each < 3
+                name :@char first
+                if: each = 1
+                    name := second
+                if: each = 2
+                    name := third
+                if: name != 0
+                    found :@@ Walk\arena_named_to_ref_ref\found(arena at Names\arena_bytes_count\find(arena name Memory\text\measure(name)))
+                    if: found = 0
+                        return: 0
+                    at := (cast: (@KernelLmx) found@)
+                each := each + 1
+            return: at
+    ---
+    method_number:
+        method :@KernelLmx
+        return: int
+        # what a run of the interpreter gives for method, -1 where it gives nothing
+        interpreted:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: -1
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena method\parent method 0 value @rule 0 0)
+            answer :int -1
+            if: flow = Interpreter\flows\returned
+                answer := (cast: (int) value\magnitude)
+            Memory\address\free(value)
+            return: answer
+    ---
+    return: int
+    run:
+        graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+        reader :@KernelLmx InterpreterSlotReplaced\graph_first_second_third\node(graph "Reader" "run" 0)
+        box :@KernelLmx InterpreterSlotReplaced\graph_first_second_third\node(graph "DataBox" 0 0)
+        newcell :@KernelLmx InterpreterSlotReplaced\graph_first_second_third\node(graph "MachineNew" "slot" 0)
+        if: reader = 0 || box = 0 || newcell = 0
+            return: 2
+        # before the replacement the machine code and the interpreter agree: 1
+        if: DataBox\slot() != 1 || InterpreterSlotReplaced\method_number\interpreted(reader) != 1
+            return: 1
+        # the slot takes the address of MachineNew\slot (a slot is replaced by storing an address, as view_slots does)
+        at :size_t InterpreterSlotReplaced\holder_slot\index(box "slot")
+        if: at >= length(box)
+            return: 3
+        cells :@@ (cast: (@@) box\storage)
+        cells[at] := (cast: (@@) newcell)
+        # the same turn: the interpreter reads the path through the slot and gives 8; the machine code made before keeps its 1
+        if: InterpreterSlotReplaced\method_number\interpreted(reader) != 8
+            return: 4
+        if: DataBox\slot() != 1
+            return: 5
+        return: 0
+end: InterpreterSlotReplaced

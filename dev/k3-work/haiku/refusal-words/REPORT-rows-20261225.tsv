@@ -1,0 +1,38 @@
+kind	row_source	row_name	note
+row	acceptance	test_expression	the word is not in any state_form_to_int\note in kernel-3 now; check whether the row is stale
+row	acceptance	test_unreadable	the word is not in any state_form_to_int\note in kernel-3 now; check whether the row is stale
+row	acceptance	nil_not_written	word name has 5 places: check which place fires for this row before changing it
+row	acceptance	refused_path_address_record	
+row	acceptance	refused_path_address_structure	
+row	acceptance	refused_code_address	free text, not a word
+row	acceptance	pointer_path_other_refused	free text, not a word
+row	acceptance	refused_computed_after_call	free text, not a word
+row	acceptance	context_by_address	
+row	acceptance	refused_named_block_several	free text, not a word
+row	acceptance	refused_named_block_place	free text, not a word
+row	refused_rows:refused_rows_a.lm2	shape_local	free text, not a word
+row	refused_rows:refused_rows_a.lm2	pointer_other	free text, not a word
+row	refused_rows:refused_rows_a.lm2	pointer_return_other	free text, not a word
+row	refused_rows:refused_rows_a.lm2	pointer_return_field	free text, not a word
+row	refused_rows:refused_rows_a.lm2	computed_field	free text, not a word
+row	refused_rows:refused_rows_a.lm2	view_refused	free text, not a word
+row	refused_rows:refused_rows_a.lm2	os_branch_absent	word path_level has 5 places: check which place fires for this row before changing it
+row	refused_rows:refused_rows_b.lm2	refused_structure_zeros	word square has 19 places: check which place fires for this row before changing it
+row	refused_rows:refused_rows_b.lm2	refused_same_fields_field	free text, not a word
+row	refused_rows:refused_rows_b.lm2	refused_same_fields_return	free text, not a word
+row	refused_rows:refused_rows_b.lm2	refused_same_fields_initial	free text, not a word
+row	refused_rows:refused_rows_c.lm2	losses_return_no_result	the word is not in any state_form_to_int\note in kernel-3 now; check whether the row is stale
+row	refused_rows:refused_rows_c.lm2	refused_structure_array	word square has 19 places: check which place fires for this row before changing it
+row	refused_rows:refused_rows_c.lm2	method_table_by_path	
+row	refused_rows:refused_rows_c.lm2	refused_structure_element	free text, not a word
+row	refused_rows:refused_rows_d.lm2	refused_computed_default_address	free text, not a word
+row	refused_rows:refused_rows_d.lm2	arrays_pointer_depth_m11	
+row	refused_rows:refused_rows_d.lm2	control_calls_c09	
+row	refused_rows:refused_rows_d.lm2	control_calls_c18	free text, not a word
+row	refused_rows:refused_rows_d.lm2	control_calls_c19	free text, not a word
+row	refused_rows:refused_rows_d.lm2	control_calls_c22	
+row	refused_rows:refused_rows_d.lm2	refused_array_field_text	free text, not a word
+row	refused_rows:refused_rows_e.lm2	group_occurrence_types	free text, not a word
+row	refused_rows:refused_rows_f.lm2	refused_throws_while	free text, not a word
+row	refused_rows:refused_rows_f.lm2	refused_throws_unsure	free text, not a word
+row	refused_rows:refused_rows_f.lm2	refused_throws_ring	free text, not a word

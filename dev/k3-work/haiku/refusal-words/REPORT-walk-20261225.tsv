@@ -1,0 +1,238 @@
+status	word	line_in_list	condition	proposed_sentence
+see-apply	address	18366	if: state\addressed != 0	The address of a place (`@place`) in this position is not written yet.
+see-apply	arms	12746	if: out\type = 0 && first\type != 0 && other\type != 0 && Walk\arena_left_right_to_int\scalars(arena tested\type tested\	A `?:` whose two arms have different scalar types is not written yet.
+see-apply	array	12573	if: outcome = 0 && (Walk\arena_type_to_int\array(arena left\type) != 0 || Walk\arena_type_to_int\array(arena right\type)	An operator applied to a whole Array is not written yet.
+see-apply	array	12666	if: kind = Operations\kinds\address && Walk\state_array_name_to_int\declared(state (cast: (@@) holder\storage)) = 1	An operator applied to a whole Array is not written yet.
+see-apply	array	12698	if: outcome = 0 && Walk\arena_type_to_int\array(arena held\type) != 0	This Array operation is not written yet.
+see-apply	array	12724	if: outcome = 0 && (Walk\arena_type_to_int\array(arena tested\type) != 0 || Walk\arena_type_to_int\array(arena first\typ	An operator applied to a whole Array is not written yet.
+see-apply	array_element	1783	if: (kind = Printer\field\square && (listed_word = 0 || length(listed_word) = 1U)) || kind = Printer\field\group	An element of an Array written in a list is not written yet in this position.
+see-apply	array_element	6822	if: opening != '"' && opening != '\'' && opening != '-' && opening != '.' && (opening < '0' || opening > '9')	An element of an Array written in a list is not written yet in this position.
+see-apply	array_element_type	1773	if: element = 0 || shape = 0 || Walk\arena_type_to_int\pointer(arena element) != 0 || Walk\arena_type_to_int\structure(a	An Array whose element TYPE is not a Structure or a pointer is not written yet in this declaration.
+see-apply	array_element_type	6752	if: base_fields\family != Types\arena_to_ref_lmx\structure(arena)	An Array whose element TYPE is not a Structure or a pointer is not written yet in this declaration.
+see-apply	array_element_type	6762	if: spelled_element = 1	An Array whose element TYPE is not a Structure or a pointer is not written yet in this declaration.
+see-apply	array_extent	7085	if: extent_kind != Types\arena_to_ref_lmx\absent_size(arena)	An axis whose extent is a computed value is not written yet here.
+see-apply	array_form	3879	if: Arrays\arena_description_product_unknown\read(arena listed @open_product @open_unknown) != 0	This form of Array declaration is not written yet.
+see-apply	array_form	6727	if: name = 0 || kind = 0 || Printer\arena_name\composite(arena name) != 0	This form of Array declaration is not written yet.
+see-apply	array_form	6732	if: element = 0 || shape = 0 || length(shape) = 0U	This form of Array declaration is not written yet.
+see-apply	array_form	19406	if: shape = 0 || element = 0 || length(shape) = 0U	This form of Array declaration is not written yet.
+see-apply	array_library	6735	if: canonical = 0	The canonical type of this Array is not written yet.
+see-apply	array_library_array	1352	if: copy_call = 0	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+see-apply	array_library_array	1427	if: copy_call = 0	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+see-apply	array_library_array	1618	if: size_call = 0 || from_pointer = 0 || to_pointer = 0	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+see-apply	array_library_array	1693	if: duplicate = 0 || copy_call = 0	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+see-apply	array_library_array	1735	if: block_call = 0 || element = 0	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+see-apply	array_library_array	1804	if: sized = 0	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+see-apply	array_library_array	2119	if: copy_call = 0	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+see-apply	array_library_array	3875	if: elements_call = 0	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+see-apply	array_library_array	3884	if: copied_call = 0 || listed_fields\family = Types\arena_to_ref_lmx\characters(arena) && listed_fields\target = 0	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+see-apply	array_library_array	6777	if: open_call = 0	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+see-apply	array_library_array	6961	if: array_call = 0	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+see-apply	array_library_array	7130	if: computed_call = 0	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+see-apply	array_library_array	7168	if: bytes_call = 0	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+see-apply	array_library_array	7179	if: elements_call = 0	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+see-apply	array_library_axes	6772	if: axes_call = 0	The axes of this Array are not written yet for this declaration.
+see-apply	array_library_fill	7149	if: fill_call = 0	This Array routine (axes, fill, known extent or opening) is not written yet for this declaration.
+see-apply	array_library_known	6774	if: known_call = 0	This Array routine (axes, fill, known extent or opening) is not written yet for this declaration.
+see-apply	array_library_open	6776	if: open_call = 0	This Array routine (axes, fill, known extent or opening) is not written yet for this declaration.
+see-apply	array_of_structure	8313	if: LowerOut\text_char_to_int\put(text '\n') != 0	An Array of Structures is not written in this declaration form.
+see-apply	autofill_formal	20940	if: formal_name = 0	A formal input with no name is not filled yet.
+see-apply	block_member	8088	if: label = 0	A block member written without a label is not written yet.
+see-apply	call_callable	17303	if: seen_held = 1 && Walk\arena_type_to_int\number(arena state\found) != 0	A call of a callable reached by a step is not written yet in this position.
+see-apply	call_method	17286	else:	A call of a method reached through a path is not written yet.
+see-apply	call_parent	12214	if: length(holder) != 1U	A call whose lexical parent is needed here is not written yet.
+see-apply	call_parent	12227	if: held = 0	A call whose lexical parent is needed here is not written yet.
+see-apply	call_result	17327	if: through = 0 && state\stepped != 0	Steps taken from the result of a call (a field behind a returned value) are not written yet.
+see-apply	call_result	17494	if: state\stepped != 0	Steps taken from the result of a call (a field behind a returned value) are not written yet.
+see-apply	call_target	19261	if: outcome != 0 || state\callee = 0	A call whose target is not set here is not written yet.
+see-apply	call_target	19523	if: saved = 0 || saved\parent = 0	A call whose target is not set here is not written yet.
+see-apply	call_type	12186	if: described_held = 0	The TYPE of this call's result is not written yet in this position.
+see-apply	call_type	12205	if: held = 0	The TYPE of this call's result is not written yet in this position.
+see-apply	call_type	18820	if: told = 0 || cell_read = 0	The TYPE of this call's result is not written yet in this position.
+see-apply	call_type	18839	if: read_type = 0	The TYPE of this call's result is not written yet in this position.
+see-apply	cast	12282	if: length(holder) != 2U	A cast of this form is not written yet.
+see-apply	cast	12286	if: Printer\arena_place\field(arena type_field) = Printer\field\group	A cast of this form is not written yet.
+see-apply	cast	12296	if: made = 0 && door_cast = 0	A cast of this form is not written yet.
+see-apply	cast_type	18949	if: Printer\arena_place\field(arena type_field) != Printer\field\group	The TYPE named by this cast is not written yet.
+see-apply	cast_type_spelling	18967	if: shown_type != 0	A TYPE of this cast has no spelling in the output yet.
+see-apply	condition	7882	if: length(body) = 0U	An `if:` with no body is not written yet.
+see-apply	context_address	12524	if: contextual != 0	The address of a place of the caller's context is not written yet.
+see-apply	context_chain	9148	if: LowerOut\text_char_to_int\put(text '0') != 0	A chain of contexts (a name taken from an outer caller through several calls) is not written yet.
+see-apply	context_member	9975	if: state\want_name = 0	A member of a context used as a name is not written yet.
+see-apply	context_member	10610	if: name = 0	A member of a context used as a name is not written yet.
+see-apply	context_spelling	9903	if: typed != 0 || LowerOut\text_char_to_int\put(text '\n') != 0	A context name written in this form is not written yet.
+see-apply	context_spelling	9984	if: spelled_as != 0 || LowerOut\text_char_to_int\put(text '\n') != 0	A context name written in this form is not written yet.
+see-apply	context_spelling	10626	if: typed != 0	A context name written in this form is not written yet.
+see-apply	context_type	6643	if: taken_name = 0	The TYPE of a context name is not written yet here.
+see-apply	context_type	9150	if: seen != 1 || state\found = 0	The TYPE of a context name is not written yet here.
+see-apply	context_type	9172	if: typed != 0	The TYPE of a context name is not written yet here.
+see-apply	declaration	11638	if: piece_held != 0	This single declaration is not written yet in this position.
+see-apply	declaration	11640	if: field = Printer\field\declaration	A declaration written as a value in this position is not written yet.
+see-apply	declaration	11682	if: name != 0 && length(name) != 0U && Walk\state_slot_to_int\spelled(state slot) = 0	A declaration written as a value in this position is not written yet.
+see-apply	declaration	18430	if: literal_name != 0 && length(literal_name) != 0U && Walk\state_slot_to_int\spelled(state slot) = 0	A declaration written as a value in this position is not written yet.
+see-apply	declaration_form	8191	if: body_cells < 2U	A declaration written with this few parts is not written yet.
+see-apply	declaration_head	8314	if: LowerOut\text_char_to_int\put(text '\n') != 0	The head of this declaration is not written yet.
+see-apply	declaration_name	8195	if: head = 0 || declared_name = 0	A declaration with no name here is not written yet.
+see-apply	depth	2248	if: cell = 0	A depth or index path that names no place of the graph is not written yet.
+see-apply	depth	6590	if: cell = 0	A depth or index path that names no place of the graph is not written yet.
+see-apply	depth	12028	if: Walk\state_size_to_int\grown(state 1U) != 0	Internal limit: the translator's table for depth has no room here (not a form of the language).
+see-apply	depth	12068	if: Walk\state_size_to_int\grown(state 2U) != 0	Internal limit: the translator's table for depth has no room here (not a form of the language).
+see-apply	depth	12192	if: Walk\state_size_to_int\grown(state 1U) != 0	Internal limit: the translator's table for depth has no room here (not a form of the language).
+see-apply	depth	12216	if: Walk\state_size_to_int\grown(state 1U) != 0	Internal limit: the translator's table for depth has no room here (not a form of the language).
+see-apply	depth	12239	if: Walk\state_size_to_int\grown(state length(holder)) != 0	Internal limit: the translator's table for depth has no room here (not a form of the language).
+see-apply	depth	12298	if: Walk\state_size_to_int\grown(state 1U) != 0	Internal limit: the translator's table for depth has no room here (not a form of the language).
+see-apply	depth	12383	if: shown_step = 0	The depth modifier (depth:) of a path is not written in this position.
+see-apply	depth	12399	if: Walk\state_size_to_int\grown(state 1U) != 0	Internal limit: the translator's table for depth has no room here (not a form of the language).
+see-apply	depth	12565	if: Walk\state_size_to_int\grown(state 2U) != 0	Internal limit: the translator's table for depth has no room here (not a form of the language).
+see-apply	depth	12655	if: Walk\state_size_to_int\grown(state 1U) != 0	Internal limit: the translator's table for depth has no room here (not a form of the language).
+see-apply	depth	12678	if: Walk\state_name_type_to_int\taken(state Names\arena_slot\lookup(arena (cast: (@@) holder\storage)) held\type) != 0	The depth modifier (depth:) of a path is not written in this position.
+see-apply	depth	12694	if: Walk\state_size_to_int\grown(state 1U) != 0	Internal limit: the translator's table for depth has no room here (not a form of the language).
+see-apply	depth	12713	if: Walk\state_size_to_int\grown(state 3U) != 0	Internal limit: the translator's table for depth has no room here (not a form of the language).
+see-apply	depth	17100	if: Walk\state_size_to_int\grown(state 1U) != 0	Internal limit: the translator's table for depth has no room here (not a form of the language).
+see-apply	depth	17331	if: Walk\state_size_to_int\grown(state length(invoked)) != 0	Internal limit: the translator's table for depth has no room here (not a form of the language).
+see-apply	depth	17523	if: Walk\state_size_to_int\grown(state 1U) != 0	Internal limit: the translator's table for depth has no room here (not a form of the language).
+see-apply	depth	19115	if: graph_cell = 0	A depth or index path that names no place of the graph is not written yet.
+see-apply	depth	19256	if: cell = 0	A depth or index path that names no place of the graph is not written yet.
+see-apply	depth	20210	if: graph_cell = 0	A depth or index path that names no place of the graph is not written yet.
+see-apply	depth	20303	if: cell = 0	A depth or index path that names no place of the graph is not written yet.
+see-apply	dereference	19112	if: state\flat = 0	A dereference (postfix `@`) of this path is not written yet.
+see-apply	entry_lexical	9791	if: lexical_name = 0	The lexical entry of a block call is not written yet.
+see-apply	entry_lexical	9795	if: state\callee = 0	The lexical entry of a block call is not written yet.
+see-apply	flat_name	17938	if: state\wanted = 0	A name in a one-line (flat) path is not written yet.
+see-apply	frame_arity	12167	if: length(holder) != 1U	A frame call with this number of arguments is not written yet.
+see-apply	frame_arity	18806	if: length(holder) != 1U	A frame call with this number of arguments is not written yet.
+see-apply	frame_arity	18853	if: length(holder) != 1U	A frame call with this number of arguments is not written yet.
+see-apply	frame_call	19060	if: state\flat != 0	A frame call in a one-line path is not written yet.
+see-apply	frame_head	8051	if: LowerOut\text_char_to_int\put(text '\n') != 0	The head of this frame is not written yet.
+see-apply	frame_nogroup	11994	if: ambiguous_group = 0 && state\named > 1	A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet.
+see-apply	frame_unnamed	11937	if: name = 0 || Operations\list_name_to_ref_sign\row(state\ops name) = 0	A frame with an unnamed operand is not written yet.
+see-apply	frame_unnamed_text	19062	if: name = 0	A frame with an unnamed text operand is not written yet.
+see-apply	graph_place_cell	21447	if: leaf = 0	A cell of the graph at this place is not written yet.
+see-apply	graph_place_none	21462	if: place_type = 0 && place_text = 0	A place of the graph with no value and no TYPE is not written yet.
+see-apply	graph_place_owner	21227	if: node = 0	The owner of this place of the graph is not found in the graph yet.
+see-apply	graph_place_owner	21238	if: depth = 0U	The owner of this place of the graph is not found in the graph yet.
+see-apply	graph_place_owner	21445	if: owner = 0	The owner of this place of the graph is not found in the graph yet.
+see-apply	graph_place_read	1985	if: read_call = 0 || copy_call = 0 || element = 0	Reading this place of the graph through a path is not written yet.
+see-apply	graph_place_read	3164	if: read_call = 0	Reading this place of the graph through a path is not written yet.
+see-apply	graph_place_read	17896	if: read_call = 0	Reading this place of the graph through a path is not written yet.
+see-apply	graph_place_read	19972	if: copy_call = 0	Reading this place of the graph through a path is not written yet.
+see-apply	graph_place_read	21231	if: read_call = 0	Reading this place of the graph through a path is not written yet.
+see-apply	graph_place_read	21307	if: read_call = 0	Reading this place of the graph through a path is not written yet.
+see-apply	graph_place_read	21465	if: read_call = 0	Reading this place of the graph through a path is not written yet.
+see-apply	graph_place_read	21517	if: read_call = 0 || choose_call = 0	Reading this place of the graph through a path is not written yet.
+see-apply	graph_place_read	22599	if: graph_call = 0 || current_call = 0	Reading this place of the graph through a path is not written yet.
+see-apply	graph_place_read	22676	if: above_call = 0	Reading this place of the graph through a path is not written yet.
+see-apply	graph_place_type	3171	if: typed_text != 0	The TYPE of this place of the graph is not written yet.
+see-apply	graph_place_type	21314	if: typed_text != 0	The TYPE of this place of the graph is not written yet.
+see-apply	graph_place_type	21486	if: written_type = 1	The TYPE of this place of the graph is not written yet.
+see-apply	group_member	2902	if: label = 0	A member of a group written without a label is not written yet.
+see-apply	group_of_many	11924	if: held != 0	A group that holds several values here is not written yet.
+see-apply	group_of_many	18779	if: length(inner) != 1U	A group of several parts used where one operand is expected is not written yet.
+see-apply	group_place_type	2638	if: filled_type = 0	A group assignment whose place TYPE cannot be read is not written yet.
+see-apply	group_place_type	2715	if: shown\type = 0	A group assignment whose place TYPE cannot be read is not written yet.
+see-apply	group_place_type	2732	if: element != 0 && Walk\arena_type_to_int\structure(arena element) != 0 && Walk\arena_type_to_int\pointer(arena element	A group assignment whose place TYPE cannot be read is not written yet.
+see-apply	group_place_type	2784	if: duplicate = 0	A group assignment whose place TYPE cannot be read is not written yet.
+see-apply	group_place_type	2800	if: check = 0	A group assignment whose place TYPE cannot be read is not written yet.
+see-apply	group_place_type	2818	if: fields_call = 0	A group assignment whose place TYPE cannot be read is not written yet.
+see-apply	group_place_type	2842	if: word = 0 && levels = 0U && base != Types\arena_to_ref_lmx\structure(arena)	A group assignment whose place TYPE cannot be read is not written yet.
+see-apply	header_type	8726	if: header_head = 0 || header_typed = 0 || length(header_typed) = 0U	The TYPE of this method's header or result is not written yet.
+see-apply	header_type	8770	else:	The TYPE of this method's header or result is not written yet.
+see-apply	header_type	8782	if: typed_answer != 0	The TYPE of this method's header or result is not written yet.
+see-apply	header_type	8805	if: named_result = 0	The TYPE of this method's header or result is not written yet.
+see-apply	header_type	8823	if: result_name = 0 || length(result_name) = 0U	The TYPE of this method's header or result is not written yet.
+see-apply	header_type	8954	if: typed_answer != 0	The TYPE of this method's header or result is not written yet.
+see-apply	header_type	8992	if: named_result = 0	The TYPE of this method's header or result is not written yet.
+see-apply	header_type	10733	if: typed_answer != 0	The TYPE of this method's header or result is not written yet.
+see-apply	hidden_foreign_type	19893	if: held_answer = 1	A foreign TYPE that is hidden from the program is not written yet.
+see-apply	input_source	19736	if: names_seen != 0	The source of this input's initial value is not written yet.
+see-apply	input_source	19762	if: LowerOut\text_char_to_int\put(text '0') != 0	The source of this input's initial value is not written yet.
+see-apply	lmx	12583	if: kind != Operations\kinds\comparison || Walk\lmx_text_to_int\among(name "= !=") = 0 || (nothing = 0 && Walk\arena_typ	The TYPE `lmx` (a link) in this operation is not written yet.
+see-apply	lmx	12668	if: outcome = 0 && Walk\arena_type_to_int\link(arena held\type) != 0 && (kind = Operations\kinds\arithmetic || kind = Op	The TYPE `lmx` (a link) in this operation is not written yet.
+see-apply	lmx	12726	if: outcome = 0 && Walk\arena_type_to_int\link(arena tested\type) != 0	The TYPE `lmx` (a link) in this operation is not written yet.
+see-apply	method_entry	12529	if: general != 0 && Walk\state_entry_to_int\keep(state named_method) != 0	The entry of a method named by a path is not written yet.
+see-apply	method_ref_hidden	12526	if: contextual = 0	A reference to a method that is hidden here is not written yet.
+see-apply	name	11775	if: name = 0	A name that is not declared here is not written yet.
+see-apply	name	11881	if: Walk\state_word_to_int\undeclared(state name) != 0	A name that is not declared here is not written yet.
+see-apply	name	12025	if: Walk\state_word_to_int\undeclared(state base) != 0	A name that is not declared here is not written yet.
+see-apply	name	12362	if: Walk\state_word_to_int\undeclared(state label) != 0	A name that is not declared here is not written yet.
+see-apply	name	18579	if: seen != 1 && seen != 2	A name that is not declared here is not written yet.
+see-apply	name_type	11806	if: Walk\state_unknown_to_int\names_no_type(state) != 0	A name whose TYPE is not known here is not written yet.
+see-apply	name_type	18585	if: Walk\state_unknown_to_int\names_no_type(state) != 0	A name whose TYPE is not known here is not written yet.
+see-apply	need_table_closure	9249	if: Walk\state_table_to_int\close(state table node_at) != 0	The translator's table closure for this graph is not built yet (not a form of the language).
+see-apply	need_table_nodes	9243	if: Walk\state_table_to_int\more(state table 0U) != 0	The translator's table of nodes for this graph is not built yet (not a form of the language).
+see-apply	need_table_places	9219	if: Walk\state_table_to_int\open(state table) != 0	The translator's table of places for this graph is not built yet (not a form of the language).
+see-apply	no_local_memory	16085	if: ending = 0	The translator has no working memory left for this local (not a form of the language).
+see-apply	operand_comment	18419	if: field = Printer\field\comment	A comment written as an operand is not written yet.
+see-apply	operand_depth	18413	if: field = Printer\field\depth	A depth operand in this position is not written yet.
+see-apply	operand_disabled	11656	if: field = Printer\field\disabled_group || field = Printer\field\disabled_square || field = Printer\field\disabled_mark	A disabled operand is not written yet in this position.
+see-apply	operand_disabled	18415	if: field = Printer\field\disabled_group	A disabled operand is not written yet in this position.
+see-apply	operand_field	11657	if: field = Printer\field\disabled_group || field = Printer\field\disabled_square || field = Printer\field\disabled_mark	A field named as an operand is not written yet in this position.
+see-apply	operand_float	11737	if: scanned != 1	A floating-point operand is not written yet in this position.
+see-apply	operand_form	18422	if: field = Printer\field\literal	A form operand is not written yet in this position.
+see-apply	operand_integer	11761	if: whole_roots\bigint_written != 0 && Walk\text_count_whole_to_int\numeral(text count) != 0	An integer operand that is too large for the number table is not written yet.
+see-apply	operand_literal	18421	if: field = Printer\field\literal	A literal operand is not written yet in this position.
+see-apply	operand_mark	11652	if: field = Printer\field\mark	A mark operand (`@` or a similar mark) is not written yet in this position.
+see-apply	operand_mark	18411	if: field = Printer\field\mark || field = Printer\field\string_mark || field = Printer\field\disabled_mark	A mark operand (`@` or a similar mark) is not written yet in this position.
+see-apply	operand_noname_characters	11676	if: early_fields\family = Types\arena_to_ref_lmx\characters(arena)	An unnamed text operand is not written yet.
+see-apply	operand_noname_record	11679	if: written_early = Types\arena_to_ref_lmx\literal_spelling(arena)	An unnamed record operand is not written yet.
+see-apply	operand_noname_spelling	11678	if: written_early = Types\arena_to_ref_lmx\literal_spelling(arena)	An unnamed spelled operand is not written yet.
+see-apply	operand_noname_untyped	11673	if: written_early = 0	An unnamed operand without a TYPE is not written yet.
+see-apply	operand_noname_untyped	11685	if: written = 0	An unnamed operand without a TYPE is not written yet.
+see-apply	operand_row	11732	if: row < 1 || row > 6	A numbered row of this operand (outside rows 1 to 6) is not written yet.
+see-apply	operand_skip	11654	if: field = Printer\field\skip || field = Printer\field\comment	A skipped operand is not written yet in this position.
+see-apply	operand_skip	18417	if: field = Printer\field\skip	A skipped operand is not written yet in this position.
+see-apply	operand_square	18409	if: field = Printer\field\square || field = Printer\field\disabled_square	A square operand (an index or an Array) is not written yet in this position.
+see-apply	operand_square	18611	if: name = 0 || Printer\arena_name\composite(arena name) != 0 || length(name) < 2U || length(holder) != 1U || (cast: (@c	A square operand (an index or an Array) is not written yet in this position.
+see-apply	operand_square	18723	if: length(holder) != 2U	A square operand (an index or an Array) is not written yet in this position.
+see-apply	operand_string_mark	11650	if: field = Printer\field\string_mark	A string mark operand is not written yet in this position.
+see-apply	path_computed	17076	if: state\named != 0	A path into a computed value is not written yet.
+see-apply	path_end	12540	else:	The end of this path is not written yet.
+see-apply	path_from_address_of_pointer	12343	if: ((cast: (@KernelTypeFields) out\type\storage))\family = Types\arena_to_ref_lmx\pointer(arena)	A path that starts at the address of a pointer is not written yet.
+see-apply	path_index_element	17547	if: element = 0	An index of an element of a path is not written yet.
+see-apply	path_index_held	17540	if: Walk\arena_type_to_int\number(arena held) != 0	An index of a held value in a path is not written yet.
+see-apply	path_index_member	17521	if: held = 0	An index of a member of a path is not written yet.
+see-apply	path_index_name	17518	if: member = 0	An index named by a name in a path is not written yet.
+see-apply	path_level	12462	if: outcome = 0 && state\headed != 0	A path that climbs named levels (a name counted up to a level) is not written yet.
+see-apply	path_level	16976	if: met\hits != 1 || met\unknown != 0 || met\type = 0	A path that climbs named levels (a name counted up to a level) is not written yet.
+see-apply	path_level	17050	if: met\hits != 1 || met\unknown != 0 || met\type = 0	A path that climbs named levels (a name counted up to a level) is not written yet.
+see-apply	path_level	17058	if: Records\value\type_of((cast: (@byte) cell@)) != Types\arena_to_ref_lmx\structure(arena)	A path that climbs named levels (a name counted up to a level) is not written yet.
+see-apply	path_level	17224	if: Printer\arena_place\field(arena block_cells + block_at) = Printer\field\frame && Names\arena_slot\lookup(arena block	A path that climbs named levels (a name counted up to a level) is not written yet.
+see-apply	path_noname	17068	if: owner = 0 || Printer\arena_place\field(arena step) != Printer\field\group || length((cast: (@KernelLmx) step@)) != 1	An unnamed path step is not written yet.
+see-apply	path_noname	17072	if: chooser_word = 0 || Printer\arena_place\field(arena chooser) != Printer\field\frame || Walk\lmx_text_to_int\among(ch	An unnamed path step is not written yet.
+see-apply	path_other	17247	if: field != Printer\field\frame || out\container = 0	This kind of path step is not written yet.
+see-apply	path_step	20280	if: length(stepped) != 1U	This path step is not written yet.
+see-apply	path_step	20293	if: Printer\arena_place\field(arena operands + at) != Printer\field\atom	This path step is not written yet.
+see-apply	path_use	11951	if: use = 5	A path used in this way is not written yet.
+see-apply	path_use	19101	if: use < 1 || use > 3	A path used in this way is not written yet.
+see-apply	record_text	7548	if: spelled = 0	A record written as text is not written yet.
+see-apply	required	7611	if: Printer\arena_place\field(arena inner + asked_at) != Printer\field\atom	A `required` actual is not written yet in this position.
+see-apply	return_local_address	7717	if: evaluated >= 0	Returning the address of a local is not written yet.
+see-apply	sign	12563	if: kind = 0 || kind = Operations\kinds\step || (kind = Operations\kinds\other && Walk\lmx_text_to_int\among(name "**") 	This operator sign in an expression is not written yet.
+see-apply	sign	12624	if: Walk\lmx_text_to_int\among(name ".: ::") != 0	This operator sign in an expression is not written yet.
+see-apply	sign	12646	if: kind != Operations\kinds\arithmetic && kind != Operations\kinds\bitwise && kind != Operations\kinds\logical && kind 	This operator sign in a prefix or suffix position is not written yet.
+see-apply	sign	12692	if: kind != Operations\kinds\address && kind != Operations\kinds\increment	This operator sign in a prefix or suffix position is not written yet.
+see-apply	square	7260	if: length(block) = 0U	An Array written as a square block is not written in this form.
+see-apply	square	7272	if: Printer\arena_place\field(arena items + item) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\a	A square region used to construct an Array is not written in this form.
+see-apply	square	7283	if: kind = 0 || status != 0	An Array written as a square block is not written in this form.
+see-apply	square	7292	if: Printer\arena_place\field(arena pair_cell) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\aren	A square region used to construct an Array is not written in this form.
+see-apply	square	7295	if: Printer\arena_place\field(arena parts + 1U) != Printer\field\square	A square region used to construct an Array is not written in this form.
+see-apply	square	7298	if: declared = 0	An Array written as a square block is not written in this form.
+see-apply	square	11647	if: state\wanted != 0 && length(state\wanted) > 1U && ((cast: (@char) state\wanted\storage))[length(state\wanted) - 1U] 	A square operation (indexing or an axis list) in this position is not written yet.
+see-apply	square	12013	if: length(holder) != 1U || label = 0 || Printer\arena_name\composite(arena label) != 0 || length(label) < 2U	A square suffix `[..]` on a path step, with this number of steps, is not written yet.
+see-apply	square	12016	if: base = 0	A square operation (indexing or an axis list) in this position is not written yet.
+see-apply	square	12054	if: shape = 0 || length(shape) = 0U	Indexing an Array whose shape (axes) is not known here is not written yet.
+see-apply	square	12065	if: length(holder) != 2U	A square suffix `[..]` on a path step, with this number of steps, is not written yet.
+see-apply	square	12154	if: shape = 0 || length(shape) = 0U || length(shape) > 2U || (length(shape) = 2U && Printer\arena_place\field(arena cell	Indexing an Array whose shape (axes) is not known here is not written yet.
+see-apply	square	15204	if: extent = 0 || Records\value\type_of(extent) != Types\arena_to_ref_lmx\size(arena)	A square operation (indexing or an axis list) in this position is not written yet.
+see-apply	square	17515	if: length(holder) != 1U	A square suffix `[..]` on a path step, with this number of steps, is not written yet.
+see-apply	square	17544	if: shape = 0 || length(shape) != 1U	Indexing an Array whose shape (axes) is not known here is not written yet.
+see-apply	square	18628	if: held_shape = 0 || length(held_shape) = 0U	Indexing an Array whose shape (axes) is not known here is not written yet.
+see-apply	square	18708	if: outside = 0 || Records\value\type_of(outside) != Types\arena_to_ref_lmx\size(arena) || (cast: (@size_t) outside)@ = 	An index with an outside value (not a size) is not written yet.
+see-apply	square	18742	if: whole = 0 || Walk\arena_type_to_int\array(arena whole) = 0 || Walk\arena_type_to_int\pointer(arena whole) != 0	Indexing a whole Array by several axes at once is not written yet.
+see-apply	square	18747	if: whole_shape = 0 || whole_element = 0 || length(whole_shape) != (cast: (size_t) many)	Indexing an Array whose shape (axes) is not known here is not written yet.
+see-apply	statement_depth	7590	if: field = Printer\field\depth	A statement with a depth is not written yet.
+see-apply	statement_disabled	7592	if: field = Printer\field\disabled_group	A disabled statement is not written yet.
+see-apply	statement_field	7595	if: field = Printer\field\literal	A statement that is a field is not written yet.
+see-apply	statement_literal	7594	if: field = Printer\field\literal	A statement that is a literal is not written yet.
+see-apply	statement_square	7588	if: field = Printer\field\square || field = Printer\field\disabled_square	A statement that is a square region is not written yet.
+see-apply	statement_word	7466	if: LowerOut\text_char_to_int\put(text '\n') != 0	A statement that is a bare word is not written yet.
+see-apply	structure	12545	if: outcome = 0 && state\flow = 0 && current != 0 && (Walk\arena_type_to_int\structure(arena current) != 0 || Walk\arena	A step into a Structure in this position is not written yet.

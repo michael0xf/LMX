@@ -20,7 +20,11 @@ Read this first when continuing. Everything measured is in the files named; noth
 
 ## Next, in order (opus, 25 December; no hurry)
 
-1. THE CAST (mine). WHERE (found 25 Dec): the contract of `cast:` is written in lmx-dev/kernel-3/kernel/l1_emit_expr.lm2 (comment near line 9,
+1. THE CAST (mine). OPUS'S PLACE (25 Dec, authoritative): walk.lm2 on main, NOT l1_emit_expr: the TYPE is told at `converted:` (about line 11230:
+   `made` = TYPE of the cast, `at\type` = TYPE of the operand); the text is written at about lines 17388–17430, `if: Walk\lmx_text_to_int\among(name "cast") != 0`,
+   which writes `(cast: (T) expression)`. Wanted: operand TYPE an address and T an integer TYPE not of the pointer's width -> `(cast: (int) (cast: (size_t) p))`;
+   size_t, ssize_t, uintptr_t, intptr_t need none; long gets it. One rule by the TYPE's record ("integer"), no name list. Then compare the kernel's C, cases, equal generations.
+   (Older note, superseded:) WHERE (found 25 Dec): the contract of `cast:` is written in lmx-dev/kernel-3/kernel/l1_emit_expr.lm2 (comment near line 9,
    "the value of a cast is the second actual, by the contract cast: (T) value"); the walk's own casts (walk.lm2 lines 26–186) are NOT the printing of a
    user cast. The branch that writes `(T)` for a user cast is still to be found in l1_emit_expr.lm2 / l1_emit_decl.lm2 (grep the writer of the
    cast's C type). Explicit `(cast: (int) p)` of an address to an integer TYPE of another width prints C that TinyCC refuses

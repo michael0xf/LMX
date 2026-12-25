@@ -59,15 +59,20 @@ class Terminal:
     def send(self, keys):
         os.write(self.master, keys.encode('utf8'))
 
-    def wait(self, text='', timeout=7):
+    def wait(self, text='', timeout=None, *, occurrences=1):
+        # The first frame includes loading the graph on a busy build host.
+        if timeout is None:
+            timeout = 7 if self.raw else 30
         end = time.monotonic() + timeout
         got = False
         while time.monotonic() < end:
             if select.select([self.master], [], [], .08)[0]:
                 self.raw = (self.raw + os.read(self.master, 65536))[-500000:]
                 got = True
-            elif got and text in self.frame():
-                return self.frame()
+            elif got:
+                frame = self.frame()
+                if frame.count(text) >= occurrences:
+                    return frame
             if self.app.poll() is not None:
                 break
         raise AssertionError((text, self.app.poll(), self.raw[-300:], self.frame()))

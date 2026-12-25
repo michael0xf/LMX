@@ -74,6 +74,8 @@ LMX_LEFT="$PWD" LMX_RIGHT="$PWD/docs" "$D/bin/lmx_commander"
 
 ## Проверка
 
+Для проверки цветов `tests/source.py` читает [html/viewer.css](../../../../html/viewer.css) из той же выгрузки. Драйвер ждёт первого экрана до 30 секунд и продолжает сразу после его появления.
+
 ```sh
 python3 -B "$N/tests/terminal.py" "$D/bin/lmx_commander"
 python3 -B "$N/tests/actions.py" "$D/bin/lmx_commander"

@@ -24,9 +24,9 @@ def run(exe, output=None):
         copy = right / source.name
         term = Terminal(exe, root)
 
-        def do(keys, expected, snapshot=None):
+        def do(keys, expected, snapshot=None, *, occurrences=1):
             term.send(keys)
-            frame = term.wait(expected)
+            frame = term.wait(expected, occurrences=occurrences)
             if snapshot and output:
                 Path(output, snapshot + '.txt').write_bytes((frame.rstrip() + '\n').encode())
             return frame
@@ -63,7 +63,8 @@ def run(exe, output=None):
             assert not (left / 'Новая').exists()
             do('printf "LMX\\n"\r', '[exit 0]', 'console')
             do('pty cat -n\r', 'cat -n')
-            frame = do('A17\r', 'A17', 'pty')
+            # The first A17 is the PTY echo. Wait for cat -n as well.
+            frame = do('A17\r', 'A17', 'pty', occurrences=2)
             assert frame.count('A17') == 2, frame
             do(PANELS, 'заказ.lmx')
             do('\033t', 'PTY #', 'sessions')

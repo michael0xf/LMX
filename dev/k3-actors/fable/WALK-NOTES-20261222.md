@@ -1149,3 +1149,18 @@ test even with equal values; `f(1, a := 2)` fails; the guide's OneBranch 7 and 1
 123, Positions 74, PointRefs 85, HeaderProbe 2. For the frame value, the guide: «Edit an initializer in the graph
 and direct reads and interpretation immediately see the new record. A running method retains the value already in
 its frame.»
+
+## 30. The `context:` chain A → B → C in compiled code (24 Dec, late; sonnet's question; nothing run)
+
+Two ways: (1) the closure at translation, a hidden formal handed on by every method on the path; (2) a lookup when
+the place is needed. **The book, 17.3.4:** «B needs no forwarding declaration for a name it does not consume …
+Ordinary binding works without a static transitive closure of free-name requirements. The translator may collect
+those requirements in advance solely to optimize a particular region if it proves that no other calls are possible
+there. The optimization preserves the selected places, the order of effects and the point of diagnosis. Without that
+proof, ordinary binding applies.»
+- (1) is the allowed optimisation, for the region of direct calls; its conditions as cases: the nearest available
+  caller place wins (B's own `x`, reached before the call, before A's; the supplier may be ordinary); an address is
+  handed, nothing read at the call; no place anywhere: 0 handed down and the failure where the use is reached.
+- (2) is the ordinary binding and stays owed for a call through a reference. Until then a method that takes a
+  context input, its own or handed on, carries a mark in its row and a call by the row answers «not written yet».
+  Its keys, when written, are constants of the translation, never spellings looked up at run.

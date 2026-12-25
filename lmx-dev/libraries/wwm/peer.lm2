@@ -23,7 +23,7 @@ MixPeer:
             if: fd < 0 || fd >= c.FD_SETSIZE
                 return: 0
             while: 1
-                now :uint64_t Platform.uint64_t\read()
+                now :uint64_t sys.platform\uint64_t\read()
                 if: now = 0U || now >= deadline
                     return: 0
                 remaining :uint64_t deadline - now
@@ -155,7 +155,7 @@ MixPeer:
             fd :int c.socket(c.AF_INET c.SOCK_STREAM 0)
             if: fd < 0
                 return: 0
-            deadline :uint64_t Platform.uint64_t\read() + 5000U
+            deadline :uint64_t sys.platform\uint64_t\read() + 5000U
             result :@char 0
             if: MixPeer.socket\connect(fd @address[0] port deadline) && MixPeer.write\all(fd deadline @head[0] (cast: (size_t) length)) && MixPeer.write\all(fd deadline body n)
                 result := MixPeer.reply\read(fd deadline)

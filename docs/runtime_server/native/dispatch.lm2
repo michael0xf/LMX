@@ -159,8 +159,8 @@ mcp_dispatch:
                 return: mcp_wire.status\set(session job\ticket 3)
             if: job\background
                 return: 4
-            until :uint64_t Platform.uint64_t\read() + 5000U
-            while: mcp_wire.number\get(job\ticket "state") = 4 && Platform.uint64_t\read() < until
+            until :uint64_t sys.platform\uint64_t\read() + 5000U
+            while: mcp_wire.number\get(job\ticket "state") = 4 && sys.platform\uint64_t\read() < until
                 if: mcp_wire.io\poll(session) <= 0
                     c.usleep(1000U)
             return: mcp_wire.number\get(job\ticket "state")

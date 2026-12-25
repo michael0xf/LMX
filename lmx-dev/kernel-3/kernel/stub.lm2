@@ -96,11 +96,19 @@ immutable:
                     if: turned(thread, 0) != 0
                         if: Memory\flag\load(fields\success) != 0 || Thread\item_to_int\running(thread) = 0
                             return: 0
-                        Door\item_to_int\turned(thread)
+                        # a Door has a turn only where one is set (kernel/door.lm2 turned asks it first): read its method of the kernel's graph only then
+                        if: arena != 0 && arena\door != 0
+                            # an own product carries no graph of the kernel: a door found set there stops by words, not by a read through no graph
+                            if: arena\kernel_end = 0U
+                                Platform\text\abort("the product was started by its own text and a door was set: the translator should have written it whole. A fault of the classification (own or whole), not of the program")
+                            Door\item_to_int\turned(thread)
                         return: 1
                 # a document of an agent has a turn of its own as a letter has
-                if: Door\item_to_int\turned(thread) != 0
-                    return: 1
+                if: arena != 0 && arena\door != 0
+                    if: arena\kernel_end = 0U
+                        Platform\text\abort("the product was started by its own text and a door was set: the translator should have written it whole. A fault of the classification (own or whole), not of the program")
+                    if: Door\item_to_int\turned(thread) != 0
+                        return: 1
                 # «на endturn он засыпает но не на долго» (the author, 17 December: LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md): look and sleep shortly; a letter that comes wakes it (the bell of the box)
                 Post\box_milliseconds_to_int\await((cast: (@KernelLmx) (fields\mail)@) 1U)
                 return: 1
@@ -315,13 +323,13 @@ immutable:
                 # THE ROOT IS AN ORDINARY THREAD (THREAD-OF-A-PROGRAM-20261223.md, slice 2): made by the method that makes every Thread, with its box, its schedule and
                 # its Thread.children, so a turn of it may be lent, letters may come to it and finish settles what it started
                 thread :@KernelLmx Thread\arena_graph_limit\create(arena root 3600000U)
-                # THE LAUNCH TEXT: what a start is given is LMX (the author, 18 December: «аргументы запуска -- тоже LMX»). The exact first word door.answered() opts into the text API. Older launchers pass Door.answered().
+                # THE LAUNCH TEXT: what a start is given is LMX (the author, 18 December: «аргументы запуска -- тоже LMX»). The exact first word door.answered() opts into the text API.
                 # The program does not see the opt-in word. Other arguments, including ordinary command-line flags, still go to the program.
                 doored :int 0
                 if: argc > 1
                     word :@char argv[1]
                     if: Memory\text\measure(word) = 15U
-                        doored := (cast: (int) (Memory\left_right_count\compare(word "door.answered()" 15U) = 0 || Memory\left_right_count\compare(word "Door.answered()" 15U) = 0))
+                        doored := (cast: (int) (Memory\left_right_count\compare(word "door.answered()" 15U) = 0))
                 # the launch record: the arguments of the program and its environment
                 record :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena 0 sizeof(ExecutorSettingsFields) / sizeof(@))
                 @KernelLmx:

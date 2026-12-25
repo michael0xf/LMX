@@ -68,6 +68,6 @@ Counted:
                     Money\got\twice
         if: Counted\n < 400 && Money\good != 31111
             sys.endturn()
-        Platform.text_code\line("good", Money\good)
+        sys.platform\text_code\line("good", Money\good)
         return: (cast: (int) (Money\good != 31111))
 Counted\go()

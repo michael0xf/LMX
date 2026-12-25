@@ -4,8 +4,8 @@ Counter:
     n :int 0
     return: int
     run:
-        until :uint64_t Platform.uint64_t\read() + 30000U
-        while: Counter\n >= 0 && Platform.uint64_t\read() < until
+        until :uint64_t sys.platform\uint64_t\read() + 30000U
+        while: Counter\n >= 0 && sys.platform\uint64_t\read() < until
             door.answered()
         return: 0
 Counter\run()

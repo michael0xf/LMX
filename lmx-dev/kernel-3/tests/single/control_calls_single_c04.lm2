@@ -10,7 +10,7 @@ ControlCalls:
         return: n
     run:
         value :int ControlCalls\c04()
-        Platform.text_code\line("matrix value", value)
+        sys.platform\text_code\line("matrix value", value)
         if: value != 1
             return: 1
         return: 0

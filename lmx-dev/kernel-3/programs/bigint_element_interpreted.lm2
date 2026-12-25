@@ -22,6 +22,6 @@ Counted:
                     me\Held\look\take(1)
         if: Counted\n < 400
             sys.endturn()
-        Platform.text_code\line("good", Held\good)
+        sys.platform\text_code\line("good", Held\good)
         return: (cast: (int) (Held\good != 1))
 Counted\go()

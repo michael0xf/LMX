@@ -6,7 +6,7 @@ Stopper:
     return: int
     ask:
         fields :@ThreadFields Thread.item_to_ref_ThreadFields\fields(Thread.ref_lmx\current())
-        Memory.flag_value\store(fields\running 0)
+        sys.memory\flag_value\store(fields\running 0)
         return: 0
 RunningOperation:
     import: @layout

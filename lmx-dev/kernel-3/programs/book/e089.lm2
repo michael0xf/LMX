@@ -36,9 +36,9 @@ E089:
         differs :int 0
         got :int numbers\demo()
         if: got != 12
-            Platform.text_code\line("e089 demo, book 12" (cast: (int) (got)))
+            sys.platform\text_code\line("e089 demo, book 12" (cast: (int) (got)))
             differs := 1
         if: numbers\position != 3
-            Platform.text_code\line("e089 final position, book 3" (cast: (int) (numbers\position)))
+            sys.platform\text_code\line("e089 final position, book 3" (cast: (int) (numbers\position)))
             differs := 1
         return: differs

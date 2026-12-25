@@ -73,6 +73,6 @@ Counted:
                     me\Steps\places\take(1)
         if: Counted\n < 400 && Steps\good != 16383
             sys.endturn()
-        Platform.text_code\line("good", Steps\good)
+        sys.platform\text_code\line("good", Steps\good)
         return: (cast: (int) (Steps\good != 16383))
 Counted\go()

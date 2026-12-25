@@ -80,6 +80,6 @@ Counted:
                     Count\got\twice
         if: Counted\n < 400 && Count\good != 32111
             sys.endturn()
-        Platform.text_code\line("good", Count\good)
+        sys.platform\text_code\line("good", Count\good)
         return: (cast: (int) (Count\good != 32111))
 Counted\go()

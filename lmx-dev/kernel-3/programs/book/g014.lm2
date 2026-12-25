@@ -9,7 +9,7 @@ G014:
         s0 :@char """line one
 line two # not a comment
 line three: not a Frame"""
-        if: Memory.left_right_count\compare(s0 "line one\nline two # not a comment\nline three: not a Frame" 58U) != 0
-            Platform.text\line("g014 three lines")
+        if: sys.memory\left_right_count\compare(s0 "line one\nline two # not a comment\nline three: not a Frame" 58U) != 0
+            sys.platform\text\line("g014 three lines")
             differs := 1
         return: differs

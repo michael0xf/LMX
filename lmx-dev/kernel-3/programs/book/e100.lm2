@@ -15,6 +15,6 @@ E100:
         eight :int 8
         half :@int Half\half(right := @eight)
         if: half@ != 4
-            Platform.text_code\line("e100 half of 8, book 4" (cast: (int) (half@)))
+            sys.platform\text_code\line("e100 half of 8, book 4" (cast: (int) (half@)))
             differs := 1
         return: differs

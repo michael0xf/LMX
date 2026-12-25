@@ -651,9 +651,21 @@ immutable:
                         tail := (cast: (size_t) (word - line))
                     if: tail != 0U
                         continue
+                    # «c.NAME(» opens a call of C that is an actual, «)» closes it
+                    closing :int (cast: (int) (word_size = 1U && word[0] = ')'))
+                    if: closing != 0
+                        index := 1U
+                        if: LowerOut\text_char_to_int\put(call ')') != 0
+                            return: 1
+                        continue
                     if: index != 0U && LowerOut\text_word_to_int\add(call ", ") != 0
                         return: 1
                     index := index + 1U
+                    if: word_size > 2U && word[0] = 'c' && word[1] = '.' && word[word_size - 1U] = '('
+                        index := 0U
+                        if: LowerOut\text_bytes_count_to_int\add(call word word_size) != 0
+                            return: 1
+                        continue
                     if: word_size > 2U && word[0] = 'c' && word[1] = '.'
                         if: LowerOut\text_bytes_count_to_int\add(call word word_size) != 0
                             return: 1

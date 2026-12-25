@@ -121,19 +121,19 @@ mcp_closure:
         prefix :@char
         return: int
         read:
-            dir :@ Platform.path\open_directory(folder)
+            dir :@ sys.platform\path\open_directory(folder)
             names :@c.cJSON c.cJSON_CreateArray()
             if: dir = 0 || names = 0
                 return: 1
             while: 1
-                part :@char Platform.directory_to_ref_char\next_name(dir)
+                part :@char sys.platform\directory_to_ref_char\next_name(dir)
                 if: part = 0
                     break
                 suffix :@char c.strrchr(part '.')
                 if: suffix != 0 && c.strcmp(suffix ".lm2") = 0
                     if: c.strpbrk(part " \t\r\n*?[") != 0 || mcp_closure.ordered\insert(names part)
                         return: 1
-            Platform.directory\close(dir)
+            sys.platform\directory\close(dir)
             next :@c.cJSON c.cJSON_GetArrayItem(names 0)
             while: next != 0
                 leaf :@char c.cJSON_GetStringValue(next)

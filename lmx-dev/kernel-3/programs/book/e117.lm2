@@ -19,17 +19,17 @@ E117:
         differs :int 0
         outer :int Example\outer()
         if: outer != 5
-            Platform.text_code\line("e117 outer, book 5" (cast: (int) (outer)))
+            sys.platform\text_code\line("e117 outer, book 5" (cast: (int) (outer)))
             differs := 1
         seven :int Example\change(7)
         if: seven != 10
-            Platform.text_code\line("e117 change of 7, book 10" (cast: (int) (seven)))
+            sys.platform\text_code\line("e117 change of 7, book 10" (cast: (int) (seven)))
             differs := 1
         zero :int Example\change(0)
         if: zero != 10
-            Platform.text_code\line("e117 change of 0, book 10" (cast: (int) (zero)))
+            sys.platform\text_code\line("e117 change of 0, book 10" (cast: (int) (zero)))
             differs := 1
         if: Example\x != 1
-            Platform.text_code\line("e117 graph x, book 1" (cast: (int) (Example\x)))
+            sys.platform\text_code\line("e117 graph x, book 1" (cast: (int) (Example\x)))
             differs := 1
         return: differs

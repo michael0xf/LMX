@@ -224,7 +224,7 @@ mcp_build:
             if: phase = 3
                 name := "acceptance"
             c.cJSON_AddStringToObject(info "name" name)
-            began :uint64_t Platform.uint64_t\read()
+            began :uint64_t sys.platform\uint64_t\read()
             log :@ c.tmpfile()
             if: log = 0
                 return: 126
@@ -248,7 +248,7 @@ mcp_build:
                         rc := 128 + c.WTERMSIG(status)
                         c.cJSON_AddNumberToObject(info "signal" c.WTERMSIG(status))
             c.cJSON_AddNumberToObject(info "exitCode" rc)
-            c.cJSON_AddNumberToObject(info "elapsedMs" (cast: (double) (Platform.uint64_t\read() - began)))
+            c.cJSON_AddNumberToObject(info "elapsedMs" (cast: (double) (sys.platform\uint64_t\read() - began)))
             mcp_build.log\tail(fd info)
             c.fclose(log)
             return: rc

@@ -18,7 +18,7 @@ PathThroughRoot:
     run:
         got :int Holder\model\a
         if: got != 1
-            Platform.text\line("path_through_root: a method of another group reads another value")
+            sys.platform\text\line("path_through_root: a method of another group reads another value")
             return: 1
         if: Holder\model\a != 1
             return: 2
@@ -26,6 +26,6 @@ PathThroughRoot:
             return: 3
         Holder\model\b := 7
         if: Holder\model\b != 7 || Model\b != 7
-            Platform.text\line("path_through_root: the write through the pointer did not reach the Model")
+            sys.platform\text\line("path_through_root: the write through the pointer did not reach the Model")
             return: 4
         return: 0

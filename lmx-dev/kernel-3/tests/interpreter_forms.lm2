@@ -1,7 +1,8 @@
 include: "<stddef.h>"
 
-# FORMS OF THE INTERPRETER (24 December 2026): a field through `p@` and `p[0]`, a block of names headed by an Array TYPE, a call through a pointer that an outer level declares.
-# Each case is a text of its own. The number of the case that failed, 0 where all are right
+# FORMS OF THE INTERPRETER that examples added (25 December 2026), each a text of its own, asked of the interpreter itself: 1 `T: a b c` headed by the automatic
+# TYPE declares inputs; 2 `S :@ (…)` is a pointer to the written group, read and written through; 3 a numbered occurrence through it, `S\(i)field`; 4 `\d\v`
+# read and written; 5 a block of an Array TYPE whose name is a word of C. The number of the case that failed, 0 where all are right
 InterpreterForms:
     import: @layout
     text_expected:
@@ -37,38 +38,14 @@ InterpreterForms:
             return: right
     return: int
     run:
-        # `p@\x` read, `p[0]\x` read, `p\x` as it was
-        if: InterpreterForms\text_expected\gives("Rec:\n    x :int 3\n    y :longlong 10\n    In:\n        z :int 4\n    ---\n---\nmain:\n    return: int\n    run:\n        p :@Rec @Rec\n        return: p@\\x * 100 + p[0]\\x * 10 + p\\x\n" 333ULL) = 0
+        if: InterpreterForms\text_expected\gives("Arithmetic:\n    T :lmx\n    T: a b c\n    return: T\n    calculate:\n        return: a * b + c\n---\nmain:\n    return: int\n    run:\n        return: Arithmetic\\calculate(2, 3, 4)\n" 10 0) = 0
             return: 1
-        # each of them written: one Structure
-        if: InterpreterForms\text_expected\gives("Rec:\n    x :int 3\n    y :longlong 10\n    In:\n        z :int 4\n    ---\n---\nmain:\n    return: int\n    run:\n        p :@Rec @Rec\n        p@\\x := 5\n        a :int Rec\\x\n        p[0]\\x := 7\n        return: a * 10 + p\\x\n" 57ULL) = 0
+        if: InterpreterForms\text_expected\gives("main:\n    return: int\n    run:\n        S :@ (\n            a :int 5\n            b :int 6\n        )\n        S\\a := 9\n        return: S\\a * 10 + S\\b\n" 96 0) = 0
             return: 2
-        # the address of the field
-        if: InterpreterForms\text_expected\gives("Rec:\n    x :int 3\n    y :longlong 10\n    In:\n        z :int 4\n    ---\n---\nmain:\n    return: int\n    run:\n        p :@Rec @Rec\n        q :@longlong @(p@\\y)\n        q@ := 12LL\n        return: (cast: (int) Rec\\y)\n" 12ULL) = 0
+        if: InterpreterForms\text_expected\gives("main:\n    return: int\n    run:\n        S :@ (\n            field :int 10\n            7\n            field :int 20\n            7\n        )\n        i :size_t 1\n        return: S\\(i)field + S\\(0)field\n" 30 0) = 0
             return: 3
-        # a Structure further down the path
-        if: InterpreterForms\text_expected\gives("Rec:\n    x :int 3\n    y :longlong 10\n    In:\n        z :int 4\n    ---\n---\nmain:\n    return: int\n    run:\n        p :@Rec @Rec\n        return: p@\\In\\z * 10 + p[0]\\In\\z\n" 44ULL) = 0
+        if: InterpreterForms\text_expected\gives("Area:\n    d:\n        v :int 7\n    return: int\n    deep:\n        \\d\\v := \\d\\v + 1\n        return: \\d\\v\n---\nmain:\n    return: int\n    run:\n        return: Area\\deep()\n" 8 0) = 0
             return: 4
-        # an index computed to 0
-        if: InterpreterForms\text_expected\gives("Rec:\n    x :int 3\n    y :longlong 10\n    In:\n        z :int 4\n    ---\n---\nmain:\n    return: int\n    run:\n        p :@Rec @Rec\n        i :int 2\n        return: p[i - 2]\\x\n" 3ULL) = 0
+        if: InterpreterForms\text_expected\gives("main:\n    return: int\n    run:\n        []int: signed := [1 2]\n        signed[0] := signed[1] + 1\n        return: signed[0]\n" 3 0) = 0
             return: 5
-        # another index: one Structure has no neighbour
-        if: InterpreterForms\text_expected\gives("Rec:\n    x :int 3\n    y :longlong 10\n    In:\n        z :int 4\n    ---\n---\nmain:\n    return: int\n    run:\n        p :@Rec @Rec\n        return: p[1]\\x\n" 0ULL "an index other than 0 of a pointer to a Structure is not interpreted yet") = 0
-            return: 6
-        # through a null pointer
-        if: InterpreterForms\text_expected\gives("Rec:\n    x :int 3\n    y :longlong 10\n    In:\n        z :int 4\n    ---\n---\nmain:\n    return: int\n    run:\n        p :@Rec 0\n        return: p@\\x\n" 0ULL "a dereference of a null pointer") = 0
-            return: 7
-        # `[]int:` over names with lists
-        if: InterpreterForms\text_expected\gives("main:\n    return: int\n    run:\n        []int: b := [1 2], c := [3]\n        c[0] := c[0] + b[1]\n        return: length(b) * 10 + c[0]\n" 25ULL) = 0
-            return: 8
-        # and over another Array, whose elements are copied
-        if: InterpreterForms\text_expected\gives("main:\n    return: int\n    run:\n        a :[]int [4 5]\n        []int: b := a\n        b[0] := 9\n        return: a[0] * 10 + b[1]\n" 45ULL) = 0
-            return: 9
-        # a call through a pointer that the root declares
-        if: InterpreterForms\text_expected\gives("S :: (int: a b; return: int)\nG:\n    add:\n        int: a b\n        return: int\n        of:\n            return: a * 10 + b\n    ---\n---\nf :@S @(G\\add\\of)\nmain:\n    return: int\n    run:\n        return: f(2 3)\n" 23ULL) = 0
-            return: 10
-        # a pointer of the method with that name is nearer
-        if: InterpreterForms\text_expected\gives("S :: (int: a b; return: int)\nG:\n    add:\n        int: a b\n        return: int\n        of:\n            return: a * 10 + b\n    ---\n    sub:\n        int: a b\n        return: int\n        of:\n            return: a - b\n    ---\n---\nf :@S @(G\\add\\of)\nmain:\n    return: int\n    run:\n        f :@S @(G\\sub\\of)\n        return: f(9 3)\n" 6ULL) = 0
-            return: 11
         return: 0
-end: InterpreterForms

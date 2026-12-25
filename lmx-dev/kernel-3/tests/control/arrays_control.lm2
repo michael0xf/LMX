@@ -100,71 +100,71 @@ ArrayFamily:
         failed :int 0
         value := ArrayFamily\m01()
         if: value != 4
-            Platform.text_code\line("differs arrays_declaration_int", value)
+            sys.platform\text_code\line("differs arrays_declaration_int", value)
             failed := failed + 1
         value := ArrayFamily\m02()
         if: value != 4
-            Platform.text_code\line("differs arrays_read_int", value)
+            sys.platform\text_code\line("differs arrays_read_int", value)
             failed := failed + 1
         value := ArrayFamily\m03()
         if: value != 9
-            Platform.text_code\line("differs arrays_write_int", value)
+            sys.platform\text_code\line("differs arrays_write_int", value)
             failed := failed + 1
         value := ArrayFamily\m04()
         if: value != 3
-            Platform.text_code\line("differs arrays_address_int", value)
+            sys.platform\text_code\line("differs arrays_address_int", value)
             failed := failed + 1
         value := ArrayFamily\m05()
         if: value != 6
-            Platform.text_code\line("differs arrays_copy_int", value)
+            sys.platform\text_code\line("differs arrays_copy_int", value)
             failed := failed + 1
         value := ArrayFamily\m06()
         if: value != 4
-            Platform.text_code\line("differs arrays_list_int", value)
+            sys.platform\text_code\line("differs arrays_list_int", value)
             failed := failed + 1
         value := ArrayFamily\m08()
         if: value != 4
-            Platform.text_code\line("differs arrays_declaration_pointer", value)
+            sys.platform\text_code\line("differs arrays_declaration_pointer", value)
             failed := failed + 1
         value := ArrayFamily\m09()
         if: value != 4
-            Platform.text_code\line("differs arrays_read_pointer", value)
+            sys.platform\text_code\line("differs arrays_read_pointer", value)
             failed := failed + 1
         value := ArrayFamily\m10()
         if: value != 9
-            Platform.text_code\line("differs arrays_write_pointer", value)
+            sys.platform\text_code\line("differs arrays_write_pointer", value)
             failed := failed + 1
         value := ArrayFamily\m12()
         if: value != 7
-            Platform.text_code\line("differs arrays_copy_pointer", value)
+            sys.platform\text_code\line("differs arrays_copy_pointer", value)
             failed := failed + 1
         value := ArrayFamily\m13()
         if: value != 4
-            Platform.text_code\line("differs arrays_list_pointer", value)
+            sys.platform\text_code\line("differs arrays_list_pointer", value)
             failed := failed + 1
         value := ArrayFamily\m15()
         if: value != 5
-            Platform.text_code\line("differs arrays_declaration_Structure", value)
+            sys.platform\text_code\line("differs arrays_declaration_Structure", value)
             failed := failed + 1
         value := ArrayFamily\m16()
         if: value != 4
-            Platform.text_code\line("differs arrays_read_Structure", value)
+            sys.platform\text_code\line("differs arrays_read_Structure", value)
             failed := failed + 1
         value := ArrayFamily\m17()
         if: value != 9
-            Platform.text_code\line("differs arrays_write_Structure", value)
+            sys.platform\text_code\line("differs arrays_write_Structure", value)
             failed := failed + 1
         value := ArrayFamily\m18()
         if: value != 3
-            Platform.text_code\line("differs arrays_address_Structure", value)
+            sys.platform\text_code\line("differs arrays_address_Structure", value)
             failed := failed + 1
         value := ArrayFamily\m19()
         if: value != 9
-            Platform.text_code\line("differs arrays_copy_Structure", value)
+            sys.platform\text_code\line("differs arrays_copy_Structure", value)
             failed := failed + 1
         value := ArrayFamily\m21()
         if: value != 7
-            Platform.text_code\line("differs arrays_list_Structure", value)
+            sys.platform\text_code\line("differs arrays_list_Structure", value)
             failed := failed + 1
         if: failed > 0
             return: 1

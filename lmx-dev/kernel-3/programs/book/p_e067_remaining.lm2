@@ -15,6 +15,6 @@ P_E067_REMAINING:
         differs :int 0
         got :int Object\remaining()
         if: got != 11
-            Platform.text_code\line("e067 remaining, limit minus count" (cast: (int) (got)))
+            sys.platform\text_code\line("e067 remaining, limit minus count" (cast: (int) (got)))
             differs := 1
         return: differs

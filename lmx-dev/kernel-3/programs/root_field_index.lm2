@@ -5,12 +5,12 @@ PArrField:
     import: @layout
     return: int
     run:
-        Platform.text_code\line("cell", 32)
+        sys.platform\text_code\line("cell", 32)
         x :[2]int [1 2]
         h :@Holder @Holder
         h\f := x
         e :int 2
         if: h\f[1] != e
-            Platform.text_code\line("differs", 32)
+            sys.platform\text_code\line("differs", 32)
         return: 0
 end: PArrField

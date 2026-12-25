@@ -43,32 +43,32 @@ FormGate:
     import: @layout
     return: int
     run:
-        file :@char Platform.name\environment("LMX_GATE_FILE")
+        file :@char sys.platform\name\environment("LMX_GATE_FILE")
         if: file = 0
-            Platform.text\line("form gate: LMX_GATE_FILE is not set")
+            sys.platform\text\line("form gate: LMX_GATE_FILE is not set")
             return: 2
-        banned_path :@char Platform.name\environment("LMX_GATE_BANNED")
+        banned_path :@char sys.platform\name\environment("LMX_GATE_BANNED")
         table :@byte 0
         if: banned_path != 0
             table := FormGate\path_to_byte\banned(banned_path)
         refused :int FormGate\name_to_int\file_suffix(file)
         if: refused != 0
-            Platform.text\line("row 4 | the name of the file | a .lm1, .c or .h file")
+            sys.platform\text\line("row 4 | the name of the file | a .lm1, .c or .h file")
             return: 1
         count :size_t 0U
-        text :@char Platform.path_out_count\read(file @(count))
+        text :@char sys.platform\path_out_count\read(file @(count))
         if: text = 0 || count = 0U
-            Platform.text\line("form gate: the file did not read")
+            sys.platform\text\line("form gate: the file did not read")
             return: 2
         arena :@KernelArena Arena.chunk_size\create(4096U)
         if: arena = 0 || Types.arena_to_int\start(arena) != 0
             return: 2
         document :@P0Document Reader.arena_source_count\read(arena text count)
         if: document = 0 || document\code != 0
-            Platform.text_code\line("reader-refused code" document\code)
-            Platform.text_code\line("reader-refused line" document\line)
+            sys.platform\text_code\line("reader-refused code" document\code)
+            sys.platform\text_code\line("reader-refused line" document\line)
             if: document\message != 0
-                Platform.text_count\line(document\message Memory.text\measure(document\message))
+                sys.platform\text_count\line(document\message sys.memory\text\measure(document\message))
             Document.document\close(document)
             Arena.arena\release(arena)
             return: 2
@@ -82,7 +82,7 @@ FormGate:
         return: int
         # row 4 by the name of the file: the letters after the last / end with .lm1, .c or .h
         file_suffix:
-            whole :size_t Memory.text\measure(file)
+            whole :size_t sys.memory\text\measure(file)
             stem :size_t whole
             at :size_t whole
             while: at != 0U
@@ -91,11 +91,11 @@ FormGate:
                     stem := whole - at - 1U
                     at := 0U
                 ---
-            if: stem > 4U && Memory.left_right_count\compare(file + (whole - 4U) ".lm1" 4U) = 0
+            if: stem > 4U && sys.memory\left_right_count\compare(file + (whole - 4U) ".lm1" 4U) = 0
                 return: 1
-            if: stem > 2U && Memory.left_right_count\compare(file + (whole - 2U) ".c" 2U) = 0
+            if: stem > 2U && sys.memory\left_right_count\compare(file + (whole - 2U) ".c" 2U) = 0
                 return: 1
-            if: stem > 2U && Memory.left_right_count\compare(file + (whole - 2U) ".h" 2U) = 0
+            if: stem > 2U && sys.memory\left_right_count\compare(file + (whole - 2U) ".h" 2U) = 0
                 return: 1
             return: 0
     ---
@@ -105,12 +105,12 @@ FormGate:
         # the ban list into one packed table: [count] then per entry [length][prefix][letters]
         banned:
             count :size_t 0U
-            bytes :@char Platform.path_out_count\read(banned_path @(count))
+            bytes :@char sys.platform\path_out_count\read(banned_path @(count))
             if: bytes = 0
-                Platform.text\line("form gate: the ban list did not read")
+                sys.platform\text\line("form gate: the ban list did not read")
                 return: 0
             capacity :size_t 64U
-            table :@byte (cast: (@byte) Memory.count_size\allocate(capacity 80U))
+            table :@byte (cast: (@byte) sys.memory\count_size\allocate(capacity 80U))
             if: table = 0
                 return: 0
             held :size_t 0U
@@ -130,7 +130,7 @@ FormGate:
                             slot_star :@size_t (cast: (@size_t) (slot + 8U))
                             slot_size@ := length
                             slot_star@ := star
-                            Memory.destination_source_count\copy(slot + 16U bytes + start length)
+                            sys.memory\destination_source_count\copy(slot + 16U bytes + start length)
                             held := held + 1U
                     start := at + 1U
                 at := at + 1U
@@ -157,7 +157,7 @@ FormGate:
             if: arena = 0 || root = 0
                 return: 0
             capacity :size_t 1024U
-            nodes :@@ (cast: (@@) Memory.count_size\allocate(capacity sizeof(@@)))
+            nodes :@@ (cast: (@@) sys.memory\count_size\allocate(capacity sizeof(@@)))
             if: nodes = 0
                 return: 0
             nodes[0] := root
@@ -187,18 +187,18 @@ FormGate:
                     if: kind != 3 && vcode = 1
                         pushed :@KernelLmx (cast: (@KernelLmx) value)
                         if: held + 1U > capacity
-                            grown :@@ (cast: (@@) Memory.count_size\allocate(2U * capacity sizeof(@@)))
+                            grown :@@ (cast: (@@) sys.memory\count_size\allocate(2U * capacity sizeof(@@)))
                             if: grown = 0
-                                Memory.address\free(nodes)
+                                sys.memory\address\free(nodes)
                                 return: 0
-                            Memory.destination_source_count\copy(grown nodes held * sizeof(@@))
-                            Memory.address\free(nodes)
+                            sys.memory\destination_source_count\copy(grown nodes held * sizeof(@@))
+                            sys.memory\address\free(nodes)
                             nodes := grown
                             capacity := 2U * capacity
                         nodes[held] := (cast: (@) pushed)
                         held := held + 1U
                     k := k + 1U
-            Memory.address\free(nodes)
+            sys.memory\address\free(nodes)
             return: found
     ---
     arena_root_body_target_to_int:
@@ -221,20 +221,20 @@ FormGate:
                 name :@KernelLmx Names.arena_slot\lookup(arena slot)
                 value :@byte (cast: (@byte) slot@)
                 # a head that is a TYPE stands where the name of a Frame does: a Structure whose first cell is a square
-                if: kind = 13 && Platform.name\environment("LMX_GATE_TEST") = 0 && name != 0 && Records.value\type_of((cast: (@byte) name)) = Types.arena_to_ref_lmx\structure(arena) && length(name) != 0U
+                if: kind = 13 && sys.platform\name\environment("LMX_GATE_TEST") = 0 && name != 0 && Records.value\type_of((cast: (@byte) name)) = Types.arena_to_ref_lmx\structure(arena) && length(name) != 0U
                     if: Printer.arena_place\field(arena (cast: (@@) name\storage)) = 6 && FormGate\arena_lmx_int_to_int\extent(arena name 0) != 0
                         found := found + 1
-                        Platform.text_code\line("row" 6)
-                        Platform.text\line("an extent written as a number in a TYPE")
+                        sys.platform\text_code\line("row" 6)
+                        sys.platform\text\line("an extent written as a number in a TYPE")
                 if: kind != 3 && FormGate\byte_to_int\value_kind(arena value) = 1
                     held :@KernelLmx (cast: (@KernelLmx) slot@)
                     below :@@ target
-                    if: kind = 15 && Platform.name\environment("LMX_GATE_TEST") = 0 && FormGate\arena_lmx_int_to_int\extent(arena held 0) != 0
+                    if: kind = 15 && sys.platform\name\environment("LMX_GATE_TEST") = 0 && FormGate\arena_lmx_int_to_int\extent(arena held 0) != 0
                         found := found + 1
-                        Platform.text_code\line("row" 6)
+                        sys.platform\text_code\line("row" 6)
                         if: target != 0
                             FormGate\arena_slot_to_int\said(arena target)
-                        Platform.text\line("an extent written as a number in a TYPE")
+                        sys.platform\text\line("an extent written as a number in a TYPE")
                     needed :int times
                     if: kind = 14 && name != 0
                         below := slot
@@ -254,19 +254,19 @@ FormGate:
                                     told := FormGate\arena_root_body_slot_int_to_int\indexed(arena root root below places)
                                 if: told != 1
                                     found := found + 1
-                                    Platform.text_code\line("row" 6)
+                                    sys.platform\text_code\line("row" 6)
                                     if: below != 0
                                         FormGate\arena_slot_to_int\said(arena below)
-                                    Platform.text\line("to be judged: a table for a number of places that an index may pass")
+                                    sys.platform\text\line("to be judged: a table for a number of places that an index may pass")
                     if: kind = 13 && name != 0 && FormGate\words_to_int\comparison(name) != 0 && length(held) = 2U
                         sides :@@ (cast: (@@) held\storage)
                         side :size_t 0U
                         while: side < 2U
                             if: FormGate\arena_slot_to_int\number(arena sides + side) >= 2 && FormGate\arena_slot_to_int\deep(arena sides + (1U - side)) != 0
                                 found := found + 1
-                                Platform.text_code\line("row" 6)
+                                sys.platform\text_code\line("row" 6)
                                 FormGate\arena_slot_to_int\said(arena sides + (1U - side))
-                                Platform.text\line("a depth, a level, a rank or a nesting bounded by a number")
+                                sys.platform\text\line("a depth, a level, a rank or a nesting bounded by a number")
                             side := side + 1U
                     found := found + FormGate\arena_root_body_target_to_int\limits(arena root held below needed)
                 k := k + 1U
@@ -489,10 +489,10 @@ FormGate:
                 while: k < length(held)
                     step :@KernelLmx Names.arena_slot\lookup(arena steps + k)
                     if: step != 0
-                        Platform.text_count\line((cast: (@char) step\storage) length(step))
+                        sys.platform\text_count\line((cast: (@char) step\storage) length(step))
                     k := k + 1U
                 return: 0
-            Platform.text_count\line((cast: (@char) name\storage) length(name))
+            sys.platform\text_count\line((cast: (@char) name\storage) length(name))
             return: 0
     ---
     arena_slot_other_to_int:
@@ -508,7 +508,7 @@ FormGate:
                 return: 0
             if: ((cast: (@char) name\storage))[length(against)] != '['
                 return: 0
-            return: Memory.left_right_count\compare((cast: (@char) name\storage) (cast: (@char) against\storage) length(against)) = 0
+            return: sys.memory\left_right_count\compare((cast: (@char) name\storage) (cast: (@char) against\storage) length(against)) = 0
         ---
         # 1 where two cells name one target: the same word, or two paths of the same steps
         same:
@@ -516,7 +516,7 @@ FormGate:
             against :@KernelLmx Names.arena_slot\lookup(arena other)
             if: name = 0 || against = 0 || length(name) != length(against)
                 return: 0
-            if: Memory.left_right_count\compare((cast: (@char) name\storage) (cast: (@char) against\storage) length(name)) != 0
+            if: sys.memory\left_right_count\compare((cast: (@char) name\storage) (cast: (@char) against\storage) length(name)) != 0
                 return: 0
             if: Printer.arena_place\field(arena slot) = 13 && FormGate\words_count_to_int\matches(name "\\" 1U) != 0
                 held :@KernelLmx (cast: (@KernelLmx) slot@)
@@ -542,17 +542,17 @@ FormGate:
             if: arena = 0 || root = 0
                 return: 0
             capacity :size_t 1024U
-            nodes :@@ (cast: (@@) Memory.count_size\allocate(capacity sizeof(@@)))
-            levels :@@ (cast: (@@) Memory.count_size\allocate(capacity sizeof(@@)))
-            names :@@ (cast: (@@) Memory.count_size\allocate(capacity sizeof(@@)))
-            paths :@@ (cast: (@@) Memory.count_size\allocate(capacity sizeof(@@)))
-            chain :@@ (cast: (@@) Memory.count_size\allocate(capacity sizeof(@@)))
+            nodes :@@ (cast: (@@) sys.memory\count_size\allocate(capacity sizeof(@@)))
+            levels :@@ (cast: (@@) sys.memory\count_size\allocate(capacity sizeof(@@)))
+            names :@@ (cast: (@@) sys.memory\count_size\allocate(capacity sizeof(@@)))
+            paths :@@ (cast: (@@) sys.memory\count_size\allocate(capacity sizeof(@@)))
+            chain :@@ (cast: (@@) sys.memory\count_size\allocate(capacity sizeof(@@)))
             if: nodes = 0 || levels = 0 || names = 0 || paths = 0 || chain = 0
-                Memory.address\free(nodes)
-                Memory.address\free(levels)
-                Memory.address\free(names)
-                Memory.address\free(paths)
-                Memory.address\free(chain)
+                sys.memory\address\free(nodes)
+                sys.memory\address\free(levels)
+                sys.memory\address\free(names)
+                sys.memory\address\free(paths)
+                sys.memory\address\free(chain)
                 return: 0
             nodes[0] := root
             levels[0] := (cast: (@) 0U)
@@ -597,28 +597,28 @@ FormGate:
                             if: name != 0 && FormGate\words_to_int\step_is(name) != 0
                                 child_in_path := 1
                             if: held + 1U > capacity
-                                grown :@@ (cast: (@@) Memory.count_size\allocate(2U * capacity sizeof(@@)))
-                                grownl :@@ (cast: (@@) Memory.count_size\allocate(2U * capacity sizeof(@@)))
-                                grownn :@@ (cast: (@@) Memory.count_size\allocate(2U * capacity sizeof(@@)))
-                                grownp :@@ (cast: (@@) Memory.count_size\allocate(2U * capacity sizeof(@@)))
-                                grownc :@@ (cast: (@@) Memory.count_size\allocate(2U * capacity sizeof(@@)))
+                                grown :@@ (cast: (@@) sys.memory\count_size\allocate(2U * capacity sizeof(@@)))
+                                grownl :@@ (cast: (@@) sys.memory\count_size\allocate(2U * capacity sizeof(@@)))
+                                grownn :@@ (cast: (@@) sys.memory\count_size\allocate(2U * capacity sizeof(@@)))
+                                grownp :@@ (cast: (@@) sys.memory\count_size\allocate(2U * capacity sizeof(@@)))
+                                grownc :@@ (cast: (@@) sys.memory\count_size\allocate(2U * capacity sizeof(@@)))
                                 if: grown = 0 || grownl = 0 || grownn = 0 || grownp = 0 || grownc = 0
-                                    Memory.address\free(nodes)
-                                    Memory.address\free(levels)
-                                    Memory.address\free(names)
-                                    Memory.address\free(paths)
-                                    Memory.address\free(chain)
+                                    sys.memory\address\free(nodes)
+                                    sys.memory\address\free(levels)
+                                    sys.memory\address\free(names)
+                                    sys.memory\address\free(paths)
+                                    sys.memory\address\free(chain)
                                     return: findings
-                                Memory.destination_source_count\copy(grown nodes held * sizeof(@@))
-                                Memory.destination_source_count\copy(grownl levels held * sizeof(@@))
-                                Memory.destination_source_count\copy(grownn names held * sizeof(@@))
-                                Memory.destination_source_count\copy(grownp paths held * sizeof(@@))
-                                Memory.destination_source_count\copy(grownc chain capacity * sizeof(@@))
-                                Memory.address\free(nodes)
-                                Memory.address\free(levels)
-                                Memory.address\free(names)
-                                Memory.address\free(paths)
-                                Memory.address\free(chain)
+                                sys.memory\destination_source_count\copy(grown nodes held * sizeof(@@))
+                                sys.memory\destination_source_count\copy(grownl levels held * sizeof(@@))
+                                sys.memory\destination_source_count\copy(grownn names held * sizeof(@@))
+                                sys.memory\destination_source_count\copy(grownp paths held * sizeof(@@))
+                                sys.memory\destination_source_count\copy(grownc chain capacity * sizeof(@@))
+                                sys.memory\address\free(nodes)
+                                sys.memory\address\free(levels)
+                                sys.memory\address\free(names)
+                                sys.memory\address\free(paths)
+                                sys.memory\address\free(chain)
                                 nodes := grown
                                 levels := grownl
                                 names := grownn
@@ -631,11 +631,11 @@ FormGate:
                             paths[held] := (cast: (@) child_in_path)
                             held := held + 1U
                     k := k + 1U
-            Memory.address\free(nodes)
-            Memory.address\free(levels)
-            Memory.address\free(names)
-            Memory.address\free(paths)
-            Memory.address\free(chain)
+            sys.memory\address\free(nodes)
+            sys.memory\address\free(levels)
+            sys.memory\address\free(names)
+            sys.memory\address\free(paths)
+            sys.memory\address\free(chain)
             return: findings
     ---
     arena_slot_name_byte_int_to_int:
@@ -736,10 +736,10 @@ FormGate:
                                             inner_word :@KernelLmx Names.arena_slot\lookup(arena frame_slots)
                                             if: FormGate\type_word_to_int\type_is(inner_word) != 0
                                                 return: 2
-                        if: Platform.name\environment("LMX_GATE_TEST") = 0 && FormGate\words_to_int\extent_in_word(type_word) != 0
+                        if: sys.platform\name\environment("LMX_GATE_TEST") = 0 && FormGate\words_to_int\extent_in_word(type_word) != 0
                             return: 6
             # row 6 in a record: the record's value is opaque, its head is the type record
-            if: kind = 4 && Platform.name\environment("LMX_GATE_TEST") = 0
+            if: kind = 4 && sys.platform\name\environment("LMX_GATE_TEST") = 0
                 the_type :@KernelLmx Printer.arena_value\head(arena value)
                 if: the_type != 0
                     if: FormGate\byte_to_int\axes_fixed(arena (cast: (@byte) the_type)) != 0
@@ -847,8 +847,8 @@ FormGate:
         return: int
         said:
             # one finding: "row N" and the path of names joined by \, into one buffer, out once
-            Platform.text_code\line("row" row)
-            path :@char (cast: (@char) Memory.count_size\allocate(8192U 1U))
+            sys.platform\text_code\line("row" row)
+            path :@char (cast: (@char) sys.memory\count_size\allocate(8192U 1U))
             if: path = 0
                 return: 0
             plen :size_t 0U
@@ -878,8 +878,8 @@ FormGate:
                     path[plen] := letters2[j2]
                     plen := plen + 1U
                     j2 := j2 + 1U
-            Platform.text_count\line(path plen)
-            Memory.address\free(path)
+            sys.platform\text_count\line(path plen)
+            sys.memory\address\free(path)
             return: 0
     ---
     byte_to_int:
@@ -1045,7 +1045,7 @@ FormGate:
             text :@char (cast: (@char) name\storage)
             from :size_t 0U
             while: from + count <= length(name)
-                if: Memory.left_right_count\compare(text + from word count) = 0
+                if: sys.memory\left_right_count\compare(text + from word count) = 0
                     return: 1
                 from := from + 1U
             return: 0

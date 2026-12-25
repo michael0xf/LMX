@@ -226,9 +226,9 @@ mcp_wire:
                 return: 0
             session\incoming := c.cJSON_CreateObject()
             c.cJSON_AddNumberToObject(session\incoming "id" serial)
-            until :uint64_t Platform.uint64_t\read() + 10000U
+            until :uint64_t sys.platform\uint64_t\read() + 10000U
             reply :@ 0
-            while: Platform.uint64_t\read() < until && session\online != 0
+            while: sys.platform\uint64_t\read() < until && session\online != 0
                 done :int mcp_wire.io\poll(session)
                 reply := mcp_wire.field\get(session\incoming "reply")
                 if: reply != 0

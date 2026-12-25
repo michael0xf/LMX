@@ -26,7 +26,7 @@ mcp_index:
             path :@char mcp_files.path\resolve(root name)
             if: path = 0
                 return: 1
-            dir :@ Platform.path\open_directory(path)
+            dir :@ sys.platform\path\open_directory(path)
             c.free(path)
             if: dir = 0
                 if: mcp_index.source\accepted(name) = 0
@@ -48,14 +48,14 @@ mcp_index:
                     bad := catalogue.put\text(drop 1 name 0LL) | catalogue.stepped\write(drop)
                     db.sqlite\statement_to_int\finalize(drop)
             while: bad = 0
-                part :@char Platform.directory_to_ref_char\next_name(dir)
+                part :@char sys.platform\directory_to_ref_char\next_name(dir)
                 if: part = 0
                     break
                 if: part[0] != '.'
                     item :@char c.sqlite3_mprintf("%s/%s" name part)
                     bad := mcp_index.scope\add(root db item depth + 1)
                     c.sqlite3_free(item)
-            Platform.directory\close(dir)
+            sys.platform\directory\close(dir)
             return: bad
     # Split a bounded row without requiring a terminating zero from LowerOut.
     rows:

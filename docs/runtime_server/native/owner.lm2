@@ -13,7 +13,7 @@ mcp_owner:
         close:
             if: state = 0
                 return: 0
-            Memory.address\free(state\text)
+            sys.memory\address\free(state\text)
             state\text := 0
             state\size := 0U
             return: 1
@@ -21,7 +21,7 @@ mcp_owner:
             if: state = 0 || path = 0 || state\text != 0
                 return: 0
             size :size_t 0U
-            source :@char Platform.path_out_count\read(path @size)
+            source :@char sys.platform\path_out_count\read(path @size)
             if: source = 0
                 return: 0
             state\text := source
@@ -195,7 +195,7 @@ mcp_owner:
                 slots[count] := (cast: (@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) (cast: (@) @handle)))
                 if: slots[count] = 0
                     return: 0
-            value :@StaticValue (cast: (@StaticValue) Memory.count_size\allocate(1U sizeof(StaticValue)))
+            value :@StaticValue (cast: (@StaticValue) sys.memory\count_size\allocate(1U sizeof(StaticValue)))
             if: value = 0
                 return: 0
             rule :@char 0
@@ -208,6 +208,6 @@ mcp_owner:
                 result := (cast: (int) value\magnitude)
                 if: value\negative != 0
                     result := 0 - result
-            Memory.address\free(value\rule)
-            Memory.address\free(value)
+            sys.memory\address\free(value\rule)
+            sys.memory\address\free(value)
             return: result

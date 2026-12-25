@@ -129,7 +129,7 @@ mcp_server:
                     s\bound := 21600000U
                 if: mcp_build.owner\adopt() != 0 || mcp_build.cleanup\remove(s\build) != 0
                     return: mcp_server.done\reply(s 1)
-            s\began := Platform.uint64_t\read()
+            s\began := sys.platform\uint64_t\read()
             fd :int c.fileno(s\output)
             c.fcntl(fd c.F_SETFD c.FD_CLOEXEC)
             s\child := c.fork()
@@ -165,10 +165,10 @@ mcp_server:
             status :int 0
             pid :int c.waitpid(s\child @status c.WNOHANG)
             if: pid = 0
-                if: s\building && s\cancelled = 0 && Platform.uint64_t\read() - s\began > s\bound
+                if: s\building && s\cancelled = 0 && sys.platform\uint64_t\read() - s\began > s\bound
                     s\cancelled := 2
                     c.kill(0 - s\child c.SIGKILL)
-                if: s\cancelled && Platform.uint64_t\read() - s\began > 500U
+                if: s\cancelled && sys.platform\uint64_t\read() - s\began > 500U
                     c.kill(0 - s\child c.SIGKILL)
                 return: 1
             if: pid < 0
@@ -219,7 +219,7 @@ mcp_server:
                 return: 1
             if: s\child > 0 && c.cJSON_Compare(id mcp_registry.json\get(s\running "id") 1)
                 if: s\cancelled = 0
-                    s\began := Platform.uint64_t\read()
+                    s\began := sys.platform\uint64_t\read()
                     s\cancelled := 1
                     c.kill(0 - s\child c.SIGTERM)
                 return: 1

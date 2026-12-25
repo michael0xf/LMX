@@ -15,10 +15,10 @@ E109:
         i :size_t 1
         selected :int S\(i)field
         if: selected != 20
-            Platform.text_code\line("e109 occurrence 1, book 20" (cast: (int) (selected)))
+            sys.platform\text_code\line("e109 occurrence 1, book 20" (cast: (int) (selected)))
             differs := 1
         zero :int S\(0)field
         if: zero != 10
-            Platform.text_code\line("e109 occurrence 0, book 10" (cast: (int) (zero)))
+            sys.platform\text_code\line("e109 occurrence 0, book 10" (cast: (int) (zero)))
             differs := 1
         return: differs

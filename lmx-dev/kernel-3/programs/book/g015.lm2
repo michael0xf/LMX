@@ -11,7 +11,7 @@ G015:
 line one
 line two
 ===
-        if: Memory.left_right_count\compare(s0 "line one\nline two" 18U) != 0
-            Platform.text\line("g015 two lines")
+        if: sys.memory\left_right_count\compare(s0 "line one\nline two" 18U) != 0
+            sys.platform\text\line("g015 two lines")
             differs := 1
         return: differs

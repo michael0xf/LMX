@@ -9,9 +9,9 @@ P_G044_VALUE:
         value :int 5
         p :@int @value
         if: value != 5
-            Platform.text_code\line("g044 value" (cast: (int) (value)))
+            sys.platform\text_code\line("g044 value" (cast: (int) (value)))
             differs := 1
         if: p@ != 5
-            Platform.text_code\line("g044 through p" (cast: (int) (p@)))
+            sys.platform\text_code\line("g044 through p" (cast: (int) (p@)))
             differs := 1
         return: differs

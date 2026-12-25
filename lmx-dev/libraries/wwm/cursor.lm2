@@ -130,5 +130,3 @@ MixCursor:
                 reason :@char
                 MapFailure:
                     return: MixWire.error\make("ownerFailure" doc\revision)
-            # both ways above return already; TinyCC sees the end of the function as reachable and asks for a value there
-            return: 0

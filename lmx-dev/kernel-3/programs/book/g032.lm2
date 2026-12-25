@@ -15,9 +15,9 @@ G032:
     run:
         differs :int 0
         if: Root\Child\Leaf\value != 1
-            Platform.text_code\line("g032 first root" (cast: (int) (Root\Child\Leaf\value)))
+            sys.platform\text_code\line("g032 first root" (cast: (int) (Root\Child\Leaf\value)))
             differs := 1
         if: Next\value != 2
-            Platform.text_code\line("g032 second root" (cast: (int) (Next\value)))
+            sys.platform\text_code\line("g032 second root" (cast: (int) (Next\value)))
             differs := 1
         return: differs

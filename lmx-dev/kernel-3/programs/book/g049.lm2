@@ -10,10 +10,10 @@ G049:
         fixed :[2][5]int [[1 2 3 4 5] [1 2 3 4 5]]
         row :int matrix[1][0]
         if: row != 4
-            Platform.text_code\line("g049 row 1" (cast: (int) (row)))
+            sys.platform\text_code\line("g049 row 1" (cast: (int) (row)))
             differs := 1
         last :int fixed[1][4]
         if: last != 5
-            Platform.text_code\line("g049 fixed" (cast: (int) (last)))
+            sys.platform\text_code\line("g049 fixed" (cast: (int) (last)))
             differs := 1
         return: differs

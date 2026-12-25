@@ -4,5 +4,5 @@ DotOsMember:
     return: int
     run:
         n :int 0
-        Memory.flag_value\store(@n 7)
+        sys.memory\flag_value\store(@n 7)
         return: n

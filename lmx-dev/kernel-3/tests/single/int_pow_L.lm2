@@ -32,5 +32,5 @@ Cell:
         return: 6 ** 4
     run:
         value :int Cell\calc()
-        Platform.text_code\line("matrix value" value)
+        sys.platform\text_code\line("matrix value" value)
         return: 0

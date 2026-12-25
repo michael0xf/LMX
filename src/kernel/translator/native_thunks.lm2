@@ -71,6 +71,27 @@ immutable:
                 line :@char native_names\bytes + from
                 size :size_t seen - from
                 from := seen
+                # «?mask path<TAB>classes »: a signature through whose place the program calls (walk.lm2 signature_kept). Its shape is counted with the others, and it becomes a
+                # line of the keys, «mask=path NUMBER classes», for which c_rows writes a row and no thunk of its own
+                if: line[0] = '?'
+                    # the kernel's own C has no rows, so it gets no shape for them either
+                    if: program = 0
+                        continue
+                    tab :size_t 2U
+                    while: tab < size && line[tab] != '\t'
+                        tab := tab + 1U
+                    noted :@LowerText LowerOut\to_ref_text\new()
+                    if: noted = 0 || tab >= size
+                        return: 1
+                    if: LowerOut\text_bytes_count_to_int\add(noted line + tab + 1U size - tab - 2U) != 0
+                        return: 1
+                    shape_number :size_t 0U
+                    if: NativeThunks\text_to_int\shaped(noted declarations_text shapes @shape_number 0U) != 0
+                        return: 1
+                    if: LowerOut\text_char_to_int\put(keys line[1]) != 0 || LowerOut\text_char_to_int\put(keys '=') != 0 || LowerOut\text_bytes_count_to_int\add(keys line + 2U tab - 2U) != 0 || LowerOut\text_char_to_int\put(keys ' ') != 0 || LowerOut\text_number_to_int\write(keys shape_number) != 0 || LowerOut\text_char_to_int\put(keys ' ') != 0 || LowerOut\text_bytes_count_to_int\add(keys noted\bytes noted\used - 1U) != 0 || LowerOut\text_char_to_int\put(keys '\n') != 0
+                        return: 1
+                    LowerOut\text_to_int\release(noted)
+                    continue
                 if: line[0] = '!'
                     if: LowerOut\text_bytes_count_to_int\add(keys line + 1U size - 1U) != 0
                         return: 1
@@ -419,6 +440,13 @@ immutable:
                     if: shapes\bytes[p] != '\n'
                         p := p + 1U
                         continue
+                    # a signature's row: {«=path» classes, the thunk of its shape}
+                    if: shapes\bytes[start + 1U] = '='
+                        if: NativeThunks\text_bytes_count_text_char_to_int\signature_row(shapes\bytes + start + 1U p - start - 1U table "LmProgramNative\\thunk") != 0
+                            return: 1
+                        p := p + 1U
+                        start := p
+                        continue
                     mask :int (cast: (int) shapes\bytes[start]) - '0'
                     if: mask = every
                         if: NativeThunks\text_bytes_count_number_to_int\c_thunk(shapes\bytes + start + 1U p - start - 1U number table thunks "LmProgramC\\thunk") != 0
@@ -739,6 +767,42 @@ immutable:
                     return: 1
                 if: LowerOut\text_word_to_int\add(thunks ")\n            return: 0\n") != 0
                     return: 1
+                return: 0
+        ---
+        # THE ROW OF A SIGNATURE from «=path NUMBER classes» (walk.lm2 signature_kept): {«=path», classes, the thunk of the shape NUMBER}. A name of C has no `=`
+        text_bytes_count_text_char_to_int:
+            line :@char
+            size :size_t
+            table :@LowerText
+            module :@char
+            return: int
+            signature_row:
+                named :size_t 0U
+                while: named < size && line[named] != ' '
+                    named := named + 1U
+                number :size_t 0U
+                at :size_t named + 1U
+                while: at < size && line[at] >= '0' && line[at] <= '9'
+                    number := number * 10U + (cast: (size_t) (line[at] - '0'))
+                    at := at + 1U
+                at := at + 1U
+                path :@LowerText LowerOut\to_ref_text\new()
+                if: path = 0 || at >= size || LowerOut\text_word_to_int\add(path module) != 0 || LowerOut\text_word_to_int\add(path "\\s") != 0 || LowerOut\text_number_to_int\write(path number) != 0
+                    return: 1
+                c_name :@char L1CName\name(0, 0U, 0U, path\bytes, path\used)
+                if: c_name = 0 || LowerOut\text_word_to_int\add(table "[\"") != 0
+                    return: 1
+                letter :size_t 0U
+                while: letter < named
+                    if: (line[letter] = '"' || line[letter] = '\\') && LowerOut\text_char_to_int\put(table '\\') != 0
+                        return: 1
+                    if: LowerOut\text_char_to_int\put(table line[letter]) != 0
+                        return: 1
+                    letter := letter + 1U
+                if: LowerOut\text_word_to_int\add(table "\" \"") != 0 || LowerOut\text_bytes_count_to_int\add(table line + at size - at) != 0 || LowerOut\text_word_to_int\add(table "\" ") != 0 || LowerOut\text_word_to_int\add(table c_name) != 0 || LowerOut\text_word_to_int\add(table "] ") != 0
+                    return: 1
+                Memory\address\free(c_name)
+                LowerOut\text_to_int\release(path)
                 return: 0
         ---
         # the lines of a text two levels deeper, added to out

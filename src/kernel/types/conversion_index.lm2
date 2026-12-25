@@ -132,6 +132,3 @@ immutable:
             @@: head index
             row :@KernelLmx
         ---
-        head_to_size_t:
-            head :@@
-            return: size_t

@@ -67,11 +67,11 @@ RefusedRowsC:
             if: bad = 0
                 Platform\text_code\line("the first row that differs: losses_return_no_result", 0)
             bad := bad + 1
-        if: RefusedRowsC\first\ask("# a written list of elements for an Array of Structures held by value is not written yet (15)\nRefusedStructureArray:\n    import: @layout\n    Model:\n        n :int 7\n    return: int\n    run:\n        xs :[2]Model [0 0]\n        return: 0\nRefusedStructureArray\\run()\n", 15, "a form is not written yet: square [") != 1
+        if: RefusedRowsC\first\ask("# a written list of elements for an Array of Structures held by value is not written yet (15)\nRefusedStructureArray:\n    import: @layout\n    Model:\n        n :int 7\n    return: int\n    run:\n        xs :[2]Model [0 0]\n        return: 0\nRefusedStructureArray\\run()\n", 15, "A square that is not an index, here the extent [2] before a TYPE (as in xs :[2]Model), is not written in this position yet. [") != 1
             if: bad = 0
                 Platform\text_code\line("the first row that differs: refused_structure_array", 0)
             bad := bad + 1
-        if: RefusedRowsC\first\ask("# a table of method references that is not `immutable`, read by a path and called: a method reference is a value known when the program starts, so its place is owed a record like every other; not written yet\nMethodTableByPath:\n    import: @layout\n    Op :: @(MethodTableByPath\\add_one)\n    bindings:\n        first :@Op @(MethodTableByPath\\add_one)\n    add_one:\n        n :int\n        return: int\n        of:\n            return: n + 1\n    ---\n    return: int\n    run:\n        if: MethodTableByPath\\bindings\\first(1) != 2\n            return: 1\n        return: 0\nMethodTableByPath\\run()\n", 15, "a form is not written yet: call_method first") != 1
+        if: RefusedRowsC\first\ask("# a table of method references that is not `immutable`, read by a path and called: a method reference is a value known when the program starts, so its place is owed a record like every other; not written yet\nMethodTableByPath:\n    import: @layout\n    Op :: @(MethodTableByPath\\add_one)\n    bindings:\n        first :@Op @(MethodTableByPath\\add_one)\n    add_one:\n        n :int\n        return: int\n        of:\n            return: n + 1\n    ---\n    return: int\n    run:\n        if: MethodTableByPath\\bindings\\first(1) != 2\n            return: 1\n        return: 0\nMethodTableByPath\\run()\n", 15, "A call of a method reached through a path is not written yet. first") != 1
             if: bad = 0
                 Platform\text_code\line("the first row that differs: method_table_by_path", 0)
             bad := bad + 1
@@ -79,7 +79,7 @@ RefusedRowsC:
             if: bad = 0
                 Platform\text_code\line("the first row that differs: address_other_layout_refused", 0)
             bad := bad + 1
-        if: RefusedRowsC\first\ask("# a copy into an element of an Array of Structures held by value is not written yet (15)\nRefusedStructureElement:\n    import: @layout\n    Model:\n        n :int 7\n    return: int\n    run:\n        xs :[2]Model\n        xs[1] := @Model\n        return: 0\nRefusedStructureElement\\run()\n", 15, "a form is not written yet: a copy into an element of an Array of Structures held by value takes a declared Structure or another element 0") != 1
+        if: RefusedRowsC\first\ask("# a copy into an element of an Array of Structures held by value is not written yet (15)\nRefusedStructureElement:\n    import: @layout\n    Model:\n        n :int 7\n    return: int\n    run:\n        xs :[2]Model\n        xs[1] := @Model\n        return: 0\nRefusedStructureElement\\run()\n", 15, "a copy into an element of an Array of Structures held by value takes a declared Structure or another element 0") != 1
             if: bad = 0
                 Platform\text_code\line("the first row that differs: refused_structure_element", 0)
             bad := bad + 1

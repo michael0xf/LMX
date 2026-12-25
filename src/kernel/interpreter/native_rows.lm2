@@ -595,6 +595,117 @@ immutable:
                     j := j + 1U
                 return: (cast: (int) (row[i] = '\0' && j = count))
         ---
+        # A CALL OF AN ADDRESS THAT IS NO METHOD OF THE PROGRAM, through a place of the signature shape: by the row the program wrote for that signature (walk.lm2
+        # signature_kept). The actuals are positional; each goes in the class of its input. The graph is never handed to such an address
+        state_group_address_holder_to_int:
+            state :@InterpreterState
+            shape :@KernelLmx
+            address :@byte
+            holder :@KernelLmx
+            return: int
+            signed:
+                arena :@KernelArena state\arena
+                walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
+                path :@LowerText LowerOut\to_ref_text\new()
+                if: walking = 0 || path = 0
+                    return: Interpreter\flows\memory
+                if: LowerOut\text_char_to_int\put(path '=') != 0 || Walk\state_node_text_to_int\pathed(walking shape path) != 0 || LowerOut\text_char_to_int\put(path '\0') != 0
+                    return: Interpreter\flows\memory
+                rows :@KernelCRow (cast: (@KernelCRow) c.lm_program_c_rows)
+                at :size_t 0U
+                while: rows[at]\name != 0 && c.strcmp(rows[at]\name path\bytes) != 0
+                    at := at + 1U
+                LowerOut\text_to_int\release(path)
+                if: rows[at]\name = 0 || holder = 0
+                    return: Interpreter\state_rule_to_int\refuse(state "a pointer to what the interpreter holds no record of")
+                key :@char rows[at]\key
+                size :size_t c.strlen(key)
+                cells :@@ (cast: (@@) holder\storage)
+                actuals :@@ (cast: (@@) Memory\count_size\allocate(length(holder) + 1U sizeof(@)))
+                held :@@ (cast: (@@) Memory\count_size\allocate(length(holder) + 1U sizeof(@)))
+                if: actuals = 0 || held = 0
+                    return: Interpreter\flows\memory
+                # the words of the key after the first are the classes of the inputs
+                word_at :size_t 0U
+                while: word_at < size && key[word_at] != ' '
+                    word_at := word_at + 1U
+                count :size_t 0U
+                flow :int Interpreter\flows\next
+                i :size_t 0U
+                while: flow = Interpreter\flows\next && i < length(holder)
+                    cell :@@ cells + i
+                    i := i + 1U
+                    field :int Printer\arena_place\field(arena cell)
+                    if: field = Printer\field\mark || field = Printer\field\string_mark || field = Printer\field\disabled_mark || field = Printer\field\comment || Walk\state_slot_to_int\disabled(walking cell) != 0
+                        continue
+                    if: word_at >= size
+                        flow := Interpreter\state_rule_to_int\refuse(state "this call gives more actuals than the signature declares")
+                        continue
+                    word_at := word_at + 1U
+                    from :size_t word_at
+                    while: word_at < size && key[word_at] != ' '
+                        word_at := word_at + 1U
+                    flow := Interpreter\state_slot_to_int\computed(state cell)
+                    if: flow != Interpreter\flows\next
+                        continue
+                    answer :@StaticValue state\answer
+                    if: answer\state != Static\states\known
+                        flow := Interpreter\state_rule_to_int\refuse(state "an argument of a call of C that has no value")
+                        continue
+                    if: key[from] = '@'
+                        place :@@ (cast: (@@) Memory\count_size\allocate(1U sizeof(@)))
+                        if: place = 0
+                            flow := Interpreter\flows\memory
+                            continue
+                        place@ := (cast: (@) (cast: (uintptr_t) answer\magnitude))
+                        held[count] := (cast: (@) place)
+                        actuals[count] := (cast: (@) place)
+                    else:
+                        class_name :@char (cast: (@char) Memory\count_size\allocate(word_at - from + 1U 1U))
+                        if: class_name = 0
+                            flow := Interpreter\flows\memory
+                            continue
+                        Memory\destination_source_count\copy(class_name key + from word_at - from)
+                        record :@byte Interpreter\state_type_value_to_ref_byte\record(state Literal\arena_spelled\system(arena class_name) answer)
+                        Memory\address\free(class_name)
+                        if: record = 0
+                            flow := Interpreter\state_rule_to_int\refuse(state "an argument of a call of C of this TYPE is not interpreted yet")
+                            continue
+                        actuals[count] := (cast: (@) record)
+                    count := count + 1U
+                if: flow = Interpreter\flows\next && word_at < size
+                    flow := Interpreter\state_rule_to_int\refuse(state "this call leaves out an input of the signature")
+                if: flow = Interpreter\flows\next
+                    thunks :@@ (cast: (@@) Memory\count_size\allocate(1U sizeof(@)))
+                    shaped :@KernelNativeRow (cast: (@KernelNativeRow) Memory\count_size\allocate(1U sizeof(KernelNativeRow)))
+                    answered :@byte (cast: (@byte) Memory\count_size\allocate(64U 1U))
+                    failed :@byte (cast: (@byte) Memory\count_size\allocate(64U 1U))
+                    if: thunks = 0 || shaped = 0 || answered = 0 || failed = 0
+                        flow := Interpreter\flows\memory
+                    else:
+                        thunks[0] := rows[at]\thunk
+                        shaped\entry := (cast: (@) address)
+                        if: Calls\row_thunks_count_actuals_result_failure_graph\call(shaped thunks 1U actuals (cast: (@) answered) (cast: (@) failed) 0) != 0
+                            flow := Interpreter\state_rule_to_int\refuse(state "a call of C did not run")
+                        else:
+                            Interpreter\state_heads_to_int\dropped(state)
+                            Memory\destination_value_count\fill(state\answer 0 sizeof(StaticValue))
+                            if: size >= 4U && Memory\left_right_count\compare(key "void" 4U) = 0
+                                state\answer\state := Static\states\none
+                            else:
+                                flow := NativeRows\state_slot_char_char_to_int\c_read(state 0 key (cast: (@char) answered))
+                    Memory\address\free(thunks)
+                    Memory\address\free(shaped)
+                    Memory\address\free(answered)
+                    Memory\address\free(failed)
+                j :size_t 0U
+                while: j < length(holder)
+                    Memory\address\free(held[j])
+                    j := j + 1U
+                Memory\address\free(held)
+                Memory\address\free(actuals)
+                return: flow
+        ---
         state_word_value_to_int:
             state :@InterpreterState
             word :@char

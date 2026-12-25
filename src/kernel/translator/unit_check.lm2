@@ -6,10 +6,6 @@ include: "<stddef.h>"
 # after the product was taken for good, or not at all where the program is never linked.
 immutable:
     UnitCheck:
-        text_count_to_int:
-            text :@char
-            count :size_t
-            return: int
         ---
         text_count_first_width_to_int:
             text :@char

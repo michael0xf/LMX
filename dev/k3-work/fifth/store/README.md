@@ -21,3 +21,8 @@ store_unread. NOT yet: a method that names such a place bare (the head places); 
 - **store_through** (`link :@Model`, `Shared\link := @Model`): still 11 «no value to be written»: my test of «an empty record that is a pointer's» does not
   take a Structure pointer; not looked into.
 - Calls not counted (speed's calls.sh) for slices 1 and 2: they were shared before opus asked.
+
+## WITHDRAWN (25 December): slices 1 and 2 are not to be laid
+fable_pc: the book refuses a named store into a place declared without a value, for every TYPE (LMX_semantics 14.1.1, :3361). kernel/ and tests/ above
+stay as a record only. declared/: two cases with a declared 0, both red on the base (204): the caller copies a pointer's VALUE at its head (store_bare
+139); `Shared\link\v` in kernel code does not compile (store_through).

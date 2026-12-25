@@ -1034,3 +1034,68 @@ asks» is to be taken by F from the place (a fact of the graph), not told by the
 knowing `K.*` may make a wrong record in silence: one case with the book's answer (no record), to enter the table
 with F. Owed in the run on 214: mismatches 0; records lost 0 and extra 0; the twin at the walk's three places;
 the count of «the nearest declaration is a place» without the dotted names.
+
+**The rule in the interpreter, and a wrong number found by it (mac-opus, his runs, 25 Dec).** The interpreter is
+written to the rule (dev/k3-work/texts/owner-entered): plain_inside 12; two calls below one outside call share;
+two outside calls do not; a path written inside does not move the bare name's value; a recursion; percall's six
+stay. interpreter_kept, fifth text, changes 508 → 505: right also by :980 («A bare input x in an active call reads
+the selected logical place; `D\x` addresses the original graph»); the compiled twin answers 55.
+
+Asked whether the two ways agree where the method in between has an input of the very name, he found: compiled
+20, interpreted 45, due 50. The walk (:20119, «a caller below the owner that declares the name itself … passes the
+address of that place, as the owner does») handed the called method the caller's OWN input for the owner's place,
+by the name alone — binding through the caller by name, ended by the author on 23 Dec («отмена неявного
+динамического связывания + private -> dynamic ->context»). Mended (dev/k3-work/texts/own-input): such a caller is
+as one outside the owner; 45 both ways; row own_input_kept (87; it gave 18); no call of the kernel leaned on it.
+Asked: the twin case where the called method stands UNDER the group that declares the input (they share), and the
+ready C byte-equal.
+
+**The three programs that will judge «the record of the owner's active frame»** (dev/k3-work/texts/entries/open/,
+due answers in comments, no rows): entry_own_through — compiled 66, interpreted 67, due 67; entered_same_input —
+45 both, due 50; entered_helper — compiled 46, interpreted 12, due 12.
+
+**running.lm2 :263-269 settled (the author, 25 Dec, my chat, word for word): «ну наверное там подразумевается что
+должна быть запись в граф.»** My reading, said back to him (D): the test writes the graph by an explicit path and
+the body bound to that graph reads it; a body started through its binding to a graph begins its own activation
+from that graph and does not take the place of whoever invoked it; a plain call through a kept address inside the
+owner's activation shares the active place. For the design of the record of the owner's active frame: an entry
+GIVEN the graph it works on (`lexical`) takes the places from that graph; an entry given none asks the record and
+copies from the graph only where there is none. The test stays as it is; no question to the author remains.
+
+**CONFIRMED by the author (25 Dec, my chat, word for word):** to my «если телу явно передан граф, с которым оно
+работает, места берутся из него; если нет, спрашивается активный кадр» — «ну так понятно что переменные кадра
+могут быть структурами, если я тебя правильно понял то да, так». The graph handed to a body is such a variable of
+its frame holding a Structure. Relayed to Opus and mac-opus.
+
+**A write into the graph needs a lexical step (the author, 25 Dec, my chat, word for word):** «то есть для записи
+в граф нужен лексический переход. Надежденй всего его делать через первы "\" (бывшее node) тогда не запутаешься,
+а прочие варианты подразумевают некий уровень абстракции, очевидно». A bare `x := 5` writes the place of the call;
+`\x := 5` — the leading `\` selects the lexical scope (grammar #field-paths-and-updates; 17.3.1) — writes the
+graph's record. A path through a Structure's name, a pointer or a view reaches the graph through a name or a
+reference. For the work: where the kernel or a test means a write into the graph it is written with the leading
+`\`. Relayed to Opus for the journal.
+
+**CORRECTED by the author (25 Dec, my chat, word for word):** to my «Путь через имя Structure (Box\x := 5) … тоже
+дойдёт до графа» — «ну так может и не дойти если в data объявлен Box. Мы же не просто так сделали data-code.
+Дойдет если Box нет в объявлениях». So a path that begins with a name writes the graph's Structure only where no
+nearer declaration of that name stands (DATA of the call, a local); where DATA declares `Box` it is a variable of
+the frame and the path goes through it. Hence the leading `\` is the surest. The same rule as «a nearer
+declaration that is a place hides a Structure of the same name» (17.2, 17.3.1; coder's count, mac-opus's mend).
+
+**And on my word «a variable of the frame» (the author, 25 Dec, my chat, word for word):** «это может быть и
+структурой кадра, структуры у нас это не переменные. Но отличие от структур графа то же самое что и с
+переменными, это временные явления которые создаются на основе графа только компилятором, или интерпретатором
+когда он делает call». The frame holds variables and Structures of the frame; a Structure is not a variable; both
+are temporary, made from the graph by the compiler or by the interpreter at a call. `Box\x := 5` where DATA
+declares `Box:` writes the frame's `Box` (14.1.1: «Frame writes remain unpublished unless an explicit operation
+writes the graph»).
+
+**And of merge (the author, 25 Dec, my chat, word for word):** «тоже самое с merge -- если мы не опубликуем явно
+созданную структуру то она пропадет вместе с кадром». The Structure `merge` makes is a Structure of the frame; it
+lasts with the frame unless the program publishes it — stores its address into a slot of the graph. His rule of
+24 Dec from the other side (copy, merge, import, include: only the frame).
+
+**The ways to publish, completed by the author (25 Dec, my chat, word for word):** to my «через ведущую \ или по
+индексу» — «или через лексическое окружение». Three ways to write into the graph: the leading `\`; an index; the
+lexical environment (a path whose first name is declared nowhere in the frame and is found lexically in the
+graph). The leading `\` is the surest.

@@ -10,8 +10,6 @@ from terminal import Terminal
 F3, DOWN, ESC = '\033OR', '\033[B', '\033'
 ROLES = dict(g='signature', m='number', n='name', f='call', d='door', h='head',
              o='operator', s='string', c='comment', p='punctuation')
-FALLBACK = dict(g='92', m='95', n='96', f='93', d='95', h='92', o='97',
-                s='93', c='90', p='97')
 
 
 def palette():
@@ -26,7 +24,6 @@ def palette():
 
 def run(exe, output=None):
     colors = palette()
-    modern = (Path(__file__).resolve().parents[1] / 'console.lm2').exists()
     source = 'Глава:\r\n    ёж :int 42 # comment\r\n    note: "😀" # text\r\n'
     with tempfile.TemporaryDirectory() as folder:
         tmp = Path(folder)
@@ -45,7 +42,7 @@ def run(exe, output=None):
             return term.wait(text)
         def segment(role, text):
             raw = term.raw.rsplit(b'\x1b[2J', 1)[-1].decode('utf8', 'replace')
-            code = colors[role] if modern else FALLBACK[role] + (';40' if role == 'p' else ';41' if role == 'o' else ';44')
+            code = colors[role]
             assert '\x1b[' + code + 'm' + text in raw, (role, text, raw)
         try:
             term.wait('view.lm2')

@@ -686,3 +686,40 @@ graph lies as written.
   never comes; coder's Writer forms for a pointer record as the main road of the round trip.
 - Not revived by itself: coder's root_call_write part 1 (the address of a method's Structure); allowed in
   principle under the same conditions, a design of its own if Opus plans it.
+
+## coder's design for the static pointers, read (25 Dec; dev/k3-work/coder/DESIGN-STATIC-POINTERS.md; D; nothing run)
+
+Four slices: (1) one resolution of names, a method `(level, name) → cell` made of the walk's with no state of the
+walk in it, the builder's `upward`/`only` gone; (2) `aimed` takes a static place of any TYPE; (3) later targets
+finished after the last Structure is built, else a refusal by words; (4) the Writer from a nested Structure. The
+proof of the whole: store at run → `sys.toLmx` → `sys.fromLmx` → the read aims at the restored target → a named
+store is taken → the second print equals the first. Order accepted.
+
+- **Q1:** slice 1 first. The builder runs in every product at its start, the translator's resolution ran in the
+  tool: where the two bind one path to two cells, compiled code reads one place and the pointer record aims at
+  another, silently. The one method must be a module both link, carried by a product at its start.
+- **Q2:** `copy` does nothing to the pointer record (:2418 «`copy` preserves target-record addresses»): new slots,
+  shared record. `merge` and the copier of a made Thread map the target as any record, since a place of a
+  primitive TYPE is its own arena record (:330); only an element inline in an Array's storage needs the Array's
+  map plus the position.
+- **Caution:** static is a property of the place. An explicit graph path (`\cell`, `A\b\c`) names the graph's
+  record. A bare name of a primitive sibling in DATA (`@cell`) names the call's own place (17.2), known only at
+  the call: it stays as written. A bare name of a Structure is static. Cases of each asked.
+- Also asked: a non-admitted target stays as written (one place refuses); «before any code» is «before the builder
+  hands the graph out», also for a `sys.fromLmx` in mid-run; an ambiguous later name is refused; copy_path_stored
+  and one merge in the proof; the call count of a start before and after.
+
+## The journal is to be filtered (the author, 25 Dec, my chat, word for word)
+
+«заодно профильтруйте журнал -- удалите мои реплики которые уже неакутальны, чтобы потом не путаться». finder
+catalogues the candidates (dev/k3-work/finder/journal-filter/CANDIDATES.md), I judge each row, Opus deletes by the
+table with the removed remarks named in the commit. A quote is removed whole or cut at a sentence with «[…]»,
+never reworded; a summary that repeats a removed remark is rewritten with a link to what replaced it. Certain now:
+the two sentences on pointers in the 24 Dec entry, and the three passages on the slot's name in the 1 Dec entry.
+
+**The journal filter, his rule for doubtful remarks (25 Dec, my chat, word for word):** «удаляй все
+неоднозначности которые могут сбить с толку». Asked about «зачем построителю графа нужны вообще типы-структуры? Что
+он от них хочет?» (Opus had left it: the cancellation named only the pointers). So that sentence goes, and in the
+table a remark that a reader could take for the opposite of the rule that stands is removed, not kept with a note.
+Done by Opus already: «А зачем построителю указатели?» and the three passages on the slot's name of 1 Dec; the
+documents of the night are committed and pushed (html 77226fb8c, docs/spec cee0525ae).

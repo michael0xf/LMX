@@ -256,3 +256,14 @@ by its includer, so plain names clash with nobody outside); what the package giv
 wwm.lm2 without the wrapper, written `wwm.…`. Cost: one mechanical pass over the references inside his ten files.
 To check when the LMX include is written: a ring of includes inside one package. Put to the author as a choice
 between this and the folder rule; until his word wwm stays as it is.
+
+## The star of `import` (the author through Opus, 25 Dec; LMX_blog/2026-12-25-import-star-is-for-a-package.md)
+
+His words: «Только import: sys.platform.* будет спорить с import: sys.platform. В принципе мне все равно, только
+вы если вводите новые решения то делайте их общими. Точку и костыль ".*" мы сделали просто чтобы отличать такие
+импорты от импортов из самого графа.» Opus's reading, which I share: the star stands only after the name of the
+connected thing itself (`import: math.*`, `import: parts.*`); a Structure inside it is opened as any Structure,
+by its address (`import: @sys.platform`, `import: @math.cephes\case`); `sys.platform.*` is no form.
+This replaces my «consequence 4» of the first section of 25 December (`Parser.*` for the whole of an included
+root): written before the file became the root. Now `parts.*` is the file, and `Parser` in it is opened by
+`import: @parts.Parser`.

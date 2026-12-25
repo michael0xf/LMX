@@ -1,11 +1,11 @@
 # The cleaning of 25 December 2026: preparation (mac-opus)
 
 The author, 25 December: «Готовь очистку»; «историю индексов хорошо бы сделать (как и бинарники) чтобы она вообще не хранилась и на gitlab тоже и вообще везде и на сайтах»; «кроме мер по бинарникам и индексам (для всех репозиториев) надо любой ценой сократить github, даже ценой истории, история хранится на gitlab».
-**Nothing is replaced anywhere before a separate word of the author.** The plan is `HISTORY_REWRITE_PLAN_2026-12.md`, the tool `../rewrite.py`, as in December.
+**The word for the replacement is given**: «не надо у меня ничего спрашивать, делайте вечером как будете готовы» (25 December, to the table below and to the promise to ask about GitHub, GitLab and Bitbucket each). It covers these three and these losses; another loss, or a check that fails, stops the work and is told to the author. The plan is `HISTORY_REWRITE_PLAN_2026-12.md`, the tool `../rewrite.py`, as in December.
 
 | Repository | All its history | of it old .gz of the index | What is prepared |
 | --- | --- | --- | --- |
-| GitHub LMX | 2526 MiB (S 2cf205cb8), 7100 commits from 1 December | 1748 MiB | old binaries go, history before 15 December goes |
+| GitHub LMX | 2526 MiB (S 2cf205cb8), 7125 commits from 1 December | 1748 MiB | old binaries go, history before 15 December goes |
 | GitLab lmx | 3.8 GiB, 107 commits «Sync the LMX mirror» | 3265 MiB | old binaries go; the text history of GitHub is put there first, as a branch of its own |
 | Bitbucket site | 206 MiB | 75 MiB | one commit for each publication |
 | LastContact, GitHub and GitLab | 179 and 140 MiB | none | nothing |

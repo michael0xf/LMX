@@ -3,8 +3,9 @@ include: "<stdint.h>"
 include: "<string.h>"
 include: "<pthread.h>"
 
-# A PLACE OF A C TYPE THAT THE REGISTRY DOES NOT HOLD, run by the interpreter: its zeroed object is of the size the program's row of `sizeof` says, at an address of 16,
-# zero again each time its declaration runs in a loop, and its address goes to C. A copy of the whole object is refused
+# A PLACE OF A C TYPE THAT THE REGISTRY DOES NOT HOLD, run by the interpreter: its zeroed object is of the size the program's row of `sizeof` says, zero again each
+# time its declaration runs in a loop, and its address goes to C. A copy of the whole object is refused. CTypeAligned is run by the interpreter alone: the address of
+# 16 is what the interpreter gives its own object; compiled C places the object by the alignment of its TYPE, which C does not make 16 (Linux: 8 for a mutex)
 CTypePlaceForm:
     import: @layout
     return: int
@@ -23,9 +24,6 @@ CTypePlaceForm:
         s :size_t sizeof(c.pthread_mutex_t)
         if: s < 8U
             return: 4
-        at :uintptr_t (cast: (uintptr_t) @m)
-        if: at % 16U != 0U
-            return: 5
         bad :int 0
         n :int 0
         while: n < 2
@@ -37,6 +35,16 @@ CTypePlaceForm:
             n += 1
         if: bad != 0
             return: 6
+        return: 10
+CTypeAligned:
+    import: @layout
+    return: int
+    run:
+        m :c.pthread_mutex_t sys.c\zero(c.pthread_mutex_t)
+        c.pthread_mutex_init(@m 0)
+        at :uintptr_t (cast: (uintptr_t) @m)
+        if: at % 16U != 0U
+            return: 5
         return: 10
 CTypeCopy:
     import: @layout
@@ -93,10 +101,15 @@ CTypePlace:
         never :int 0
         if: never != 0
             CTypeCopy\run()
-        if: CTypePlaceForm\run() != 10
+            CTypeAligned\run()
+        compiled :int CTypePlaceForm\run()
+        if: compiled != 10
+            c.printf("the compiled form gave %d\n" compiled)
             return: 2
         if: CTypePlace\own_expected\gives("CTypePlaceForm" "run" 10ULL) = 0
             return: 1
+        if: CTypePlace\own_expected\gives("CTypeAligned" "run" 10ULL) = 0
+            return: 4
         if: CTypePlace\own_expected\gives("CTypeCopy" "run" 1ULL) != 0
             return: 3
         return: 0

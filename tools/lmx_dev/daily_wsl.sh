@@ -207,7 +207,8 @@ main() {
             bash "$W/tree/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$W/tree" "$W/gens/a/2/lmx" "$W/calls" --jobs 3 $CALL_CASES > "$run/calls.log" 2>&1
         fi
         start=$(date +%s)
-        bash "$W/tree/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$W/tree" "$W/gens/b/3/lmx" "$W/acceptance" --jobs 3 $ONLY_CASES > "$run/acceptance.log" 2>&1
+        # the LONG way is meant here, once a day: every program with the whole kernel in it, which the short way of a publication (LMX_CASE_WAY=short) does not translate
+        bash "$W/tree/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$W/tree" "$W/gens/b/3/lmx" "$W/acceptance" --jobs 8 $ONLY_CASES > "$run/acceptance.log" 2>&1
         summary=$(grep -a '^=== [0-9]' "$run/acceptance.log" | tail -n 1 | sed 's/^=== //')
         win32_line=$(grep -a '^win32: ' "$run/acceptance.log" | tail -n 1)
         case $win32_line in "win32: RED"*) red "the acceptance: $win32_line" ;; ?*) say "- the acceptance: $win32_line" ;; esac

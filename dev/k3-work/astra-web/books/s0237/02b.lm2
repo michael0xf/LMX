@@ -1,0 +1,13 @@
+Narrow:
+    x :uint8_t
+    return: int
+    low:
+        return: x
+Probe:
+    return: int
+    run:
+        first :uint16_t 257
+        next :uint16_t 515
+        a :int Narrow\low(first)
+        b :int Narrow\low(next)
+        return: 10 * a + b

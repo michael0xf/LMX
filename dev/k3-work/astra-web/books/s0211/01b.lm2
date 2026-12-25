@@ -1,0 +1,6 @@
+Numbers: 7
+Probe:
+    return: int
+    run:
+        label :[]char graph.names(@Numbers)[0]
+        return: (cast: (int) length(label))

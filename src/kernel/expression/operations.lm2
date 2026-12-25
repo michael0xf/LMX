@@ -898,6 +898,48 @@ immutable:
                     list\last := (cast: (@) outer)
                 return: 0
         ---
+        list_slot_to_size_t:
+            list :@OperationList
+            slot :@@
+            return: size_t
+            # the position of the last step of a path that is a computation, in brackets or an operation of a sign (`p\(next(x))`, `p\@f`, `p\field@`): the path goes on from the pointer it gives; 0 where
+            # no step is one. `choose` in brackets selects by the path it stands in and is a step of its own kind
+            computed_step:
+                arena :@KernelArena list\arena
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                operands :@@ (cast: (@@) holder\storage)
+                at :size_t length(holder)
+                while: at > 1U
+                    at := at - 1U
+                    field :int Printer\arena_place\field(arena operands + at)
+                    if: field = Printer\field\group && length((cast: (@KernelLmx) (operands + at)@)) = 1U
+                        inner :@@ (cast: (@@) (cast: (@KernelLmx) (operands + at)@)\storage)
+                        chooser :@KernelLmx Names\arena_slot\lookup(arena inner)
+                        if: chooser = 0 || Printer\arena_place\field(arena inner) != Printer\field\frame || Printer\arena_name\composite(arena chooser) != 0 || Printer\arena_name_word\equals(arena chooser "choose") = 0
+                            return: at
+                    # an operation of a sign, which a call is not
+                    if: field = Printer\field\frame
+                        sign :@KernelLmx Names\arena_slot\lookup(arena operands + at)
+                        if: sign != 0 && Printer\arena_name\composite(arena sign) = 0 && Operations\list_name_to_ref_sign\row(list sign) != 0 && Operations\list_node_to_int\usage(list (cast: (@KernelLmx) (operands + at)@)) != 0
+                            return: at
+                return: 0U
+        ---
+        list_slot_at_to_int:
+            list :@OperationList
+            slot :@@
+            at :size_t
+            return: int
+            # whether a step before the computed one runs something: it would have to run too, and nothing of it would be read
+            running:
+                arena :@KernelArena list\arena
+                operands :@@ (cast: (@@) (cast: (@KernelLmx) slot@)\storage)
+                k :size_t 0U
+                while: k < at
+                    if: Printer\arena_place\field(arena operands + k) != Printer\field\atom
+                        return: 1
+                    k := k + 1U
+                return: 0
+        ---
         list_name_count_to_ref_lmx:
             list :@OperationList
             name :@KernelLmx

@@ -5317,6 +5317,100 @@ probe:
 list code
   (:= (\ q<@Rec> wide<long>)<long> 1<long>)<long>
 text lm_s\formal_19\wide := 1
+== path_ends_in_a_computed_step 645 99
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        q\@a := 1
+list code
+  (:= (\ q<@Rec> (pre @ a<int>)<@int>)<int> 1<int>)<int>
+text (@(lm_s\formal_0))[0] := 1
+== path_goes_on_from_a_computed_step 651 100
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    ld :ldouble 1.5L
+    wchar_t: wc
+    @uint32_t: px
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        q\(q)\wide := 1
+list code
+  (:= (\ q<@Rec> q<@Rec> wide<long>)<long> 1<long>)<long>
+text (lm_s\formal_19)\wide := 1
 == path_member_is_a_place_in_a_compound 644 80
 Rec:
     m :int 1

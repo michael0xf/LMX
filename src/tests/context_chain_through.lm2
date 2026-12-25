@@ -1,6 +1,6 @@
 include: "<stddef.h>"
 
-# the middle method has no place of the name and a method further up has one: not written yet, never answered from the owner
+# the middle method has no place of the name and hands on the address its caller has (LMX_semantics 17.3.4): the owner's copy is not written
 Context:
     context: x :int
     Worker:
@@ -11,7 +11,7 @@ Middle:
     through:
         Context\Worker\work()
 
-RefusedContextChain:
+ContextChainThrough:
     import: @layout
     return: int
     run:

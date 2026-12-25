@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+Shared:
+    n :int 5
+    use:
+        return: int
+        one:
+            return: n
+
+StaleInt:
+    import: @layout
+    return: int
+    run:
+        Shared\n := 7
+        return: Shared\use\one()
+end: StaleInt

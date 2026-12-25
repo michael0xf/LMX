@@ -1,0 +1,50 @@
+# a computed step of a path (LMX_grammar, Paths, computed steps): «A computation Structure in a slot evaluates in the current frame and must return the pointer for the next transition»
+ComputedStep:
+    import: @layout
+    Model:
+        n :int 3
+        m :int 4
+    S:
+        f :int 7
+    took:
+        taken :@int
+        return: @Model
+        # the same Structure each time, and one more in what counts the calls
+        one:
+            taken@ := taken@ + 1
+            return: @Model
+    ---
+    return: int
+    run:
+        taken :int 0
+        f :int 5
+        # the base: an expression in brackets that gives a pointer
+        if: (ComputedStep\took\one(@taken))\n != 3 || taken != 1
+            return: 1
+        # a step in the middle: the path goes on from what the call gives, and the call runs once
+        if: S\(ComputedStep\took\one(@taken))\m != 4 || taken != 2
+            return: 2
+        # a write through it
+        S\(ComputedStep\took\one(@taken))\m := 9
+        if: Model\m != 9 || taken != 3
+            return: 3
+        # the last step: the place that the pointer selects, in the current frame, and not the field of that name
+        if: S\(@f) != 5
+            return: 4
+        if: S\@f != 5
+            return: 5
+        S\(@f) := 6
+        if: f != 6 || S\f != 7
+            return: 6
+        S\@f := 8
+        if: f != 8 || S\f != 7
+            return: 7
+        # a pointer held in a place
+        p :@Model @Model
+        if: S\(p)\n != 3
+            return: 8
+        q :@int @f
+        if: S\(q) != 8
+            return: 9
+        return: 0
+end: ComputedStep

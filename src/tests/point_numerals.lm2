@@ -1,0 +1,46 @@
+include: "<stddef.h>"
+
+# A NUMBER WRITTEN WITH A LEADING OR A TRAILING POINT, `.5` and `1.` (LMX_grammar 1.3: the literals of C99), wherever a number stands; the exit is the number of the first check that fails
+PointNumerals:
+    half :double .5
+    whole :double 1.
+    minus :double -.5
+    return: int
+    take:
+        v :double
+        return: double
+        same:
+            return: v
+    run:
+        if: PointNumerals\half != 0.5 || PointNumerals\whole != 1.0 || PointNumerals\minus != -0.5
+            return: 1
+        a :double .5
+        b :double -.5
+        c :double 1.
+        if: a != 0.5 || b != -0.5 || c != 1.0
+            return: 2
+        a := .25
+        b := -.25
+        c := 2.
+        if: a != 0.25 || b != -0.25 || c != 2.0
+            return: 3
+        if: PointNumerals\take\same(.5) != 0.5
+            return: 4
+        if: PointNumerals\take\same(-.5) != -0.5
+            return: 5
+        if: PointNumerals\take\same(1.) != 1.0
+            return: 6
+        list :[]double [.5 1. -.5]
+        if: list[0] != 0.5 || list[1] != 1.0 || list[2] != -0.5
+            return: 7
+        d :double a + .5
+        if: d != 0.75 || .5 < d - .5
+            return: 8
+        f :float .5f
+        g :double .5e1
+        if: f != 0.5f || g != 5.
+            return: 9
+        if: (b := .5) != .5
+            return: 10
+        return: 0
+end: PointNumerals

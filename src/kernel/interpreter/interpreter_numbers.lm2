@@ -66,6 +66,8 @@ immutable:
                 c.snprintf(@path[0] 128U "%s\\%s\\%s" module group method)
                 row :@KernelNativeRow InterpreterNumbers\path_to_ref_row\ready(@path[0])
                 if: row = 0
+                    if: module@ = 'P'
+                        return: InterpreterNumbers\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Power")
                     if: module@ = 'B'
                         return: InterpreterNumbers\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): BigInt")
                     return: InterpreterNumbers\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Decimal")
@@ -80,6 +82,86 @@ immutable:
                 graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
                 if: Calls\row_thunks_count_actuals_result_failure_graph\call(row thunks thunk_count actuals result (cast: (@) @failed[0]) (cast: (@) graph)) != 0
                     return: InterpreterNumbers\state_rule_to_int\refuse(state "a method of a library of numbers could not be called")
+                return: Interpreter\flows\next
+        ---
+        state_type_floating_left_right_result_to_int:
+            state :@InterpreterState
+            taken :@KernelLmx
+            # whether the exponent is a floating one: C's pow (the groups `<T>_real` of Power); else the product of n factors (`case\<T>`)
+            floating_exponent :int
+            @StaticValue: left right result
+            return: int
+            # `**` of the floating TYPE taken: the method that the translator writes a call of; left (and a floating right) are converted to taken already
+            powered:
+                arena :@KernelArena state\arena
+                single :int (cast: (int) (taken = Literal\arena_spelled\system(arena "float")))
+                double_of :int (cast: (int) (taken = Literal\arena_spelled\system(arena "double")))
+                n :int (cast: (int) right\magnitude)
+                if: right\negative != 0
+                    n := (cast: (int) (0ULL - right\magnitude))
+                @char: type_name := "ldouble"
+                if: single != 0
+                    type_name := "float"
+                if: double_of != 0
+                    type_name := "double"
+                # what the method is handed stands outside the arena of the Thread: the base, the exponent, the result and the count, two addresses and the name of the group
+                # the name of the group: the TYPE's word with `case_` before it or `_real` after it, and its zero
+                named :size_t Memory\text\measure(type_name) + 6U
+                room :@byte (cast: (@byte) Memory\count_size\allocate(1U 4U * sizeof(ldouble) + 2U * sizeof(@) + named))
+                if: room = 0
+                    return: Interpreter\flows\memory
+                made :@byte room + 2U * sizeof(ldouble)
+                actuals :@@ (cast: (@@) (room + 4U * sizeof(ldouble)))
+                group :@char (cast: (@char) (room + 4U * sizeof(ldouble) + 2U * sizeof(@)))
+                if: single != 0
+                    x_float :@float (cast: (@float) room)
+                    e_float :@float (cast: (@float) (room + sizeof(ldouble)))
+                    x_float@ := (cast: (float) left\real)
+                    e_float@ := (cast: (float) right\real)
+                else:
+                    if: double_of != 0
+                        x_double :@double (cast: (@double) room)
+                        e_double :@double (cast: (@double) (room + sizeof(ldouble)))
+                        x_double@ := (cast: (double) left\real)
+                        e_double@ := (cast: (double) right\real)
+                    else:
+                        x_long :@ldouble (cast: (@ldouble) room)
+                        e_long :@ldouble (cast: (@ldouble) (room + sizeof(ldouble)))
+                        x_long@ := left\real
+                        e_long@ := right\real
+                    ---
+                @char: method := "run"
+                if: floating_exponent != 0
+                    c.snprintf(group named "%s_real" type_name)
+                else:
+                    c.snprintf(group named "case_%s" type_name)
+                    method := "by"
+                actuals[0] := (cast: (@) room)
+                actuals[1] := (cast: (@) (room + sizeof(ldouble)))
+                if: floating_exponent = 0
+                    exponent :@int (cast: (@int) (room + 3U * sizeof(ldouble)))
+                    exponent@ := n
+                    actuals[1] := (cast: (@) exponent)
+                flow :int InterpreterNumbers\state_module_group_method\called(state "Power" group method actuals made)
+                if: flow != Interpreter\flows\next
+                    Memory\address\free(room)
+                    return: flow
+                value :ldouble (cast: (ldouble) 0)
+                if: single != 0
+                    value := (cast: (ldouble) ((cast: (@float) made))@)
+                else:
+                    if: double_of != 0
+                        value := (cast: (ldouble) ((cast: (@double) made))@)
+                    else:
+                        value := ((cast: (@ldouble) made))@
+                result\state := Static\states\known
+                result\negative := 0
+                result\exponent := 0
+                result\magnitude := 0ULL
+                result\floating := 2
+                result\type := taken
+                result\real := value
+                Memory\address\free(room)
                 return: Interpreter\flows\next
         ---
         arena_value_words_words_to_ref_char:
@@ -243,6 +325,13 @@ immutable:
                         method := "divide"
                     if: big != 0 && Printer\arena_name_word\equals(arena word "%") != 0
                         method := "remainder"
+                    if: big != 0 && Printer\arena_name_word\equals(arena word "**") != 0
+                        group := "left_int_to_bigint"
+                        method := "power"
+                    if: big = 0 && Printer\arena_name_word\equals(arena word "**") != 0
+                        module := "Power"
+                        group := "case_decimal"
+                        method := "by"
                     if: method = 0
                         group := "left_right_to_int"
                         if: Printer\arena_name_word\equals(arena word "=") != 0
@@ -261,8 +350,18 @@ immutable:
                 if: method = 0
                     return: InterpreterNumbers\state_rule_to_int\refuse(state no_row)
                 flow :int InterpreterNumbers\state_type_value_to_int\placed(state type left)
-                if: flow = Interpreter\flows\next && right != 0
+                powering :int (cast: (int) (Printer\arena_name_word\equals(arena word "**") != 0))
+                exponent_int :int 0
+                if: flow = Interpreter\flows\next && right != 0 && powering = 0
                     flow := InterpreterNumbers\state_type_value_to_int\placed(state type right)
+                if: flow = Interpreter\flows\next && powering != 0
+                    if: right\floating != 0 || (right\type != 0 && right\type != Types\arena_to_ref_lmx\integer(arena))
+                        if: big = 0
+                            return: InterpreterNumbers\state_rule_to_int\refuse(state "a power of this TYPE with a floating exponent is not written")
+                        return: InterpreterNumbers\state_rule_to_int\refuse(state "the exponent of a bigint is an int")
+                    exponent_int := (cast: (int) right\magnitude)
+                    if: right\negative != 0
+                        exponent_int := (cast: (int) (0ULL - right\magnitude))
                 if: flow != Interpreter\flows\next
                     return: flow
                 made :[64]byte
@@ -270,6 +369,8 @@ immutable:
                 actuals[0] := (cast: (@) @(left\cell_low))
                 if: right != 0
                     actuals[1] := (cast: (@) @(right\cell_low))
+                if: powering != 0
+                    actuals[1] := (cast: (@) @exponent_int)
                 flow := InterpreterNumbers\state_module_group_method\called(state module group method @actuals[0] (cast: (@) @made[0]))
                 if: flow != Interpreter\flows\next
                     return: flow

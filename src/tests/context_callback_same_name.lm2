@@ -1,0 +1,33 @@
+# the address of a method is taken whose holder has the name of a holder that hands a `context:` place on: the other one is not touched
+Library:
+    x :int 10
+    Reader:
+        return: int
+        fromCaller:
+            context: x :int
+            return: x
+
+Outer:
+    Link:
+        return: int
+        go:
+            return: Library\Reader\fromCaller()
+
+Other:
+    Link:
+        argument :@
+        return: int
+        go:
+            return: 7
+
+ContextCallbackSameName:
+    import: @layout
+    return: int
+    run:
+        x :int 21
+        if: Outer\Link\go() != 21
+            return: 1
+        target :@Callback_Entry @(Other\Link\go)
+        if: (cast: (@) target) = 0
+            return: 2
+        return: 7

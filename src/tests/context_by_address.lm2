@@ -1,0 +1,16 @@
+# the address of a method with a `context:` input: an entry reached by an address is given nothing for it, so it is refused, not a wrong value
+Library:
+    Reader:
+        argument :@
+        return: int
+        fromCaller:
+            context: x :int
+            return: x
+
+ContextByAddress:
+    import: @layout
+    return: int
+    run:
+        x :int 21
+        target :@Callback_Entry @(Library\Reader\fromCaller)
+        return: 0

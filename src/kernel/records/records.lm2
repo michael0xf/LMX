@@ -334,6 +334,15 @@ immutable:
         ---
         # THE FIELD THAT A NUMBER OF THE RUN NAMES, `S\(i)field` (html LMX_semantics 13.1.1: «The index counts all same-name physical fields of the owner in storage order»): the record of the index-th cell of a
         # written Structure whose name is `name`, read by the names the graph holds. Native L2 checks no range (the author: native L2 checks nothing): 0 where there is none
+        # A CALLEE'S OWN PLACE, MADE AT THE CALL: the value that stands at source is copied into the caller's local of that call site, whose address the call hands on
+        place_source_bytes_to_ref:
+            @: place source
+            bytes :size_t
+            return: @
+            taken:
+                Memory\destination_source_count\copy(place source bytes)
+                return: place
+        ---
         owner_name_index_to_ref:
             owner :@KernelLmx
             name :@char

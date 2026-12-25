@@ -1,0 +1,4 @@
+block_e074	../programs/book/e074.lm2	E074\run	0	the author's block, example 74 (LMX_semantics.en.md:635)
+nil_zero	nil_zero.lm2	NilZero\run	0	a side written as 0 is not nil
+nil_explicit	nil_explicit.lm2	NilExplicit\run	refused:15 a form is not written yet: name nil in NilExplicit\run	OPEN: an explicit nil as an actual is not written; 0 when it is
+nil_omitted_again	nil_omitted_again.lm2	NilOmittedAgain\run	refused:9 missing separator	OPEN: the unary notation `of`8 is not read yet; 0 when the registered forms are written

@@ -1,7 +1,7 @@
 # book-rows/interpreted.sh TOOL [NAME...]: each program of book-rows compiled into mac-opus's wrapper of the second count (texts' own_count.py) and its entry
 # run by the interpreter; one line a program. TOOL is a tool of the second step of main. From the root of the checkout; build/texts/run208.sh and its ptools
 # are texts'. Work in build/examples/bookint/, the lines in build/examples/bookint/RESULT.txt.
-R=$PWD; T=$1; shift; H=$R/dev/k3-work/examples/book-rows; C=$R/build/examples/bookint; rm -rf "$C"; mkdir -p "$C/on" "$C/one"
+R=$PWD; T=$1; shift; H=${BOOK_ROWS:-$R/dev/k3-work/examples/book-rows}; C=$R/build/examples/bookint; rm -rf "$C"; mkdir -p "$C/on" "$C/one"
 W=$C/wrap; mkdir -p $W/dev/k3-work/texts/own-count $W/tools/lmx_dev $W/lmx-dev/kernel-3/tests $W/lmx-dev/kernel-3/programs
 cp dev/k3-work/texts/own-count/own_count.py $W/dev/k3-work/texts/own-count/
 names=${*:-$(cat $H/NAMES)}

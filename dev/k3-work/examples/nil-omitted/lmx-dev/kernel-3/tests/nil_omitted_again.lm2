@@ -1,0 +1,25 @@
+include: "<stddef.h>"
+
+# nil_omitted_again (examples, 25 December 2026; asked by opus): a side omitted after a call that supplied it is `nil` again, no old value returns (LMX_semantics,
+# user operators: «an omitted side receives `nil` … an old value does not replace the missing side»). Only a registered form omits a side, and the translator
+# writes no such form yet: an OPEN row; when the forms are written the program returns 0.
+pick:
+    left :int
+    right :int
+    return: int
+    of:
+        if: left = nil
+            return: 1
+        if: right != nil
+            return: 0
+        return: 2
+
+NilOmittedAgain:
+    import: @layout
+    return: int
+    run:
+        if: pick\of(8, 3) != 0
+            return: 1
+        if: `of`8 != 2
+            return: 2
+        return: 0

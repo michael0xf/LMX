@@ -10,6 +10,10 @@ Shaped:
     return: int
 First :: @Shaped
 Second :: @Shaped
+Compared:
+    @char: a b
+    return: int
+Comparing :: @Compared
 CForeign:
     import: @layout
     return: int
@@ -21,6 +25,15 @@ CForeign:
         n :int -5
         b :int c.abs(-2)
         return: f(n) + b
+# two inputs of one declaration
+CForeignPair:
+    import: @layout
+    return: int
+    run:
+        p :@ c.dlsym(c.RTLD_DEFAULT "strcmp")
+        f :@Comparing p
+        x :int f("b" "a")
+        return: (cast: (int) (x > 0))
 CForeignSecond:
     import: @layout
     return: int
@@ -75,9 +88,13 @@ CSignedCall:
             return: 2
         if: CForeignSecond\run() != 9
             return: 3
+        if: CForeignPair\run() != 1
+            return: 4
         if: CSignedCall\own_expected\gives("CForeign" "run" 7ULL) = 0
             return: 101
         if: CSignedCall\own_expected\gives("CForeignSecond" "run" 9ULL) = 0
             return: 102
+        if: CSignedCall\own_expected\gives("CForeignPair" "run" 1ULL) = 0
+            return: 103
         return: 0
 end: CSignedCall

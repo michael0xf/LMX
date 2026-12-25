@@ -74,6 +74,9 @@ immutable:
                 # «?mask path<TAB>classes »: a signature through whose place the program calls (walk.lm2 signature_kept). Its shape is counted with the others, and it becomes a
                 # line of the keys, «mask=path NUMBER classes», for which c_rows writes a row and no thunk of its own
                 if: line[0] = '?'
+                    # the kernel's own C has no rows, so it gets no shape for them either
+                    if: program = 0
+                        continue
                     tab :size_t 2U
                     while: tab < size && line[tab] != '\t'
                         tab := tab + 1U

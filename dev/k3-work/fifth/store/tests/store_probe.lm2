@@ -1,0 +1,19 @@
+# fifth, probe: what a store by path into a record cell is written as
+include: "<stddef.h>"
+
+Shared:
+    cell :int 6
+    link :@int 0
+
+StoreProbe:
+    import: @layout
+    return: int
+    run:
+        x :int 5
+        Shared\cell := 7
+        Shared\link := @x
+        if: Shared\cell != 7
+            return: 1
+        y :@int Shared\link
+        return: (cast: (int) (y@ != 5))
+end: StoreProbe

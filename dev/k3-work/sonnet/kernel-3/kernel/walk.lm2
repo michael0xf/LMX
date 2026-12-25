@@ -9453,8 +9453,11 @@ immutable:
                                     state\want_on := 0
                                     state\want_at := counted_actuals
                                     state\origin := above
+                                    spelled_from :size_t text\used
                                     typed :int Walk\state_text_to_int\wanted_type(state text)
                                     state\origin := 0
+                                    if: typed = 0 && Walk\state_node_text_size_to_int_generic\unseen(state above text spelled_from) != 0
+                                        return: Walk\state_form_to_int\note(state "a context place of a generic TYPE is not handed on through a method that does not see the TYPE")
                                     if: typed != 0 || LowerOut\text_char_to_int\put(text '\n') != 0
                                         return: Walk\state_form_to_int\note(state "context_spelling")
                                 else:
@@ -9531,8 +9534,11 @@ immutable:
                                 return: Walk\state_form_to_int\note(state "context_member")
                             kept_origin :@KernelLmx state\origin
                             state\origin := body
+                            spelled_from :size_t text\used
                             spelled_as :int Walk\state_text_to_int\wanted_type(state text)
                             state\origin := kept_origin
+                            if: spelled_as = 0 && Walk\state_node_text_size_to_int_generic\unseen(state body text spelled_from) != 0
+                                return: Walk\state_form_to_int\note(state "a context place of a generic TYPE is not handed on through a method that does not see the TYPE")
                             if: spelled_as != 0 || LowerOut\text_char_to_int\put(text '\n') != 0
                                 return: Walk\state_form_to_int\note(state "context_spelling")
                         else:
@@ -9552,7 +9558,7 @@ immutable:
             return: int
             writes:
                 arena :@KernelArena state\arena
-                if: node = 0 || depth > 4096U || Records\value\type_of((cast: (@byte) node)) != Types\arena_to_ref_lmx\structure(arena)
+                if: node = 0 || Records\value\type_of((cast: (@byte) node)) != Types\arena_to_ref_lmx\structure(arena)
                     return: 0
                 cells :@@ (cast: (@@) node\storage)
                 at :size_t 0U
@@ -9632,7 +9638,7 @@ immutable:
                                 method_here := Unit\state_slot_to_int\method(state cells + each)
                             if: method_here != 0
                                 if: Walk\state_name_node_size_to_int\calls(state name child wanted_callee 0U) != 0
-                                    if: Walk\state_name_node_size_to_int\declares(state name child child 0U) != 0 || Walk\state_name_node_size_to_int\declares(state name holder child 4096U) != 0
+                                    if: Walk\state_name_node_size_to_int\declares(state name child child 0U) != 0 || Walk\state_name_node_size_to_int\declares(state name holder child 0U) != 0
                                         answer := 1
                                     known :size_t 0U
                                     while: known < count && (cast: (@byte) queue[known]) != (cast: (@byte) child)
@@ -9662,7 +9668,7 @@ immutable:
             # whether a call somewhere in node names target
             calls:
                 arena :@KernelArena state\arena
-                if: node = 0 || depth > 4096U || Records\value\type_of((cast: (@byte) node)) != Types\arena_to_ref_lmx\structure(arena)
+                if: node = 0 || Records\value\type_of((cast: (@byte) node)) != Types\arena_to_ref_lmx\structure(arena)
                     return: 0
                 cells :@@ (cast: (@@) node\storage)
                 at :size_t 0U
@@ -9716,7 +9722,7 @@ immutable:
                         continue
                     if: (kind = Printer\field\record || kind = Printer\field\declaration) && Names\arena_slot\lookup(arena cells + at) = name
                         return: 1
-                    if: depth < 4096U && (kind = Printer\field\frame || kind = Printer\field\group)
+                    if: kind = Printer\field\frame || kind = Printer\field\group
                         if: Walk\state_name_node_size_to_int\declares(state name (cast: (@KernelLmx) (cells + at)@) target depth + 1U) != 0
                             return: 1
                     at := at + 1U
@@ -9742,37 +9748,51 @@ immutable:
                         state\ctx_any := 1
                 if: state\ctx_any != 1
                     return: 0
+                # the calls of a group are read once in a run: new groups are expanded until none is left, then those that can need a name are marked among them
+                first :size_t state\ctx_info_count
+                if: Walk\state_node_to_int_info\index(state node) = 0U
+                    return: 2
+                at :size_t first
+                while: at < state\ctx_info_count
+                    expanded :int Walk\state_size_to_int_info\expand(state at)
+                    if: expanded != 0
+                        return: expanded
+                    at := at + 1U
+                changed :int 1
+                while: changed != 0
+                    changed := 0
+                    at := first
+                    while: at < state\ctx_info_count
+                        if: state\ctx_info_flag[at] = 3U
+                            edge :size_t state\ctx_info_from[at]
+                            while: edge < state\ctx_info_to[at]
+                                if: state\ctx_info_flag[state\ctx_edges[edge]] = 1U && state\ctx_info_flag[at] = 3U
+                                    state\ctx_info_flag[at] := 1U
+                                    changed := 1
+                                edge := edge + 1U
+                        at := at + 1U
+                at := first
+                while: at < state\ctx_info_count
+                    if: state\ctx_info_flag[at] = 3U
+                        state\ctx_info_flag[at] := 2U
+                    at := at + 1U
+                # the closure: node, and from it only the groups that can need a name
                 added :int Walk\state_node_size_size_to_int_reach\add(state node base 0U)
                 if: added != 0
                     return: added
-                at :size_t base
+                at := base
                 while: at < state\ctx_count
-                    group :@KernelLmx (cast: (@KernelLmx) state\ctx_groups[at])
-                    bodies :@@ (cast: (@@) group\storage)
-                    one :size_t 0U
-                    while: one < length(group)
-                        if: Printer\arena_place\field(arena bodies + one) = Printer\field\frame
-                            called :int Walk\state_node_size_size_to_int_reach\calls(state (cast: (@KernelLmx) (bodies + one)@) base 0U)
-                            if: called != 0
-                                return: called
-                        one := one + 1U
-                    at := at + 1U
-                return: 0
-            written:
-                arena :@KernelArena state\arena
-                if: node = 0 || depth > 4096U || Records\value\type_of((cast: (@byte) node)) != Types\arena_to_ref_lmx\structure(arena)
-                    return: 0
-                cells :@@ (cast: (@@) node\storage)
-                at :size_t 0U
-                while: at < length(node)
-                    kind :int Printer\arena_place\field(arena cells + at)
-                    if: kind != Printer\field\frame && kind != Printer\field\group
-                        at := at + 1U
-                        continue
-                    if: kind = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "context") != 0
-                        return: 1
-                    if: Walk\state_node_size_size_to_int_reach\written(state (cast: (@KernelLmx) (cells + at)@) base depth + 1U) != 0
-                        return: 1
+                    number :size_t Walk\state_node_to_int_info\index(state (cast: (@KernelLmx) state\ctx_groups[at]))
+                    if: number = 0U
+                        return: 2
+                    link :size_t state\ctx_info_from[number - 1U]
+                    while: link < state\ctx_info_to[number - 1U]
+                        target :size_t state\ctx_edges[link]
+                        if: state\ctx_info_flag[target] = 1U
+                            next :int Walk\state_node_size_size_to_int_reach\add(state (cast: (@KernelLmx) state\ctx_info_group[target]) base 0U)
+                            if: next != 0
+                                return: next
+                        link := link + 1U
                     at := at + 1U
                 return: 0
             add:
@@ -9793,10 +9813,26 @@ immutable:
                 state\ctx_groups[state\ctx_count] := (cast: (@) node)
                 state\ctx_count := state\ctx_count + 1U
                 return: 0
-            # every call written in node adds the group of the method it names
+            written:
+                arena :@KernelArena state\arena
+                if: node = 0 || Records\value\type_of((cast: (@byte) node)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                cells :@@ (cast: (@@) node\storage)
+                at :size_t 0U
+                while: at < length(node)
+                    kind :int Printer\arena_place\field(arena cells + at)
+                    if: kind != Printer\field\frame && kind != Printer\field\group
+                        at := at + 1U
+                        continue
+                    if: kind = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "context") != 0
+                        return: 1
+                    if: Walk\state_node_size_size_to_int_reach\written(state (cast: (@KernelLmx) (cells + at)@) base depth + 1U) != 0
+                        return: 1
+                    at := at + 1U
+                return: 0
             calls:
                 arena :@KernelArena state\arena
-                if: node = 0 || depth > 4096U || Records\value\type_of((cast: (@byte) node)) != Types\arena_to_ref_lmx\structure(arena)
+                if: node = 0 || Records\value\type_of((cast: (@byte) node)) != Types\arena_to_ref_lmx\structure(arena)
                     return: 0
                 cells :@@ (cast: (@@) node\storage)
                 at :size_t 0U
@@ -9810,37 +9846,29 @@ immutable:
                     if: kind = Printer\field\frame
                         head :@KernelLmx Names\arena_slot\lookup(arena cells + at)
                         kept_named :int state\named
-                        # a path `Module\…\holder\method(…)`: grouped it is `\` over its words and the call, not yet grouped the words stand as atoms before the call.
-                        # The method is sought in every Structure of the program that has the holder's name (a name too many only makes a group hand on one address more)
-                        holder_name :@KernelLmx 0
-                        called_name :@KernelLmx head
+                        # a module's name heads a statement of the code of the root, which hides it from a look for a name; a path names it all the same
+                        kept_r0 :int state\r0
+                        state\r0 := 0
+                        # THE METHOD ITSELF, not its name: a path is `\` over its words and the call, or, not yet grouped, atoms before the call; a bare call is its head
                         if: head != 0 && Printer\arena_name_word\equals(arena head "\\") != 0
-                            called_name := 0
                             if: child != 0 && Records\value\type_of((cast: (@byte) child)) = Types\arena_to_ref_lmx\structure(arena) && length(child) >= 2U
                                 steps :@@ (cast: (@@) child\storage)
-                                holder_name := Names\arena_slot\lookup(arena steps + (length(child) - 2U))
-                                called_name := Names\arena_slot\lookup(arena steps + (length(child) - 1U))
+                                along :int Walk\state_node_ref_size_size_to_int_path\taken(state node steps length(child) base)
+                                if: along != 0
+                                    return: along
                         else:
-                            if: at >= 1U && Printer\arena_place\field(arena cells + (at - 1U)) = Printer\field\atom
-                                holder_name := Names\arena_slot\lookup(arena cells + (at - 1U))
-                        if: called_name != 0 && holder_name != 0
-                            top :@KernelLmx node
-                            while: top\parent != 0
-                                top := top\parent
-                            by_path :int Walk\state_node_name_name_size_to_int\named(state top holder_name called_name base 0U)
-                            if: by_path != 0
-                                return: by_path
-                        if: called_name != 0 && head != 0
-                            found :@KernelLmx 0
-                            state\named := 0
-                            upper :@KernelLmx node
-                            while: state\named = 0 && upper != 0
-                                found := Walk\state_holder_name_to_ref_lmx\level(state upper called_name)
-                                upper := upper\parent
-                            if: state\named = 1 && found != 0 && found\parent != 0
-                                more :int Walk\state_node_size_size_to_int_reach\add(state Walk\method_group_to_ref_lmx\of(state found) base 0U)
-                                if: more != 0
-                                    return: more
+                            if: head != 0
+                                # every start among the atoms before the call: the words from there to the call name the method
+                                first :size_t at
+                                while: first >= 1U && Printer\arena_place\field(arena cells + (first - 1U)) = Printer\field\atom
+                                    first := first - 1U
+                                start :size_t first
+                                while: start <= at
+                                    from_here :int Walk\state_node_ref_size_size_to_int_path\taken(state node (cells + start) at - start + 1U base)
+                                    if: from_here != 0
+                                        return: from_here
+                                    start := start + 1U
+                        state\r0 := kept_r0
                         state\named := kept_named
                     under :int Walk\state_node_size_size_to_int_reach\calls(state child base depth + 1U)
                     if: under != 0
@@ -9848,36 +9876,56 @@ immutable:
                     at := at + 1U
                 return: 0
         ---
-        # every Structure named holder, anywhere under node: the group of its method called is added to the closure
-        state_node_name_name_size_to_int:
+        # the group of the method that the words of count cells name from node is added to the closure: the first word from node or a Structure around it, each next one in
+        # the one found; nothing where a word names nothing, or two Structures
+        state_node_ref_size_size_to_int_path:
             state :@WalkState
             node :@KernelLmx
-            holder_name :@KernelLmx
-            called_name :@KernelLmx
+            steps :@@
+            count :size_t
             base :size_t
-            depth :size_t
             return: int
-            named:
+            taken:
                 arena :@KernelArena state\arena
-                if: node = 0 || depth > 4096U || Records\value\type_of((cast: (@byte) node)) != Types\arena_to_ref_lmx\structure(arena)
-                    return: 0
-                own :@KernelLmx Names\arena_address\lookup(arena (cast: (@) node))
-                if: own != 0 && length(own) = length(holder_name) && Memory\left_right_count\compare(own\storage holder_name\storage length(own)) = 0
+                found :@KernelLmx 0
+                each :size_t 0U
+                while: each < count
+                    word :@KernelLmx Names\arena_slot\lookup(arena steps + each)
+                    if: word = 0
+                        return: 0
                     state\named := 0
-                    found :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state node called_name)
-                    if: state\named = 1 && found != 0 && found\parent != 0
-                        also :int Walk\state_node_size_size_to_int_reach\add(state Walk\method_group_to_ref_lmx\of(state found) base 0U)
-                        if: also != 0
-                            return: also
-                cells :@@ (cast: (@@) node\storage)
-                at :size_t 0U
-                while: at < length(node)
-                    kind :int Printer\arena_place\field(arena cells + at)
-                    if: kind = Printer\field\frame || kind = Printer\field\group
-                        below :int Walk\state_node_name_name_size_to_int\named(state (cast: (@KernelLmx) (cells + at)@) holder_name called_name base depth + 1U)
-                        if: below != 0
-                            return: below
-                    at := at + 1U
+                    if: each = 0U
+                        upper :@KernelLmx node
+                        while: state\named = 0 && upper != 0
+                            found := Walk\state_holder_name_to_ref_lmx\level(state upper word)
+                            upper := upper\parent
+                    else:
+                        found := Walk\state_holder_name_to_ref_lmx\level(state found word)
+                    if: state\named != 1 || found = 0
+                        return: 0
+                    each := each + 1U
+                if: found = 0 || found\parent = 0
+                    return: 0
+                return: Walk\state_node_size_size_to_int_reach\add(state Walk\method_group_to_ref_lmx\of(state found) base 0U)
+        ---
+        # whether the TYPE spelled in text from mark is the name of an automatic TYPE input of from or of a group around it: a method that only hands such a
+        # place on has no such name in its own text, and no C is written for it
+        state_node_text_size_to_int_generic:
+            state :@WalkState
+            from :@KernelLmx
+            text :@LowerText
+            mark :size_t
+            return: int
+            unseen:
+                arena :@KernelArena state\arena
+                around :@KernelLmx from
+                while: around != 0 && around\parent != 0
+                    named :@KernelLmx 0
+                    if: Records\value\type_of((cast: (@byte) around)) = Types\arena_to_ref_lmx\structure(arena)
+                        named := Walk\state_auto_to_ref_lmx\of_group(state around)
+                    if: named != 0 && text\used - mark = length(named) && Memory\left_right_count\compare(text\bytes + mark named\storage length(named)) = 0
+                        return: 1
+                    around := around\parent
                 return: 0
         ---
         # whether holder has a method, and every method of it declares name
@@ -9899,6 +9947,91 @@ immutable:
                         methods := methods + 1U
                     at := at + 1U
                 return: (cast: (int) (methods != 0U))
+        ---
+        # the number + 1 of a group in the run's list of groups, entered when new with no calls read yet; 0 where memory is short
+        state_node_to_int_info:
+            state :@WalkState
+            node :@KernelLmx
+            return: size_t
+            index:
+                at :size_t 0U
+                while: at < state\ctx_info_count
+                    if: (cast: (@byte) state\ctx_info_group[at]) = (cast: (@byte) node)
+                        return: at + 1U
+                    at := at + 1U
+                if: state\ctx_info_count >= state\ctx_info_room
+                    wider :size_t state\ctx_info_room * 2U + 64U
+                    used :size_t state\ctx_info_count
+                    group :@ Walk\address_size_to_ref\wider((cast: (@) state\ctx_info_group) used * sizeof(@) wider * sizeof(@))
+                    flag :@ Walk\address_size_to_ref\wider((cast: (@) state\ctx_info_flag) used * sizeof(size_t) wider * sizeof(size_t))
+                    start :@ Walk\address_size_to_ref\wider((cast: (@) state\ctx_info_from) used * sizeof(size_t) wider * sizeof(size_t))
+                    finish :@ Walk\address_size_to_ref\wider((cast: (@) state\ctx_info_to) used * sizeof(size_t) wider * sizeof(size_t))
+                    if: group = 0 || flag = 0 || start = 0 || finish = 0
+                        return: 0U
+                    state\ctx_info_group := (cast: (@@) group)
+                    state\ctx_info_flag := (cast: (@size_t) flag)
+                    state\ctx_info_from := (cast: (@size_t) start)
+                    state\ctx_info_to := (cast: (@size_t) finish)
+                    state\ctx_info_room := wider
+                state\ctx_info_group[state\ctx_info_count] := (cast: (@) node)
+                state\ctx_info_flag[state\ctx_info_count] := 0U
+                state\ctx_info_from[state\ctx_info_count] := 0U
+                state\ctx_info_to[state\ctx_info_count] := 0U
+                state\ctx_info_count := state\ctx_info_count + 1U
+                return: state\ctx_info_count
+        ---
+        # the calls of one group read once: the groups it calls, and whether it can need a name by itself (a `context:` in it, or in a Structure around it)
+        state_size_to_int_info:
+            state :@WalkState
+            which :size_t
+            return: int
+            expand:
+                arena :@KernelArena state\arena
+                group :@KernelLmx (cast: (@KernelLmx) state\ctx_info_group[which])
+                if: group = 0 || Records\value\type_of((cast: (@byte) group)) != Types\arena_to_ref_lmx\structure(arena)
+                    state\ctx_info_flag[which] := 2U
+                    return: 0
+                mark :size_t state\ctx_count
+                bodies :@@ (cast: (@@) group\storage)
+                one :size_t 0U
+                while: one < length(group)
+                    if: Printer\arena_place\field(arena bodies + one) = Printer\field\frame
+                        called :int Walk\state_node_size_size_to_int_reach\calls(state (cast: (@KernelLmx) (bodies + one)@) mark 0U)
+                        if: called != 0
+                            return: called
+                    one := one + 1U
+                state\ctx_info_from[which] := state\ctx_edges_count
+                at :size_t mark
+                while: at < state\ctx_count
+                    number :size_t Walk\state_node_to_int_info\index(state (cast: (@KernelLmx) state\ctx_groups[at]))
+                    if: number = 0U
+                        return: 2
+                    if: state\ctx_edges_count >= state\ctx_edges_room
+                        wider :size_t state\ctx_edges_room * 2U + 256U
+                        grown :@ Walk\address_size_to_ref\wider((cast: (@) state\ctx_edges) state\ctx_edges_count * sizeof(size_t) wider * sizeof(size_t))
+                        if: grown = 0
+                            return: 2
+                        state\ctx_edges := (cast: (@size_t) grown)
+                        state\ctx_edges_room := wider
+                    state\ctx_edges[state\ctx_edges_count] := number - 1U
+                    state\ctx_edges_count := state\ctx_edges_count + 1U
+                    at := at + 1U
+                state\ctx_info_to[which] := state\ctx_edges_count
+                state\ctx_count := mark
+                flag :size_t 3U
+                if: Walk\state_node_size_size_to_int_reach\written(state group mark 0U) != 0
+                    flag := 1U
+                around :@KernelLmx group\parent
+                while: flag = 3U && around != 0 && around\parent != 0
+                    cells :@@ (cast: (@@) around\storage)
+                    own :size_t 0U
+                    while: own < length(around)
+                        if: Printer\arena_place\field(arena cells + own) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + own) "context") != 0
+                            flag := 1U
+                        own := own + 1U
+                    around := around\parent
+                state\ctx_info_flag[which] := flag
+                return: 0
         ---
         # THE ACTUAL OF A CONTEXT FORMAL: the caller's own place of the name reached here, else the caller's own formal, which hands on what its caller gave, else 0
         state_name_text_to_int_context:
@@ -11750,6 +11883,18 @@ immutable:
                                 break
                             contextual := state\want_context
                             taken := taken + 1U
+                        # a `context:` line of the code, or a place handed on through the group, is a hidden formal that no address gives: the same refusal
+                        if: contextual = 0
+                            handed :@LowerText LowerOut\to_ref_text\new()
+                            if: handed = 0
+                                return: 2
+                            kept_at :size_t state\want_at
+                            state\want_at := 0U
+                            told :int Walk\state_holder_size_text_size_to_int\context_taken(state Walk\method_group_to_ref_lmx\of(state named_method) 0U handed 8U)
+                            state\want_at := kept_at
+                            if: told = 0 && handed\used != 0U
+                                contextual := 1
+                            LowerOut\text_to_int\release(handed)
                         general :int Walk\state_entry_to_int\shaped(state named_method)
                         if: contextual != 0
                             hidden_places := 1

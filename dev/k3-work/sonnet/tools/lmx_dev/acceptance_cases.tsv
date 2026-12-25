@@ -734,3 +734,6 @@ ai_message	../programs/ai_message.lm2	AiMessage\run	0	packages: ai; one good mes
 context_forward	context_forward.lm2	ContextForward\run	0	the chain of context: through methods that hand the address on, their own place first
 context_chain_through	context_chain_through.lm2	ContextChainThrough\run	9	a chain of context: through a method with no place of the name
 context_chain_line	context_chain_line.lm2	ContextChainLine\run	21	the same for a context: line in the code of the far method
+context_callback_same_name	context_callback_same_name.lm2	ContextCallbackSameName\run	7	an address of a method whose holder shares the name of a link of a chain
+context_by_address	context_by_address.lm2	ContextByAddress\run	refused:15 a form is not written yet: context_address	a method with a context input is not reached by its address: told, not a wrong value
+refused_context_generic	refused_context_generic.lm2	RefusedContextGeneric\run	refused:15 a context place of a generic TYPE is not handed on through a method that does not see the TYPE at the name x	a context place of a generic TYPE through a method that does not see it is refused by words

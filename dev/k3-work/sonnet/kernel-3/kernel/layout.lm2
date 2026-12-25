@@ -1228,6 +1228,16 @@ immutable:
             ctx_groups :@@
             ctx_count :size_t
             ctx_room :size_t
+            # the groups read for it, each once in a run: the groups a group calls (ctx_edges from ctx_info_from to ctx_info_to) and whether it can need a name
+            ctx_info_group :@@
+            ctx_info_flag :@size_t
+            ctx_info_from :@size_t
+            ctx_info_to :@size_t
+            ctx_info_count :size_t
+            ctx_info_room :size_t
+            ctx_edges :@size_t
+            ctx_edges_count :size_t
+            ctx_edges_room :size_t
             piece_skips :@@
             piece_skip_count :size_t
             piece_skip_room :size_t

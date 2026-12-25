@@ -1,0 +1,17 @@
+# two lines in the order that finds: `inner` comes through the import written above it (15.3.2)
+ImportOrderLib:
+    return: int
+    inner:
+        return: int
+        which:
+            return: 3
+ImportAtAbove:
+    return: int
+    user:
+        import: @ImportOrderLib
+        import: @inner
+        return: int
+        run:
+            return: which() - 3
+    run:
+        return: user\run()

@@ -163,7 +163,9 @@ immutable:
                             if: LowerOut\text_char_to_int\put(rows path\bytes[letter]) != 0
                                 return: 1
                             letter := letter + 1U
-                        if: LowerOut\text_word_to_int\add(rows "\" ") != 0 || LowerOut\text_number_to_int\write(rows takes) != 0 || LowerOut\text_char_to_int\put(rows '\n') != 0
+                        if: LowerOut\text_word_to_int\add(rows "\" ") != 0 || LowerOut\text_number_to_int\write(rows takes) != 0 || LowerOut\text_char_to_int\put(rows ' ') != 0
+                            return: 1
+                        if: NativeThunks\arena_module_group_method_text_to_int\entered(arena module_name module group_name name rows) != 0 || LowerOut\text_char_to_int\put(rows '\n') != 0
                             return: 1
                         count@ := count@ + 1U
                         Memory\address\free(c_name)
@@ -171,6 +173,49 @@ immutable:
                         LowerOut\text_to_int\release(path)
                         LowerOut\text_to_int\release(noted)
                 return: 0
+        ---
+        arena_module_group_method_text_to_int:
+            arena :@KernelArena
+            module_name :@KernelLmx
+            module :@KernelLmx
+            group_name :@KernelLmx
+            method_name :@KernelLmx
+            rows :@LowerText
+            return: int
+            # the C name of the method's entry, which stands in the group `<group>_lm_entry` of the same module under the method's name; `0` where there is none
+            entered:
+                tail :@char "_lm_entry"
+                at :size_t 0U
+                while: at < L1Graph\slots\count(module)
+                    cell :@@ L1Graph\slot_at\address(module at)
+                    at := at + 1U
+                    title :@KernelLmx L1Graph\cell_name\lookup(arena cell)
+                    body :@KernelLmx cell@
+                    if: title = 0 || body = 0 || length(title) != length(group_name) + 9U
+                        continue
+                    if: Memory\left_right_count\compare((cast: (@char) title\storage) (cast: (@char) group_name\storage) length(group_name)) != 0
+                        continue
+                    if: Memory\left_right_count\compare((cast: (@char) title\storage) + length(group_name) tail 9U) != 0
+                        continue
+                    inner :size_t 0U
+                    while: inner < L1Graph\slots\count(body)
+                        member :@@ L1Graph\slot_at\address(body inner)
+                        inner := inner + 1U
+                        if: L1Graph\cell_name\lookup(arena member) != method_name || L1EmitDecl\code_child\check(arena member) = 0
+                            continue
+                        path :@LowerText LowerOut\to_ref_text\new()
+                        if: path = 0 || LowerOut\text_lmx_to_int\add(path module_name) != 0 || LowerOut\text_char_to_int\put(path '\\') != 0 || LowerOut\text_lmx_to_int\add(path title) != 0
+                            return: 1
+                        if: LowerOut\text_char_to_int\put(path '\\') != 0 || LowerOut\text_lmx_to_int\add(path method_name) != 0
+                            return: 1
+                        c_name :@char L1CName\name(0, 0U, 0U, path\bytes, path\used)
+                        LowerOut\text_to_int\release(path)
+                        if: c_name = 0
+                            return: 1
+                        added :int LowerOut\text_word_to_int\add(rows c_name)
+                        Memory\address\free(c_name)
+                        return: added
+                return: LowerOut\text_char_to_int\put(rows '0')
         ---
         arena_structure_to_size_t:
             arena :@KernelArena
@@ -313,7 +358,7 @@ immutable:
                     module := "LmProgramNative"
                 declarations :@LowerText added_declarations
                 methods :@LowerText added_methods
-                if: LowerOut\text_word_to_int\add(declarations "fnptr: lm_native_thunk (actuals :@@; result :@; failure :@; entry :@; graph :@) int\nfnptr: lm_native_fn () void\nstruct: lm_native_row\n    entry :@ 0\n    shape :uint 0\n    path :@char 0\n    takes :uint 0\nstruct: lm_native_shape\n    thunk :lm_native_thunk 0\nstruct: lm_native_count\n    rows :size_t 0\n") != 0
+                if: LowerOut\text_word_to_int\add(declarations "fnptr: lm_native_thunk (actuals :@@; result :@; failure :@; entry :@; graph :@) int\nfnptr: lm_native_fn () void\nstruct: lm_native_row\n    entry :@ 0\n    shape :uint 0\n    path :@char 0\n    takes :uint 0\n    address :@ 0\nstruct: lm_native_shape\n    thunk :lm_native_thunk 0\nstruct: lm_native_count\n    rows :size_t 0\n") != 0
                     return: 1
                 thunks :@LowerText LowerOut\to_ref_text\new()
                 table :@LowerText LowerOut\to_ref_text\new()
@@ -354,7 +399,7 @@ immutable:
                 if: LowerOut\text_word_to_int\add(methods prefix) != 0 || LowerOut\text_word_to_int\add(methods "row_count :[]lm_native_count [[") != 0 || LowerOut\text_number_to_int\write(methods count) != 0 || LowerOut\text_word_to_int\add(methods "]]\n") != 0
                     return: 1
                 # a whole unit has the program's tables too, empty: the kernel's code names both, wherever it stands
-                if: program = 0 && LowerOut\text_word_to_int\add(methods "    lm_program_rows :[]lm_native_row [[0 0 0 0]]\n    lm_program_thunks :[]lm_native_shape [[0]]\n    lm_program_thunk_count :[]lm_native_count [[0]]\n    lm_program_row_count :[]lm_native_count [[0]]\n") != 0
+                if: program = 0 && LowerOut\text_word_to_int\add(methods "    lm_program_rows :[]lm_native_row [[0 0 0 0 0]]\n    lm_program_thunks :[]lm_native_shape [[0]]\n    lm_program_thunk_count :[]lm_native_count [[0]]\n    lm_program_row_count :[]lm_native_count [[0]]\n") != 0
                     return: 1
                 LowerOut\text_to_int\release(thunks)
                 LowerOut\text_to_int\release(table)
@@ -491,7 +536,7 @@ immutable:
                     from := at
                     count@ := count@ + 1U
                     if: line = lines\used
-                        if: LowerOut\text_word_to_int\add(out "[0 0 0 0] ") != 0
+                        if: LowerOut\text_word_to_int\add(out "[0 0 0 0 0] ") != 0
                             return: 1
                         continue
                     if: NativeThunks\text_count_text_to_int\row(lines line out) != 0

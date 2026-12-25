@@ -14,16 +14,19 @@ CForeign:
     import: @layout
     return: int
     run:
-        f :@First c.dlsym(c.RTLD_DEFAULT "abs")
-        if: f = 0
+        p :@ c.dlsym(c.RTLD_DEFAULT "abs")
+        if: p = 0
             return: 1
+        f :@First p
         n :int -5
-        return: f(n) + c.abs(-2)
+        b :int c.abs(-2)
+        return: f(n) + b
 CForeignSecond:
     import: @layout
     return: int
     run:
-        g :@Second c.dlsym(c.RTLD_DEFAULT "abs")
+        p :@ c.dlsym(c.RTLD_DEFAULT "abs")
+        g :@Second p
         return: g(-9)
 CSignedCall:
     import: @layout

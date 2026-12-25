@@ -622,7 +622,8 @@ immutable:
                 size :size_t c.strlen(key)
                 cells :@@ (cast: (@@) holder\storage)
                 actuals :@@ (cast: (@@) Memory\count_size\allocate(length(holder) + 1U sizeof(@)))
-                if: actuals = 0
+                held :@@ (cast: (@@) Memory\count_size\allocate(length(holder) + 1U sizeof(@)))
+                if: actuals = 0 || held = 0
                     return: Interpreter\flows\memory
                 # the words of the key after the first are the classes of the inputs
                 word_at :size_t 0U
@@ -657,6 +658,7 @@ immutable:
                             flow := Interpreter\flows\memory
                             continue
                         place@ := (cast: (@) (cast: (uintptr_t) answer\magnitude))
+                        held[count] := (cast: (@) place)
                         actuals[count] := (cast: (@) place)
                     else:
                         class_name :@char (cast: (@char) Memory\count_size\allocate(word_at - from + 1U 1U))
@@ -698,8 +700,9 @@ immutable:
                     Memory\address\free(failed)
                 j :size_t 0U
                 while: j < length(holder)
-                    Memory\address\free(actuals[j])
+                    Memory\address\free(held[j])
                     j := j + 1U
+                Memory\address\free(held)
                 Memory\address\free(actuals)
                 return: flow
         ---

@@ -1,0 +1,47 @@
+include: "<stddef.h>"
+
+# A PATH TO A NAMED BLOCK (LMX_semantics 6.2.1: «Resolve visible names and paths in their context»; 25 December 2026). The number of the check that failed
+BpM:
+    f: 4 * 5
+    g: f + 1
+    k :int 7
+    Inner:
+        w: g * 2
+
+BpF: 100 + 1
+
+BpS:
+    # a place with the name of a block that stands elsewhere is that place
+    BpF :int 3
+    return: int
+    own:
+        return: BpF
+
+BlockPath:
+    import: @layout
+    return: int
+    run:
+        if: BpM\f + 1 != 21
+            return: 1
+        if: 10 * BpM\g != 210
+            return: 2
+        if: BpM\Inner\w != 42
+            return: 3
+        if: BpM\k + BpM\f != 27
+            return: 4
+        if: BpS\BpF + BpF != 104
+            return: 5
+        if: BpS\own() != 3
+            return: 6
+        x :int BpM\f
+        x += BpM\g
+        if: x != 41
+            return: 7
+        # a local with the name of the block does not change what the path means
+        f :int 1
+        if: BpM\g + f != 22
+            return: 8
+        if: -BpM\f != 0 - 20
+            return: 9
+        return: 0
+end: BlockPath

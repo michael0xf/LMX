@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+BqM:
+    k :int 2
+    h: k * 3
+
+RefusedBlockPath:
+    import: @layout
+    return: int
+    run:
+        return: BqM\h + 1
+end: RefusedBlockPath

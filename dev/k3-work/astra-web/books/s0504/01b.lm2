@@ -1,0 +1,11 @@
+State:
+    seen :int 0
+Target:
+    argument :int
+    x :int 4
+Probe:
+    return: int
+    run:
+        j :int 8
+        Target\x: j
+        return: State\seen

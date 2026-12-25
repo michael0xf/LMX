@@ -1,0 +1,10 @@
+Library:
+    return: int
+    read:
+        return: 4
+    read:
+        return: 8
+Probe:
+    return: int
+    run:
+        return: Library\(0)read()

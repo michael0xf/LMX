@@ -1,0 +1,9 @@
+Model:
+    x :int 1
+Holder:
+    Model:
+        x :int 9
+Probe:
+    return: int
+    run:
+        return: Holder\Model\x

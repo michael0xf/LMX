@@ -1,0 +1,13 @@
+A:
+    return: int
+    read:
+        return: 6
+B:
+    return: int
+    read:
+        return: 9
+Probe:
+    return: int
+    run:
+        import: @A @B
+        return: read()

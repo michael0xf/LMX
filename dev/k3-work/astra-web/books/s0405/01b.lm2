@@ -1,0 +1,9 @@
+Object:
+    int:
+        count := 1
+        limit := 12
+Probe:
+    return: int
+    run:
+        Object\int[0] := 7
+        return: Object\int\limit

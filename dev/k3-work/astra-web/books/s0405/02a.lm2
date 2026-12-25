@@ -1,0 +1,9 @@
+Three:
+    int: a b c := 1
+    return: int
+    read:
+        return: a + b + c
+Probe:
+    return: int
+    run:
+        return: Three\read(2 3)

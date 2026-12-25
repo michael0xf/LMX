@@ -18,3 +18,15 @@ own samples, so under 1 %). **What the printers of C ask of the graph they get:*
 the disabled mark. **No position in the source and no comment** (the matches of «position» in l1_headers are places of
 its own stack). So nothing they need is in the text and not in cells; to hand cells over, the walk would have to build
 Structures where it now writes text, which is its every writing place: not a small change.
+
+## Memory: what holds the peak, and does the printer look back (count only; fable_pc's question)
+
+**The peak (379 MB, tool 213) is the three readings:** arena bytes asked by the Reader per whole document: lmx.lmx
+132 MB, the sources 127 MB, the walk's L1 text 113 MB (372 together; an arena gives no single record back).
+
+**The printer looks back.** `L1Unit write` walks the methods' graph four times (the methods' heads for prototypes, the
+tables of the methods, the function bodies, the native thunks) and every function body is printed with
+`unit_declarations := declarations`, the whole declarations graph (also the TLS registry and the receivers' texts). So
+the declarations (the small text) stay whole; the methods (the 3.99 MB text, nearly all of the 113 MB) could be read in
+pieces only if the heads were kept from a first reading (an arena of their own for a piece, given back after it), or
+read twice. Within one method's body nothing asks another method's body.

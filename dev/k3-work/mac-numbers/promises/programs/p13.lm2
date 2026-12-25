@@ -1,0 +1,10 @@
+# P13 (sentence B08): x :real 1.5 ; x **= 2 gives 2.25.
+# Exit 0 where the value is the expected one, 1 where it is another. packages: numbers;
+P13:
+    return: int
+    run:
+        x :real 1.5
+        x **= 2
+        if: x != 2.25
+            return: 1
+        return: 0

@@ -1,0 +1,11 @@
+include: "<stdio.h>"
+
+# P18 (sentence B09): record: x :bigint 2; x ** -1. Prints whether the value is 0; the refusal is the answer if the tool refuses.
+# Exit 0 where the value is the expected one, 1 where it is another. packages: numbers;
+P18:
+    return: int
+    run:
+        x :bigint 2
+        y :bigint x ** -1
+        c.fprintf(c.stderr "P18 2 ** -1 is 0: %d\n" (cast: (int) (y = 0)))
+        return: 0

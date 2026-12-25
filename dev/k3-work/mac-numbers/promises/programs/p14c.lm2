@@ -1,0 +1,13 @@
+include: "<stdio.h>"
+
+# P14C (sentence B08): record: r :real 7.5; r %= 2 (real). The value is printed; exit 0 where it ran.
+# Exit 0 where the value is the expected one, 1 where it is another. packages: numbers;
+P14C:
+    return: int
+    run:
+        r :real 7.5
+        r %= 2
+        out :[64]char
+        Real\real_to_text\write(r @out[0])
+        c.fprintf(c.stderr "P14c r %%= 2 gives %s\n" @out[0])
+        return: 0

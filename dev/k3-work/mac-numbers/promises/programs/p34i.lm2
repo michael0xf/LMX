@@ -1,0 +1,33 @@
+# P34I (letter form, sentence B08): a :[2]bigint; a[1] := 10; a[1] **= 30; a[1] % 7 = 1 (true), by a letter.
+# The method is called by a letter, as programs/interpreter_bigint.lm2 does it: the letter is posted with ask, and its answer is
+# checked by Count\got\put. good is 1 where the value is the expected one; the root call ends with 0 then. packages: numbers;
+Count:
+    good :int 0
+    arr:
+        return: bigint
+        run:
+            a :[2]bigint
+            a[1] := 10
+            a[1] **= 30
+            return: a[1] % 7
+    got:
+        d :bigint
+        put:
+            if: d = 1
+                Count\good := Count\good + 1
+Counted:
+    n :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        post:
+            ask:
+                me\Count\arr\run()
+            answer:
+                Count\got\put
+        if: Counted\n < 400 && Count\good != 1
+            sys.endturn()
+        Platform.text_code\line("good", Count\good)
+        return: (cast: (int) (Count\good != 1))
+Counted\go()

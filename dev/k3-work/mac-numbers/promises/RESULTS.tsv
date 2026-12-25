@@ -1,0 +1,38 @@
+id	compiled	interpreted	note
+P01	holds	-	
+P02	refused, words wrong: an operator stands where its operand is missing	-	book :205: bigint is to be chosen for an unsuffixed number; a literal above 2^64 without a typed place is refused (P02c, 7 % 5, holds)
+P03	holds	-	
+P04	holds	holds	
+P05	NOT A REFUSAL: the C does not build (TinyCC: invalid operand types)	refused: a place of this TYPE is not interpreted yet	real signs are slice 2, not on main
+P06	holds	-	
+P07	holds	holds	
+P08	holds	holds	
+P09	holds	holds	
+P10	holds	holds	
+P11	holds	refused (words wrong: says the library is missing, it is there): number.power	decimal **=
+P12	holds	refused (words wrong): number.bigint	bigint **=
+P13	refused: a power of this TYPE **= is not written	refused: a place of this TYPE is not interpreted yet	real **=
+P14a	refused: no row for this sign and these TYPEs: decimal %=	refused: the same	
+P14b	holds	refused: a call of a function of C that the program's own text does not call this way	
+P14c	refused: an operation whose operands only a conversion joins %=	refused: a place of this TYPE is not interpreted yet	
+P15	value recorded (int 2 ** -1)	refused: a call of a function of C that the program's own text does not call this way	
+P16	holds	-	
+P17	refused: a power of a decimal with a fractional exponent is not written	refused: the same	
+P18	value recorded (bigint 2 ** -1)	refused (words wrong): number.bigint	
+P19	holds	refused (words wrong): number.power	
+P20	not held: number.real has no context method (precision, rounding, traps)	-	B07/S07; no program
+P21	not held: number.decimal has no context method (exponent limits, quantize)	-	B07/S07; no program
+P22	holds	holds	
+P23	refused: no route from the TYPE of the actual to the TYPE of the input	refused: no row of the conversion table for these TYPEs: decimal	as the book :257 asks
+P24	holds	holds	
+P25	refused: no route (bigint to an int input)	refused: a place of this TYPE is not interpreted yet	
+P26	refused: no route from the TYPE of the value to the TYPE of the result	refused: a decimal is not taken by a place that is not a decimal	
+P27	holds	holds	
+P28	refused: no common TYPE, bigint and double	refused: no row of the conversion table: bigint	
+P29	refused: no common TYPE, bigint and decimal	refused: no row of the conversion table: decimal	
+P30	NOT A REFUSAL: the C does not build (TinyCC: invalid operand types)	refused: a place of this TYPE is not interpreted yet	real + int; slice 2/3
+P31	refused: no common TYPE, decimal and real	refused: no row of the conversion table: decimal	
+P32	refused: no common TYPE, decimal and double	refused: no row of the conversion table: decimal	
+P33	holds	holds	
+P34	holds	refused (words wrong): number.bigint	
+P35	holds	-	

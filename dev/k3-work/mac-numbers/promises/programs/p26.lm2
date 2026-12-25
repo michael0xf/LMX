@@ -1,0 +1,13 @@
+include: "<stdio.h>"
+P26:
+    return: int
+    give:
+        k :int
+        return: int
+        run:
+            d :decimal 2.5
+            return: d
+    run:
+        r :int P26\give\run(0)
+        c.fprintf(c.stderr "P26 gives %d\n" r)
+        return: 0

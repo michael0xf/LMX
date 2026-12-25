@@ -1,0 +1,34 @@
+include: "<stdio.h>"
+
+# P15I (letter form, sentence B09): record: int 2 ** -1, by a letter.
+# The method is called by a letter, as programs/interpreter_bigint.lm2 does it: the letter is posted with ask, and its answer is
+# checked by Count\got\put. good is 1 where the value is the expected one; the root call ends with 0 then. packages: numbers;
+Count:
+    good :int 0
+    pw:
+        return: int
+        run:
+            n :int 2
+            k :int -1
+            return: n ** k
+    got:
+        d :int
+        put:
+            c.fprintf(c.stderr "P15i 2 ** -1 gives %d\n" d)
+            Count\good := Count\good + 1
+Counted:
+    n :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        post:
+            ask:
+                me\Count\pw\run()
+            answer:
+                Count\got\put
+        if: Counted\n < 400 && Count\good != 1
+            sys.endturn()
+        Platform.text_code\line("good", Count\good)
+        return: (cast: (int) (Count\good != 1))
+Counted\go()

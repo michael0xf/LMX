@@ -1,0 +1,13 @@
+include: "<stdio.h>"
+
+# P14A (sentence B08): record: d :decimal 7.5; d %= 2 (decimal). The value is printed; exit 0 where it ran.
+# Exit 0 where the value is the expected one, 1 where it is another. packages: numbers;
+P14A:
+    return: int
+    run:
+        d :decimal 7.5
+        d %= 2
+        text :[64]char
+        Decimal\decimal_to_text\write(d @text[0])
+        c.fprintf(c.stderr "P14a d %%= 2 gives %s\n" @text[0])
+        return: 0

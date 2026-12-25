@@ -1,0 +1,13 @@
+include: "<stdio.h>"
+
+# P05 (sentence B03): record: r :real 0.1; which holds, r + 0.2 = 0.3 or r + 0.2 != 0.3 (113 bits is not exact for 0.1). The answer is printed; exit 0 where it ran.
+# Exit 0 where the value is the expected one, 1 where it is another. packages: numbers;
+P05:
+    return: int
+    run:
+        r :real 0.1
+        equal :int 0
+        if: r + 0.2 = 0.3
+            equal := 1
+        c.fprintf(c.stderr "P05 r + 0.2 = 0.3 holds: %d\n" equal)
+        return: 0

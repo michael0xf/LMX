@@ -1,0 +1,6 @@
+P02C:
+    return: int
+    run:
+        if: 7 % 5 != 2
+            return: 1
+        return: 0

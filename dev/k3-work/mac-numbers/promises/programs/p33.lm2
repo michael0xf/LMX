@@ -1,0 +1,11 @@
+# P33 (sentence B08): a :[2]decimal ; a[0] := 1.5 ; a[0] += 2 ; a[0] = 3.5 (true).
+# Exit 0 where the value is the expected one, 1 where it is another. packages: numbers;
+P33:
+    return: int
+    run:
+        a :[2]decimal
+        a[0] := 1.5
+        a[0] += 2
+        if: a[0] != 3.5
+            return: 1
+        return: 0

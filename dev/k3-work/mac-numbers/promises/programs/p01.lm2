@@ -1,0 +1,9 @@
+# P01 (sentence B03): x :bigint 123456789012345678901234567890 then x - 123456789012345678901234567889 = 1 (true).
+# Exit 0 where the value is the expected one, 1 where it is another. packages: numbers;
+P01:
+    return: int
+    run:
+        x :bigint 123456789012345678901234567890
+        if: x - 123456789012345678901234567889 != 1
+            return: 1
+        return: 0

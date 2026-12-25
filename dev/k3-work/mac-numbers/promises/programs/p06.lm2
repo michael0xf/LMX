@@ -1,0 +1,10 @@
+# P06 (sentence S03): a :double 0.1 ; b :float 0.1f ; a != b (true): the program returns 1 where they are equal.
+# Exit 0 where the value is the expected one, 1 where it is another. packages: numbers;
+P06:
+    return: int
+    run:
+        a :double 0.1
+        b :float 0.1f
+        if: a = b
+            return: 1
+        return: 0

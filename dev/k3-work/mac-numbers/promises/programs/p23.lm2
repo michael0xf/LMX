@@ -1,0 +1,13 @@
+P23:
+    return: int
+    plus:
+        d :decimal
+        return: decimal
+        run:
+            return: d + 1
+    run:
+        x :double 2.5
+        r :decimal P23\plus\run(x)
+        if: r != 3.5
+            return: 1
+        return: 0

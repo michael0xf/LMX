@@ -1,0 +1,12 @@
+include: "<stdio.h>"
+
+# P15 (sentence B09): record: int 2 ** -1 (the numeric contract; power_signs.lm2 tests x ** -2 != 0). The value is printed.
+# Exit 0 where the value is the expected one, 1 where it is another. packages: numbers;
+P15:
+    return: int
+    run:
+        n :int 2
+        k :int -1
+        v :int n ** k
+        c.fprintf(c.stderr "P15 2 ** -1 gives %d\n" v)
+        return: 0

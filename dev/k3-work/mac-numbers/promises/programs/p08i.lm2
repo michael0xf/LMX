@@ -1,0 +1,30 @@
+# P08I (letter form, sentence B05): -2 ** 2 = -4, by a letter.
+# The method is called by a letter, as programs/interpreter_bigint.lm2 does it: the letter is posted with ask, and its answer is
+# checked by Count\got\put. good is 1 where the value is the expected one; the root call ends with 0 then. packages: numbers;
+Count:
+    good :int 0
+    calc:
+        return: int
+        run:
+            return: -2 ** 2
+    got:
+        d :int
+        put:
+            if: d = -4
+                Count\good := Count\good + 1
+Counted:
+    n :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        post:
+            ask:
+                me\Count\calc\run()
+            answer:
+                Count\got\put
+        if: Counted\n < 400 && Count\good != 1
+            sys.endturn()
+        Platform.text_code\line("good", Count\good)
+        return: (cast: (int) (Count\good != 1))
+Counted\go()

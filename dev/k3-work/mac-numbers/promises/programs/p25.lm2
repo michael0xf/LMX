@@ -1,0 +1,13 @@
+P25:
+    return: int
+    plus:
+        n :int
+        return: int
+        run:
+            return: n + 1
+    run:
+        b :bigint 7
+        r :int P25\plus\run(b)
+        if: r != 8
+            return: 1
+        return: 0

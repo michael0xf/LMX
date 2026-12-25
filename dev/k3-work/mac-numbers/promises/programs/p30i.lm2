@@ -1,0 +1,31 @@
+# P30I (letter form, sentence :649): r :real 1.5; r + 1: 2.5, or refused (recorded), by a letter.
+# The method is called by a letter, as programs/interpreter_bigint.lm2 does it: the letter is posted with ask, and its answer is
+# checked by Count\got\put. good is 1 where the value is the expected one; the root call ends with 0 then. packages: numbers;
+Count:
+    good :int 0
+    plus:
+        r :real
+        return: real
+        run:
+            return: r + 1
+    got:
+        d :real
+        put:
+            if: d = 2.5
+                Count\good := Count\good + 1
+Counted:
+    n :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        post:
+            ask:
+                me\Count\plus\run(1.5)
+            answer:
+                Count\got\put
+        if: Counted\n < 400 && Count\good != 1
+            sys.endturn()
+        Platform.text_code\line("good", Count\good)
+        return: (cast: (int) (Count\good != 1))
+Counted\go()

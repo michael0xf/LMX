@@ -1,0 +1,10 @@
+# P31 (sentence :649): r :real 1; d :decimal 2; r + d: refused (no common TYPE).
+# Exit 0 where the value is the expected one, 1 where it is another. packages: numbers;
+P31:
+    return: int
+    run:
+        r :real 1
+        d :decimal 2
+        if: r + d != 3
+            return: 1
+        return: 0

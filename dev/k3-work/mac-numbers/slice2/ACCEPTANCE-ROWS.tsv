@@ -1,0 +1,2 @@
+real_signs	real_signs.lm2	RealSigns\run	0	packages: number; the signs of real: + - * /, comparisons with NaN, op=, ++ --, unary
+real_decimal_refused	real_decimal_refused.lm2	RealDecimal\run	refused:11 there is no common TYPE for these two: decimal and real in RealDecimal\run	packages: number; no common TYPE of a decimal and a real

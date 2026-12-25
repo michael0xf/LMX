@@ -1,0 +1,8 @@
+# P16 (sentence B09): int 0 ** 0 = 1 (C pow).
+# Exit 0 where the value is the expected one, 1 where it is another. packages: numbers;
+P16:
+    return: int
+    run:
+        if: 0 ** 0 != 1
+            return: 1
+        return: 0

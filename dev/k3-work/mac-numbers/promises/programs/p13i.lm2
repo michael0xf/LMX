@@ -1,0 +1,32 @@
+# P13I (letter form, sentence B08): x :real 1.5; x **= 2 gives 2.25, by a letter.
+# The method is called by a letter, as programs/interpreter_bigint.lm2 does it: the letter is posted with ask, and its answer is
+# checked by Count\got\put. good is 1 where the value is the expected one; the root call ends with 0 then. packages: numbers;
+Count:
+    good :int 0
+    sq:
+        x :real
+        return: real
+        run:
+            x **= 2
+            return: x
+    got:
+        d :real
+        put:
+            if: d = 2.25
+                Count\good := Count\good + 1
+Counted:
+    n :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        post:
+            ask:
+                me\Count\sq\run(1.5)
+            answer:
+                Count\got\put
+        if: Counted\n < 400 && Count\good != 1
+            sys.endturn()
+        Platform.text_code\line("good", Count\good)
+        return: (cast: (int) (Count\good != 1))
+Counted\go()

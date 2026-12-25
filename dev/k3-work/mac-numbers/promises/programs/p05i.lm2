@@ -1,0 +1,33 @@
+include: "<stdio.h>"
+
+# P05I (letter form, sentence B03): record: r :real 0.1, which holds, r + 0.2 = 0.3 or r + 0.2 != 0.3.
+# The method is called by a letter, as programs/interpreter_bigint.lm2 does it: the letter is posted with ask, and its answer is
+# checked by Count\got\put. good is 1 where the value is the expected one; the root call ends with 0 then. packages: numbers;
+Count:
+    good :int 0
+    sum:
+        r :real
+        return: real
+        run:
+            return: r + 0.2
+    got:
+        d :real
+        put:
+            c.fprintf(c.stderr "P05I r + 0.2 = 0.3 holds: %d\n" (cast: (int) (d = 0.3)))
+            Count\good := Count\good + 1
+Counted:
+    n :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        post:
+            ask:
+                me\Count\sum\run(0.1)
+            answer:
+                Count\got\put
+        if: Counted\n < 400 && Count\good != 1
+            sys.endturn()
+        Platform.text_code\line("good", Count\good)
+        return: (cast: (int) (Count\good != 1))
+Counted\go()

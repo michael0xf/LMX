@@ -1,0 +1,27 @@
+include: "<stddef.h>"
+include: "<string.h>"
+
+# P35 (sentence S06): each library method called by its name once: Decimal, BigInt, Real, Power (at a969885c2 the names are these; number.* after kernel 211).
+# Exit 0 where the value is the expected one, 1 where it is another. packages: numbers;
+P35:
+    return: int
+    run:
+        a :decimal 0.1
+        b :decimal 0.2
+        s :decimal number.decimal\left_right_to_decimal\add(a b)
+        if: s != 0.3
+            return: 1
+        x :bigint 2
+        y :bigint 3
+        t :bigint number.bigint\left_right_to_bigint\add(x y)
+        if: t != 5
+            return: 2
+        r :int number.power\case\int\by(2 3)
+        if: r != 8
+            return: 3
+        v :real 0.5
+        out :[64]char
+        number.real\real_to_text\write(v @out[0])
+        if: c.strcmp(@out[0] "0.5") != 0
+            return: 4
+        return: 0

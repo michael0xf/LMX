@@ -1,0 +1,9 @@
+# P27 (sentence :649): d :decimal 1.5 ; d + 1 = 2.5 (true).
+# Exit 0 where the value is the expected one, 1 where it is another. packages: numbers;
+P27:
+    return: int
+    run:
+        d :decimal 1.5
+        if: d + 1 != 2.5
+            return: 1
+        return: 0

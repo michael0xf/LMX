@@ -1,0 +1,10 @@
+# P32 (sentence :649): x :double 0.5; d :decimal 1; x + d: refused (recorded).
+# Exit 0 where the value is the expected one, 1 where it is another. packages: numbers;
+P32:
+    return: int
+    run:
+        x :double 0.5
+        d :decimal 1
+        if: x + d != 1.5
+            return: 1
+        return: 0

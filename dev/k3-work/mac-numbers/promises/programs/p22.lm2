@@ -1,0 +1,12 @@
+P22:
+    return: int
+    plus:
+        d :decimal
+        return: decimal
+        run:
+            return: d + 1
+    run:
+        r :decimal P22\plus\run(3)
+        if: r != 4
+            return: 1
+        return: 0

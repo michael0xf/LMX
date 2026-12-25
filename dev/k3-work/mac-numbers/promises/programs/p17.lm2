@@ -1,0 +1,13 @@
+include: "<stdio.h>"
+
+# P17 (sentence B09): record: x :decimal 2; x ** 0.5. The value is printed, or the refusal is the answer.
+# Exit 0 where the value is the expected one, 1 where it is another. packages: numbers;
+P17:
+    return: int
+    run:
+        x :decimal 2
+        y :decimal x ** 0.5
+        text :[64]char
+        Decimal\decimal_to_text\write(y @text[0])
+        c.fprintf(c.stderr "P17 2 ** 0.5 gives %s\n" @text[0])
+        return: 0

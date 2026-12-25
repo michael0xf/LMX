@@ -1,0 +1,39 @@
+include: "<stdio.h>"
+
+# P32I (letter form, sentence :649): x :double 0.5; d :decimal 1; x + d: refused (recorded), by a letter.
+# The method is called by a letter, as programs/interpreter_bigint.lm2 does it: the letter is posted with ask, and its answer is
+# checked by Count\got\put. good is 1 where the value is the expected one; the root call ends with 0 then. packages: numbers;
+Count:
+    good :int 0
+    mix:
+        x :double
+        d :decimal
+        return: decimal
+        run:
+            return: x + d
+    from:
+        return: decimal
+        run:
+            x :double 0.5
+            return: Count\mix\run(x, 1)
+    got:
+        d :decimal
+        put:
+            c.fprintf(c.stderr "P32i x + d gives %d\n" (cast: (int) (d = 1)))
+            Count\good := Count\good + 1
+Counted:
+    n :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        post:
+            ask:
+                me\Count\from\run()
+            answer:
+                Count\got\put
+        if: Counted\n < 400 && Count\good != 1
+            sys.endturn()
+        Platform.text_code\line("good", Count\good)
+        return: (cast: (int) (Count\good != 1))
+Counted\go()

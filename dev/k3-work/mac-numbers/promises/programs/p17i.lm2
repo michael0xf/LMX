@@ -1,0 +1,35 @@
+include: "<stdio.h>"
+
+# P17I (letter form, sentence B09): record: x :decimal 2; x ** 0.5, by a letter.
+# The method is called by a letter, as programs/interpreter_bigint.lm2 does it: the letter is posted with ask, and its answer is
+# checked by Count\got\put. good is 1 where the value is the expected one; the root call ends with 0 then. packages: numbers;
+Count:
+    good :int 0
+    pw:
+        return: decimal
+        run:
+            x :decimal 2
+            return: x ** 0.5
+    got:
+        d :decimal
+        put:
+            text :[64]char
+            Decimal\decimal_to_text\write(d @text[0])
+            c.fprintf(c.stderr "P17i 2 ** 0.5 gives %s\n" @text[0])
+            Count\good := Count\good + 1
+Counted:
+    n :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        post:
+            ask:
+                me\Count\pw\run()
+            answer:
+                Count\got\put
+        if: Counted\n < 400 && Count\good != 1
+            sys.endturn()
+        Platform.text_code\line("good", Count\good)
+        return: (cast: (int) (Count\good != 1))
+Counted\go()

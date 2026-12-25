@@ -1,0 +1,10 @@
+# P29 (sentence :649): d :decimal 1; b :bigint 2; d + b: refused, or 3 (recorded).
+# Exit 0 where the value is the expected one, 1 where it is another. packages: numbers;
+P29:
+    return: int
+    run:
+        d :decimal 1
+        b :bigint 2
+        if: d + b != 3
+            return: 1
+        return: 0

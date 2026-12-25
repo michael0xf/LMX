@@ -1,0 +1,8 @@
+Probe:
+    return: int
+    run:
+        result :int 5
+        if: result = 0
+            result := 1
+        return: 2
+        return: result

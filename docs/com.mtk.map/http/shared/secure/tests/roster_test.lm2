@@ -1,0 +1,26 @@
+RosterCheck:
+    start:
+        return: int
+        run:
+            if: MixRoster.start\init() = 0
+                return: 1
+            if: MixRoster.issue\create(1 2 5) = 0 || MixRoster.issue\create(2 3 1) = 0
+                return: 2
+            if: MixRoster.user\rights(3) != 1
+                return: 3
+            if: MixRoster.withdraw\revoke(1 2) != 1 || MixRoster.user\rights(3) != 0
+                return: 4
+            if: MixRoster.issue\create(1 2 7) || MixRoster.issue\create(1 2 5) = 0
+                return: 5
+            if: MixRoster.user\rights(3) != 0 || MixRoster.issue\create(2 3 5)
+                return: 6
+            if: MixRoster.issue\create(2 3 3) || MixRoster.issue\create(2 3 1) = 0
+                return: 7
+            if: MixRoster.issue\create(3 4 1) || MixRoster.withdraw\revoke(3 2) != 0
+                return: 8
+            if: MixRoster.withdraw\revoke(2 3) != 1 || MixRoster.user\rights(3) != 0
+                return: 9
+            if: MixRoster.issue\create(1 4 2) = 0 || MixRoster.user\rights(4) != 2
+                return: 10
+            c.puts("PASS: strict subset, cascade, regrant, issuer, write without read")
+            return: 0

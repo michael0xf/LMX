@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# v_call_printf_int_count.lm2 (mac-haiku, for mac, 24 December 2026): printf with an int: the count of characters it returns (value 42 and a newline: 9). The entry is the method run of the group CCallPrintfIntCountForm; the exit code of the
+# compiled program is the value it returns (gen_cases.py). Compiled, not interpreted.
+CCallPrintfIntCountForm:
+    import: @layout
+    return: int
+    run:
+        x :int 42
+        n :int c.printf("value %d\n" x)
+        return: n

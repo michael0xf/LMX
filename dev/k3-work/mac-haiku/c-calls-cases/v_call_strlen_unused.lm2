@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# v_call_strlen_unused.lm2 (mac-haiku, for mac, 24 December 2026): a call whose result is not taken (strlen): the program reaches the next line. The entry is the method run of the group CCallStrlenUnusedForm; the exit code of the
+# compiled program is the value it returns (gen_cases.py). Compiled, not interpreted.
+CCallStrlenUnusedForm:
+    import: @layout
+    return: int
+    run:
+        a :@char (cast: (@char) "hello")
+        c.strlen(a)
+        return: 1

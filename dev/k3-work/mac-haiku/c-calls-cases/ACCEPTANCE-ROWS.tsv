@@ -1,0 +1,21 @@
+# name	file	entry	expected	note
+v_call_printf_int_count	v_call_printf_int_count.lm2	CCallPrintfIntCountForm\run	9	mac-haiku: compiled; the exit code is the value of the method: printf with an int: the count of characters it returns (value 42 and a newline: 9)
+c_call_printf_int_count	c_call_printf_int_count.lm2	CCallPrintfIntCount\run	0	mac-haiku: the interpreter runs the method (printf with an int: the count of characters it returns (value 42 and a newline: 9)); a failure returns 1
+v_call_printf_double	v_call_printf_double.lm2	CCallPrintfDoubleForm\run	4	mac-haiku: compiled; the exit code is the value of the method: printf with a double: the count it returns (2.5 and a newline: 4)
+c_call_printf_double	c_call_printf_double.lm2	CCallPrintfDouble\run	0	mac-haiku: the interpreter runs the method (printf with a double: the count it returns (2.5 and a newline: 4)); a failure returns 2
+v_call_printf_string	v_call_printf_string.lm2	CCallPrintfStringForm\run	4	mac-haiku: compiled; the exit code is the value of the method: printf with a string: the count it returns (abc and a newline: 4)
+c_call_printf_string	c_call_printf_string.lm2	CCallPrintfString\run	0	mac-haiku: the interpreter runs the method (printf with a string: the count it returns (abc and a newline: 4)); a failure returns 3
+v_call_printf_plain	v_call_printf_plain.lm2	CCallPrintfPlainForm\run	6	mac-haiku: compiled; the exit code is the value of the method: printf without arguments beyond the format: the count it returns (plain and a newline: 6)
+c_call_printf_plain	c_call_printf_plain.lm2	CCallPrintfPlain\run	0	mac-haiku: the interpreter runs the method (printf without arguments beyond the format: the count it returns (plain and a newline: 6)); a failure returns 4
+v_call_snprintf_buffer	v_call_snprintf_buffer.lm2	CCallSnprintfBufferForm\run	1	mac-haiku: compiled; the exit code is the value of the method: snprintf into a buffer: the buffer holds the text (checked by strcmp with it, = 0)
+c_call_snprintf_buffer	c_call_snprintf_buffer.lm2	CCallSnprintfBuffer\run	0	mac-haiku: the interpreter runs the method (snprintf into a buffer: the buffer holds the text (checked by strcmp with it, = 0)); a failure returns 5
+v_call_strcmp_ne	v_call_strcmp_ne.lm2	CCallStrcmpNeForm\run	1	mac-haiku: compiled; the exit code is the value of the method: strcmp of two different texts: the comparison != 0 holds
+c_call_strcmp_ne	c_call_strcmp_ne.lm2	CCallStrcmpNe\run	0	mac-haiku: the interpreter runs the method (strcmp of two different texts: the comparison != 0 holds); a failure returns 6
+v_call_strcmp_eq	v_call_strcmp_eq.lm2	CCallStrcmpEqForm\run	1	mac-haiku: compiled; the exit code is the value of the method: strcmp of two equal texts: the comparison = 0 holds
+c_call_strcmp_eq	c_call_strcmp_eq.lm2	CCallStrcmpEq\run	0	mac-haiku: the interpreter runs the method (strcmp of two equal texts: the comparison = 0 holds); a failure returns 7
+v_call_puts	v_call_puts.lm2	CCallPutsForm\run	1	mac-haiku: compiled; the exit code is the value of the method: puts: its result is non-negative by the standard, so the comparison n >= 0 holds
+c_call_puts	c_call_puts.lm2	CCallPuts\run	0	mac-haiku: the interpreter runs the method (puts: its result is non-negative by the standard, so the comparison n >= 0 holds); a failure returns 8
+v_call_strlen_unused	v_call_strlen_unused.lm2	CCallStrlenUnusedForm\run	1	mac-haiku: compiled; the exit code is the value of the method: a call whose result is not taken (strlen): the program reaches the next line
+c_call_strlen_unused	c_call_strlen_unused.lm2	CCallStrlenUnused\run	0	mac-haiku: the interpreter runs the method (a call whose result is not taken (strlen): the program reaches the next line); a failure returns 9
+c_foreign_unknown	c_foreign_unknown.lm2	CCallForeignUnknown\run	0	mac-haiku: a foreign text read at run time (the text calls c.toupper, a function the program has no line for); refused with the words of mac, exactly; a failure returns 10
+c_foreign_type	c_foreign_type.lm2	CCallForeignType\run	0	mac-haiku: a foreign text read at run time (the text calls c.printf with a ulonglong argument); refused with the words of mac, exactly; a failure returns 11

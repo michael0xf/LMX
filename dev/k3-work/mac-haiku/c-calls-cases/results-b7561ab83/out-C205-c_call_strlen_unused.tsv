@@ -1,0 +1,2 @@
+case	expected	got	note
+C205-c_call_strlen_unused	0	0	mac-haiku: the interpreter runs the method (a call whose result is not taken (strlen): the program reaches the next line); a failure returns 9

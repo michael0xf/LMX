@@ -1,7 +1,7 @@
 include: "<stdio.h>"
 include: "<string.h>"
 
-# programs/sodium_vectors.lm2 (mac-haiku, 24 December 2026): the vectors of the sodium package, written in L2 with the package's module Sodium
+# tests/sodium_vectors.lm2 (mac-haiku, 24 December 2026): the vectors of the sodium package, written in L2 with the package's module Sodium
 # (sodium.lm2, which starts the library). Every check computes a value from fixed bytes (hex text decoded by sodium_hex2bin), writes it as hex
 # (sodium_bin2hex) and compares it with the published hex. Exit 0 where all pass; otherwise the number of the first check that fails:
 #   1 the library does not start; 2 a hex text does not decode; 3 Poly1305, RFC 8439 section 2.5.2; 4 HChaCha20, draft-irtf-cfrg-xchacha-03

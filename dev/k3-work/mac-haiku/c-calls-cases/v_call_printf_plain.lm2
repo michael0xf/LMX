@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+# v_call_printf_plain.lm2 (mac-haiku, for mac, 24 December 2026): printf without arguments beyond the format: the count it returns (plain and a newline: 6). The entry is the method run of the group CCallPrintfPlainForm; the exit code of the
+# compiled program is the value it returns (gen_cases.py). Compiled, not interpreted.
+CCallPrintfPlainForm:
+    import: @layout
+    return: int
+    run:
+        n :int c.printf("plain\n")
+        return: n

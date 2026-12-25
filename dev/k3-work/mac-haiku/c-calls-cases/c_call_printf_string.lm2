@@ -1,0 +1,63 @@
+include: "<stddef.h>"
+
+# c_call_printf_string.lm2 (mac-haiku, for mac, 24 December 2026): printf with a string: the count it returns (abc and a newline: 4). The method run of the group CCallPrintfStringForm of this program (gen_cases.py);
+# the harness own_expected of the sample runs it through the interpreter and compares the value with the expected one. A failure returns
+# 3, the number of this case.
+CCallPrintfStringForm:
+    import: @layout
+    return: int
+    run:
+        s :@char (cast: (@char) "abc")
+        n :int c.printf("%s\n" s)
+        return: n
+CCallPrintfString:
+    import: @layout
+    own_expected:
+        group_name :@char
+        method_name :@char
+        expected :ulonglong
+        return: int
+        # 1 where the interpreter gives the expected known value of the method of the program's own graph
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            group :@@ Walk\arena_named_to_ref_ref\found(arena graph Names\arena_bytes_count\find(arena group_name Memory\text\measure(group_name)))
+            if: group = 0
+                Platform\text\line("the group of the method is not in the program")
+                return: 0
+            method :@@ Walk\arena_named_to_ref_ref\found(arena (cast: (@KernelLmx) group@) Names\arena_bytes_count\find(arena method_name Memory\text\measure(method_name)))
+            if: method = 0
+                Platform\text\line("the method is not in its group")
+                return: 0
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena (cast: (@KernelLmx) group@) (cast: (@KernelLmx) method@) 0 value @rule 0 0)
+            # a turn of the run that ended (sys.endturn, or a stop of the Thread) is `ended`, never a value: until the interpreter answers ended for it,
+            # it answers returned with a known 0, and the arena's flag tells the turn apart
+            if: arena\turn_ended != 0
+                flow := Interpreter\flows\ended
+            right :int (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            # a value with a sign is not the expected one, whatever its magnitude: StaticValue keeps the sign apart, in negative
+            if: right != 0 && value\negative != 0
+                right := 0
+                Platform\text\line("the value is negative")
+            if: right = 0
+                if: flow = Interpreter\flows\ended
+                    Platform\text\line("ended")
+                if: rule != 0
+                    Platform\text\line(rule)
+                if: rule = 0 && flow != Interpreter\flows\ended && value\negative = 0
+                    c.printf("no value of the expected one: flow %d, state %d, magnitude %llu, expected %llu\n" flow value\state value\magnitude expected)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        never :int 0
+        if: never != 0
+            CCallPrintfStringForm\run()
+        if: CCallPrintfString\own_expected\gives("CCallPrintfStringForm" "run" 4ULL) = 0
+            return: 3
+        return: 0
+end: CCallPrintfString

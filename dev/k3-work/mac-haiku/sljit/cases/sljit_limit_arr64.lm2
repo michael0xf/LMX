@@ -1,0 +1,40 @@
+include: "<stddef.h>"
+
+# a local Array of 64 axes: one axis more than the old limit 63
+SljitLimitArr64:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "Probe:\n    g_arr:\n        return: int\n        arr:\n            a :[1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1][1]int\n            return: 7\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 2
+        made :@KernelLmx sys.translate(graph)
+        if: made = 0
+            return: 3
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) != 0U || answer\l1 = 0
+            return: 4
+        lowered :@KernelLmx sys.fromLmx(arena answer\l1)
+        if: lowered = 0
+            return: 5
+        n0 :@KernelLmx SljitEmit\node_word\named(lowered "Probe")
+        if: n0 = 0
+            return: 6
+        n1 :@KernelLmx SljitEmit\node_word\named(n0 "g_arr")
+        if: n1 = 0
+            return: 6
+        method :@KernelLmx SljitEmit\node_word\named(n1 "arr")
+        if: method = 0
+            return: 7
+        fault :int 0
+        code :@ SljitEmit\method\compile(n1, method, @fault)
+        if: code = 0 || fault != 0
+            return: 40 + fault
+        f :@S code
+        if: f() != 7
+            return: 60
+        return: 0
+end: SljitLimitArr64

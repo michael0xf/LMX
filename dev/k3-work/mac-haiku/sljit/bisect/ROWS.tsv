@@ -1,0 +1,7 @@
+# bisect rows of the control case (a translation refusal, exit 15, is the question)
+bis_b0_arena	sljit_limit_b0_arena.lm2	SljitLimitLayers32\run	0	packages: sljit; bisect of the control case
+bis_b1_nodigits	sljit_limit_b1_nodigits.lm2	SljitLimitLayers\run	0	packages: sljit; bisect of the control case
+bis_b2_nocall	sljit_limit_b2_nocall.lm2	SljitLimitLayers32\run	0	packages: sljit; bisect of the control case
+bis_b3_nonav	sljit_limit_b3_nonav.lm2	SljitLimitLayers32\run	0	packages: sljit; bisect of the control case
+bis_b4_shortsrc	sljit_limit_b4_shortsrc.lm2	SljitLimitLayers32\run	0	packages: sljit; bisect of the control case
+bis_b5_noanswer	sljit_limit_b5_noanswer.lm2	SljitLimitLayers32\run	0	packages: sljit; bisect of the control case

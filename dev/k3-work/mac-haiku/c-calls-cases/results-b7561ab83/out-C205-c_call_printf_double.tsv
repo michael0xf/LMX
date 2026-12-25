@@ -1,0 +1,2 @@
+case	expected	got	note
+C205-c_call_printf_double	0	0	mac-haiku: the interpreter runs the method (printf with a double: the count it returns (2.5 and a newline: 4)); a failure returns 2

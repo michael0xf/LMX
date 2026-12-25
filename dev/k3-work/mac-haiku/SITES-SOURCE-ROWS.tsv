@@ -1,0 +1,4 @@
+сайт	пункт	что это	адрес (открыть в браузере)	что должно быть видно
+GitHub Pages	источник	ссылка на исходник из каталога (html/source-files.json, revision): коммит должен быть на GitHub	https://github.com/michael0xf/LMX/commit/886b99ea1338345209dc5ad2df144b2599fab2a7	страница коммита 886b99ea1 на GitHub, код 200; вторая ревизия b8cd2cf02 по тому же правилу
+GitLab Pages	источник	ссылка на исходник из каталога (html/source-files.json, revision): коммит должен быть на GitHub	https://github.com/michael0xf/LMX/commit/886b99ea1338345209dc5ad2df144b2599fab2a7	страница коммита 886b99ea1 на GitHub, код 200; вторая ревизия b8cd2cf02 по тому же правилу
+Bitbucket (сайт)	источник	ссылка на исходник из каталога (html/source-files.json, revision): коммит должен быть на GitHub	https://github.com/michael0xf/LMX/commit/886b99ea1338345209dc5ad2df144b2599fab2a7	страница коммита 886b99ea1 на GitHub, код 200; вторая ревизия b8cd2cf02 по тому же правилу

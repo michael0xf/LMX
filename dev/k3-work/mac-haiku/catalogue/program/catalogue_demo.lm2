@@ -1,0 +1,16 @@
+include: "<stddef.h>"
+
+# THE PROGRAM of the catalogue check (mac-haiku, 25 December 2026): the entry `CATALOGUE_DEMO\run` calls `CATALOGUE_DEMO\total`, and `total`
+# calls `Shapes\area` of shapes.lm2, the module reached by `import: @Shapes`. Three methods, two calls between them; it returns 0 when
+# the area of 2 by 3 is 6 and the total is 7.
+CATALOGUE_DEMO:
+    import: @layout @Shapes
+    return: int
+    total:
+        inside :int Shapes\area()
+        return: inside + 1
+    run:
+        got :int CATALOGUE_DEMO\total()
+        if: got != 7
+            return: 1
+        return: 0

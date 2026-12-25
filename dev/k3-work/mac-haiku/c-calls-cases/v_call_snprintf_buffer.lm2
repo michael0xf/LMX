@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# v_call_snprintf_buffer.lm2 (mac-haiku, for mac, 24 December 2026): snprintf into a buffer: the buffer holds the text (checked by strcmp with it, = 0). The entry is the method run of the group CCallSnprintfBufferForm; the exit code of the
+# compiled program is the value it returns (gen_cases.py). Compiled, not interpreted.
+CCallSnprintfBufferForm:
+    import: @layout
+    return: int
+    run:
+        buf :[16]char
+        c.snprintf(@buf[0] 16U "n=%d" 7)
+        return: c.strcmp(@buf[0] "n=7") = 0

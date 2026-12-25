@@ -1,0 +1,11 @@
+PASS (a) site parent: rc=0; new commit has the server tip as parent, not the unsent local main; local main moved to it after the push
+PASS (b) no change sends nothing: second run rc=0, server main unchanged, log says nothing was sent
+PASS (c) foreign server tip: rc=1; server main kept the foreign commit; local main and expectation unchanged; log prints both hashes
+PASS (d) dry-run: rc=0; no remote or local ref changed; printed: изменённых файлов 11, пакет 0.00 МБ (1555 байт). Ничего не отправлено, main не сдвинут.
+PASS (e) bb/lmx untouched: rc=0 with the folder read-only; its files, HEAD and remote unchanged; --with-repository=0, bb/lmx code references=0
+PASS (f) link cases: rc=0; both copies (Bitbucket site and GitLab) have the expected root, file, folder, commit and site links
+PASS (g) search-index check: gzip with the old address: rc=1, site not sent; same file without it: rc=0, site sent
+PASS (h) --gitlab sends only GitLab: rc=0; site not sent; GitLab main moved
+PASS (i) reader keeps the published GitHub site: rc=0; const publishedSite kept on the site and on the GitLab mirror; the other GitHub site link localized
+PASS (j) missing published copy stops the run: rc=1; nothing sent: site and GitLab main unchanged; the log names const publishedSite
+RESULT: 10 passed, 0 failed

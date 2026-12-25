@@ -1,0 +1,2 @@
+case	expected	got	note
+C205-c_call_puts	0	0	mac-haiku: the interpreter runs the method (puts: its result is non-negative by the standard, so the comparison n >= 0 holds); a failure returns 8

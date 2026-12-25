@@ -1,0 +1,2 @@
+case	expected	got	note
+C205-c_call_snprintf_buffer	0	0	mac-haiku: the interpreter runs the method (snprintf into a buffer: the buffer holds the text (checked by strcmp with it, = 0)); a failure returns 5

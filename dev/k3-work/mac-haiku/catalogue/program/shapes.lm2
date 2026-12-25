@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+# THE MODULE of the catalogue program (mac-haiku, 25 December 2026). It is a root Structure of its own file: the program reaches it by
+# `import: @Shapes` (catalogue_demo.lm2), and its method `area` is the third method of the rows. The fields are the module's own.
+Shapes:
+    width :int 2
+    height :int 3
+    return: int
+    area:
+        return: width * height

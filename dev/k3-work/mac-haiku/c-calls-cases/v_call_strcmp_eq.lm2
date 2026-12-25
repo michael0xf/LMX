@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# v_call_strcmp_eq.lm2 (mac-haiku, for mac, 24 December 2026): strcmp of two equal texts: the comparison = 0 holds. The entry is the method run of the group CCallStrcmpEqForm; the exit code of the
+# compiled program is the value it returns (gen_cases.py). Compiled, not interpreted.
+CCallStrcmpEqForm:
+    import: @layout
+    return: int
+    run:
+        a :@char (cast: (@char) "abc")
+        b :@char (cast: (@char) "abc")
+        return: c.strcmp(a b) = 0

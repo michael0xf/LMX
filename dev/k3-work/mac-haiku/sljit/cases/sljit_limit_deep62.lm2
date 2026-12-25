@@ -1,0 +1,226 @@
+include: "<stddef.h>"
+
+# a local Array of a Structure 62 levels below Probe: under the old 64-level walk
+SljitLimitDeep62:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "Probe:\n    Leaf:\n        v :int 3\n    ---\n    L1:\n        L2:\n            L3:\n                L4:\n                    L5:\n                        L6:\n                            L7:\n                                L8:\n                                    L9:\n                                        L10:\n                                            L11:\n                                                L12:\n                                                    L13:\n                                                        L14:\n                                                            L15:\n                                                                L16:\n                                                                    L17:\n                                                                        L18:\n                                                                            L19:\n                                                                                L20:\n                                                                                    L21:\n                                                                                        L22:\n                                                                                            L23:\n                                                                                                L24:\n                                                                                                    L25:\n                                                                                                        L26:\n                                                                                                            L27:\n                                                                                                                L28:\n                                                                                                                    L29:\n                                                                                                                        L30:\n                                                                                                                            L31:\n                                                                                                                                L32:\n                                                                                                                                    L33:\n                                                                                                                                        L34:\n                                                                                                                                            L35:\n                                                                                                                                                L36:\n                                                                                                                                                    L37:\n                                                                                                                                                        L38:\n                                                                                                                                                            L39:\n                                                                                                                                                                L40:\n                                                                                                                                                                    L41:\n                                                                                                                                                                        L42:\n                                                                                                                                                                            L43:\n                                                                                                                                                                                L44:\n                                                                                                                                                                                    L45:\n                                                                                                                                                                                        L46:\n                                                                                                                                                                                            L47:\n                                                                                                                                                                                                L48:\n                                                                                                                                                                                                    L49:\n                                                                                                                                                                                                        L50:\n                                                                                                                                                                                                            L51:\n                                                                                                                                                                                                                L52:\n                                                                                                                                                                                                                    L53:\n                                                                                                                                                                                                                        L54:\n                                                                                                                                                                                                                            L55:\n                                                                                                                                                                                                                                L56:\n                                                                                                                                                                                                                                    L57:\n                                                                                                                                                                                                                                        L58:\n                                                                                                                                                                                                                                            L59:\n                                                                                                                                                                                                                                                L60:\n                                                                                                                                                                                                                                                    L61:\n                                                                                                                                                                                                                                                        L62:\n                                                                                                                                                                                                                                                            g_x:\n                                                                                                                                                                                                                                                                return: int\n                                                                                                                                                                                                                                                                x:\n                                                                                                                                                                                                                                                                    arr :[2]Leaf\n                                                                                                                                                                                                                                                                    return: 7\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 2
+        made :@KernelLmx sys.translate(graph)
+        if: made = 0
+            return: 3
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+        if: length(answer\errors) != 0U || answer\l1 = 0
+            return: 4
+        lowered :@KernelLmx sys.fromLmx(arena answer\l1)
+        if: lowered = 0
+            return: 5
+        n0 :@KernelLmx SljitEmit\node_word\named(lowered "Probe")
+        if: n0 = 0
+            return: 6
+        n1 :@KernelLmx SljitEmit\node_word\named(n0 "L1")
+        if: n1 = 0
+            return: 6
+        n2 :@KernelLmx SljitEmit\node_word\named(n1 "L2")
+        if: n2 = 0
+            return: 6
+        n3 :@KernelLmx SljitEmit\node_word\named(n2 "L3")
+        if: n3 = 0
+            return: 6
+        n4 :@KernelLmx SljitEmit\node_word\named(n3 "L4")
+        if: n4 = 0
+            return: 6
+        n5 :@KernelLmx SljitEmit\node_word\named(n4 "L5")
+        if: n5 = 0
+            return: 6
+        n6 :@KernelLmx SljitEmit\node_word\named(n5 "L6")
+        if: n6 = 0
+            return: 6
+        n7 :@KernelLmx SljitEmit\node_word\named(n6 "L7")
+        if: n7 = 0
+            return: 6
+        n8 :@KernelLmx SljitEmit\node_word\named(n7 "L8")
+        if: n8 = 0
+            return: 6
+        n9 :@KernelLmx SljitEmit\node_word\named(n8 "L9")
+        if: n9 = 0
+            return: 6
+        n10 :@KernelLmx SljitEmit\node_word\named(n9 "L10")
+        if: n10 = 0
+            return: 6
+        n11 :@KernelLmx SljitEmit\node_word\named(n10 "L11")
+        if: n11 = 0
+            return: 6
+        n12 :@KernelLmx SljitEmit\node_word\named(n11 "L12")
+        if: n12 = 0
+            return: 6
+        n13 :@KernelLmx SljitEmit\node_word\named(n12 "L13")
+        if: n13 = 0
+            return: 6
+        n14 :@KernelLmx SljitEmit\node_word\named(n13 "L14")
+        if: n14 = 0
+            return: 6
+        n15 :@KernelLmx SljitEmit\node_word\named(n14 "L15")
+        if: n15 = 0
+            return: 6
+        n16 :@KernelLmx SljitEmit\node_word\named(n15 "L16")
+        if: n16 = 0
+            return: 6
+        n17 :@KernelLmx SljitEmit\node_word\named(n16 "L17")
+        if: n17 = 0
+            return: 6
+        n18 :@KernelLmx SljitEmit\node_word\named(n17 "L18")
+        if: n18 = 0
+            return: 6
+        n19 :@KernelLmx SljitEmit\node_word\named(n18 "L19")
+        if: n19 = 0
+            return: 6
+        n20 :@KernelLmx SljitEmit\node_word\named(n19 "L20")
+        if: n20 = 0
+            return: 6
+        n21 :@KernelLmx SljitEmit\node_word\named(n20 "L21")
+        if: n21 = 0
+            return: 6
+        n22 :@KernelLmx SljitEmit\node_word\named(n21 "L22")
+        if: n22 = 0
+            return: 6
+        n23 :@KernelLmx SljitEmit\node_word\named(n22 "L23")
+        if: n23 = 0
+            return: 6
+        n24 :@KernelLmx SljitEmit\node_word\named(n23 "L24")
+        if: n24 = 0
+            return: 6
+        n25 :@KernelLmx SljitEmit\node_word\named(n24 "L25")
+        if: n25 = 0
+            return: 6
+        n26 :@KernelLmx SljitEmit\node_word\named(n25 "L26")
+        if: n26 = 0
+            return: 6
+        n27 :@KernelLmx SljitEmit\node_word\named(n26 "L27")
+        if: n27 = 0
+            return: 6
+        n28 :@KernelLmx SljitEmit\node_word\named(n27 "L28")
+        if: n28 = 0
+            return: 6
+        n29 :@KernelLmx SljitEmit\node_word\named(n28 "L29")
+        if: n29 = 0
+            return: 6
+        n30 :@KernelLmx SljitEmit\node_word\named(n29 "L30")
+        if: n30 = 0
+            return: 6
+        n31 :@KernelLmx SljitEmit\node_word\named(n30 "L31")
+        if: n31 = 0
+            return: 6
+        n32 :@KernelLmx SljitEmit\node_word\named(n31 "L32")
+        if: n32 = 0
+            return: 6
+        n33 :@KernelLmx SljitEmit\node_word\named(n32 "L33")
+        if: n33 = 0
+            return: 6
+        n34 :@KernelLmx SljitEmit\node_word\named(n33 "L34")
+        if: n34 = 0
+            return: 6
+        n35 :@KernelLmx SljitEmit\node_word\named(n34 "L35")
+        if: n35 = 0
+            return: 6
+        n36 :@KernelLmx SljitEmit\node_word\named(n35 "L36")
+        if: n36 = 0
+            return: 6
+        n37 :@KernelLmx SljitEmit\node_word\named(n36 "L37")
+        if: n37 = 0
+            return: 6
+        n38 :@KernelLmx SljitEmit\node_word\named(n37 "L38")
+        if: n38 = 0
+            return: 6
+        n39 :@KernelLmx SljitEmit\node_word\named(n38 "L39")
+        if: n39 = 0
+            return: 6
+        n40 :@KernelLmx SljitEmit\node_word\named(n39 "L40")
+        if: n40 = 0
+            return: 6
+        n41 :@KernelLmx SljitEmit\node_word\named(n40 "L41")
+        if: n41 = 0
+            return: 6
+        n42 :@KernelLmx SljitEmit\node_word\named(n41 "L42")
+        if: n42 = 0
+            return: 6
+        n43 :@KernelLmx SljitEmit\node_word\named(n42 "L43")
+        if: n43 = 0
+            return: 6
+        n44 :@KernelLmx SljitEmit\node_word\named(n43 "L44")
+        if: n44 = 0
+            return: 6
+        n45 :@KernelLmx SljitEmit\node_word\named(n44 "L45")
+        if: n45 = 0
+            return: 6
+        n46 :@KernelLmx SljitEmit\node_word\named(n45 "L46")
+        if: n46 = 0
+            return: 6
+        n47 :@KernelLmx SljitEmit\node_word\named(n46 "L47")
+        if: n47 = 0
+            return: 6
+        n48 :@KernelLmx SljitEmit\node_word\named(n47 "L48")
+        if: n48 = 0
+            return: 6
+        n49 :@KernelLmx SljitEmit\node_word\named(n48 "L49")
+        if: n49 = 0
+            return: 6
+        n50 :@KernelLmx SljitEmit\node_word\named(n49 "L50")
+        if: n50 = 0
+            return: 6
+        n51 :@KernelLmx SljitEmit\node_word\named(n50 "L51")
+        if: n51 = 0
+            return: 6
+        n52 :@KernelLmx SljitEmit\node_word\named(n51 "L52")
+        if: n52 = 0
+            return: 6
+        n53 :@KernelLmx SljitEmit\node_word\named(n52 "L53")
+        if: n53 = 0
+            return: 6
+        n54 :@KernelLmx SljitEmit\node_word\named(n53 "L54")
+        if: n54 = 0
+            return: 6
+        n55 :@KernelLmx SljitEmit\node_word\named(n54 "L55")
+        if: n55 = 0
+            return: 6
+        n56 :@KernelLmx SljitEmit\node_word\named(n55 "L56")
+        if: n56 = 0
+            return: 6
+        n57 :@KernelLmx SljitEmit\node_word\named(n56 "L57")
+        if: n57 = 0
+            return: 6
+        n58 :@KernelLmx SljitEmit\node_word\named(n57 "L58")
+        if: n58 = 0
+            return: 6
+        n59 :@KernelLmx SljitEmit\node_word\named(n58 "L59")
+        if: n59 = 0
+            return: 6
+        n60 :@KernelLmx SljitEmit\node_word\named(n59 "L60")
+        if: n60 = 0
+            return: 6
+        n61 :@KernelLmx SljitEmit\node_word\named(n60 "L61")
+        if: n61 = 0
+            return: 6
+        n62 :@KernelLmx SljitEmit\node_word\named(n61 "L62")
+        if: n62 = 0
+            return: 6
+        n63 :@KernelLmx SljitEmit\node_word\named(n62 "g_x")
+        if: n63 = 0
+            return: 6
+        method :@KernelLmx SljitEmit\node_word\named(n63 "x")
+        if: method = 0
+            return: 7
+        fault :int 0
+        code :@ SljitEmit\method\compile(n63, method, @fault)
+        if: code = 0 || fault != 0
+            return: 40 + fault
+        f :@S code
+        if: f() != 7
+            return: 60
+        return: 0
+end: SljitLimitDeep62

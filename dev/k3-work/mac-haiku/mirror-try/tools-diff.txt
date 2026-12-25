@@ -1,0 +1,47 @@
+--- a/tools/build_site_index.py
++++ b/tools/build_site_index.py
+@@ -603,11 +603,10 @@
+     # Non-LMX companions (especially .py) are not Pages-routed the same way as .lm3;
+     # require relative index links so mirror host rewriting cannot hide them.
+     require_relative = {path for path in expected if path.suffix.lower() not in lmx_suffixes}
+-    # Absolute blob links: source may use GitHub; sync rewrites html/ to GitLab or Bitbucket.
++    # Absolute blob links: source may use GitHub; sync rewrites html/ to GitLab.
+     blob_prefixes = (
+         ("https://github.com/michael0xf/LMX/blob/main/", "/michael0xf/LMX/blob/main/"),
+         ("https://gitlab.com/michael0xf/lmx/-/blob/main/", "/michael0xf/lmx/-/blob/main/"),
+-        ("https://bitbucket.org/mtkravchenko/lmx/src/main/", "/mtkravchenko/lmx/src/main/"),
+     )
+     pages = [ROOT / f"html/examples.{lang}.md" for lang in ("en", "ru")]
+     for page in pages:
+--- a/docs/core_catalog/tools/render_type_table.py
++++ b/docs/core_catalog/tools/render_type_table.py
+@@ -23,12 +23,11 @@
+ END = '<!-- END SHARED TYPE TABLE -->'
+ GITHUB = 'https://github.com/michael0xf/LMX/blob/main/'
+ # Mirror sync rewrites GitHub blob URLs inside html/; validation must treat
+-# the Bitbucket/GitLab equivalents as the same generated catalogue.
++# the GitLab equivalents as the same generated catalogue.
+ MIRROR_BLOB_BASES = (
+     GITHUB,
+     'https://github.com/michael0xf/lmx/blob/main/',
+     'https://gitlab.com/michael0xf/lmx/-/blob/main/',
+-    'https://bitbucket.org/mtkravchenko/lmx/src/main/',
+ )
+ CATALOGUE_PAGES = tuple(Path(pattern.format(lang=lang))
+                         for lang in ('en', 'ru')
+--- a/docs/core_catalog/tools/test_type_source_links.py
++++ b/docs/core_catalog/tools/test_type_source_links.py
+@@ -243,11 +243,11 @@
+         expected = content[content.index(render.BEGIN):content.index(render.END) + len(render.END)]
+         self.assertIn(render.GITHUB, expected)
+         localized = content.replace(
+-            render.GITHUB, 'https://bitbucket.org/mtkravchenko/lmx/src/main/')
++            render.GITHUB, 'https://gitlab.com/michael0xf/lmx/-/blob/main/')
+         start, end = render.validated_catalogue_span(localized, expected, page)
+         self.assertEqual(localized[start:end],
+                          expected.replace(render.GITHUB,
+-                                          'https://bitbucket.org/mtkravchenko/lmx/src/main/'))
++                                          'https://gitlab.com/michael0xf/lmx/-/blob/main/'))
+ 
+     def test_site_accepts_verified_catalogue_labels_and_still_checks_other_links(self):
+         spec = importlib.util.spec_from_file_location('type_catalogue_site_fixture',

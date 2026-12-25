@@ -35,6 +35,7 @@ while IFS="$(printf '\t')" read -r name file entry expected note; do
     rm -rf "$W" "$L"; mkdir -p "$W/p" "$L" || exit 2
     case "$file" in
         ../programs/*) src="${PROGRAMS:-$ROOT/dev/k3-work/mac/dense/programs}/$base"; mkdir -p "$T/sources/programs" && cp "$src" "$T/sources/programs/$base" && src="$T/sources/programs/$base" ;;
+        ../tests/*) src="${TESTS:-$ROOT/dev/k3-work/mac-haiku/libraries/sodium/tests}/$base"; mkdir -p "$T/sources/tests" && cp "$src" "$T/sources/tests/$base" && src="$T/sources/tests/$base" ;;
         *) src="$T/sources/tests/$file" ;;
     esac
     got=;

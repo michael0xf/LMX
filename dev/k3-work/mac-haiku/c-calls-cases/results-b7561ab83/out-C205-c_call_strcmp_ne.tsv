@@ -1,0 +1,2 @@
+case	expected	got	note
+C205-c_call_strcmp_ne	0	0	mac-haiku: the interpreter runs the method (strcmp of two different texts: the comparison != 0 holds); a failure returns 6

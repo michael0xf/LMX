@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+# v_call_puts.lm2 (mac-haiku, for mac, 24 December 2026): puts: its result is non-negative by the standard, so the comparison n >= 0 holds. The entry is the method run of the group CCallPutsForm; the exit code of the
+# compiled program is the value it returns (gen_cases.py). Compiled, not interpreted.
+CCallPutsForm:
+    import: @layout
+    return: int
+    run:
+        n :int c.puts("hello")
+        return: n >= 0

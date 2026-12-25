@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# v_call_printf_string.lm2 (mac-haiku, for mac, 24 December 2026): printf with a string: the count it returns (abc and a newline: 4). The entry is the method run of the group CCallPrintfStringForm; the exit code of the
+# compiled program is the value it returns (gen_cases.py). Compiled, not interpreted.
+CCallPrintfStringForm:
+    import: @layout
+    return: int
+    run:
+        s :@char (cast: (@char) "abc")
+        n :int c.printf("%s\n" s)
+        return: n

@@ -1,0 +1,2 @@
+case	expected	got	note
+C205-c_call_printf_string	0	0	mac-haiku: the interpreter runs the method (printf with a string: the count it returns (abc and a newline: 4)); a failure returns 3

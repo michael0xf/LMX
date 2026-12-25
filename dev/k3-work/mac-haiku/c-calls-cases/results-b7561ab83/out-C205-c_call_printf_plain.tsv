@@ -1,0 +1,2 @@
+case	expected	got	note
+C205-c_call_printf_plain	0	0	mac-haiku: the interpreter runs the method (printf without arguments beyond the format: the count it returns (plain and a newline: 6)); a failure returns 4

@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# v_call_printf_double.lm2 (mac-haiku, for mac, 24 December 2026): printf with a double: the count it returns (2.5 and a newline: 4). The entry is the method run of the group CCallPrintfDoubleForm; the exit code of the
+# compiled program is the value it returns (gen_cases.py). Compiled, not interpreted.
+CCallPrintfDoubleForm:
+    import: @layout
+    return: int
+    run:
+        d :double 2.5
+        n :int c.printf("%g\n" d)
+        return: n

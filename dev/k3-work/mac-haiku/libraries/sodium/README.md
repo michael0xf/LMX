@@ -10,7 +10,7 @@
 - `include/sodium/version.h` — наш `version.h` по `version.h.in` с значениями configure 1.0.22 (библиотека 26.4, полная библиотека). Остальное совпадает с шаблоном.
 - `build.sh` — сборка TinyCC: библиотека и программа с ключами строки mac из `lmx.build`.
 - `run_rights_sodium.sh` — проверка прав: переводит официальный продукт (`access.lm2`, `sodium.lm2`, `check/check.lm2`), собирает с libsodium и запускает.
-- `programs/sodium_vectors.lm2` — векторы в L2 (LMX) через модуль `Sodium`, 13 проверок; `programs/sodium_vectors.sources` — тот же список, что `sodium.sources` (копия; см. «Не сделано»).
+- `tests/sodium_vectors.lm2` — векторы в L2 (LMX) через модуль `Sodium`, 13 проверок; `programs/sodium_vectors.sources` — тот же список, что `sodium.sources` (копия; см. «Не сделано»).
 - `run_vectors.sh` — перевод программы векторов инструментом, сборка с libsodium и запуск.
 - `programs/sodium_threads.c` и `run_threads.sh` — гонка первого `sodium_init` из нескольких потоков: много процессов, с `HAVE_PTHREAD` и без.
 - `ACCEPTANCE-ROWS.tsv` — строки для таблицы: `sodium_rights` и `sodium_vectors`. Пока это не строки драйвера: файл прав лежит в `docs/`, а пакет — в этой папке, а не в `LMX_PACKAGES`.

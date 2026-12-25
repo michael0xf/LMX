@@ -9887,6 +9887,49 @@ immutable:
                 LowerOut\text_to_int\release(spelled_as)
                 return: (cast: (int) (failed != 0)) * 2
         ---
+        # a line of a key into the list, once for each distinct key, on every platform that writes it; the line is released
+        state_line_mask_to_int:
+            state :@WalkState
+            line :@LowerText
+            mask :int
+            return: int
+            kept:
+                # once for each distinct key, on every platform that writes it
+                keys :@LowerText state\c_keys
+                from :size_t 0U
+                at :size_t 0U
+                while: at < keys\used
+                    if: keys\bytes[at] = '\n'
+                        if: at + 1U - from = line\used && Memory\left_right_count\compare(keys\bytes + from + 2U line\bytes + 2U line\used - 2U) = 0
+                            keys\bytes[from + 1U] := (cast: (char) ('0' + (((cast: (int) keys\bytes[from + 1U]) - '0') | mask)))
+                            LowerOut\text_to_int\release(line)
+                            return: 0
+                        from := at + 1U
+                    at := at + 1U
+                added :int LowerOut\text_bytes_count_to_int\add(keys line\bytes line\used)
+                LowerOut\text_to_int\release(line)
+                if: added != 0
+                    return: 2
+                return: 0
+        ---
+        # THE SIZE OF A C TYPE that the program's text makes zeroed or measures, `sys.c\zero(c.T)` or `sizeof(c.T)`: a key `c.T sizeof`, so that the program has a row by
+        # which the interpreter learns the size and makes its own object. 0, or 2 where memory is short
+        state_sized_to_int:
+            state :@WalkState
+            word :@KernelLmx
+            return: int
+            c_sized:
+                if: state\c_keys = 0 || word = 0 || length(word) < 3U || Memory\left_right_count\compare((cast: (@char) word\storage) "c." 2U) != 0
+                    return: 0
+                mask :int Walk\state_to_int\platforms(state)
+                line :@LowerText LowerOut\to_ref_text\new()
+                if: line = 0
+                    return: 2
+                if: LowerOut\text_char_to_int\put(line '!') != 0 || LowerOut\text_char_to_int\put(line (cast: (char) ('0' + mask))) != 0 || LowerOut\text_lmx_to_int\add(line word) != 0 || LowerOut\text_word_to_int\add(line " sizeof\n") != 0
+                    LowerOut\text_to_int\release(line)
+                    return: 2
+                return: Walk\state_line_mask_to_int\kept(state line mask)
+        ---
         state_slot_char_char_to_int:
             state :@WalkState
             slot :@@
@@ -9961,6 +10004,12 @@ immutable:
                     state\form := met_form
                     state\ruled := met_ruled
                     if: typed != 0 || shown\type = 0
+                        # the address of a place whose TYPE of C the walk does not hold (`@m`, m :c.T) is a pointer all the same
+                        if: Printer\arena_place\field(arena zero) = Printer\field\frame && Names\arena_slot\lookup(arena zero) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena zero) "@") != 0
+                            if: LowerOut\text_char_to_int\put(line '@') != 0
+                                LowerOut\text_to_int\release(line)
+                                return: 2
+                            continue
                         LowerOut\text_to_int\release(line)
                         return: 0
                     if: nought != 0 && casted != 0
@@ -9975,23 +10024,7 @@ immutable:
                 if: (tail != 0 && LowerOut\text_word_to_int\add(line tail) != 0) || LowerOut\text_char_to_int\put(line '\n') != 0
                     LowerOut\text_to_int\release(line)
                     return: 2
-                # once for each distinct key, on every platform that writes it
-                keys :@LowerText state\c_keys
-                from :size_t 0U
-                at :size_t 0U
-                while: at < keys\used
-                    if: keys\bytes[at] = '\n'
-                        if: at + 1U - from = line\used && Memory\left_right_count\compare(keys\bytes + from + 2U line\bytes + 2U line\used - 2U) = 0
-                            keys\bytes[from + 1U] := (cast: (char) ('0' + (((cast: (int) keys\bytes[from + 1U]) - '0') | mask)))
-                            LowerOut\text_to_int\release(line)
-                            return: 0
-                        from := at + 1U
-                    at := at + 1U
-                added :int LowerOut\text_bytes_count_to_int\add(keys line\bytes line\used)
-                LowerOut\text_to_int\release(line)
-                if: added != 0
-                    return: 2
-                return: 0
+                return: Walk\state_line_mask_to_int\kept(state line mask)
             # the comparison at slot, where its left side is a call of C and its right side a written number: the key is the call's, taken as `int`, with the sign and the number
             c_compared:
                 arena :@KernelArena state\arena
@@ -17413,6 +17446,8 @@ immutable:
                         return: 2
                     return: 0
                 # `sizeof` of an Array is the size of its elements (LMX_semantics :105: an Array stores elements of its declared type directly), not of the C name that holds it
+                if: Walk\lmx_text_to_int\among(name "sizeof") != 0 && length(holder) = 1U && Printer\arena_place\field(arena operands) = Printer\field\atom && Walk\state_sized_to_int\c_sized(state Names\arena_slot\lookup(arena operands)) != 0
+                    return: 2
                 if: Walk\lmx_text_to_int\among(name "sizeof") != 0 && length(holder) = 1U
                     of_array :int Walk\state_slot_text_to_int\array_size(state operands text)
                     if: of_array >= 0
@@ -18544,6 +18579,8 @@ immutable:
                 if: length(holder) = 2U && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands) "sys.c") != 0 && Printer\arena_place\field(arena operands + 1U) = Printer\field\frame && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena operands + 1U) "zero") != 0
                     zero_holder :@KernelLmx (cast: (@KernelLmx) (operands + 1U)@)
                     zero_actuals :@@ (cast: (@@) zero_holder\storage)
+                    if: length(zero_holder) = 1U && Walk\state_sized_to_int\c_sized(state Names\arena_slot\lookup(arena zero_actuals)) != 0
+                        return: 2
                     if: LowerOut\text_word_to_int\add(text "sys\\c\\zero(") != 0
                         return: 2
                     zero_at :size_t 0U

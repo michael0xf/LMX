@@ -3513,6 +3513,11 @@ immutable:
                 # `throws:` is the description of the method and `catch:` is passed over on the straight way (html LMX_semantics, 10.3.2)
                 if: word != 0 && Printer\arena_place\field(arena slot) = Printer\field\frame && (Printer\arena_name_word\equals(arena word "throws") != 0 || Printer\arena_name_word\equals(arena word "catch") != 0)
                     return: Interpreter\flows\next
+                # `c.T: u := sys.c\zero(c.T)`: a block headed by a TYPE of C, whose values are its zeroed objects
+                if: word != 0 && Printer\arena_place\field(arena slot) = Printer\field\frame && length(word) > 2U && Memory\left_right_count\compare((cast: (@char) word\storage) "c." 2U) = 0
+                    of_c :int zero_blocked()
+                    if: of_c != -1
+                        return: of_c
                 # a call of C written as a statement: the wrapper of its key (kernel/native_rows.lm2)
                 if: word != 0 && NativeRows\state_slot_to_int\c_door(state slot) != 0
                     return: NativeRows\state_slot_char_char_to_int\c_made(state slot "void" 0)
@@ -4000,6 +4005,11 @@ immutable:
                         owner :@KernelLmx Interpreter\state_type_to_ref_lmx_record\registered(state Builder\arena_type_count\pointers(arena record_kind 1U 0))
                         if: owner != 0
                             width := (cast: (size_t) Interpreter\state_owner_name_offset_type_to_int\whole(state owner 0 0 0))
+                # a C TYPE that the registry does not hold, `sizeof(c.decContext)`: by the program's row of its size
+                if: width = 0U && arrayed_type = 0 && Printer\arena_place\field(arena cells) = Printer\field\atom
+                    said :@KernelLmx Names\arena_slot\lookup(arena cells)
+                    if: said != 0 && length(said) > 2U && Memory\left_right_count\compare((cast: (@char) said\storage) "c." 2U) = 0
+                        width := NativeRows\state_word_to_size_t\c_sized(state (cast: (@char) said\storage))
                 # an expression (a number, a sign, a name of a place) has no TYPE spelled: its size is that of the TYPE its value has
                 if: width = 0U && arrayed_type = 0
                     return: sized_expression()
@@ -4130,6 +4140,16 @@ immutable:
                 # a word, or the Frame `@` over one
                 if: Printer\arena_place\field(arena typed_at) != Printer\field\group
                     kind := Interpreter\state_slot_to_ref_lmx\spelled(state typed_at)
+                # a pointer to a C TYPE that the registry does not hold, `(cast: (@c.T) @x)`: the address goes as it is, as it does in C to a function
+                if: kind = 0 && Printer\arena_place\field(arena typed_at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena typed_at) "@") != 0 && length((cast: (@KernelLmx) typed_at@)) = 1U
+                    of_c :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) ((cast: (@KernelLmx) typed_at@))\storage))
+                    if: of_c != 0 && length(of_c) > 2U && Memory\left_right_count\compare((cast: (@char) of_c\storage) "c." 2U) = 0
+                        passed :int Interpreter\state_slot_to_int\computed(state cells + 1U)
+                        if: passed != Interpreter\flows\next
+                            return: passed
+                        if: Interpreter\state_type_to_int\pointered(state state\answer\type) = 0
+                            return: Interpreter\state_rule_to_int\refuse(state "a cast to this TYPE is not interpreted yet")
+                        return: Interpreter\flows\next
                 if: kind = 0
                     return: Interpreter\state_rule_to_int\refuse(state "a cast to this TYPE is not interpreted yet")
                 flow :int Interpreter\state_slot_to_int\computed(state cells + 1U)
@@ -4210,36 +4230,9 @@ immutable:
                 spelled_as :@char (cast: (@char) head\storage)
                 if: spelled_as[0] != 'c' || spelled_as[1] != '.'
                     return: -1
-                given :@@ (cast: (@@) holder\storage) + 2U
-                if: Printer\arena_place\field(arena given) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena given) "\\") = 0
+                if: Interpreter\state_slot_word_to_int\zero_of(state (cast: (@@) holder\storage) + 2U head) = 0
                     return: -1
-                path :@KernelLmx (cast: (@KernelLmx) given@)
-                steps :@@ (cast: (@@) path\storage)
-                if: length(path) != 2U || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena steps) "sys.c") = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena steps + 1U) "zero") = 0
-                    return: -1
-                asked :@KernelLmx (cast: (@KernelLmx) steps[1])
-                if: Printer\arena_place\field(arena steps + 1U) != Printer\field\frame || length(asked) != 1U || Names\arena_slot\lookup(arena (cast: (@@) asked\storage)) != head
-                    return: -1
-                kind :@KernelLmx Interpreter\state_word_to_ref_lmx\typed(state Names\arena_bytes_count\intern(arena spelled_as + 2U length(head) - 2U))
-                if: kind = 0
-                    return: Interpreter\state_rule_to_int\refuse(state "a place of this TYPE is not interpreted yet")
-                owner :@KernelLmx Interpreter\state_type_to_ref_lmx_record\registered(state Builder\arena_type_count\pointers(arena kind 1U 0))
-                if: owner = 0
-                    return: Interpreter\state_rule_to_int\refuse(state "a place of this TYPE is not interpreted yet")
-                size :size_t (cast: (size_t) Interpreter\state_owner_name_offset_type_to_int\whole(state owner 0 0 0))
-                if: size = 0U
-                    return: Interpreter\state_rule_to_int\refuse(state "a place of this TYPE is not interpreted yet")
-                # a value of the arena: its TYPE stands before it; the header of the TYPE says the size of a Structure, not of the record, so the room is taken here
-                before :size_t sys.alignof(ldouble)
-                if: before < sizeof(@)
-                    before := sizeof(@)
-                base :@byte Arena\arena_count_alignment\allocate(arena before + size before)
-                if: base = 0
-                    return: Interpreter\flows\memory
-                Memory\destination_value_count\fill(base 0 before + size)
-                record :@byte base + before
-                ((cast: (@@) (record - sizeof(@))))[0] := (cast: (@) kind)
-                return: Interpreter\state_slot_name_record_to_int\declare(state slot name record)
+                return: Interpreter\state_slot_name_word_to_int\zero_placed(state slot name head)
             declared_of:
                 arena :@KernelArena state\arena
                 name :@KernelLmx 0
@@ -4313,6 +4306,33 @@ immutable:
                 if: record = 0
                     return: Interpreter\state_rule_to_int\refuse(state "a place of this TYPE is not interpreted yet")
                 return: Interpreter\state_slot_name_record_to_int\declare(state slot name record)
+            # a block headed by a TYPE of C, every member `name := sys.c\zero(that TYPE)`; -1 where the Frame is anything else (a call of C is headed by `c.f` too)
+            zero_blocked:
+                arena :@KernelArena state\arena
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                word :@KernelLmx Names\arena_slot\lookup(arena slot)
+                cells :@@ (cast: (@@) holder\storage)
+                members :int 0
+                flow :int Interpreter\flows\next
+                pass :int 0
+                while: pass < 2 && flow = Interpreter\flows\next
+                    at :size_t 0U
+                    while: flow = Interpreter\flows\next && at < length(holder)
+                        field :int Printer\arena_place\field(arena cells + at)
+                        if: field != Printer\field\comment && field != Printer\field\skip && field != Printer\field\mark && field != Printer\field\string_mark
+                            member_name :@KernelLmx 0
+                            member_held :@ 0
+                            valued :@@ Builder\arena_member_to_ref_ref\value(arena holder at @member_name @member_held)
+                            if: member_name = 0 || valued = 0 || Interpreter\state_slot_word_to_int\zero_of(state valued word) = 0
+                                return: -1
+                            members += 1
+                            if: pass = 1
+                                flow := Interpreter\state_slot_name_word_to_int\zero_placed(state cells + at member_name word)
+                        at := at + 1U
+                    if: members = 0
+                        return: -1
+                    pass += 1
+                return: flow
             # a block headed by a TYPE, `int: a := 0, b` or `@int: p := @x`: each cell declares a name of that TYPE, with its value or with none
             blocked:
                 arena :@KernelArena state\arena
@@ -6715,6 +6735,73 @@ immutable:
                 Memory\address\free(state)
                 arena\interpreted := arena\interpreted - 1
                 return: flow
+        ---
+        # 1 where the cell at slot is written `sys.c\zero(head)`, head a TYPE of C
+        state_slot_word_to_int:
+            state :@InterpreterState
+            slot :@@
+            head :@KernelLmx
+            return: int
+            zero_of:
+                arena :@KernelArena state\arena
+                if: Printer\arena_place\field(arena slot) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "\\") = 0
+                    return: 0
+                path :@KernelLmx (cast: (@KernelLmx) slot@)
+                steps :@@ (cast: (@@) path\storage)
+                if: length(path) != 2U || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena steps) "sys.c") = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena steps + 1U) "zero") = 0
+                    return: 0
+                asked :@KernelLmx (cast: (@KernelLmx) steps[1])
+                if: Printer\arena_place\field(arena steps + 1U) != Printer\field\frame || length(asked) != 1U || Names\arena_slot\lookup(arena (cast: (@@) asked\storage)) != head
+                    return: 0
+                return: 1
+        ---
+        # the place `name` of the TYPE of C `head` (`c.T`), declared at slot, its bytes 0
+        state_slot_name_word_to_int:
+            state :@InterpreterState
+            slot :@@
+            name :@KernelLmx
+            head :@KernelLmx
+            return: int
+            zero_placed:
+                arena :@KernelArena state\arena
+                spelled_as :@char (cast: (@char) head\storage)
+                kind :@KernelLmx Interpreter\state_word_to_ref_lmx\typed(state Names\arena_bytes_count\intern(arena spelled_as + 2U length(head) - 2U))
+                if: kind = 0 || Interpreter\state_type_to_ref_lmx_record\registered(state Builder\arena_type_count\pointers(arena kind 1U 0)) = 0
+                    return: opaque()
+                owner :@KernelLmx Interpreter\state_type_to_ref_lmx_record\registered(state Builder\arena_type_count\pointers(arena kind 1U 0))
+                if: owner = 0
+                    return: Interpreter\state_rule_to_int\refuse(state "a place of this TYPE is not interpreted yet")
+                size :size_t (cast: (size_t) Interpreter\state_owner_name_offset_type_to_int\whole(state owner 0 0 0))
+                if: size = 0U
+                    return: Interpreter\state_rule_to_int\refuse(state "a place of this TYPE is not interpreted yet")
+                # a value of the arena: its TYPE stands before it; the header of the TYPE says the size of a Structure, not of the record, so the room is taken here
+                before :size_t sys.alignof(ldouble)
+                if: before < sizeof(@)
+                    before := sizeof(@)
+                base :@byte Arena\arena_count_alignment\allocate(arena before + size before)
+                if: base = 0
+                    return: Interpreter\flows\memory
+                Memory\destination_value_count\fill(base 0 before + size)
+                record :@byte base + before
+                ((cast: (@@) (record - sizeof(@))))[0] := (cast: (@) kind)
+                return: Interpreter\state_slot_name_record_to_int\declare(state slot name record)
+            # A C TYPE THAT THE REGISTRY DOES NOT HOLD (`c.decContext`): its bytes 0, as many as the program's row of its size says, at an address of 16 (what any C
+            # object asks on the targets); its TYPE is a description of its own, so `@v` is its address, and nothing else is read from it or written into it
+            opaque:
+                arena :@KernelArena state\arena
+                bytes :size_t NativeRows\state_word_to_size_t\c_sized(state (cast: (@char) head\storage))
+                if: bytes = 0U
+                    return: Interpreter\state_rule_to_int\refuse(state "a place of this TYPE is not interpreted yet")
+                # a TYPE of its own, with no family of the language: a write of a whole value into such a place is refused, as for a record of the registry
+                spelled :@KernelLmx Types\arena_bytes_alignment\primary(arena bytes 16U)
+                before :size_t 16U
+                base :@byte Arena\arena_count_alignment\allocate(arena before + bytes 16U)
+                if: base = 0 || spelled = 0
+                    return: Interpreter\flows\memory
+                Memory\destination_value_count\fill(base 0 before + bytes)
+                record :@byte base + before
+                ((cast: (@@) (record - sizeof(@))))[0] := (cast: (@) spelled)
+                return: Interpreter\state_slot_name_record_to_int\declare(state slot name record)
         ---
         # THE CHECKS OF A BUILD, in a Thread of their own (the author, 18 December: «интерпретатор это сам отдельный L3 Thread»; LMX_semantics :1443, :1466): arena holds the
         # program's graph, root its root, and becomes the Thread's; the list is sent to it and one reply awaited, the first check that did not return 1. The Thread a program

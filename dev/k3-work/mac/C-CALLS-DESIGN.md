@@ -219,3 +219,9 @@ A call written only under `os:` has its thunk there too, or the one C text of al
 The natives are L1, not walked: a method under `os:` there is the module itself for `default:` and the same path under the top group `os:` for a named branch, and it is called by its C name. So a guarded row names an unguarded thunk `thunk\sN` that calls `thunk_os\sN`; on a platform that does not write the call the body is `return: 1`. The count and order of the rows are the same on every platform.
 
 Case `c_call_platforms`: names that only another platform has, in `win:`, `mac:` and `default:`, and a row after them that the interpreter runs. The tool of 204 does not build it.
+
+## 9. Places of a C TYPE in the interpreter (25 December 2026, for 206)
+
+A TYPE of C that the registry does not hold (`c.decContext`, `c.pthread_mutex_t`) has a size only the C compiler knows. The walk writes a key `c.T sizeof` wherever the program's text makes it zeroed (`sys.c\zero(c.T)`) or measures it (`sizeof(c.T)`), and the thunk of that row answers `sizeof(c.T)`. The interpreter allocates that many zeroed bytes at an address of 16 and gives them a TYPE of their own: `@v` is the address, which goes to C (`(cast: (@c.U) …)` included, and in a key it is `@`), and a copy of the whole object is refused. `c.T: u := sys.c\zero(c.T)` is read as such a place too, told apart from a call of C by what its cells are.
+
+Case `c_type_place`. Of the 20 programs of `dev/k3-work/texts/c-type-cases`, none is now refused for a place or a cast of a C TYPE; those of `decimal` that still refuse ask for the library's methods, which are not in the program.

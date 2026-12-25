@@ -1563,7 +1563,7 @@ immutable:
             # 1 where the value is not zero
             truth:
                 if: value\floating = 2
-                    return: (cast: (int) (value\real != (cast: (ldouble) 0)))
+                    return: (cast: (int) (value\floated != (cast: (ldouble) 0)))
                 return: (cast: (int) (value\magnitude != 0ULL))
             # the value made its truth, 0 or 1, an integer
             logical:
@@ -1594,24 +1594,24 @@ immutable:
                         sign := "-"
                     c.sprintf(numeral "%s%llue%d" sign value\magnitude value\exponent)
                     if: single != 0
-                        value\real := (cast: (ldouble) Memory\text_end_to_float\parse(numeral c.NULL))
+                        value\floated := (cast: (ldouble) Memory\text_end_to_float\parse(numeral c.NULL))
                     else:
                         if: double_of != 0
-                            value\real := (cast: (ldouble) Memory\text_end_to_double\parse(numeral c.NULL))
+                            value\floated := (cast: (ldouble) Memory\text_end_to_double\parse(numeral c.NULL))
                         else:
-                            value\real := Memory\text_end_to_ldouble\parse(numeral c.NULL)
+                            value\floated := Memory\text_end_to_ldouble\parse(numeral c.NULL)
                         ---
                     Memory\address\free(numeral)
                 else:
                     if: value\floating = 0
-                        value\real := (cast: (ldouble) value\magnitude)
+                        value\floated := (cast: (ldouble) value\magnitude)
                         if: value\negative != 0
-                            value\real := (cast: (ldouble) 0) - value\real
+                            value\floated := (cast: (ldouble) 0) - value\floated
                         ---
                     if: single != 0
-                        value\real := (cast: (ldouble) (cast: (float) value\real))
+                        value\floated := (cast: (ldouble) (cast: (float) value\floated))
                     if: double_of != 0
-                        value\real := (cast: (ldouble) (cast: (double) value\real))
+                        value\floated := (cast: (ldouble) (cast: (double) value\floated))
                     ---
                 value\floating := 2
                 value\type := type
@@ -1646,7 +1646,7 @@ immutable:
                 arena :@KernelArena state\arena
                 if: value\floating = 1
                     Interpreter\state_value_type_to_int\converted(state value Literal\arena_spelled\system(arena "ldouble"))
-                whole_part :longlong (cast: (longlong) value\real)
+                whole_part :longlong (cast: (longlong) value\floated)
                 value\floating := 0
                 value\type := 0
                 value\exponent := 0
@@ -1718,10 +1718,10 @@ immutable:
                     return: InterpreterNumbers\state_type_floating_left_right_result_to_int\powered(state taken exponent_floating left right result)
                 if: right != 0
                     Interpreter\state_value_type_to_int\converted(state right taken)
-                x :ldouble left\real
+                x :ldouble left\floated
                 y :ldouble (cast: (ldouble) 0)
                 if: right != 0
-                    y := right\real
+                    y := right\floated
                 value :ldouble (cast: (ldouble) 0)
                 said :int -1
                 arithmetic :int 0
@@ -1783,9 +1783,9 @@ immutable:
                 if: arithmetic != 0
                     result\floating := 2
                     result\type := taken
-                    result\real := value
+                    result\floated := value
                     if: taken = real_single
-                        result\real := (cast: (ldouble) (cast: (float) value))
+                        result\floated := (cast: (ldouble) (cast: (float) value))
                     return: Interpreter\flows\next
                 if: said < 0
                     return: Interpreter\state_rule_to_int\refuse(state "an operation of this sign on a floating value is not interpreted yet")
@@ -2214,12 +2214,12 @@ immutable:
                     value\type := type
                     value\floating := 2
                     if: type = Literal\arena_spelled\system(arena "float")
-                        value\real := (cast: (ldouble) ((cast: (@float) record))@)
+                        value\floated := (cast: (ldouble) ((cast: (@float) record))@)
                         return: Interpreter\flows\next
                     if: type = Literal\arena_spelled\system(arena "double")
-                        value\real := (cast: (ldouble) ((cast: (@double) record))@)
+                        value\floated := (cast: (ldouble) ((cast: (@double) record))@)
                         return: Interpreter\flows\next
-                    value\real := ((cast: (@ldouble) record))@
+                    value\floated := ((cast: (@ldouble) record))@
                     return: Interpreter\flows\next
                 if: worded != 0
                     # a fraction as written, which a letter or a graph holds: its exact decimal, with no TYPE till a place gives it one (kernel/numbers.lm2)
@@ -2283,14 +2283,14 @@ immutable:
                     if: Interpreter\state_value_type_to_int\placed(state value type) = 0
                         return: Interpreter\state_rule_to_int\refuse(state "a value of this TYPE into a floating place is not interpreted yet")
                     if: type = Literal\arena_spelled\system(arena "float")
-                        single :float (cast: (float) value\real)
+                        single :float (cast: (float) value\floated)
                         Memory\destination_source_count\copy(record (cast: (@byte) @single) sizeof(float))
                         return: Interpreter\flows\next
                     if: type = Literal\arena_spelled\system(arena "double")
-                        twice :double (cast: (double) value\real)
+                        twice :double (cast: (double) value\floated)
                         Memory\destination_source_count\copy(record (cast: (@byte) @twice) sizeof(double))
                         return: Interpreter\flows\next
-                    wide :ldouble value\real
+                    wide :ldouble value\floated
                     Memory\destination_source_count\copy(record (cast: (@byte) @wide) sizeof(ldouble))
                     return: Interpreter\flows\next
                 if: value\floating != 0 && Interpreter\state_value_type_to_int\whole(state value type) = 0
@@ -2814,7 +2814,7 @@ immutable:
                         # a floating value into an integer is cut towards zero, as C converts it
                         got :@StaticValue state\answer
                         if: got\floating = 2 && Interpreter\state_type_to_int\floating(state element) = 0
-                            cut :longlong (cast: (longlong) got\real)
+                            cut :longlong (cast: (longlong) got\floated)
                             got\floating := 0
                             got\exponent := 0
                             got\negative := (cast: (int) (cut < 0LL))
@@ -2906,12 +2906,12 @@ immutable:
                     if: Interpreter\state_value_type_to_int\placed(state value type) = 0
                         return: 0
                     if: type = Literal\arena_spelled\system(arena "float")
-                        single :float (cast: (float) value\real)
+                        single :float (cast: (float) value\floated)
                         return: Records\arena_description_source\write(arena type (cast: (@byte) @single))
                     if: type = Literal\arena_spelled\system(arena "double")
-                        twice :double (cast: (double) value\real)
+                        twice :double (cast: (double) value\floated)
                         return: Records\arena_description_source\write(arena type (cast: (@byte) @twice))
-                    wide :ldouble value\real
+                    wide :ldouble value\floated
                     return: Records\arena_description_source\write(arena type (cast: (@byte) @wide))
                 if: value\floating != 0 && Interpreter\state_value_type_to_int\whole(state value type) = 0
                     return: 0
@@ -3702,7 +3702,7 @@ immutable:
                                 answer\magnitude := 0ULL
                                 answer\floating := 2
                                 answer\type := spelt_type
-                                answer\real := read_value
+                                answer\floated := read_value
                                 return: Interpreter\flows\next
                     if: answer\state != Static\states\known
                         return: Interpreter\state_rule_to_int\refuse(state "a value that is no number is not interpreted yet")
@@ -3731,7 +3731,7 @@ immutable:
                     return: Interpreter\state_rule_to_int\refuse(state InterpreterNumbers\arena_value_words_words_to_ref_char\chosen(state\arena answer "no row for this sign and these TYPEs: decimal" "no row for this sign and these TYPEs: bigint"))
                 truth :int 0
                 if: answer\floating != 0
-                    truth := (cast: (int) (answer\real != (cast: (ldouble) 0)))
+                    truth := (cast: (int) (answer\floated != (cast: (ldouble) 0)))
                 else:
                     truth := (cast: (int) (answer\magnitude != 0ULL))
                 chosen :@@ cells + 1U
@@ -4118,7 +4118,7 @@ immutable:
                     return: 0
                 answer :@StaticValue state\answer
                 if: answer\floating != 0
-                    return: (cast: (int) (answer\real != (cast: (ldouble) 0)))
+                    return: (cast: (int) (answer\floated != (cast: (ldouble) 0)))
                 return: (cast: (int) (answer\magnitude != 0ULL))
             # `sizeof(expression)` where calls_free gives 1: C99 6.5.3.4 takes the size of the TYPE the expression has, and the operand is not evaluated. The value is
             # computed for its TYPE only (nothing of it changes), and the size of that TYPE is the answer; any other reason is refused in its own words
@@ -4854,7 +4854,9 @@ immutable:
                     if: ready != Interpreter\flows\next
                         return: ready
                     ---
-                if: Interpreter\state_type_to_int\pointered(state of_record) != 0
+                # a value of a library's TYPE steps as `x += 1` does, by the library's sign; the numeric branch below would leave its cell as it was
+                stepped_module :@char InterpreterNumbers\arena_type_to_ref_char\module(arena of_record)
+                if: Interpreter\state_type_to_int\pointered(state of_record) != 0 || stepped_module != 0
                     if: Interpreter\state_to_int\widened(state) != 0
                         return: Interpreter\flows\memory
                     stands :@StaticValue (state\values + state\top)
@@ -4868,7 +4870,17 @@ immutable:
                     way :int Static\operators\subtract
                     if: Printer\arena_name_word\equals(arena word "var++") != 0 || Printer\arena_name_word\equals(arena word "++var") != 0
                         way := Static\operators\add
-                    stepping :int Interpreter\state_code_left_right_to_int\moved(state way stands one)
+                    stepping :int 0
+                    if: stepped_module != 0
+                        sign_bytes :[64]byte
+                        step_sign :@ExpressionSign (cast: (@ExpressionSign) @sign_bytes[0])
+                        Memory\destination_value_count\fill(step_sign 0 sizeof(ExpressionSign))
+                        step_sign\name := Names\arena_bytes_count\intern(arena "-" 1U)
+                        if: way = Static\operators\add
+                            step_sign\name := Names\arena_bytes_count\intern(arena "+" 1U)
+                        stepping := Interpreter\state_sign_left_right_result_to_int\applied(state step_sign stands one state\answer)
+                    else:
+                        stepping := Interpreter\state_code_left_right_to_int\moved(state way stands one)
                     if: stepping != Interpreter\flows\next
                         return: stepping
                     put_pointer :int Interpreter\state_type_record_value_to_int\stored(state of_record record state\answer)
@@ -4885,12 +4897,12 @@ immutable:
                 after :int (cast: (int) (Printer\arena_name_word\equals(arena word "var++") != 0 || Printer\arena_name_word\equals(arena word "var--") != 0))
                 was_negative :int answer\negative
                 was_magnitude :ulonglong answer\magnitude
-                was_real :ldouble answer\real
+                was_real :ldouble answer\floated
                 if: answer\floating != 0
                     if: up != 0
-                        answer\real := answer\real + (cast: (ldouble) 1)
+                        answer\floated := answer\floated + (cast: (ldouble) 1)
                     else:
-                        answer\real := answer\real - (cast: (ldouble) 1)
+                        answer\floated := answer\floated - (cast: (ldouble) 1)
                     ---
                 else:
                     ulonglong: bits := Static\arena_type_negative_magnitude_to_ulonglong\bits(arena of_record answer\negative answer\magnitude)
@@ -4906,7 +4918,7 @@ immutable:
                 if: after != 0
                     answer\negative := was_negative
                     answer\magnitude := was_magnitude
-                    answer\real := was_real
+                    answer\floated := was_real
                     return: Interpreter\flows\next
                 return: Interpreter\state_type_record_value_to_int\loaded(state of_record record answer)
             # `if:` — the condition is true where it is not zero; the block is the cell after it. The state keeps whether it was taken, for an `else:` that follows

@@ -7457,7 +7457,7 @@ immutable:
                         return: Walk\state_form_to_int\note(state "condition")
                     # C takes a scalar condition; a `decimal` is a struct there and has no row into a truth. The condition is typed for this question alone: what the typing could not say is left as it was Only where the word `decimal` was met: else no operand can have that TYPE, and no condition is typed twice
                     condition_roots :@KernelRootFields (cast: (@KernelRootFields) state\arena\root\storage)
-                    if: condition_roots\decimal_written != 0 || condition_roots\bigint_written != 0
+                    if: condition_roots\decimal_written != 0 || condition_roots\bigint_written != 0 || condition_roots\real_written != 0
                         tested_shown :@WalkType Walk\state_to_ref_type\cell(state)
                         if: tested_shown != 0
                             kept_form :@char state\form
@@ -7476,6 +7476,8 @@ immutable:
                             state\wanted := tested_wanted
                             if: tested_outcome = 0 && Types\arena_type_to_int\decimal_cell(state\arena tested_shown\type) != 0
                                 return: Walk\state_form_to_int\note(state "no row for this sign and these TYPEs: decimal")
+                            if: tested_outcome = 0 && tested_shown\type != 0 && Types\arena_type_to_int\real_cell(state\arena tested_shown\type) != 0
+                                return: Walk\state_form_to_int\note(state "no row for this sign and these TYPEs: real")
                             if: tested_outcome = 0 && tested_shown\type != 0 && Types\arena_type_to_int\bigint_cell(state\arena tested_shown\type) != 0
                                 return: Walk\state_form_to_int\note(state "no row for this sign and these TYPEs: bigint")
                     LowerOut\text_count_to_int\spaces(text indent)
@@ -10289,6 +10291,8 @@ immutable:
                     return: 0
                 if: Types\arena_type_to_int\decimal_cell(arena shown\type) != 0
                     return: 1
+                if: Types\arena_type_to_int\real_cell(arena shown\type) != 0
+                    return: 7
                 if: shown\type = Types\arena_to_ref_lmx\integer(arena)
                     return: 2
                 # a `bigint` value
@@ -11514,6 +11518,11 @@ immutable:
                         if: Types\arena_type_to_int\decimal_cell(arena left\type) != 0 && Walk\state_slot_to_int\decimal_literal(state operands + 1U) = 1
                             right\type := left\type
                         if: Types\arena_type_to_int\decimal_cell(arena right\type) != 0 && Walk\state_slot_to_int\decimal_literal(state operands) = 1
+                            left\type := right\type
+                        # a number as written beside a real is a real of its own spelling too
+                        if: Types\arena_type_to_int\real_cell(arena left\type) != 0 && Walk\state_slot_to_int\real_literal(state operands + 1U) = 1
+                            right\type := left\type
+                        if: Types\arena_type_to_int\real_cell(arena right\type) != 0 && Walk\state_slot_to_int\real_literal(state operands) = 1
                             left\type := right\type
                         # and a written whole number beside a bigint is a bigint of its own spelling
                         if: Types\arena_type_to_int\bigint_cell(arena left\type) != 0 && Walk\state_slot_to_int\bigint_literal(state operands + 1U) != 0
@@ -18794,8 +18803,8 @@ immutable:
                     state\ruled := raised_ruled
                     state\callee := raised_callee
                     state\wanted := raised_wanted
-                    int: real := (cast: (int) (exponent_told = 0 && exponent_cell\type != 0 && Walk\arena_type_to_int\number(arena exponent_cell\type) != 0 && Walk\arena_type_to_int\integral(arena exponent_cell\type) = 0 && Types\arena_type_to_int\decimal_cell(arena exponent_cell\type) = 0))
-                    if: real != 0
+                    int: floating_power := (cast: (int) (exponent_told = 0 && exponent_cell\type != 0 && Walk\arena_type_to_int\number(arena exponent_cell\type) != 0 && Walk\arena_type_to_int\integral(arena exponent_cell\type) = 0 && Types\arena_type_to_int\decimal_cell(arena exponent_cell\type) = 0))
+                    if: floating_power != 0
                         @char: real_group := 0
                         if: Memory\left_right\compare(type_word "float") = 0
                             real_group := "float_real"
@@ -18813,7 +18822,7 @@ immutable:
                             state\wanted := name
                             return: Walk\state_form_to_int\note(state "a power of this TYPE with a floating exponent")
                         power_method := Walk\state_text_text_text_to_ref_lmx\library(state "Power" real_group "run")
-                    if: real = 0 && compound != 0
+                    if: floating_power = 0 && compound != 0
                         # the group `<T>_into` of the library: the place's address and the exponent
                         @char: into_group := "int_into"
                         if: Memory\left_right\compare(type_word "uint") = 0
@@ -18843,7 +18852,7 @@ immutable:
                         if: compound != 0
                             bigint_group := "place_int_to_bigint"
                         power_method := Walk\state_text_text_text_to_ref_lmx\library(state "BigInt" bigint_group "power")
-                    if: real = 0 && compound = 0 && Memory\left_right\compare(type_word "bigint") != 0
+                    if: floating_power = 0 && compound = 0 && Memory\left_right\compare(type_word "bigint") != 0
                         branch :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Power" "case" type_word)
                         if: branch != 0
                             branch_cells :@@ (cast: (@@) branch\storage)
@@ -18882,10 +18891,27 @@ immutable:
                     if: bigint_two >= 0
                         return: bigint_two
                 # `+= -= *= /=` of a decimal place is the library's method over the place's address, so the place is computed once
-                if: signs_roots\decimal_written != 0 && Walk\lmx_text_to_int\among(name "+= -= *= /=") != 0
+                if: (signs_roots\decimal_written != 0 || signs_roots\real_written != 0) && Walk\lmx_text_to_int\among(name "+= -= *= /=") != 0
                     into_side :int Walk\state_slot_to_int\decimal_value(state operands)
                     from_side :int Walk\state_slot_to_int\decimal_value(state operands + 1U)
-                    if: into_side = 1 && Walk\state_slot_to_int\decimal_literal(state operands + 1U) = 1
+                    # `real` goes the road of decimal by its own module; it has no common TYPE with `decimal`, and with the machine numbers not yet (slice 3)
+                    @char: library_name := "Decimal", place_group := "place_right_to_decimal", reader_group := "text_to_decimal"
+                    if: into_side = 7 || from_side = 7
+                        if: into_side = 1 || from_side = 1
+                            return: Walk\state_rule_to_int\refuse(state "a decimal and a real have no common TYPE")
+                        if: into_side != 7
+                            return: Walk\state_rule_to_int\refuse(state "a real is not taken by a place that is not a real")
+                        if: Walk\state_slot_to_int\real_literal(state operands + 1U) = 1
+                            from_side := 3
+                        if: from_side != 7 && from_side != 3
+                            return: Walk\state_form_to_int\note(state "no row for this sign and these TYPEs: real")
+                        library_name := "Real"
+                        place_group := "place_right_to_real"
+                        reader_group := "text_to_real"
+                        into_side := 1
+                        if: from_side = 7
+                            from_side := 1
+                    if: into_side = 1 && from_side != 3 && library_name@ = 'D' && Walk\state_slot_to_int\decimal_literal(state operands + 1U) = 1
                         from_side := 3
                     if: into_side != 1 && from_side = 1
                         return: Walk\state_rule_to_int\refuse(state "a decimal is not taken by a place that is not a decimal")
@@ -18897,11 +18923,16 @@ immutable:
                             in_word := "multiply"
                         if: Walk\lmx_text_to_int\among(name "/=") != 0
                             in_word := "divide"
-                        in_method :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "place_right_to_decimal" in_word)
-                        in_converter :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "int_to_decimal" "from")
+                        in_method :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state library_name place_group in_word)
+                        in_converter :@KernelLmx 0
+                        if: from_side = 2
+                            in_converter := Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "int_to_decimal" "from")
                         if: in_method = 0 || (from_side = 2 && in_converter = 0)
                             state\wanted := name
-                            return: Walk\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Decimal")
+                            @char: missing_words := "the library of this method is not among the components of the build (packages: numbers): Decimal"
+                            if: library_name@ = 'R'
+                                missing_words := "the library of this method is not among the components of the build (packages: numbers): Real"
+                            return: Walk\state_rule_to_int\refuse(state missing_words)
                         if: state\flat != 0 && Walk\state_slot_text_to_int\empty_target(state operands text) != 0
                             return: 1
                         state\callee := in_method
@@ -18914,10 +18945,13 @@ immutable:
                         if: LowerOut\text_word_to_int\add(text "), ") != 0
                             return: 2
                         if: from_side = 3
-                            in_reader :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "text_to_decimal" "from")
+                            in_reader :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state library_name reader_group "from")
                             if: in_reader = 0
                                 state\wanted := name
-                                return: Walk\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Decimal")
+                                @char: missing_words := "the library of this method is not among the components of the build (packages: numbers): Decimal"
+                                if: library_name@ = 'R'
+                                    missing_words := "the library of this method is not among the components of the build (packages: numbers): Real"
+                                return: Walk\state_rule_to_int\refuse(state missing_words)
                             state\callee := in_reader
                             if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                                 return: 2
@@ -18937,19 +18971,37 @@ immutable:
                             return: 2
                         return: 0
                 sides :int 0
-                if: signs_roots\decimal_written != 0 && Walk\lmx_text_to_int\among(name "+ - * / = != < <= > >=") != 0
+                @char: sign_library := "Decimal", sign_reader := "text_to_decimal"
+                if: (signs_roots\decimal_written != 0 || signs_roots\real_written != 0) && Walk\lmx_text_to_int\among(name "+ - * / = != < <= > >=") != 0
                     left_side :int Walk\state_slot_to_int\decimal_value(state operands)
                     right_side :int Walk\state_slot_to_int\decimal_value(state operands + 1U)
+                    if: left_side = 7 || right_side = 7
+                        if: left_side = 1 || right_side = 1
+                            return: Walk\state_rule_to_int\refuse(state "a decimal and a real have no common TYPE")
+                        if: left_side = 7 && Walk\state_slot_to_int\real_literal(state operands + 1U) = 1
+                            right_side := 3
+                        if: right_side = 7 && Walk\state_slot_to_int\real_literal(state operands) = 1
+                            left_side := 3
+                        if: (left_side != 7 && left_side != 3) || (right_side != 7 && right_side != 3)
+                            return: Walk\state_form_to_int\note(state "no row for this sign and these TYPEs: real")
+                        sign_library := "Real"
+                        sign_reader := "text_to_real"
+                        if: left_side = 7
+                            left_side := 1
+                        if: right_side = 7
+                            right_side := 1
                     # a written number beside a decimal (3) is the library's reading of its spelling, a whole one too
-                    if: left_side = 1 && Walk\state_slot_to_int\decimal_literal(state operands + 1U) = 1
+                    if: left_side = 1 && right_side != 3 && sign_library@ = 'D' && Walk\state_slot_to_int\decimal_literal(state operands + 1U) = 1
                         right_side := 3
-                    if: right_side = 1 && Walk\state_slot_to_int\decimal_literal(state operands) = 1
+                    if: right_side = 1 && left_side != 3 && sign_library@ = 'D' && Walk\state_slot_to_int\decimal_literal(state operands) = 1
                         left_side := 3
                     # one decimal at least, the other a decimal or an int
                     if: (left_side = 1 && right_side != 0) || (right_side = 1 && left_side != 0)
                         sides := left_side * 4 + right_side
                 if: sides != 0
                     @char: group := "left_right_to_decimal", word := "add"
+                    if: sign_library@ = 'R'
+                        group := "left_right_to_real"
                     if: Walk\lmx_text_to_int\among(name "= != < <= > >=") != 0
                         group := "left_right_to_int"
                         word := "equal"
@@ -18969,23 +19021,33 @@ immutable:
                         word := "multiply"
                     if: Walk\lmx_text_to_int\among(name "/") != 0
                         word := "divide"
-                    method :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" group word)
+                    method :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state sign_library group word)
                     if: method = 0
                         state\wanted := name
-                        return: Walk\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Decimal")
+                        @char: missing_words := "the library of this method is not among the components of the build (packages: numbers): Decimal"
+                        if: sign_library@ = 'R'
+                            missing_words := "the library of this method is not among the components of the build (packages: numbers): Real"
+                        return: Walk\state_rule_to_int\refuse(state missing_words)
                     state\callee := method
                     if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                         return: 2
                     state\callee := 0
                     # an int side goes to decimal by the library's method first
-                    converter :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "int_to_decimal" "from")
+                    converter :@KernelLmx 0
+                    if: sides / 4 = 2 || sides % 4 = 2
+                        converter := Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "int_to_decimal" "from")
                     if: (sides / 4 = 2 || sides % 4 = 2) && converter = 0
                         state\wanted := name
                         return: Walk\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Decimal")
-                    reader :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "text_to_decimal" "from")
+                    reader :@KernelLmx 0
+                    if: sides / 4 = 3 || sides % 4 = 3
+                        reader := Walk\state_text_text_text_to_ref_lmx\library(state sign_library sign_reader "from")
                     if: (sides / 4 = 3 || sides % 4 = 3) && reader = 0
                         state\wanted := name
-                        return: Walk\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Decimal")
+                        @char: missing_words := "the library of this method is not among the components of the build (packages: numbers): Decimal"
+                        if: sign_library@ = 'R'
+                            missing_words := "the library of this method is not among the components of the build (packages: numbers): Real"
+                        return: Walk\state_rule_to_int\refuse(state missing_words)
                     side :int 0
                     while: side < 2
                         int: whole := 0, spelled_out := 0
@@ -19076,13 +19138,18 @@ immutable:
                     bigint_before :int Walk\state_operand_name_text_to_int\before(state (cast: (@@) holder\storage) Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) text)
                     if: bigint_before >= 0
                         return: bigint_before
-                if: one_roots\decimal_written != 0 && Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "- +") != 0 && Walk\state_slot_to_int\decimal_value(state (cast: (@@) holder\storage)) = 1
+                if: (one_roots\decimal_written != 0 || one_roots\real_written != 0) && Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "- +") != 0 && (Walk\state_slot_to_int\decimal_value(state (cast: (@@) holder\storage)) = 1 || Walk\state_slot_to_int\decimal_value(state (cast: (@@) holder\storage)) = 7)
                     if: Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "+") != 0
                         return: Walk\state_slot_text_to_int\node(state (cast: (@@) holder\storage) text)
-                    negate :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "value_to_decimal" "negate")
+                    @char: one_library := "Decimal", one_group := "value_to_decimal", one_missing := "the library of this method is not among the components of the build (packages: numbers): Decimal"
+                    if: Walk\state_slot_to_int\decimal_value(state (cast: (@@) holder\storage)) = 7
+                        one_library := "Real"
+                        one_group := "value_to_real"
+                        one_missing := "the library of this method is not among the components of the build (packages: numbers): Real"
+                    negate :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state one_library one_group "negate")
                     if: negate = 0
                         state\wanted := Names\arena_slot\lookup(arena slot)
-                        return: Walk\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Decimal")
+                        return: Walk\state_rule_to_int\refuse(state one_missing)
                     state\callee := negate
                     if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
                         return: 2
@@ -19093,14 +19160,19 @@ immutable:
                     if: LowerOut\text_char_to_int\put(text ')') != 0
                         return: 2
                     return: 0
-                if: one_roots\decimal_written != 0 && Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "++ --") != 0 && Walk\state_slot_to_int\decimal_value(state (cast: (@@) holder\storage)) = 1
+                if: (one_roots\decimal_written != 0 || one_roots\real_written != 0) && Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "++ --") != 0 && (Walk\state_slot_to_int\decimal_value(state (cast: (@@) holder\storage)) = 1 || Walk\state_slot_to_int\decimal_value(state (cast: (@@) holder\storage)) = 7)
                     before_word :@char "increment"
                     if: Walk\lmx_text_to_int\among(Operations\list_name_to_ref_lmx\sign(state\ops Names\arena_slot\lookup(arena slot)) "--") != 0
                         before_word := "decrement"
-                    before_method :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "place_to_decimal" before_word)
+                    @char: step_library := "Decimal", step_group := "place_to_decimal", step_missing := "the library of this method is not among the components of the build (packages: numbers): Decimal"
+                    if: Walk\state_slot_to_int\decimal_value(state (cast: (@@) holder\storage)) = 7
+                        step_library := "Real"
+                        step_group := "place_to_real"
+                        step_missing := "the library of this method is not among the components of the build (packages: numbers): Real"
+                    before_method :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state step_library step_group before_word)
                     if: before_method = 0
                         state\wanted := Names\arena_slot\lookup(arena slot)
-                        return: Walk\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Decimal")
+                        return: Walk\state_rule_to_int\refuse(state step_missing)
                     if: state\flat != 0 && Walk\state_slot_text_to_int\empty_target(state (cast: (@@) holder\storage) text) != 0
                         return: 1
                     state\callee := before_method
@@ -19140,14 +19212,19 @@ immutable:
                     bigint_after :int Walk\state_operand_name_text_to_int\after(state above sign text)
                     if: bigint_after >= 0
                         return: bigint_after
-                if: after_roots\decimal_written != 0 && Walk\lmx_text_to_int\among(sign "++ --") != 0 && Walk\state_slot_to_int\decimal_value(state above) = 1
+                if: (after_roots\decimal_written != 0 || after_roots\real_written != 0) && Walk\lmx_text_to_int\among(sign "++ --") != 0 && (Walk\state_slot_to_int\decimal_value(state above) = 1 || Walk\state_slot_to_int\decimal_value(state above) = 7)
                     after_word :@char "take_increment"
                     if: Walk\lmx_text_to_int\among(sign "--") != 0
                         after_word := "take_decrement"
-                    after_method :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state "Decimal" "place_to_decimal" after_word)
+                    @char: after_library := "Decimal", after_group := "place_to_decimal", after_missing := "the library of this method is not among the components of the build (packages: numbers): Decimal"
+                    if: Walk\state_slot_to_int\decimal_value(state above) = 7
+                        after_library := "Real"
+                        after_group := "place_to_real"
+                        after_missing := "the library of this method is not among the components of the build (packages: numbers): Real"
+                    after_method :@KernelLmx Walk\state_text_text_text_to_ref_lmx\library(state after_library after_group after_word)
                     if: after_method = 0
                         state\wanted := Names\arena_slot\lookup(arena slot)
-                        return: Walk\state_rule_to_int\refuse(state "the library of this method is not among the components of the build (packages: numbers): Decimal")
+                        return: Walk\state_rule_to_int\refuse(state after_missing)
                     state\callee := after_method
                     if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_word_to_int\add(text "(@(") != 0
                         return: 2

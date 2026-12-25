@@ -18,3 +18,5 @@ decimal_point_numerals	decimal_point_numerals.lm2	DecimalPoint\run	0	packages: n
 pointer_path_nested	pointer_path_nested.lm2	PointerPathNested\run	0	a path names a Structure that holds Structures, as its bare name does
 pointer_path_other_refused	pointer_path_other_refused.lm2	PointerPathOther\run	refused:15 a form is not written yet: a pointer place takes a target of its Model's own layout: this one is not told to be one Links\Seen\p in PointerPathOther\run	another Model deep inside
 sizeof_told	sizeof_told.lm2	SizeofTold\run	0	sizeof of a call and of divisions evaluates nothing
+real_signs	real_signs.lm2	RealSigns\run	0	packages: numbers; the signs of real: + - * /, comparisons with NaN, op=, ++ --, unary
+real_decimal_refused	real_decimal_refused.lm2	RealDecimal\run	refused:11 there is no common TYPE for these two: decimal and real in RealDecimal\run	packages: numbers; no common TYPE of a decimal and a real

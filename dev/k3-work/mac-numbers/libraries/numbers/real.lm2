@@ -1,0 +1,112 @@
+include: "<stddef.h>"
+
+# The values of the system TYPE `real` (opus and fable_pc, 24 December 2026): the cell is the kernel's, 16 bytes, what is in it is IEEE binary128 (113 bits, 15 bits of exponent), made and read
+# by LibBF through the wrapper lmx_real.c; the kernel makes no byte of it. Signs and comparisons are here; the conversions and `**` are the next slices.
+Real:
+    # written into a product only where a method here is reached (the module's own include:)
+    include: "<lmx_real.c>"
+    # a written number at a real place is taken by its spelling, the nearest of 113 bits, ties to even
+    text_to_real:
+        spelling :@char
+        return: real
+        from:
+            made :real
+            c.lmx_real_from_text((cast: (@) @made) spelling)
+            return: made
+    # the fewest digits that read back as the same value, into `out`, which has at least 64 bytes; the length written
+    real_to_text:
+        value :real
+        out :@char
+        return: int
+        write:
+            return: c.lmx_real_to_text((cast: (@) @value) out)
+    # the signs of `real` (slice 2): the value made by the wrapper, rounded once, half even; no traps
+    left_right_to_real:
+        left :real
+        right :real
+        return: real
+        add:
+            made :real
+            c.lmx_real_apply(c.LMX_REAL_ADD (cast: (@) @made) (cast: (@) @left) (cast: (@) @right))
+            return: made
+        subtract:
+            made :real
+            c.lmx_real_apply(c.LMX_REAL_SUBTRACT (cast: (@) @made) (cast: (@) @left) (cast: (@) @right))
+            return: made
+        multiply:
+            made :real
+            c.lmx_real_apply(c.LMX_REAL_MULTIPLY (cast: (@) @made) (cast: (@) @left) (cast: (@) @right))
+            return: made
+        divide:
+            made :real
+            c.lmx_real_apply(c.LMX_REAL_DIVIDE (cast: (@) @made) (cast: (@) @left) (cast: (@) @right))
+            return: made
+    # the comparisons, a NaN by C's meaning: every one is false but `!=`
+    left_right_to_int:
+        left :real
+        right :real
+        return: int
+        less:
+            return: (cast: (int) (c.lmx_real_order((cast: (@) @left) (cast: (@) @right)) = -1))
+        equal:
+            return: (cast: (int) (c.lmx_real_order((cast: (@) @left) (cast: (@) @right)) = 0))
+        not_equal:
+            return: (cast: (int) (c.lmx_real_order((cast: (@) @left) (cast: (@) @right)) != 0))
+        less_or_equal:
+            order :int c.lmx_real_order((cast: (@) @left) (cast: (@) @right))
+            return: (cast: (int) (order = -1 || order = 0))
+        greater:
+            return: (cast: (int) (c.lmx_real_order((cast: (@) @left) (cast: (@) @right)) = 1))
+        greater_or_equal:
+            order :int c.lmx_real_order((cast: (@) @left) (cast: (@) @right))
+            return: (cast: (int) (order = 1 || order = 0))
+    # `x op= y` of a real place: the call takes the place's address, so an index or a path is computed once; the answer is the new value
+    place_right_to_real:
+        value :@real
+        right :real
+        return: real
+        add:
+            c.lmx_real_apply(c.LMX_REAL_ADD (cast: (@) value) (cast: (@) value) (cast: (@) @right))
+            return: value@
+        subtract:
+            c.lmx_real_apply(c.LMX_REAL_SUBTRACT (cast: (@) value) (cast: (@) value) (cast: (@) @right))
+            return: value@
+        multiply:
+            c.lmx_real_apply(c.LMX_REAL_MULTIPLY (cast: (@) value) (cast: (@) value) (cast: (@) @right))
+            return: value@
+        divide:
+            c.lmx_real_apply(c.LMX_REAL_DIVIDE (cast: (@) value) (cast: (@) value) (cast: (@) @right))
+            return: value@
+    # `++` and `--`: before the place the new value, after it the old one
+    place_to_real:
+        value :@real
+        return: real
+        increment:
+            one :real
+            c.lmx_real_one((cast: (@) @one))
+            c.lmx_real_apply(c.LMX_REAL_ADD (cast: (@) value) (cast: (@) value) (cast: (@) @one))
+            return: value@
+        decrement:
+            one :real
+            c.lmx_real_one((cast: (@) @one))
+            c.lmx_real_apply(c.LMX_REAL_SUBTRACT (cast: (@) value) (cast: (@) value) (cast: (@) @one))
+            return: value@
+        take_increment:
+            old :real value@
+            one :real
+            c.lmx_real_one((cast: (@) @one))
+            c.lmx_real_apply(c.LMX_REAL_ADD (cast: (@) value) (cast: (@) value) (cast: (@) @one))
+            return: old
+        take_decrement:
+            old :real value@
+            one :real
+            c.lmx_real_one((cast: (@) @one))
+            c.lmx_real_apply(c.LMX_REAL_SUBTRACT (cast: (@) value) (cast: (@) value) (cast: (@) @one))
+            return: old
+    value_to_real:
+        value :real
+        return: real
+        negate:
+            made :real
+            c.lmx_real_negate((cast: (@) @made) (cast: (@) @value))
+            return: made

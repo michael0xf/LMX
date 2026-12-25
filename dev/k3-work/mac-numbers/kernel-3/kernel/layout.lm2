@@ -49,7 +49,7 @@ immutable:
             integer :@KernelLmx
             unsigned_integer :@KernelLmx
             long_integer :@KernelLmx
-            real :@KernelLmx
+            double_description :@KernelLmx
             characters :@KernelLmx
             absent_size :@KernelLmx
             # the marker of an axis whose extent is computed when the declaration runs: [n] stores it
@@ -781,7 +781,7 @@ immutable:
             # integer has floating 0. The old path, which does not read them, leaves them as they are
             floating :int, exponent :int
             # floating 2 (the interpreter): a value of the floating TYPE `type`, in real, rounded to that TYPE
-            real :ldouble
+            floated :ldouble
             # floating 3 (the interpreter): a value of the TYPE `type` whose operations a library has, `decimal` (kernel/interpreter_numbers.lm2): its cell, 16 bytes in these two
             cell_low :ulonglong
             cell_high :ulonglong

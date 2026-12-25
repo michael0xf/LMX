@@ -1,0 +1,58 @@
+include: "<stddef.h>"
+include: "<string.h>"
+
+# THE SIGNS OF `real` (slice 2, packages: numbers): + - * / and unary -, the six comparisons with a NaN by C's meaning, op=, ++ and --, a written number beside a real; 113 bits, half even. The exit is
+# the number of the first check that fails
+RealSigns:
+    return: int
+    run:
+        out :[64]char
+        a :real 1
+        b :real 3
+        third :real a / b
+        Real\real_to_text\write(third @out[0])
+        if: c.strcmp(@out[0] "0.3333333333333333333333333333333333") != 0
+            return: 1
+        d :real 0.1
+        s :real d + 0.2
+        Real\real_to_text\write(s @out[0])
+        if: c.strcmp(@out[0] "0.30000000000000000000000000000000004") != 0
+            return: 2
+        p :real d + 0.2 - 0.3
+        if: p <= 0 || s <= 0.3
+            return: 3
+        if: third >= 0.3333333333333333333333333333333334 || third <= 0.333333333333333333333333333333333
+            return: 4
+        if: !(a < b) || !(b > a) || a = b || !(a != b) || !(a <= 1) || !(b >= 3.0)
+            return: 5
+        zero :real 0
+        inf :real a / zero
+        nan :real zero / zero
+        if: inf <= 1e4000 || -inf >= -1e4000
+            return: 6
+        if: nan = nan || !(nan != nan) || nan < 0 || nan > 0 || nan <= 0 || nan >= 0
+            return: 7
+        n :real -a
+        Real\real_to_text\write(n @out[0])
+        if: c.strcmp(@out[0] "-1") != 0
+            return: 8
+        x :real 10
+        x += 2.5
+        x -= 0.5
+        x *= 3
+        x /= 4
+        if: x != 9
+            return: 9
+        ++x
+        x++
+        --x
+        if: x != 10
+            return: 10
+        y :real x++
+        if: y != 10 || x != 11
+            return: 11
+        big :real 1e30
+        if: big + 1 != big + 1 || big + 1 = big
+            return: 12
+        return: 0
+end: RealSigns

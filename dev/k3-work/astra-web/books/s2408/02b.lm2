@@ -1,0 +1,12 @@
+D:
+    const:
+        value :int 1
+        return: int
+        tryWrite:
+            value := 8
+            return: value
+Probe:
+    return: int
+    run:
+        D\const\tryWrite()
+        return: D\const\value

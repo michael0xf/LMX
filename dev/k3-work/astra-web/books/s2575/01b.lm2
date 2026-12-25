@@ -1,0 +1,11 @@
+Template :: (x :int 5; return: int)
+Source:
+    n :int 9
+    return: int
+    take:
+        return: n
+Probe:
+    return: int
+    run:
+        f :@Template @(Source\take)
+        return: f()

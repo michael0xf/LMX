@@ -15,7 +15,7 @@ lay('walk.lm2','''                if: seen != 1
                     # a bare `success` that no declaration has''','''                # the name of a Structure where a value is due stands for its contents in round brackets (grammar 3.7; LMX_semantics 6.2.1)
                 if: seen = 0
                     named_block :@KernelLmx Walk\\state_name_to_ref_lmx\\structure(state name)
-                    if: named_block != 0 && state\\named = 1
+                    if: named_block != 0 && state\\named = 1 && Walk\\name_to_int\\blockable(name) != 0
                         block_slot :@@ 0
                         told_block :int Walk\\state_block_into_to_int\\expression(state named_block @block_slot)
                         state\\wanted := name
@@ -46,7 +46,7 @@ lay('walk.lm2','''                    state\\wanted := asked_name
                     if: Walk\\state_word_to_int\\undeclared(state state\\wanted) != 0 || Walk''','''                    state\\wanted := asked_name
                     named_block :@KernelLmx Walk\\state_name_to_ref_lmx\\structure(state asked_name)
                     block_slot :@@ 0
-                    if: named_block != 0 && state\\named = 1
+                    if: named_block != 0 && state\\named = 1 && Walk\\name_to_int\\blockable(asked_name) != 0
                         told_block :int Walk\\state_block_into_to_int\\expression(state named_block @block_slot)
                         state\\wanted := asked_name
                         if: told_block = 0
@@ -79,7 +79,24 @@ lay('walk.lm2','''        state_name_to_ref_lmx:
             state :@WalkState
             name :@KernelLmx
             return: @KernelLmx
-''','''        state_block_into_to_int:
+''','''        name_to_int:
+            name :@KernelLmx
+            return: int
+            # 1 where the name may be that of a block: a plain word. A sign that heads a Frame (`@`), a door of C (`c.timespec`) and a member told by a dot are none
+            blockable:
+                if: name = 0 || length(name) = 0U
+                    return: 0
+                letters :@char (cast: (@char) name\\storage)
+                if: letters[0] >= '0' && letters[0] <= '9'
+                    return: 0
+                at :size_t 0U
+                while: at < length(name)
+                    if: letters[at] != '_' && (letters[at] < '0' || letters[at] > '9') && (letters[at] < 'A' || letters[at] > 'Z') && (letters[at] < 'a' || letters[at] > 'z')
+                        return: 0
+                    at := at + 1U
+                return: 1
+        ---
+        state_block_into_to_int:
             state :@WalkState
             block :@KernelLmx
             into :@@@

@@ -62,3 +62,14 @@ The words for `S1: 3 +` differ: the translator «the operation has no right oper
 The question of the block is asked in two places today (Walk expression, Interpreter expression) with one rule in both: to be made one when coder's function comes under the look-up.
 
 PROOF (RP19, macOS, 25 December, over 0e2ced3a1 by the short way, with suffix-type, control-words, wide-operands, address-row, called-pointer and named-blocks): generations equal; the C and text of main by the two tools the same; 196 cases asked, 195 passed. The one, named_blocks, was red by a check of my own, `type(NbS) != type(1)`: `type(…)` of a value that is no Array is not written in the translator at all, with a block or without (`type(2 + 3) != type(1)` is refused by the same words). The check is replaced by one of `sizeof`; the mended test, run alone by generation 3 of the same proof, gives 0, and its twin that wants 84 for 85 gives 1 (the twin by my working build). My first run of the compiled programs, before the proof, was worth nothing: its entry was spoiled by the shell, and the five refusals gave 0 in it too.
+
+## 9. After the proof, 25 December
+**Only a plain word names a block** (`blockable`, apply_translator.py): a sign that heads a Frame (`@`) and a door of C (`c.timespec`) are looked up by the same writer, and in the proven form nothing but the limit to numbers kept them from being taken for blocks. Built and run after the change: named_blocks 0, refused_named_block_place refused, a Structure with a field of a block's name 14. NOT proven by generations again.
+Seen beside it, by the proven form: a field, a Structure, an input and `sizeof` with the name of a block: 13, 14, 18, 10, as they should.
+
+**What the second slice needs** (tried in a copy with the limit off):
+- a call that takes no graph works: `NcN + NcN * 10` 55; a block that names an input of its own group works: 11, and 30 where the graph's cell is changed under a running call (the interpreter says 30 too);
+- a call that takes the graph (`Now: Tk\next()`, which counts in Tk) is compiled and FALLS at run: «the graph holds no place for the input n»: the need of the graph is recorded for the block and not for the method that uses it;
+- a place of the root (`NaT: NaK * 2`) gives C that does not compile: the place is not gathered for the method.
+So the needs met inside a block are to be recorded for the method being written. Until then both stay refused by words.
+

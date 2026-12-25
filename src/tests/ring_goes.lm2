@@ -1,0 +1,38 @@
+include: "<stddef.h>"
+
+# (variables; the parent is read through a place, `seenA :@KernelLmx (cast: (@KernelLmx) @A)` and then `seenA\parent`, as mac-opus measured it on
+# 208 with 209's parts, 25 December 2026) Four changes that go: none makes a Structure its own ancestor. After each change the parent of the
+# changed Structure is read: 1 to 4 where it is not the one written; 0 where all four are right.
+RingGoes:
+    import: @layout
+    A:
+        value :int 1
+    B:
+        value :int 2
+    C:
+        value :int 3
+    D:
+        value :int 4
+    return: int
+    run:
+        a :lmx @A
+        b :lmx @B
+        c :lmx @C
+        d :lmx @D
+        seenA :@KernelLmx (cast: (@KernelLmx) @A)
+        seenB :@KernelLmx (cast: (@KernelLmx) @B)
+        seenC :@KernelLmx (cast: (@KernelLmx) @C)
+        seenD :@KernelLmx (cast: (@KernelLmx) @D)
+        sys.changeParent(a b)
+        if: seenA\parent != (cast: (@KernelLmx) @B)
+            return: 1
+        sys.changeParent(c a)
+        if: seenC\parent != (cast: (@KernelLmx) @A)
+            return: 2
+        sys.changeParent(b d)
+        if: seenB\parent != (cast: (@KernelLmx) @D)
+            return: 3
+        sys.changeParent(d 0)
+        if: seenD\parent != 0
+            return: 4
+        return: 0

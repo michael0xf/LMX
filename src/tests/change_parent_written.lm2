@@ -1,0 +1,22 @@
+include: "<stddef.h>"
+
+# (form of the book) sys.changeParent(@A @B), then sys.changeParent(@A 0): the parent of A is B after the first change and 0 after the second.
+# The parent is read through a place: `seen :@KernelLmx (cast: (@KernelLmx) @A)`, then `seen\parent` (mac-opus, 25 December 2026).
+# Before the fix this form does not build (the owner lookup returns void *); after the fix the address goes into the owner argument of the
+# group Records\item_owner_to_int.
+ChangeParentWritten:
+    import: @layout
+    A:
+        value :int 1
+    B:
+        value :int 2
+    return: int
+    run:
+        seen :@KernelLmx (cast: (@KernelLmx) @A)
+        sys.changeParent(@A @B)
+        if: seen\parent != (cast: (@KernelLmx) @B)
+            return: 1
+        sys.changeParent(@A 0)
+        if: seen\parent != 0
+            return: 2
+        return: 0

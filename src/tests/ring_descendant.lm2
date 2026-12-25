@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+
+# (variables) B under A, C under B, then A under C: the walk up from C meets A two levels down (C, B, A) and stops with exit 16.
+RingDescendant:
+    import: @layout
+    A:
+        value :int 1
+    B:
+        value :int 2
+    C:
+        value :int 3
+    return: int
+    run:
+        a :lmx @A
+        b :lmx @B
+        c :lmx @C
+        sys.changeParent(b a)
+        sys.changeParent(c b)
+        sys.changeParent(a c)
+        return: 0

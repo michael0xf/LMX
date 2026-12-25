@@ -140,20 +140,32 @@ immutable:
                 return: Names\arena_slot\lookup(arena cell)
         ---
         # 1 for an absent cell and for a cell whose name begins with #; the translator ignores both
-        disabled:
+        disabled_asked:
             arena :@KernelArena
             cell :@@
+            name_at :@@KernelLmx
             return: int
-            named:
+            # disabled named, and the name that was asked for it is told in name_at: a caller that reads the name next does not ask it again
+            asked:
+                name_at@ := 0
                 if: cell = 0
                     return: 1
                 name :@KernelLmx L1Graph\cell_name\lookup(arena cell)
+                name_at@ := name
                 if: name = 0 || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
                     return: 0
                 if: length(name) = 0U
                     return: 0
                 bytes :@char (cast: (@char) name\storage)
                 return: bytes[0] = '#'
+        ---
+        disabled:
+            arena :@KernelArena
+            cell :@@
+            return: int
+            named:
+                name :@KernelLmx 0
+                return: L1Graph\disabled_asked\asked(arena cell @name)
         ---
         slots:
             structure :@KernelLmx

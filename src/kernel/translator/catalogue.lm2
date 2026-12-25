@@ -11,6 +11,9 @@ include: "<stddef.h>"
 #   Q <number> <path>                                   a method the walk reached; number from 1, path the names from the root joined by `\`, modifiers left out
 #   C <from> <to>                                       a call: the numbers of the caller and the called. The walk records none made by the code of the root or by an
 #                                                       entry's own stub, and records an address taken as a call
+#   P <number> <index> <name> <type>                    the signature of the method number: its inputs, index from 1, and at index 0, with no name, its result; a TYPE as its source writes it. A method with one
+#                                                       TYPE that has no whole text has none
+#   K <number> <root|entry>                             a call of the method number that no method makes: by the code of the root, or by the stub of its own, the entry, through which a pointer calls it
 #   R <outcome> <errors> <unwritten> <methods> <calls>  one row at the end: 0 the walk went over everything, and what it refused
 #   T <from> <path>                                     a call of a kernel's method whose C was taken ready: what that one calls is not in these rows; `catalogue: "lmx.rows" whole` has all of it walked
 #   S <number> <hash> <length> <path>                                     the file that the rows F, D, N of the number are of (the tool alone writes it)
@@ -325,6 +328,23 @@ immutable:
                     Catalogue\arena_node_text\path(state\arena (cast: (@KernelLmx) state\reach[number - 1U]) sink)
                     LowerOut\text_char_to_int\put(sink '\n')
                     number := number + 1U
+                number := 1U
+                while: number <= state\reach_count
+                    Catalogue\state_number_text\signed(state number sink)
+                    number := number + 1U
+                if: state\outside != 0
+                    LowerOut\text_bytes_count_to_int\add(sink state\outside\bytes state\outside\used)
+                # a method whose address is taken has a stub of its own, the entry, by which a pointer calls it: `K<TAB>number<TAB>entry`
+                entry_at :size_t 0U
+                while: entry_at < state\entry_count
+                    number := 1U
+                    while: number <= state\reach_count
+                        if: (cast: (@byte) state\reach[number - 1U]) = (cast: (@byte) state\entries[entry_at])
+                            LowerOut\text_char_to_int\put(sink 'K')
+                            Catalogue\text_size_t\field(sink number)
+                            LowerOut\text_word_to_int\add(sink "\tentry\n")
+                        number := number + 1U
+                    entry_at := entry_at + 1U
                 call :size_t 0U
                 while: call < state\call_count
                     LowerOut\text_char_to_int\put(sink 'C')
@@ -348,6 +368,89 @@ immutable:
                 LowerOut\text_char_to_int\put(sink '\t')
                 Catalogue\arena_node_text\path(state\arena state\callee sink)
                 return: LowerOut\text_char_to_int\put(sink '\n')
+        ---
+        state_number_text:
+            state :@WalkState
+            number :size_t
+            sink :@LowerText
+            return: int
+            # THE SIGNATURE of the method number: `P<TAB>number<TAB>index<TAB>name<TAB>type` for each input, index from 1 in the order the calls take them, and `P<TAB>number<TAB>0<TAB><TAB>type` for its result. A TYPE
+            # stands as its source writes it, extents and counts included (`[4]int` is not `[]int`); where one TYPE has no whole text, the method has no row at all. Hidden places are no inputs of the signature
+            signed:
+                arena :@KernelArena state\arena
+                method :@KernelLmx (cast: (@KernelLmx) state\reach[number - 1U])
+                group :@KernelLmx method\parent
+                if: group = 0
+                    return: 0
+                places :@PlaceList Walk\state_places_ensure\ensure(state group)
+                rows :@LowerText LowerOut\to_ref_text\new()
+                if: places = 0 || rows = 0
+                    LowerOut\text_to_int\release(rows)
+                    return: 0
+                whole :int 1
+                index :size_t 0U
+                while: index < places\count && whole != 0
+                    Walk\state_places_restore\restore(state places index)
+                    if: state\want_name = 0
+                        break
+                    index := index + 1U
+                    Catalogue\text_size_t_size_t\row(rows number index)
+                    LowerOut\text_name_to_int\add(rows state\want_name)
+                    LowerOut\text_char_to_int\put(rows '\t')
+                    wanted :@@ state\want_cell
+                    if: state\want_head != 0 || wanted = 0
+                        state\origin := group
+                        if: Walk\state_text_to_int\wanted_type(state rows) != 0
+                            whole := 0
+                        state\origin := 0
+                    else:
+                        type :@KernelLmx 0
+                        field :int Printer\arena_place\field(arena wanted)
+                        if: field = Printer\field\declaration
+                            body :@KernelLmx (cast: (@KernelLmx) wanted@)
+                            if: length(body) > 1U
+                                type := WalkText\arena_slot_to_lmx\item(arena (cast: (@@) body\storage) + 1U)
+                        if: field = Printer\field\record
+                            value :@byte Printer\arena_slot_to_ref_byte\recorded(arena wanted)
+                            type := Printer\arena_record_part_to_ref_lmx\text(arena value Printer\part\type 0U)
+                        if: type = 0 || length(type) = 0U
+                            whole := 0
+                        else:
+                            LowerOut\text_lmx_to_int\add(rows type)
+                    LowerOut\text_char_to_int\put(rows '\n')
+                cells :@@ (cast: (@@) group\storage)
+                at :size_t 0U
+                while: at < length(group) && whole != 0
+                    if: Printer\arena_place\field(arena cells + at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "return") != 0
+                        holder :@KernelLmx (cast: (@KernelLmx) (cells + at)@)
+                        if: length(holder) = 1U
+                            type :@KernelLmx WalkText\arena_slot_to_lmx\item(arena (cast: (@@) holder\storage))
+                            if: type = 0 || length(type) = 0U
+                                whole := 0
+                            else:
+                                Catalogue\text_size_t_size_t\row(rows number 0U)
+                                LowerOut\text_char_to_int\put(rows '\t')
+                                LowerOut\text_lmx_to_int\add(rows type)
+                                LowerOut\text_char_to_int\put(rows '\n')
+                    at := at + 1U
+                if: whole != 0
+                    LowerOut\text_bytes_count_to_int\add(sink rows\bytes rows\used)
+                LowerOut\text_to_int\release(rows)
+                return: 0
+        ---
+        text_size_t_size_t:
+            sink :@LowerText
+            number :size_t
+            index :size_t
+            return: int
+            # `P<TAB>number<TAB>index<TAB>`, the head of a row of a signature
+            row:
+                LowerOut\text_char_to_int\put(sink 'P')
+                LowerOut\text_char_to_int\put(sink '\t')
+                LowerOut\text_number_to_int\write(sink number)
+                LowerOut\text_char_to_int\put(sink '\t')
+                LowerOut\text_number_to_int\write(sink index)
+                return: LowerOut\text_char_to_int\put(sink '\t')
         ---
         text_size_t:
             sink :@LowerText

@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# (variables, form of mac-opus, 25 December 2026) `a :lmx @A`, `b :lmx @A`, then sys.changeParent(a b): a Structure made its own parent.
+# After the fix the program stops with the interpreter's words and exit 16, writing nothing. Before the fix (the compiled change through a
+# variable) the parent is written and the program returns 0.
+RingOfOne:
+    import: @layout
+    A:
+        value :int 1
+    return: int
+    run:
+        a :lmx @A
+        b :lmx @A
+        sys.changeParent(a b)
+        return: 0

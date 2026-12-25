@@ -58,10 +58,10 @@ int main(void) {
         !SetEnvironmentVariableW(L"LMX_TREE_TEST", L"tree") ||
         !SetEnvironmentVariableW(L"LMX_WWM_TEST", L"wwm") ||
         !SetEnvironmentVariableW(L"LMX_COMMANDER_TEST", L"commander")) return 4;
-    slot = nc_win_spawn(root, "cmd.exe /d /s /c \"if defined LMX_MIX_TEST echo LEAK"
-                       "& if defined LMX_TREE_TEST echo LEAK"
-                       "& if defined LMX_WWM_TEST echo LEAK"
-                       "& if defined LMX_COMMANDER_TEST echo LEAK"
+    slot = nc_win_spawn(root, "cmd.exe /d /s /c \"(if defined LMX_MIX_TEST echo LEAK)"
+                       "& (if defined LMX_TREE_TEST echo LEAK)"
+                       "& (if defined LMX_WWM_TEST echo LEAK)"
+                       "& (if defined LMX_COMMANDER_TEST echo LEAK)"
                        "& set /p answer=& set answer& exit /b 7\"", 0, 0, 0);
     if (slot < 1 || nc_win_write(slot, "input\r\n", 7) != 7) return 5;
     nc_win_eof(slot);

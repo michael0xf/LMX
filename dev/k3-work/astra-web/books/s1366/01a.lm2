@@ -1,0 +1,13 @@
+Stream:
+    reads :int 2
+    return: int
+    next:
+        \reads += 1
+        if: \reads <= 3
+            return: \reads * 5
+        return: -1
+Probe:
+    return: int
+    run:
+        value :int Stream\next()
+        return: value + Stream\reads

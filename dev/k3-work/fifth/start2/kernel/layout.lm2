@@ -1390,6 +1390,8 @@ immutable:
             asks :@char, asks_room :size_t
             root_called :@char, root_room :size_t
             root_asks :int, starting :int
+            # the kernel's taking of the running Thread's graph for an entry (Calls\method_to_ref_lmx\running), once the walk has looked it up
+            entry_taking :@KernelLmx
             # 1 while the caller of graph_place asks for the ADDRESS of the value and not the value (the copy of a callee's place made at the call); graph_place says in
             # address_given that what it wrote is that address
             address_wanted :int

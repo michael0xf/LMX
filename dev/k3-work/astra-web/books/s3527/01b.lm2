@@ -1,0 +1,11 @@
+include: "<string.h>"
+Probe:
+    return: int
+    run:
+        bytes :[4]byte
+        bytes[0] := 11
+        bytes[1] := 22
+        bytes[2] := 33
+        bytes[3] := 44
+        c.memmove(@bytes[2] @bytes[0] 2U)
+        return: (cast: (int) bytes[2])

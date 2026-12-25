@@ -384,6 +384,8 @@ CmdMarks:
         stop:
             if: code = -c.EEXIST
                 State\error := c.EEXIST
+                if: State\phase = 4
+                    State\error := CmdFiles\drive\error()
                 State\status := 2
                 return: 2
             if: State\phase = 4

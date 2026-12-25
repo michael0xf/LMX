@@ -18,6 +18,7 @@ NcWindow:
         elapsed :int 0
         formula :@char 0
         answer :@char 0
+        pending :@char 0
         x :int 0
         y :int 0
         w :int 0
@@ -40,6 +41,9 @@ NcWindow:
         phase :int 0
         across :int 0
         skipIndex :int 0
+        group :int 0
+        approved :int 0
+        preview :int 0
         op :int 0
         agent :int 0
         inputMode :int 0
@@ -235,6 +239,206 @@ NcWindow:
                     State\shown := 0
             return: 1
     # Job phases: 0 idle, 1 human confirmation, 2 running, 3 conflict, 4 report.
+    # The collection is another list. The first two ranges refer to the
+    # selected and excluded rows, then come actions and optional resumption.
+    collection:
+        p :@Page
+        return: int
+        size:
+            index :int (p = State\right)
+            n :int CmdMarks\list\count(index)
+            p\count := 1
+            if: n > 0
+                p\count += n + CmdMarks\list\excluded(index) + 5
+            if: p\pending != 0
+                p\count += 1
+            return: shift\move(p 9)
+        toggle:
+            if: p\mode = 5
+                n :int CmdMarks\list\count(State\side)
+                if: p\focus < n
+                    CmdMarks\drop\one(State\side p\focus)
+                else:
+                    CmdMarks\drop\restore(State\side (p\focus - n))
+                return: collection\size(p)
+            if: p\menu != 0 || p\mode != 0 || p\focus < 0
+                return: 1
+            leaf :@char c.nc_name(p\folder p\focus)
+            name :@char c.nc_path(p\folder leaf)
+            if: c.nc_safe_path(name) = 0 || CmdMarks\item\toggle(State\side name) < 0
+                State\note := "Select an entry in this directory"
+            return: 1
+        select:
+            n :int CmdMarks\list\count(State\side)
+            i :int p\focus - n - CmdMarks\list\excluded(State\side)
+            if: i < 0
+                return: collection\toggle(p)
+            if: n > 0
+                if: i = 0
+                    CmdMarks\list\clear(State\side)
+                    p\focus := 0
+                    return: collection\size(p)
+                if: i = 1
+                    return: batch\prepare(p 5 0)
+                if: i = 2
+                    return: batch\prepare(p 5 1)
+                if: i = 3
+                    return: batch\prepare(p 6 0)
+                if: i = 4
+                    return: batch\prepare(p 8 0)
+                i -= 5
+            pending :@char p\pending
+            closed :int listing\close(p)
+            if: i = 0 && pending != 0
+                State\approved := 1
+                action\choose(p pending)
+                State\approved := 0
+            return: 1
+    review:
+        p :@Page
+        pending :@char
+        return: int
+        show:
+            closed :int listing\close(p)
+            p\saved := p\focus
+            p\oldTop := p\top
+            p\mode := 5
+            p\pending := pending
+            p\caption := "Выделения"
+            p\focus := 0
+            p\top := 0
+            return: collection\size(p)
+        needed:
+            if: c.strcmp(pending "MARKS") = 0
+                return: review\show(p 0)
+            n :int CmdMarks\list\count(State\side)
+            if: n = 0
+                return: 0
+            if: c.strcmp(pending "HERE") = 0
+                return: batch\prepare(p 5 1)
+            entries :@KernelLmx MixaTools\tools\entries(State\arena State\menus)
+            unrelated :int (data\item(entries pending) != 0)
+            if: c.strcmp(pending "F3") = 0 || c.strcmp(pending "F4") = 0 || c.strcmp(pending "F7") = 0
+                unrelated := 1
+            if: c.strcmp(pending "TERMINALS") = 0 || c.strcmp(pending "RUN") = 0
+                unrelated := 1
+            if: MixaShell\guard\review(n unrelated State\approved)
+                return: review\show(p pending)
+            return: 0
+    selectionRow:
+        p :@Page
+        i :int
+        out :@char
+        return: int
+        draw:
+            index :int (p = State\right)
+            n :int CmdMarks\list\count(index)
+            if: i < n
+                return: c.snprintf(out 512U "%3d +%s" (i + 1) CmdMarks\entry\path(index i))
+            pos :int i - n
+            cuts :int CmdMarks\list\excluded(index)
+            if: pos < cuts
+                return: c.snprintf(out 512U "%3d -%s" (i + 1) CmdMarks\entry\excluded(index pos))
+            pos -= cuts
+            caption :@char "Назад"
+            if: n > 0
+                if: pos = 0
+                    caption := "Снять все"
+                if: pos = 1
+                    caption := "F5  Копировать в другую панель"
+                if: pos = 2
+                    caption := "Копировать сюда"
+                if: pos = 3
+                    caption := "F6  Переместить"
+                if: pos = 4
+                    caption := "F8  Удалить"
+                pos -= 5
+            if: pos = 0 && p\pending != 0
+                return: c.snprintf(out 512U "%3d  Продолжить  %s" (i + 1) p\pending)
+            return: c.snprintf(out 512U "%3d  %s" (i + 1) caption)
+    batch:
+        p :@Page
+        op :int
+        here :int
+        return: int
+        prepare:
+            if: State\phase != 0 || State\inputMode != 0
+                return: 1
+            other :@Page side\get(1 - State\side)
+            if: here
+                other := p
+            folder :@char c.nc_base(other\folder)
+            if: op = 8
+                folder := ""
+            if: c.nc_safe_path(folder) = 0 || c.strlen(folder) >= 8192U
+                State\note := "Unsupported destination"
+                return: 1
+            if: CmdMarks\job\start(State\side op folder) != 1
+                State\note := c.strerror(CmdMarks\drive\error())
+                return: 1
+            c.strcpy(State\target folder)
+            listing\close(p)
+            State\op := op
+            State\phase := 1
+            State\agent := 0
+            State\across := 0
+            State\group := 1
+            State\preview := 0
+            State\shown := 1
+            return: group\inspect()
+    group:
+        return: int
+        inspect:
+            n :int CmdMarks\list\count(State\side)
+            cuts :int CmdMarks\list\excluded(State\side)
+            i :int State\preview
+            if: i < n
+                c.snprintf(State\source 8192U "%d/%d  +%s" (i + 1) (n + cuts) CmdMarks\entry\path(State\side i))
+            else:
+                c.snprintf(State\source 8192U "%d/%d  -%s" (i + 1) (n + cuts) CmdMarks\entry\excluded(State\side (i - n)))
+            return: 1
+        step:
+            rc :int CmdMarks\drive\step()
+            if: rc = 1
+                return: 1
+            if: rc = 2
+                State\phase := 3
+                return: 1
+            State\phase := 0
+            State\group := 0
+            State\note := "Done"
+            if: rc < 0
+                State\note := c.strerror(CmdMarks\drive\error())
+            return: operation\refresh()
+    grouped:
+        k :int
+        return: int
+        press:
+            if: k = 27 || k = 3
+                CmdMarks\drive\cancel()
+                State\group := 0
+                State\phase := 0
+                State\note := "Cancelled"
+                return: operation\refresh()
+            if: State\phase = 1
+                size :int CmdMarks\list\count(State\side) + CmdMarks\list\excluded(State\side)
+                if: k = 1101 && State\preview > 0
+                    State\preview -= 1
+                if: k = 1102 && State\preview + 1 < size
+                    State\preview += 1
+                group\inspect()
+                if: k = 2000
+                    text :@char c.nc_keytext()
+                    if: text[0] = 'y' || text[0] = 'Y'
+                        if: c.nc_length(State\source) <= c.nc_width() && c.nc_length(State\target) <= c.nc_width() && c.nc_height() >= 10
+                            State\phase := 2
+                return: 1
+            if: State\phase = 3 && k = 2000
+                answer :@char c.nc_keytext()
+                if: answer[0] = 'r' || answer[0] = 'R'
+                    CmdMarks\drive\retry()
+                    State\phase := 2
+            return: 1
     proposal:
         op :int
         fromPath :@char
@@ -269,7 +473,12 @@ NcWindow:
         op :int
         return: int
         prepare:
+            if: p\mode = 5 && op != 7 && CmdMarks\list\count(State\side) = 0
+                State\note := "The collection is empty"
+                return: 1
             closeCode :int listing\close(p)
+            if: op != 7 && CmdMarks\list\count(State\side) > 0
+                return: batch\prepare(p op 0)
             if: op = 7
                 State\inputMode := 7
                 c.strcpy(State\line "")
@@ -486,6 +695,8 @@ NcWindow:
             if: State\agent
                 origin := "Agent"
             buf :[512]char
+            if: State\group
+                origin := "Group"
             c.snprintf(@buf[0] 512U "%s  %s" origin label)
             c.nc_put(y 0 w 5 @buf[0])
             c.nc_put(y + 1 0 w 3 State\source)
@@ -495,11 +706,21 @@ NcWindow:
                     c.nc_put(y + 3 0 w 5 "Enlarge terminal to inspect both names    Esc Cancel")
                 else:
                     c.nc_put(y + 3 0 w 4 "Y Confirm   Esc Cancel")
+                    if: State\group
+                        c.nc_put(y + 3 0 w 4 "Y Confirm   Up/Down Inspect   Esc Cancel")
             if: State\phase = 2
                 c.snprintf(@buf[0] 512U "%lld files   %lld bytes   Esc Cancel" CmdFiles\progress\files() CmdFiles\progress\bytes())
+                if: State\group
+                    c.snprintf(@buf[0] 512U "%lld files   %lld bytes   Esc Cancel" CmdMarks\progress\files() CmdMarks\progress\bytes())
                 if: State\op = 4
                     c.snprintf(@buf[0] 512U "%lld of %lld bytes   Esc Cancel" CmdText\progress\bytes() CmdText\progress\size())
                 c.nc_put(y + 3 0 w 1 @buf[0])
+            if: State\phase = 3 && State\group
+                c.nc_put(y - 2 0 w 5 c.strerror(CmdMarks\drive\error()))
+                c.nc_put(y - 1 0 w 3 CmdMarks\State\source)
+                c.nc_put(y + 3 0 w 4 "R Retry   Esc Cancel")
+                c.nc_end(-1 0)
+                return: 1
             if: State\phase = 3
                 if: State\op = 4
                     c.nc_put(y + 3 0 w 4 "Conflict   R Retry   A Save As   Esc Cancel")
@@ -528,6 +749,8 @@ NcWindow:
         step:
             if: State\op = 4
                 return: manuscript\step()
+            if: State\group
+                return: group\step()
             rc :int CmdFiles\drive\step()
             if: rc = 1
                 return: 1
@@ -548,6 +771,8 @@ NcWindow:
         k :int
         return: int
         press:
+            if: State\group
+                return: grouped\press(k)
             if: State\phase = 4
                 if: k = 27 || k = 13
                     State\phase := 0
@@ -710,6 +935,8 @@ NcWindow:
         out :@char
         return: int
         paint:
+            if: p\mode = 5
+                return: selectionRow\draw(p i out)
             if: p\mode = 4
                 playing :char ' '
                 if: CommanderTools\rows\current(p\provider) = i
@@ -787,6 +1014,7 @@ NcWindow:
         return: int
         close:
             provider\close(p)
+            p\pending := 0
             if: p\menu != 0 || p\mode != 0
                 p\mode := 0
                 p\menu := 0
@@ -866,7 +1094,7 @@ NcWindow:
                         id :int NcSessions\index\id(i - 2)
                         c.snprintf(@buf[0] 512U "%3d  PTY #%d %s" (i + 1) id NcSessions\text\name(id))
                 else:
-                    if: p\menu != 0 || p\mode = 4
+                    if: p\menu != 0 || p\mode = 4 || p\mode = 5
                         representation\paint(p i @buf[0])
                     else:
                         leaf :@char c.nc_name(p\folder i)
@@ -874,6 +1102,9 @@ NcWindow:
                         if: c.nc_folder(p\folder i)
                             mark := "/"
                             style := 2
+                        if: CmdMarks\item\marked((p = State\right) c.nc_path(p\folder leaf))
+                            mark := "*"
+                            style := 4
                         c.snprintf(@buf[0] 512U "%3d %s%s" (i + 1) mark leaf)
                 if: i = p\focus
                     style := 8
@@ -882,6 +1113,11 @@ NcWindow:
                 c.nc_put(p\y + 1 + i - p\top p\x p\w style @buf[0])
                 i += 1
             c.snprintf(@buf[0] 512U " %d / %d  %s" (p\focus + 1) p\count State\title)
+            count :int CmdMarks\list\count((p = State\right))
+            if: p\mode = 5
+                c.snprintf(@buf[0] 512U "%d selected   Ins Toggle   Esc Back" count)
+            if: p\mode = 0 && p\menu = 0 && count > 0
+                c.snprintf(@buf[0] 512U "%d selected   Alt+M List" count)
             if: p\mode = 4
                 if: CommanderTools\line\draw(p\provider p\w @buf[0] 512U) <= 0
                     c.strcpy(@buf[0] "Enter Play   Space Pause   Ctrl+X Stop")
@@ -986,6 +1222,8 @@ NcWindow:
         key :@char
         return: int
         choose:
+            if: review\needed(p key)
+                return: 1
             if: tool\choose(p key)
                 return: 1
             if: c.strcmp(key "LEFTMENU") = 0 || c.strcmp(key "RIGHTMENU") = 0
@@ -1032,6 +1270,8 @@ NcWindow:
         p :@Page
         return: int
         open:
+            if: p\mode = 5
+                return: collection\select(p)
             if: p\mode = 1
                 return: terminals\select(p)
             if: p\focus < 0
@@ -1132,7 +1372,11 @@ NcWindow:
             p :@Page side\get(State\side)
             if: k = 1416
                 State\shown := 1
-                return: terminals\show(p)
+                return: action\choose(p "TERMINALS")
+            if: k = 1409 && State\shown
+                return: review\show(p 0)
+            if: k = 1109 && State\shown
+                return: collection\toggle(p)
             if: State\shown = 0 && State\active > 0
                 return: child\forward(k)
             if: k = 4
@@ -1149,6 +1393,7 @@ NcWindow:
             if: k = 9
                 State\side := 1 - State\side
             if: k = 21
+                CmdMarks\drive\swap()
                 tmp :@ State\left
                 State\left := State\right
                 State\right := tmp
@@ -1277,6 +1522,7 @@ NcWindow:
                 closed :int CmdText\view\close()
             if: State\phase != 0
                 aborted :int CmdFiles\drive\cancel()
+            CmdMarks\drive\release()
             cleared :int CmdFiles\drive\clear()
             endpoint :int NcApi\tick\close()
             stopped :int NcSessions\tick\close()

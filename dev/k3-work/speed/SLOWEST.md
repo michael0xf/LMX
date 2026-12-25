@@ -22,3 +22,12 @@ Ordered by what I think is lost in a day. «—» is not measured yet; a figure 
 | `Names intern` | 3.9 % | asked at every look at an import operand, among others | to count |
 | `holder_at import_cell`, `exposed` | 1.4 %, 1.0 % | 1.1 M entries over 88 operands | coder builds F's level list over it |
 | a system TYPE by its spelling | 4.4 % | letters of 36 names compared | being rebuilt |
+
+## Scripts that are slow (not sped up: Python and shell are written anew in LMX, plan item 19)
+
+The author, 25 December (relayed by opus): only LMX is made faster. This list says which script is worth rewriting first.
+
+| script | time | paid |
+| --- | --- | --- |
+| tools/build_site_index.py --refresh-search-index | 804 s (opus, on Windows beside a full WSL) | each change of the site, 2-3 a day; the author waits for the mirrors |
+| docs/core_catalog/tools/validate_reading_pages.py | 528 s (the same; 71 topics, 134 373 anchors) | the same |

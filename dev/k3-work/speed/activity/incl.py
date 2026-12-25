@@ -9,13 +9,14 @@ starts = [a for a, _ in table]
 def named(a):
     at = bisect.bisect_right(starts, a) - 1
     return table[at][1] if at >= 0 and a < starts[-1] + 65536 else None
-NAMES = ["Walk_state_node_slot_size_to_int_piece_supplied", "Walk_state_node_slot_size_to_int_piece_chosen_under", "Walk_state_holder_at_to_int_import_cell",
-         "Walk_state_slot_name_to_ref_lmx_exposed", "Walk_state_slot_limit_into_to_int_headed", "Walk_state_holder_name_to_ref_lmx_level", "Names_arena_bytes_count_intern"]
+NAMES = ["Operations_arena_to_ref_sign_table", "Operations_arena_signs_count_to_ref_list", "Writer_arena_structure_to_int_refusal", "Writer_arena_list_to_int_quiet", "Names_arena_bytes_count_intern",
+         ]
+full = sorted(set(n for _, n in table))
 count = dict.fromkeys(NAMES, 0)
 for leaf, chain in zip(samples, stacks):
     frames = set((named(a) or "")[2:] for a in [leaf] + chain)
     for n in NAMES:
-        if n in frames:
+        if any(f.startswith(n[:40]) for f in frames):
             count[n] += 1
 print("samples", len(samples))
 for n in NAMES:

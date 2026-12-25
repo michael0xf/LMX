@@ -832,3 +832,53 @@ count on one translation of the kernel: matches 165 638, MISMATCHES 0; deferrals
 matched), os 150 584 (667), copy/merge 5 454 (365), two of one name 0; matched refusals 0 now (system TYPE words
 return before the point of the count). Accepted on the kernel's translation. Next: the table by translations,
 the set of records against today's `aimed`/`owed`, then the walk calls F and the builder's two methods go.
+
+## The value of a name of C in the interpreter (25 Dec; mac-opus's two lines, Opus agreed, mac writes; D; nothing run)
+
+The design: the value of `c.NAME` reaches the interpreter by a row the program carries, one a name; the width,
+sign and kind are asked of C99 (`sizeof((N) + 0)`, `((N) * 0 - 1) < 0`, `((N) * 0 + 1) / 2 != 0`); the value is
+read each time; a name only handed on to a call of C (`c.stdout`) gets no row and is refused as today. The same
+family as the thunk for a call of C (24 Dec). Agreed, with one hole closed:
+
+The probes do not compile where N is a pointer, and «an operand of a comparison» does not say N is a number
+(`f = c.stdout`, `c.environ = 0`): the native code would build and the row would not — a right program failing to
+build. So a row is made only where THE CONTEXT FORCES A NUMBER: the name goes into a place of a number's TYPE; it
+is an operand of an operation that exists only for numbers; or of `+`, `-`, a comparison whose other operand is a
+place of a number's TYPE or a written number other than 0. A written 0 forces nothing (:1983: zero is admitted as
+the null address by the ordinary rule): there the name gets no row and the interpreter refuses that use by words;
+native code is untouched. Cases asked: a pointer of C compared with 0 builds, runs natively, and is refused by
+words when interpreted; `e :int c.errno`, `e = 0` agrees both ways. Also: the width, sign and kind stand in the
+row as constants of the build; the value goes through the ordinary conversion table; a name with no row met in a
+text read at run is refused by words.
+
+**Corrected by mac-opus, agreed (the same hour):** my third point was wrong for `+` and `-` — a pointer plus or
+minus a number is good C, so a number on the other side forces nothing. The rule: `number - N` forces a number; a
+comparison forces where the other side is a place of a number's TYPE or a written number other than 0; a sum
+forces only where the whole sum must be a number (it goes into a number's place or stands under `*` and the like),
+and then the demand goes down to both sides. Third guard of the build: `N + 1` with a pointer of C in N builds and
+its interpreted twin refuses by words. «Right» means right by C's rules: a program wrong by C may get C's error
+from the row's probes, like any misuse of a `c.` name; a program right by C never fails to build for a row.
+
+**F over the table, and a rule of mine corrected (coder, his runs, 25 Dec).** With the tool that had the mend
+«a system TYPE word is no name»: 0 mismatches in every part (matches 310 588 + 27 389 + 284 623 by thirds, 5 774
+in the package rows). Deferrals: import about 3.6 M (0 would have matched), `os` about 1.53 M of which about 836
+thousand would have matched (nearly all in one third: F is shy where a level holds `os`), copy/merge about 55
+thousand (about 5 thousand), two of one name 0.
+
+Then Opus took that mend out of 212: eight programs refused «name size_t» — `Clock\size_t` is a real Structure
+with a method. **My sentence «system TYPE words are no names» was wrong:** the language reserves no words. The
+rule now, one check for F and the walk: what decides is the CELL found, not its spelling — a group of declarations
+(`size_t: a := 0U, b := 1U`) is not the Structure of that name; a frame with fields and methods is, whatever it is
+called. If the graph tells them apart by the cell's kind, the head's word leaves the test. The eight programs
+become cases. `os` is not narrowed until the set of records (`aimed`/`owed` today against the F-based builder)
+shows a loss.
+
+**How a declaring group is told from a Structure of a TYPE's name (coder's fact, 25 Dec).** By the cell's kind
+they cannot be told: `size_t: a := 1`, `Clock\size_t` with its methods and `Model: a :int 1` are all frames. In
+clock.lm2 `size_t:` holds `return: size_t` and the methods `now`, `half` (a group named by its result), and
+`uint64_t: start now` three lines below is a declaring group: one head form, told apart by the contents. The check
+accepted for slice 1a, one for F and the walk: the head is a system TYPE word AND nothing nested is a Structure
+(only declarations, records, words, `:=`) → a group of declarations, not the Structure of that name. Declaring
+groups under a USER type are not covered; no TYPE look-up is added (it would make the resolution of a name enter
+itself); a probe is asked instead: a Structure `Model` and a nearer declaring group headed by the same word, then
+`Model\v` — what the walk resolves today. If it takes the declaring group, that is a row of its own.

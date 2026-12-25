@@ -1632,3 +1632,21 @@ Corners: within one parent the old slot is found before the store; onto its own 
 itself or a descendant is refused in every mode (13.6, landed 25 Dec, 8d7e9bb41). The name goes with the record.
 To be written by mac-haiku (Opus's placing), with a case for each corner; then the kernel's own «store, change the
 parent, empty the old slot» places use it (the author, 7 Dec), after a search by finder.
+
+## 42. An expression made of named blocks (25 Dec; mac-opus's half page, dev/k3-work/texts/named-blocks; D where marked; nothing run)
+
+`Area: Width * Height`, `return: 2 * Area + 5` is 85 (grammar 3.7); refused today by both the translator and the
+interpreter. His one rule: an operand that is a name of a Structure stands for that Structure's contents in round
+brackets — the book's (6.2.1 «`10 * S` groups as `10 * (2 + 3)`»; grammar 3.7 «each link forms its own subgroup»;
+the author, 3 Dec).
+
+1. Refusals: a missing side — 11 («The error belongs to that numeric use»); no value — 11; several expressions in
+   an operation — 15, not written yet («one group per side» is the book's promise); a block that comes back to
+   itself — 11 by both, found by the walk (D: a block is contents in brackets, not a call).
+2. A local place and a block of one name: the innermost seen.
+3. A path to a block takes the same rule (6.2.1 point 1).
+4. A block that is a call is called at each occurrence. Point 4 («A computed lmx is obtained once») is about one
+   operand produced by a computation, not about two occurrences. (D) A typed declaration `now :int clock()` is a
+   place filled once per activation; an untyped block is only an expression under a name.
+Coordination asked: the finding of the block by its name stands on coder's one stateless function F where the name
+is static — no third resolution of names.

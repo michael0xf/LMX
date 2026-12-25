@@ -1,0 +1,34 @@
+diff --git a/kernel-3/kernel/walk.lm2 b/kernel-3/kernel/walk.lm2
+index c69776b..133eb10 100644
+--- a/kernel-3/kernel/walk.lm2
++++ b/kernel-3/kernel/walk.lm2
+@@ -947,7 +947,7 @@ immutable:
+             passed_over:
+                 arena :@KernelArena state\arena
+                 name :@KernelLmx Names\arena_slot\lookup(arena step)
+-                if: name = 0
++                if: name = 0 || Walk\state_container_name_to_int\direct(state holder name) != 0
+                     return: 0
+                 cells :@@ (cast: (@@) holder\storage)
+                 beneath :int 0
+@@ -5797,6 +5797,20 @@ immutable:
+                         return: 0
+                     entry := index\next[entry - 1U]
+                 return: 1
++            # 1 where the index of the names of container holds a Frame that stands directly in it under name (a path steps into the root or a group of many methods, and
++            # the search of its cells for the field would read half of them). 0 where it holds none, or there is no index: the cells tell
++            direct:
++                arena :@KernelArena state\arena
++                index :@ScopeIndex Walk\state_container_to_ref_index\get(state container 1)
++                if: index = 0
++                    return: 0
++                cells :@@ (cast: (@@) container\storage)
++                entry :size_t index\heads[((cast: (size_t) (cast: (uintptr_t) name)) >> 4U) & (index\buckets - 1U)]
++                while: entry != 0U
++                    if: index\keys[entry - 1U] = (cast: (@) name) && Names\arena_slot\lookup(arena cells + index\cells[entry - 1U]) = name
++                        return: 1
++                    entry := index\next[entry - 1U]
++                return: 0
+         ---
+         state_container_limit_into_to_int:
+             state :@WalkState

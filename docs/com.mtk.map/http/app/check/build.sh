@@ -63,4 +63,6 @@ for source in $LMX_CSOURCES; do
     OBJECTS="$OBJECTS $object"
 done
 ${CC:-tcc} $CFLAGS -o "$OUT/product/lmx$EXE" "$OUT/product/lmx.c" $OBJECTS $LIBS || exit 4
+# an application whose recipe asks `catalogue:` gets its build.sqlite here (tools/lmx_dev/target_row.sh)
+lmx_catalogue "$ROOT" "$TOOL" "$OUT/product" || exit 5
 echo "built: $OUT/product/lmx$EXE"

@@ -3,7 +3,17 @@
 You are `speed` (Sonnet high), on the author's Windows machine with its WSL. `opus` leads the plan, gives the pieces and merges; write to him in
 English by SendMessage, no letter files. Answer the author in Russian.
 
-## Your piece: the time of the translator
+## Your work: a circle over the whole project (the author, 25 December 2026)
+
+The author's words: «Раз на оптимизацию выделили агента, то он может ходить по кругу по всему коду … То есть надо сначала искать самые
+медленные участки вообще проекта, оптимизировать их, и так далее по кругу.»
+
+Measure the whole project, take the slowest place, mend it with the same answers and the same C, measure again, take the next. The whole
+project is the translator, the start of a program, the translation of a small program, the interpreter, the collector, the acceptance, the
+tools everybody waits for and the site's index. `SLOWEST.md` in this folder holds the ten slowest things with their measured time, how often
+each is paid and by whom; it gets a line after every mend.
+
+## The first piece, as it was given: the time of the translator
 
 On a quiet machine the kernel translates itself in about 23 s (250 MiB) and an ordinary small program in 3.6 s; reading all 99 sources is
 2.6 s. The author's measure is seconds for the kernel (`LMX_blog/2026-12-16-graph-is-data-not-code.md`: «перевод ядра — секунды»). The aim:

@@ -1,8 +1,8 @@
 include: "<stddef.h>"
 
 # A VIEW OF THE SLOTS OF A STRUCTURE, `slots :@[]@ @S`, IN THE INTERPRETER (25 December 2026; LMX_semantics 12.1.5, 14.1.1): an element is the address that a slot holds, a store replaces it, the record it
-# held stays as it was. What a path written in the source leads to after the store is asked by view_slots and not here. Each case is a text of its own; the number of the one that failed, 0 where all
-# are right
+# held stays as it was. A path is looked up in the graph as it stands: after `slots[0] := @(S\b)` S has two `b` and no `a` (the author, 25 December: the interpreter has no binding; only
+# machine code made before an edit keeps its targets). Each case is a text of its own; the number of the one that failed, 0 where all are right
 InterpreterSlotView:
     import: @layout
     text_expected:
@@ -62,5 +62,20 @@ InterpreterSlotView:
         # x :int 4; list :[]@ [@x]; slots := @list; p :@int slots[0]; return: p@
         if: InterpreterSlotView\text_expected\gives("S:\n    a :int 1\n    b :int 2\nD:\n    x :int 5\n    y :int 8\nmain:\n    return: int\n    run:\n        slots :@[]@ @S\n        others :@[]@ @D\n        x :int 4\n        list :[]@ [@x]\n        slots := @list\n        p :@int slots[0]\n        return: p@\n" 4ULL) = 0
             return: 8
+        # slots[0] := @(S\b); return: S\a
+        if: InterpreterSlotView\text_expected\gives("S:\n    a :int 1\n    b :int 2\nD:\n    x :int 5\n    y :int 8\nmain:\n    return: int\n    run:\n        slots :@[]@ @S\n        others :@[]@ @D\n        slots[0] := @(S\\b)\n        return: S\\a\n" 0ULL "a path that names no one value is not interpreted yet") = 0
+            return: 9
+        # slots[0] := @(S\b); return: S\b
+        if: InterpreterSlotView\text_expected\gives("S:\n    a :int 1\n    b :int 2\nD:\n    x :int 5\n    y :int 8\nmain:\n    return: int\n    run:\n        slots :@[]@ @S\n        others :@[]@ @D\n        slots[0] := @(S\\b)\n        return: S\\b\n" 0ULL "a path that names no one value is not interpreted yet") = 0
+            return: 10
+        # slots[0] := @(S\b); S\(0)b := 9; return: S\(0)b * 10 + S\(1)b
+        if: InterpreterSlotView\text_expected\gives("S:\n    a :int 1\n    b :int 2\nD:\n    x :int 5\n    y :int 8\nmain:\n    return: int\n    run:\n        slots :@[]@ @S\n        others :@[]@ @D\n        slots[0] := @(S\\b)\n        S\\(0)b := 9\n        return: S\\(0)b * 10 + S\\(1)b\n" 99ULL) = 0
+            return: 11
+        # slots[0] := @(D\y); S\y := 3; return: D\y * 10 + D\x
+        if: InterpreterSlotView\text_expected\gives("S:\n    a :int 1\n    b :int 2\nD:\n    x :int 5\n    y :int 8\nmain:\n    return: int\n    run:\n        slots :@[]@ @S\n        others :@[]@ @D\n        slots[0] := @(D\\y)\n        S\\y := 3\n        return: D\\y * 10 + D\\x\n" 35ULL) = 0
+            return: 12
+        # keep :@int slots[0]; slots[0] := @(S\b); slots[0] := keep; return: S\a * 10 + S\b
+        if: InterpreterSlotView\text_expected\gives("S:\n    a :int 1\n    b :int 2\nD:\n    x :int 5\n    y :int 8\nmain:\n    return: int\n    run:\n        slots :@[]@ @S\n        others :@[]@ @D\n        keep :@int slots[0]\n        slots[0] := @(S\\b)\n        slots[0] := keep\n        return: S\\a * 10 + S\\b\n" 12ULL) = 0
+            return: 13
         return: 0
 end: InterpreterSlotView

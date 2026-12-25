@@ -1,2 +1,3 @@
 # case	test file	entry	expected exit	note
 interpreter_slot_view	interpreter_slot_view.lm2	InterpreterSlotView\run	0	slots :@[]@ @S in the interpreter: the addresses that the slots of a Structure hold are read and replaced
+view_slots_translated	view_slots_translated.lm2	ViewSlotsTranslated\run	0	an edit of a slot is seen by the next explicit translation of the graph: the path that names no field now is refused

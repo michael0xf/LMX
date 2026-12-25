@@ -6,4 +6,4 @@ A program of generation 2 or 3 prints a row of machine code for each of its meth
 
 Test top_level_rows (4 before, 0 after; it wants the short way of the acceptance, else the program has no table of its own and it says 0). at_group_input by the second count: 0, was refused.
 
-PROOF (RP6): running, not ended.
+PROOF (RP6, macOS, 25 December, over c9e72137e): generations equal, C 3a5ecd438748ced0; the C of main by the two tools the same byte for byte; 139 cases asked, by the short way, 139 passed (interpreter_*, native_rows*, os_native_rows, sys_*, post_*, threads, catch_*, throws_*, running, walk_check, pair, lexer, physical).

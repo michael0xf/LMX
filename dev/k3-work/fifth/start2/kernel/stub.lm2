@@ -98,10 +98,15 @@ immutable:
                             return: 0
                         # a Door has a turn only where one is set (kernel/door.lm2 turned asks it first): read its method of the kernel's graph only then
                         if: arena != 0 && arena\door != 0
+                            # an own product carries no graph of the kernel: a door found set there stops by words, not by a read through no graph
+                            if: arena\kernel_end = 0U
+                                Platform\text\abort("the product was started by its own text and a door was set: the translator should have written it whole. A fault of the classification (own or whole), not of the program")
                             Door\item_to_int\turned(thread)
                         return: 1
                 # a document of an agent has a turn of its own as a letter has
                 if: arena != 0 && arena\door != 0
+                    if: arena\kernel_end = 0U
+                        Platform\text\abort("the product was started by its own text and a door was set: the translator should have written it whole. A fault of the classification (own or whole), not of the program")
                     if: Door\item_to_int\turned(thread) != 0
                         return: 1
                 # «на endturn он засыпает но не на долго» (the author, 17 December: LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md): look and sleep shortly; a letter that comes wakes it (the bell of the box)

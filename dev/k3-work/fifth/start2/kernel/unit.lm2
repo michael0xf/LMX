@@ -1844,7 +1844,7 @@ immutable:
                 while: n < count
                     method :@KernelLmx (cast: (@KernelLmx) state\reach[n - 1U])
                     kernel[n] := (cast: (char) Walk\state_node_root_to_int\kernel_cell(state method))
-                    if: (n < state\asks_room && state\asks[n] != 0) || (kernel[n] != 0 && n < state\reads_graph_room && state\reads_graph[n] != 0) || Walk\state_node_member_to_int\reads_graph(state method 0U) != 0
+                    if: (n < state\asks_room && state\asks[n] != 0) || (kernel[n] != 0 && n < state\reads_graph_room && state\reads_graph[n] != 0) || Walk\state_node_member_to_int\reads_graph(state method 0U (cast: (int) (kernel[n] = 0))) != 0
                         asked[n] := 1
                     n := n + 1U
                 changed :int 1
@@ -1858,7 +1858,7 @@ immutable:
                             changed := 1
                         e := e + 1U
                 own :int (cast: (int) (state\r0 != 0 && arena\kernel_end != 0U && arena\system_end >= arena\kernel_end && state\root_asks = 0))
-                if: own != 0 && Walk\state_node_member_to_int\reads_graph(state state\code_root arena\system_end) != 0
+                if: own != 0 && Walk\state_node_member_to_int\reads_graph(state state\code_root arena\system_end 1) != 0
                     own := 0
                 n := 1U
                 while: n < count

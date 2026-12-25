@@ -13,6 +13,26 @@ for p in glob.glob(tests+'/*.lm2'):
     s=open(p,encoding='utf-8').read(); text[p]=s
     for m in re.findall(r'^([A-Za-z_][A-Za-z0-9_]*):',s,re.M):
         if m not in ('include','import','end','external','const','layout','types','os'): tops.setdefault(m,p)
+def named_c(path,out,case):
+    # the C files that the case is built with stand in CASE.sources beside it; the wrapped case is built with the same
+    s=path[:-4]+'.sources'
+    if os.path.exists(s): open(os.path.join(out,'own_%s.sources'%case),'w',encoding='utf-8').write(open(s,encoding='utf-8').read())
+def beside(path,out):
+    # a case of a library lies in the library's tests: its folder is read too, and the files it leans on are laid beside own_CASE.lm2, where the preparation looks for them
+    if os.path.dirname(path)==tests: return
+    for p in glob.glob(os.path.dirname(path)+'/*.lm2'):
+        s=open(p,encoding='utf-8').read(); text[p]=s
+        for m in re.findall(r'^([A-Za-z_][A-Za-z0-9_]*):',s,re.M):
+            if m not in ('include','import','end','external','const','layout','types','os'): tops[m]=p
+    todo=[path]; done=set()
+    while todo:
+        p=todo.pop()
+        if p in done or os.path.dirname(p)!=os.path.dirname(path): continue
+        done.add(p); to=os.path.join(out,os.path.basename(p))
+        assert not os.path.exists(to) or open(to,encoding='utf-8').read()==text[p],to+' stands already and is another file'
+        open(to,'w',encoding='utf-8').write(text[p])
+        for m in set(re.findall(r'\b([A-Z][A-Za-z0-9_]*)\b',re.sub(r'#.*','',text[p]))):
+            if m in tops: todo.append(tops[m])
 def modules(path):
     # the modules of the case's file and of the files of the tests it leans on, at any remove
     seen,todo,names=set(),[path],[]
@@ -25,10 +45,10 @@ def modules(path):
     return sorted(set(names))
 out=sys.argv[1]; os.makedirs(out,exist_ok=True)
 for case in sys.argv[2:]:
-    entry=table[case][2]; steps=entry.split('\\'); G='Own'+''.join(w.capitalize() for w in case.split('_'))
+    beside(os.path.normpath(os.path.join(tests,table[case][1])),out); named_c(os.path.normpath(os.path.join(tests,table[case][1])),out,case); entry=table[case][2]; steps=entry.split('\\'); G='Own'+''.join(w.capitalize() for w in case.split('_'))
     if entry=='-': print(case,'its entry is the root: not made'); continue
     walk=''.join('        at := %s\\holder_name\\step(at "%s" 1)\n        if: at = 0\n            return: 1\n%s'%(G,s,'        group := at\n' if k==len(steps)-2 else '') for k,s in enumerate(steps))
-    marks=''.join('        at := %s\\holder_name\\step(group "%s" 0)\n        if: at != 0\n            left := left + %s\\arena_holder\\addressed(arena at)\n'%(G,m,G) for m in modules(os.path.join(tests,table[case][1])))+'        at := group\n'
+    marks=''.join('        at := %s\\holder_name\\step(group "%s" 0)\n        if: at != 0\n            left := left + %s\\arena_holder\\addressed(arena at)\n'%(G,m,G) for m in modules(os.path.normpath(os.path.join(tests,table[case][1]))))+'        at := group\n'
     open(os.path.join(out,'own_%s.lm2'%case),'w',encoding='utf-8').write('''include: "<stddef.h>"
 
 # made by dev/k3-work/texts/own-count/own_count.py: the entry of the case `%s`, compiled with this program, run by the interpreter

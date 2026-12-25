@@ -10,3 +10,8 @@ haiku's count READS a case while the counting program works. For such a text no 
 - Two columns, never summed: this one and the usual count measure different things.
 
 First run, 24 December, macOS, the tool of the files of 203 with lent/ (43 programs that the usual count refused for a call of C or for the address of a method): 34 give 0, three end themselves with their own PASS or measure and exit 0, no wrong value. Left: parser_service and running (the address of a method whose machine code takes the graph), turn_lent_root (`ended`, to be compared with the compiled one), include_inside (the harness does not build), executor_close_deferred (the entry had a row, mended here), hex_reader (over 120 s).
+
+## Two things to know before a run (25 December 2026)
+
+- **A tool of the second step.** A tool built in one step by another kernel's tool walks the whole program and writes the table of the calls of C empty (`lm_program_c_rows[1]`): the interpreter then refuses places of a TYPE of C and calls that it can do. Build the kernel by itself once more (or take generation 3) before this count.
+- **Cases of a library.** A case whose file lies in `libraries/NAME/tests` is laid beside `own_CASE.lm2` with the files it leans on, and its `CASE.sources`, if it has one, as `own_CASE.sources`. Before, decimal_ops, decimal_values, decimal_compare and operator_branches did not build («name is not declared Numbers…»). Over mac's 8c2f08756: decimal_values and decimal_compare give 0; decimal_ops, operator_branches and decimal_add ask for the library's methods, which the program does not hold.

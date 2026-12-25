@@ -71,3 +71,11 @@ is not a case of the table. That check found one fault of mine (a compound assig
 The runtime draft (`docs/runtime_server/sljit`): on main its check does not translate (`SljitEmit\cell_of\real` is named `floating` since the TYPE `real`); the
 three files with that call are renamed in this share. Its compound check fails on main the same with either emitter (`interpreter gap counts(0 0) = 0 expected 20`);
 with it skipped, every other check of the draft says the same with my emitter as with main's. Built with the pinned TinyCC (its README says GCC).
+
+## With the calls inside a unit (the same 190 texts, kernel 212, each method compiled as a unit: `SljitUnit`)
+
+мера: эмиттер достигнут тестовой дорогой (L1 текстом, прочитан второй раз), это не дорога работающего приложения.
+
+**407 of 1035 methods written (39 %; 160 before the widths, 362 with them), none lost. Programs written whole: 10 of 103** (4 before; the table above said 13 for
+widths with calls). A program's methods written, each program weighing one: 27 %. Short of whole: by one method 40 programs, by two 22, by 3-5 16, by more 15.
+What stops those one or two short first: a local declaration (36), a cast (16), a call of a compiled method or of a method the unit does not take (16).

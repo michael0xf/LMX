@@ -29,3 +29,7 @@ WHOLE: asks the kernel's graph BY NUMBER, or reaches a HOLDER of the root value 
 `Calls\lexical_graph\root` is no holder. Open: whether `Builder...aimed` can climb to the running root (finder is tracing it): if never, no door.
 The 49 products not built for package flags are UNJUDGED, not passed: the translator writes no own product for a program with packages until judged.
 THE JUDGE IS NOT ONE-TIME: «own by the rule and not alike when cut» belongs in the regular full acceptance on WSL as a number that must be 0.
+
+`Builder...aimed` is no door (finder, BUILDER-PARENT-20261225.tsv: the builder never writes a parent; the top it builds has none while it climbs).
+door_turns is not a call by address: the program writes `arena\door` and the start's turn machinery runs it. DOUBT as the translator sees it: a program
+method writes a member of a kernel record; and a program that ends a turn (the written main then reads a kernel cell for Stub\again_turn).

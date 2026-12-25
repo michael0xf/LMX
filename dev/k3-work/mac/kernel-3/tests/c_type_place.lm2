@@ -43,9 +43,8 @@ CTypeAligned:
         m :c.pthread_mutex_t sys.c\zero(c.pthread_mutex_t)
         c.pthread_mutex_init(@m 0)
         at :uintptr_t (cast: (uintptr_t) @m)
-        if: at % 16U != 0U
-            return: 5
-        return: 10
+        # 10 where the address is of 16; else 10 and the remainder, which the check below then says
+        return: (cast: (int) (10U + at % 16U))
 CTypeCopy:
     import: @layout
     return: int

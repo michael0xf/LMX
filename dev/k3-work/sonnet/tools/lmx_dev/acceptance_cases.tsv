@@ -42,7 +42,6 @@ watchdog_past	watchdog.lm2	WatchdogCheck\past\run	abort	SIGABRT: a deadline alre
 watchdog_deferred	watchdog.lm2	WatchdogCheck\deferred\run	0	a disarm before the watcher has left is deferred; the retry releases once
 executor_mail	executor_mail.lm2	ExecutorMailCheck\run	0	
 deadline_expiry	running.lm2	RunningCheck\expired	abort	SIGABRT: the close deadline aborts the process
-c_call_one_actual	c_call_one_actual.lm2	CDoorProbe\run	7	the probe returns 7 (one C door call)
 l1_graph	l1_graph.lm2	L1GraphCheck\run	0	
 l1_text	l1_text.lm2	L1TextCheck\run	0	
 l1_state	l1_state.lm2	L1StateCheck\run	0	
@@ -683,4 +682,55 @@ interpreter_live	interpreter_live.lm2	InterpreterLive\run	0	a method of the live
 interpreter_standing	interpreter_standing.lm2	InterpreterStanding\run	0	the arena of a run of the interpreter is not collected under it
 interpreter_turns_hold	interpreter_turns_hold.lm2	TurnsHold\run	0	a Thread whose interpreted algorithm ends each turn by sys.endturn() holds after 40 turns what it held after 2
 interpreter_bigint	../programs/interpreter_bigint.lm2	-	0	packages: numbers; bigint in the interpreter: locals, an input, a result, the signs, a made Thread
+square_forms	square_forms.lm2	SquareForms\run	0	an anonymous Array value changes nothing; a group @[]@: a := @x, b := @y declares both and a[0] := b[0] moves an address between two Structures (LMX_semantics, the forms of Array and pointer declarations)
+include_file	include_file.lm2	IncFile\run	refused:15	an include of a file is not written yet
+interpreter_number	interpreter_number.lm2	InterpreterNumber\run	0	the address of a method as a number and beside a bare @, in the interpreter: its machine code, or a refusal
+bigint_integers	bigint_integers.lm2	BigintIntegers\run	0	packages: numbers; a machine integer of any TYPE into bigint exactly, the edges of long long and unsigned long long
+path_written_head	path_written_head.lm2	PathWrittenHead\run	0	a graph path follows the written head: (n)int counts single declarations and groups under int, the name after it is read and written there (LMX_semantics, «A graph path follows the written head»)
+interpreter_context	interpreter_context.lm2	InterpreterContext\run	0	context: in the interpreter: the caller's place read, taken over, written, and refused where its declaration does not permit it
+copy_path_inside	copy_path_inside.lm2	PostCopyInside\turn	0	(a) a pointer place written as a path into the copied part: the copy's own target; the maker's cell stays 6
+copy_path_outside	copy_path_outside.lm2	PostCopyOutside\turn	2	(b) a pointer place to a target outside the copied part: refused by words, the copy never answers (exit 2)
+copy_path_block	copy_path_block.lm2	PostCopyBlock\turn	0	a written pointer place first named in a block is the activation s
+c_call_strcmp	c_call_strcmp.lm2	CCallStrcmp\run	0	mac: a call of C from a text read at run time stays refused
+c_call_strstr	c_call_strstr.lm2	CCallStrstr\run	0	mac: the interpreter calls C through the row of the program (strstr)
+c_call_printf_int	c_call_printf_int.lm2	CCallPrintfInt\run	0	mac: the interpreter calls C through the row of the program (printf_int)
+c_call_printf_char	c_call_printf_char.lm2	CCallPrintfChar\run	0	mac: the interpreter calls C through the row of the program (printf_char)
+c_call_snprintf	c_call_snprintf.lm2	CCallSnprintf\run	0	mac: the interpreter calls C through the row of the program (snprintf)
+c_call_fflush	c_call_fflush.lm2	CCallFflush\run	0	mac: the interpreter calls C through the row of the program (fflush)
+c_call_atomic_store_4	c_call_atomic_store_4.lm2	CCallAtomicStore4\run	0	mac: the interpreter calls C through the row of the program (atomic_store_4)
+c_call_atomic_load_4	c_call_atomic_load_4.lm2	CCallAtomicLoad4\run	0	mac: the interpreter calls C through the row of the program (atomic_load_4)
+c_call_compare_strcmp	c_call_compare_strcmp.lm2	CCallCompareStrcmp\run	0	mac: the interpreter calls C through the row of the program (compare_strcmp)
+c_call_compare_strstr	c_call_compare_strstr.lm2	CCallCompareStrstr\run	0	mac: the interpreter calls C through the row of the program (compare_strstr)
+c_call_taken_assigned	c_call_taken_assigned.lm2	CCallTakenAssigned\run	0	mac: the interpreter calls C through the row of the program (taken_assigned)
+c_call_taken_returned	c_call_taken_returned.lm2	CCallTakenReturned\run	0	mac: the interpreter calls C through the row of the program (taken_returned)
+c_call_printf_double	c_call_printf_double.lm2	CCallPrintfDouble\run	0	mac: the interpreter calls C through the row of the program (printf_double)
+c_call_taken_input	c_call_taken_input.lm2	CCallTakenInput\run	0	mac: the interpreter calls C through the row of the program (taken_input)
+c_call_taken_pointee	c_call_taken_pointee.lm2	CCallTakenPointee\run	0	mac: the interpreter calls C through the row of the program (taken_pointee)
+c_fraction_written	c_fraction_written.lm2	CFractionWritten\run	0	mac: a fraction written in a call of C stands in the C as written
+array_listed_structures	array_listed_structures.lm2	ArrayListedStructures\run	0	in `[]Model [...]` an item `@Model` is that Structure and a bare `Model` a new instance with a copy of its fields; a write of a whole element writes the Structure its slot names (fable_pc, 24 December)
+interpreter_lent	interpreter_lent.lm2	InterpreterLent\run	0	the address of a place that holds nothing may be taken, in the interpreter, and what is written by it is read
+context_middle	context_middle.lm2	ContextMiddle\run	0	a chain whose middle method takes the name: the writer changes its copy
+refused_context_middle	refused_context_middle.lm2	RefusedContextMiddle\run	refused:11 the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) x in Middle\through	the nearest place is declared without context:
+context_chain	context_chain.lm2	ContextChain\run	0	`context:` in the code of a method: the place of the caller, read where the line stands and written through (book e120, e121)
+refused_context_write	refused_context_write.lm2	RefusedContextWrite\run	refused:11 the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) x in RefusedContextWrite\run	a direct dynamic write to a place declared without context:
+book_e120	book_e120.lm2	E120\run	0	the book's example of 17.3.3: a callee writes the place of its caller declared with context:
+book_e121	book_e121.lm2	E121\run	0	the book's example of 17.3.5: a context: line in the code of a method takes the place of its caller, 31
+interpreter_forms	interpreter_forms.lm2	InterpreterForms\run	0	p@\x, p[0]\x, a block headed by an Array TYPE and a call through a pointer of an outer level, in the interpreter
+interpreter_told	interpreter_told.lm2	InterpreterTold\run	0	the TYPE of an expression told without evaluating it, in the interpreter: the branch of a conditional not chosen, choose(type(EXPRESSION))
+interpreter_sys	interpreter_sys.lm2	InterpreterSys\run	0	sys.translate(S) written with the Structure alone, in the interpreter: the arena of the current Thread is handed over
+refused_path_address_record	refused_path_address_record.lm2	RefusedPathAddressRecord\run	refused:15 a form is not written yet: path_from_address_of_pointer p in RefusedPathAddressRecord\run	@p\field is (@p)\field, and p is a pointer: refused by name, never the address of the field
+refused_path_address_structure	refused_path_address_structure.lm2	RefusedPathAddressStructure\run	refused:15 a form is not written yet: path_from_address_of_pointer p in RefusedPathAddressStructure\run	@p\field is (@p)\field, and p is a pointer: refused by name, never the address of the field
+interpreter_copy	interpreter_copy.lm2	InterpreterCopy\run	0	in the interpreter a method of a Structure written copy or merge has the sources' fields: copy the records themselves, merge a copy per activation; a second activation sees no write of the first and the graph is kept; ambiguity refused
+copy_merge_frame	copy_merge_frame.lm2	CopyMergeFrame\run	0	a method of a Structure written `copy(@A)` reads A's own records, of one written `merge(@A @B)` its activation's copies, the last source of a name winning; a store inside the activation shows through copy and not through merge, a new call reads anew (the author: only the frame; fable_pc, 24 December)
 refused_code_address	refused_code_address.lm2	RefusedCodeAddress\run	refused:15 a form is not written yet: an operation whose operands only a conversion joins piece in Work\call	an address handed to an input that keeps a body and is called is refused, not a fall of the translator
+decl_zero_method	decl_zero_method.lm2	DeclZeroMethod\run	134	a read through a null owner stops in the words of a null pointer
+sys_priority	sys_priority.lm2	SysPriority\run	0	sys.priority of built-in signs, literal and placed names
+real_places	real_places.lm2	RealPlaces\run	0	packages: numbers; the TYPE real: places, a copy, an assignment, an input, a result, elements of an Array, the text of a value
+real_suffix_refused	real_suffix_refused.lm2	RealSuffix\run	refused:11 a real takes a written number without a suffix 1.0f in RealSuffix\run	packages: numbers; a suffix at a real place
+real_no_package	real_places.lm2	RealPlaces\run	refused:11 the library of this method is not among the components of the build (packages: numbers): Real 0.1 in RealPlaces\run	a real without its library
+to_lmx_fresh	to_lmx_fresh.lm2	SharedRef1\run	0	sys.toLmx(@S) into a fresh arena: the same text as with the arena of the Thread (was exit 139)
+interpreter_over_text	interpreter_over_text.lm2	InterpreterOverText\run	0	a method runs the interpreter over a text of its own: what the inner run reads is no system, its method reaches the names of the kernel
+ai_message	../programs/ai_message.lm2	AiMessage\run	0	packages: ai; one good message reaches the handler with its id, method and tool arguments, and the method answers the handler code (7); the dump of the permitted node reads back into an equal one; a repeated method is no method (the handler gets none and answers 9); a repeated id, two expressions and a text cut in the middle give 0 and call nothing
+context_forward	context_forward.lm2	ContextForward\run	0	the chain of context: through methods that hand the address on, their own place first
+context_chain_through	context_chain_through.lm2	ContextChainThrough\run	9	a chain of context: through a method with no place of the name
+context_chain_line	context_chain_line.lm2	ContextChainLine\run	21	the same for a context: line in the code of the far method

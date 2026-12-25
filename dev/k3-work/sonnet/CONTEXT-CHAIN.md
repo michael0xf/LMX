@@ -1,4 +1,10 @@
-# The chain A → B → C of `context:`: the true mend (sonnet, 24 December; plan, not written)
+# The chain A → B → C of `context:`: the true mend (sonnet, 24–25 December; written)
+
+**Written** (walk, layout; cases `context_forward`, `context_chain_through`, `context_chain_line`; 48 of 48 pass, generations equal). The two cases `refused_context_chain(_line)` and their rows
+leave the tree: the chain now answers. **Open:** a place of a generic TYPE (`x :T`) handed on through a method that cannot see `T` does not build (TinyCC); the closure takes a
+method by the name of its holder, so it may hand on a name too many (one unused argument); no case for a call by address of a method with a context input.
+
+The plan as it was:
 
 **Stands today** (join203 with `b2a3068ce`): a call whose method has no place of a name, while a caller further up declares it, is refused (15). No wrong value.
 

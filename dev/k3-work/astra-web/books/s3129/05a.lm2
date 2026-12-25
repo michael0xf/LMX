@@ -1,0 +1,15 @@
+Probe:
+    import: @layout
+    return: int
+    run:
+        pool :@KernelArena Message\chunk_size\open(4096U)
+        aMem :@KernelArena Message\canonical_chunk_size\open(pool 4096U)
+        a :@KernelLmx Thread\arena_graph_limit\create(aMem Graph\arena_parent_count\create(aMem 0 0U) 1000U)
+        bMem :@KernelArena Message\canonical_chunk_size\open(pool 4096U)
+        b :@KernelLmx Thread\arena_graph_limit\create(bMem Graph\arena_parent_count\create(bMem 0 0U) 1000U)
+        Thread\arena_parent_child\add(aMem a b)
+        Thread\item_now_deadline\request(b 10U 100U)
+        if: 0
+            Thread\item_to_int\leave(b)
+            Thread\item_to_int\relinquish(b)
+        return: Settle\item\ready(b)

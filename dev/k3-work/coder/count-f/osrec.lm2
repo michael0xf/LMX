@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+os:
+    win:
+        Model:
+            v :int 1
+    default:
+        Model:
+            v :int 7
+Holder:
+    p :@Model @Model
+OsProbe:
+    import: @layout
+    return: int
+    run:
+        return: Holder\p\v

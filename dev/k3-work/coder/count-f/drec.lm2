@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+text_code:
+    v :int 7
+Holder:
+    import: Platform.*
+    p :@text_code @text_code
+DrecProbe:
+    return: int
+    run:
+        return: 0

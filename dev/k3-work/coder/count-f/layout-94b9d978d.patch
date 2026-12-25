@@ -1,0 +1,36 @@
+--- a/layout.lm2
++++ b/layout.lm2
+@@ -980,6 +980,23 @@
+         # a declaration under that name, or a block that declares it among its members (a modifier holds declarations of its own, read as cells of the list that holds it). A query asks for the first of them before the cell
+         # where the name is used; so that a list of a thousand statements is read once, and not once for every name that a statement uses. entries: key (the name), cell (its number in the list), next (the entry that stands
+         # after it in the bucket, in the order of the cells); heads: the first entry of each bucket
++        # the list of one level for the resolution of a declared name (kernel/builder.lm2, arena_level_name_told_to_ref_lmx): the names of the Structures it declares, its modifier groups' too,
++        # each with its cell and how many bear it; the cells of its `os` and `import`, asked again by the name. made_length and storage: what it was made for
++        BuilderLevel:
++            level :@KernelLmx
++            storage :@
++            made_length :size_t
++            names :@@, held :@@, matches :@size_t
++            places :@size_t
++            included :int
++            buckets :size_t, used :size_t
++            composed :int
++            os_slots :@@, os_count :size_t, os_room :size_t
++            import_slots :@@, import_count :size_t, import_room :size_t
++        # the lists of one pass, found by the address of the level (open addressing). The pass that asks makes it and closes it; never kept between two translations, never shared by two Threads
++        BuilderLevels:
++            rows :@@
++            slots :size_t, used :size_t
+         ScopeIndex:
+             container :@KernelLmx
+             keys :@@, cells :@size_t, next :@size_t, heads :@size_t
+@@ -1479,6 +1496,9 @@
+             # 1 while the first operand of a path is walked: a pointer to a Structure of the source is a TYPE of a word only there (Walk state_head_to_ref_lmx)
+             structures :int
+             # 1 (the default of Walk arena_to_ref_state open) where a pointer to a Structure of the source is a TYPE everywhere; 0 where it is a TYPE only in a path (the shadow sets it with LMX_WALK_FLOW=0 or 1)
++            # counting tool only: the lists of the translation and the number of the asks
++            levels :@BuilderLevels
++            asks :size_t
+             flow :int
+             # the place a path has reached (a Structure that it named, or the TYPE of a value), the TYPE of its last step, and whether the result description of a call told a TYPE this walk does not know
+             pathtype :@KernelLmx, steptype :@KernelLmx

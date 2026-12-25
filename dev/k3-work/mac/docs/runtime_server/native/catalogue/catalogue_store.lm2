@@ -5,7 +5,11 @@ include: "<stdlib.h>"
 include: "<string.h>"
 include: "<time.h>"
 include: "<limits.h>"
-include: "<unistd.h>"
+os:
+    win:
+        include: "<windows.h>"
+    default:
+        include: "<unistd.h>"
 
 # THE CATALOGUE OF ONE APPLICATION FOR AN AGENT (work_plan item 20; its conditions stand in README.md beside this file): the rows its translation
 # wrote (product/lmx.rows, kernel/catalogue.lm2) into build.sqlite, the working tables of tools/lmx_dev/catalogue.py, by the package `sqlite`. It is run in the folder of
@@ -20,8 +24,7 @@ include: "<unistd.h>"
 # THE READER OF lmx.rows IS SCAFFOLDING: the rows are a private line format of the tool, read in one method (CatalogueStore rows), which goes when the rows come as data
 # from the compilation in the same process. It does not grow.
 #
-# PUBLICATION: the base is written whole into build.sqlite.new and renamed over build.sqlite, so a reader never sees half of it (book 15.15.2). The server's build is
-# POSIX, where rename replaces the old file at once.
+# PUBLICATION: the base is written whole into build.sqlite.new and put over build.sqlite in one call of the system, so a reader never sees half of it (book 15.15.2).
 CatalogueStore:
     import: @layout
     import: @Sqlite
@@ -96,6 +99,55 @@ CatalogueStore:
                 i += 1U
             made[out] := 0
             return: made
+    # the whole number at the start of a field (digits, a minus before them); the rows hold no other form
+    number_of:
+        const: text :@char
+        return: longlong
+        read:
+            i :size_t 0U
+            sign :longlong 1LL
+            if: text[0] = '-'
+                sign := 0LL - 1LL
+                i := 1U
+            value :longlong 0LL
+            while: text[i] >= '0' && text[i] <= '9'
+                value := value * 10LL + (cast: (longlong) (text[i] - '0'))
+                i += 1U
+            return: value * sign
+    os:
+        win:
+            full_path:
+                const: path :@char
+                to :@char
+                return: int
+                # the whole name of path into to (4096 bytes): 0, or 1
+                resolve:
+                    return: (cast: (int) (c._fullpath(to path 4096U) = 0))
+                ---
+            moved:
+                const: from :@char
+                const: to :@char
+                return: int
+                # the file from put over the file to in one call: 0, or 1
+                over:
+                    return: (cast: (int) (c.MoveFileExA(from to c.MOVEFILE_REPLACE_EXISTING) = 0))
+                ---
+        default:
+            full_path:
+                const: path :@char
+                to :@char
+                return: int
+                resolve:
+                    return: (cast: (int) (c.realpath(path to) = 0))
+                ---
+            moved:
+                const: from :@char
+                const: to :@char
+                return: int
+                over:
+                    return: (cast: (int) (c.rename(from to) != 0))
+                ---
+        ---
     # SHA-256 of count bytes as 64 hex digits into out (65 bytes): the hash of a walk is made of the rows S alone, by the rule of tools/lmx_dev/catalogue.py
     digest:
         bytes :@char
@@ -255,39 +307,39 @@ CatalogueStore:
                     i += 1U
                 kind :char line[0]
                 if: kind = 'F' && line[1] = ' '
-                    number :longlong c.strtoll(line + 2 0 10)
+                    number :longlong CatalogueStore\number_of\read(line + 2)
                     at :@char c.strchr(line + 2 ' ')
-                    bad := CatalogueStore\put\number(filed 1 0 number) | CatalogueStore\put\number(filed 2 0 c.strtoll(at 0 10)) | CatalogueStore\stepped\write(filed)
+                    bad := CatalogueStore\put\number(filed 1 0 number) | CatalogueStore\put\number(filed 2 0 CatalogueStore\number_of\read(at)) | CatalogueStore\stepped\write(filed)
                     continue
                 if: kind = 'S' && count = 5
                     hash :@char CatalogueStore\text\kept(f[2] n[2])
                     path :@char CatalogueStore\text\kept(f[4] n[4])
-                    bad := CatalogueStore\put\number(source 1 0 c.strtoll(f[1] 0 10)) | CatalogueStore\put\text(source 2 hash 0LL) | CatalogueStore\put\number(source 3 0 c.strtoll(f[3] 0 10)) | CatalogueStore\put\text(source 4 path 0LL) | CatalogueStore\stepped\write(source)
+                    bad := CatalogueStore\put\number(source 1 0 CatalogueStore\number_of\read(f[1])) | CatalogueStore\put\text(source 2 hash 0LL) | CatalogueStore\put\number(source 3 0 CatalogueStore\number_of\read(f[3])) | CatalogueStore\put\text(source 4 path 0LL) | CatalogueStore\stepped\write(source)
                     c.free(hash)
                     c.free(path)
                     continue
                 if: kind = 'N' && count = 11
-                    bad := CatalogueStore\put\number(counted 1 0 c.strtoll(f[1] 0 10)) | CatalogueStore\stepped\write(counted)
+                    bad := CatalogueStore\put\number(counted 1 0 CatalogueStore\number_of\read(f[1])) | CatalogueStore\stepped\write(counted)
                     # only a root Frame of a file can be public
                     if: n[5] = 5U && c.memcmp(f[5] "frame" 5U) = 0 && n[3] = 1U && f[3][0] = '0' && n[7] = 1U && f[7][0] = '0'
                         word :@char CatalogueStore\text\unescaped(f[8] n[8])
                         if: word = 0
                             return: 1
                         if: CatalogueStore\named\word(word c.strlen(word)) != 0 && c.strcmp(word "include") != 0 && c.strcmp(word "import") != 0
-                            bad := bad | CatalogueStore\put\number(frame 1 0 c.strtoll(f[1] 0 10)) | CatalogueStore\put\number(frame 2 0 c.strtoll(f[2] 0 10)) | CatalogueStore\put\number(frame 3 0 c.strtoll(f[4] 0 10))
-                            bad := bad | CatalogueStore\put\number(frame 4 0 c.strtoll(f[6] 0 10)) | CatalogueStore\put\text(frame 5 word 0LL) | CatalogueStore\stepped\write(frame)
+                            bad := bad | CatalogueStore\put\number(frame 1 0 CatalogueStore\number_of\read(f[1])) | CatalogueStore\put\number(frame 2 0 CatalogueStore\number_of\read(f[2])) | CatalogueStore\put\number(frame 3 0 CatalogueStore\number_of\read(f[4]))
+                            bad := bad | CatalogueStore\put\number(frame 4 0 CatalogueStore\number_of\read(f[6])) | CatalogueStore\put\text(frame 5 word 0LL) | CatalogueStore\stepped\write(frame)
                         c.free(word)
                     continue
                 if: kind = 'Q' && count = 3
                     path :@char CatalogueStore\text\kept(f[2] n[2])
-                    bad := CatalogueStore\put\number(method 1 0 c.strtoll(f[1] 0 10)) | CatalogueStore\put\text(method 2 path 0LL) | CatalogueStore\put\number(method 3 0 (cast: (longlong) CatalogueStore\named\path(f[2] n[2]))) | CatalogueStore\stepped\write(method)
+                    bad := CatalogueStore\put\number(method 1 0 CatalogueStore\number_of\read(f[1])) | CatalogueStore\put\text(method 2 path 0LL) | CatalogueStore\put\number(method 3 0 (cast: (longlong) CatalogueStore\named\path(f[2] n[2]))) | CatalogueStore\stepped\write(method)
                     c.free(path)
                     continue
                 if: kind = 'C' && count = 3
-                    bad := CatalogueStore\put\number(call 1 0 c.strtoll(f[1] 0 10)) | CatalogueStore\put\number(call 2 0 c.strtoll(f[2] 0 10)) | CatalogueStore\stepped\write(call)
+                    bad := CatalogueStore\put\number(call 1 0 CatalogueStore\number_of\read(f[1])) | CatalogueStore\put\number(call 2 0 CatalogueStore\number_of\read(f[2])) | CatalogueStore\stepped\write(call)
                     continue
                 if: kind = 'R' && count = 6
-                    bad := CatalogueStore\put\number(ended 1 0 c.strtoll(f[1] 0 10)) | CatalogueStore\put\number(ended 2 0 c.strtoll(f[2] 0 10)) | CatalogueStore\put\number(ended 3 0 c.strtoll(f[3] 0 10)) | CatalogueStore\put\number(ended 4 0 c.strtoll(f[4] 0 10)) | CatalogueStore\put\number(ended 5 0 c.strtoll(f[5] 0 10)) | CatalogueStore\stepped\write(ended)
+                    bad := CatalogueStore\put\number(ended 1 0 CatalogueStore\number_of\read(f[1])) | CatalogueStore\put\number(ended 2 0 CatalogueStore\number_of\read(f[2])) | CatalogueStore\put\number(ended 3 0 CatalogueStore\number_of\read(f[3])) | CatalogueStore\put\number(ended 4 0 CatalogueStore\number_of\read(f[4])) | CatalogueStore\put\number(ended 5 0 CatalogueStore\number_of\read(f[5])) | CatalogueStore\stepped\write(ended)
                     continue
                 if: kind = 'E' && count = 2
                     word :@char CatalogueStore\text\kept(f[1] n[1])
@@ -350,8 +402,8 @@ CatalogueStore:
                         bars += 1
                     j += 1U
                 if: bars = 3 && cut[1] = cut[0] + 2U && line[cut[0] + 1U] = '1'
-                    level :longlong c.strtoll(line + cut[1] + 1U 0 10)
-                    place :longlong c.strtoll(line + cut[2] + 1U 0 10)
+                    level :longlong CatalogueStore\number_of\read(line + cut[1] + 1U)
+                    place :longlong CatalogueStore\number_of\read(line + cut[2] + 1U)
                     digits :int (cast: (int) (line[cut[1] + 1U] >= '0' && line[cut[1] + 1U] <= '9' && line[cut[2] + 1U] >= '0' && line[cut[2] + 1U] <= '9'))
                     if: digits != 0 && place < 2147483648LL
                         word :@char CatalogueStore\text\kept(line + at cut[0] - at)
@@ -435,7 +487,7 @@ CatalogueStore:
                 return: CatalogueStore\said\line("the rows are not read" 4)
             # every file of the rows is a source under this folder, read as the walk read it
             here :[4096]char
-            if: c.realpath("." @here[0]) = 0
+            if: CatalogueStore\full_path\resolve("." @here[0]) != 0
                 return: CatalogueStore\said\line("no current folder" 4)
             base :size_t c.strlen(@here[0])
             each :@ Sqlite.db_text_to_ref\prepare(db "select number,hash,length,path from source order by number")
@@ -448,9 +500,16 @@ CatalogueStore:
                 length :longlong Sqlite.statement_column_to_longlong\column(each 2)
                 given :@char Sqlite.statement_column_to_ref_char\column(each 3)
                 real :[4096]char
-                if: c.realpath(given @real[0]) = 0 || c.strncmp(@real[0] @here[0] base) != 0 || real[base] != '/'
+                separator :char (cast: (char) Platform\separator_byte\read())
+                if: CatalogueStore\full_path\resolve(given @real[0]) != 0 || c.strncmp(@real[0] @here[0] base) != 0 || real[base] != separator
                     return: CatalogueStore\said\line("a file of the rows is no source of this build" 5)
                 relative :@char @real[base + 1U]
+                # the base holds names with `/`, as the listing and the gate do
+                slash :size_t 0U
+                while: relative[slash] != 0
+                    if: relative[slash] = '\\'
+                        relative[slash] := '/'
+                    slash += 1U
                 now :[16]char
                 count :size_t 0U
                 if: CatalogueStore\stood\read(relative @now[0] @count) != 0 || c.strcmp(@now[0] hash) != 0 || (cast: (longlong) count) != length
@@ -520,7 +579,7 @@ CatalogueStore:
             Sqlite.statement_to_int\finalize(check)
             if: CatalogueStore\db\run(db "commit; detach database pub") != 0 || Sqlite.db_to_int\close(db) != Sqlite.code\ok()
                 return: CatalogueStore\said\line("the base is not committed" 7)
-            if: c.rename("build.sqlite.new" "build.sqlite") != 0
+            if: CatalogueStore\moved\over("build.sqlite.new" "build.sqlite") != 0
                 return: CatalogueStore\said\line("build.sqlite is not replaced" 7)
             c.free(text)
             return: 0

@@ -1,0 +1,23 @@
+# fifth, 24 December: what compiled code hands out for the address of a method whose machine code takes the graph (`takes` bit 1): `get` reads `S\n` by its path
+include: "<stddef.h>"
+
+GetSignature :: (return: int)
+
+S:
+    n :int 5
+    return: int
+    get:
+        return: S\n + 1
+
+AddrBit1:
+    import: @layout
+    return: int
+    run:
+        p :@GetSignature @(S\get)
+        if: p() != 6
+            return: 1
+        S\n := 9
+        if: p() != 10
+            return: 2
+        return: 0
+end: AddrBit1

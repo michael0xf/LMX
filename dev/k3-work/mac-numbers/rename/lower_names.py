@@ -8,6 +8,8 @@ import os, re, shutil, sys
 
 ROOT = os.path.abspath(sys.argv[1])
 CHECK = '--check' in sys.argv[2:]
+# --sys: part two, for a kernel that has `sys.platform` and `sys.memory` (kernel 215): what a program writes of Platform and Memory goes under `sys.`
+SYS = '--sys' in sys.argv[2:]
 SCOPE = ('lmx-dev/libraries', 'docs/com.mtk.map', 'docs/runtime_server', 'tools', 'lmx-dev/kernel-3/programs', 'lmx-dev/kernel-3/tests')
 TEXT = ('.lm2', '.lm3', '.md', '.mjs', '.js', '.py', '.sh', '.tsv', '.txt', '.defines', '.sources', '.sql', '.cmd', '.ps1')
 PACKAGES = (('sqlite', 'db', 'Sqlite', 'sqlite'), ('sodium', 'crypto', 'Sodium', 'sodium'))
@@ -30,7 +32,7 @@ def write(p, text):
 def names(text, inside=None):
     # `inside`: the package file itself, where a member names the others by `\` (they are in one Structure)
     for folder, root, old, member in PACKAGES:
-        # a package is written with the dot everywhere, in its own file too: nothing can hide it (the author, 25 December)
+        # a package is written with the dot everywhere, in its own file too (the author, 25 December): nothing hides a dotted path
         dotted = root + '.' + member
         # `Sqlite.x` (the dot of the first step) and `Sqlite\x`, also doubled in a text inside a text
         text = re.sub(r'(?<![\w.\\])import: ' + old + r'\.', 'import: ' + root + '.' + member + '.', text)
@@ -66,6 +68,13 @@ def prose(text):
     return text
 
 
+def system(text):
+    text = re.sub(r'(?<![\w.\\])import: (Platform|Memory)\.', lambda m: 'import: sys.' + m.group(1).lower() + '.', text)
+    text = re.sub(r'(?<![\w.\\])(Platform|Memory)\.(?=[a-z_])', lambda m: 'sys.' + m.group(1).lower() + '\\', text)
+    # the package `door` calls the kernel by its member under sys (fable_pc's sheet)
+    return re.sub(r'(?<![\w.\\])return: Door\.answered\(\)', lambda m: 'return: sys.door\\answered()', text)
+
+
 def door(text):
     return re.sub(r'(?<![\w.\\])Door\.(tell|answered)(?![\w])', r'door.\1', text)
 
@@ -81,7 +90,7 @@ for folder, root, old, member in PACKAGES:
     if not sep:
         sys.exit('%s: no line `%s:`' % (module, old))
     lines = [head.rstrip('\n'), '',
-             '# `%s.%s`: the package `%s` and its member `%s`. A package is written with the dot everywhere, here too: no input or local of the name `%s` can hide it' % (root, member, root, member, root),
+             '# `%s.%s`: the package `%s` and its member `%s`. Inside this file the members of `%s` are named by `\\`; a program that includes nothing writes the dot' % (root, member, root, member, root),
              root + ':', '    ' + member + ':']
     lines += [('    ' + l) if l.strip() else '' for l in body.rstrip('\n').split('\n')]
     target = os.path.join(ROOT, 'lmx-dev/libraries', root)
@@ -126,6 +135,9 @@ for top in SCOPE:
             # the package `door` answers by the kernel's word: its own file waits for the kernel (part two)
             if f.endswith(('.lm2', '.lm3')) and not rel.startswith('lmx-dev/libraries/door/'):
                 new = door(new)
+            # dot_import asks the form `import: K.*` of a kernel module by its inner name, which the translator does not write for a member of sys
+            if SYS and rel != 'lmx-dev/kernel-3/tests/dot_import.lm2' and f.endswith(('.lm2', '.lm3', '.md', '.mjs', '.py', '.sh')):
+                new = system(new)
             if new != text:
                 write(p, new)
 

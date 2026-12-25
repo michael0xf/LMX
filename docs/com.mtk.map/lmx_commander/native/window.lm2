@@ -1,0 +1,418 @@
+include: "<port_linux.h>"
+include: "<port_directory.h>"
+
+NcWindow:
+    import: @layout
+    Page:
+        folder :@ 0
+        count :int 0
+        top :int 0
+        focus :int -1
+        menu :@ 0
+        caption :@char 0
+        saved :int 0
+        oldTop :int 0
+        x :int 0
+        y :int 0
+        w :int 0
+        h :int 0
+    State:
+        left :@ 0
+        right :@ 0
+        side :int 0
+        stacked :int 0
+        shown :int 1
+        title :@char 0
+        arena :@ 0
+        layoutDoc :@ 0
+        menus :@ 0
+        top :@ 0
+        bottom :@ 0
+        line :@char 0
+        note :@char 0
+        quit :int 0
+    ---
+    assets:
+        text :@char
+        return: @KernelLmx
+        parse:
+            a :@KernelArena (cast: (@KernelArena) State\arena)
+            doc :@P0Document Reader\arena_source_count\read(a text c.strlen(text))
+            if: doc = 0
+                return: 0
+            node :@ 0
+            if: doc\code = 0 && Builder\arena_root\graph(a doc\root) = 0
+                node := MixaData\lookup\get(a doc\root "document" 0U)
+            Document\document\close(doc)
+            return: node
+    data:
+        node :@KernelLmx
+        key :@char
+        return: @KernelLmx
+        item:
+            return: MixaTools\list\find(State\arena node key)
+        payload:
+            return: MixaData\lookup\get(State\arena item() "payload" 0U)
+    rows:
+        node :@KernelLmx
+        i :int
+        return: @KernelLmx
+        at:
+            return: MixaData\lookup\get(State\arena node "item" (cast: (size_t) i))
+    literal:
+        node :@KernelLmx
+        key :@char
+        return: @char
+        read:
+            s :@KernelLmx MixaData\string\get(State\arena node key)
+            if: s = 0
+                return: ""
+            return: (cast: (@char) s\storage)
+    directory:
+        p :@Page
+        path :@char
+        return: int
+        change:
+            d :@ c.nc_dir(path)
+            if: d = 0
+                State\note := "Cannot open directory"
+                return: 0
+            c.nc_drop(p\folder)
+            p\folder := d
+            p\menu := 0
+            p\count := c.nc_size(d)
+            return: shift\move(p 10)
+    shift:
+        p :@Page
+        key :int
+        return: int
+        move:
+            MixaList\View\count := p\count
+            MixaList\View\top := p\top
+            MixaList\View\focus := p\focus
+            MixaList\View\height := p\h - 2
+            if: p\h < 3
+                MixaList\View\height := 1
+            ok :int MixaList\move\apply(@(MixaList\View) key)
+            p\top := MixaList\View\top
+            p\focus := MixaList\View\focus
+            return: ok
+    side:
+        index :int
+        return: @Page
+        get:
+            if: index = 0
+                return: (cast: (@Page) State\left)
+            return: (cast: (@Page) State\right)
+        create:
+            p :@Page (cast: (@Page) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Page)))
+            ok :int directory\change(p c.nc_initial(index))
+            if: ok = 0
+                return: 0
+            return: p
+    listing:
+        p :@Page
+        return: int
+        close:
+            if: p\menu != 0
+                p\menu := 0
+                p\focus := p\saved
+                p\top := p\oldTop
+                p\count := c.nc_size(p\folder)
+            return: shift\move(p 9)
+        refresh:
+            name :@char c.nc_base(p\folder)
+            pos :int p\focus
+            ok :int directory\change(p name)
+            p\focus := pos
+            return: shift\move(p 9)
+    menuOpen:
+        p :@Page
+        key :@char
+        return: int
+        show:
+            section :@KernelLmx data\item(State\menus key)
+            items :@KernelLmx data\payload(State\menus key)
+            if: items = 0
+                return: 0
+            if: p\menu = 0
+                p\saved := p\focus
+                p\oldTop := p\top
+            p\menu := items
+            p\caption := literal\read(section "caption")
+            n :int 0
+            while: n < 256 && rows\at(items n) != 0
+                n += 1
+            p\count := n
+            return: shift\move(p 10)
+    label:
+        row :@KernelLmx
+        return: @char
+        text:
+            key :@char literal\read(row "key")
+            if: c.nc_width() < 70
+                if: c.strcmp(key "PICKCOMMANDS") = 0
+                    return: "Cmd"
+                if: c.strcmp(key "TERMINALS") = 0
+                    return: "Terms"
+            if: State\stacked
+                if: c.strcmp(key "LEFTMENU") = 0
+                    return: "Top"
+                if: c.strcmp(key "RIGHTMENU") = 0
+                    return: "Bottom"
+            return: literal\read(row "caption")
+    panel:
+        p :@Page
+        selected :int
+        return: int
+        paint:
+            ok :int shift\move(p 9)
+            title :@char c.nc_base(p\folder)
+            if: p\menu != 0
+                title := p\caption
+            c.nc_put(p\y p\x p\w selected title)
+            i :int p\top
+            buf :[512]char
+            while: i < p\count && i - p\top < p\h - 2
+                style :int 0
+                if: p\menu != 0
+                    row :@KernelLmx rows\at(p\menu i)
+                    c.snprintf(@buf[0] 512U "%3d  %s" (i + 1) label\text(row))
+                else:
+                    leaf :@char c.nc_name(p\folder i)
+                    mark :@char " "
+                    if: c.nc_folder(p\folder i)
+                        mark := "/"
+                        style := 2
+                    c.snprintf(@buf[0] 512U "%3d %s%s" (i + 1) mark leaf)
+                if: i = p\focus
+                    style := 8
+                    if: selected
+                        style := 1
+                c.nc_put(p\y + 1 + i - p\top p\x p\w style @buf[0])
+                i += 1
+            c.snprintf(@buf[0] 512U " %d / %d  %s" (p\focus + 1) p\count State\title)
+            c.nc_put(p\y + p\h - 1 p\x p\w 6 @buf[0])
+            return: ok
+    buttons:
+        bar :@KernelLmx
+        bottom :int
+        hitX :int
+        hitY :int
+        return: int
+        draw:
+            amount :int 7
+            line :int 0
+            if: bottom
+                amount := 10
+                line := c.nc_height() - 1 - State\stacked
+            cols :int MixaTerminal\layout\columns(State\stacked bottom amount)
+            lead :int MixaTerminal\layout\leading(State\stacked bottom amount)
+            i :int 0
+            buf :[256]char
+            while: i < amount
+                j :int i % cols
+                y :int line + i / cols
+                extra :int 0
+                if: i < cols
+                    extra := lead
+                x :int c.nc_width() * (2 * j + extra) / (2 * cols + lead)
+                endX :int c.nc_width() * (2 * j + 2 + extra) / (2 * cols + lead)
+                if: hitX >= 0
+                    if: y = hitY && hitX >= x && hitX < endX
+                        return: i + 1
+                else:
+                    row :@KernelLmx rows\at(bar i)
+                    value :@char label\text(row)
+                    if: bottom
+                        c.snprintf(@buf[0] 256U "%d %s" (i + 1) value)
+                        value := @buf[0]
+                    c.nc_put(y x endX - x 1 value)
+                i += 1
+            return: 0
+    surface:
+        return: int
+        draw:
+            w :int c.nc_width()
+            h :int c.nc_height()
+            State\stacked := MixaShell\geometry\stacked(c.nc_pixels_x() c.nc_pixels_y())
+            c.nc_begin()
+            if: w < 24 || h < 10
+                c.nc_put(0 0 w 5 "Resize   F10 Quit")
+                c.nc_end(-1 0)
+                return: 0
+            prompt :int h - 1
+            if: State\shown
+                prompt := 1
+                topCode :int buttons\draw(State\top 0 -1 0)
+                bottomCode :int buttons\draw(State\bottom 1 -1 0)
+                space :int h - 3 - State\stacked
+                i :int 0
+                while: i < 2
+                    p :@Page side\get(i)
+                    p\x := i * (w / 2)
+                    p\y := 2
+                    p\w := w / 2 - 1
+                    p\h := space
+                    if: State\stacked
+                        p\x := 0
+                        p\y := 2 + i * (space / 2)
+                        p\w := w
+                        p\h := space / 2
+                    result :int panel\paint(p (i = State\side))
+                    i += 1
+            c.nc_put(prompt 0 2 3 "> ")
+            c.nc_put(prompt 2 w - 2 3 State\line)
+            if: State\note != 0
+                c.nc_put(prompt 0 w 4 State\note)
+            c.nc_end(prompt 2 + c.nc_length(State\line))
+            return: 0
+    action:
+        p :@Page
+        key :@char
+        return: int
+        choose:
+            if: c.strcmp(key "LEFTMENU") = 0 || c.strcmp(key "RIGHTMENU") = 0
+                State\side := (c.strcmp(key "RIGHTMENU") = 0)
+                closeCode :int listing\close(p)
+                return: menuOpen\show(side\get(State\side) "SIDE")
+            if: c.strcmp(key "BROWSE") = 0
+                return: listing\close(p)
+            if: c.strcmp(key "ROOT") = 0
+                return: directory\change(p "/")
+            if: c.strcmp(key "REFRESH") = 0
+                return: listing\refresh(p)
+            if: c.strcmp(key "F10") = 0
+                State\quit := 1
+                return: 1
+            if: menuOpen\show(p key)
+                return: 1
+            State\note := "F2 Menu   Tab Panel   Ctrl+O Terminal   F9 Menu   F10 Quit"
+            return: 1
+    entry:
+        p :@Page
+        return: int
+        open:
+            if: p\focus < 0
+                return: 0
+            if: p\menu != 0
+                row :@KernelLmx rows\at(p\menu p\focus)
+                return: action\choose(p literal\read(row "key"))
+            if: c.nc_folder(p\folder p\focus)
+                return: directory\change(p c.nc_path(p\folder c.nc_name(p\folder p\focus)))
+            return: 0
+    mouse:
+        x :int
+        y :int
+        return: int
+        click:
+            hit :int buttons\draw(State\top 0 x y)
+            if: hit > 0
+                row :@KernelLmx rows\at(State\top (hit - 1))
+                return: action\choose(side\get(State\side) literal\read(row "key"))
+            fn :int buttons\draw(State\bottom 1 x y)
+            if: fn > 0
+                return: event\press(1000 + fn)
+            i :int 0
+            while: i < 2
+                p :@Page side\get(i)
+                if: x >= p\x && x < p\x + p\w && y >= p\y && y < p\y + p\h
+                    State\side := i
+                    n :int y - p\y - 1 + p\top
+                    if: n >= p\top && n < p\count && y < p\y + p\h - 1
+                        if: n = p\focus
+                            return: entry\open(p)
+                        p\focus := n
+                    return: 1
+                i += 1
+            return: 0
+    event:
+        k :int
+        return: int
+        press:
+            State\note := 0
+            if: k < 0 || k = 1010
+                State\quit := 1
+                return: 1
+            if: k = 15
+                State\shown := 1 - State\shown
+                return: 1
+            p :@Page side\get(State\side)
+            if: k = 9
+                State\side := 1 - State\side
+            if: k = 21
+                tmp :@ State\left
+                State\left := State\right
+                State\right := tmp
+                State\side := 1 - State\side
+            if: k = 1202 && State\shown
+                return: mouse\click(c.nc_mx() c.nc_my())
+            if: k = 1203 || k = 1204
+                return: shift\move(p k - 1196)
+            if: k >= 1101 && k <= 1106
+                return: shift\move(p k - 1100)
+            if: k = 27
+                return: listing\close(p)
+            if: k = 13
+                return: entry\open(p)
+            if: k = 1421
+                return: menuOpen\show(p "TOOLS")
+            if: k >= 1001 && k <= 1010
+                row :@KernelLmx rows\at(State\bottom (k - 1001))
+                return: action\choose(p literal\read(row "key"))
+            if: k = 8
+                n :size_t c.strlen(State\line)
+                if: n > 0U
+                    buf :@char State\line
+                    n := n - 1U
+                    while: n > 0U && (buf[n] & 192) = 128
+                        n := n - 1U
+                    buf[n] := 0
+            if: k = 2000 && c.strlen(State\line) < 4091U
+                c.strcat(State\line c.nc_keytext())
+            return: 1
+    loop:
+        return: int
+        serve:
+            if: c.nc_enter() = 0
+                c.fputs("LMX Commander needs a terminal\n" c.stderr)
+                return: 4
+            line :[4096]char
+            line[0] := 0
+            State\line := @line[0]
+            dirty :int 1
+            while: State\quit = 0
+                if: dirty
+                    painted :int surface\draw()
+                    dirty := 0
+                k :int c.nc_read(100)
+                if: k != 0
+                    dirty := event\press(k)
+            c.nc_restore()
+            return: 0
+    app:
+        return: int
+        run:
+            a :@KernelArena Arena\chunk_size\create(4096U)
+            if: a = 0 || Types\arena_to_int\start(a) != 0
+                return: 1
+            State\arena := a
+            State\layoutDoc := assets\parse(c.nc_asset(0))
+            State\menus := assets\parse(c.nc_asset(1))
+            State\top := data\payload(State\layoutDoc "menu")
+            State\bottom := data\payload(State\layoutDoc "keys")
+            root :@KernelLmx data\payload(State\layoutDoc "root")
+            if: State\top = 0 || State\bottom = 0 || State\menus = 0 || root = 0
+                return: 2
+            State\title := literal\read(State\layoutDoc "title")
+            State\left := side\create(0)
+            State\right := side\create(1)
+            if: State\left = 0 || State\right = 0
+                return: 3
+            status :int loop\serve()
+            l :@Page (cast: (@Page) State\left)
+            c.nc_drop(l\folder)
+            r :@Page (cast: (@Page) State\right)
+            c.nc_drop(r\folder)
+            Arena\arena\release(a)
+            return: status

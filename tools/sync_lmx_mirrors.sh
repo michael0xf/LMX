@@ -8,8 +8,13 @@ bitbucket=$base/bb/lmx
 gitlab=$base/gitlab/lmx
 public_repo=$base/bb/mtkravchenko.bitbucket.io
 
-if [ "$#" -ne 0 ]; then
-    echo "Запустите скрипт без аргументов." >&2
+# --gitlab: отправить только GitLab. Папки Bitbucket на диске обновляются как обычно, но ни коммита, ни отправки в них нет:
+# 24 декабря 2026 года Bitbucket отказал, пространство больше 1 ГБ.
+only=
+if [ "$#" -eq 1 ] && [ "$1" = --gitlab ]; then
+    only=$gitlab
+elif [ "$#" -ne 0 ]; then
+    echo "Запустите скрипт без аргументов или с --gitlab." >&2
     exit 2
 fi
 for repo in "$source_dir" "$bitbucket" "$gitlab" "$public_repo"; do
@@ -317,6 +322,10 @@ PY
 
 result=0
 for repo in "$bitbucket" "$gitlab" "$public_repo"; do
+    if [ -n "$only" ] && [ "$repo" != "$only" ]; then
+        printf '%s: не отправляется (--gitlab).\n' "$repo"
+        continue
+    fi
     cd "$repo"
     if [ "$repo" = "$public_repo" ]; then
         scope=lmx/

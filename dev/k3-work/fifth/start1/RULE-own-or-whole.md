@@ -33,3 +33,8 @@ THE JUDGE IS NOT ONE-TIME: «own by the rule and not alike when cut» belongs in
 `Builder...aimed` is no door (finder, BUILDER-PARENT-20261225.tsv: the builder never writes a parent; the top it builds has none while it climbs).
 door_turns is not a call by address: the program writes `arena\door` and the start's turn machinery runs it. DOUBT as the translator sees it: a program
 method writes a member of a kernel record; and a program that ends a turn (the written main then reads a kernel cell for Stub\again_turn).
+
+## The rule, final (fable_pc, 25 December)
+WHOLE: the kernel's graph asked BY NUMBER; or a HOLDER of the root value reached (finder 1a, 1b, 1c); or DOUBT: a program method writes a member of a
+pointer or function TYPE of a kernel record (9 of 524; a number or a flag is not doubt). Else OWN. On 715 products: own 515, alike 456, the 10 own but
+not alike all by number, so the judge is 0. 49 are unjudged (packages).

@@ -9,6 +9,7 @@
 
 Записи журнала:
 
+- 25 декабря — [запись в граф начинают с косой черты](2026-12-25-write-into-the-graph-leading-backslash.md)
 - 25 декабря — [тело, запущенное со своим графом, читает этот граф](2026-12-25-body-bound-to-a-graph-reads-the-graph.md)
 - 25 декабря — [подключённый файл сам и есть Structure, её имя — имя файла](2026-12-25-included-file-is-the-root.md)
 - 25 декабря — [элемент Structure по индексу — это адрес](2026-12-25-element-by-index-is-an-address.md)

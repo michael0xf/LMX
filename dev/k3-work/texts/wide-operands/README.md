@@ -5,3 +5,5 @@
 `apply.py KERNELFOLDER`, interpreter.lm2, four places. Test interpreter_wide_operands, fifteen cases. By the second count choose_operation gives the table's answer.
 
 PROOF (RP18, macOS, 25 December, over 0e2ced3a1 by the short way, with ../suffix-type, ../control-words and ../address-row): generations equal; the C and text of main by the two tools the same; 121 cases asked, 121 passed.
+
+A PLATFORM: where wchar_t is unsigned and as wide as int (Linux on ARM), C promotes it to uint, and the checks `type(c + i) = type(i)`, `type(c + c) = type(1)`, `type(-c) = type(1)` and `type(i ? c : i) = type(i)` of the test would be red there by the test's fault. On Linux x86, macOS and Windows the promoted TYPE is int.

@@ -16,3 +16,5 @@ By the second count: choose_kept_type, required_supplied, root_for_forms, root_u
 LEFT: choose_operation. `type(c + i)` with c of wchar_t and i of int is told as wchar_t, and in C it is int; one rule (Static) serves the count of constants too, so it is not touched here without a look at the translator.
 
 PROOF (RP16, macOS, 25 December, over 0e2ced3a1 with ../suffix-type, by the short way): generations equal; the C and text of main by the two tools the same; 145 cases asked, 145 passed. On Linux opus ran 98 of 98 with both.
+
+ADDED after the proof: interpreter_loops_in_row, fourteen cases, for a report that `counts(0 0)` of docs/runtime_server/sljit/check/compound.lm2 gives 0 in the interpreter. It gives 20 with this part. On 211, without it, the interpreter REFUSES the method (`for:` was not known), and RuntimeCheck\interpret\compare of that check prints a refusal as «= 0». The row is run on macOS by the working build only.

@@ -1,2 +1,3 @@
 # case	test file	entry	expected exit	note
 interpreter_control_words	interpreter_control_words.lm2	InterpreterControlWords\run	0	for:, required:, until: after a named block, choose(T), a TYPE as a value, type(x) of a place with no value
+interpreter_loops_in_row	interpreter_loops_in_row.lm2	InterpreterLoopsInRow\run	0	loops one after another: the first with no pass, with one, left by break, one name declared by both

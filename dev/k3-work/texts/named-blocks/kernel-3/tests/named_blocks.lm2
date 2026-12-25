@@ -17,6 +17,8 @@ NbQuarter: 1.0 / 4
 
 NbBits: 1 << 3 | 1
 
+NbFloat: 1.0F * 2.0F
+
 NamedBlocks:
     import: @layout
     return: int
@@ -48,7 +50,10 @@ NamedBlocks:
         NbWidth :int 3
         if: NbWidth + NbArea != 43
             return: 11
-        if: sizeof(NbQuarter * 1.0) != sizeof(double)
+        # a block keeps the TYPE of its contents: what the same expression in brackets has, on every platform
+        if: sizeof(NbQuarter * 1.0) != sizeof((1.0 / 4) * 1.0)
             return: 12
+        if: sizeof(NbFloat) != sizeof(float)
+            return: 13
         return: 0
 end: NamedBlocks

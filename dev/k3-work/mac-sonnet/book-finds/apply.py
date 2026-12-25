@@ -13,7 +13,7 @@ def lay(name, old, new, count=1):
 
 
 lay('interpreter.lm2', '''        # the names of a block whose head is an Array TYPE, each with its written list, with another Array, or with nothing
-        state_holder_type_to_int:''', '''        # 1 where the value is an address and the place takes no pointer and the conversion table gives it no route there (the translator's question)
+        state_holder_type_to_int:''', '''        # 1 where the value is an address, the place takes no pointer and the translator's admission gives this TYPE no route to it (`Admission\\admitted`)
         state_type_value_to_int_route:
             state :@InterpreterState
             type :@KernelLmx
@@ -23,9 +23,9 @@ lay('interpreter.lm2', '''        # the names of a block whose head is an Array 
                 arena :@KernelArena state\\arena
                 if: type = 0 || value\\type = 0 || Interpreter\\state_type_to_int\\pointered(state value\\type) = 0 || Interpreter\\state_type_to_int\\pointered(state type) != 0
                     return: 0
-                if: Interpreter\\state_type_to_ref_lmx\\element(state type) != 0 || Types\\item_to_ref_lmx\\numeric(type) = Types\\arena_to_ref_lmx\\logical_class(arena)
+                if: Interpreter\\state_type_to_ref_lmx\\element(state type) != 0
                     return: 0
-                return: (cast: (int) (ConversionTable\\admits\\allowed(arena value\\type type) = 0))
+                return: (cast: (int) (Admission\\arena_into_from_to_int\\admitted(arena type value\\type) = 0))
         ---
         # `required:` in the DATA of a group: an actual of this call supplied each input of the block, asked at the call, before the body
         state_holder_to_int_required:

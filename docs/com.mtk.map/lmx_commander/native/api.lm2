@@ -369,6 +369,9 @@ NcApi:
             NcApi\field\text("operation" "move source target")
             NcApi\field\text("operation" "mkdir target")
             NcApi\field\text("operation" "delete source")
+            NcApi\field\text("operation" "mixGrant subject mask")
+            NcApi\field\text("operation" "mixRevoke subject")
+            NcApi\field\text("mix" "Open Alt+W locally first. Integer subject and mask (1 read, 2 write, 4 delegate). A proposal only. F2 confirms at the keyboard. Esc cancels.")
             NcApi\field\text("fields" "op, side, source and target are strings. Use side \"left\" or \"right\" and absolute paths. offset and limit are integers, starting at 0 and 1 respectively.")
             NcApi\field\text("response" "reply.status: ok, invalid, busy, pending or tooLarge. pending only means that a proposal is on screen.")
             NcApi\field\text("statusFields" "side, left, right, phase (0 idle, 1 confirm, 2 running, 3 conflict, 4 skipped entries), sessions, visible")
@@ -448,6 +451,10 @@ NcApi:
                 return: 7
             if: c.strcmp(word "delete") = 0
                 return: 8
+            if: c.strcmp(word "mixGrant") = 0
+                return: 9
+            if: c.strcmp(word "mixRevoke") = 0
+                return: 10
             return: -1
     message:
         arena :@KernelArena
@@ -466,6 +473,19 @@ NcApi:
                 return: 0
             if: op = 0
                 return: -1
+            if: op = 9 || op = 10
+                subject :int NcApi\integer\read(arena msg "subject")
+                mask :int 0
+                if: op = 9
+                    mask := NcApi\integer\read(arena msg "mask")
+                    if: length(msg) != 3U || mask < 1 || mask > 6
+                        return: -1
+                if: op = 10 && length(msg) != 2U
+                    return: -1
+                proposed :int NcShared\proposal\stage(subject mask 1)
+                if: proposed = 1
+                    NcApi\Wire\redraw := 1
+                return: proposed
             source :@char ""
             target :@char ""
             expected :size_t 1U

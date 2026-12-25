@@ -270,6 +270,16 @@ def main():
                 if pat.search(t):
                     rows_changed.append((t.split("\t")[0], HEAD + key, new))
                     t = pat.sub(lambda m, n=new: m.group(1) + n, t)
+            # a row whose key is a rule word (no note key, e.g. the form `test` of a test Frame): the head goes and the form is printed
+            # as it is; a row whose key prints two texts keeps its head and is reported
+            head_pat = re.compile(r"(refused:\d+ )" + re.escape(HEAD))
+            if head_pat.search(t):
+                multi = [k for k in printed if len(printed[k]) > 1 and HEAD + k in t]
+                if multi:
+                    warnings.append("table row %s keeps the head: key %s prints %d texts" % (t.split("\t")[0], multi[0], len(printed[multi[0]])))
+                else:
+                    rows_changed.append((t.split("\t")[0], HEAD + "(rule word)", "(the head goes; the form is printed)"))
+                    t = head_pat.sub(lambda m: m.group(1), t, count=1)
             table_lines[idx] = t
     asks_changed = collections.Counter()
     test_files = {}
@@ -287,6 +297,16 @@ def main():
                         new_text = pat.sub(lambda m, nn=new: m.group(1) + nn, new_text)
                         asks_changed[name] += n
                 test_files[p] = (text, new_text)
+
+    # the heads that stay: any test line or table row still carrying the head is reported (its expectation is not changed here)
+    for p, (old, new) in test_files.items():
+        left = len(re.findall(re.escape(HEAD), new))
+        if left:
+            warnings.append("%s: %d ask lines keep the head (not changed here)" % (os.path.basename(p), left))
+    if table_lines is not None:
+        left = sum(1 for t in table_lines if re.search(r"refused:\d+ " + re.escape(HEAD), t))
+        if left:
+            warnings.append("table: %d rows keep the head" % left)
 
     # 7. the report and the checks
     origins = collections.Counter(n[4] for n in notes)

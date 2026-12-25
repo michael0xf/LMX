@@ -4,6 +4,8 @@ Origins: list 230, list (key) 7, own 3, sentence key 178, variable 5.
 
 ## Rows changed
 
+- test_expression: `a form is not written yet: (rule word)` -> `(the head goes; the form is printed)`
+- test_unreadable: `a form is not written yet: (rule word)` -> `(the head goes; the form is printed)`
 - root_block_length: `a form is not written yet: a block of a TYPE as a value` -> `a block of a TYPE as a value`
 - refused_path_address_record: `a form is not written yet: path_from_address_of_pointer` -> `A path that starts at the address of a pointer is not written yet.`
 - refused_path_address_structure: `a form is not written yet: path_from_address_of_pointer` -> `A path that starts at the address of a pointer is not written yet.`
@@ -36,6 +38,9 @@ Origins: list 230, list (key) 7, own 3, sentence key 178, variable 5.
 - key group_of_many prints 2 texts (its rows are not changed here)
 - key sign prints 2 texts (its rows are not changed here)
 - key array prints 2 texts (its rows are not changed here)
+- refused_rows_b.lm2: 1 ask lines keep the head (not changed here)
+- refused_rows_c.lm2: 2 ask lines keep the head (not changed here)
+- refused_rows_d.lm2: 1 ask lines keep the head (not changed here)
 
 ## Problems
 

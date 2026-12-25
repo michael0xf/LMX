@@ -1,0 +1,10 @@
+# a `bigint` element of an Array that was never given a value is read: no number is there (the cell is zeros), and the program ends by words, not by a fall
+Z:
+    return: int
+    go:
+        row :[2]bigint
+        row[1] := 5
+        if: row[0] = 0
+            return: 0
+        return: 1
+Z\go()

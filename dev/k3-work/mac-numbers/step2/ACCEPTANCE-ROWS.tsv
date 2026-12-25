@@ -1,0 +1,2 @@
+bigint_element_read	../programs/bigint_element_read.lm2	-	134	packages: numbers; a bigint of an Array never given a value is read: the program ends by words
+bigint_element_interpreted	../programs/bigint_element_interpreted.lm2	-	134	packages: numbers; the same in the interpreter

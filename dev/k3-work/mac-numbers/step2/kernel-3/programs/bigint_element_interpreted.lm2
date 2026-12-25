@@ -1,0 +1,27 @@
+# the same in the interpreter: the method is called by a letter alone. The assigned element is read first, then the one that was never given a value
+Held:
+    good :int 0
+    look:
+        k :int
+        take:
+            row :[2]bigint
+            row[1] := 5
+            if: row[1] = 5
+                Held\good := 1
+            if: row[0] = 0
+                Held\good := 2
+Counted:
+    n :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        if: Counted\n = 1
+            post:
+                ask:
+                    me\Held\look\take(1)
+        if: Counted\n < 400
+            sys.endturn()
+        Platform.text_code\line("good", Held\good)
+        return: (cast: (int) (Held\good != 1))
+Counted\go()

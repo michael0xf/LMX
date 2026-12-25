@@ -1,0 +1,1 @@
+d68226d63 (207). Take from this folder: kernel-3/kernel/interpreter_numbers.lm2, libraries/numbers/bigint.lm2, kernel-3/programs/bigint_element_read.lm2 and bigint_element_interpreted.lm2, and the two rows

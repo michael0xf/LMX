@@ -67,3 +67,4 @@ to_lmx_fresh	to_lmx_fresh.lm2	SharedRef1\run	0	sys.toLmx(@S) into a fresh arena:
 copy_path_stored	copy_path_stored.lm2	PostCopyStored\turn	0	an explicit store into a pointer declared with 0, before the Thread is made: it aims at the copy's cell
 to_lmx_forward	to_lmx_forward.lm2	ToLmxForward\run	0	a reference to a Structure declared later in the printed one is written @(\B) and read back
 cast_address_width	cast_address_width.lm2	CastAddress\run	0	an address cast to integers of other widths goes through the pointer width
+refused_return_type	../programs/refused_return_type.lm2	RefusedReturnType\run	refused:11	a return of a TYPE word is no value

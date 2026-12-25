@@ -6,9 +6,9 @@ import sys, os
 
 def lay(name, old, new, count=1):
     path = os.path.join(sys.argv[1], name)
-    text = open(path, encoding='utf-8').read()
+    text = open(path, encoding='utf-8', newline='').read()
     assert text.count(old) == count, (name, text.count(old), old[:140])
-    open(path, 'w', encoding='utf-8', newline='\n').write(text.replace(old, new))
+    open(path, 'w', encoding='utf-8', newline='').write(text.replace(old, new))
 
 
 lay('interpreter.lm2', '''                if: value\\floating != 0 && Interpreter\\state_value_type_to_int\\whole(state value type) = 0

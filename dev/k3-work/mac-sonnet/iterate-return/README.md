@@ -1,6 +1,6 @@
 # iterate-return: how a piece handed to an input ends
 
-**Not proven yet** (25 December): the full generations and the count over 212 are running. `apply.py KERNELFOLDER` lays over 212 (`222390610`); it changes `layout.lm2`, `interpreter.lm2` and adds rows to `tests/interpreter_check.lm2`.
+**Proven on Linux by opus** (25 December): 109 of 109, with `interpreter_check`, `piece_call` and 89 programs of the books. The proof on macOS (generations and the count over 212) is running. `apply.py KERNELFOLDER` lays over 212 (`222390610`); it changes `layout.lm2`, `interpreter.lm2` and adds rows to `tests/interpreter_check.lm2`. It keeps the line ends of the files it changes.
 
 Rule: the author, 24 December, and `dev/k3-actors/fable/ITERATE-SUPPLIED-CODE-20261224.md`, «How a piece ends».
 

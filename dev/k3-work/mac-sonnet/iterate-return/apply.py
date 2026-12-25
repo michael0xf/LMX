@@ -9,19 +9,19 @@ kernel = sys.argv[1]
 
 def lay(name, old, new):
     path = os.path.join(kernel, name)
-    text = open(path, encoding='utf-8').read()
+    text = open(path, encoding='utf-8', newline='').read()
     assert text.count(old) == 1, (name, text.count(old), old[:140])
-    open(path, 'w', encoding='utf-8', newline='\n').write(text.replace(old, new))
+    open(path, 'w', encoding='utf-8', newline='').write(text.replace(old, new))
 
 
 def replace_block(name, first, after, new):
     # the text from the line `first` up to the line `after` (not included) is replaced
     path = os.path.join(kernel, name)
-    text = open(path, encoding='utf-8').read()
+    text = open(path, encoding='utf-8', newline='').read()
     assert text.count(first) == 1 and text.count(after) == 1, (name, text.count(first), text.count(after), first[:80])
     a, b = text.index(first), text.index(after)
     assert a < b
-    open(path, 'w', encoding='utf-8', newline='\n').write(text[:a] + new + text[b:])
+    open(path, 'w', encoding='utf-8', newline='').write(text[:a] + new + text[b:])
 
 
 lay('layout.lm2', '''            codes_count :size_t, codes_room :size_t
@@ -336,8 +336,8 @@ lay('interpreter.lm2', '''                named :@KernelLmx Names\\arena_bytes_c
                 state\\skip_to := 0
 ''')
 path = os.path.join(kernel, '..', 'tests', 'interpreter_check.lm2')
-text = open(path, encoding='utf-8').read().split('\n')
+text = open(path, encoding='utf-8', newline='').read().split('\n')
 last = max(i for i, line in enumerate(text) if 'InterpreterCheck\\text_expected_rule_to_int\\program(' in line)
 text[last + 1:last + 1] = rows
-open(path, 'w', encoding='utf-8', newline='\n').write('\n'.join(text))
+open(path, 'w', encoding='utf-8', newline='').write('\n'.join(text))
 print('iterate-return laid')

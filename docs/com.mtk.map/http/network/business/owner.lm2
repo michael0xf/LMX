@@ -1,0 +1,266 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<dyad.h>"
+include: "<cJSON.h>"
+
+# One listener, one SQLite connection, append-only business records. Unlike
+# editable Mix text these rows accept only the service's own create command.
+BusinessOwner:
+    import: @layout
+    import: http.*
+    import: @db.sqlite
+    import: @MixDirectory
+    state:
+        database :@ 0
+    ---
+    result:
+        owner :@char
+        revision :int
+        return: @c.cJSON
+        ok:
+            obj :@c.cJSON c.cJSON_CreateObject()
+            if: obj = 0 || c.cJSON_AddBoolToObject(obj "ok" 1) = 0 || c.cJSON_AddStringToObject(obj "owner" owner) = 0 || c.cJSON_AddNumberToObject(obj "revision" revision) = 0
+                c.cJSON_Delete(obj)
+                return: 0
+            return: obj
+    # Both the command and its receipt commit in a single SQLite transaction.
+    # Replay returns the revision of this insertion even after later inserts.
+    receipt:
+        database :@
+        peer :@char
+        id :@char
+        input :@char
+        revision :int
+        return: int
+        read:
+            stmt :@ db.sqlite\db_text_to_ref\prepare(database "SELECT CASE WHEN input=?3 THEN revision ELSE -3 END FROM mix_receipt WHERE peer=?1 AND id=?2")
+            if: stmt = 0
+                return: -1
+            answer :int -1
+            if: db.sqlite\statement_place_text_to_int\bind(stmt 1 peer) = 0 && db.sqlite\statement_place_text_to_int\bind(stmt 2 id) = 0 && db.sqlite\statement_place_text_to_int\bind(stmt 3 input) = 0
+                status :int db.sqlite\statement_to_int\step(stmt)
+                if: status = db.sqlite\code\row()
+                    answer := db.sqlite\statement_column_to_int\column(stmt 0)
+                if: status = db.sqlite\code\done()
+                    answer := 0
+            db.sqlite\statement_to_int\finalize(stmt)
+            return: answer
+        save:
+            stmt :@ db.sqlite\db_text_to_ref\prepare(database "INSERT INTO mix_receipt(peer,id,input,revision) VALUES(?1,?2,?3,?4)")
+            if: stmt = 0
+                return: -1
+            answer :int -1
+            if: db.sqlite\statement_place_text_to_int\bind(stmt 1 peer) = 0 && db.sqlite\statement_place_text_to_int\bind(stmt 2 id) = 0 && db.sqlite\statement_place_text_to_int\bind(stmt 3 input) = 0
+                if: db.sqlite\statement_place_int_to_int\bind(stmt 4 revision) = 0 && db.sqlite\statement_to_int\step(stmt) = db.sqlite\code\done()
+                    answer := revision
+            db.sqlite\statement_to_int\finalize(stmt)
+            return: answer
+    write:
+        database :@
+        peer :@char
+        id :@char
+        input :@char
+        args :@c.cJSON
+        return: int
+        insert:
+            previous :int BusinessOwner\receipt\read(database peer id input 0)
+            if: previous != 0
+                return: previous
+            stmt :@ db.sqlite\db_text_to_ref\prepare(database BusinessModel.sql\count())
+            if: stmt = 0
+                return: -1
+            count :int -1
+            if: db.sqlite\statement_to_int\step(stmt) = db.sqlite\code\row()
+                count := service.column\integer(stmt 0 0 4096)
+            db.sqlite\statement_to_int\finalize(stmt)
+            if: count < 0
+                return: -1
+            if: count >= 4096
+                return: -4
+            wanted :int MixWire.number\read(args "baseRevision" count)
+            if: wanted < 0
+                return: -2
+            if: wanted != count
+                return: -5 - count
+            changed :int BusinessModel.create\insert(database args)
+            if: changed != 1
+                return: changed
+            return: BusinessOwner\receipt\save(database peer id input (count + 1))
+    rows:
+        stmt :@
+        cells :@c.cJSON
+        at :int
+        return: int
+        list:
+            n :int 0
+            text :[128]char
+            while: 1
+                status :int db.sqlite\statement_to_int\step(stmt)
+                if: status = db.sqlite\code\done()
+                    return: n
+                if: status != db.sqlite\code\row() || n >= 4096
+                    return: -1
+                if: at < 0 || at = n
+                    bytes :int BusinessModel.cell\format(stmt @text[0])
+                    if: bytes < 1 || bytes >= 128
+                        return: -1
+                    cell :@c.cJSON c.cJSON_CreateString(@text[0])
+                    if: cell = 0 || c.cJSON_AddItemToArray(cells cell) = 0
+                        c.cJSON_Delete(cell)
+                        return: -1
+                n += 1
+            return: -1
+    view:
+        database :@
+        owner :@char
+        path :@char
+        return: @c.cJSON
+        snapshot:
+            at :int -1
+            if: path != 0
+                if: MixPath.text\canonical(path) = 0
+                    return: MixWire.error\make("badPath" 0)
+                at := service.decimal\read(path 0 4095)
+                if: at < 0
+                    return: MixWire.error\make("noRoute" 0)
+            stmt :@ db.sqlite\db_text_to_ref\prepare(database BusinessModel.sql\rows())
+            if: stmt = 0
+                return: 0
+            cells :@c.cJSON c.cJSON_CreateArray()
+            n :int BusinessOwner\rows\list(stmt cells at)
+            db.sqlite\statement_to_int\finalize(stmt)
+            if: n < 0 || cells = 0
+                c.cJSON_Delete(cells)
+                return: 0
+            if: at >= n
+                c.cJSON_Delete(cells)
+                return: MixWire.error\make("noRoute" n)
+            obj :@c.cJSON BusinessOwner\result\ok(owner n)
+            if: obj = 0 || c.cJSON_AddItemToObject(obj "cells" cells) = 0
+                c.cJSON_Delete(cells)
+                c.cJSON_Delete(obj)
+                return: 0
+            return: obj
+    dispatch:
+        s :@Service
+        id :@char
+        args :@c.cJSON
+        input :@char
+        return: @c.cJSON
+        run:
+            op :@char MixWire.string\read(args "op")
+            path :@char MixWire.string\read(args "path")
+            if: op = 0 || (path = 0 && MixWire.field\get(args "path") != 0)
+                return: MixWire.error\make("invalidRequest" 0)
+            if: MixWire.field\get(args "cursor") != 0 || MixWire.field\get(args "from") != 0
+                return: MixWire.error\make("unknownCursor" 0)
+            via :@char MixWire.string\read(args "_via")
+            route :@char MixWire.string\read(args "_route")
+            sender :[1089]char
+            peer :@char s\peer
+            if: via != 0 || route != 0
+                if: s\peer = s\name || via = 0 || route = 0 || c.strlen(via) > 1024U || c.strlen(route) > 1024U
+                    return: MixWire.error\make("denied" 0)
+                c.snprintf(@sender[0] 1089U "%s/%s" s\peer via)
+                peer := @sender[0]
+            database :@ BusinessOwner\state\database
+            if: c.strcmp(op "snapshot") = 0 || c.strcmp(op "open") = 0
+                return: BusinessOwner\view\snapshot(database s\name path)
+            if: c.strcmp(op BusinessModel.sql\command()) != 0 || path != 0
+                return: MixWire.error\make("denied" 0)
+            if: db.sqlite\db_text_to_int\exec(database "BEGIN IMMEDIATE") != 0
+                return: 0
+            outcome :int BusinessOwner\write\insert(database peer id input args)
+            if: outcome > 0 && db.sqlite\db_text_to_int\exec(database "COMMIT") = 0
+                return: BusinessOwner\result\ok(s\name outcome)
+            db.sqlite\db_text_to_int\exec(database "ROLLBACK")
+            if: outcome = 0
+                return: MixWire.error\make("duplicate" 0)
+            if: outcome = -2
+                return: MixWire.error\make("invalidRequest" 0)
+            if: outcome = -3
+                return: MixWire.error\make("idConflict" 0)
+            if: outcome = -4
+                return: MixWire.error\make("limit" 0)
+            if: outcome <= -5
+                return: MixWire.error\make("staleRevision" (-5 - outcome))
+            return: 0
+    message:
+        raw :@
+        arena :@KernelArena
+        action :@KernelLmx
+        id :@char
+        return: int
+        handle:
+            req :@Request http.request\read(raw)
+            s :@Service (cast: (@Service) req\userData)
+            call :@KernelLmx door.field\read(arena action "wwm")
+            if: call = 0
+                return: http.reply\text(req 422 "Expected wwm")
+            param :@KernelLmx door.field\read(arena call "paramsJson")
+            args :@c.cJSON 0
+            if: param = 0
+                args := MessageValues.tree\object(arena call 0)
+            else:
+                if: length(call) = 1U
+                    encoded :@char MessageValues.string\copy(MessageValues.marks\literal(arena param))
+                    args := MessageValues.raw\object(encoded)
+                    c.free(encoded)
+            if: args = 0
+                return: http.reply\text(req 422 "Expected wwm parameters")
+            input :@char c.strndup(req\body req\size)
+            body :@char 0
+            if: input != 0
+                value :@c.cJSON BusinessOwner\dispatch\run(s id args input)
+                body := MixWire.local\reply(id value)
+                c.free(input)
+            c.cJSON_Delete(args)
+            if: body = 0
+                return: http.reply\text(req 503 "Cannot confirm result. Retry the identical request.")
+            sent :int http.reply\document(req 200 body)
+            c.free(body)
+            return: sent
+    site:
+        raw :@
+        return: int
+        handle:
+            req :@Request http.request\read(raw)
+            s :@Service (cast: (@Service) req\userData)
+            http.response\header(req "Cache-Control" "no-store")
+            peer :@char MixExchange.access\peer(s req)
+            if: req\query != 0 || peer = 0
+                return: http.reply\text(req 403 "Access denied")
+            if: http.route\get(req "/wwm")
+                return: http.reply\text(req 200 "POST /wwm application/lmx. open, snapshot or the service create command.")
+            if: http.route\post(req "/wwm") = 0
+                return: 0
+            media :@char http.header\get(req "Content-Type")
+            if: media = 0 || c.strcasecmp(media "application/lmx") != 0
+                return: http.reply\text(req 415 "Expected application/lmx")
+            if: req\size > 8192U
+                return: http.reply\text(req 413 "Request too large")
+            s\peer := peer
+            rc :int door.message\send(req\body, req\size, (cast: (@) req), @(BusinessOwner\message\handle))
+            s\peer := 0
+            if: req\sent = 0
+                return: http.reply\text(req 400 "Expected one message")
+            return: rc
+    start:
+        return: int
+        run:
+            s :@Service @(MixDirectory.Service)
+            if: MixDirectory.setup\start(s) = 0
+                return: 2
+            database :@ BusinessModel.connection\open()
+            if: database = 0
+                return: 3
+            if: db.sqlite\db_text_to_int\exec(database "CREATE TABLE IF NOT EXISTS mix_receipt(peer TEXT NOT NULL,id TEXT NOT NULL,input TEXT NOT NULL,revision INTEGER NOT NULL,PRIMARY KEY(peer,id))") != 0
+                db.sqlite\db_to_int\close(database)
+                return: 4
+            BusinessOwner\state\database := database
+            port :int http.endpoint\listen(s\ip, s\port, @(BusinessOwner\site\handle), (cast: (@) s))
+            rc :int service.listener\run(port database)
+            BusinessOwner\state\database := 0
+            MixDirectory.setup\close(s)
+            return: rc

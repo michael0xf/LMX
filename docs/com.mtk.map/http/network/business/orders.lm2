@@ -1,0 +1,57 @@
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+
+# Only the generated store binds an Order for insertion. This view never
+# receives a database name, a field name or a SQL fragment from the caller.
+BusinessModel:
+    import: @layout
+    connection:
+        return: @
+        open:
+            return: service.connection\open("orders.sqlite" OrderStore\sql\schema() OrderStore\sql\insert() OrderStore\sql\find())
+    sql:
+        return: @char
+        command:
+            return: "createOrder"
+        count:
+            return: "SELECT count(*) FROM orders"
+        rows:
+            return: "SELECT id,sku,qty FROM orders ORDER BY rowid"
+    create:
+        database :@
+        args :@c.cJSON
+        return: int
+        insert:
+            key :@char MixWire.string\read(args "number")
+            sku :@char MixWire.string\read(args "sku")
+            n :int MixWire.number\read(args "qty" -1)
+            if: n < 1 || n > 9999
+                return: -2
+            codes :@char "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-"
+            if: service.text\valid(key codes 1 32) = 0 || service.text\valid(sku codes 1 32) = 0
+                return: -2
+            item :@Order @(Order)
+            item\id := key
+            item\sku := sku
+            item\qty := n
+            result :int OrderStore\row\insert(database item)
+            item\id := 0
+            item\sku := 0
+            return: result
+    cell:
+        stmt :@
+        out :@char
+        return: int
+        format:
+            key :[33]char
+            sku :[33]char
+            item :@Order @(Order)
+            item\id := @key[0]
+            item\sku := @sku[0]
+            status :int OrderStore\read\copy(stmt item)
+            item\id := 0
+            item\sku := 0
+            if: status != 1
+                return: -1
+            return: c.snprintf(out 128U "id=%s sku=%s qty=%d" @key[0] @sku[0] item\qty)

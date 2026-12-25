@@ -1,0 +1,11 @@
+item	file:line	method	fact
+a	sys.lm2:38-40	sys > endturn	the kernel method sys.endturn: calls Thread.turn_to_int.end() and returns 0
+a	thread.lm2:479-499 (turn_to_int.end 479-491 region; work_to_int 491-499)	Thread > turn_to_int > end; Thread > work_to_int > again	end() leaps to the landing point (fields.landing); it aborts where no turn runs; work_to_int.again calls end() when the budget is spent (499)
+a	walk.lm2:16036-16062	walk method of the module sys (state_sys ... method)	the walk lowers `sys.name` by finding the member `name` of the frame `sys` at the root of the tree (state.sys_name := tail); so sys.endturn reaches sys.lm2 endturn: as a callee
+a	interpreter.lm2:4569-4571	interpreter (state_slot_to_int > ...)	the interpreted route does not call the kernel method: word `sys.endturn` with no operand sets arena.turn_ended := 1 and returns flows.ended
+a	tool.lm2:868	tool (a string in the sample of a program)	sys.endturn() appears in a text of the tool, not in the walk
+a	(none found)	walk.lm2, unit.lm2, l1_emit_*.lm2	no other name `endturn` in the writers: the path is the sys module member lookup (walk 16036)
+b	unit.lm2:494-497	arena_state_root_to_out (unit.lm2:395)	state.callee := again (494); named_path writes the call of again (495-496) with its graph read; the literal argument "(thread)" is written at 497 after it; the another call is at 490-492 and the finish call at 498-500
+b	walk.lm2:8001	statement_once (walk 7418) > store	the store text " := " is written after the left place's expression (7994-8001); the TYPE of the left place is left_of := Walk.state_to_ref_type.cell(state) (8002-8003); the TYPE of the base is left_shown := Walk.state_to_ref_type.cell(state) at 7964, used for the model of a pointer place (7964-7966)
+b	walk.lm2:2037, 3777, 3889	flat route and input assignments	other writes of " := " (the flat route at 2037; inputs at 3777 and 3889)
+b	l1_emit_expr.lm2:940, 1075; l1_emit_stmt.lm2:295	L1 writers	the C arrow `->` for a step of a path is written by the L1 writers (no TYPE is known there); the TYPE of the base is only in the walk (walk.lm2:7964, 8002)

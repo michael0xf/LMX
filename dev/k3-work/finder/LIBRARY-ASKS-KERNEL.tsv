@@ -1,0 +1,73 @@
+# asked: 67 names (plus 19 FxKernel*API declarations among them), 690 places, in 46 files (src/ and src/regex/; the top-level src/ alone is 38 files, 7741 lines; the whole folder is 9742 lines)
+# in kernel 217 (method header or path found in lmx-dev/kernel-3/kernel/*.lm2): 7 of 67: length, sys.resize, parent, sys.operators, sys.name, sys.fromLmx, sys.reserve
+# asked by most files, missing in kernel: merge (23 files); FxArity (15 files); FxKernel\signature (11 files); FxIndex (7 files); FxKernel\arrayWrite (6 files)
+# partial (src/generic_functions.lmx) alone asks 11 names, 54 places: length 18, FxKernel\signature 7, FxArity 6, sys.resize 5, FxKernel\normalizeType 5, FxIndex 4, merge 3, FxKernel\signatureData 3, FxKernel\frameSlot 1, sys.fromLmx 1, FxKernel\callable 1; of them in kernel: sys.resize, length, sys.fromLmx
+# method check is by header 'name:' and path '\name' in kernel-3/kernel/*.lm2 only (not tests, not translator): 'no' means no such method header or path there, not proof of absence of the behaviour
+name	library files and places	kernel 217 (file:line) or no	same name other inputs or result (kernel header)	book line
+length	35 files, 288 places	lmx-dev/kernel-3/kernel/layout.lm2:23;lmx-dev/kernel-3/kernel/layout.lm2:818;lmx-dev/kernel-3/kernel/numbers.lm2:1100	see kernel line	html/LMX_grammar.en.md:923
+merge	23 files, 86 places	no	-	html/LMX_grammar.en.md:719
+sys.resize	23 files, 60 places	lmx-dev/kernel-3/kernel/arrays.lm2:234	see kernel line	html/LMX_semantics.en.md:1618
+FxKernel\signature	11 files, 53 places	no	-	html/LMX_semantics.en.md:2653
+FxArity	15 files, 35 places	no	-	-
+parent	4 files, 23 places	lmx-dev/kernel-3/kernel/builder.lm2:54;lmx-dev/kernel-3/kernel/catalogue.lm2:345;lmx-dev/kernel-3/kernel/child.lm2:32	see kernel line	html/LMX_semantics.en.md:51
+FxKernel\arrayWrite	6 files, 15 places	no	-	-
+FxIndex	7 files, 14 places	no	-	-
+FxKernel\normalizeType	6 files, 12 places	no	-	-
+SequenceSize	6 files, 12 places	no	-	-
+FxShape	4 files, 6 places	no	-	-
+ReceiverPatchFormat	1 files, 6 places	no	-	-
+FxKernel\frameSlot	4 files, 5 places	no	-	-
+SequenceStep	3 files, 5 places	no	-	-
+NumericDomain	2 files, 5 places	no	-	-
+FxKernel\signatureData	2 files, 4 places	no	-	-
+FxKernel\acceptsRequirement	3 files, 4 places	no	-	-
+sys.operators	1 files, 3 places	lmx-dev/kernel-3/kernel/builder.lm2:968;lmx-dev/kernel-3/kernel/static.lm2:27	see kernel line	html/LMX_grammar.en.md:788
+FxKernel\enter	1 files, 2 places	no	-	-
+FxKernel\attemptAccepted	1 files, 2 places	no	-	-
+Attempts	1 files, 2 places	no	-	-
+ReceiverPermutation	1 files, 2 places	no	-	-
+ReceiverPatchBase	1 files, 2 places	no	-	-
+FxKernel\prepare	1 files, 1 places	no	-	-
+FxKernel\releaseCall	1 files, 1 places	no	-	-
+RangeArity	1 files, 1 places	no	-	-
+FxKernelAttemptAcceptedAPI	1 files, 1 places	no	-	-
+sys.name	1 files, 1 places	lmx-dev/kernel-3/kernel/admission.lm2:270;lmx-dev/kernel-3/kernel/admission.lm2:288;lmx-dev/kernel-3/kernel/admission.lm2:295	see kernel line	html/LMX_semantics.en.md:3966
+FxKernel\operandDepthContext	1 files, 1 places	no	-	-
+FxAmbiguous	1 files, 1 places	no	-	-
+FxNoMatch	1 files, 1 places	no	-	-
+sys.fromLmx	1 files, 1 places	lmx-dev/kernel-3/kernel/sys.lm2:108	see kernel line	html/LMX_semantics.en.md:2994
+FxKernel\callable	1 files, 1 places	no	-	-
+FxKernel\currentCall	1 files, 1 places	no	-	-
+fx_engine	1 files, 1 places	no	-	-
+FxKernel\raise	1 files, 1 places	no	-	-
+FxKernel\attempt	1 files, 1 places	no	-	-
+FxLazyCycle	1 files, 1 places	no	-	-
+FxKernelSignatureAPI	1 files, 1 places	no	-	-
+FxKernelNormalizeTypeAPI	1 files, 1 places	no	-	-
+FxKernelSignatureDataAPI	1 files, 1 places	no	-	-
+FxKernelCallableAPI	1 files, 1 places	no	-	-
+FxKernelAttemptAPI	1 files, 1 places	no	-	-
+FxKernelRaiseAPI	1 files, 1 places	no	-	-
+FxKernelFieldNamesAPI	1 files, 1 places	no	-	-
+FxKernelRenameFieldsAPI	1 files, 1 places	no	-	-
+FxKernelAcceptsRequirementAPI	1 files, 1 places	no	-	-
+FxKernelCurrentCallAPI	1 files, 1 places	no	-	-
+FxKernelFrameSlotAPI	1 files, 1 places	no	-	-
+FxKernelPrepareAPI	1 files, 1 places	no	-	-
+FxKernelEnterAPI	1 files, 1 places	no	-	-
+FxKernelReleaseCallAPI	1 files, 1 places	no	-	-
+FxKernelOperandDepthContextAPI	1 files, 1 places	no	-	-
+FxKernelArrayInfoAPI	1 files, 1 places	no	-	-
+FxKernelArrayReadAPI	1 files, 1 places	no	-	-
+FxKernelArrayAdmitAPI	1 files, 1 places	no	-	-
+FxKernelArrayWriteAPI	1 files, 1 places	no	-	-
+FxKernel\fieldNames	1 files, 1 places	no	-	-
+FxKernel\renameFields	1 files, 1 places	no	-	-
+Stop	1 files, 1 places	no	-	-
+FxKernel\arrayInfo	1 files, 1 places	no	-	-
+FxKernel\arrayRead	1 files, 1 places	no	-	-
+FxKernel\arrayAdmit	1 files, 1 places	no	-	-
+SequenceElement	1 files, 1 places	no	-	-
+sys.reserve	1 files, 1 places	lmx-dev/kernel-3/kernel/arrays.lm2:198;lmx-dev/kernel-3/kernel/child.lm2:38;lmx-dev/kernel-3/kernel/ownership.lm2:246	see kernel line	html/LMX_semantics.en.md:2137
+ReceiverParent	1 files, 1 places	no	-	-
+sys.indexof	1 files, 1 places	no	-	html/LMX_semantics.en.md:3966

@@ -1,1 +1,2 @@
 sljit_widths	sljit_widths.lm2	SljitWidths\run	0	packages: sljit; SLJIT: every integer width, signed and unsigned, C, interpreter and SLJIT over a table of edges
+sljit_calls	sljit_calls.lm2	SljitCalls\run	0	packages: sljit; SLJIT: calls inside a unit (chains, recursion, narrow and four actuals), C, interpreter and SLJIT

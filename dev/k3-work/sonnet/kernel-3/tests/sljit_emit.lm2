@@ -936,7 +936,7 @@ SljitEmit:
             number_type :@KernelLmx Literal\arena_spelled\system(arena "int")
             field :int Printer\arena_place\field(arena slot)
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
-            if: n[4] = 1U && s[203] != 0 && field = Printer\field\frame
+            if: s[203] != 0 && field = Printer\field\frame
                 linked :int SljitEmit\link\emit(s n slot depth typed)
                 if: linked = 0
                     # The address carrying an aggregate is never a scalar.
@@ -1515,7 +1515,7 @@ SljitEmit:
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
             field :int Printer\arena_place\field(arena slot)
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
-            if: n[4] = 1U && s[203] != 0 && other = 0 && field = Printer\field\frame
+            if: s[203] != 0 && other = 0 && field = Printer\field\frame
                 linked :int SljitEmit\link\emit(s n slot 0 0)
                 if: linked >= 0
                     return: linked
@@ -1804,13 +1804,80 @@ SljitEmit:
             return: 0
     ---
     # the machine code of method, a Frame of the group whose formals it takes: its address, or 0 with fault 15 (a form not written) or 16 (the library refused)
+    # the formals and the result of the group of a method as the plain entry takes them: up to four values, the TYPE of each into types and its
+    # name into names, their number into count; the answer is the TYPE of the result, 0 where the group is not taken
+    signature:
+        n :@size_t
+        group :@KernelLmx
+        types :@@
+        names :@@
+        count :@size_t
+        return: @KernelLmx
+        read:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            cells :@@ (cast: (@@) group\storage)
+            at :size_t 0U
+            count@ := 0U
+            while: at < length(group)
+                if: Printer\arena_place\field(arena cells + at) = Printer\field\record
+                    formal :@KernelLmx WalkText\arena_slot_to_lmx\recorded(arena cells + at)
+                    if: count@ >= 4U || SljitEmit\admitted\kind(n formal) = 0
+                        return: 0
+                    types[count@] := (cast: (@) formal)
+                    names[count@] := (cast: (@) Names\arena_slot\lookup(arena cells + at))
+                    count@ := count@ + 1U
+                at := at + 1U
+            result :@KernelLmx SljitEmit\node_word\named(group "return")
+            result_type :@KernelLmx 0
+            @@: typed := 0, spare := 0
+            if: result != 0 && SljitEmit\node_cells\carried(result @typed @spare) = 1U
+                result_type := SljitEmit\written_type\read(typed)
+            if: SljitEmit\admitted\kind(n result_type) = 0
+                return: 0
+            return: result_type
+    ---
+    # one method as one function of the compiler of s[0], with the state s and n prepared (s[203] the unit's linker or 0): 0 written, 15 a form not written
+    framed:
+        s :@@
+        n :@size_t
+        group :@KernelLmx
+        body :@KernelLmx
+        return: int
+        emitted:
+            count :size_t 0U
+            result_type :@KernelLmx SljitEmit\signature\read(n group (cast: (@@) (s + 135U)) (cast: (@@) (s + 3U)) @count)
+            if: result_type = 0
+                return: 15
+            n[0] := count
+            n[1] := count
+            s[1] := (cast: (@) result_type)
+            compiler :@ s[0]
+            inputs :int (cast: (int) count)
+            types :int c.SLJIT_ARG_RETURN(SljitEmit\passed\code(SljitEmit\kind\plain(result_type)))
+            taking :int 0
+            while: taking < inputs
+                code_of :int SljitEmit\passed\code(SljitEmit\kind\plain((cast: (@KernelLmx) s[135U + (cast: (size_t) taking)])))
+                taking := taking + 1
+                types := types | c.SLJIT_ARG_VALUE(code_of, taking)
+            # a call hands its four actuals in the scratch registers
+            scratches :int 3
+            if: s[203] != 0
+                scratches := 4
+            if: c.sljit_emit_enter(compiler, 0, types, scratches, inputs, 768) != 0
+                return: 16
+            written :int SljitEmit\block\written(s n body 0U)
+            if: written != 0
+                return: written
+            # a body that runs to its end gives 0: the walk has refused a method with a result that may end without a value
+            c.sljit_emit_return(compiler, SljitEmit\move\returned(SljitEmit\kind\held(result_type)), c.SLJIT_IMM, 0)
+            return: 0
+    ---
     method:
         group :@KernelLmx
         body :@KernelLmx
         fault :@int
         return: @
         compile:
-            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
             fault@ := 15
             if: group = 0 || body = 0
                 return: 0
@@ -1827,52 +1894,19 @@ SljitEmit:
                 n[4] := 0U
                 n[5] := 0U
                 s[203] := 0
-                cells :@@ (cast: (@@) group\storage)
-                at :size_t 0U
-                taken :int 1
-                while: at < length(group)
-                    if: Printer\arena_place\field(arena cells + at) = Printer\field\record
-                        formal :@KernelLmx WalkText\arena_slot_to_lmx\recorded(arena cells + at)
-                        if: n[0] >= 4U || SljitEmit\admitted\kind(n formal) = 0
-                            taken := 0
-                        else:
-                            s[3U + n[0]] := (cast: (@) Names\arena_slot\lookup(arena cells + at))
-                            s[135U + n[0]] := (cast: (@) formal)
-                            n[0] := n[0] + 1U
-                    at := at + 1U
-                n[1] := n[0]
-                result :@KernelLmx SljitEmit\node_word\named(group "return")
-                result_type :@KernelLmx 0
-                @@: typed := 0, spare := 0
-                if: result != 0 && SljitEmit\node_cells\carried(result @typed @spare) = 1U
-                    result_type := SljitEmit\written_type\read(typed)
-                if: SljitEmit\admitted\kind(n result_type) = 0
-                    taken := 0
-                if: taken != 0
-                    s[1] := (cast: (@) result_type)
-                    compiler := c.sljit_create_compiler(0)
-                    if: compiler = 0
-                        fault@ := 16
-                    else:
-                        s[0] := compiler
-                        count :int (cast: (int) n[1])
-                        types :int c.SLJIT_ARG_RETURN(SljitEmit\passed\code(SljitEmit\kind\plain(result_type)))
-                        taking :int 0
-                        while: taking < count
-                            code_of :int SljitEmit\passed\code(SljitEmit\kind\plain((cast: (@KernelLmx) s[135U + (cast: (size_t) taking)])))
-                            taking := taking + 1
-                            types := types | c.SLJIT_ARG_VALUE(code_of, taking)
-                        c.sljit_emit_enter(compiler, 0, types, 3, count, 768)
-                        written :int SljitEmit\block\written(s n body 0U)
-                        if: written = 0
-                            # a body that runs to its end gives 0: the walk has refused a method with a result that may end without a value
-                            c.sljit_emit_return(compiler, SljitEmit\move\returned(SljitEmit\kind\held(result_type)), c.SLJIT_IMM, 0)
-                            code := c.sljit_generate_code(compiler, 0, 0)
-                            written := 16
-                            if: code != 0
-                                written := 0
-                        c.sljit_free_compiler(compiler)
-                        fault@ := written
+                compiler := c.sljit_create_compiler(0)
+                if: compiler = 0
+                    fault@ := 16
+                else:
+                    s[0] := compiler
+                    written :int SljitEmit\framed\emitted(s n group body)
+                    if: written = 0
+                        code := c.sljit_generate_code(compiler, 0, 0)
+                        written := 16
+                        if: code != 0
+                            written := 0
+                    c.sljit_free_compiler(compiler)
+                    fault@ := written
             Memory\address\free(n)
             Memory\address\free(s)
             return: code
@@ -3149,3 +3183,298 @@ SljitSignatures:
                 level := level + 1
             return: 0
 end: SljitSignatures
+
+# The unit of one method and the methods of the lowered graph its calls reach (design, section 2): all of them in one compiler, so the unit's code is one
+# block and is freed as one; inside it a call goes to the label of its callee. A call names its method as the L1 does, by the C name of its full path
+# (kernel/l1_cname.lm2). The unit's state, which s[203] carries: [0] the hook, [1] the lowered root, [2] the methods queued, [3] the calls emitted,
+# [4] their names, [5] their groups, [6] their bodies, [7] the calls' jumps, [8] the method each jump goes to.
+SljitUnit:
+    import: @layout
+    join:
+        path :@char
+        name :@char
+        return: @char
+        built:
+            first :size_t Memory\text\measure(path)
+            second :size_t Memory\text\measure(name)
+            buffer :@char (cast: (@char) Memory\count_size\allocate(first + second + 2U 1U))
+            if: buffer = 0
+                return: 0
+            Memory\destination_source_count\copy(buffer path first)
+            buffer[first] := 92
+            Memory\destination_source_count\copy(buffer + first + 1U name second)
+            buffer[first + second + 1U] := 0
+            return: buffer
+    ---
+    # whether node is the group of a method: it says the TYPE of its result
+    grouped:
+        node :@KernelLmx
+        return: int
+        is:
+            result :@KernelLmx SljitEmit\node_word\named(node "return")
+            @@: typed := 0, spare := 0
+            if: result = 0 || SljitEmit\node_cells\carried(result @typed @spare) != 1U
+                return: 0
+            return: (cast: (int) (SljitEmit\written_type\read(typed) != 0))
+    ---
+    # the method of the graph below node whose C name is label (by_label) or whose path is label: 1 found, its group and body into the two places
+    search:
+        node :@KernelLmx
+        path :@char
+        label :@char
+        by_label :int
+        group_out :@@KernelLmx
+        body_out :@@KernelLmx
+        return: int
+        down:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            cells :@@ (cast: (@@) node\storage)
+            method_group :int SljitUnit\grouped\is(node)
+            at :size_t 0U
+            while: at < length(node)
+                slot :@@ (cells + at)
+                at := at + 1U
+                name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: name = 0 || Printer\arena_place\field(arena slot) != Printer\field\frame
+                    continue
+                word :@char Tool\word\text(name)
+                if: c.strcmp(word "return") = 0 || c.strcmp(word "import") = 0
+                    continue
+                child :@KernelLmx (cast: (@KernelLmx) slot@)
+                child_path :@char SljitUnit\join\built(path word)
+                if: child_path = 0
+                    return: 0
+                hit :int 0
+                if: method_group != 0 && SljitUnit\grouped\is(child) = 0
+                    if: by_label != 0
+                        named :@char L1CName\name(0, 0U, 0U, child_path, Memory\text\measure(child_path))
+                        if: named != 0
+                            hit := (cast: (int) (c.strcmp(named label) = 0))
+                            Memory\address\free(named)
+                    else:
+                        hit := (cast: (int) (c.strcmp(child_path label) = 0))
+                    if: hit != 0
+                        group_out@ := node
+                        body_out@ := child
+                else:
+                    hit := SljitUnit\search\down(child child_path label by_label group_out body_out)
+                Memory\address\free(child_path)
+                if: hit != 0
+                    return: 1
+            return: 0
+    ---
+    # the method below the lowered root: the top modules are its frames
+    root:
+        lowered :@KernelLmx
+        label :@char
+        by_label :int
+        group_out :@@KernelLmx
+        body_out :@@KernelLmx
+        return: int
+        find:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            cells :@@ (cast: (@@) lowered\storage)
+            at :size_t 0U
+            while: at < length(lowered)
+                slot :@@ (cells + at)
+                at := at + 1U
+                name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: name = 0 || Printer\arena_place\field(arena slot) != Printer\field\frame
+                    continue
+                word :@char Tool\word\text(name)
+                if: c.strcmp(word "\\") = 0
+                    continue
+                if: SljitUnit\search\down((cast: (@KernelLmx) slot@) word label by_label group_out body_out) != 0
+                    return: 1
+            return: 0
+    ---
+    # the place in the queue of the method a call names, queued at its first call; -1 where no method of the graph has that C name
+    queue:
+        unit :@@
+        name :@KernelLmx
+        return: int
+        index:
+            names :@@ (cast: (@@) unit[4])
+            queued :size_t (cast: (size_t) unit[2])
+            at :size_t 0U
+            while: at < queued
+                if: (cast: (@KernelLmx) names[at]) = name
+                    return: (cast: (int) at)
+                at := at + 1U
+            @KernelLmx: group := 0, body := 0
+            if: queued >= 64U || SljitUnit\root\find((cast: (@KernelLmx) unit[1]) Tool\word\text(name) 1 @group @body) = 0
+                return: 0 - 1
+            groups :@@ (cast: (@@) unit[5])
+            bodies :@@ (cast: (@@) unit[6])
+            names[queued] := (cast: (@) name)
+            groups[queued] := (cast: (@) group)
+            bodies[queued] := (cast: (@) body)
+            unit[2] := (cast: (@) (queued + 1U))
+            return: (cast: (int) queued)
+    ---
+    # the linker of the unit (SljitEmit\link): a call of a method of the graph. -1 where the frame is no such call, 0 written, 15 not written
+    call:
+        s :@@
+        n :@size_t
+        slot :@@
+        depth :int
+        typed :@@KernelLmx
+        return: int
+        emit:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: name = 0 || Printer\arena_place\field(arena slot) != Printer\field\frame
+                return: 0 - 1
+            word :@char Tool\word\text(name)
+            if: c.strncmp(word "l_" 2U) != 0
+                return: 0 - 1
+            unit :@@ (cast: (@@) s[203])
+            to :int SljitUnit\queue\index(unit name)
+            if: to < 0
+                # a compiled method outside the unit is a call by its descriptor: a later slice
+                return: 15
+            groups :@@ (cast: (@@) unit[5])
+            group :@KernelLmx (cast: (@KernelLmx) groups[to])
+            # a formal the plain entry does not take (a declaration without a record) would shift the actuals
+            cells :@@ (cast: (@@) group\storage)
+            at :size_t 0U
+            while: at < length(group)
+                if: Printer\arena_place\field(arena cells + at) = Printer\field\declaration
+                    return: 15
+                at := at + 1U
+            types :[4]@
+            names :[4]@
+            count :size_t 0U
+            result_type :@KernelLmx SljitEmit\signature\read(n group (cast: (@@) @types[0]) (cast: (@@) @names[0]) @count)
+            inputs :int (cast: (int) count)
+            if: result_type = 0 || depth + inputs >= 32
+                return: 15
+            node :@KernelLmx (cast: (@KernelLmx) slot@)
+            actuals :@@ (cast: (@@) node\storage)
+            given :int 0
+            at := 0U
+            while: at < length(node)
+                actual :@@ (actuals + at)
+                at := at + 1U
+                if: SljitEmit\cell_of\floating(actual) = 0
+                    continue
+                if: given >= inputs
+                    return: 15
+                actual_name :@KernelLmx Names\arena_slot\lookup(arena actual)
+                if: actual_name != 0 && Printer\arena_place\field(arena actual) = Printer\field\frame && Printer\arena_name_word\equals(arena actual_name ":=") != 0
+                    return: 15
+                value_type :@KernelLmx 0
+                status :int SljitEmit\expression\written(s n actual (depth + inputs) @value_type)
+                if: status != 0
+                    return: status
+                formal :@KernelLmx (cast: (@KernelLmx) types[given])
+                if: SljitEmit\turn\made(s value_type formal actual c.SLJIT_R0) != 0
+                    return: 15
+                c.sljit_emit_op1(s[0], SljitEmit\move\of(SljitEmit\kind\plain(formal)), c.SLJIT_MEM1(c.SLJIT_SP), (cast: (long) (depth + given)) * 8, c.SLJIT_R0, 0)
+                given := given + 1
+            if: given != inputs
+                return: 15
+            arguments :int c.SLJIT_ARG_RETURN(SljitEmit\passed\code(SljitEmit\kind\plain(result_type)))
+            taking :int 0
+            while: taking < inputs
+                formal_type :@KernelLmx (cast: (@KernelLmx) types[taking])
+                c.sljit_emit_op1(s[0], SljitEmit\move\of(SljitEmit\kind\plain(formal_type)), c.SLJIT_R0 + taking, 0, c.SLJIT_MEM1(c.SLJIT_SP), (cast: (long) (depth + taking)) * 8)
+                code_of :int SljitEmit\passed\code(SljitEmit\kind\plain(formal_type))
+                taking := taking + 1
+                arguments := arguments | c.SLJIT_ARG_VALUE(code_of, taking)
+            calls :size_t (cast: (size_t) unit[3])
+            if: calls >= 256U
+                return: 15
+            jump :@ c.sljit_emit_call(s[0], c.SLJIT_CALL, arguments)
+            if: jump = 0
+                return: 16
+            jumps :@@ (cast: (@@) unit[7])
+            targets :@@ (cast: (@@) unit[8])
+            jumps[calls] := jump
+            targets[calls] := (cast: (@) (cast: (size_t) to))
+            unit[3] := (cast: (@) (calls + 1U))
+            # a call written as a statement asks for no TYPE
+            if: typed != 0
+                typed@ := result_type
+            return: 0
+    ---
+    # the machine code of the method at path of the lowered graph, with the methods it calls: its address, or 0 with fault 15 or 16
+    compile:
+        lowered :@KernelLmx
+        path :@char
+        fault :@int
+        return: @
+        made:
+            fault@ := 15
+            @KernelLmx: group := 0, body := 0
+            if: lowered = 0 || SljitUnit\root\find(lowered path 0 @group @body) = 0
+                return: 0
+            unit :@@ (cast: (@@) Memory\count_size\allocate(10U sizeof(@)))
+            s :@@ (cast: (@@) Memory\count_size\allocate(212U sizeof(@KernelLmx)))
+            n :@size_t (cast: (@size_t) Memory\count_size\allocate(10U sizeof(size_t)))
+            names :@@ (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
+            groups :@@ (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
+            bodies :@@ (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
+            entries :@@ (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
+            jumps :@@ (cast: (@@) Memory\count_size\allocate(256U sizeof(@)))
+            targets :@@ (cast: (@@) Memory\count_size\allocate(256U sizeof(@)))
+            code :@ 0
+            compiler :@ 0
+            written :int 16
+            if: unit != 0 && s != 0 && n != 0 && names != 0 && groups != 0 && bodies != 0 && entries != 0 && jumps != 0 && targets != 0
+                compiler := c.sljit_create_compiler(0)
+            if: compiler != 0
+                hook :@SljitEmit\LinkEmitter @(SljitUnit\call\emit)
+                unit[0] := (cast: (@) hook)
+                unit[1] := (cast: (@) lowered)
+                unit[2] := (cast: (@) 1U)
+                unit[3] := (cast: (@) 0U)
+                unit[4] := (cast: (@) names)
+                unit[5] := (cast: (@) groups)
+                unit[6] := (cast: (@) bodies)
+                unit[7] := (cast: (@) jumps)
+                unit[8] := (cast: (@) targets)
+                # the method asked for is the first; a call of it by its C name finds it
+                named :@char L1CName\name(0, 0U, 0U, path, Memory\text\measure(path))
+                if: named != 0
+                    arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                    names[0] := (cast: (@) Names\arena_bytes_count\intern(arena named Memory\text\measure(named)))
+                    Memory\address\free(named)
+                groups[0] := (cast: (@) group)
+                bodies[0] := (cast: (@) body)
+                written := 0
+                at :size_t 0U
+                while: at < (cast: (size_t) unit[2]) && written = 0
+                    entries[at] := c.sljit_emit_label(compiler)
+                    n[0] := 0U
+                    n[2] := 0U
+                    n[3] := 0U
+                    n[4] := 0U
+                    n[5] := 0U
+                    s[0] := compiler
+                    s[2] := 0
+                    s[203] := (cast: (@) unit)
+                    written := SljitEmit\framed\emitted(s n (cast: (@KernelLmx) groups[at]) (cast: (@KernelLmx) bodies[at]))
+                    at := at + 1U
+                if: written = 0
+                    k :size_t 0U
+                    while: k < (cast: (size_t) unit[3])
+                        c.sljit_set_label(jumps[k], entries[(cast: (size_t) targets[k])])
+                        k := k + 1U
+                    code := c.sljit_generate_code(compiler, 0, 0)
+                    if: code = 0
+                        written := 16
+                c.sljit_free_compiler(compiler)
+            fault@ := written
+            Memory\address\free(targets)
+            Memory\address\free(jumps)
+            Memory\address\free(entries)
+            Memory\address\free(bodies)
+            Memory\address\free(groups)
+            Memory\address\free(names)
+            Memory\address\free(n)
+            Memory\address\free(s)
+            Memory\address\free(unit)
+            return: code
+    ---
+end: SljitUnit

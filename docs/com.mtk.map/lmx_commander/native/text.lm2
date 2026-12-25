@@ -766,6 +766,13 @@ CmdText:
                     c.memcpy(@local[start] chunk (cast: (size_t) amount))
                     start += amount
                 buf := @local[0]
+            return: CmdText\compare\same(buf needle n)
+    compare:
+        buf :@char
+        needle :@char
+        n :int
+        return: int
+        same:
             i :int 0
             a :c.mbstate_t sys.c\zero(c.mbstate_t)
             b :c.mbstate_t sys.c\zero(c.mbstate_t)

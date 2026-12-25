@@ -65,6 +65,9 @@ def run(exe, output=None):
             assert (dst / 'tree' / 'keep').read_bytes() == b'K' * 150000
             assert (dst / 'tree' / 'a' / 'again').read_bytes() == b'back'
             assert not (dst / 'tree' / 'a' / 'omit').exists() and not (dst / 'again').exists()
+            empty = do(MARKS, '0 selected')
+            assert '+/demo/Left' not in empty and '-/demo/Left' not in empty
+            do(ESC, 'single')
             do(HOME + DOWN + INS + '\r', '*keep')
             do(DOWN + INS + MARKS, '-/demo/Left/tree/a')
             frame = do(DOWN + INS, '1 selected')

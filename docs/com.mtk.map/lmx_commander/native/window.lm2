@@ -6,6 +6,7 @@ NcWindow:
     Page:
         folder :@ 0
         sample :@ 0
+        resumeNotes :int 0
         trailKeys :@@char 0
         trailPositions :@int 0
         trailAt :int -1
@@ -36,6 +37,10 @@ NcWindow:
         y :int 0
         w :int 0
         h :int 0
+    Pad:
+        rows :@@char 0
+        count :int 0
+        room :int 0
     State:
         left :@ 0
         right :@ 0
@@ -70,6 +75,7 @@ NcWindow:
         ink :@char 0
         query :@char 0
         detached :int 0
+        results :int 0
         inkSize :int 0
         diagnostic :int 0
         problemLine :int 0
@@ -258,6 +264,8 @@ NcWindow:
                 return: review\show(p 0)
             if: c.strcmp(key "APPS") = 0
                 return: provider\applications(p)
+            if: c.strcmp(key "NOTES") = 0
+                return: notebook\show(p)
             if: c.strcmp(key "PLAYER") = 0
                 provider\player(p)
                 return: p\mode = 4
@@ -283,6 +291,8 @@ NcWindow:
                 return: "Выделения"
             if: c.strcmp(key "SAMPLE") = 0
                 return: "Документ"
+            if: c.strcmp(key "NOTES") = 0
+                return: "Блокнот"
             section :@KernelLmx data\item(State\menus key)
             if: section = 0
                 return: key
@@ -408,7 +418,7 @@ NcWindow:
         edit:
             line :@char State\line
             n :int (cast: (int) c.strlen(line))
-            if: State\suffix > n || State\inputMode != 0
+            if: State\suffix > n || (State\inputMode != 0 && State\inputMode != 11)
                 State\suffix := 0
             at :int n - State\suffix
             prev :int at
@@ -606,6 +616,7 @@ NcWindow:
                     p\backToTerms := 1
                     p\mode := 3
                     p\top := 0
+                    history\restore(p)
                     return: 1
                 # Directory changes affect only the invoking panel.
                 if: directory\change(p path)
@@ -721,7 +732,7 @@ NcWindow:
             unrelated :int (data\item(entries pending) != 0)
             if: c.strcmp(pending "F3") = 0 || c.strcmp(pending "F4") = 0 || c.strcmp(pending "F7") = 0
                 unrelated := 1
-            if: c.strcmp(pending "TERMINALS") = 0 || c.strcmp(pending "RUN") = 0
+            if: c.strcmp(pending "TERMINALS") = 0 || c.strcmp(pending "RUN") = 0 || c.strcmp(pending "SAMPLE") = 0
                 unrelated := 1
             if: MixaShell\guard\review(n unrelated State\approved)
                 return: review\show(p pending)
@@ -926,6 +937,9 @@ NcWindow:
                 return: 1
             State\side := 1 - State\side
             r :@Page side\get(State\side)
+            r\resumeNotes := (r\mode = 7)
+            if: r\resumeNotes
+                trailPage\remember(r)
             returned :int listing\close(r)
             State\reader := r
             State\editable := edit
@@ -937,7 +951,7 @@ NcWindow:
             r\top := 0
             history\restore(r)
             return: 1
-    # Compute the width of a Unicode prefix with the same device as nc_put.
+    # Compute the width of a Unicode prefix with the same device as NcConsole.
     prefix:
         line :@char
         column :int
@@ -1080,6 +1094,7 @@ NcWindow:
             return: 1
         restore:
             State\detached := 0
+            NcFind\view\remember(p State\filename)
             c.strcpy(State\query "")
             if: State\editable || p\lastRead = 0 || c.strcmp(p\lastRead State\filename) != 0
                 return: 0
@@ -1154,10 +1169,119 @@ NcWindow:
             else:
                 State\detached := 0
             return: 1
+    findAll:
+        return: int
+        start:
+            if: c.strlen(State\line) > 0U
+                c.strcpy(State\query State\line)
+                c.strcpy(State\line "")
+            if: c.strlen(State\query) = 0U
+                return: 1
+            State\inputMode := 0
+            q :@Page (cast: (@Page) State\overlay)
+            q\count := NcFind\search\all(State\left State\right State\reader State\filename State\query)
+            q\focus := 0
+            q\top := 0
+            State\results := 1
+            return: 1
+        stop:
+            State\results := 0
+            return: NcFind\results\clear()
+        select:
+            q :@Page (cast: (@Page) State\overlay)
+            h :@NcFind.Hit NcFind\row\get(q\focus)
+            if: h = 0
+                return: 1
+            doc :@NcFind.Document (cast: (@NcFind.Document) h\document)
+            p :@Page (cast: (@Page) State\reader)
+            if: c.strcmp(doc\path State\filename) != 0 || doc\owner != p
+                if: CmdText\view\dirty()
+                    State\note := "Save changes before switching documents"
+                    return: 1
+                if: NcFind\saved\valid(doc) = 0 || CmdText\io\verify() < 0
+                    State\note := "File changed. Reopen it."
+                    return: 1
+                history\remember(p)
+                CmdText\view\close()
+                if: CmdText\file\open(doc\path 0) != 0 || NcFind\saved\valid(doc) = 0 || CmdText\io\verify() < 0
+                    CmdText\view\close()
+                    State\note := "Cannot switch document"
+                    findAll\stop()
+                    if: CmdText\file\open(State\filename State\editable) != 0
+                        return: reader\close(p)
+                    history\restore(p)
+                    return: 1
+                State\editable := 0
+                c.strcpy(State\filename doc\path)
+                NcFind\view\remember(p State\filename)
+                coloring\load()
+            while: CmdText\line\start(h\index) = -2 && CmdText\State\failed = 0
+                continue
+            if: CmdText\caret\place(h\index 2147483647 h\offset) < 0 || CmdText\State\offset != h\offset
+                State\note := "Cannot position result"
+            CmdText\State\last := CmdText\State\offset
+            State\detached := 0
+            return: findAll\stop()
+    results:
+        p :@Page
+        return: int
+        paint:
+            q :@Page (cast: (@Page) State\overlay)
+            q\h := p\h
+            q\count := NcFind\State\used
+            shift\move(q 9)
+            buf :[8192]char
+            s :@char @buf[0]
+            c.snprintf(s 8192U "All documents   %s" State\query)
+            NcConsole\line\put(p\y p\x p\w 1 s)
+            i :int q\top
+            while: i < q\count && i - q\top < p\h - 2
+                item :@NcFind.Hit NcFind\row\get(i)
+                doc :@NcFind.Document (cast: (@NcFind.Document) item\document)
+                leaf :@char c.strrchr(doc\path '/')
+                if: leaf = 0
+                    leaf := doc\path
+                else:
+                    leaf := leaf + 1
+                c.snprintf(s 8192U "%3d  %d.%s:%d  %s" (i + 1) (1 + (doc\owner = State\right)) leaf (item\index + 1) item\label)
+                NcConsole\line\put(p\y + 1 + i - q\top p\x p\w (i = q\focus) s)
+                i += 1
+            c.snprintf(s 8192U "%d matches   Enter Go to line   Esc Back" q\count)
+            if: NcFind\State\partial
+                c.snprintf(s 8192U "First %d matches   Refine query   Esc Back" q\count)
+            if: NcFind\State\skipped > 0
+                c.snprintf(s 8192U "%d matches   %d files changed or missing" q\count NcFind\State\skipped)
+            if: NcFind\State\running
+                c.snprintf(s 8192U "Searching   %d results   Esc Cancel" q\count)
+            NcConsole\line\put(p\y + p\h - 1 p\x p\w 6 s)
+            State\caretY := -1
+            return: 1
+    resultKey:
+        key :int
+        return: int
+        press:
+            q :@Page (cast: (@Page) State\overlay)
+            if: key = 1010
+                findAll\stop()
+                return: editing\press(key)
+            if: key = 27
+                return: findAll\stop()
+            if: key = 13
+                return: findAll\select()
+            if: key >= 1101 && key <= 1106
+                return: shift\move(q key - 1100)
+            if: key = 1203 || key = 1204
+                return: shift\move(q key - 1196)
+            if: key = 7
+                State\inputMode := 3
+                return: findAll\stop()
+            return: 1
     reader:
         p :@Page
         return: int
         paint:
+            if: State\results
+                return: results\paint(p)
             buf :[16384]char
             s :@char @buf[0]
             row :int CmdText\view\line()
@@ -1178,6 +1302,8 @@ NcWindow:
             State\caretY := -1
             while: i < p\h - 2
                 n :int p\top + i
+                if: State\editable = 0 && CmdText\line\start(n) >= CmdText\progress\size()
+                    break
                 if: CmdText\row\read(n s 16384) != 1
                     break
                 digits :[32]char
@@ -1219,6 +1345,11 @@ NcWindow:
             if: p\backToTerms
                 return: terminals\show(p)
             ok :int listing\close(p)
+            if: p\resumeNotes
+                p\resumeNotes := 0
+                notebook\show(p)
+                if: p\trailAt >= 0
+                    trailStore\restore(p p\trailAt)
             State\side := 1 - State\side
             return: 1
     manuscript:
@@ -1243,6 +1374,7 @@ NcWindow:
                 return: 1
             if: c.strlen(State\target) > 0U
                 c.strcpy(State\filename State\target)
+            NcFind\view\remember(State\reader State\filename)
             State\note := "Saved"
             return: operation\refresh()
     editing:
@@ -1571,6 +1703,11 @@ NcWindow:
         out :@char
         return: int
         paint:
+            if: p\mode = 7
+                if: i = Pad\count
+                    return: c.snprintf(out 512U "%3d  + Новая строка" (i + 1))
+                lines :@@char Pad\rows
+                return: c.snprintf(out 4128U "%3d  %s" (i + 1) lines[i])
             if: p\mode = 5
                 return: selectionRow\draw(p i out)
             if: p\mode = 4
@@ -1614,6 +1751,94 @@ NcWindow:
             if: current >= 0
                 p\focus := current
             return: 1
+    # Both panels view one session notebook. Each retains its own cursor
+    # and history entry. Only Enter publishes the current edit to the list.
+    notebook:
+        p :@Page
+        return: int
+        show:
+            listing\close(p)
+            p\saved := p\focus
+            p\oldTop := p\top
+            p\mode := 7
+            p\caption := "Блокнот"
+            p\count := Pad\count + 1
+            shift\move(p 10)
+            trail\visit(p "NOTES")
+            return: 1
+        edit:
+            if: c.strlen(State\line) != 0U
+                State\note := "Clear the command line before editing a note"
+                return: 1
+            if: p\focus < 0 || p\focus > Pad\count
+                return: 1
+            if: p\focus < Pad\count
+                lines :@@char Pad\rows
+                c.strcpy(State\line lines[p\focus])
+            State\suffix := 0
+            State\inputMode := 11
+            return: 1
+        save:
+            if: p\focus = Pad\count && Pad\count = Pad\room
+                if: Pad\room > 100000000
+                    return: 0
+                room :int Pad\room * 2 + 16
+                grown :@@char (cast: (@@char) c.realloc(Pad\rows (cast: (size_t) room) * sizeof(@)))
+                if: grown = 0
+                    return: 0
+                Pad\rows := grown
+                Pad\room := room
+            copy :@char c.strdup(State\line)
+            if: copy = 0
+                return: 0
+            lines :@@char Pad\rows
+            if: p\focus = Pad\count
+                Pad\count += 1
+            else:
+                c.free(lines[p\focus])
+            lines[p\focus] := copy
+            return: 1
+    noteKey:
+        k :int
+        return: int
+        press:
+            if: k = 13 || k = 27
+                if: k = 13 && notebook\save(side\get(State\side)) = 0
+                    State\note := "Cannot store note"
+                    return: 1
+                c.strcpy(State\line "")
+                State\suffix := 0
+                State\inputMode := 0
+                return: 1
+            if: k = 8 || k = 2000 || k = 1110 || (k >= 1105 && k <= 1108)
+                return: commandLine\edit(k)
+            return: 1
+    noteLine:
+        row :int
+        width :int
+        return: int
+        paint:
+            text :@char State\line
+            at :int (cast: (int) c.strlen(text)) - State\suffix
+            last :char text[at]
+            text[at] := 0
+            start :int at
+            while: start > 0
+                prev :int start - 1
+                while: prev > 0 && (text[prev] & 192) = 128
+                    prev -= 1
+                if: NcConsole\measure\length(text + prev) + 2 >= width
+                    break
+                start := prev
+            col :int NcConsole\measure\length(text + start)
+            text[at] := last
+            NcConsole\line\put(row 0 2 4 "? ")
+            NcConsole\line\put(row 2 (width - 2) 3 text + start)
+            NcConsole\line\put(row + 1 0 width 4 "Блокнот   Enter Save    Esc Cancel")
+            if: State\note != 0
+                NcConsole\line\put(row + 1 0 width 5 State\note)
+            NcConsole\cursor\finish(row (2 + col))
+            return: 1
     tool:
         p :@Page
         key :@char
@@ -1641,6 +1866,8 @@ NcWindow:
                 return: 1
             if: action = 3
                 return: provider\player(p)
+            if: action = 4
+                return: notebook\show(p)
             if: action = 0
                 State\note := "Unknown tool action"
                 return: 1
@@ -1708,6 +1935,8 @@ NcWindow:
         selected :int
         return: int
         paint:
+            if: p\mode = 7
+                p\count := Pad\count + 1
             if: p\mode = 6
                 return: NcEmbed\view\paint(p\sample p\x p\y p\w p\h (p = side\get(State\side)))
             if: p\mode = 3
@@ -1726,13 +1955,13 @@ NcWindow:
             trailPage\remember(p)
             heading\paint(p title selected)
             i :int p\top
-            buf :[512]char
+            buf :[4128]char
             while: i < p\count && i - p\top < p\h - 2
                 style :int 0
                 if: p\mode = 1
                     terminalRow\paint(i @buf[0])
                 else:
-                    if: p\menu != 0 || p\mode = 4 || p\mode = 5
+                    if: p\menu != 0 || p\mode = 4 || p\mode = 5 || p\mode = 7
                         representation\paint(p i @buf[0])
                     else:
                         leaf :@char NcDirectory\row\name(p\folder i)
@@ -1752,6 +1981,8 @@ NcWindow:
                 i += 1
             c.snprintf(@buf[0] 512U " %d / %d  %s" (p\focus + 1) p\count State\title)
             count :int CmdMarks\list\count((p = State\right))
+            if: p\mode = 7
+                c.snprintf(@buf[0] 512U "Enter Edit   Ins New   Esc Back    %d" Pad\count)
             if: p\mode = 5
                 c.snprintf(@buf[0] 512U "%d selected   Ins Toggle   Esc Back" count)
             if: p\mode = 0 && p\menu = 0 && count > 0
@@ -1846,13 +2077,15 @@ NcWindow:
             else:
                 if: console\paint()
                     return: 0
+            if: State\inputMode = 11
+                return: noteLine\paint(prompt w)
             NcConsole\line\put(prompt 0 2 3 "> ")
             NcConsole\line\put(prompt 2 w - 2 3 State\line)
             if: State\inputMode > 0
                 NcConsole\line\put(prompt 0 2 4 "? ")
                 NcConsole\line\put(prompt + 1 0 w 4 "Destination name    Enter Review    Esc Cancel")
                 if: State\inputMode = 3
-                    NcConsole\line\put(prompt + 1 0 w 4 "Find text   Enter Next   Up Previous   Esc Cancel")
+                    NcConsole\line\put(prompt + 1 0 w 4 "Find text   Enter Next   Up Previous   Tab All   Esc Cancel")
                 if: State\inputMode = 10
                     NcConsole\line\put(prompt + 1 0 w 4 "Калькулятор   Enter Calculate    Esc Cancel")
             if: State\phase > 0
@@ -2022,6 +2255,8 @@ NcWindow:
         p :@Page
         return: int
         open:
+            if: p\mode = 7
+                return: notebook\edit(p)
             if: p\mode = 5
                 return: collection\select(p)
             if: p\mode = 1
@@ -2041,6 +2276,8 @@ NcWindow:
                 return: action\choose(p literal\read(row "key"))
             if: NcDirectory\info\folder(p\folder p\focus)
                 return: directory\change(p NcDirectory\child\join(p\folder NcDirectory\row\name(p\folder p\focus)))
+            if: p\mode = 0 && p\focus < p\count
+                return: action\choose(p "F3")
             return: 0
     mouse:
         x :int
@@ -2085,7 +2322,13 @@ NcWindow:
                 return: consent\press(k)
             if: State\popup
                 return: overlay\press(k)
+            if: State\results
+                return: resultKey\press(k)
+            if: State\inputMode = 11
+                return: noteKey\press(k)
             if: State\inputMode = 3
+                if: k = 9
+                    return: findAll\start()
                 if: k = 7 || k = 1102 || k = 14
                     return: locate\next(1)
                 if: k = 1101 || k = 16
@@ -2152,6 +2395,12 @@ NcWindow:
                 return: browse\move(p 1)
             if: k = 1409 && State\shown
                 return: review\show(p 0)
+            if: p\mode = 7 && State\shown && State\inputMode = 0 && (k = 1109 || k = 2000)
+                p\focus := Pad\count
+                notebook\edit(p)
+                if: k = 2000 && State\inputMode = 11
+                    return: noteKey\press(k)
+                return: 1
             if: k = 1109 && State\shown
                 return: collection\toggle(p)
             if: route = 3
@@ -2266,6 +2515,7 @@ NcWindow:
             line[0] := 0
             State\line := @line[0]
             query :[4096]char
+            query[0] := 0
             State\query := @query[0]
             src :[8192]char
             dst :[8192]char
@@ -2286,12 +2536,16 @@ NcWindow:
                 pause :int 60
                 if: State\phase = 2
                     pause := 0
+                if: State\results && NcFind\State\running
+                    pause := 0
                 k :int NcConsole\event\read(pause)
                 if: k != 0
                     dirty := event\press(k)
                 else:
                     if: State\phase = 2
                         dirty := operation\step()
+                if: k = 0 && State\results && NcFind\State\running
+                    dirty := NcFind\drive\step()
                 left :@Page side\get(0)
                 right :@Page side\get(1)
                 if: NcEmbed\owner\pump(left\sample)
@@ -2317,6 +2571,7 @@ NcWindow:
             CmdMarks\drive\release()
             cleared :int CmdFiles\drive\clear()
             endpoint :int NcApi\tick\close()
+            NcFind\results\close()
             unpinned :int NcPins\list\close()
             stopped :int NcSessions\tick\close()
             NcConsole\device\leave()
@@ -2343,6 +2598,11 @@ NcWindow:
             if: State\left = 0 || State\right = 0
                 return: 3
             status :int loop\serve()
+            lines :@@char Pad\rows
+            while: Pad\count > 0
+                Pad\count -= 1
+                c.free(lines[Pad\count])
+            c.free(lines)
             l :@Page (cast: (@Page) State\left)
             NcEmbed\owner\close(l\sample)
             provider\close(l)

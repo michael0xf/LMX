@@ -14,7 +14,7 @@ The author, 25 December: «Готовь очистку»; «историю ин�
 
 - `inventory_lean.py`: the inventory of ../rewrite.py for a computer with little memory: 140237 blobs, 3983 old binaries, 48 of them stay (47 ZIP and one ELF under names that are no archive's; 9 MiB).
 - `trial.py`: the rewriting with any day of the cut, by ../rewrite.py and its checks.
-- `fast.py`: the same commits by the same rules in three minutes, for the hour of the stop. It is used only if on one S it gives the N of `trial.py` to the byte.
+- `fast.py`: the same commits by the same rules in three minutes, for the hour of the stop. **On S 2cf205cb8 with the cut at 15 December both gave the same N, 84eb8bc7a45cbdf6db54636f7d2fa2a12d02a471, the same map of 4540 commits and the same 2228 old binaries**: December's tool in 1 h 35 min, the fast one in 3 min (25 December, 14:35).
 
 ## The trials of 25 December
 
@@ -43,7 +43,7 @@ The Bitbucket repository holds more than LMX: the author's own pages, books and 
 2. S = main of GitHub. The archives fetch it (Mac, Windows), `git fsck --full`, one checkout of S from each, the tree equal. GitLab's mirror and the Bitbucket repository are archived whole too.
 3. GitLab: history/main moved to the rewritten S; a fresh full clone of history/*: fsck, the count of commits, three trees of old dates against GitHub's.
 4. GitHub: `fast.py` with the cut; the candidate goes to GitLab as the branch candidate/github-main, which I delete afterwards; opus accepts from there, with the map and the word on trial.py against fast.py (the tree, the map, fsck, a fresh clone); `git push --atomic --force-with-lease=refs/heads/main:<S> <N>:refs/heads/main`.
-5. The map of old to new is published beside; `relink.py`; the index of the site; ordinary commits.
+5. The map of old to new is published beside. ONE ordinary commit: `relink.py` (mac-haiku), then `redata.py` (html/source-files.json, implementations.json.gz), then `resum.py` (the sums of the changed pages in four files of the catalogue). Then the index of the site, by opus.
 6. GitLab's main, with a lease; the Bitbucket site as one commit, with a lease.
 7. `public_check.sh`; fresh clones; sizes. The checkouts move to N with their uncommitted work kept; opus calls the end of the stop.
 

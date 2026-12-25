@@ -22,3 +22,10 @@ no single record back), and `forgets` moves at each, also for a list of the same
 by the ordinary look-up (`state_slot_to_int computed`: selected, visible, declared_in_graph; the bare write the same), and
 nothing kept points into the method's code. Where an outer level holds that word under `context:`: **same turn: the lexical
 place; from the next turn: the caller's.** A fourth case across the boundary is with haiku.
+
+## Result: NO SPEED (16:15). Do not lay in
+
+parser_random: 1185 s user before, **1279 s with the mend**. Profile of the mended run: the print of the LEVELS is 28.5 %,
+24.6 % of it name look-ups: the root level is large and `binds` moves at every return, so every root cell's name is asked
+again. The cost was never the method's own code. Asked fable_pc: the `renames` counter (with its gap), or drop the mend.
+(Written after the stop of pushes: not shared yet.)

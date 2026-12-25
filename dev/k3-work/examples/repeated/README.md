@@ -12,6 +12,12 @@ Checked on macOS over 216: the C of the unpatched kernel is the same byte for by
 
 A group that declares `x` twice has the parameters `x` and `lm_1_x`; the method reads and writes them as `(0)x`, `(1)x`; a call gives them by position or as `(i)x := v`; a bare `x := v` and a bare `x` are refused 11. Both the translator and the interpreter (`(i)x := v` was not interpreted before). `walk.lm2` and `interpreter.lm2`. Rows: `ACCEPTANCE-ROWS-INPUTS.tsv`.
 
-Not written yet: leaving one of two same-named inputs to its default (refused 15, «an input of a repeated name left to its default»; the interpreter does supply it); an Array or a name of a TYPE of C among them; the same call through a reference; a repeated local Array, which `array_local` writes (not tried).
+Not written yet: an Array or a name of a TYPE of C among them; the same call through a reference; a repeated local Array, which `array_local` writes (not tried).
 
 Checked on macOS over db1799ad2 with both patches: the C of the unpatched kernel differs only by the mark on line 2; generations 2 and 3 are equal; 73 rows pass with the self-built tool (part 2, part 3, 47 neighbours, the rows of the nine). Linux not run.
+
+## The default (`apply_default.py`, after the two above)
+
+An input of a repeated name that the call leaves out takes what a single input takes: the active frame's own when the method calls itself, else its place of the graph (so `Model\(1)x := 2` before the call is seen). Without the second fix the body's `(1)x` did not count as naming the input and the declared value was given silently. Rows: `ACCEPTANCE-ROWS-DEFAULT.tsv`. With all three patches over db1799ad2 (macOS): the C of the unpatched kernel differs only by the mark, generations 2 and 3 equal, 78 rows pass.
+
+Not written yet either: a method below the owner reading the owner's repeated place as `(i)x` (refused 15).

@@ -1,5 +1,5 @@
-# a method of a general signature called by its address has no active owner: a bare name gets a place of the call's own, filled from the graph (LMX_semantics 17.2, 17.3.2), and the graph's cell is
-# written only by a path
+# OPEN, no row of the table: a method of a general signature is called by its address while the owner of `calls` is ACTIVE. By LMX_semantics 17.2 its place is the active one:
+# the interpreter answers so (675; 77), the compiled program works on a copy and gives another number in silence (665; 65)
 EntryOwnSeenData:
     x :int 1
 EntryOwnSeen:

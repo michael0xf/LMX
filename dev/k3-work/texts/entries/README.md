@@ -13,18 +13,22 @@ C, or machine code, calls a method by its address. Where the method reads the gr
 ## What stays refused
 `method_ref_hidden`: a method that writes the INPUTS of the method that calls C. I had let the entry make those places for any signature and took it back: `calls := calls + 1` was lost, while the same method called directly writes the caller's own; the program built and gave another number in silence (`refused_callback_hidden`). fable_pc, 25 December, by 17.2, 17.3 and 17.3.2: it stays refused, for the owner may be active and machine code cannot find its frame.
 
-For the two general signatures no owner can be active, so their entry is right to exist, and a bare name gets a place of the call's own. **I had said that such a write goes to the cell of the graph: that was wrong, I had not looked.** The entry passes the places as for a foreign owner, and those are copies since fifth's percall. `entry_own_place`: called twice, 6 and 6, the cell stays 5; `entry_own_seen`: only the path wrote the graph. Nothing is to be built.
+## OPEN: a general signature called while the owner is active (older than this part)
+A method of the signature of `Calls\Host` writes a bare name `calls` of the group above. The entry gives it a copy filled from the graph (fifth's percall), never the cell of the graph.
+- As the body of ANOTHER Thread this is right, and `tests/running.lm2` proves it by intent (`isolation`: child and parent write it, the caller's stays 11).
+- But a program may keep the address in a place and call it itself, `entry :@Calls\Host @(lexical\bump)`, `entry(@Data)`, while `run`, the owner, is active. By 17.2 the active place is due. The interpreter answers so: 6, then 7. The compiled program gives 6 and 6, in silence. The programs: `open/entry_own_place.lm2`, `open/entry_own_seen.lm2`.
+- Tried: refusing such an address for every signature. The kernel translates itself; twelve of the thirteen tests that take such addresses pass; `running` is refused, and rightly needs the entry. So a refusal at the address is too wide. Asked of fable_pc.
 
 ## How
 - `walk.lm2` writes after the name of a method whose address is taken its usual mark and then a second one, with the entry's name; `unit.lm2` keeps the one that is due, after the closure over what is written. When all is written, the methods addressed that read the graph get their entries, which may put more on the work list.
 - A method that the running tool's own C holds (kernel/splice.lm2) has no numbered mark, and none is added: found on the MCP server, not on the tests.
 
 ## Files
-`apply.py KERNELFOLDER` lays it by words: layout, native_thunks, interpreter, stub, calls, walk, unit. Six rows in ACCEPTANCE-ROWS.tsv.
+`apply.py KERNELFOLDER` lays it by words: layout, native_thunks, interpreter, stub, calls, walk, unit. Four rows in ACCEPTANCE-ROWS.tsv.
 
 ## Checked, before the proof
 - The four tests, compiled: 0, 16 by words, 7 with no entry in its C, refused. By the interpreter: `callback_graph` 0, `callback_foreign` 16 by the same words; `callback_plain` is refused there for another cause (`c.pthread_t`).
 - The MCP server in its form of this morning (the input `letter` left out), which 212 refused: builds, three entries, its own check.sh ends 0.
 - NOT run: the stop in a Thread made by `sys.thread`. By reading, the interpreter refuses earlier, for the copied method has no row.
 
-PROOF (RP22, macOS, 25 December, over 213, 6487dcdc4, by the short way): generations equal, C a50655924a84d987; 264 cases asked, 264 passed (`entry_own_place` and `entry_own_seen` came after it and ran by themselves: 153 and 65). The C of main differs from that by 213 in nothing but the field `address` of the rows (one line of the struct, one value a row: taken off, the two are equal); its text is the same.
+PROOF (RP22, macOS, 25 December, over 213, 6487dcdc4, by the short way): generations equal, C a50655924a84d987; 264 cases asked, 264 passed. The C of main differs from that by 213 in nothing but the field `address` of the rows (one line of the struct, one value a row: taken off, the two are equal); its text is the same.

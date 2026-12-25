@@ -1,8 +1,14 @@
 # A Structure and its Model: the design for item 29 (fable_pc, 25 December 2026; for Opus and coder)
 
-Asked by Opus. Read by me: finder's dev/k3-work/finder/MODELS-20261225.md (the 28 sentences, the kernel's methods,
-the rows, the author's two programs) and html/LMX_semantics.en.md 9.1.2-9.1.3 with example T01. I ran nothing.
-Everything below that is not a quoted sentence is D (mine).
+Asked by Opus. **Second text of the same day.** The first was written from the book and finder's page only. I then
+opened the code and found dev/k3-work/sonnet/POINTER-TO-STRUCTURE.md (22 December), which holds an agreement of
+mine that the first text did not know: it called the carrier of an escaping view «not decided». It was decided.
+What changed is marked «CORRECTED». I ran nothing. Everything that is not a quoted sentence is D (mine).
+
+Read: finder's dev/k3-work/finder/MODELS-20261225.md; html/LMX_semantics.en.md 9.1.2-9.1.4 with example T01;
+walk.lm2 :964-965 (the invariant), :998-1012 (`state_layout_to_int\differs`), :4589-4598 (the route into `@Model`),
+:4896-4920 (`state_admission_to_int\admits`), :1259-1275 (`state_model_to_ref_lmx\of_type`); interpreter.lm2
+:1384-1397; the programs e093 and e086; sonnet's page.
 
 ## The sentences that decide
 
@@ -11,110 +17,138 @@ Everything below that is not a quoted sentence is D (mine).
   different orders in the model and the candidate.»
 - the same: «Matching retains the actual candidate field addresses. Reads, writes and `@` then use those addresses
   without another name lookup.»
-- the same: «Without the third argument, the receiving description `requirement` itself supplies the requirements
-  to check.»
 - 9.1 (:1432): «A successful `satisfies` preserves the value's actual type. The receiving variable keeps its declared
   type.»
 - 9.2.1: «Structures with those fields and compatible types fit the same Consumer regardless of their other fields or
   Structure name.»
-- T01: `view :@CoordinateModel @Scrambled` — «`view` receives the address of `Scrambled`»; the answers 4797, then
-  9797 on the second call.
+- 9.1.4: «Compiled L2 | No subsequent automatic `satisfies` call. User code invokes it explicitly.»
+- T01: `view :@CoordinateModel @Scrambled` — «`view` receives the address of `Scrambled`»; 4797, then 9797.
 - The author, 25 December: «Есть кадр и есть граф»; compiled code keeps what it bound until an explicit compilation
   at `endturn`.
 
-## The idea in one paragraph
+## What the kernel does today (read in the code)
 
-A view is the candidate's own address and nothing beside it. What the book calls matching is, in compiled code, the
-ordinary binding of a name to a place, made by the translator where it writes the access: `view\x` is written as the
-candidate's field named `x`, not as the Model's first field. No table, no second word in the pointer, no record at
-run: the correspondence is in the translation, as every other name is. Where the translator cannot know the
-candidate at an access, the pointer may be handed on only if the Model's own positions are right for the candidate.
-The interpreter needs nothing new in kind: it selects `view\x` by the name in the Structure the pointer holds.
+walk.lm2 :964: «a place of requirement `@Model` holds the address of the target's header, `@KernelLmx` in the unit,
+and the invariant of the place is that the target has Model's own layout: `p\n` is then the Model's index». The
+route into such a place asks `differs(required, pointee) = 0` (:4598); `admits` asks that the Model of the value's
+TYPE be the place's Model (:4915). That is the «first step» of the page of 22 December, built as agreed.
 
-## 1. Where the matched addresses live
+## Agreed on 22 December (sonnet's page) and still standing
 
-Nowhere at run, in the slices below. The pointer `view :@Model` stays one address, the candidate's. That keeps
-«`view` receives the address of `Scrambled`» and «preserves the value's actual type» literally true: the pointer
-compares equal to `@Scrambled`, and what it points at is Scrambled with its three fields.
+- The correspondence is the ADDRESSES of the fields, found once at the admission, held by the receiving PLACE, not
+  by the pointer value: a local keeps them as hidden locals, a formal receives them as hidden formals, «as a method
+  receives the places of its owners». The pointer stays one word; equality stays equality of headers.
+- WHICH fields: those the consumer uses, and for a formal that is handed on also those the callees use, a least
+  fixed point over recursion, computed in its own step before the hidden addresses are written.
+- A pointer whose target cannot be told at translation (out of the graph, out of a call): «not written yet» in
+  native L2.
 
-What travels when the view is handed on (an argument, a store into a field, a result): the same one address. It is
-admitted there only when a reader that goes by the Model's positions reads the right fields (tier 0 or 1 below);
-otherwise that hand-on is «not written yet». A record of the frame that carries the matched addresses is the later
-tier 3; it is NOT designed here, see section 7.
+## The design: one fact a place, two rules
 
-## 2. Where the match is made: four tiers at every admission into a place of requirement `@M`
+**The fact.** For the translator every place of requirement `@M` has a CANDIDATE, a Structure: `M` itself where
+nothing more is known (a formal, a graph field, a result, a local declared with no Structure's address), or the
+Structure whose address a local was DECLARED with (`view :@CoordinateModel @Scrambled` — the candidate is
+`Scrambled`). It is a fact of the translation, like the TYPE of a place; nothing of it exists at run. It is both of
+the book's types at once: «preserves the value's actual type» is the candidate, «the receiving variable keeps its
+declared type» is `M`.
 
-The admission sites are the declaration with a value, the assignment, the argument, the result. At each the
-translator knows the candidate's Structure (a link `@C`, or a place whose own requirement names it). It asks, in
-this order:
+**Rule 1, an access `p\f`** (a read, a write, a call, an `@`): `f` must be a field of `M` — the declared requirement
+says which names may be used — and a field of the candidate with the same TYPE; the index written is the
+CANDIDATE's. A store's refusal «the record has no value» looks at the candidate's field: in T01 the Model's `x :int`
+has none and `Scrambled\x` has 4. A missing field is refused at the access that asks for it, by its name, 11. Only
+what the method uses is asked for: the book's Consumer rule, with no pass of its own.
 
-- **Tier 0, equal layout** (`Walk\state_layout_to_int\differs` = 0): today's road, today's C. Every method of the
-  kernel lives here and nothing of it changes.
-- **Tier 1, the Model is the candidate's beginning:** every field of M stands in C at the same position with the
-  same name and TYPE, and C has more after them. A reader by M's positions is right for any Consumer, so the
-  pointer may go anywhere a `@M` goes — handed on, stored, returned. No code differs from tier 0 but the admission.
-  (e086: `PrioritiesTemplate` {name, return} against `Priorities` {name, return, lookup}.)
-- **Tier 2, a view that stays where it was made:** the place is a local of the method, every assignment to it in
-  that method names candidates of one Structure, and the place is never handed on as `@M` (not an argument of
-  requirement `@M`, not stored into a field, not returned). Then each access `view\f` — a read, a write, a call, an
-  `@` — is bound by NAME to the candidate's field `f`, and checked there: present and of the same TYPE. Only the
-  fields the method uses are asked for, which is the book's Consumer rule. (T01: `Scrambled` {y, extra, x}.)
-- **Tier 3, everything else** — a candidate of another order that escapes, or a place fed from two Structures:
-  «not written yet», 15, with words that say which place and why. Today's refusal, narrowed to where it is true.
+**Rule 2, an admission** of a value into a place of requirement `@M'` (a declaration's value, an assignment, an
+actual, a result, a store into a graph place). The value's candidate `C` is the Structure of `@S`, or the candidate
+of the place it is read from. Then, in this order:
+- **Tier 0:** `C` has `M'`'s own layout. Today's road, today's C.
+- **Tier 1:** every field of `M'` stands in `C` at the same index with the same name and TYPE, and `C` has more
+  after them. The address may go into any place; that place's candidate is `M'`.
+- **Tier 2:** otherwise, where the receiving place is a LOCAL AT ITS OWN DECLARATION: admitted, and the local's
+  candidate is `C`. (T01, `pointer_other`.)
+- **Tier 3:** otherwise — the general step of 22 December (hidden addresses held by the place). Until it is
+  written: «not written yet», 15, by words that name the place and say why.
 
-What remains for the run in tiers 0-2: nothing. A value that comes into a `@M` place FROM a `@M` place is already
-admitted. A value from an untyped pointer or an `lmx` into `@M` needs a check at run; that is the explicit
-`satisfies`, section 5.
+CORRECTED: the first text asked of a tier-2 view that «every assignment in the method names one Structure and the
+place is never handed on» — a fact of the whole method, which a walk of one pass does not have when it meets the
+first access. The binding at the DECLARATION needs no such fact: no access stands before it, also in a loop. What
+follows is rule 2 again, one admission at a time: a later `view := @Other` into a bound local is tier 3 unless it
+is `C` again or 0; `f(view)` is the admission of `C` into the formal's Model — tiers 0 and 1 pass, the rest is
+tier 3.
 
-## 3. The «used fields»
+A hint for who writes it, to be judged in the code (I have not read the declaration's road, walk.lm2 about
+:7700-7975): the bound local may simply carry the TYPE `@C` in the walk, with `M` kept as the list of names it may
+use. Then the index by the place's TYPE and the check of a hand-on are the code that exists.
 
-Not a pass of their own and not the table of needs. The needs the walk gathers for a call are the owner's places a
-method reaches (its hidden inputs); the used fields are the accesses made THROUGH one pointer place. In tier 2 they
-are checked one by one as the walk writes each access — «The `satisfies` check follows the accesses the consumer
-makes» (9, :1424) — so a missing field is refused at the access that asks for it, by its name, 11. For a hand-on
-the Consumer is not seen, and the book gives the rule: the requirement itself supplies the fields — all of M's.
+## Opus's six points
 
-## 4. The equal layout
+1. **Where the matched addresses live.** In tiers 0-2 nowhere at run: they are constants of the translation, the
+   candidate's indices. In tier 3 they are records of the frame — hidden locals and hidden formals — as agreed on
+   22 December. The pointer is one address in every tier: «`view` receives the address of `Scrambled`» stays
+   literally true, and comparison, `length`, `type@`, `parent` answer for the candidate. CORRECTED: the first text
+   named two carriers (a pointer of two words; a record of the frame in the Model's layout that the pointer would
+   point at) and chose neither. Both are worse than the agreed one, which changes neither the pointer nor a reader.
+2. **Where the match is made.** At translation, at each admission, by rule 2. For the run nothing remains in
+   tiers 0-2 («Compiled L2 | No subsequent automatic `satisfies` call»).
+3. **The used fields.** In tiers 0-2 they are checked one by one as the walk writes each access. CORRECTED: for
+   tier 3 they ARE a gathered set, and of the same kind as the needs the walk gathers for a call — a least fixed
+   point over the callees, as agreed on 22 December. My sentence to Opus «not the table of needs» holds for the
+   first slices only.
+4. **The equal layout.** Tier 0 is asked first and is the comparison the walk makes today. In tier 3 a method gets
+   hidden formals for a `@M` formal only where some admission into that formal is of tier 3; every other method
+   keeps its C. Proof for each slice: the kernel's ready C byte-equal.
+5. **`satisfies` as a value.** A later slice on the same matcher: a constant where candidate and requirement are
+   known to the translator; two arguments ask all of `M`'s fields by name in any order, extra ones allowed; three
+   ask the fields the Consumer uses, which needs the gathered set of point 3.
+6. **The slices.**
+   - 1a. Tier 2. Cases, each by both ways: T01/e093 — 4797, the second call 9797, `Scrambled\x` 9, `extra` 91;
+     `pointer_other` — 0, with a row at last and its two comments made one; a field the Model has and the
+     candidate lacks — 11 by its name; a field the candidate has and the Model lacks (`view\extra`) — 11; a
+     bound local handed to a method — 15 by words; a bound local assigned another Structure — 15; `model_input`
+     and `pointer_path_other_refused` as they are (the second with words that say «the field's TYPE differs»).
+     The kernel's ready C byte-equal.
+   - 1b. Tier 1, AFTER the inventory below.
+   - 2. Signatures by position (9.1.2 last paragraph, 7.5).
+   - 3. `satisfies` as a value, static.
+   - 4. Tier 3.
 
-Tier 0 is asked first and is one comparison the walk already makes. The same C as today is the proof: the kernel's
-ready C byte-equal after slice 1.
+## A condition of tier 1 that the first text missed
 
-## 5. `satisfies(candidate, requirement, Consumer)` as a value
+Tier 1 weakens the invariant of every `@M` place from «the target has Model's own layout» to «Model's fields stand
+at Model's indices, and more may follow». A reader of one field by its index does not feel it. A consumer that
+leaned on the equal COUNT does: a Structure assigned whole through the pointer, a copy into an element of an Array
+of Structures held by value (walk.lm2 :1368-1402), anything that walks «all the fields» by the Model's count. Such
+a consumer would silently take the first `k` fields of a longer candidate, against «preserves the value's actual
+type». So before tier 1 lets an address escape: the list of every consumer of that invariant and what each reads of
+the target (one field by index; the count; all the fields; the storage whole). Asked of finder. For each that leans
+on the count: it takes the count from the target's header at run, or it refuses a tier-1 candidate.
 
-A later slice, on the same matcher. With a candidate and a requirement known to the translator it is the constant 1
-or 0 («Explicit `satisfies`: Check the stated requirement and return 1 or 0»): two arguments ask all of M's fields
-by name, in any order, extra ones allowed; three ask the fields the Consumer uses, which needs the accesses of a
-method gathered as a list — the one new walk of this design. The cache of 9.1.3 has nothing to hold for a constant;
-it matters for a check made at run on a candidate not known before, and where it is kept is decided with tier 3.
+## e086 is not carried by slice 1 (CORRECTED)
 
-## 6. The slices
+The first text counted e086 under tier 1. Its lines are in the ROOT: `priorities_data :@PrioritiesTemplate
+@Priorities` is a graph place, and `Priorities` holds a method (`lookup`), so `state_model_to_ref_lmx\of_type`
+answers 0 for it today («the Model of a TYPE that is one pointer to a data Structure»; a Structure that holds code
+is none). It needs, each a piece of its own: the root form that stops it today («name Priorities in the root of
+the file»), a candidate that holds code beside its data, tier 1 for a graph place, and the signature of slice 2 for
+`priority_fn`.
 
-1. **Tiers 1 and 2 in the translator; the interpreter by name.** Cases, each by both ways: T01/e093 — 4797, the
-   second call 9797, `Scrambled\x` 9, `extra` 91; `pointer_other` (Model {n}, Other {extra, n}) — 0, with a row at
-   last; e086's `priorities_data` admitted; `model_input` as it is (a used field missing: 11, named);
-   `pointer_field_other` — 11 for the missing field, its comment mended; a tier-2 view handed to a method — 15 by
-   words; a local fed from two Structures — 15; `pointer_path_other_refused` (a field of another primitive TYPE)
-   stays refused, and its words say «the field's TYPE differs», not «layout». Proof beside the cases: the kernel's
-   ready C byte-equal.
-2. **Signatures by position** (9.1.2 last paragraph, 7.5): `priority_fn :@PrioritySignature @(Priorities\lookup)`
-   — count, order, requirements, result. Separate from models; finder did not search it in full.
-3. **`satisfies` as a value**, static.
-4. **Tier 3**, after section 7 is answered.
-e086 is stopped today one step earlier by «name Priorities in the root of the file»: a missing form of its own.
+## The interpreter
 
-## 7. What I did not decide, and why
+interpreter.lm2 :1395: a path through a pointer steps to the Structure the pointer holds
+(`state\stepped_to := (cast: (@KernelLmx) given_place)`). If the next step then selects by NAME in that Structure,
+the interpreter gives T01's answer with no new mechanism, and owes only rule 1's check that the name is one of the
+declared Model's. I did not read past :1397; the case T01 by the interpreter settles it.
 
-- **Tier 3, the carrier of an escaping view.** Two ways exist and both cost something the book speaks of. A pointer
-  of two words (the address and the correspondence) would change every `@M` place, and the kernel's ready C,
-  translated once, cannot take it. A record of the frame in the Model's layout that holds the candidate's field
-  addresses («Matching retains the actual candidate field addresses») keeps every reader as it is, but then the
-  pointer is no longer the candidate's address: comparison with `@Scrambled`, `length`, `type@` and `parent`
-  through it give the view's answers and not the candidate's, against «preserves the value's actual type». I do not
-  choose between them without a program of the author's that needs an escaping view of another order; none of his
-  two does.
+## Left open, and why
+
+- **Slot or record in tier 3.** A hidden address may be of the candidate's SLOT or of the RECORD that stood in it;
+  they differ only after a raw store into that slot. The measure: `view\x` and `Scrambled\x` written in one
+  compiled method read one place, always — T01 itself «tests whether both accesses share a target». So the hidden
+  address is whatever the compiled direct path is bound to (by the author's word of 25 December, the slot, until
+  an explicit compilation). The page of 22 December read it as the record; to be made one when tier 3 is designed.
 - **A field of a compatible but different primitive TYPE** (`x :int` in the Model, `x :long` in the candidate):
-  the book allows it by the conversion table, and it means a conversion at every access through the view. Not in
-  slice 1.
-- **A raw slot store into the candidate between two accesses.** Tier 2 goes through the candidate's slot each
-  time, so it sees the new record; «retains the addresses» read strictly would keep the old one. Under the
-  author's rule on mutations this is the program's doing and nothing is built for it.
+  the book allows it by the conversion table; it means a conversion at every access through the view. Not in these
+  slices: rule 1 asks the same TYPE.
+- **A view out of the graph or out of a call:** «not written yet» in native L2, as agreed on 22 December; the
+  interpreter does it by name.
+No question to the author follows from this page.

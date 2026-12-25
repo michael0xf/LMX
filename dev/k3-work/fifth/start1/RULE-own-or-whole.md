@@ -85,3 +85,17 @@ No line puts the running root into a letter: MessageFields.graph of a letter is 
 
 THE THREE NUMBERS (25 December, the whole table over 217 + this rule): products whole in 217: 280; of them own now (changed side): 29; alike with their
 whole run (verdict, stdout, stderr): 29; not alike: 0. Own 627, whole 245, own not PASS 0 (own_judge.sh); no product changed side towards whole.
+
+## What a program's graph holds — ruled by fable_pc, 25 December; NOT YET IN THE CODE (Opus orders when)
+This is the one place where own and whole are allowed to differ. The kernel is not in a program's graph: the author — «R0 ничем не должен
+отличаться», the translator and the interpreter «отдельные акторы», and of `sys.toLmx` printing only the program: «а почему он ещё википедию не
+печатает?». That a letter can find a KERNEL member by a path in a whole product is the artefact of the whole start, not a right of the program.
+So: in a product that starts by its own text a path resolved at run time names the members of the program's graph; a kernel member is not there, and
+the service answers by WORDS («no such member in this program's graph»), never a read through nothing. Doubt stays: a path to a kernel member
+WRITTEN in the program's text (by name it is as by number), and anything where the service does more with the root than resolve the letter's path.
+Also (A): a holder read whose value is used in a comparison alone (not stepped through, not stored, returned or handed on) is no reach, decided by
+the form of the use where the kernel is walked (thread.lm2 :248).
+Before the change: count the products whole by the mail chain alone, and over the table's runs every path `Exchange\call\run` resolves (the
+program's member, or a kernel one and which); if a kernel member is asked, send fable_pc the paths first. Rows: a letter asking a program's method
+by path answers; one asking a kernel member by a built path gets the words; the same path written in the text is whole; a method that only compares
+stays free, the one returning the value does not.

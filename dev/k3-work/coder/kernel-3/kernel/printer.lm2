@@ -361,6 +361,10 @@ immutable:
                 if: Types\arena_type_to_int\bigint_cell(arena type) != 0
                     Printer\state_value\unbounded(state value)
                     return
+                # a `real` record has no spelling without the library: refused
+                if: Types\arena_type_to_int\real_cell(arena type) != 0
+                    state\failed := 1
+                    return
                 if: Types\arena_type_to_int\decimal_cell(arena type) != 0
                     decimal_place :@char (cast: (@char) Memory\count_size\allocate(48U 1U))
                     int: written := 0
@@ -489,6 +493,9 @@ immutable:
                 type_fields :@KernelTypeFields (cast: (@KernelTypeFields) type\storage)
                 if: Types\arena_type_to_int\bigint_cell(arena type) != 0
                     Printer\state_value\unbounded(state place)
+                    return
+                if: Types\arena_type_to_int\real_cell(arena type) != 0
+                    state\failed := 1
                     return
                 if: Types\arena_type_to_int\decimal_cell(arena type) != 0
                     decimal_text :@char (cast: (@char) Memory\count_size\allocate(48U 1U))

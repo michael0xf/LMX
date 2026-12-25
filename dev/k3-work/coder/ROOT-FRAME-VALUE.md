@@ -8,7 +8,7 @@ After the author's words (LMX_blog/2026-12-24-graph-is-as-written-results-in-the
 
 ## Proposal (coder's side)
 1. ONE mechanism, the head of the method: the own place of a pointer declaration is filled there from the cell of the declaration: a cell still as written gives the written initializer (today's C, unchanged); a cell that holds a record (after a store) gives the record's address. The kind of the cell is asked at run, at the head, once per activation (17.3.2: an active frame, or the record's stored value, or the initializer).
-2. The store `\x := v` writes a record into the cell (the walk's `graph_place` write, :2878); the declaration's written form is gone from that cell then.
+2. ~~The store `\x := v` writes a record into the cell (the walk's `graph_place` write, :2878); the declaration's written form is gone from that cell then.~~ — STRUCK (fable_pc, through Opus, 25 December): LMX_semantics 14.1.1: «`S\novalue := 5` cannot write a missing payload or change its absence type to int and is rejected». A named store into a graph declaration without a ready value is refused; no store makes a record. The reading part of this page stands (fifth writes it). The shared_ref tests and copy_path_stored declare the pointer with 0 and then store.
 3. The call through the place is the call by a row (ROOT-CALL-WRITE.md), only for a place whose cell was stored; where nothing was ever stored in the translated program the call stays direct.
 4. `copy` of examples (slots of the frame filled at the call) is the same filling, one list of places: to be agreed with examples.
 
@@ -33,7 +33,7 @@ ORDER: Opus's count (the acceptance with `owed` and `aimed` off), then this, the
 
 - One list of the places filled at the head of a method, for the pointer place, `copy` / `merge` (examples) and the interpreter (fifth): a row is (name, occurrence number, source = the cell or the written slot, kind «value» | «address»). The occurrence number: `Model\read(5, 8)`, two places of one name as two inputs, by position and by (i)name (examples waits for this list, so that the call's filling is written once).
 - The path of a written initializer is resolved by ONE method of (level, name), made of `state_name_to_ref_lmx\structure`, with no state of the walk in it; the interpreter asks the same.
-- The store `\x := v` writes a record; the call goes by the row; the explicit read meets both kinds by the method of the fill. `owed` and `aimed` stay until both shares are green with them on, then off.
+- ~~The store `\x := v` writes a record~~ (struck, see point 2 above); the call goes by the row; the explicit read meets both kinds by the method of the fill. `owed` and `aimed` stay until both shares are green with them on, then off.
 
 ## helper's cases (dev/k3-work/helper/copy-paths/, rows.tsv), red today: the check of share 3
 

@@ -83,3 +83,6 @@ The kernel names no field, local, method or Structure by a word that has become 
 
 ## `import: @sys.platform`, not `import: sys.platform.*` (25 December, the author)
 `.*` stands only after the name of a package (`import: math.*`); a Structure inside a package is opened by its address, `import: @sys.platform`, `@db.sqlite\code` (LMX_blog/2026-12-25-import-star-is-for-a-package.md). `spelling/` keeps the old walk for the history: only its `sys` and `platform` were taken (216). `import-at/` is the new form. The builder's twin (`Builder\arena_level_slot_name_to_int\exposed`) finds only a root name: a TYPE name exposed by a path is not seen by it.
+
+## wwm (waits for import and include on F)
+Rings of its ten files: wwm↔peer, wwm↔exchange, route→fields→peer→wwm→route. A ring is the case that shows whether each file's graph is built once. 15 lines `import: @MixData|@MixDirectory` become `import: @store.MixData|@directory.MixDirectory`.

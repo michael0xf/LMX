@@ -1,0 +1,45 @@
+# A method whose statements before its `catch:` leave on every way, and whose handlers return: the translator writes nothing after the container, and TinyCC takes the C
+# (opus, 25 December: lmx-dev/libraries/wwm/cursor.lm2 stopped the build as it stood in e7aa2b01f). Both ways give their values.
+CatchReturns:
+    import: @layout
+    failing:
+        x :int
+        return: int
+        run:
+            throws: Bad
+            if: x > 0
+                throw: Bad()
+            return: 5
+    pick:
+        x :int
+        return: int
+        run:
+            got :int CatchReturns\failing\run(x)
+            return: got
+            catch:
+                Bad:
+                    return: 7
+    sign:
+        x :int
+        return: int
+        run:
+            got :int CatchReturns\failing\run(x)
+            if: got = 5
+                return: 1
+            else:
+                return: 2
+            ---
+            catch:
+                Bad:
+                    return: 3
+    return: int
+    run:
+        if: CatchReturns\pick\run(0) != 5
+            return: 1
+        if: CatchReturns\pick\run(1) != 7
+            return: 2
+        if: CatchReturns\sign\run(0) != 1
+            return: 3
+        if: CatchReturns\sign\run(1) != 3
+            return: 4
+        return: 0

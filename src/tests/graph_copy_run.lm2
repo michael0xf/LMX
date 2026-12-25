@@ -11,7 +11,7 @@ GraphCopyRun:
         if: arena = 0 || Types.arena_to_int\start(arena) != 0 || Names.arena\own_spellings(arena) != 0
             return: 2
         source :@char "k :int 5\nn :int -2147483647\nu :uint 5\nv :ulonglong 18446744073709551615U\nf :float 0.1f\nd :double -2\nw :ldouble 2\nc :char 65\ns :[]char \"ab\"\np :@char \"ab\"\nq :@ 4096\nz :int\nm :[2][2]int [[1 -2] [3 4]]\nbox:\n    x :int 4\n    deep:\n        y :int 6\nr:\n    a :int\n    return: int\n    sub:\n        if: a = 0\n            return: 1\n        return: a + 2\n# a comment\nlist: 1 2 3\nA [*] B\nt :bool 1\nh :int 0x1F\no :int 017\nch :char 'a'\nwide :[]wchar_t L\"w\\u0436\"\nPoint:\n    x :int 1\npp :@Point 0\nf(1.5f 100L 0x1FU 017 1.0e3 2.5L 'a' L'w' \"q\\n\")\n"
-        graph :@KernelLmx L1Graph.arena_bytes_count\read(arena source Memory.text\measure(source))
+        graph :@KernelLmx L1Graph.arena_bytes_count\read(arena source sys.memory\text\measure(source))
         if: graph = 0
             return: 2
         made :@KernelLmx GraphBuilt\start\build(arena)
@@ -22,12 +22,12 @@ GraphCopyRun:
             made_text := Writer.arena_structure\text(arena made)
         if: read_text = 0 || made_text = 0
             return: 3
-        if: length(read_text) != length(made_text) || Memory.left_right_count\compare((cast: (@char) read_text\storage) (cast: (@char) made_text\storage) length(read_text)) != 0
-            Platform.text\line("--- from the text:")
-            Platform.text_count\line((cast: (@char) read_text\storage) length(read_text))
-            Platform.text\line("--- from the commands:")
-            Platform.text_count\line((cast: (@char) made_text\storage) length(made_text))
+        if: length(read_text) != length(made_text) || sys.memory\left_right_count\compare((cast: (@char) read_text\storage) (cast: (@char) made_text\storage) length(read_text)) != 0
+            sys.platform\text\line("--- from the text:")
+            sys.platform\text_count\line((cast: (@char) read_text\storage) length(read_text))
+            sys.platform\text\line("--- from the commands:")
+            sys.platform\text_count\line((cast: (@char) made_text\storage) length(made_text))
             return: 1
-        Platform.text\line("kernel graph copy: the same bytes")
+        sys.platform\text\line("kernel graph copy: the same bytes")
         return: 0
 end: GraphCopyRun

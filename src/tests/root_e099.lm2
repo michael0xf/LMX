@@ -22,12 +22,12 @@ E099:
         c :int 0
         (a b c) := ArrayCopyProbe\run()
         if: a != 8
-            Platform.text_code\line("e099 destination0, book 8" (cast: (int) (a)))
+            sys.platform\text_code\line("e099 destination0, book 8" (cast: (int) (a)))
             differs := 1
         if: b != 99
-            Platform.text_code\line("e099 source0, book 99" (cast: (int) (b)))
+            sys.platform\text_code\line("e099 source0, book 99" (cast: (int) (b)))
             differs := 1
         if: c != 99
-            Platform.text_code\line("e099 reference0, book 99" (cast: (int) (c)))
+            sys.platform\text_code\line("e099 reference0, book 99" (cast: (int) (c)))
             differs := 1
         return: differs

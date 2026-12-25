@@ -38,6 +38,9 @@ immutable:
                 arena\allocated := 0U
                 arena\collected := 0U
                 arena\kernel_end := 0U
+                arena\free_names := 0
+                arena\own_product := 0
+                arena\own_candidate := 0
                 arena\rows_sealed := 0
                 arena\rows_older := 0
                 arena\natives_sealed := 0

@@ -329,8 +329,8 @@ immutable:
                 holder :@KernelLmx (cast: (@KernelLmx) slot@)
                 walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
                 key :@LowerText LowerOut\to_ref_text\new()
-                actuals :@@ (cast: (@@) Memory\count_size\allocate(length(holder) + 1U sizeof(@)))
-                held :@@ (cast: (@@) Memory\count_size\allocate(length(holder) + 1U sizeof(@)))
+                actuals :@@ (cast: (@@) Memory\count_size\allocate(length(holder) + 65U sizeof(@)))
+                held :@@ (cast: (@@) Memory\count_size\allocate(length(holder) + 65U sizeof(@)))
                 if: walking = 0 || key = 0 || actuals = 0 || held = 0
                     return: Interpreter\flows\memory
                 cells :@@ (cast: (@@) holder\storage)
@@ -338,9 +338,27 @@ immutable:
                 if: LowerOut\text_word_to_int\add(key result) != 0
                     flow := Interpreter\flows\memory
                 count :size_t 0U
+                # a call of C that is an actual of this one is written into the key as the program writes it, «c.NAME(» its actuals «)», and its actuals go to the thunk with the
+                # others (walk.lm2 c_call)
                 i :size_t 0U
-                while: flow = Interpreter\flows\next && i < length(holder)
-                    cell :@@ cells + i
+                depth :size_t 0U
+                now :@@ cells
+                now_length :size_t length(holder)
+                under :@@ (cast: (@@) Memory\count_size\allocate(8U sizeof(@)))
+                under_length :@size_t (cast: (@size_t) Memory\count_size\allocate(8U sizeof(size_t)))
+                under_at :@size_t (cast: (@size_t) Memory\count_size\allocate(8U sizeof(size_t)))
+                if: under = 0 || under_length = 0 || under_at = 0
+                    return: Interpreter\flows\memory
+                while: flow = Interpreter\flows\next && (i < now_length || depth > 0U)
+                    if: i >= now_length
+                        depth := depth - 1U
+                        now := (cast: (@@) under[depth])
+                        now_length := under_length[depth]
+                        i := under_at[depth]
+                        if: LowerOut\text_word_to_int\add(key " )") != 0
+                            flow := Interpreter\flows\memory
+                        continue
+                    cell :@@ now + i
                     i := i + 1U
                     field :int Printer\arena_place\field(arena cell)
                     if: field = Printer\field\mark || field = Printer\field\string_mark || field = Printer\field\disabled_mark || field = Printer\field\comment || Walk\state_slot_to_int\disabled(walking cell) != 0
@@ -358,6 +376,23 @@ immutable:
                     if: Printer\arena_place\field(arena zero) = Printer\field\frame && Names\arena_slot\lookup(arena zero) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena zero) "cast") != 0 && length((cast: (@KernelLmx) zero@)) = 2U
                         casted := 1
                         zero := Walk\state_grouped_to_ref_ref\left(walking (cast: (@@) (cast: (@KernelLmx) zero@)\storage) + 1U)
+                    inner :@KernelLmx Names\arena_slot\lookup(arena zero)
+                    if: casted = 0 && depth < 8U && Printer\arena_place\field(arena zero) = Printer\field\frame && inner != 0 && length(inner) > 2U && Memory\left_right_count\compare((cast: (@char) inner\storage) "c." 2U) = 0
+                        if: LowerOut\text_lmx_to_int\add(key inner) != 0 || LowerOut\text_char_to_int\put(key '(') != 0
+                            flow := Interpreter\flows\memory
+                            continue
+                        within :@KernelLmx (cast: (@KernelLmx) zero@)
+                        under[depth] := (cast: (@) now)
+                        under_length[depth] := now_length
+                        under_at[depth] := i
+                        depth := depth + 1U
+                        now := (cast: (@@) within\storage)
+                        now_length := length(within)
+                        i := 0U
+                        continue
+                    if: count >= length(holder) + 64U
+                        flow := Interpreter\state_rule_to_int\refuse(state "a call of C with this many actuals in its actuals is not interpreted yet")
+                        continue
                     nought :int Walk\state_slot_to_int\written_zero(walking zero)
                     if: nought != 0 && casted = 0
                         if: LowerOut\text_lmx_to_int\add(key Names\arena_slot\lookup(arena zero)) != 0
@@ -399,7 +434,7 @@ immutable:
                     if: Walk\state_type_text_to_int_class\written(walking type key) != 0
                         flow := Interpreter\state_rule_to_int\refuse(state "a TYPE of an argument of a call of C that has no spelling")
                         continue
-                    if: key\used = from + 1U && key\bytes[from] = '@'
+                    if: key\used > from && key\bytes[from] = '@'
                         place :@@ (cast: (@@) Memory\count_size\allocate(1U sizeof(@)))
                         if: place = 0
                             flow := Interpreter\flows\memory
@@ -457,6 +492,19 @@ immutable:
                     taken_by := one
                 if: flow = Interpreter\flows\next && result[0] = '*'
                     found := taken_by
+                if: flow = Interpreter\flows\next && found = 0 && result[0] != '*'
+                    other :size_t 0U
+                    alike :size_t 0U
+                    while: rows[other]\name != 0
+                        one_of :@KernelCRow rows + other
+                        other := other + 1U
+                        if: Memory\text\measure(one_of\name) != length(name) - 2U || Memory\left_right_count\compare(one_of\name (cast: (@char) name\storage) + 2U length(name) - 2U) != 0
+                            continue
+                        if: NativeRows\text_text_count_to_int\bare(one_of\key key\bytes key\used - 1U) != 0
+                            found := one_of
+                            alike := alike + 1U
+                    if: alike > 1U
+                        found := 0
                 if: flow = Interpreter\flows\next && found = 0
                     flow := Interpreter\state_rule_to_int\refuse(state "a call of a function of C that the program's own text does not call this way")
                 if: flow = Interpreter\flows\next
@@ -493,8 +541,11 @@ immutable:
                     Memory\address\free(shaped)
                     Memory\address\free(answered)
                     Memory\address\free(failed)
+                Memory\address\free(under)
+                Memory\address\free(under_length)
+                Memory\address\free(under_at)
                 j :size_t 0U
-                while: j < length(holder)
+                while: j < length(holder) + 64U
                     Memory\address\free(held[j])
                     j := j + 1U
                 Memory\address\free(held)
@@ -522,6 +573,28 @@ immutable:
                 return: Interpreter\state_type_record_value_to_int\loaded(state base (cast: (@byte) tail) state\answer)
         ---
         # the size of the C TYPE `word` (`c.T`), from the row the program wrote for it (walk.lm2 state_sized_to_int); 0 where it wrote none
+        # 1 where the key of a row is the key asked for, each «@c.T» of the row read as the bare «@» (the interpreter holds no TYPE of C behind a pointer)
+        text_text_count_to_int:
+            row :@char
+            key :@char
+            count :size_t
+            return: int
+            bare:
+                i :size_t 0U
+                j :size_t 0U
+                while: row[i] != '\0' && j < count
+                    if: row[i] != key[j]
+                        return: 0
+                    if: row[i] = '@' && row[i + 1U] = 'c' && row[i + 2U] = '.' && (j + 1U >= count || key[j + 1U] != 'c')
+                        i := i + 1U
+                        while: row[i] != '\0' && row[i] != ' '
+                            i := i + 1U
+                        j := j + 1U
+                        continue
+                    i := i + 1U
+                    j := j + 1U
+                return: (cast: (int) (row[i] = '\0' && j = count))
+        ---
         state_word_value_to_int:
             state :@InterpreterState
             word :@char

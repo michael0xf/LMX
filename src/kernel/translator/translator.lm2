@@ -567,6 +567,7 @@ immutable:
                             empty_fields\c := 0
                             empty_fields\tests := 0
                             empty_fields\compared_text := 0
+                            empty_fields\own := 0
                     else:
                         answer := Translator\arena_phase_errors_declarations_methods_to_ref_lmx\answer(arena phase errors declarations methods taken taken_size native_names)
                     if: answer != 0 && phase = 1
@@ -576,6 +577,9 @@ immutable:
                     with_tests :@SysCompileFields (cast: (@SysCompileFields) answer\storage)
                     with_tests\tests := tests
                     with_tests\compared_text := compared_text
+                    with_tests\own := 0
+                    if: arena\own_product != 0
+                        with_tests\own := answer
                 Memory\address\free(taken)
                 LowerOut\text_to_int\release(declarations)
                 LowerOut\text_to_int\release(methods)

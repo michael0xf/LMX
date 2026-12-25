@@ -1,0 +1,30 @@
+# the twin of own_input_kept: the called method stands UNDER the group that declares the input `base`, so that input is the nearest declaration of its free name (LMX_semantics 17.2, the second example),
+# and the write is seen by the caller; the `base` of the owner further up is not touched
+OwnInputUnder:
+    base :int 40
+    outer:
+        base :int
+        inner:
+            x :int
+            return: int
+            raise:
+                base := base + x
+                return: base
+        return: int
+        asked:
+            got :int inner\raise(1)
+            return: got * 10 + base
+    seen:
+        return: int
+        now:
+            return: base
+OwnInputShared:
+    import: @layout
+    return: int
+    run:
+        if: OwnInputUnder\outer\asked(5) != 66
+            return: 1
+        if: OwnInputUnder\seen\now() != 40
+            return: 2
+        return: 0
+end: OwnInputShared

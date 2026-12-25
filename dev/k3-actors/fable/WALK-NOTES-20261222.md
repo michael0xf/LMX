@@ -1575,3 +1575,34 @@ case, and cutting off no useful mechanism. For native L2 (D): the ring check cos
 every `sys.changeParent`, and the builder calls it for every Structure; a measure is asked of Opus to place (calls,
 mean and largest depth, calls of one translation with and without). If it goes into L2, the clause «native L2 does
 not add this check automatically» of 13.6 is patched on his word, after the measure.
+
+**The ring check in native L2: the measure (speed, his run, 25 Dec; one translation of in204's kernel by main
+d68226d63).** `sys.changeParent`'s store runs 3 586 902 times among 2 952 M method calls; the walk from the new
+parent to 0 is 0.68 steps in the mean, 3 at most. With the check: (a) plain, 3.59 M walks, 2.45 M steps; (b) no
+walk where the Structure has no cells yet: 82 % of the stores skip it, 0.65 M walks, 0.71 M steps.
+
+**Judgement (D, by his rule of 23 Dec and his answer on the ring):** cheap, and nothing useful is cut: the check is
+made in native L2 too, form (a) — (b) saves 1.7 M steps for 3.6 M length tests and a second rule. Given to Opus to
+place: the emitter of `sys.changeParent` (l1_emit_expr.lm2 about :1077), the same words as the interpreter's, a
+compiled twin of interpreter_forest, the call count before and after. The clause «native L2 does not add this
+check automatically» of both sentences of 13.6 no longer holds: mac-opus prepares the patch; the wording is put to
+the author and lands on his word.
+
+## 40. An interpreted method calls a compiled method of the program: machine code (25 Dec; Opus's question; the book; nothing run)
+
+Opus's reading was that a program's own methods are interpreted when called from an interpreted one (so that an
+edited callee is seen). The book says the opposite, 15.5.1 (:3052): «Native or interpreted execution is selected
+for each Thread at `endturn`, not for each call. In a native Thread compiled methods call one another directly. In
+an interpreted Thread the interpreter executes the graph and calls the native implementation of a method where one
+exists. Native code never enters the interpreter.» Also :1553 («the `test` phase … starts in the interpreter, which
+calls native methods where they exist; testing does not force every nested call to be interpreted»), :527, the
+guide 9.1, and the author on 18 Dec (the choice is made at `endturn`; a choice at each method was his old idea,
+dropped).
+
+- Today's behaviour (the row found in NativeRows → machine code) is the book's.
+- An edited callee still running its old machine code is the window of :3365, the author's sentence of last night
+  on explicit compilation at `endturn`, not a silent wrong value.
+- The method handed to the interpreter is interpreted («starts in the interpreter»): mac-opus's top-rows was
+  rightly taken out of 208 for that one.
+- (D) To measure the interpreter itself, the cases are handed as a graph without rows (a text read at run by
+  `sys.fromLmx`); the count «right 397 of 730» covers only what has no machine code.

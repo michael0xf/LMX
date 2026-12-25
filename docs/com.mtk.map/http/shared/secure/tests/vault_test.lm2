@@ -1,0 +1,169 @@
+include: "<sys/wait.h>"
+
+# The driver inserts six stop points in a private copy. The application
+# has no failure switches and the child's _exit closes its own locks.
+MixVaultTest:
+    import: @layout
+    State:
+        stop :int 0
+    ---
+    point:
+        n :int
+        stop:
+            if: State\stop = n
+                c._exit(60 + n)
+    event:
+        expected :@char
+        return: int
+        read:
+            value :@char MixVault.row\next()
+            if: value = 0
+                return: 0
+            matched :int c.strcmp(value expected) = 0
+            c.sodium_memzero(value c.strlen(value))
+            c.free(value)
+            return: matched
+    prefix:
+        count :int
+        return: int
+        read:
+            if: MixVault.start\open("keys" "data") = 0 || MixVault.scan\count() != count
+                return: 0
+            if: MixVault.log\append("before-replay") != 0
+                return: 0
+            if: event\read("owner-start") = 0 || event\read("grant-steps") = 0
+                return: 0
+            i :int 2
+            while: i < count
+                if: event\read("after-rename") = 0
+                    return: 0
+                i += 1
+            return: MixVault.row\next() = 0
+    crash:
+        n :int
+        count :int
+        return: int
+        run:
+            pid :int c.fork()
+            if: pid < 0
+                return: 0
+            if: pid = 0
+                if: prefix\read(count) = 0
+                    c._exit(50)
+                State\stop := n
+                result :int MixVault.log\append("after-rename")
+                c._exit(51)
+            status :int 0
+            if: c.waitpid(pid @status 0) != pid || c.WIFEXITED(status) = 0 || c.WEXITSTATUS(status) != 60 + n
+                return: 0
+            if: n >= 5
+                count += 1
+            if: prefix\read(count) = 0
+                return: 0
+            MixVault.finish\close()
+            return: 1
+    change:
+        path :@char
+        return: int
+        flip:
+            fd :int c.open(path (c.O_RDWR | c.O_CLOEXEC | c.O_NOFOLLOW))
+            if: fd < 0
+                return: 0
+            buf :[1]byte
+            if: c.pread(fd @buf[0] 1U 30) != 1
+                return: 0
+            buf[0] := buf[0] ^ 1
+            if: c.pwrite(fd @buf[0] 1U 30) != 1
+                return: 0
+            return: c.close(fd) = 0
+        checked:
+            if: change\flip(path) = 0 || MixVault.start\open("keys" "data") != 0
+                return: 0
+            return: change\flip(path)
+    corruption:
+        return: int
+        check:
+            if: change\checked("data/vault.log") = 0 || change\checked("keys/vault.head") = 0
+                return: 11
+            if: c.chmod("keys/vault.key" 0644) != 0 || MixVault.start\open("keys" "data") != 0 || c.chmod("keys/vault.key" 0600) != 0
+                return: 12
+            if: c.rename("keys/vault.head" "keys/save") != 0 || MixVault.start\open("keys" "data") != 0 || c.rename("keys/save" "keys/vault.head") != 0
+                return: 13
+            if: c.symlink("vault.head" "keys/link") != 0 || c.rename("keys/vault.key" "keys/key") != 0 || c.rename("keys/link" "keys/vault.key") != 0
+                return: 14
+            if: MixVault.start\open("keys" "data") != 0 || c.rename("keys/key" "keys/vault.key") != 0
+                return: 15
+            # The first two events have identical encoded lengths. Neither
+            # swapping them nor restoring just the first one can succeed.
+            fd :int c.open("data/vault.log" c.O_RDWR)
+            first :[55]byte
+            second :[55]byte
+            if: fd < 0 || c.read(fd @first[0] 55U) != 55 || c.read(fd @second[0] 55U) != 55
+                return: 16
+            if: c.pwrite(fd @second[0] 55U 0) != 55 || c.pwrite(fd @first[0] 55U 55) != 55 || MixVault.start\open("keys" "data") != 0
+                return: 17
+            if: c.pwrite(fd @first[0] 55U 0) != 55 || c.ftruncate(fd 55) != 0 || MixVault.start\open("keys" "data") != 0
+                return: 18
+            if: c.pwrite(fd @second[0] 55U 55) != 55 || c.pwrite(fd "partial" 7U 110) != 7
+                return: 19
+            if: prefix\read(2) = 0 || c.lseek(fd 0 c.SEEK_END) != 110 || c.close(fd) != 0
+                return: 20
+            MixVault.finish\close()
+            return: 0
+    start:
+        return: int
+        run:
+            if: MixVault.start\create("keys" "keys") || MixVault.start\open("keys" "data") || MixVault.start\create("keys" "data") = 0
+                return: 1
+            if: MixVault.scan\count() != 0 || MixVault.row\next() != 0
+                return: 2
+            if: MixVault.log\append("owner-start") = 0 || MixVault.log\append("grant-steps") = 0
+                return: 3
+            pid :int c.fork()
+            if: pid = 0
+                MixVault.finish\close()
+                c._exit(MixVault.start\open("keys" "data"))
+            status :int 0
+            if: pid < 0 || c.waitpid(pid @status 0) != pid || status != 0
+                return: 4
+            MixVault.finish\close()
+            if: MixVault.start\create("keys" "data") != 0
+                return: 5
+            rc :int corruption\check()
+            if: rc != 0
+                return: rc
+            c.puts("PASS: owner lock, permissions, missing head, link, corruption, order, rollback and partial tail")
+            i :int 1
+            count :int 2
+            while: i <= 6
+                if: crash\run(i count) = 0
+                    return: 30 + i
+                if: i >= 5
+                    count += 1
+                i += 1
+            c.puts("PASS: crash before and after log fsync, head fsync, rename and directory fsync")
+            if: prefix\read(4) = 0
+                return: 41
+            row :@char (cast: (@char) c.malloc(500002U))
+            if: row = 0
+                return: 42
+            c.memset(row 65 500001U)
+            row[500001] := 0
+            if: MixVault.log\append(row) || MixVault.log\append("")
+                return: 43
+            row[500000] := 0
+            if: MixVault.log\append(row) = 0
+                return: 44
+            MixVault.finish\close()
+            if: MixVault.start\open("keys" "data") = 0 || MixVault.scan\count() != 5
+                return: 45
+            if: event\read("owner-start") = 0 || event\read("grant-steps") = 0 || event\read("after-rename") = 0 || event\read("after-rename") = 0 || event\read(row) = 0
+                return: 46
+            c.free(row)
+            if: c.rename("data/vault.log" "data/replaced") != 0 || MixVault.log\append("detached")
+                return: 47
+            MixVault.finish\close()
+            if: c.rename("data/replaced" "data/vault.log") != 0
+                return: 48
+            c.puts("PASS: maximum row, oversized input and detached journal")
+            return: 0

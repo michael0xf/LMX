@@ -1,0 +1,7 @@
+<LMX>/build/mac-haiku/k215/own/r_iterate_book.sh: line 9: 83174 Bus error: 10           perl -e 'alarm shift; exec @ARGV' 100 ./lmx > ../r 2>&1
+iterate_book exit 138: 
+<LMX>/build/mac-haiku/k215/own/r_iterate_named.sh: line 9: 84308 Bus error: 10           perl -e 'alarm shift; exec @ARGV' 100 ./lmx > ../r 2>&1
+iterate_named exit 138: 
+iterate_twice exit 0: RESULT iterate_twice value state=1 negative=0 magnitude=0 (methods left to the interpreter: 4)
+<LMX>/build/mac-haiku/k215/own/r_iterate_square.sh: line 9: 87126 Bus error: 10           perl -e 'alarm shift; exec @ARGV' 100 ./lmx > ../r 2>&1
+iterate_square exit 138: 

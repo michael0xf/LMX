@@ -1,0 +1,12 @@
+(lldb) target create "./lmx_g"
+Current executable set to '<LMX>/build/mac-haiku/k215/own/on/iterate_book/o/lmx_g' (arm64).
+(lldb) run
+Process 11087 launched: '<LMX>/build/mac-haiku/k215/own/on/iterate_book/o/lmx_g' (arm64)
+Process 11087 stopped
+* thread #1, queue = 'com.apple.main-thread', stop reason = EXC_BAD_ACCESS (code=2, address=0x6a34030e0)
+    frame #0: 0x00000006a34030e0
+->  0x6a34030e0: .long  0xa3403118                ; unknown opcode
+    0x6a34030e4: udf    #0x6
+    0x6a34030e8: .long  0xa3403078                ; unknown opcode
+    0x6a34030ec: udf    #0x6
+Target 0: (lmx_g) stopped.

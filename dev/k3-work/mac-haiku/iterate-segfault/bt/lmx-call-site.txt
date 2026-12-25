@@ -1,0 +1,23 @@
+    int * lm_rc_bodies = ((int *)lm_px[2]);
+    KernelLmx * lm0_graph = ((KernelLmx *)lm_px[3]);
+    (*lm_rc_item) *= 2;
+    (*lm_rc_total) += (*lm_rc_item);
+    (*((((int *)l_Records_owner_index_method_input_to_ref__e035fba3c12bf592(lm0_graph, 2U, "", "bodies"))))) += 1;
+    return 0;
+}
+/*@ definition l_cycles_cycles_iterate_f3170c3f1f6b7af7*/
+static void l_cycles_cycles_iterate_f3170c3f1f6b7af7(void * iteration, void * body)
+{
+    while (1) {
+    void ** lm_c1 = ((void **)iteration);
+    lm_piece lm_p1 = ((lm_piece)lm_c1[0]);
+    size_t lm_f1 = 0U;
+    int lm_how1 = lm_p1(lm_c1[1], &lm_f1);
+    if (lm_f1 == 1U) {
+    goto lm_l1_label_lm_catch_1;
+    }
+    if (lm_how1 == 3) {
+    return;
+    }
+    if (lm_how1 == 1) {
+    break;

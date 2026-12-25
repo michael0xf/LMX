@@ -12,7 +12,7 @@ Top     Files   Cmd     Terms   Tools   Options Bottom
 
 
 
- 1 / 3  LMX Commander
+ 1 / 3  LMX Commander  Alt+B Bookmark  Alt+T
 /demo/Right
   1 /..
   2  reply.lmx
@@ -25,6 +25,6 @@ Top     Files   Cmd     Terms   Tools   Options Bottom
 
 
 
- 1 / 2  LMX Commander
+ 1 / 2  LMX Commander  Alt+B Bookmark  Alt+T
      1 Help    2 Menu    3 View    4 Edit    5 Copy
 6 RenMov  7 MkDir   8 Delete  9 PullDn  10 Quit

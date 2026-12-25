@@ -68,7 +68,8 @@ def run(exe, output=None):
             do(PANELS, 'заказ.lmx')
             do('\033t', 'PTY #', 'sessions')
             do(DOWN + DOWN + '\r', 'A17')
-            do('\x04', '[exit 0]')
+            do('\x04', 'заказ.lmx')
+            do(PANELS, '[pty #1 exit 0]')
             do(PANELS, 'заказ.lmx')
         finally:
             term.close()

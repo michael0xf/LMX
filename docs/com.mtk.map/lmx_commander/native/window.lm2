@@ -19,6 +19,9 @@ NcWindow:
         formula :@char 0
         answer :@char 0
         pending :@char 0
+        choice :int 0
+        revision :int 0
+        backToTerms :int 0
         x :int 0
         y :int 0
         w :int 0
@@ -36,6 +39,7 @@ NcWindow:
         top :@ 0
         bottom :@ 0
         line :@char 0
+        suffix :int 0
         note :@char 0
         quit :int 0
         phase :int 0
@@ -59,6 +63,8 @@ NcWindow:
         filename :@char 0
         editable :int 0
         full :int 0
+        overlay :@ 0
+        popup :int 0
         caretX :int 0
         caretY :int 0
         details :@char 0
@@ -154,10 +160,89 @@ NcWindow:
             State\shown := 0
             State\active := id
             return: 1
+    # The number of bytes behind the caret survives a partial submission.
+    # Move only over whole UTF-8 characters, including when deleting text.
+    commandLine:
+        k :int
+        return: int
+        edit:
+            line :@char State\line
+            n :int (cast: (int) c.strlen(line))
+            if: State\suffix > n || State\inputMode != 0
+                State\suffix := 0
+            at :int n - State\suffix
+            prev :int at
+            if: prev > 0
+                prev -= 1
+                while: prev > 0 && (line[prev] & 192) = 128
+                    prev -= 1
+            next :int at
+            if: next < n
+                next += 1
+                while: next < n && (line[next] & 192) = 128
+                    next += 1
+            if: k = 1107
+                State\suffix := n - prev
+            if: k = 1108
+                State\suffix := n - next
+            if: k = 1105
+                State\suffix := n
+            if: k = 1106
+                State\suffix := 0
+            if: k = 8 && at > 0
+                c.memmove(line + prev line + at (cast: (size_t) (n - at + 1)))
+            if: k = 1110 && next > at
+                c.memmove(line + at line + next (cast: (size_t) (n - next + 1)))
+                State\suffix := n - next
+            if: k = 2000 && n < 4091
+                text :@char c.nc_keytext()
+                size :size_t c.strlen(text)
+                c.memmove(line + at + size line + at (cast: (size_t) (n - at + 1)))
+                c.memcpy(line + at text size)
+            return: 1
+    pager:
+        p :@Page
+        return: int
+        open:
+            closed :int listing\close(p)
+            name :@char c.nc_name(p\folder p\focus)
+            if: name[0] = 0 || c.nc_folder(p\folder p\focus) || c.nc_safe_path(name) = 0
+                State\note := "Select a regular file for less"
+                return: 1
+            # The interactive shell receives one literal filename, even
+            # when the name has spaces, a quote or a leading dash.
+            line :[4096]char
+            cmd :@char @line[0]
+            c.strcpy(cmd "LESSSECURE=1 less -c -- './")
+            i :int 0
+            n :int (cast: (int) c.strlen(cmd))
+            while: name[i] != 0
+                if: n >= 4090
+                    return: 1
+                if: name[i] = 39
+                    c.memcpy(cmd + n "'\\''" 4U)
+                    n += 4
+                else:
+                    cmd[n] := name[i]
+                    n += 1
+                i += 1
+            cmd[n] := 39
+            cmd[n + 1] := 0
+            return: program\start(p cmd 1)
     console:
         return: int
         submit:
-            s :@char State\line
+            n :int (cast: (int) c.strlen(State\line))
+            if: State\suffix > n
+                State\suffix := 0
+            take :int MixaTerminal\command\take(n (n - State\suffix))
+            if: take < 0 || take > 4094
+                return: 0
+            prefix :[4096]char
+            s :@char @prefix[0]
+            c.memcpy(s State\line (cast: (size_t) take))
+            s[take] := 0
+            c.memmove(State\line State\line + take (cast: (size_t) (State\suffix + 1)))
             p :@Page side\get(State\side)
             buf :[4100]char
             c.snprintf(@buf[0] 4100U "> %s" s)
@@ -168,12 +253,13 @@ NcWindow:
                 if: sent != 0
                     State\note := "Input queue full"
             else:
+                if: c.strcmp(s "pty less") = 0
+                    return: pager\open(p)
                 if: c.strncmp(s "pty " 4U) = 0
                     spawned :int program\start(p s + 4U 1)
                 else:
                     if: s[0] != 0
                         launched :int program\start(p s 0)
-            s[0] := 0
             return: 1
         paint:
             w :int c.nc_width()
@@ -222,28 +308,98 @@ NcWindow:
     terminals:
         p :@Page
         return: int
+        sync:
+            p\count := NcPins\list\update()
+            if: p\revision != NcPins\Store\revision
+                p\focus := NcPins\key\find(p\choice)
+                p\revision := NcPins\Store\revision
+            return: shift\move(p 9)
         show:
-            exitCode :int listing\close(p)
-            p\saved := p\focus
-            p\oldTop := p\top
-            p\mode := 1
-            p\caption := "Terminals"
-            p\count := 2 + NcSessions\tick\count()
-            return: shift\move(p 10)
-        select:
-            index :int p\focus
-            closed :int listing\close(p)
-            if: index < 2
-                State\side := index
-                State\active := 0
-                State\shown := 1
+            State\shown := 1
+            State\active := 0
+            if: p\mode != 1
+                exitCode :int listing\close(p)
+                p\saved := p\focus
+                p\oldTop := p\top
+                p\mode := 1
+                p\caption := "Terminals   Alt+B Bookmark   Del Remove"
+                p\focus := 0
+                p\top := 0
+                if: p\backToTerms = 0
+                    p\choice := 0
+                p\backToTerms := 0
+                p\revision := -1
+            return: terminals\sync(p)
+        save:
+            path :@char c.nc_base(p\folder)
+            if: State\reader != 0
+                path := State\filename
+            if: NcPins\bookmark\add(path)
+                State\note := "Bookmark saved   Alt+T Terminals"
             else:
-                id :int NcSessions\index\id(index - 2)
-                if: id > 0
-                    State\active := id
-                    State\shown := 0
+                State\note := "Cannot save bookmark"
             return: 1
-    # Job phases: 0 idle, 1 human confirmation, 2 running, 3 conflict, 4 report.
+        remove:
+            if: NcPins\key\remove(p\choice)
+                p\choice := 0
+                return: terminals\sync(p)
+            return: 1
+        select:
+            key :int p\choice
+            kind :int 2
+            if: key = 0 || key = -1
+                kind := 0 - key
+            if: key <= -2
+                kind := 3
+            dest :int MixaTerminal\pick\target(kind State\side NcSessions\job\alive(key))
+            if: dest < 0
+                return: terminals\sync(p)
+            if: kind = 3
+                path :@char NcPins\label\name(key)
+                if: path[0] = 0 || c.nc_safe_path(path) = 0
+                    return: 1
+                if: CmdText\file\open(path 0) = 0
+                    State\reader := p
+                    State\editable := 0
+                    c.strcpy(State\filename path)
+                    coloring\load()
+                    p\backToTerms := 1
+                    p\mode := 3
+                    p\top := 0
+                    return: 1
+                # Directory changes affect only the invoking panel.
+                if: directory\change(p path)
+                    p\mode := 0
+                return: 1
+            closed :int listing\close(p)
+            if: dest = 2
+                State\active := key
+                State\shown := 0
+                return: 1
+            State\side := dest
+            peer :@Page side\get(dest)
+            if: peer\mode = 1
+                return: listing\close(peer)
+            return: 1
+    terminalRow:
+        i :int
+        out :@char
+        paint:
+            if: i = 0
+                c.strcpy(out "  1  Left")
+                if: State\stacked
+                    c.strcpy(out "  1  Top")
+                return
+            if: i = 1
+                c.strcpy(out "  2  Right")
+                if: State\stacked
+                    c.strcpy(out "  2  Bottom")
+                return
+            key :int NcPins\key\at(i)
+            if: key > 0
+                c.snprintf(out 512U "%3d  PTY #%d %s" (i + 1) key NcPins\label\name(key))
+            else:
+                c.snprintf(out 512U "%3d  ★ %s" (i + 1) NcPins\label\name(key))
     # The collection is another list. The first two ranges refer to the
     # selected and excluded rows, then come actions and optional resumption.
     collection:
@@ -728,6 +884,8 @@ NcWindow:
             State\reader := 0
             State\full := 0
             State\editable := 0
+            if: p\backToTerms
+                return: terminals\show(p)
             ok :int listing\close(p)
             State\side := 1 - State\side
             return: 1
@@ -760,6 +918,9 @@ NcWindow:
         return: int
         press:
             p :@Page (cast: (@Page) State\reader)
+            if: k = 27 && State\full
+                State\full := 0
+                return: 1
             if: k = 27 || k = 1010
                 if: CmdText\view\dirty()
                     pending :int manuscript\review()
@@ -1197,6 +1358,9 @@ NcWindow:
         paint:
             if: p\mode = 3
                 return: reader\paint(p)
+            if: p\mode = 1
+                synced :int terminals\sync(p)
+                p\choice := NcPins\key\at(p\focus)
             ok :int shift\move(p 9)
             title :@char c.nc_base(p\folder)
             if: p\menu != 0 || p\mode != 0
@@ -1211,13 +1375,7 @@ NcWindow:
             while: i < p\count && i - p\top < p\h - 2
                 style :int 0
                 if: p\mode = 1
-                    if: i = 0
-                        c.strcpy(@buf[0] "  1  Left")
-                    if: i = 1
-                        c.strcpy(@buf[0] "  2  Right")
-                    if: i >= 2
-                        id :int NcSessions\index\id(i - 2)
-                        c.snprintf(@buf[0] 512U "%3d  PTY #%d %s" (i + 1) id NcSessions\text\name(id))
+                    terminalRow\paint(i @buf[0])
                 else:
                     if: p\menu != 0 || p\mode = 4 || p\mode = 5
                         representation\paint(p i @buf[0])
@@ -1243,6 +1401,8 @@ NcWindow:
                 c.snprintf(@buf[0] 512U "%d selected   Ins Toggle   Esc Back" count)
             if: p\mode = 0 && p\menu = 0 && count > 0
                 c.snprintf(@buf[0] 512U "%d selected   Alt+M List" count)
+            if: p\mode = 0 && p\menu = 0 && count = 0
+                c.snprintf(@buf[0] 512U " %d / %d  %s  Alt+B Bookmark  Alt+T" (p\focus + 1) p\count State\title)
             if: p\mode = 4
                 if: CommanderTools\line\draw(p\provider p\w @buf[0] 512U) <= 0
                     c.strcpy(@buf[0] "Enter Play   Space Pause   Ctrl+X Stop")
@@ -1318,9 +1478,16 @@ NcWindow:
                         p\y := 2
                         p\w := w
                         p\h := space
-                    if: State\full = 0 || i = State\side
+                    if: State\popup = 0 && (State\full = 0 || i = State\side)
                         result :int panel\paint(p (i = State\side))
                     i += 1
+                if: State\popup
+                    q :@Page (cast: (@Page) State\overlay)
+                    q\x := 0
+                    q\y := 2
+                    q\w := w
+                    q\h := space
+                    shown :int panel\paint(q 1)
             else:
                 if: console\paint()
                     return: 0
@@ -1340,21 +1507,107 @@ NcWindow:
             if: State\reader != 0 && State\inputMode = 0 && State\shown
                 c.nc_end(State\caretY State\caretX)
                 return: 1
-            c.nc_end(prompt 2 + c.nc_length(State\line))
+            n :int (cast: (int) c.strlen(State\line))
+            if: State\suffix > n || State\inputMode != 0
+                State\suffix := 0
+            reverse :int c.nc_length(State\line + n - State\suffix)
+            c.nc_end(prompt 2 + c.nc_length(State\line) - reverse)
             return: 0
+    # General commands have their own list. Opening it must not release a
+    # provider, change a selection, or replace the path on either side.
+    shared:
+        key :@char
+        return: int
+        contains:
+            words :@char literal\read(State\menus "full")
+            n :size_t c.strlen(key)
+            while: words[0] != 0
+                words := words + c.strspn(words " ")
+                k :size_t c.strcspn(words " ")
+                if: k = n && c.strncmp(words key n) = 0
+                    return: 1
+                words := words + k
+            return: 0
+        open:
+            q :@Page (cast: (@Page) State\overlay)
+            if: c.strcmp(key "F1") = 0
+                q\menu := State\bottom
+                q\caption := "Справка   Enter Run   Esc Back"
+                q\count := 10
+                shift\move(q 10)
+            else:
+                if: menuOpen\show(q key) = 0
+                    State\note := "No menu document"
+                    return: 1
+            State\shown := 1
+            State\popup := 1
+            return: 1
+        choose:
+            if: c.strcmp(key "LEFTFILES") = 0 || c.strcmp(key "RIGHTFILES") = 0
+                State\side := (c.strcmp(key "RIGHTFILES") = 0)
+                return: menuOpen\show(side\get(State\side) "FILES")
+            if: c.strcmp(key "LEFTCOMMANDS") = 0 || c.strcmp(key "RIGHTCOMMANDS") = 0
+                State\side := (c.strcmp(key "RIGHTCOMMANDS") = 0)
+                return: menuOpen\show(side\get(State\side) "COMMANDS")
+            if: shared\contains(key)
+                return: shared\open(key)
+            return: 0
+    overlay:
+        k :int
+        return: int
+        press:
+            p :@Page (cast: (@Page) State\overlay)
+            if: k = 27
+                State\popup := 0
+                return: 1
+            if: k >= 1101 && k <= 1106
+                return: shift\move(p k - 1100)
+            if: k = 1203 || k = 1204
+                return: shift\move(p k - 1196)
+            if: k = 1202
+                y :int c.nc_my()
+                if: y = 0 || y >= c.nc_height() - 1 - State\stacked
+                    State\popup := 0
+                    return: mouse\click(c.nc_mx() y)
+                i :int y - p\y - 1 + p\top
+                if: i < p\top || i >= p\count || y >= p\y + p\h - 1
+                    return: 1
+                if: i != p\focus
+                    p\focus := i
+                    return: 1
+                k := 13
+            if: k = 13 || (k >= 1001 && k <= 1010)
+                row :@KernelLmx rows\at(p\menu p\focus)
+                if: k != 13
+                    row := rows\at(State\bottom k - 1001)
+                State\popup := 0
+                return: action\choose(side\get(State\side) literal\read(row "key"))
+            return: 1
     action:
         p :@Page
         key :@char
         return: int
         choose:
+            if: p\mode = 1 && c.strcmp(key "F9") = 0
+                p\backToTerms := 1
+            if: p\backToTerms && c.strcmp(key "F9") != 0 && c.strcmp(key "LEFTMENU") != 0 && c.strcmp(key "RIGHTMENU") != 0 && c.strcmp(key "SORT") != 0 && c.strcmp(key "SORTNAME") != 0 && c.strcmp(key "SORTORIGINAL") != 0
+                p\backToTerms := 0
+            if: shared\choose(key)
+                return: 1
             if: review\needed(p key)
                 return: 1
             if: tool\choose(p key)
                 return: 1
             if: c.strcmp(key "LEFTMENU") = 0 || c.strcmp(key "RIGHTMENU") = 0
                 State\side := (c.strcmp(key "RIGHTMENU") = 0)
-                closeCode :int listing\close(p)
-                return: menuOpen\show(side\get(State\side) "SIDE")
+                target :@Page side\get(State\side)
+                target\backToTerms := (target\mode = 1 || target\backToTerms)
+                return: menuOpen\show(target "SIDE")
+            if: c.strcmp(key "SORTNAME") = 0 || c.strcmp(key "SORTORIGINAL") = 0
+                if: p\backToTerms
+                    sorted :int NcPins\key\sort((c.strcmp(key "SORTNAME") = 0))
+                    return: terminals\show(p)
+                return: listing\close(p)
             if: c.strcmp(key "TERMINALS") = 0
                 return: terminals\show(p)
             if: c.strcmp(key "RUN") = 0 || c.strcmp(key "OUTPUT") = 0 || c.strcmp(key "HISTORY") = 0
@@ -1367,7 +1620,7 @@ NcWindow:
             if: c.strcmp(key "PTYCAT") = 0
                 return: program\start(p "cat -n" 1)
             if: c.strcmp(key "PTYLESS") = 0
-                return: program\start(p "less -c" 1)
+                return: pager\open(p)
             if: c.strcmp(key "F3") = 0 || c.strcmp(key "F4") = 0
                 return: document\open(p (c.strcmp(key "F4") = 0))
             if: c.strcmp(key "F5") = 0
@@ -1456,6 +1709,8 @@ NcWindow:
                 return: 1
             if: State\phase != 0
                 return: consent\press(k)
+            if: State\popup
+                return: overlay\press(k)
             if: State\inputMode != 0
                 if: k = 27
                     State\inputMode := 0
@@ -1489,21 +1744,31 @@ NcWindow:
                     return: files\prepare(owner typed)
                 if: k != 8 && k != 2000
                     return: 1
+            if: k = 1398 && State\shown && State\inputMode = 0
+                return: terminals\save(side\get(State\side))
             if: State\reader != 0 && State\inputMode = 0
                 return: editing\press(k)
             if: k = 15
                 State\shown := 1 - State\shown
+                if: State\shown
+                    State\active := 0
                 return: 1
             p :@Page side\get(State\side)
-            if: k = 1416
+            route :int MixaTerminal\input\route(State\active State\shown (k = 1416))
+            if: route = 0
                 State\shown := 1
+                State\active := 0
                 return: action\choose(p "TERMINALS")
             if: k = 1409 && State\shown
                 return: review\show(p 0)
             if: k = 1109 && State\shown
                 return: collection\toggle(p)
-            if: State\shown = 0 && State\active > 0
+            if: route = 3
                 return: child\forward(k)
+            if: c.strlen(State\line) > 0U && (k = 1105 || k = 1106 || k = 1107 || k = 1108 || k = 1110)
+                return: commandLine\edit(k)
+            if: p\mode = 1 && State\shown && k = 1110
+                return: terminals\remove(p)
             if: k = 4
                 eof :int NcSessions\job\eof(0)
                 return: 1
@@ -1530,6 +1795,12 @@ NcWindow:
             if: k >= 1101 && k <= 1106
                 return: shift\move(p k - 1100)
             if: k = 27
+                if: c.strlen(State\line) != 0U
+                    c.strcpy(State\line "")
+                    State\suffix := 0
+                    return: 1
+                if: p\backToTerms
+                    return: terminals\show(p)
                 return: listing\close(p)
             if: k = 13
                 return: entry\open(p)
@@ -1539,16 +1810,8 @@ NcWindow:
             if: k >= 1001 && k <= 1010
                 row :@KernelLmx rows\at(State\bottom (k - 1001))
                 return: action\choose(p literal\read(row "key"))
-            if: k = 8
-                n :size_t c.strlen(State\line)
-                if: n > 0U
-                    buf :@char State\line
-                    n := n - 1U
-                    while: n > 0U && (buf[n] & 192) = 128
-                        n := n - 1U
-                    buf[n] := 0
-            if: k = 2000 && c.strlen(State\line) < 4091U
-                c.strcat(State\line c.nc_keytext())
+            if: k = 8 || k = 2000
+                return: commandLine\edit(k)
             return: 1
     # Project the current panel state. Commands only stage file proposals.
     agent:
@@ -1586,7 +1849,7 @@ NcWindow:
                     NcApi\row\item(i c.nc_name(p\folder i) c.nc_folder(p\folder i))
                     i += 1
                 return: 0
-            if: State\reader != 0 || State\phase != 0 || State\inputMode != 0 || State\shown = 0 || c.strlen(State\line) != 0U
+            if: State\popup || State\reader != 0 || State\phase != 0 || State\inputMode != 0 || State\shown = 0 || c.strlen(State\line) != 0U
                 return: -2
             if: op = 3
                 State\side := index
@@ -1642,6 +1905,7 @@ NcWindow:
                 if: NcSessions\tick\pump()
                     if: State\active > 0 && NcSessions\job\alive(State\active) = 0
                         State\active := 0
+                        State\shown := 1
                     dirty := 1
             if: State\reader != 0
                 coloring\clear()
@@ -1651,6 +1915,7 @@ NcWindow:
             CmdMarks\drive\release()
             cleared :int CmdFiles\drive\clear()
             endpoint :int NcApi\tick\close()
+            unpinned :int NcPins\list\close()
             stopped :int NcSessions\tick\close()
             c.nc_restore()
             return: 0
@@ -1669,6 +1934,7 @@ NcWindow:
             if: State\top = 0 || State\bottom = 0 || State\menus = 0 || root = 0
                 return: 2
             State\title := literal\read(State\layoutDoc "title")
+            State\overlay := Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Page))
             State\left := side\create(0)
             State\right := side\create(1)
             if: State\left = 0 || State\right = 0

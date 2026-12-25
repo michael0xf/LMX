@@ -16,5 +16,5 @@ Left         Files         Commands      Terminals    Tools         Options     
 
 
 
- 2 / 2  LMX Commander                           1:1  ^G Find  F3 Expand  Esc Close
+ 2 / 2  LMX Commander  Alt+B Bookmark  Alt+T    1:1  ^G Find  F3 Expand  Esc Close
 1 Help   2 Menu    3 View   4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  10 Quit

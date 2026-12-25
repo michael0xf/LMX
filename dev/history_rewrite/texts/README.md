@@ -21,6 +21,7 @@ The author, 25 December: «Готовь очистку»; «историю ин�
 | What | S | N | Left | Commits | Time |
 | --- | --- | --- | --- | --- | --- |
 | GitHub, cut at 15 December 03:00 UTC, old binaries gone (fast.py) | 2cf205cb8 | 84eb8bc7a45c | 490 MiB of 2526 | 4540 of 7126 | 3 min |
+| GitLab, the mirror's main, old binaries gone (fast.py) | 9c3b3da00 | 8f2c454ffb7a | 571 MiB of 3.8 GiB | 107 of 107 | 4 min |
 
 GitHub's refs/pull/1 to 3 hold 474 MiB that no branch holds and that nobody can push away. December's receipt says that the size in GitHub's API does not count them: the branches alone were 478 MB, all refs 796 MB, the API gave 481 MB. The journals of October and November are reachable through them; on GitLab they become branches archive/pull-1 to -3.
 The archive of this Mac: /Users/mtk0xf/nyahska_planet/history-backups/2026-12-25/. The second is opus's on Windows.

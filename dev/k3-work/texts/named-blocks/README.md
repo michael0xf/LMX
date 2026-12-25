@@ -1,0 +1,39 @@
+# An expression made of named blocks: half a page before the code (mac-opus, 25 December 2026, for fable_pc)
+
+`Area: Width * Height`, `return: 2 * Area + 5` is 85 (grammar 3.7; g043). Refused today: the translator says «a form is not written yet: name Area», the interpreter «a name that no place of the method has». Nothing below is built.
+
+## The rule, one
+The author, 3 December: «Это все равно что 1 + 2 + (<тут все что в S>) + 4, то есть это явная группировка». So: **an operand that is a name of a Structure stands for that Structure's contents in round brackets.** Nothing else is needed: no priority of its own, no form of its own.
+
+## 1. What the graph holds
+- `2 * Area + 5` is `+` over `*(2 Area)` and `5`: the builder has grouped it by the table of priorities, and `Area` is an atom there, one operand. (Seen: the refusal comes from inside `*`.)
+- `Area: Width * Height` is a Structure of one cell, the operation `*`. (By the builder's rule for any list of expressions; I have not dumped it.)
+- The graph is not rewritten: «the grouper processes expressions without rewriting the source graph» (semantics 6.2.1).
+
+## 2. Who gives the priorities
+The table, once, in the builder, before anybody asks what `Area` is. The boundary of the block then holds by itself: `10 * S` with `S: 2 + 3` is 50. A name that is an OPERATOR keeps its own way (6.2.1, point 1).
+
+## 3. How the two come to one answer
+One question in Walk, asked by both: «the name in this place of a value is a Structure; what is its one expression?» It takes off single wrappers (6.2.1, point 5) and gives one of:
+- a cell: the expression;
+- none: refused by words, the same for both (section 4).
+
+The translator writes that cell in round brackets, and its TYPE is the TYPE of the operand. The interpreter computes that cell. Both read the names INSIDE the block from where the block stands, not from the method that uses it: `Width` in `Area` is what `Area` sees. A number as written stays exact through it, as through brackets. Each occurrence that is asked for is computed once (6.2.1, point 4), so a call in a block is made at each occurrence.
+Native code holds the block as it stood when it was compiled; a change of the graph reaches it by explicit compilation, as for any other text.
+
+A place that takes the Structure itself (an input or a place of TYPE `lmx`) takes it as today and computes nothing: the receiver decides (6.2.1, after point 5). `@Area` is the address, as today.
+
+## 4. What is refused
+- A block whose expression has a side missing, `S1: 3 +`: the fault is of the use, not of the graph (6.2.1). So r075_use is a RIGHT refusal, 11, with words that say so.
+- A block that has no value: empty, or a Structure of declarations and methods: 11.
+- A block of several expressions, `Row: 1 2 3`, in an operation: the book has «one group per side»; NOT WRITTEN, 15.
+- A block that comes back to itself, `A: B + 1`, `B: A`: 11 by the translator; the interpreter by the same walk, not by the end of its stack.
+- `1 + 2 + S1 S2 + 4` with `S1: 3`, `S2: 5` is two expressions, `(6 9)`, by the builder already. A place of TYPE int that is given two is refused as today.
+
+## 5. What I ask of fable_pc
+1. Is the one rule right as I put it, and is the list in section 4 yours too?
+2. A local place and a block of one name: I take the innermost that is seen, as for every name. The book does not say it of blocks in so many words.
+3. A path to a block, `M\f + 1` with `M: f: 4 * 5`: I would give it the same rule at once (6.2.1 says «visible names and paths»).
+4. A block whose one cell is a call, `Now: clock()`: called at each occurrence. Or do you read point 4, «a computed lmx is obtained once», as once for the whole expression?
+
+Tests to come: g043 (85), `10 * S` (50), `1 + 2 + S + 4` (12), `M\f + 1`, a block of one number, a block in a block in a block, a name hidden by a local, the refusals above; each by both ways.

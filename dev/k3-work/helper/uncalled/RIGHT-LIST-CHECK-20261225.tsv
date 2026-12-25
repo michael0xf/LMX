@@ -1,0 +1,47 @@
+row	method	group	hits_tests	hits_programs	hits_quoted	hits_receiver	t241_refusals	verdict
+8	step	arena_value_name	52	42	24	97	0	EXCLUDED: static hit
+9	computed	offset_levels_axes_to_ref_lmx	NONE	NONE	19	66	0	EXCLUDED: static hit
+10	asked	admitted_destination_source_to_int	226	NONE	2	276	0	EXCLUDED: static hit
+11	copied	block_destination_source_to_int	NONE	NONE	2	9	0	EXCLUDED: static hit
+12	copied	source_to_ref_lmx	NONE	NONE	2	9	0	EXCLUDED: static hit
+13	arena_head_status_to_int	-	NONE	NONE	NONE	NONE	0	CANDIDATE: static NONE x4, whole table still to run
+15	arena_head_status_template_to_ref_lmx	-	NONE	NONE	NONE	NONE	0	CANDIDATE: static NONE x4, whole table still to run
+16	plain	arena_slot_to_ref_lmx	72	NONE	1	86	0	EXCLUDED: static hit
+17	arena_square_to_int	-	NONE	NONE	NONE	NONE	0	CANDIDATE: static NONE x4, whole table still to run
+27	head_to_size_t	-	NONE	NONE	NONE	NONE	0	CANDIDATE: static NONE x4, whole table still to run
+29	nearest	arena_to_ulong	NONE	NONE	NONE	NONE	0	CANDIDATE: static NONE x4, whole table still to run
+30	allocation	opener_chunk_size_turn_limit_close_limit\parent_arena_arena	NONE	NONE	NONE	9	8	EXCLUDED: refused in trial t241
+31	stages	item_to_int\item_deadline	NONE	NONE	NONE	1	8	EXCLUDED: refused in trial t241
+32	valid	item_out_err_code\arena_graph_sender\arena_item	6	5	NONE	13	0	EXCLUDED: static hit
+33	exit	item_out_err_code\arena_graph_sender	155	4	8	148	1	EXCLUDED: refused in trial t241
+34	null	put_name	3	NONE	26	3	0	EXCLUDED: static hit
+35	null	put_type_name	3	NONE	26	3	0	EXCLUDED: static hit
+36	pointer	put_type_target_offset_name	77	30	108	299	0	EXCLUDED: static hit
+37	pointer	put_type_target_storage_offset_name	77	30	108	299	0	EXCLUDED: static hit
+38	pointer	put_target_offset_name	77	30	108	299	0	EXCLUDED: static hit
+39	pointer	put_target_storage_offset_name	77	30	108	299	0	EXCLUDED: static hit
+40	put_number_index_address	-	NONE	NONE	NONE	NONE	0	CANDIDATE: static NONE x4, whole table still to run
+41	put_number_index_target_offset	-	NONE	NONE	NONE	NONE	0	CANDIDATE: static NONE x4, whole table still to run
+42	put_number_index_target_offset_storage	-	NONE	NONE	NONE	NONE	0	CANDIDATE: static NONE x4, whole table still to run
+49	ensure	sink\grow	NONE	NONE	NONE	33	0	EXCLUDED: static hit
+52	text_text_start_bytes_indent_to_int	-	NONE	NONE	NONE	NONE	0	CANDIDATE: static NONE x4, whole table still to run
+53	bind	item_schedule\item_owner	21	33	1	88	3	EXCLUDED: refused in trial t241
+54	count	item_to_size_t	148	8	10	263	0	EXCLUDED: static hit
+56	buffer_count_value_to_int	-	NONE	NONE	NONE	NONE	0	CANDIDATE: static NONE x4, whole table still to run
+57	arena_slot_to_lmx	-	NONE	NONE	NONE	NONE	0	CANDIDATE: static NONE x4, whole table still to run
+58	arena_data_name_to_int	-	NONE	NONE	NONE	NONE	0	CANDIDATE: static NONE x4, whole table still to run
+59	row_to_int	-	NONE	NONE	NONE	NONE	0	CANDIDATE: static NONE x4, whole table still to run
+60	usage	left_right_allowed_to_int	1	1	NONE	31	0	EXCLUDED: static hit
+61	fields	ledger_to_ref_OrphanFields	147	4	5	360	4	EXCLUDED: refused in trial t241
+64	expire	payload\returned	NONE	NONE	NONE	1	0	EXCLUDED: static hit
+65	watch	payload	NONE	NONE	NONE	NONE	9	EXCLUDED: refused in trial t241
+68	taken	place_source_bytes_to_ref	5	NONE	17	27	0	EXCLUDED: static hit
+69	arena_value_source	-	NONE	NONE	NONE	NONE	0	CANDIDATE: static NONE x4, whole table still to run
+77	memory	arena_branch\arena_records	NONE	NONE	129	24	0	EXCLUDED: static hit
+80	service_index	-	NONE	NONE	NONE	NONE	0	CANDIDATE: static NONE x4, whole table still to run
+83	arena_type_result_to_int	-	NONE	NONE	NONE	NONE	0	CANDIDATE: static NONE x4, whole table still to run
+87	next	item_to_ref_lmx	42	19	NONE	77	0	EXCLUDED: static hit
+95	state_root_to_int	-	NONE	NONE	NONE	NONE	0	CANDIDATE: static NONE x4, whole table still to run
+97	text_count_to_int	-	NONE	NONE	NONE	NONE	0	CANDIDATE: static NONE x4, whole table still to run
+98	unit_start_to_int	-	NONE	NONE	NONE	NONE	0	CANDIDATE: static NONE x4, whole table still to run
+100	routed	state_route_to_int	NONE	NONE	NONE	NONE	0	CANDIDATE: static NONE x4, whole table still to run

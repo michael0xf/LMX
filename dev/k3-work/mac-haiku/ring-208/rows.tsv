@@ -1,0 +1,7 @@
+# case	test file	entry	expected exit	note
+ring_of_one	ring_of_one.lm2	RingOfOne\run	16	variables: a ring of one; exit 16 and the words after the fix
+ring_of_two	ring_of_two.lm2	RingOfTwo\run	16	variables: the second change closes the ring
+ring_descendant	ring_descendant.lm2	RingDescendant\run	16	variables: A meets itself two levels down
+ring_goes	ring_goes.lm2	RingGoes\run	0	variables: four changes that go, the parent checked after each
+change_parent_written	change_parent_written.lm2	ChangeParentWritten\run	0	book form: changeParent(@A @B) and changeParent(@A 0), the parents checked
+ring_of_one_book	ring_of_one_book.lm2	RingOfOneBook\run	16	book form: changeParent(@A @A)

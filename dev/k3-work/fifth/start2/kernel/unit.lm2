@@ -859,9 +859,6 @@ immutable:
                     done := done + 1U
                     number_now := done
                     node :@KernelLmx (cast: (@KernelLmx) state\reach[number_now - 1U])
-                    # what the body of the entry's taking of its graph asks is the entry's, not the program's (Walk state_to_int\taking_by_hand)
-                    if: node != 0 && node = state\entry_taking
-                        state\starting := 1
                     # a method under `os:` is walked with the names of its own branch, and the methods of the same path under the other
                     # branches are written too: one C text for every platform, one C name of several bodies
                     state\target := 0
@@ -959,12 +956,13 @@ immutable:
                         LowerOut\text_word_to_int\add((cast: (@LowerText) gsinks[g]) c_name)
                         LowerOut\text_char_to_int\put((cast: (@LowerText) gsinks[g]) '\n')
                         Memory\address\free(c_name)
+                    state\declarations_of := number_now
                     outcome :int Unit\state_list_key_to_int\visit(state node made\bytes 0U)
+                    state\declarations_of := 0U
                     if: outcome = 0
                         state\writing := number_now
                         outcome := Unit\state_slot_key_to_int\block(state members + member made\bytes)
                         state\writing := 0U
-                    state\starting := 0
                     LowerOut\text_to_int\release(made)
                     LowerOut\text_to_int\release(groupkey)
                     state\auto_name := 0
@@ -1851,8 +1849,7 @@ immutable:
                     of_program :int 0
                     if: kernel[n] = 0
                         of_program := 1
-                    # the entry's taking of its graph reads `thread\graph` and nothing of the kernel's: it is not asked (Walk taking_by_hand)
-                    if: ((n < state\asks_room && state\asks[n] != 0) || (kernel[n] != 0 && n < state\reads_graph_room && state\reads_graph[n] != 0) || Walk\state_node_member_to_int\reads_graph(state method 0U of_program) != 0) && method != state\entry_taking
+                    if: (n < state\asks_room && state\asks[n] != 0) || (kernel[n] != 0 && n < state\reads_graph_room && state\reads_graph[n] != 0) || Walk\state_node_member_to_int\reads_graph(state method 0U of_program) != 0
                         asked[n] := 1
                     n := n + 1U
                 changed :int 1

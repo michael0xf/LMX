@@ -1263,8 +1263,23 @@ immutable:
                 copy_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state "Arrays" "structure_fields_destination_source_to_int")
                 if: copy_call = 0
                     return: Walk\state_form_to_int\note(state "array_library_array")
+                arena :@KernelArena state\arena
                 at :size_t 0U
                 while: at < count
+                    given :@@ (cast: (@@) cells[at])
+                    if: Printer\arena_place\field(arena given) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena given) "@") != 0
+                        if: Walk\state_admission_to_int\admits(state model given) = 0
+                            return: Walk\state_form_to_int\note(state "a pointer place takes a target of its Model's own layout: this one is not told to be one")
+                        LowerOut\text_count_to_int\spaces(text indent)
+                        if: LowerOut\text_word_to_int\add(text "((cast: (@@KernelLmx) ") != 0 || LowerOut\text_name_to_int\add(text name) != 0 || LowerOut\text_word_to_int\add(text "\\storage))[") != 0 || LowerOut\text_number_to_int\write(text at) != 0 || LowerOut\text_word_to_int\add(text "U] := ") != 0
+                            return: 2
+                        address_part :int Walk\state_slot_indent_text_to_int\expression(state given indent text)
+                        if: address_part != 0
+                            return: address_part
+                        if: LowerOut\text_char_to_int\put(text '\n') != 0
+                            return: 2
+                        at := at + 1U
+                        continue
                     LowerOut\text_count_to_int\spaces(text indent)
                     state\callee := copy_call
                     if: Walk\state_slot_text_to_int\named_path(state 0 text) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
@@ -7540,7 +7555,8 @@ immutable:
                         receiving_declared := declared_into
                     if: declared_status = 0 && declared_into != 0
                         declared_fields :@KernelTypeFields (cast: (@KernelTypeFields) declared_into\storage)
-                        if: declared_fields\family != Types\arena_to_ref_lmx\characters(arena) && Walk\state_route_into_to_int\routed_into(state declared_into inner + 2U) = 0
+                        records_listed :int (cast: (int) (Printer\arena_place\field(arena inner + 2U) = Printer\field\square && Walk\arena_type_to_int\array(arena declared_into) != 0 && declared_fields\target != 0 && Walk\arena_type_to_int\structure(arena (cast: (@KernelLmx) (declared_fields\target)@)) != 0 && Walk\arena_type_to_int\pointer(arena (cast: (@KernelLmx) (declared_fields\target)@)) = 0))
+                        if: records_listed = 0 && declared_fields\family != Types\arena_to_ref_lmx\characters(arena) && Walk\state_route_into_to_int\routed_into(state declared_into inner + 2U) = 0
                             state\wanted := declared_name
                             return: Walk\state_rule_to_int\refuse(state "the conversion table has no route from the TYPE of the initial value to the declared TYPE")
                 structure_node :@KernelLmx Walk\state_head_to_ref_lmx\base(state head)

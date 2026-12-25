@@ -13,3 +13,8 @@ interpreter_bigint	../programs/interpreter_bigint.lm2	-	0	packages: numbers; big
 real_places	real_places.lm2	RealPlaces\run	0	packages: numbers; the TYPE real: places, a copy, an assignment, an input, a result, elements of an Array, the text of a value
 real_suffix_refused	real_suffix_refused.lm2	RealSuffix\run	refused:11 a real takes a written number without a suffix 1.0f in RealSuffix\run	packages: numbers; a suffix at a real place
 real_no_package	real_places.lm2	RealPlaces\run	refused:11 the library of this method is not among the components of the build (packages: numbers): Real 0.1 in RealPlaces\run	a real without its library
+point_numerals	point_numerals.lm2	PointNumerals\run	0	numbers written with a leading or a trailing point, C99
+decimal_point_numerals	decimal_point_numerals.lm2	DecimalPoint\run	0	packages: numbers; the same at decimal places
+pointer_path_nested	pointer_path_nested.lm2	PointerPathNested\run	0	a path names a Structure that holds Structures, as its bare name does
+pointer_path_other_refused	pointer_path_other_refused.lm2	PointerPathOther\run	refused:15 a form is not written yet: a pointer place takes a target of its Model's own layout: this one is not told to be one Links\Seen\p in PointerPathOther\run	another Model deep inside
+sizeof_told	sizeof_told.lm2	SizeofTold\run	0	sizeof of a call and of divisions evaluates nothing

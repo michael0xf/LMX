@@ -1,0 +1,38 @@
+include: "<stddef.h>"
+include: "<string.h>"
+
+# `@(path)` of a Structure that holds Structures is its address, as `@Model` by a bare name is («@Struct это разумеется адрес Struct», the author, 23 December): a child aimed at its owner and a
+# Structure aimed at one that holds nested data, both seen in the printed graph; two Structures aimed at each other are admitted (the Writer prints no pointer forward yet). The exit is the number
+# of the first check that fails
+Links:
+    Parent:
+        a :int 7
+        Child:
+            owner :@Parent 0
+    Seen:
+        p :@Parent 0
+Rings:
+    Left:
+        Under:
+            other :@Right 0
+    Right:
+        Under:
+            other :@Left 0
+PointerPathNested:
+    import: @layout
+    return: int
+    run:
+        Links\Parent\Child\owner := @(Links\Parent)
+        Links\Seen\p := @(Links\Parent)
+        Rings\Left\Under\other := @(Rings\Right)
+        Rings\Right\Under\other := @(Rings\Left)
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        text :@KernelLmx sys.toLmx(arena @Links)
+        if: text = 0
+            return: 1
+        if: c.strstr((cast: (@char) text\storage) "owner :@Parent @Parent") = 0
+            return: 2
+        if: c.strstr((cast: (@char) text\storage) "p :@Parent @Parent") = 0
+            return: 3
+        return: 0
+end: PointerPathNested

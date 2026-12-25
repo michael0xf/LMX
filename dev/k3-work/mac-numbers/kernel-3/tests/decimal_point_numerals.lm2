@@ -1,0 +1,27 @@
+include: "<stddef.h>"
+include: "<string.h>"
+
+# `.5` and `1.` at a `decimal` place and as its actual (packages: numbers); the exit is the number of the first check that fails
+DecimalPoint:
+    return: int
+    take:
+        v :decimal
+        return: decimal
+        same:
+            return: v
+    run:
+        out :[43]char
+        a :decimal .5
+        Decimal\decimal_to_text\write(a @out[0])
+        if: c.strcmp(@out[0] "0.5") != 0
+            return: 1
+        b :decimal DecimalPoint\take\same(-.25)
+        Decimal\decimal_to_text\write(b @out[0])
+        if: c.strcmp(@out[0] "-0.25") != 0
+            return: 2
+        a := 1.
+        Decimal\decimal_to_text\write(a @out[0])
+        if: c.strcmp(@out[0] "1") != 0
+            return: 3
+        return: 0
+end: DecimalPoint

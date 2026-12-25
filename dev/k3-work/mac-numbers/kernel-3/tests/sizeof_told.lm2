@@ -1,0 +1,31 @@
+include: "<stddef.h>"
+
+# `sizeof(expression)` takes the size of the TYPE the expression has and evaluates nothing (C99 6.5.3.4): a call is not made, a division by zero is not made, a division by a name has its TYPE.
+# The exit is the number of the first check that fails
+SizeofTold:
+    calls :int 0
+    return: int
+    twice:
+        v :int
+        return: longlong
+        same:
+            SizeofTold\calls := SizeofTold\calls + 1
+            return: (cast: (longlong) v)
+    run:
+        x :int 7
+        zero :int 0
+        u :uint 3U
+        a :size_t sizeof(SizeofTold\twice\same(x))
+        if: a != sizeof(longlong) || SizeofTold\calls != 0
+            return: 1
+        b :size_t sizeof(1 / 0)
+        if: b != sizeof(int)
+            return: 2
+        c :size_t sizeof(x / zero)
+        if: c != sizeof(int)
+            return: 3
+        d :size_t sizeof((u + u) / (u > 6U | 1))
+        if: d != sizeof(uint)
+            return: 4
+        return: 0
+end: SizeofTold

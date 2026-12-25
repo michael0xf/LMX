@@ -1,0 +1,12 @@
+# the parent of a program's Structure read by the word `parent(x)`: it is the program's root: must come out whole
+include: "<stddef.h>"
+
+RootParentCall:
+    import: @layout
+    Box:
+        n :int 1
+    return: int
+    run:
+        p :@KernelLmx (cast: (@KernelLmx) parent(Box))
+        return: (cast: (int) (p = 0))
+end: RootParentCall

@@ -10,4 +10,6 @@ Before: a method of a group with `return: int` that reached the end of its body 
 
 Tests: interpreter_no_value, 17 cases (five go, twelve refused); context_forward (sonnet's) gives 0 by the interpreter with this. end_without_value is refused at its last line, `held :@Model Held\falls()`: a use of the value that is not there; the compiled program reads what C leaves there. The refusal is the rule's.
 
-PROOF (RP4): running, not ended.
+PROOF (RP4, macOS, 25 December, over b7561ab83): generations equal, C 0e7c08733634d587; the C and the text of main by the two tools the same byte for byte; 137 cases asked, 137 passed (interpreter_*, sys_*, graph_*, post_*, threads, throws_*, catch_*, context_*, walk_check, pair, lexer, physical). The translator is not touched.
+
+It lies, by words, after interp-groups, computed-step, forest, interp-whole and interp-fill; the four tests of these together give 0.

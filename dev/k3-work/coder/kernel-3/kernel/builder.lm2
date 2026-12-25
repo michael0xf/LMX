@@ -1001,7 +1001,7 @@ immutable:
                         if: reason = 0 && Builder\arena_import_name_to_int\brings(arena here 0 name) != 0
                             reason := 4
                     # at the root a name that heads a statement of its code (a sign, the one of a call by a path too; a word of the language) is no Structure
-                    if: here\parent = 0 && Walk\arena_name_to_int\heads_statement(arena name) != 0
+                    if: here\parent = 0 && matches != 0U && Walk\arena_name_to_int\heads_statement(arena name) != 0
                         found := 0
                         matches := 0U
                     if: here\parent = 0 && arena\system_end != 0U && system = 0 && matches != 0U

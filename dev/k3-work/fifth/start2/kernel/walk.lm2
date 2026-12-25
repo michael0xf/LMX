@@ -21922,6 +21922,9 @@ immutable:
                                 last :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) child\storage) + (length(child) - 1U))
                                 if: last != 0 && (Printer\arena_name_word\equals(arena last "graph") != 0 || (program != 0 && Printer\arena_name_word\equals(arena last "parent") != 0))
                                     return: 1
+                        # `parent(x)`, the word that reads a parent, is the same climb
+                        if: program != 0 && length(child) = 1U && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + at) "parent") != 0
+                            return: 1
                         if: child\parent = node && Walk\state_node_member_to_int\reads_graph(state child 0U program) != 0
                             return: 1
                     else:

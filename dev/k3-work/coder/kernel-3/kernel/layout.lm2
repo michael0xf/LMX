@@ -1122,6 +1122,8 @@ immutable:
             block :int
             # the level that is searched (what place says of a hit there), how many declarations of the name it holds, and 1 where the first of them has a TYPE that the walk does not know
             level :int, hits :int, unknown :int
+            # which occurrence of the name is asked, `(i)name`: i + 1; 0 where the name stands bare
+            asked :int
         # a method that is being looked at, a local of the look, and the one it was reached from: a look that meets a method of its own chain has gone round a ring
         FailureVisit:
             method :@KernelLmx
@@ -1410,6 +1412,8 @@ immutable:
             asks :@char, asks_room :size_t
             root_called :@char, root_room :size_t
             root_asks :int, starting :int
+            # the number of the method whose declarations are visited, whose values are its own (state_to_int asking); 0 elsewhere
+            declarations_of :size_t
             # 1 while the caller of graph_place asks for the ADDRESS of the value and not the value (the copy of a callee's place made at the call); graph_place says in
             # address_given that what it wrote is that address
             address_wanted :int
@@ -1546,6 +1550,8 @@ immutable:
             cells :@@
             top :size_t, room :size_t
             form :@char
+            # the sentence that the walk prints for the form (the second argument of note); form stays the key that the code compares
+            form_sentence :@char
             # the rule of Typing that gave the last TYPE, in words (the node that was typed last is the root of the expression, whose rule this is)
             rule :@char
         # the text a lowering writes (P5, kernel/lower_text.lm2): its bytes, how many are used and how much room there is, and whether memory ran

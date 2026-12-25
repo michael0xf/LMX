@@ -1,0 +1,53 @@
+include: "<stddef.h>"
+
+# `sys.translate(S)` IN THE INTERPRETER (24 December 2026): written with the Structure alone it is handed the arena of the current Thread, as the translator writes it. The number of errors of a right source is 0.
+# The number of the case that failed, 0 where all are right
+InterpreterSys:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        # called by nobody: so that the translator stands compiled in this program, and is not itself run by the interpreter
+        never :int 0
+        if: never != 0
+            unseen :@KernelLmx sys.translate(Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current()))
+            if: unseen = 0
+                return: 9
+        # `sys.translate(S)`, the Structure alone
+        if: InterpreterSys\text_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        arena :@KernelArena Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current())\n        source :@char \"G:\\n    return: int\\n    run:\\n        return: 1\\nG\\\\run()\\n\"\n        text :@KernelLmx (cast: (@KernelLmx) Literal\\arena_bytes_count\\text(arena source Memory\\text\\measure(source)))\n        graph :@KernelLmx sys.fromLmx(arena text)\n        if: graph = 0\n            return: 100\n        made :@KernelLmx sys.translate(graph)\n        if: made = 0\n            return: 101\n        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\\storage)\n        return: (cast: (int) length(answer\\errors))\n" 0ULL) = 0
+            return: 1
+        # with the arena written
+        if: InterpreterSys\text_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        arena :@KernelArena Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current())\n        source :@char \"G:\\n    return: int\\n    run:\\n        return: 1\\nG\\\\run()\\n\"\n        text :@KernelLmx (cast: (@KernelLmx) Literal\\arena_bytes_count\\text(arena source Memory\\text\\measure(source)))\n        graph :@KernelLmx sys.fromLmx(arena text)\n        if: graph = 0\n            return: 100\n        made :@KernelLmx sys.translate(arena graph)\n        if: made = 0\n            return: 101\n        answer :@SysTranslateFields (cast: (@SysTranslateFields) made\\storage)\n        return: (cast: (int) length(answer\\errors))\n" 0ULL) = 0
+            return: 2
+        return: 0
+end: InterpreterSys

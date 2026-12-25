@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_sys	interpreter_sys.lm2	InterpreterSys\run	0	sys.translate(S) written with the Structure alone, in the interpreter: the arena of the current Thread is handed over

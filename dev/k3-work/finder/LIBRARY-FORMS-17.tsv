@@ -1,0 +1,46 @@
+name	form	count	first place (file:line and text)
+FxArity	after throw:	35	src/adapter_frames.lmx:63 throw: FxArity()
+FxArity	in throws: list	17	src/collections.lmx:51 throws: copy(@(FxThrows\traversal)) FxArity
+FxArity	bare name in a group list (failures.lmx FxThrows)	10	src/failures.lmx:6 FxArity
+FxArity	quoted string "Name"	1	src/generic_functions.lmx:68 out[1] := (FxRecordOperands\record("FxArity"))
+FxIndex	after throw:	14	src/adapter_frames.lmx:21 throw: FxIndex()
+FxIndex	in throws: list	12	src/adapter_frames.lmx:19 throws: FxIndex
+FxIndex	bare name in a group list (failures.lmx FxThrows)	12	src/failures.lmx:7 FxIndex
+FxIndex	quoted string "Name"	1	src/generic_functions.lmx:67 out[0] := (FxRecordOperands\record("FxIndex"))
+SequenceSize	in throws: list	28	src/collections.lmx:203 throws: FxKernelFailure FxShape FxTypeToken ReceiverIndex SequenceSize
+SequenceSize	bare name in a group list (failures.lmx FxThrows)	14	src/failures.lmx:11 SequenceSize
+SequenceSize	after throw:	12	src/coreStandardFunctional.lmx:374 throw: SequenceSize()
+FxShape	in throws: list	22	src/collections.lmx:203 throws: FxKernelFailure FxShape FxTypeToken ReceiverIndex SequenceSize
+FxShape	after throw:	6	src/collections.lmx:216 throw: FxShape()
+FxShape	bare name in a group list (failures.lmx FxThrows)	2	src/failures.lmx:115 FxShape
+ReceiverPatchFormat	after throw:	6	src/structures.lmx:126 throw: ReceiverPatchFormat()
+ReceiverPatchFormat	in throws: list	1	src/structures.lmx:119 throws: ReceiverPatchBase ReceiverPatchFormat
+NumericDomain	after throw:	5	src/coreStandardNumeric.lmx:134 throw: NumericDomain()
+NumericDomain	in throws: list	3	src/coreStandardNumeric.lmx:132 throws: NumericDomain
+Attempts	after throw:	2	src/coreComparisonGroups.lmx:432 throw: Attempts()
+Attempts	in throws: list	1	src/coreComparisonGroups.lmx:429 throws: Attempts
+ReceiverPermutation	bare name in a group list (failures.lmx FxThrows)	3	src/failures.lmx:61 ReceiverPermutation
+ReceiverPermutation	after throw:	2	src/sequences_selection.lmx:87 throw: ReceiverPermutation()
+ReceiverPatchBase	after throw:	2	src/structures.lmx:130 throw: ReceiverPatchBase()
+ReceiverPatchBase	in throws: list	1	src/structures.lmx:119 throws: ReceiverPatchBase ReceiverPatchFormat
+RangeArity	in throws: list	1	src/coreComparisonExamples.lmx:11 throws: RangeArity
+RangeArity	after throw:	1	src/coreComparisonExamples.lmx:14 throw: RangeArity()
+FxAmbiguous	in throws: list	1	src/generic_combinators.lmx:301 throws: FxAmbiguous FxCallFailure FxKernelFailure FxNoMatch FxTypeToken
+FxAmbiguous	after throw:	1	src/generic_combinators.lmx:314 throw: FxAmbiguous()
+FxAmbiguous	quoted string "Name"	1	src/generic_combinators.lmx:330 failures :@ ("FxAmbiguous"; "FxNoMatch")
+FxNoMatch	in throws: list	1	src/generic_combinators.lmx:301 throws: FxAmbiguous FxCallFailure FxKernelFailure FxNoMatch FxTypeToken
+FxNoMatch	after throw:	1	src/generic_combinators.lmx:318 throw: FxNoMatch()
+FxNoMatch	quoted string "Name"	1	src/generic_combinators.lmx:330 failures :@ ("FxAmbiguous"; "FxNoMatch")
+FxLazyCycle	bare name in a group list (failures.lmx FxThrows)	1	src/failures.lmx:37 FxLazyCycle
+FxLazyCycle	in throws: list	1	src/generic_wrappers.lmx:15 throws: FxCallFailure FxKernelFailure FxLazyCycle FxTypeToken
+FxLazyCycle	after throw:	1	src/generic_wrappers.lmx:20 throw: FxLazyCycle()
+FxLazyCycle	quoted string "Name"	1	src/generic_wrappers.lmx:46 failures :@ FxFailures\union(info\throws, ("FxLazyCycle"))
+fx_engine	quoted string "Name"	1	src/generic_runtime.lmx:91 FxConcat\concat("fx_frame :@ FxKernel\\currentCall(\\)\nfx_engine :@ \\state\\engine\nfx_answer :@ f
+SequenceStep	after throw:	5	src/coreStandardFunctional.lmx:139 throw: SequenceStep()
+SequenceStep	in throws: list	4	src/coreStandardFunctional.lmx:136 throws: copy(@(FxThrows\mutation)) SequenceStep
+SequenceStep	bare name in a group list (failures.lmx FxThrows)	2	src/failures.lmx:76 SequenceStep
+SequenceElement	in throws: list	16	src/collections.lmx:244 throws: copy(@(FxThrows\predicate)) SequenceElement SequenceSize
+SequenceElement	bare name in a group list (failures.lmx FxThrows)	4	src/failures.lmx:44 SequenceElement
+SequenceElement	after throw:	1	src/sequences_core.lmx:136 throw: SequenceElement()
+ReceiverParent	in throws: list	2	src/structures.lmx:186 throws: ReceiverParent
+ReceiverParent	after throw:	1	src/structures.lmx:189 throw: ReceiverParent()

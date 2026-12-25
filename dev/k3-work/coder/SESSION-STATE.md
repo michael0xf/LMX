@@ -64,3 +64,6 @@ Running: sw.sh (switch with the final builder), go215.sh (count over 215 with th
 
 ## 25 December, 15:40 — the switch of this folder is verified with its final builder (kernel C of plain 215 byte-equal, generations 2 and 3 equal)
 count-f/proof-214.txt: per row of the 214 table, the differing lines (before the three mends). The count over 215 with the mended F runs (go215.sh, /tmp/k3-coder-c215), numbers ~16:35 by message (no pushes from 16:00 until Opus's «go on»). My /tmp: finished folders removed (60 GiB back); t215 goes after cmp50.
+
+## 25 December, 15:47
+The fifty rows are compared again the LONG way (the short way takes the kernel part from the tool itself). The switch's +3.35% calls: per-method counts being taken (cm.sh). fable_pc: after equal rows — letter to mac-opus, one change for Opus with its needs mend; then the builder: «list AND scan» in its pass and the case «a name asked early, declared below» BEFORE the builder calls F. The 12 = refused_test_* rows (the build check stops after the C is made).

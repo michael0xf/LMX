@@ -5,6 +5,7 @@ include: "<stddef.h>"
 # unequal width, one record inside another) has no place C can give while the program runs, so the emitter refuses it in words (15) until the table of offsetof
 # (design (b)) stands; it is no rule of the language.
 Probe:
+    import: @layout
     g_counted:
         int: a b
         return: int
@@ -38,33 +39,23 @@ Probe:
         return: int
         addressed:
             t :@KernelLmx (cast: (@KernelLmx) Memory\count_size\allocate(1U 64U))
-            place :@size_t @t\length
+            place :@size_t @(t\length)
             place[0] := (cast: (size_t) (b + 500))
             r :int 0
             r := (cast: (int) t\length) + a
             Memory\address\free(t)
             return: r
     ---
-    Small:
-        c :char 0
-        i :int 0
-        s :short 0
-    ---
-    Outer:
-        flag :char 0
-        inner :Small
-        tail :longlong 0
-    ---
-    g_declared:
+    g_unlisted:
         int: a b
         return: int
-        declared:
-            p :@Outer (cast: (@Outer) Memory\count_size\allocate(1U 64U))
-            p\tail := 7LL
-            p\inner\i := a
+        unlisted:
+            row :@KernelNativeRow (cast: (@KernelNativeRow) Memory\count_size\allocate(1U 64U))
+            row\shape := (cast: (uint) a)
+            row\takes := (cast: (uint) b)
             r :int 0
-            r := p\inner\i + (cast: (int) p\tail) + b
-            Memory\address\free(p)
+            r := (cast: (int) row\shape) * 10 + (cast: (int) row\takes)
+            Memory\address\free(row)
             return: r
     ---
 
@@ -147,7 +138,7 @@ SljitFields:
     return: int
     run:
         arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
-        source :@char "Probe:\n    g_counted:\n        int: a b\n        return: int\n        counted:\n            t :@KernelLmx (cast: (@KernelLmx) Memory\\count_size\\allocate(1U 64U))\n            t\\length := (cast: (size_t) (a * 3 + 1000))\n            t\\parent := t\n            r :int 0\n            r := (cast: (int) t\\length) + (cast: (int) t\\parent\\length) * 2 + b\n            Memory\\address\\free(t)\n            return: r\n    ---\n    g_stored:\n        int: a b\n        return: int\n        stored:\n            t :@KernelLmx (cast: (@KernelLmx) Memory\\count_size\\allocate(1U 64U))\n            data :@int (cast: (@int) Memory\\count_size\\allocate(2U 4U))\n            data[0] := a\n            data[1] := b\n            t\\storage := (cast: (@) data)\n            t\\length := 2U\n            r :int 0\n            r := ((cast: (@int) t\\storage))[0] * 5 + ((cast: (@int) t\\storage))[1] + (cast: (int) t\\length)\n            Memory\\address\\free(data)\n            Memory\\address\\free(t)\n            return: r\n    ---\n    g_addressed:\n        int: a b\n        return: int\n        addressed:\n            t :@KernelLmx (cast: (@KernelLmx) Memory\\count_size\\allocate(1U 64U))\n            place :@size_t @t\\length\n            place[0] := (cast: (size_t) (b + 500))\n            r :int 0\n            r := (cast: (int) t\\length) + a\n            Memory\\address\\free(t)\n            return: r\n    ---\n    Small:\n        c :char 0\n        i :int 0\n        s :short 0\n    ---\n    Outer:\n        flag :char 0\n        inner :Small\n        tail :longlong 0\n    ---\n    g_declared:\n        int: a b\n        return: int\n        declared:\n            p :@Outer (cast: (@Outer) Memory\\count_size\\allocate(1U 64U))\n            p\\tail := 7LL\n            p\\inner\\i := a\n            r :int 0\n            r := p\\inner\\i + (cast: (int) p\\tail) + b\n            Memory\\address\\free(p)\n            return: r\n    ---\nProbe\\g_declared\\declared(1, 2)\nProbe\\g_counted\\counted(1, 2)\nProbe\\g_stored\\stored(1, 2)\nProbe\\g_addressed\\addressed(1, 2)\n"
+        source :@char "Probe:\n    import: @layout\n    g_counted:\n        int: a b\n        return: int\n        counted:\n            t :@KernelLmx (cast: (@KernelLmx) Memory\\count_size\\allocate(1U 64U))\n            t\\length := (cast: (size_t) (a * 3 + 1000))\n            t\\parent := t\n            r :int 0\n            r := (cast: (int) t\\length) + (cast: (int) t\\parent\\length) * 2 + b\n            Memory\\address\\free(t)\n            return: r\n    ---\n    g_stored:\n        int: a b\n        return: int\n        stored:\n            t :@KernelLmx (cast: (@KernelLmx) Memory\\count_size\\allocate(1U 64U))\n            data :@int (cast: (@int) Memory\\count_size\\allocate(2U 4U))\n            data[0] := a\n            data[1] := b\n            t\\storage := (cast: (@) data)\n            t\\length := 2U\n            r :int 0\n            r := ((cast: (@int) t\\storage))[0] * 5 + ((cast: (@int) t\\storage))[1] + (cast: (int) t\\length)\n            Memory\\address\\free(data)\n            Memory\\address\\free(t)\n            return: r\n    ---\n    g_addressed:\n        int: a b\n        return: int\n        addressed:\n            t :@KernelLmx (cast: (@KernelLmx) Memory\\count_size\\allocate(1U 64U))\n            place :@size_t @(t\\length)\n            place[0] := (cast: (size_t) (b + 500))\n            r :int 0\n            r := (cast: (int) t\\length) + a\n            Memory\\address\\free(t)\n            return: r\n    ---\n    g_unlisted:\n        int: a b\n        return: int\n        unlisted:\n            row :@KernelNativeRow (cast: (@KernelNativeRow) Memory\\count_size\\allocate(1U 64U))\n            row\\shape := (cast: (uint) a)\n            row\\takes := (cast: (uint) b)\n            r :int 0\n            r := (cast: (int) row\\shape) * 10 + (cast: (int) row\\takes)\n            Memory\\address\\free(row)\n            return: r\n    ---\nProbe\\g_unlisted\\unlisted(1, 2)\nProbe\\g_counted\\counted(1, 2)\nProbe\\g_stored\\stored(1, 2)\nProbe\\g_addressed\\addressed(1, 2)\n"
         text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
         graph :@KernelLmx sys.fromLmx(arena text)
         if: graph = 0
@@ -269,11 +260,11 @@ SljitFields:
             wrong += seen_addressed
             c.sljit_free_code(code_addressed, 0)
         fault := 0
-        open_code :@ SljitUnit\compile\made(lowered, "Probe\\g_declared\\declared", @fault)
+        open_code :@ SljitUnit\compile\made(lowered, "Probe\\g_unlisted\\unlisted", @fault)
         if: open_code != 0 || fault != 15
             c.printf("the open case is written now: fault %d; give it its own answers\n" fault)
             wrong += 1
-        if: Probe\g_declared\declared(2, 3) != 12
+        if: Probe\g_unlisted\unlisted(2, 3) != 23
             wrong += 1
         if: wrong != 0
             c.printf("sljit fields: %d methods wrong\n" wrong)

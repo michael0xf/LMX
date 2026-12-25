@@ -18,4 +18,4 @@
 
 `interpreter_kept`, the fifth text, now wants 505 for 508: machine code puts 8 into the record while `run`, which has entered the owner's text from outside, lasts; the place begun with 5 is what `read` below it has. The compiled program answers so too (55 for 58 in a program of that shape). fable_pc and opus are told.
 
-PROOF (RP27, over 214, after the five): running, not ended.
+PROOF (RP27, macOS, 25 December, over 214, 94b9d978d, with the five before it): generations equal, C 09a31120cd43f30e; 299 cases asked, 299 passed; the text of main is the same.

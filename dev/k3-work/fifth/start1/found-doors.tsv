@@ -1,0 +1,716 @@
+case	E	F	cut
+absent_places	own	own	same 0
+ai_message	own	whole	same 0
+array_assign	own	own	same 0
+array_block_copy	own	own	same 0
+array_computed	own	own	same 0
+array_declared_from_array	own	own	same 0
+array_fill	own	own	same 0
+array_flat_six	own	own	same 0
+array_grown	own	own	same 0
+array_input	own	own	same 0
+array_links_copy	own	own	DIFFERS exit whole 0 cut 134 Aborted
+array_list_self	own	own	same 0
+array_listed_structures	own	own	DIFFERS exit whole 0 cut 134 Aborted
+array_literal	own	own	same 0
+array_longlong_from_long	own	own	same 0
+array_of_model_pointers	own	own	same 0
+array_of_structures	own	own	same 0
+array_other_type	own	own	same 0
+array_pointer	own	own	same 0
+array_pointer_null	own	own	same 16
+array_resized	own	own	same 0
+array_result	own	own	same 0
+array_run_length_same	own	own	same 0
+array_run_length_short	own	own	same 134
+array_shape_parted	own	own	same 0
+array_three_axes	own	own	same 0
+array_two_axes_index	own	own	same 0
+arrays	own	own	same 0
+arrays_control	own	own	same 1
+arrays_family	own	own	same 0
+at_group_input	own	own	same 0
+at_limit_declared	own	own	same 134
+atoms_in_graph	own	whole	same 0
+axes_63_declared	own	own	same 0
+b4_array_input_emitter	own	own	same 0
+base	own	own	same 0
+bell	own	own	same 0
+bigint_add_sub	own	own	notbuilt-p0
+bigint_compare	own	own	notbuilt-p0
+bigint_divide	own	own	notbuilt-p0
+bigint_element_interpreted	whole	whole	?
+bigint_element_read	own	own	?
+bigint_int_beside	own	own	notbuilt-p0
+bigint_integers	own	own	notbuilt-p0
+bigint_method_local	own	own	notbuilt-p0
+bigint_methods	own	own	notbuilt-p0
+bigint_mul	own	own	notbuilt-p0
+bigint_power	own	own	notbuilt-p0
+bigint_print	whole	whole	same 0
+bigint_signs	own	own	notbuilt-p0
+bigint_unary_place	own	own	notbuilt-p0
+block_defaults	own	own	same 0
+book_e067	own	own	DIFFERS exit whole 0 cut 134 Aborted
+book_e085	own	own	same 0
+book_e087	own	own	same 0
+book_e105	own	own	same 0
+book_e120	own	own	DIFFERS exit whole 0 cut 134 Aborted
+book_e121	own	own	same 0
+book_example_103	own	own	same 0
+book_g023	own	own	DIFFERS exit whole 0 cut 134 Aborted
+branch_copy	whole	whole	same 0
+builder_continue	own	whole	same 0
+builder_pair	own	whole	same 0
+c4_unit_reader_refused	own	own	same 0
+c_call_atomic_load_4	whole	whole	same 0
+c_call_atomic_store_4	whole	whole	same 0
+c_call_compare_strcmp	whole	whole	same 0
+c_call_compare_strstr	whole	whole	same 0
+c_call_fflush	whole	whole	same 0
+c_call_platforms	whole	whole	same 0
+c_call_printf_char	whole	whole	same 0
+c_call_printf_double	whole	whole	same 0
+c_call_printf_int	whole	whole	same 0
+c_call_snprintf	whole	whole	same 0
+c_call_strcmp	whole	whole	same 0
+c_call_strstr	whole	whole	same 0
+c_call_taken_assigned	whole	whole	same 0
+c_call_taken_input	whole	whole	same 0
+c_call_taken_pointee	whole	whole	same 0
+c_call_taken_returned	whole	whole	same 0
+c_fraction_written	own	own	same 0
+c_rows_forms	own	own	same 0
+c_type_place	whole	whole	same 0
+c_type_result	own	own	same 0
+c_words	own	own	same 0
+call_result	own	own	same 0
+call_result_more	own	own	same 0
+callback	whole	whole	same 0
+called_reads	own	own	?
+cast_address_width	own	own	?
+cast_places	own	own	same 0
+catalogue_calls_start	own	whole	same 0
+catalogue_text	own	whole	same 0
+catch_after_call	own	own	same 0
+catch_after_call_control	own	own	same 0
+catch_before_call	own	own	same 0
+catch_before_call_control	own	own	same 0
+catch_break	own	own	same 0
+catch_break_control	own	own	same 0
+catch_nested_blocks	own	own	same 0
+catch_nested_blocks_control	own	own	same 0
+catch_rethrow	own	own	same 0
+catch_rethrow_control	own	own	same 0
+change_parent_written	own	own	?
+char_array_text	own	own	same 0
+child	whole	whole	same 0
+choose_kept_type	own	own	same 0
+choose_operation	own	own	same 0
+choose_type	own	own	same 0
+choose_uint_or_ulong	own	own	same 0
+climbed_parent	own	own	same 0
+collect_current	whole	whole	same 0
+collect_waits	whole	whole	DIFFERS exit whole 0 cut 1
+collision_assertions	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+common_table	own	own	same 0
+computed_default	own	own	same 0
+computed_step	own	own	same 0
+conditional	own	own	same 0
+const_table_call	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+const_table_refused	whole	whole	DIFFERS exit whole 15 cut 134 Aborted
+const_table_sum	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+context_callback_same_name	own	own	same 7
+context_chain	own	own	same 0
+context_chain_line	own	own	same 21
+context_chain_through	own	own	same 9
+context_forward	own	own	same 0
+context_input	own	own	DIFFERS exit whole 0 cut 134 Aborted
+context_middle	own	own	same 0
+context_missing_unused	own	own	?
+context_missing_used	own	own	?
+context_two_in_group	own	own	?
+context_type	own	own	same 0
+context_type_block	own	own	same 0
+control_calls_c04	own	own	same 0
+control_calls_c20	own	own	same 0
+control_calls_c21	own	own	same 0
+control_calls_c23	own	own	same 0
+control_calls_c24	own	own	same 0
+control_calls_control	own	own	same 1
+control_calls_family	own	own	same 0
+conversion_memory	own	own	same 0
+conversion_rule	own	own	same 0
+conversions	own	own	same 0
+copy_address	whole	whole	same 0
+copy_merge_frame	own	own	DIFFERS exit whole 0 cut 134 Aborted
+copy_path_block	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+copy_path_inside	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+copy_path_outside	whole	whole	DIFFERS exit whole 2 cut 134 Aborted
+copy_path_stored	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+counted_calls	own	own	same 0
+data_rows	own	own	same 0
+deadline_expiry	own	own	same 134
+decimal_add	own	own	notbuilt-p0
+decimal_bare_operands	own	own	notbuilt-p0
+decimal_beside_int	own	own	notbuilt-p0
+decimal_case_array	own	own	notbuilt-p0
+decimal_compare	own	own	notbuilt-p0
+decimal_compare_signs	own	own	notbuilt-p0
+decimal_field	own	own	notbuilt-p0
+decimal_field_minus	own	own	notbuilt-p0
+decimal_fold_quantum	own	own	notbuilt-p0
+decimal_from_int	own	own	notbuilt-p0
+decimal_input	own	own	notbuilt-p0
+decimal_int_sign	own	own	notbuilt-p0
+decimal_local	own	own	notbuilt-p0
+decimal_ops	own	own	notbuilt-p0
+decimal_places	own	own	notbuilt-p0
+decimal_point_numerals	own	own	notbuilt-p0
+decimal_print	own	whole	same 0
+decimal_result	own	own	notbuilt-p0
+decimal_signs	own	own	notbuilt-p0
+decimal_text	own	own	notbuilt-p0
+decimal_type_array	own	own	notbuilt-p0
+decimal_type_keep	own	own	notbuilt-p0
+decimal_values	own	own	notbuilt-p0
+decl_zero_method	own	own	same 134
+deep_pointer	own	own	same 0
+default_of_sibling	own	own	same 0
+definition_collision_check	whole	whole	DIFFERS exit whole 0 cut 139 Segmentatio
+deliver_letter	whole	whole	same 0
+disabled_places	own	own	same 0
+dl_07_dyn_longer	own	own	same 0
+dl_08_dyn_shorter	own	own	same 0
+dl_09_dyn_empty	own	own	same 0
+dl_10_2d_open_six	own	own	same 0
+dl_12_2d_same	own	own	same 0
+dl_13_2d_flat_six	own	own	same 0
+dl_17_dyn_assign_two	own	own	same 0
+dl_18_dyn_assign_five	own	own	same 0
+doc_examples	own	own	same 0
+door_input	own	own	same 0
+door_text	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+door_turns	own	own	DIFFERS exit whole 0 cut 3
+dot_call	own	own	same 0
+dot_import	own	own	same 0
+dot_os_member	own	own	same 7
+dot_own_thread	own	own	same 0
+dot_package	own	own	?
+double_control	own	own	same 1
+double_family	own	own	same 0
+each_forms	own	own	same 0
+element_copy	own	own	same 0
+element_list	own	own	same 0
+end_without_value	own	own	DIFFERS exit whole 0 cut 134 Aborted
+endturn_deep	own	own	DIFFERS exit whole 0 cut 134 Aborted
+endturn_not_reached	own	own	same 9
+endturn_past_catch	own	own	DIFFERS exit whole 0 cut 134 Aborted
+enter_array_probe	own	own	same 0
+enter_probe	own	own	same 0
+exchange	whole	whole	same 0
+exchange_loop	whole	whole	DIFFERS output (exit 0)
+executor	whole	whole	same 0
+executor_close_deferred	whole	whole	same 0
+executor_mail	whole	whole	same 0
+extents	own	whole	same 0
+family_types	own	own	same 0
+family_types_control	own	own	same 1
+float_midpoint	own	own	same 0
+float_printer	own	own	same 0
+fold	own	own	same 0
+fold_bases	own	own	same 0
+fold_quotient	own	own	same 0
+fold_random	whole	whole	same 0
+fold_random_gen	own	own	same 0
+folded_field	own	own	same 0
+forms	whole	whole	same 0
+graph_copy_bytes	own	whole	same 0
+graph_tables	own	own	same 0
+graph_tool_types	own	own	same 0
+group_arrays	own	own	same 0
+group_arrays_mixed	own	own	same 0
+group_assign	own	own	same 0
+group_elements	own	own	same 0
+group_fill	own	own	same 0
+group_occurrence	own	own	same 0
+group_occurrence_written	own	own	same 0
+group_pointer	own	own	same 0
+group_pointer_takes_array	own	own	same 0
+group_run_length	own	own	same 134
+group_structure	own	own	same 0
+held_bytes	own	own	same 0
+hex_reader	own	own	same 0
+holder_field	own	own	same 0
+immutable_frame_copy	own	own	same 83
+immutable_read	own	own	same 0
+implicit_declaration	own	own	notbuilt-p0
+in_07_2d_same	own	own	same 0
+in_08_2d_flat_six	own	own	same 0
+in_15_open_2d_from_six	own	own	same 0
+include_inside	own	own	same 0
+include_unreached	own	own	same 0
+index_paths	own	own	DIFFERS exit whole 0 cut 134 Aborted
+int_control	own	own	same 1
+int_family	own	own	same 0
+int_pow	own	own	same 0
+interpreter_alias	whole	whole	same 0
+interpreter_alias_chain	whole	whole	same 0
+interpreter_bare	whole	whole	DIFFERS exit whole 0 cut 3
+interpreter_bigint	whole	whole	notbuilt-p0
+interpreter_check	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+interpreter_computed_step	whole	whole	same 0
+interpreter_context	whole	whole	same 0
+interpreter_context_type	whole	whole	?
+interpreter_control_words	whole	whole	?
+interpreter_copy	whole	whole	same 0
+interpreter_decimal	whole	whole	notbuilt-p0
+interpreter_decimal_no_package	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+interpreter_decimal_refused	whole	whole	notbuilt-p0
+interpreter_element_type	whole	whole	?
+interpreter_fill	whole	whole	same 0
+interpreter_forest	whole	whole	same 0
+interpreter_forms	whole	whole	same 0
+interpreter_groups	whole	whole	same 0
+interpreter_handed	whole	whole	?
+interpreter_heads	whole	whole	same 0
+interpreter_index	whole	whole	DIFFERS exit whole 0 cut 1
+interpreter_inputs	whole	whole	DIFFERS exit whole 0 cut 1
+interpreter_kept	whole	whole	DIFFERS exit whole 0 cut 1
+interpreter_lent	whole	whole	DIFFERS exit whole 0 cut 2
+interpreter_live	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+interpreter_method	whole	whole	?
+interpreter_no_value	whole	whole	?
+interpreter_number	whole	whole	DIFFERS exit whole 0 cut 1
+interpreter_number_steps	whole	whole	notbuilt-p0
+interpreter_over_text	whole	whole	DIFFERS exit whole 0 cut 3
+interpreter_owner	whole	whole	same 0
+interpreter_parent	whole	whole	DIFFERS exit whole 0 cut 1
+interpreter_path	whole	whole	?
+interpreter_pointers	whole	whole	DIFFERS exit whole 0 cut 8
+interpreter_random_s1	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+interpreter_random_s2	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+interpreter_random_s3	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+interpreter_reach	whole	whole	DIFFERS exit whole 0 cut 1
+interpreter_records	whole	whole	DIFFERS exit whole 0 cut 1
+interpreter_sign_type	whole	whole	?
+interpreter_signatures	whole	whole	DIFFERS exit whole 0 cut 7
+interpreter_sizeof	whole	whole	same 0
+interpreter_sizes	whole	whole	DIFFERS exit whole 0 cut 1
+interpreter_slot_view	whole	whole	?
+interpreter_standing	whole	whole	DIFFERS exit whole 0 cut 1
+interpreter_steps	whole	whole	DIFFERS exit whole 0 cut 1
+interpreter_stopped	whole	whole	DIFFERS exit whole 0 cut 3
+interpreter_suffix_type	whole	whole	?
+interpreter_sys	whole	whole	DIFFERS exit whole 0 cut 1
+interpreter_through	whole	whole	DIFFERS exit whole 0 cut 1
+interpreter_told	whole	whole	same 0
+interpreter_turns_hold	whole	whole	same 0
+interpreter_whole	whole	whole	same 0
+interpreter_zero	whole	whole	DIFFERS exit whole 0 cut 1
+iterate_book	own	own	DIFFERS exit whole 0 cut 134 Aborted
+iterate_named	own	own	DIFFERS exit whole 0 cut 134 Aborted
+iterate_square	own	own	same 0
+iterate_twice	own	own	DIFFERS exit whole 0 cut 134 Aborted
+join_index	own	whole	same 0
+keep_bare	own	own	same 1
+keep_count	own	own	same 3
+keep_outer	own	own	same 1
+kernel_lines	own	whole	same 0
+l1_emit_decl	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+l1_emit_expr	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+l1_emit_fn	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+l1_emit_header	whole	whole	DIFFERS exit whole 0 cut 139 Segmentatio
+l1_emit_stmt	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+l1_graph	whole	whole	same 0
+l1_platform	own	own	same 0
+l1_receivers	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+l1_state	whole	whole	same 0
+l1_text	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+l1_two_routes	whole	whole	same 0
+l1_unit	whole	whole	DIFFERS exit whole 0 cut 139 Segmentatio
+layout_alias	own	own	same 0
+layout_import	own	own	same 0
+layout_scalar	own	own	same 0
+layout_scalar_wrong	own	own	notbuilt-p0
+left_out_from_frame	own	own	same 0
+left_out_unread	own	own	same 0
+level_wide	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+lexer	own	own	same 0
+lexical_path	own	own	DIFFERS exit whole 0 cut 134 Aborted
+linear_grouping	own	own	same 0
+linear_own	own	own	same 0
+literal_typed	own	own	same 0
+lmx_field	own	own	DIFFERS exit whole 0 cut 134 Aborted
+lmx_places	own	own	DIFFERS exit whole 0 cut 134 Aborted
+local_array_init	own	own	same 0
+local_decimal	own	own	same 0
+long_numerals	own	own	DIFFERS exit whole 0 cut 134 Aborted
+losses	own	own	same 0
+losses_return_element	own	own	same 0
+losses_return_expression	own	own	same 0
+losses_return_input	own	own	same 0
+losses_return_local	own	own	same 0
+losses_return_local_array	own	own	same 0
+losses_type_groups	own	own	same 0
+made_reach	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+mail	whole	whole	same 0
+mail_admit_ends	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+mail_admit_posts	whole	whole	same 0
+mail_admit_skips	whole	whole	same 0
+mail_admit_takes	whole	whole	same 0
+mail_own_word	own	own	same 0
+mark_byte	own	own	same 0
+memory	whole	whole	same 0
+memory_returned	whole	whole	same 0
+model_input	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+modified_name	own	own	same 0
+modified_row_direct	own	own	same 0
+name_identity	whole	whole	same 0
+named_lookup	whole	whole	same 0
+named_through	own	own	same 0
+names	own	own	same 0
+names_index	own	own	same 0
+native_row	own	own	same 0
+native_rows_call	own	own	same 0
+native_rows_check	own	whole	same 0
+nested_same_name	own	own	same 0
+nested_whole	own	own	same 0
+not_ready	own	own	?
+not_ready_later	own	own	?
+number_in_record	own	own	same 0
+number_to_pointer	own	own	same 0
+numbers_pairs	whole	whole	same 0
+occurrences	own	own	same 0
+omitted_under_shadow	own	own	same 0
+operator_branches	own	own	notbuilt-p0
+orphan_carry	whole	whole	same 0
+orphan_print_after_adopt	whole	whole	same 0
+os_native_rows	own	whole	same 0
+own_service	own	own	same 0
+own_thread	own	own	same 0
+owner_given	whole	whole	DIFFERS exit whole 0 cut 139 Segmentatio
+owner_lent	whole	whole	DIFFERS exit whole 0 cut 139 Segmentatio
+ownership	whole	whole	same 0
+p0_right_tail	own	own	same 0
+p0_square_terminal	own	whole	same 0
+p6_address_dump	own	whole	same 0
+pair	own	whole	DIFFERS exit whole 1 cut 134 Aborted
+parser_parallel	whole	whole	same 0
+parser_random	whole	whole	same 0
+parser_service	whole	whole	same 0
+parser_set	whole	whole	same 0
+parser_stream	own	whole	same 0
+path_group_address	own	own	same 0
+path_into_literals	own	own	same 0
+path_store	own	own	same 0
+path_through_root	own	own	DIFFERS exit whole 0 cut 134 Aborted
+path_written_head	own	own	DIFFERS exit whole 0 cut 134 Aborted
+physical	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+piece_call	own	own	same 0
+places	whole	whole	same 0
+places_context	own	own	same 0
+places_graph	own	own	same 0
+platform_file	whole	whole	same 0
+platform_names	own	own	same 0
+platforms_asked	whole	whole	DIFFERS exit whole 0 cut 139 Segmentatio
+platforms_operation	own	own	same 0
+platforms_same	own	own	same 0
+point_numerals	own	own	same 0
+pointer_control	own	own	same 1
+pointer_deref_field	own	own	same 0
+pointer_family	own	own	same 0
+pointer_field	own	own	same 0
+pointer_field_initial	own	own	same 0
+pointer_field_zero	own	own	same 0
+pointer_model	own	own	same 0
+pointer_part	own	own	same 0
+pointer_path_nested	own	own	DIFFERS exit whole 0 cut 134 Aborted
+pointer_return	own	own	same 0
+post_actual_fails	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+post_bare_number	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+post_catch	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+post_catch_values	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+post_ends_native	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+post_ends_turn	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+post_form	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+post_graphs	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+post_interpreted	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+post_made_inside	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+post_main	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+post_main_fails	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+post_named	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+post_native_made	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+post_nine	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+post_open_wait	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+post_result	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+post_several	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+post_timeout	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+post_undelivered	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+post_values	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+postfix_update	own	own	same 0
+power_check	own	own	notbuilt-p0
+power_fold	own	own	notbuilt-p0
+power_fold_constants	own	own	same 0
+power_real	own	own	same 0
+power_signs	own	own	notbuilt-p0
+prefix_address_path	own	own	same 0
+printer	own	whole	same 0
+prototype_result	own	own	same 0
+reader_check	own	whole	same 0
+real_places	own	own	notbuilt-p0
+recipe	whole	whole	same 0
+refused_rows_a	whole	whole	DIFFERS exit whole 0 cut 139 Segmentatio
+refused_rows_b	whole	whole	DIFFERS exit whole 0 cut 139 Segmentatio
+refused_rows_c	whole	whole	DIFFERS exit whole 0 cut 139 Segmentatio
+refused_rows_d	whole	whole	DIFFERS exit whole 0 cut 139 Segmentatio
+refused_rows_e	whole	whole	DIFFERS exit whole 0 cut 139 Segmentatio
+refused_rows_f	whole	whole	DIFFERS exit whole 0 cut 139 Segmentatio
+refused_rows_g	whole	whole	DIFFERS exit whole 0 cut 139 Segmentatio
+refused_test_in_code	own	own	same 3
+refused_test_no_input	own	own	same 3
+refused_test_of_requirement	own	own	same 253
+refused_test_override	own	own	same 0
+refused_test_requirement_minus	own	own	same 3
+refused_test_requirement_two	own	own	same 3
+refused_test_returns_minus	own	own	same 3
+refused_test_returns_two	own	own	same 3
+refused_test_second	own	own	same 3
+refused_test_throws	own	own	same 3
+refused_test_two_calls	own	own	same 0
+refused_test_zero	own	own	same 0
+registration_walk	whole	whole	?
+repair_graph	own	own	same 0
+required_missing	own	own	same 16
+required_supplied	own	own	same 12
+return_of_address	own	own	same 0
+returned_cell	whole	whole	same 0
+returned_local	own	own	same 0
+returned_value	own	own	same 0
+ring_descendant	own	own	?
+ring_goes	own	own	?
+ring_of_one	own	own	?
+ring_of_one_book	own	own	?
+ring_of_two	own	own	?
+root_arrays	own	own	same 24
+root_book_e072	own	own	DIFFERS exit whole 0 cut 134 Aborted
+root_book_p_e099	own	own	DIFFERS exit whole 0 cut 134 Aborted
+root_call	own	own	same 0
+root_cast_forms	own	own	same 0
+root_dot_seven	own	own	same 7
+root_each	own	own	DIFFERS exit whole 7 cut 134 Aborted
+root_field_copy	own	own	DIFFERS exit whole 0 cut 134 Aborted
+root_field_index	own	own	DIFFERS exit whole 0 cut 134 Aborted
+root_for	own	own	DIFFERS exit whole 7 cut 134 Aborted
+root_for_forms	own	own	same 0
+root_group_swap	own	own	same 0
+root_group_three	own	own	same 0
+root_hidden	own	own	same 0
+root_int_block	own	own	same 0
+root_int_write	own	own	same 0
+root_kernel_name	own	own	same 0
+root_lines	own	own	DIFFERS exit whole 57 cut 134 Aborted
+root_list_call	own	own	same 0
+root_locals	own	own	same 56
+root_loops	own	own	DIFFERS exit whole 53 cut 134 Aborted
+root_once	own	own	DIFFERS exit whole 0 cut 134 Aborted
+root_read	own	own	DIFFERS exit whole 0 cut 134 Aborted
+root_return	own	own	DIFFERS exit whole 0 cut 134 Aborted
+root_service	own	own	same 8
+root_slot	own	own	DIFFERS exit whole 0 cut 134 Aborted
+root_through	own	own	DIFFERS exit whole 0 cut 134 Aborted
+root_through_own	own	own	DIFFERS exit whole 0 cut 134 Aborted
+root_turns	own	own	DIFFERS exit whole 35 cut 134 Aborted
+root_turns_three	own	own	same 3
+root_until	own	own	DIFFERS exit whole 7 cut 134 Aborted
+root_until_fence	own	own	same 0
+root_until_forms	own	own	same 0
+root_until_method	own	own	same 0
+root_write	own	own	DIFFERS exit whole 0 cut 134 Aborted
+routed_actuals	own	own	same 0
+routed_places	own	own	same 0
+rows_interpreted	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+running	whole	whole	same 0
+running_answer	own	own	same 0
+running_continue	own	own	same 0
+running_endless	own	own	same 0
+running_message	whole	whole	same 0
+running_nested	own	own	same 0
+running_operation	own	own	same 0
+service_text	whole	whole	DIFFERS output (exit 0)
+shape_input	own	own	same 0
+shared_ref_1	own	whole	same 0
+shared_ref_2	own	whole	same 0
+shared_ref_3	own	whole	same 0
+shared_ref_4	own	whole	same 0
+shared_ref_5	own	whole	DIFFERS exit whole 0 cut 134 Aborted
+signature_aliases	own	own	same 0
+signature_inline	own	own	same 0
+signature_literal	own	own	same 0
+signed_numbers	own	own	same 0
+signs_table	own	own	same 0
+sized_literals	own	own	DIFFERS exit whole 0 cut 134 Aborted
+sizeof_array	own	own	same 0
+sizeof_pointed	own	own	same 8
+sizeof_told	own	own	same 0
+skip_read	own	whole	same 134
+sljit_int	whole	whole	notbuilt-p0
+sljit_wide	whole	whole	notbuilt-p0
+sodium_vectors	own	own	notbuilt-p0
+splice_check	own	own	same 0
+sqlite_backup_busy	own	own	notbuilt-p0
+sqlite_examples	own	own	notbuilt-p0
+sqlite_methods	own	own	notbuilt-p0
+sqlite_purchases	own	own	notbuilt-p0
+sqlite_two_threads	whole	whole	notbuilt-p0
+square_forms	own	own	DIFFERS exit whole 0 cut 134 Aborted
+squares	own	own	same 0
+stack_left	own	own	same 0
+stale_actual	own	own	DIFFERS exit whole 14 cut 134 Aborted
+stale_bump	own	own	DIFFERS exit whole 221 cut 134 Aborted
+stale_int	own	own	DIFFERS exit whole 7 cut 134 Aborted
+stale_interp	whole	whole	same 0
+stale_loop	own	own	DIFFERS exit whole 6 cut 134 Aborted
+stale_twice	own	own	DIFFERS exit whole 41 cut 134 Aborted
+stale_zero	own	own	DIFFERS exit whole 0 cut 134 Aborted
+start_by_path	own	own	same 0
+static_rules	own	own	same 0
+step_names_modifier	own	own	same 0
+stored_no_operand	own	own	same 0
+struct_occurrence	own	own	same 0
+success_local	own	own	same 5
+success_write	own	own	same 0
+sys_priority	own	own	same 0
+sys_thread	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+sys_thread_two	whole	whole	DIFFERS exit whole 7 cut 134 Aborted
+target_branches	own	own	same 0
+terra_arena_page_index	own	own	same 0
+test_data_group	own	own	same 0
+test_in_code	own	own	same 3
+test_in_data	own	own	same 3
+test_of_requirement	own	own	same 3
+test_override_rev	own	own	same 3
+test_uncalled	own	own	same 0
+test_unknown_candidate	own	own	same 3
+thread	whole	whole	same 0
+thread_leave	whole	whole	same 0
+thread_methods	whole	whole	same 0
+thread_names	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+thread_stack	whole	whole	same 0
+through_kernel	own	own	?
+throws_chain	own	own	same 0
+throws_copy_operator	own	own	same 21
+throws_depth	own	own	same 0
+throws_depth_control	own	own	same 0
+throws_in_argument	own	own	DIFFERS exit whole 0 cut 134 Aborted
+throws_in_argument_control	own	own	DIFFERS exit whole 0 cut 134 Aborted
+throws_in_condition	own	own	DIFFERS exit whole 0 cut 134 Aborted
+throws_in_condition_control	own	own	DIFFERS exit whole 0 cut 134 Aborted
+throws_in_sum	own	own	DIFFERS exit whole 0 cut 134 Aborted
+throws_in_sum_control	own	own	DIFFERS exit whole 0 cut 134 Aborted
+throws_in_two	own	own	DIFFERS exit whole 0 cut 134 Aborted
+throws_in_two_control	own	own	DIFFERS exit whole 0 cut 134 Aborted
+throws_propagate	own	own	same 0
+throws_propagate_control	own	own	same 0
+throws_value	own	own	same 0
+throws_value_before_exit	own	own	same 0
+throws_value_before_exit_control	own	own	DIFFERS exit whole 0 cut 134 Aborted
+throws_value_control	own	own	same 0
+throws_value_depth	own	own	same 0
+throws_value_depth_control	own	own	DIFFERS exit whole 0 cut 134 Aborted
+throws_value_rethrow	own	own	DIFFERS exit whole 0 cut 134 Aborted
+throws_value_rethrow_control	own	own	DIFFERS exit whole 0 cut 134 Aborted
+throws_value_rethrow_control_nested	own	own	DIFFERS exit whole 0 cut 134 Aborted
+throws_value_rethrow_nested	own	own	DIFFERS exit whole 0 cut 134 Aborted
+throws_value_shared	own	own	same 0
+throws_value_shared_control	own	own	DIFFERS exit whole 0 cut 134 Aborted
+throws_value_taken	own	own	DIFFERS exit whole 0 cut 134 Aborted
+throws_value_taken_control	own	own	DIFFERS exit whole 0 cut 134 Aborted
+throws_value_two	own	own	same 0
+throws_value_two_control	own	own	DIFFERS exit whole 0 cut 134 Aborted
+throws_values	own	own	same 0
+to_lmx_forward	own	whole	DIFFERS exit whole 0 cut 134 Aborted
+to_lmx_fresh	own	own	DIFFERS exit whole 0 cut 134 Aborted
+to_lmx_nested_refused	own	own	?
+top_level_rows	whole	whole	?
+translate_asked	whole	whole	DIFFERS exit whole 0 cut 139 Segmentatio
+translate_not_ready	whole	whole	?
+translate_own_initial	whole	whole	?
+turn_lent	whole	whole	same 0
+turn_lent_ground	whole	whole	same 0
+turn_lent_root	whole	whole	same 0
+two_threads	whole	whole	DIFFERS exit whole 0 cut 134 Aborted
+type_array_element	own	own	same 0
+type_array_formal	own	own	same 0
+type_block_of_structure	own	own	same 0
+type_body_reads	own	own	same 0
+type_formal_argument	own	own	same 0
+type_formal_condition	own	own	same 0
+type_formal_local	own	own	same 0
+type_from_actual	own	own	notbuilt-p0
+type_given_back	own	own	DIFFERS exit whole 0 cut 134 Aborted
+type_of_array	own	own	same 0
+type_of_name	own	own	same 0
+type_of_primitive	own	own	same 0
+type_of_value	own	own	notbuilt-p0
+type_return_and_named	own	own	same 0
+type_word_input	own	own	same 0
+type_word_names	own	own	same 0
+type_word_places	own	own	same 0
+type_written	own	own	same 0
+types_arenas	whole	whole	same 0
+unread_default	own	own	same 0
+unset_locals_63	own	own	same 0
+unset_locals_64	own	own	same 0
+unset_locals_65	own	own	same 0
+unset_locals_96	own	own	same 0
+unset_shadowed	own	own	same 0
+unset_then_written	own	own	same 0
+unset_void_written	own	own	same 0
+valued_path_read	own	own	DIFFERS exit whole 0 cut 134 Aborted
+view_slots	own	own	same 0
+view_slots_translated	whole	whole	?
+walk_check	own	whole	same 0
+walk_random_c1	own	own	same 0
+walk_random_c1_branch_control	own	own	same 1
+walk_random_c1_negative_control	own	own	same 1
+walk_random_c2	own	own	same 0
+walk_random_c2_branch_control	own	own	same 1
+walk_random_c2_negative_control	own	own	same 1
+walk_random_c3	own	own	same 0
+walk_random_c3_branch_control	own	own	same 1
+walk_random_c3_negative_control	own	own	same 1
+walk_random_gen	whole	whole	same 0
+walk_random_gen3	own	own	same 0
+walk_random_s1	own	own	same 0
+walk_random_s1_branch_control	own	own	same 1
+walk_random_s1_negative_control	own	own	same 1
+walk_random_s2	own	own	same 0
+walk_random_s2_branch_control	own	own	same 1
+walk_random_s2_negative_control	own	own	same 1
+walk_random_s3	own	own	same 0
+walk_random_s3_branch_control	own	own	same 1
+walk_random_s3_negative_control	own	own	same 1
+walk_v3_hand9	own	own	same 0
+walk_v3_hand9_negative_control	own	own	same 1
+walk_v3_p1_decl_paren	own	own	same 0
+walk_v3_p1_decl_paren_negative_control	own	own	same 1
+walk_v3_p1_explicit	own	own	same 0
+walk_v3_p1_explicit_negative_control	own	own	same 1
+walk_v3_p5_slots	own	own	same 0
+walk_v3_p5_slots_negative_control	own	own	same 1
+walk_v3_refused_p2_pointer	own	own	same 0
+walk_v3_s1	own	own	same 0
+walk_v3_s1_negative_control	own	own	same 1
+walk_v3_s2	own	own	same 0
+walk_v3_s2_negative_control	own	own	same 1
+walk_v3_s3	own	own	same 0
+walk_v3_s3_negative_control	own	own	same 1
+watchdog_deferred	own	own	same 0
+watchdog_past	own	own	same 134
+writer_marks	own	own	DIFFERS exit whole 0 cut 134 Aborted
+zero_first_declared	own	own	same 0
+zero_first_value	own	own	same 0
+zero_last_declared	own	own	same 0
+zero_last_value	own	own	same 0
+zeroed_object	own	own	same 0

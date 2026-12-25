@@ -21,3 +21,12 @@ taking left out as the start's.
 own 584 of 715; of the 468 alike 430; own but the hand cut differs 89 (D-own-differs.txt). Against my list: D never calls whole what it calls own;
 D calls own 78 that it calls whole (D-against-marks.tsv): door 40 (16 differ cut), from/toLmx 19 (4), translate 19 (2) — so other doors to the
 root exist (arena\root handed on by the start, among them): finder's census is next, then the count with all doors and the climb apart.
+
+## With finder's census (dev/k3-work/finder/ROOT-DOORS-20261225.tsv), names in found-doors.tsv
+| whole when the closure reaches | own of 715 | of the 468 alike | own but the hand cut differs |
+| --- | --- | --- | --- |
+| taking the running root alone (D) | 584 | 430 | 89 |
+| E: holders 1a, 1b, 1c | 524 | 388 | 72 |
+| F: holders and the open climbs 2a | 497 | 364 | 69 |
+Climbs met first: Calls\lexical_graph_root 67, Builder ...\aimed 24. Holders besides the getter: Message graph view create 51, Deliver\letter\read 36.
+The hand cut is at fault for some of the «differs»: speed's cut_c.py renumbers only two readers and leaves system_end (cut_c_all_readers.py: mended).

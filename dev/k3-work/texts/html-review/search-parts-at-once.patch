@@ -1,0 +1,31 @@
+diff --git a/html/site-search-worker.mjs b/html/site-search-worker.mjs
+index d1a314ea6..f1ab17981 100644
+--- a/html/site-search-worker.mjs
++++ b/html/site-search-worker.mjs
+@@ -22,10 +22,22 @@ self.onmessage = event => {
+     const candidates = candidateShards(query, routing, manifest.shards.length);
+     let processed = 0, documents = 0, matches = 0, bytes = manifest.routing.bytes;
+     post({type: 'progress', processed, total: candidates.length, documents, matches, bytes});
+-    for (const index of candidates) {
+-      const metadata = manifest.shards[index];
+-      if (!metadata) throw new Error('Invalid search shard');
+-      const shard = await readPackedJSON(packedURL(metadata, manifestURL), metadata, control.signal);
++    // The parts of the index are fetched a few at once and looked through in their order: one after another, a search of a hundred parts waited most of a minute for the network.
++    const ahead = [];
++    let requested = 0;
++    const fetchAhead = () => {
++      while (ahead.length < 8 && requested < candidates.length) {
++        const metadata = manifest.shards[candidates[requested++]];
++        if (!metadata) throw new Error('Invalid search shard');
++        const reading = readPackedJSON(packedURL(metadata, manifestURL), metadata, control.signal);
++        reading.catch(() => {});  // told where the part is awaited
++        ahead.push({metadata, reading});
++      }
++    };
++    while (processed < candidates.length) {
++      fetchAhead();
++      const {metadata, reading} = ahead.shift();
++      const shard = await reading;
+       bytes += metadata.bytes;
+       if (shard.format !== 'lmx.site-search-shard.v1') throw new Error('Invalid search shard version');
+       for (const document of shard.documents) {

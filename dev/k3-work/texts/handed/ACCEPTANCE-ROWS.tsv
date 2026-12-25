@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_handed	interpreter_handed.lm2	InterpreterHanded\run	0	the method handed to the interpreter is interpreted though the program holds it compiled; what it calls goes to machine code

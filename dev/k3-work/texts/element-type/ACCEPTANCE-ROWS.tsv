@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_element_type	interpreter_element_type.lm2	InterpreterElementType\run	0	a step of a path chosen by the TYPE of an element of an Array or of what a pointer points to

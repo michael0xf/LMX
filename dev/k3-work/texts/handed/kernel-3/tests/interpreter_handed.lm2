@@ -1,0 +1,109 @@
+# THE METHOD HANDED TO THE INTERPRETER IS INTERPRETED, THOUGH THE PROGRAM HOLDS IT COMPILED (25 December 2026; LMX_semantics 15.5.1, :1553, :3365). The number that a compiled method returns is replaced in the
+# graph: the interpreter reads the graph as it stands and gives the new one, the machine code made before gives the old one, called from compiled code and from an interpreted method alike. The number of the
+# case that failed, 0 where all are right
+HandedTop:
+    return: int
+    go:
+        return: 7
+HandedNew:
+    return: int
+    go:
+        return: 8
+HandedAsks:
+    return: int
+    top:
+        return: HandedTop\go()
+InterpreterHanded:
+    import: @layout
+    inner:
+        return: int
+        go:
+            return: 7
+    ---
+    graph_first_second_third:
+        graph :@KernelLmx
+        first :@char
+        second :@char
+        third :@char
+        return: @KernelLmx
+        # the Structure that the names lead to, 0 where one is not there; third may be 0
+        node:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            at :@KernelLmx graph
+            each :int 0
+            while: each < 3
+                name :@char first
+                if: each = 1
+                    name := second
+                if: each = 2
+                    name := third
+                if: name != 0
+                    found :@@ Walk\arena_named_to_ref_ref\found(arena at Names\arena_bytes_count\find(arena name Memory\text\measure(name)))
+                    if: found = 0
+                        return: 0
+                    at := (cast: (@KernelLmx) found@)
+                each := each + 1
+            return: at
+    ---
+    method_from:
+        method :@KernelLmx
+        from :@KernelLmx
+        return: int
+        # the number of `return:` of method becomes that of from
+        given:
+            to :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) method\storage))[0])
+            of :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) from\storage))[0])
+            if: length(to) != 1U || length(of) != 1U
+                return: 1
+            slots :@@ (cast: (@@) to\storage)
+            slots[0] := ((cast: (@@) of\storage))[0]
+            return: 0
+    ---
+    method_number:
+        method :@KernelLmx
+        return: int
+        # what a run of the interpreter gives for method, -1 where it gives nothing
+        interpreted:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: -1
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena method\parent method 0 value @rule 0 0)
+            answer :int -1
+            if: flow = Interpreter\flows\returned
+                answer := (cast: (int) value\magnitude)
+            Memory\address\free(value)
+            return: answer
+    ---
+    return: int
+    run:
+        graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+        # a call of each, so that the program holds them
+        if: HandedTop\go() != 7 || HandedNew\go() != 8 || HandedAsks\top() != 7 || inner\go() != 7
+            return: 1
+        @KernelLmx:
+            top := InterpreterHanded\graph_first_second_third\node(graph "HandedTop" "go" 0)
+            new := InterpreterHanded\graph_first_second_third\node(graph "HandedNew" "go" 0)
+            asks := InterpreterHanded\graph_first_second_third\node(graph "HandedAsks" "top" 0)
+            within := InterpreterHanded\graph_first_second_third\node(graph "InterpreterHanded" "inner" "go")
+        if: top = 0 || new = 0 || asks = 0 || within = 0
+            return: 2
+        if: InterpreterHanded\method_from\given(top new) != 0 || InterpreterHanded\method_from\given(within new) != 0
+            return: 3
+        if: InterpreterHanded\method_number\interpreted(within) != 8
+            return: 4
+        if: InterpreterHanded\method_number\interpreted(top) != 8
+            return: 5
+        # the machine code stands as it was made
+        if: HandedTop\go() != 7 || inner\go() != 7
+            return: 6
+        # what the handed method calls is called by its machine code where the program holds a row of it
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        wanted :int 8
+        if: Tables\arena_key\native(arena top) != 0
+            wanted := 7
+        if: InterpreterHanded\method_number\interpreted(asks) != wanted
+            return: 7
+        return: 0
+end: InterpreterHanded

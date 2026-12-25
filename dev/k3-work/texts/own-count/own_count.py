@@ -8,10 +8,16 @@ for l in open(os.path.join(root,'tools/lmx_dev/acceptance_cases.tsv'),encoding='
     f=l.rstrip('\n').split('\t')
     if len(f)>3 and not l.startswith('#'): table[f[0]]=f
 tests=os.path.join(root,'lmx-dev/kernel-3/tests')
+MODES='immutable|independent|const|dynamic|required'
+def named_in(s):
+    # the names of a file's top level, and those that stand under a line of a mode, `immutable:`, one step in
+    names=re.findall(r'^([A-Za-z_][A-Za-z0-9_]*):',s,re.M)
+    for block in re.findall(r'^(?:%s):[ ]*\n((?:(?:[ ].*)?\n)+)'%MODES,s,re.M): names+=re.findall(r'^    ([A-Za-z_][A-Za-z0-9_]*):',block,re.M)
+    return [n for n in names if n not in MODES.split('|')]
 tops={}; text={}
 for p in glob.glob(tests+'/*.lm2'):
     s=open(p,encoding='utf-8').read(); text[p]=s
-    for m in re.findall(r'^([A-Za-z_][A-Za-z0-9_]*):',s,re.M):
+    for m in named_in(s):
         if m not in ('include','import','end','external','const','layout','types','os'): tops.setdefault(m,p)
 def named_c(path,out,case):
     # the C files that the case is built with stand in CASE.sources beside it; the wrapped case is built with the same
@@ -22,7 +28,7 @@ def beside(path,out):
     if os.path.dirname(path)==tests: return
     for p in glob.glob(os.path.dirname(path)+'/*.lm2'):
         s=open(p,encoding='utf-8').read(); text[p]=s
-        for m in re.findall(r'^([A-Za-z_][A-Za-z0-9_]*):',s,re.M):
+        for m in named_in(s):
             if m not in ('include','import','end','external','const','layout','types','os'): tops[m]=p
     todo=[path]; done=set()
     while todo:

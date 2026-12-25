@@ -1,0 +1,2 @@
+c_pointer_result	c_pointer_result.lm2	CPointerResult\run	0	mac: the interpreter takes the pointer that a call of C returns, of a TYPE the registry does not hold, and passes it back to C
+c_name_value	c_name_value.lm2	CNameValue\run	0	the value of a C name in the interpreter: macros (INT_MAX, LONG_MAX, UINT_MAX, DBL_EPSILON, CHAR_BIT), the errno variable, four places and five operations; guards (c.stdout, a C pointer plus 1) compile and the interpreter refuses them with words

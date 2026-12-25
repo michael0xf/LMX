@@ -87,3 +87,14 @@ What stops those one or two short first: a local declaration (36), a cast (16), 
 **416 of 1035 methods (407 before), whole programs 10 of 103 as before; none lost.** What stops the programs one or two methods short now: a call of a compiled
 method (65), pointer locals 4, casts 0. Also mended: a formal written as a declaration (`x :@KernelLmx`, the way `lm0_graph` stands) was skipped by the plain
 entry while the C function takes it; it is taken now. Still not taken: two names in one pointer formal (`@T: x y`).
+
+## Slice 3, step 2: compiled methods by their rows, string literals (the same 190 texts)
+
+мера: эмиттер достигнут тестовой дорогой (L1 текстом, прочитан второй раз), это не дорога работающего приложения.
+
+**Whole programs 10 → 24 of 103 (4 before all of this); methods 416 → 567 of 1035.** The first form that stops each of the other 79 programs (and how many
+have it at all): a record field `x\field` 24 (32); address-of `@` 18 (22); a call still refused 15 (25); a local declaration 8 (13); the plain entry's
+formals or result 5 (14). Next: record fields (step 3 of SLJIT-SLICE3.md), offsets from the L1 unit's `struct:` blocks.
+
+Mended on the way: a row table is walked by the struct the C prints (`c.lm_native_row`), not the kernel's mirror, and a row with no path is skipped (both
+crashed the census on 8 texts).

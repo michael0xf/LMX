@@ -1,1 +1,1 @@
-sljit_fields	sljit_fields.lm2	SljitFields\run	0	packages: sljit; SLJIT: fields of kernel records, C, interpreter and SLJIT; a kernel field without a place stays an open case (15)
+sljit_addresses	sljit_addresses.lm2	SljitAddresses\run	0	packages: sljit; SLJIT: the address of a local, a formal and an element, C, interpreter and SLJIT

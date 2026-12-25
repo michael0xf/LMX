@@ -123,6 +123,20 @@ type». So before tier 1 lets an address escape: the list of every consumer of t
 the target (one field by index; the count; all the fields; the storage whole). Asked of finder. For each that leans
 on the count: it takes the count from the target's header at run, or it refuses a tier-1 candidate.
 
+**The list is in: dev/k3-work/finder/MODEL-READS-20261225.tsv (f65788981), 47 calls. The condition is met today.**
+- Through a `@M` pointer the walk reads ONE FIELD BY INDEX (`pointed_field`, walk.lm2 :19819, :19834; the index is
+  taken at :20933-20941 by a scan of the place's Model for the name) or only the address and the TYPE (all 28 calls
+  of `of_type`, the 6 of `admits`).
+- The consumers that read the count or all the fields — the whole assignment (:1687), the copy into an element
+  (:1346, :1380), the duplicate (:2813) — take two DECLARED Structures or elements, never a `@M` pointer (:1398 «takes
+  a declared Structure or another element»); and their copy at run (arrays.lm2 :416-437) goes to the shorter of the
+  two lengths read from the headers, so it cannot run past either.
+So tier 1 lets nothing read a longer candidate wrongly. The rule for whoever writes a NEW consumer of a whole target
+through a `@M` pointer: the count comes from the target's header at run, never from the Model.
+What the list also shows for tier 2: `pointed_field` finds the index, and checks «a field with no value behind a
+pointer», in the Structure it is handed as the place's Model. Handed the CANDIDATE there, it writes the candidate's
+index and looks at the candidate's field — rule 1 as it stands, in the code that exists.
+
 ## e086 is not carried by slice 1 (CORRECTED)
 
 The first text counted e086 under tier 1. Its lines are in the ROOT: `priorities_data :@PrioritiesTemplate
@@ -138,6 +152,13 @@ interpreter.lm2 :1395: a path through a pointer steps to the Structure the point
 (`state\stepped_to := (cast: (@KernelLmx) given_place)`). If the next step then selects by NAME in that Structure,
 the interpreter gives T01's answer with no new mechanism, and owes only rule 1's check that the name is one of the
 declared Model's. I did not read past :1397; the case T01 by the interpreter settles it.
+
+Confirmed by finder (MODEL-READS, point 3): the next step is found by NAME — `based` (:1418-1433) calls
+`state_base_step_to_ref_lmx\reached` (:626), then `walked` (:841) calls `state_owner_name_offset_type_to_int\field`
+(:1200) on the record of the Structure the pointer holds; no index from the Model is used. What is not yet known:
+whether the interpreter's own admission (`differs` at :3097, :3394, :5508) refuses `@Scrambled` into
+`:@CoordinateModel` as the walk does; the case T01 by the interpreter shows it, and if it does, rule 2 goes there
+too.
 
 ## Left open, and why
 

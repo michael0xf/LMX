@@ -1650,3 +1650,39 @@ the author, 3 Dec).
    place filled once per activation; an untyped block is only an expression under a name.
 Coordination asked: the finding of the block by its name stands on coder's one stateless function F where the name
 is static — no third resolution of names.
+
+## 43. A Structure's address into an element of `[2]Model` (25 Dec; Opus's question on refused_structure_element; D where marked; nothing run)
+
+`xs :[2]Model`, `xs[1] := @Model`: today 15. No Structure is held by value in the language: the author, 19 Dec —
+«В L2 я не помню никаких вложений по значению сожней чем примитивы, тольо массивы присавиваются копированием
+storage»; grammar 4.1 «declares a Structure, not variables of its type»; the guide 6.2 `arr :[]Model [@Model @Model]`
+— «References to Model retain the same target». The element is a slot with a reference. The store is decided by
+the right side's form, both rows of the table of 11.3: `@Model` — «Store the admitted address»; a declared
+Structure NAME — «Its fields are assigned by position» (what walk.lm2 :7920 does). So the kernel lacks the first
+row for an element; 15 is honest today, 0 is due, the comment «copy» is wrong. Case: after the store `xs[1]\n` is
+7, `xs[1]\n := 9` makes `Model\n` 9, `xs[0]` untouched.
+Kept as a point, asked of nobody (D): the kernel makes an instance per element at the declaration (walk.lm2 :6906,
+interpreter.lm2 :2905) and calls it «held by value»; 12.1 says «no own initializer» and «does not guarantee
+zero-filled storage», and «A structural element is nested under its Array» speaks of the parent. The journal's
+`myStruct[0] := templates[0]` (30 Nov) was cut on 25 Dec; what stands of 1 Dec: an address store with no copy is
+the operation of `[]@`.
+
+## 44. A computed field read by a path from outside (25 Dec; Opus's question on computed_field; D where marked)
+
+`S\j` with `j :int g\two()`, read in another method: today 15. finder's «2 is due» is wrong. :980: «An explicit
+path reads the selected field, including the record of a computed declaration, without executing it … `D\x`
+addresses the original graph.» 7.6.2 (:1233) «It runs in the frame if the initial value of `j` is needed» is about
+a call's own place (the author, 23 Dec: «Да, вычисляется в кадре при вызове»). So the test's comment is right;
+LAZY-DECLARED-VALUE neither covers it nor needs a slice. Code (D): 11 — the use is refused (no conversion of a
+declaration's record into `int`); 15 would promise a form the book excludes. Due beside it: `d :lmx S\j` takes the
+record and calls nothing; `S\i` with `i :int (2 * 3)` reads 6. The neighbour not to merge: an UNTYPED block read by
+a path in an expression is computed at each occurrence (section 42).
+
+## 45. A name of C under a cast (25 Dec; mac-opus; D)
+
+Where `c.N` is the direct operand of a cast, the row the program carries is THAT CAST, `(T)(N)`, its TYPE the
+cast's: no probes; it compiles exactly when the native line does. Covers a cast to a pointer (his case,
+`(cast: (@KernelNativeRow) c.lm_native_rows)`) and a cast to a number's TYPE, where N may be a pointer by C
+(`(cast: (uintptr_t) c.environ)`), so a cast must not be counted as «a place of a number's TYPE» for the three
+probes; and one `(uintptr_t)(N)` must not serve an integer cast (a negative floating N). One row a name and a
+target TYPE.

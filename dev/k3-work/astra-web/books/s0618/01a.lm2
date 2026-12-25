@@ -1,0 +1,17 @@
+Percent:
+    T :lmx
+    T: left right
+    return: T
+    addPercent:
+        return: left + left * right / 100
+Binary:
+    left :int 1
+    right :int 1
+sys.operators:
+    item_1:
+        operation :@ @(Percent\addPercent)
+        template :lmx @Binary
+Probe:
+    return: int
+    run:
+        return: 80 Percent\addPercent 5

@@ -1,0 +1,16 @@
+Producer:
+    calls :int 0
+    return: int
+    make:
+        \calls += 1
+        return: 5
+Read:
+    x :int
+    return: int
+    value:
+        return: x
+Probe:
+    return: int
+    run:
+        n :int Read\value(5)
+        return: n + 10 * Producer\calls

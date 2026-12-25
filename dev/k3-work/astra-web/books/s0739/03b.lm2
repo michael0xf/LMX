@@ -1,0 +1,9 @@
+Probe:
+    return: int
+    run:
+        throws: copy(@(splice\throws)) ReceiverIndex
+        a :[]int [1 2 3]
+        addition :[]int [9]
+        result :@[]int splice(@a, 1, 2, @addition)
+        a[0] := 5
+        return: 10 * length(result) + result[0]

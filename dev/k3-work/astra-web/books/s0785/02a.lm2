@@ -1,0 +1,8 @@
+Probe:
+    return: int
+    run:
+        throws: copy(@`[\]`\throws) ReceiverIndex
+        a :[2][2]double [1.0 0.0 0.0 1.0]
+        b :[2][2]double [1.0 2.0 2.0 4.0]
+        x :[2][2]double (a [\] b)
+        return: x[3] = 4.0

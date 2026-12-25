@@ -1,0 +1,5 @@
+S: 2 + 3
+Probe:
+    return: int
+    run:
+        return: 10 * S

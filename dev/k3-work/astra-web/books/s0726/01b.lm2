@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        name :[]char "*"
+        return: sys.priority(name) = sys.priority("+")

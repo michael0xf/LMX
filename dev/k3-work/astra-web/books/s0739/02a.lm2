@@ -1,0 +1,18 @@
+Sum:
+    int: total item
+    return: int
+    add:
+        return: total + item
+Probe:
+    return: int
+    run:
+        throws: copy(@(scanl\throws)) ReceiverIndex
+        items :[]int [2 3]
+        seed :int 1
+        values :@[]@ scanl(@items, @seed, @(Sum\add))
+        if: length(values) != 3
+            return: 0
+        first :@int values[0]
+        middle :@int values[1]
+        last :@int values[2]
+        return: first@ * 10 + middle@ + last@

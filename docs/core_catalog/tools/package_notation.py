@@ -10,20 +10,34 @@ such names in ``local_roots`` rather than treating them as package references.
 """
 from __future__ import annotations
 
+from pathlib import Path
 import re
 
 
 # package_plan.lmx supplies the 26 C-library roots; core/README.ru.md supplies
 # call, graph, maybe, message, pattern and result. Current language rules also
 # name the sys, c and py service families.
-PACKAGE_ROOTS = frozenset("""
+_LIBRARY_ROOTS = frozenset("""
 archive astro audio c call code control crypto db document fs geo graph hash
 image io math maybe message ml net number orbit os pattern py random result
 sensor seq sys tensor text ui video standard catalogue door mcp wwm
 """.split())
 
 # Foreign doors are one lexer atom (`c.sqrt`, `py.math.sqrt`), not ``c\…`` paths.
-CODE_MIGRATION_ROOTS = PACKAGE_ROOTS - frozenset({"c", "py"})
+_CATALOGUE = Path(__file__).resolve().parents[1]
+
+
+def _catalogue_file_roots() -> frozenset[str]:
+    """File names of bindings/ and bindings/extensions/: a package is a connected file."""
+    names = set()
+    for folder in (_CATALOGUE / "bindings", _CATALOGUE / "bindings" / "extensions"):
+        names.update(path.stem for path in folder.glob("*.lm2"))
+    return frozenset(name for name in names if name.isidentifier())
+
+
+# The one set of known file roots: the library roots and the file names above.
+# Every road of package_code reads it at call time; a caller may pass its own set.
+PACKAGE_ROOTS = _LIBRARY_ROOTS | _catalogue_file_roots()
 
 # Names that collide with kernel roots in examples (locals, not package imports).
 STRUCTURAL_LOCAL_ROOTS = frozenset({"result", "message"})
@@ -41,14 +55,25 @@ _GROUP_BIND = re.compile(r"\(([^()\n]*)\)\s*:=")
 _PORTS = re.compile(r"(?<![\w])@:\s*([A-Za-z_][\w]*(?:\s+[A-Za-z_][\w]*)*)")
 _QUOTED = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|`(?:\\.|[^`\\])*`')
 
-_ROOT_MIGRATE = "(?:" + "|".join(sorted(CODE_MIGRATION_ROOTS)) + ")"
-_REFERENCE = re.compile(r"(?<![\w.\\/])" + _ROOT_MIGRATE + r"\\(?=[A-Za-z_*])")
+_PATTERNS: dict = {}
+
+
+def _reference_pattern(roots):
+    """Package references of one set of known file roots; the foreign door atoms c and py are not migrated."""
+    key = frozenset(roots)
+    if key not in _PATTERNS:
+        names = "|".join(re.escape(name) for name in sorted(key - {"c", "py"}))
+        _PATTERNS[key] = re.compile(r"(?<![\w.\\/])(?:" + names + r")\\(?=[A-Za-z_*])")
+    return _PATTERNS[key]
+
+
+def _code_pattern(roots):
+    return re.compile(
+        r'''(?P<literal>"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)'''
+        r"|(?P<comment>\#(?:[ \t]|$)[^\n]*)"
+        r"|(?P<reference>" + _reference_pattern(roots).pattern + r")", re.MULTILINE)
 # C doors are a leading atom ``c.name``. A path step ``...\c\field`` is not a door.
 _C_DOOR_BACKSLASH = re.compile(r"(?<![\w.`/\\])c\\([A-Za-z_*][\w]*)")
-_CODE = re.compile(
-    r'''(?P<literal>"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)'''
-    r"|(?P<comment>\#(?:[ \t]|$)[^\n]*)"
-    r"|(?P<reference>" + _REFERENCE.pattern + r")", re.MULTILINE)
 
 
 def is_public_package_root(root: str) -> bool:
@@ -68,7 +93,7 @@ def published_text(text):
     written in a source line is ``archive.lzma_sdk\\case\\...``. A path step
     named ``c`` is left alone.
     """
-    return _REFERENCE.sub(lambda match: match.group(0)[:-1] + ".", text)
+    return _reference_pattern(PACKAGE_ROOTS).sub(lambda match: match.group(0)[:-1] + ".", text)
 
 
 def source_path(path):
@@ -79,7 +104,7 @@ def source_path(path):
 
 def package_type(requirement):
     """Format package references within an already selected TYPE expression."""
-    return _REFERENCE.sub(lambda match: match[0][:-1] + ".", requirement)
+    return _reference_pattern(PACKAGE_ROOTS).sub(lambda match: match[0][:-1] + ".", requirement)
 
 
 _PREFIX_BINDING = re.compile(
@@ -170,8 +195,12 @@ def rewrite_roots(code, names):
     return tokens.sub(spell, code)
 
 
-def package_code(code, *, local_roots=(), shadow_toplevel=True):
-    """Migrate legacy paths. A declared local has no effect on dotted names."""
+def package_code(code, *, local_roots=(), shadow_toplevel=True, known_roots=None):
+    """Migrate legacy paths. A declared local has no effect on dotted names.
+
+    known_roots is the set of file roots to migrate; the default is PACKAGE_ROOTS, read at call time.
+    """
+    roots = PACKAGE_ROOTS if known_roots is None else frozenset(known_roots)
     declared = declared_local_roots(code, shadow_toplevel=shadow_toplevel)
     keep = frozenset(local_roots) | declared | STRUCTURAL_LOCAL_ROOTS
     code = restore_foreign_door_atoms(code, local_roots=keep)
@@ -188,4 +217,4 @@ def package_code(code, *, local_roots=(), shadow_toplevel=True):
             return match[0]
         return root + "."
 
-    return _CODE.sub(rewrite, code)
+    return _code_pattern(roots).sub(rewrite, code)

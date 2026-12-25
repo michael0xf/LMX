@@ -1,0 +1,125 @@
+include: "<poll.h>"
+include: "<string.h>"
+include: "<stdio.h>"
+include: "<vterm.h>"
+
+SessionCheck:
+    terminal:
+        return: int
+        screen:
+            vt :@c.VTerm MixaVTerm\size\fit(0 6 28)
+            if: vt = 0
+                return: 10
+            # CSI and a UTF-8 scalar split across separate reads.
+            first :@char "base\x1b[?1049h\x1b[2J\x1b[3;"
+            MixaVTerm\transfer\received(vt first c.strlen(first))
+            MixaVTerm\transfer\received(vt "5H" 2U)
+            word :@char "Я"
+            MixaVTerm\transfer\received(vt word 1U)
+            MixaVTerm\transfer\received(vt word + 1U 1U)
+            y :int 0
+            x :int 0
+            MixaVTerm\cursor\read(vt @y @x)
+            line :[256]char
+            n :size_t MixaVTerm\line\read(vt 2 28 @line[0] 255U)
+            line[n] := 0
+            if: y != 2 || x != 5 || c.strcmp(@line[0] "    Я") != 0
+                return: 11
+            MixaVTerm\transfer\received(vt "\x1b[6n" 4U)
+            n := MixaVTerm\transfer\outgoing(vt @line[0] 255U)
+            line[n] := 0
+            if: c.strcmp(@line[0] "\x1b[3;6R") != 0
+                return: 12
+            MixaVTerm\transfer\received(vt "\x1b[?1049l" 8U)
+            n := MixaVTerm\line\read(vt 0 28 @line[0] 255U)
+            line[n] := 0
+            MixaVTerm\release\close(vt)
+            if: c.strcmp(@line[0] "base") != 0
+                return: 13
+            c.puts("VT alternate screen, split UTF-8 and CSI, cursor and replies OK")
+            return: 0
+    probe:
+        id :int
+        row :int
+        word :@char
+        return: int
+        # A negative row waits for termination. Otherwise wait for output.
+        observed:
+            turns :int 0
+            while: turns < 400
+                NcSessions\tick\pump()
+                if: row < 0
+                    if: NcSessions\job\alive(id) = 0
+                        return: 1
+                else:
+                    if: c.strstr(NcSessions\screen\line(id row) word) != 0
+                        return: 1
+                c.poll(0 0U 5)
+                turns += 1
+            return: 0
+    start:
+        return: int
+        jobs:
+            if: NcSessions\launch\start("missing" "cat" 1 20 68) != -1
+                return: 20
+            if: NcSessions\launch\start("." "uname" 0 20 68) != 0
+                return: 21
+            if: SessionCheck\probe\observed(0 -1 "") = 0 || c.strcmp(NcSessions\text\log(1) "[exit 0]") != 0
+                return: 22
+            a :int NcSessions\launch\start("." "cat -n" 1 20 68)
+            b :int NcSessions\launch\start("." "less -c example.txt" 1 20 68)
+            if: a <= 0 || b <= a || NcSessions\tick\count() != 2
+                return: 23
+            if: NcSessions\index\id(0) != a || NcSessions\index\id(1) != b || NcSessions\index\id(2) != -1
+                return: 24
+            if: NcSessions\launch\start("." "wc -l" 0 20 68) != 0 || NcSessions\launch\start("." "cat" 0 20 68) != -1
+                return: 25
+            if: NcSessions\input\send(0 "Строка\n") != 0 || NcSessions\job\eof(0) != 0
+                return: 26
+            if: NcSessions\input\send(a "Привет") != 0 || NcSessions\keyboard\send(a 1 0 0) != 0
+                return: 27
+            if: SessionCheck\probe\observed(0 -1 "") = 0 || c.atoi(NcSessions\text\log(2)) != 1
+                return: 28
+            if: SessionCheck\probe\observed(a 1 "Привет") = 0 || SessionCheck\probe\observed(b 0 "include:") = 0
+                return: 29
+            if: NcSessions\job\x(a) != 0 || NcSessions\job\y(a) != 2
+                return: 30
+            if: NcSessions\fit\resize(24 80) != 0 || c.strcmp(NcSessions\screen\line(a 0) "Привет") != 0
+                return: 31
+            if: NcSessions\input\send(b "q") != 0 || SessionCheck\probe\observed(b -1 "") = 0
+                return: 32
+            if: NcSessions\job\alive(b) || NcSessions\job\stop(b) != -1 || NcSessions\index\id(0) != a
+                return: 33
+            third :int NcSessions\launch\start("." "read x && stty size && cat" 1 20 68)
+            if: third <= b || NcSessions\input\send(b "x") != -1 || NcSessions\fit\resize(23 70) != 0
+                return: 34
+            NcSessions\input\send(third "size\r")
+            if: SessionCheck\probe\observed(third 1 "23 70") = 0 || NcSessions\job\stop(third) != 0
+                return: 35
+            if: NcSessions\job\eof(a) != 0 || SessionCheck\probe\observed(a -1 "") = 0 || NcSessions\tick\count() != 0
+                return: 36
+            c.puts("pipe stdin, two PTYs, resize, retained screen, stale id, EOF and stop OK")
+            if: NcSessions\launch\start("." "printf '\\033[2Jfinal'" 0 20 68) != 0
+                return: 37
+            if: SessionCheck\probe\observed(0 -1 "") = 0
+                return: 38
+            at :int NcSessions\tick\lines() - 2
+            if: c.strcmp(NcSessions\text\log(at) " [2Jfinal") != 0
+                return: 39
+            n :int 0
+            while: n < 511
+                NcSessions\note\append("older")
+                n += 1
+            NcSessions\note\append("latest")
+            if: NcSessions\tick\lines() != 512 || c.strcmp(NcSessions\text\log(511) "latest") != 0
+                return: 40
+            c.puts("bounded transcript, control filtering and partial final line OK")
+            return: 0
+        run:
+            code :int SessionCheck\terminal\screen()
+            if: code = 0
+                code := SessionCheck\start\jobs()
+            NcSessions\tick\close()
+            if: code != 0
+                c.printf("sessions: check %d failed\n" code)
+            return: code

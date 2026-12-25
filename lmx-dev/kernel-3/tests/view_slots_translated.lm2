@@ -1,0 +1,47 @@
+# AN EDIT OF THE GRAPH IS SEEN BY THE NEXT EXPLICIT TRANSLATION (25 December 2026; the author: a change that concerns compiled code goes into it only by an explicit compilation, at `endturn`): a text is read,
+# translated without a refusal; then the slot of `a` is given the record of `b`, and the same graph is translated again: `S\a` names no field now and is refused, as the interpreter refuses it. The code made
+# by the second translation is not put into the running program: that is not written yet. The number of the case that failed, 0 where all are right
+ViewSlotsTranslated:
+    import: @layout
+    graph_name:
+        graph :@KernelLmx
+        name :@char
+        return: @KernelLmx
+        node:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            found :@@ Walk\arena_named_to_ref_ref\found(arena graph Names\arena_bytes_count\find(arena name Memory\text\measure(name)))
+            if: found = 0
+                return: 0
+            return: (cast: (@KernelLmx) found@)
+    ---
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "S:\n    a :int 1\n    b :int 2\nPeeker:\n    return: int\n    read:\n        return: S\\a * 10 + S\\b\nPeeker\\read()\n"
+        text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena text)
+        if: graph = 0
+            return: 1
+        before :@KernelLmx sys.translate(graph)
+        if: before = 0
+            return: 2
+        answer :@SysTranslateFields (cast: (@SysTranslateFields) before\storage)
+        if: length(answer\errors) != 0U
+            return: 3
+        s :@KernelLmx ViewSlotsTranslated\graph_name\node(graph "S")
+        if: s = 0 || length(s) != 2U
+            return: 4
+        slots :@@ (cast: (@@) s\storage)
+        slots[0] := slots[1]
+        after :@KernelLmx sys.translate(graph)
+        if: after = 0
+            return: 5
+        answer := (cast: (@SysTranslateFields) after\storage)
+        if: length(answer\errors) = 0U
+            return: 6
+        errors :@@ (cast: (@@) answer\errors\storage)
+        first :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) errors[0])\storage)
+        if: first\rule != 0
+            Platform.text_count\line((cast: (@char) first\rule\storage) length(first\rule))
+        return: 0
+end: ViewSlotsTranslated

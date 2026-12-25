@@ -771,3 +771,11 @@ cast_address_width	cast_address_width.lm2	CastAddress\run	0	an address cast to i
 interpreter_method	interpreter_method.lm2	InterpreterMethod\run	0	in the interpreter `(n)m(…)` calls the occurrence of that number and refuses one that is not there; `@X\a` as a value is the address
 interpreter_no_value	interpreter_no_value.lm2	InterpreterNoValue\run	0	a method that ends without return: or leaves by a bare return gives no value: the call goes, a use of the value is refused
 registration_walk	registration_walk.lm2	RegistrationWalkCheck\run	0	a Thread whose graph holds one field, filled before it is registered, is taken: the walk does not follow a parent that is the root record of the arena of its own record; a reference into a stranger's arena is refused as before
+interpreter_context_type	interpreter_context_type.lm2	InterpreterContextType\run	0	context: x :T in the interpreter: T is the TYPE of the argument or of the place of the caller, and return: T has it (LMX_semantics 17.3.5)
+interpreter_slot_view	interpreter_slot_view.lm2	InterpreterSlotView\run	0	slots :@[]@ @S in the interpreter: the addresses that the slots of a Structure hold are read and replaced
+view_slots_translated	view_slots_translated.lm2	ViewSlotsTranslated\run	0	an edit of a slot is seen by the next explicit translation of the graph: the path that names no field now is refused
+translate_own_initial	translate_own_initial.lm2	TranslateOwnInitial\run	0	a line of the top level declared by a call: sys.translate gives its answer or a refusal by words, and never falls
+bigint_element_read	../programs/bigint_element_read.lm2	-	134	packages: numbers; a bigint of an Array never given a value is read: the program ends by words
+bigint_element_interpreted	../programs/bigint_element_interpreted.lm2	-	134	packages: numbers; the same in the interpreter
+refused_return_type	../programs/refused_return_type.lm2	RefusedReturnType\run	refused:11	a return of a TYPE word is no value
+interpreter_path	interpreter_path.lm2	InterpreterPath\run	0	in the interpreter a path goes through a pointer member of a Structure, is begun by an element of an Array of pointers, and the head path `(n)int` picks the n-th declaration or group of the TYPE

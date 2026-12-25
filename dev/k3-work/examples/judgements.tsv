@@ -13,3 +13,5 @@ e099	wrong class: 15, not 11 (group `return:`)
 g044	wrong class: 15, not 11 (pointer to an Array with no value)
 p_e099_inside	refused, as the book says
 g001	my program's fault: `\place` names no field of the lexical scope (LMX_semantics :420), the refusal is right
+e112	my reading: it reads a field of a copy by an explicit path, which reads no field (fable_pc, 24 December: the result of copy is only the frame's); read through a call it is copy_merge_frame
+e114	my reading: the same, for merge

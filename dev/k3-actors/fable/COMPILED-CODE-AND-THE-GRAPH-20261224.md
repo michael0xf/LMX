@@ -1113,3 +1113,44 @@ Earlier the same day on 214 (one translation of the kernel, 329 thousand asks, F
 mismatches 0; the twin of the walk's «group of declarations» check equal at the walk's three places; «list =
 scan» 0 of 19 749; records lost 0, extra 0; the case `import: Platform.*` with an own `text_code` above shows
 today's builder writing a record that F rightly does not.
+
+**The trial over the table and «the translator asks F first» (coder, 215, 25 Dec, his runs; interim).** With the
+trial tool (the search stops at the nearest declaration that is a place) all 947 rows give their own outcome:
+translated 842, refused as the table says 105, no other. The search stopped at a place in 50 rows; their C by both
+tools is being compared by the full road (his first attempt was void — the short road takes the kernel from the
+tool itself). The transition «the translator asks F first» (dev/k3-work/coder, ccab1c48d): the kernel's C
+byte-equal, generations equal; calls of one translation +3.35 % (2 288 → 2 365 M), peak 398 748 → 399 624 KiB.
+Asked: what the +3.35 % is made of (the old search still run after F — a price of the transition that must go —
+or F's own); what the 12 rows are between his 842/105 and fifth's 854/93 of the same table. Not done yet: «list
+AND scan» in the builder's pass, and the case «a name asked earlier, declared lower on the same level» — owed
+before the builder calls F.
+
+**F must answer through `import: @X` itself (ruled 25 Dec on coder's breakdown; D, mine).** His numbers: the +75 M
+calls (+3.3 %) of «the translator asks F first» are F's OWN price (asked 1.27 M times, about 60 calls an ask: the
+hash of the address 16.5 M, the search in the lists about 25 M, `is_word_byte` 9.9 M — a root test run before the
+search, moved after it); the old search saved only about 6 M where F answers. And on 928 thousand asks of 1.26 M F
+climbs to an `import`, retreats, and the translator searches again: F answers a quarter. The 12 rows between his
+842/105 and fifth's 854/93 are `refused_test_*`: the translator makes C and the check `test` stops the build (16/17)
+— refused AND with a product; both counts right (my guess of the cause was wrong).
+Ruling: the retreat before an import was scaffolding. By the book (:2935, :2937): an import exposes, where it is
+written, the ROOT constant declarations of its source — a Structure's name, a `const` place or reference, a name
+made by `name :: signature`; mutable places excluded, nested names not lifted; sources in written order; «An
+ambiguous reference needs a prefix». For F that is the level list of the imported Structure with a filter by kind:
+the level's own list → the import's sources in order → the climb. Proof by the same count: mismatches 0, the
+kernel's C byte-equal, the calls beside 2 288 and 2 365 M. `import: K.*` is a step of its own after it.
+Advice to Opus: lay the transition into the common kernel after this step, not now.
+
+**F answers through `import: @X` (coder, 215, 25 Dec, his runs).** Kernel count: mismatches 0 of 1.26 M; retreats
+before an import 928 955 → 10 382 (the rest `K.*`, of which 10 347 would have matched); the kernel's C byte-equal,
+generations equal; calls 2 288 M (today) → 2 323 M = +1.5 % (was +3.3 % at 2 365 M). Not zero because F finds the
+source itself (`layout`, not unique in the root, so not by the list) anew at nearly every ask; he memoises it for
+the pass. Ruled: the key of that memo is the `import` cell, not the source's name; the pass owns it. Zero is not
+required — one resolver is the author's condition, not a speed-up — but the rest is named by method.
+The other side: where today's builder gives up because of an import, F makes a record — 1 904 times in the kernel
+(`KernelLmx`, `StaticValue`, `P0Document`). Expected («more, with names»), and right by the zero mismatches if the
+builder asks at the same place with the same «who asks». Two cases of the BUILDER alone, owed as programs before
+it calls F: the import's source declared or connected BELOW the asking place (the record is made at the end of
+the build — the author's third condition); a name an import gives while a nearer own declaration of it stands
+lower in the text (the nearer wins though it is not there yet at the ask). When the builder switches: the kernel's
+C byte-equal, the table, and a number of the rows whose printed graph changes (`pair`, `sys.toLmx`).
+The plain mend «the search stops at the nearer place» is byte-equal too and goes as one change with mac-opus's.

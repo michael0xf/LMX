@@ -267,3 +267,12 @@ by its address (`import: @sys.platform`, `import: @math.cephes\case`); `sys.plat
 This replaces my «consequence 4» of the first section of 25 December (`Parser.*` for the whole of an included
 root): written before the file became the root. Now `parts.*` is the file, and `Parser` in it is opened by
 `import: @parts.Parser`.
+
+**DECIDED by the author (25 Dec, my chat, word for word): «каждый файл как корень по своему имени, wwm это просто
+endpoint на сервере».** No rule «a folder is a Structure of its files», no `wwm.branch\…`. Each of the ten files
+is a root by its own name, connected by `include` where used: `branch.MixBranch\…`, `store.MixData\…`. wwm.lm2 is
+a file like the others — an endpoint of the server, not a gatherer; its wrapper `wwm:` goes by the general rule.
+Nothing is laid into one file. Not asked and left as he wrote them: roots named otherwise than their files
+(`branch.lm2` → `MixBranch`). Relayed to Opus for the journal and to mac-numbers; the mechanical pass over the
+references inside the ten files is Opus's to give. To check with the kernel's `include`: a ring of includes among
+the ten.

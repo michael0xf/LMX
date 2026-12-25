@@ -1,0 +1,98 @@
+diff --git a/kernel-3/kernel/layout.lm2 b/kernel-3/kernel/layout.lm2
+index a7581c9..b384547 100644
+--- a/kernel-3/kernel/layout.lm2
++++ b/kernel-3/kernel/layout.lm2
+@@ -1186,6 +1186,8 @@ immutable:
+             # the root that the last import named (the Structure `layout` that `import: @layout` exposes), so that a name does not look for it again: the import word and the Structure it found
+             import_word :@KernelLmx
+             import_owner :@KernelLmx
++            # the words `copy` and `merge`, interned at the first search for a source of theirs
++            copy_word :@KernelLmx, merge_word :@KernelLmx
+             # what only a test sets (Unit prints lines for a shadow and nothing in the kernel): the lines are printed where lines is 1; source 1 prints the source of a statement that has no TYPE; stub 1 writes a
+             # stub that stops by name for a method whose form is not written; groups is the text of the groups the unit holds (words parted by a space or `;`, `*` for all but the registries), 0 for none
+             lines :int, source :int, stub :int
+diff --git a/kernel-3/kernel/walk.lm2 b/kernel-3/kernel/walk.lm2
+index c739e7a..2c1c5c7 100644
+--- a/kernel-3/kernel/walk.lm2
++++ b/kernel-3/kernel/walk.lm2
+@@ -280,6 +280,12 @@ immutable:
+                 arena :@KernelArena state\arena
+                 if: holder = 0 || holder\parent = 0
+                     return: 0
++                # a level whose index of names has neither word writes no such source: none of its cells is read (every name that is looked up asks every outer level)
++                if: state\copy_word = 0
++                    state\copy_word := Names\arena_bytes_count\intern(arena "copy" 4U)
++                    state\merge_word := Names\arena_bytes_count\intern(arena "merge" 5U)
++                if: Walk\state_container_name_to_int\absent(state holder state\copy_word) != 0 && Walk\state_container_name_to_int\absent(state holder state\merge_word) != 0
++                    return: 0
+                 cells :@@ (cast: (@@) holder\storage)
+                 gave :int 0
+                 at :size_t 0U
+diff --git a/kernel-3/kernel/writer.lm2 b/kernel-3/kernel/writer.lm2
+index ba9214d..6c6cdf6 100644
+--- a/kernel-3/kernel/writer.lm2
++++ b/kernel-3/kernel/writer.lm2
+@@ -1,4 +1,5 @@
+ include: "<stddef.h>"
++include: "<stdio.h>"
+ 
+ # sys\toLmx: the text of a graph in the base grammar, which sys\fromLmx reads into the same graph. The walk (kernel/graph_walk.lm2) says which cell comes next and
+ # writes nothing; this file is the writer of a form: lines, brackets, commas, the short form. A bracket stands exactly where the graph holds a group and nowhere else.
+@@ -140,15 +141,28 @@ immutable:
+             refusal:
+                 text@ := 0
+                 place@ := 0
++                # `sys.toLmx(@S)` prints S's graph (LMX_semantics :3006): its TYPEs and names are read by the arena the graph belongs to, the given arena takes the text alone. A graph of the
++                # running program stands in the Thread's arena
++                read :@KernelArena arena
++                if: structure != 0 && Arena\arena_address\held_value(arena (cast: (@byte) structure)) = 0
++                    current :@KernelLmx Thread\ref_lmx\current()
++                    if: current != 0
++                        of_thread :@KernelArena Thread\item_to_ref_KernelArena\arena(current)
++                        if: of_thread != 0 && Arena\arena_address\held_value(of_thread (cast: (@byte) structure)) != 0
++                            read := of_thread
++                    # a graph that neither holds would be read by a wrong arena: no text is made, said by words
++                    if: read = arena
++                        c.fputs("sys.toLmx: the graph stands in neither the given arena nor the Thread's; no text is made\n" c.stderr)
++                        return: Writer\failure\memory
+                 signs_count :size_t 0U
+-                signs :@ExpressionSign Operations\arena_to_ref_sign\table(arena @signs_count)
++                signs :@ExpressionSign Operations\arena_to_ref_sign\table(read @signs_count)
+                 if: signs = 0
+                     return: Writer\failure\memory
+-                list :@OperationList Operations\arena_signs_count_to_ref_list\open(arena signs signs_count)
++                list :@OperationList Operations\arena_signs_count_to_ref_list\open(read signs signs_count)
+                 if: list = 0
+                     Memory\address\free(signs)
+                     return: Writer\failure\memory
+-                failed :int Writer\arena_list\write(arena structure list text place saved)
++                failed :int Writer\arena_list\write(read arena structure list text place saved)
+                 Operations\list_to_int\release(list)
+                 # the list holds the table until it is released
+                 Memory\address\free(signs)
+@@ -156,6 +170,7 @@ immutable:
+         ---
+         arena_list:
+             arena :@KernelArena
++            into :@KernelArena
+             structure :@KernelLmx
+             list :@OperationList
+             text :@@KernelLmx
+@@ -194,7 +209,7 @@ immutable:
+                     if: state\page\failed != 0
+                         failed := state\page\failed
+                     else:
+-                        text@ := (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena state\page\out state\page\used))
++                        text@ := (cast: (@KernelLmx) Literal\arena_bytes_count\text(into state\page\out state\page\used))
+                         if: text@ = 0
+                             failed := Writer\failure\memory
+                 if: failed != 0 && state\walk != 0
+@@ -1262,7 +1277,7 @@ immutable:
+                 top[0] := (cast: (@) one)
+                 text :@KernelLmx 0
+                 place :@KernelLmx 0
+-                failed :int Writer\arena_list\write(state\page\arena root state\signs @text @place 0)
++                failed :int Writer\arena_list\write(state\page\arena state\page\arena root state\signs @text @place 0)
+                 if: failed != 0 || text = 0
+                     state\page\failed := failed
+                     return: 1

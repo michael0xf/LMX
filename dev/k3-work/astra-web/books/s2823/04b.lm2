@@ -1,0 +1,13 @@
+F:
+    x :@int
+    y :int
+    return: int
+    calc:
+        return: x@ + y
+Probe:
+    return: int
+    run:
+        v :int 5
+        fn :@ partial(@(F\calc), prefix := (@v))
+        v := 5
+        return: fn(2)

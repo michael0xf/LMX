@@ -1,4 +1,0 @@
-# The server of the service (tools/lmx_dev/server.py) is FastMCP: the normal `serve` start needs it.
-fastmcp==3.4.11
-# Optional Windows native-process support:
-pywin32==312; sys_platform == 'win32'

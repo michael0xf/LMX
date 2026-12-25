@@ -1,0 +1,4 @@
+callback_graph	callback_graph.lm2	CallbackGraph\run	0	qsort calls a method that reads the graph by its address: the entry asks the running Thread
+callback_foreign	callback_foreign.lm2	CallbackForeign\run	16	C calls such a method on a thread of its own: stopped by words
+callback_plain	callback_plain.lm2	CallbackPlain\run	7	a method that reads no graph is given by its own address, on any thread
+refused_callback_hidden	refused_callback_hidden.lm2	CallbackHidden\run	refused:15 a form is not written yet: method_ref_hidden order	the inputs of the method that calls C are handed by no address

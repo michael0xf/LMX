@@ -222,7 +222,7 @@
   }
   const controls = document.querySelector(".find-bar");
   const labels = [t("Previous page", "Предыдущая страница"), t("Scroll up", "Прокрутить вверх"),
-    t("Find previous", "Найти выше"), t("Search all project files", "Поиск по всем файлам проекта"), t("Search this document", "Поиск по документу"),
+    t("Find previous", "Найти выше"), t("Search the whole site", "Поиск по всему сайту"), t("Search this document", "Поиск по документу"),
     t("Find next", "Найти ниже"), t("Scroll down", "Прокрутить вниз"), t("Next page", "Следующая страница")];
   [...controls.querySelectorAll("input,button")].forEach((el, i) => {
     el.setAttribute("aria-label", labels[i]);
@@ -231,7 +231,7 @@
   controls.querySelector("[data-search-all]").addEventListener("click", async () => {
     const { searchPageUrl } = await import(new URL("site-search.mjs?v=50", htmlDir).href);
     const query = controls.querySelector("[data-find-input]").value.trim();
-    const destinationTitle = t("Search all project files", "Поиск по всем файлам проекта") + (query ? ": " + query : "");
+    const destinationTitle = t("Search the whole site", "Поиск по всему сайту") + (query ? ": " + query : "");
     location.href = navigationDestination(searchPageUrl(query, { htmlDir, language: lang }).href, { destinationTitle });
   });
   const languages = controls.querySelector(".language-switch");
@@ -943,7 +943,7 @@
       const { mountSiteSearch } = await import(new URL("site-search.mjs?v=50", htmlDir).href);
       const query = address.searchParams.get("q") || "";
       controls.querySelector("[data-find-input]").value = query;
-      const searchTitle = t("Search all project files", "Поиск по всем файлам проекта") + (query ? ": " + query : "");
+      const searchTitle = t("Search the whole site", "Поиск по всему сайту") + (query ? ": " + query : "");
       document.title = searchTitle + " · LMX";
       section.dataset.navigationTitle = searchTitle;
       section.dataset.navigationAddressable = "true";

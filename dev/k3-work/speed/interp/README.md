@@ -12,3 +12,8 @@ code (`code_deep_named`) 36 %; `Tables head_key_find` 10.5 %. Peak 1.36 GB: name
 
 **The second count's rows need `LMX_KERNEL_TEST_ROOT`**: without it lexer, parser_set, reader_check and walk_check end
 early with 1, and their times are no times of the rows.
+
+**family_types (25 December, evening):** kept answers of `is_type` per (group, label) under `binds` and a count of the
+run's own stores: 195 813 asks, 0 differences, 175 s -> 65-70 s on the kernel BEFORE 217. **Not wanted:** 217's
+marker-cheap already stops the deep walk for most labels (13-15 s by its tool). My base had been archived before 217
+reached main: take the tree AFTER checking what the tool in use was built from.

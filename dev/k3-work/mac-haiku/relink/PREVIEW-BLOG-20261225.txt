@@ -1,0 +1,56 @@
+== LMX_blog/2026-11-22.md:13  (1 link(s) on this line)
+before: ([запись](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/integer-arithmetic-contract-answered-20261122.md))
+after:  ([запись](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/q/integer-arithmetic-contract-answered-20261122.md))
+  rule 4: https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/integer-arithmetic-contract-answered-20261122.md -> https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/q/integer-arithmetic-contract-answered-20261122.md  [changes; row action: change; check: -; target: 6fed1308ba1c]
+
+== LMX_blog/2026-11-23.md:75  (1 link(s) on this line)
+before: Ответ автора на [вопрос исполнителя](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/native-l2-write-protection-answered-20261123.md) о записи в `const` под
+after:  Ответ автора на [вопрос исполнителя](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/q/native-l2-write-protection-answered-20261123.md) о записи в `const` под
+  rule 4: https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/native-l2-write-protection-answered-20261123.md -> https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/q/native-l2-write-protection-answered-20261123.md  [changes; row action: change; check: -; target: 6fed1308ba1c]
+
+== LMX_blog/2026-11-23.md:126  (2 link(s) on this line)
+before: [об этапах сборки](https://github.com/michael0xf/LMX/blob/4a196d8c8b77ee21153f02c05058437ec3efba0e/LMX_blog/2026-11-23.md#build-phases-and-levels) и [о границе приёмки](https://github.com/michael0xf/LMX/blob/4a196d8c8b77ee21153f02c05058437ec3efba0e/LMX_blog/2026-11-23.md#graph-test-native). Цитата дословная, с авторским написанием;
+after:  [об этапах сборки](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-23.md#build-phases-and-levels) и [о границе приёмки](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-23.md#graph-test-native). Цитата дословная, с авторским написанием;
+  rule 4: https://github.com/michael0xf/LMX/blob/4a196d8c8b77ee21153f02c05058437ec3efba0e/LMX_blog/2026-11-23.md#build-phases-and-levels -> https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-23.md#build-phases-and-levels  [changes; row action: change; check: -; target: 6fed1308ba1c]
+  rule 4: https://github.com/michael0xf/LMX/blob/4a196d8c8b77ee21153f02c05058437ec3efba0e/LMX_blog/2026-11-23.md#graph-test-native -> https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-23.md#graph-test-native  [changes; row action: change; check: -; target: 6fed1308ba1c]
+
+== LMX_blog/2026-11-30-data-and-assignment.md:41  (1 link(s) on this line)
+before: У `D\fptr := 0` тот же смысл для нулевого адреса. Формулировка о смене типа при обычном присваивании в заметке от 17 ноября относится к прежней редакции. [Запись от 17 ноября](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-17.md#assignment-changes-type) · [Действующий договор и проверки по режимам](../docs/spec/LMX_semantics.ru.md#receiver-replacement).
+after:  У `D\fptr := 0` тот же смысл для нулевого адреса. Формулировка о смене типа при обычном присваивании в заметке от 17 ноября относится к прежней редакции. [Запись от 17 ноября](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-17.md#assignment-changes-type) · [Действующий договор и проверки по режимам](../docs/spec/LMX_semantics.ru.md#receiver-replacement).
+  rule 4: https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-17.md#assignment-changes-type -> https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-17.md#assignment-changes-type  [changes; row action: change; check: -; target: 6fed1308ba1c]
+
+== LMX_blog/2026-12-23-sljit-beside-mcp.md:11  (1 link(s) on this line)
+before: Итог: компилировать умеет каждое приложение, в котором есть ядро, поэтому и MCP с SQLite встраивается в него же, а не живёт отдельно. Машинный код во время исполнения выпускает SLJIT: TinyCC в приложение не встраивается из-за лицензии. Прежние слова о SLJIT — [ноябрь 2026](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-23.md#fresh-changes-backends).
+after:  Итог: компилировать умеет каждое приложение, в котором есть ядро, поэтому и MCP с SQLite встраивается в него же, а не живёт отдельно. Машинный код во время исполнения выпускает SLJIT: TinyCC в приложение не встраивается из-за лицензии. Прежние слова о SLJIT — [ноябрь 2026](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-23.md#fresh-changes-backends).
+  rule 4: https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/2026-11-23.md#fresh-changes-backends -> https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/2026-11-23.md#fresh-changes-backends  [changes; row action: change; check: -; target: 6fed1308ba1c]
+
+== LMX_blog/2026-12-23-waiting-take-the-way-that-gains.md:3  (1 link(s) on this line)
+before: Слова автора в чате mac-opus (передал mac-opus, без изменений), о записи [17 декабря](https://github.com/michael0xf/LMX/blob/cee0525ae6d8/LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md):
+after:  Слова автора в чате mac-opus (передал mac-opus, без изменений), о записи [17 декабря](https://github.com/michael0xf/LMX/blob/a477a61504ca/LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md):
+  rule 2: https://github.com/michael0xf/LMX/blob/cee0525ae6d8/LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md -> https://github.com/michael0xf/LMX/blob/a477a61504ca/LMX_blog/2026-12-17-waiting-endturn-short-sleep-no-wake.md  [changes; row action: change; check: -; target: a477a61504ca]
+
+== LMX_blog/README.md:114  (1 link(s) on this line)
+before: [в коммите `4a196d8c8b77`](https://github.com/michael0xf/LMX/tree/4a196d8c8b77/LMX_blog); ссылки документов на
+after:  [в коммите `4a196d8c8b77`](https://gitlab.com/michael0xf/lmx/-/tree/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog); ссылки документов на
+  rule 4: https://github.com/michael0xf/LMX/tree/4a196d8c8b77/LMX_blog -> https://gitlab.com/michael0xf/lmx/-/tree/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog  [changes; row action: change; check: -; target: 6fed1308ba1c]
+
+== LMX_blog/README.md:116  (1 link(s) on this line)
+before: [в зафиксированной версии](https://github.com/michael0xf/LMX/tree/495e8435ede179ed6e6dd1c4a95d4f7445718317/LMX_blog),
+after:  [в зафиксированной версии](https://gitlab.com/michael0xf/lmx/-/tree/10f8124c11a08ce3d0064cb59e642eefe83f1e96/LMX_blog),
+  rule 4: https://github.com/michael0xf/LMX/tree/495e8435ede179ed6e6dd1c4a95d4f7445718317/LMX_blog -> https://gitlab.com/michael0xf/lmx/-/tree/10f8124c11a08ce3d0064cb59e642eefe83f1e96/LMX_blog  [changes; row action: change; check: -; target: 10f8124c11a0]
+
+== LMX_blog/README.md:117  (1 link(s) on this line)
+before: журнал до 2026-10-14 — [в архивном коммите](https://github.com/michael0xf/LMX/tree/0a764078/LMX_blog). Эти версии
+after:  журнал до 2026-10-14 — [в архивном коммите](https://gitlab.com/michael0xf/lmx/-/tree/b5ba91964caae3f48d49cb65f5c9fad8e255e1f6/LMX_blog). Эти версии
+  rule 4: https://github.com/michael0xf/LMX/tree/0a764078/LMX_blog -> https://gitlab.com/michael0xf/lmx/-/tree/b5ba91964caae3f48d49cb65f5c9fad8e255e1f6/LMX_blog  [changes; row action: change; check: -; target: b5ba91964caa]
+
+== LMX_blog/README.md:120  (1 link(s) on this line)
+before: месте стоит «[…]»; журнал до этой чистки — [в коммите `cee0525ae6d8`](https://github.com/michael0xf/LMX/tree/cee0525ae6d8/LMX_blog).
+after:  месте стоит «[…]»; журнал до этой чистки — [в коммите `cee0525ae6d8`](https://github.com/michael0xf/LMX/tree/a477a61504ca/LMX_blog).
+  rule 2: https://github.com/michael0xf/LMX/tree/cee0525ae6d8/LMX_blog -> https://github.com/michael0xf/LMX/tree/a477a61504ca/LMX_blog  [changes; row action: change; check: -; target: a477a61504ca]
+
+== LMX_blog/q/README.md:54  (1 link(s) on this line)
+before: Вопрос A3 закрыт ответом автора 2026-11-23: [answered-A3-root-own-reference-20261123.md](https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/answered-A3-root-own-reference-20261123.md).
+after:  Вопрос A3 закрыт ответом автора 2026-11-23: [answered-A3-root-own-reference-20261123.md](https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/q/answered-A3-root-own-reference-20261123.md).
+  rule 4: https://github.com/michael0xf/LMX/blob/4a196d8c8b77/LMX_blog/q/answered-A3-root-own-reference-20261123.md -> https://gitlab.com/michael0xf/lmx/-/blob/6fed1308ba1c662c1f75aa0765a2cb85fb1c3edd/LMX_blog/q/answered-A3-root-own-reference-20261123.md  [changes; row action: change; check: -; target: 6fed1308ba1c]
+

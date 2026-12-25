@@ -1,0 +1,12 @@
+# the journal's lines the author allowed (25 December 2026, Opus): links only, no quotations; line numbers at the dry run's commit
+LMX_blog/2026-11-22.md:13
+LMX_blog/2026-11-23.md:126
+LMX_blog/2026-11-23.md:75
+LMX_blog/2026-11-30-data-and-assignment.md:41
+LMX_blog/2026-12-23-sljit-beside-mcp.md:11
+LMX_blog/2026-12-23-waiting-take-the-way-that-gains.md:3
+LMX_blog/README.md:114
+LMX_blog/README.md:116
+LMX_blog/README.md:117
+LMX_blog/README.md:120
+LMX_blog/q/README.md:54

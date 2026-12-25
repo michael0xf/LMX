@@ -5,8 +5,8 @@
 # 4. No sentence in the books (refuse for good, to be confirmed): 'a pointer place takes a target of its Model's own layout' (6 sites, e093) and 'a group returned by a call, assigned to a group' (e099).
 # 5. Keyword-only, not verified: 161 form words have a sentence sharing 2-3 words; 74 have none by keyword search.
 # 6. Explicit refusal strings outside walk.lm2: 16 rows, 3 of them in the unwritten list (exit 15): include of a file (unit.lm2:289), entry of an address-taken method (unit.lm2:770), os: branch under default (unit.lm2:800).
-# 7. Acceptance rows with refused:15: 26; rows name the form in the message for 8, the rest print only the code.
-# 8. Forms with exit 15 and a book promise that the translator does not write yet: include: of a file (LMX_grammar, section 'include'), test: blocks (LMX_semantics 915, promised), the context chain (1733).
+# 7. Acceptance rows with refused:15: 26; 16 of them give the words of the refusal, 10 give only the code 15.
+# 8. Exit 15 forms that the books promise and the translator does not write yet: include: of a file (LMX_grammar.en.md:1093, anchor 61-path-steps), test: blocks (LMX_semantics anchor 915-analytical-checking-test), the context chain (anchor 75-matching-a-signature-and-using-its-labels).
 # 9. Nothing is verified by running a program here; the shortest texts are the example or test files, not minimized.
 # 10. Book line numbers in program headers (e074 cites LMX_semantics.en.md:635) are stale; the anchors above come from the current book.
 # NOT WRITTEN YET, main 3b2fe9b34 (kernel-3 kernel). Section 1: form words of walk's state_form_to_int\note (408 call sites, 241 words; walk.lm2). Section 2: explicit refusal strings (other files). Section 3: the 26 acceptance rows with exit 15.

@@ -1,5 +1,15 @@
 # The LMX language
 
+1. [Grammar](read.html?doc=grammar&lang=en) — how to write data, expressions and Mix markup.
+2. [Semantics](read.html?doc=semantics&lang=en) — values, types, calls and execution.
+3. [Semantics through examples](read.html?doc=guide&lang=en) — from declarations to changes in a running program.
+4. [Types and implementations](read.html?doc=operators%2Ftypes.en.md&lang=en) — primitive types and their implementation code.
+5. [Source code examples](examples.html?lang=en) — calls, binding, arrays, expressions and failure handling.
+6. [Language operators](operators.html?lang=en) — basic operators and a reference organized by group.
+7. [Comparative examples of design pattern implementations in LMX](patterns.html?lang=en)
+8. [Project repository](https://github.com/michael0xf/LMX)
+9. [LMX project documents](index.html?lang=en#project-documents)
+
 **Lingvamyxa (LMX)** supports **Live Programming**, the practice of changing a program while it runs. For example, a program can load another event handler and subscribe it to the same events as its existing handlers. LMX is implemented in LMX itself, a property known as **self-hosting**.
 
 In this example, two methods respond to the same event.
@@ -82,13 +92,4 @@ The comparison uses **GoF** (Gang of Four), the classic collection of 23 design 
 
 With explicit contracts, a type system, and pervasive low-level operations — such as taking an address (@) — the LMX implementations use 15% fewer non-whitespace characters in total than the Python implementations without optional type annotations (5,817 versus 6,870).
 
-## Language reference and examples
-
-1. [Comparative examples of design pattern implementations in LMX](patterns.html?lang=en)
-2. [Grammar](read.html?doc=grammar&lang=en)
-3. [Semantics](read.html?doc=semantics&lang=en)
-4. [Semantics through examples](read.html?doc=guide&lang=en)
-5. [Language operators](operators.html?lang=en)
-6. [API for agents](read.html?doc=agents&lang=en)
-7. [Building a microservice](read.html?doc=microservice&lang=en)
-8. [All project documents](index.html?lang=en#project-documents)
+[Comparative examples of design pattern implementations in LMX](patterns.html?lang=en).

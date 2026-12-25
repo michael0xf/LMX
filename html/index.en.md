@@ -18,14 +18,6 @@ The [bootstrap kit](https://github.com/michael0xf/LMX/tree/main/seed) provides a
 2. [LMX Commander](read.html?doc=commander&lang=en) — a two-pane file manager whose workspace is itself an LMX document.
 3. [API for agents](read.html?doc=agents&lang=en) — connect an agent to an application and request a change.
 4. [Building a microservice](read.html?doc=microservice&lang=en) — from an order structure to a running HTTP service backed by a database.
-5. [Comparative examples of design pattern implementations in LMX](patterns.html?lang=en)
-6. [Grammar](read.html?doc=grammar&lang=en) — how to write data, expressions and Mix markup.
-7. [Semantics](read.html?doc=semantics&lang=en) — values, types, calls and execution.
-8. [Semantics through examples](read.html?doc=guide&lang=en) — from declarations to changes in a running program.
-9. [Types and implementations](read.html?doc=operators%2Ftypes.en.md&lang=en) — primitive types and their implementation code.
-10. [Source code examples](examples.html?lang=en) — calls, binding, arrays, expressions and failure handling.
-11. [Language operators](operators.html?lang=en) — basic operators and a reference organized by group.
-12. [Reading for the Curious](read.html?doc=html/reading/index.en.md&lang=en) — concepts and mechanisms, with explanations, diagrams and source passages.
-13. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru) — a programming textbook in Russian.
-14. [Author’s page](https://michael0xf.github.io/lastcontact/michael0xf.html)
-15. [Project repository](https://github.com/michael0xf/LMX)
+5. [Reading for the Curious](read.html?doc=html/reading/index.en.md&lang=en) — concepts and mechanisms, with explanations, diagrams and source passages.
+6. [Кукушка учит Мартышку программировать](read.html?doc=html/textbook/textbook.ru.md&lang=ru) — a programming textbook in Russian.
+7. [Author’s page](https://michael0xf.github.io/lastcontact/michael0xf.html)

@@ -1,0 +1,13 @@
+--- /tmp/k3-helper-lm3-183036/stale/docs/spec/ARCHIVE_MANIFEST.json	2026-12-25 18:25:44.000000000 -0300
++++ /tmp/k3-helper-lm3-183036/stale-py-fixed/docs/spec/ARCHIVE_MANIFEST.json	2026-12-25 18:30:41.672388664 -0300
+@@ -33,8 +33,8 @@
+   "files": [
+     {
+       "path": "ARRAY_EXPRESSIONS.en.md",
+-      "bytes": 24261,
+-      "sha256": "b9b09b82c6e21a071d1a914acb11ca07d7094931c036af61a8ae81e38ecd6b70"
++      "bytes": 24291,
++      "sha256": "7129f07f48dfab921f3ec26676fb93242d86ca6c478435dfecd766ea4b231b62"
+     },
+     {
+       "path": "ARRAY_EXPRESSIONS.ru.md",

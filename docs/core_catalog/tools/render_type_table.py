@@ -23,12 +23,11 @@ BEGIN = '<!-- BEGIN SHARED TYPE TABLE -->'
 END = '<!-- END SHARED TYPE TABLE -->'
 GITHUB = 'https://github.com/michael0xf/LMX/blob/main/'
 # Mirror sync rewrites GitHub blob URLs inside html/; validation must treat
-# the Bitbucket/GitLab equivalents as the same generated catalogue.
+# the GitLab equivalents as the same generated catalogue.
 MIRROR_BLOB_BASES = (
     GITHUB,
     'https://github.com/michael0xf/lmx/blob/main/',
     'https://gitlab.com/michael0xf/lmx/-/blob/main/',
-    'https://bitbucket.org/mtkravchenko/lmx/src/main/',
 )
 CATALOGUE_PAGES = tuple(Path(pattern.format(lang=lang))
                         for lang in ('en', 'ru')

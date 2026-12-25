@@ -1,29 +1,38 @@
 #!/bin/sh
-# Копирование и публикация LMX в зеркалах Bitbucket, GitLab и на сайте Bitbucket.
+# Копирование и публикация LMX в зеркале GitLab и на сайте Bitbucket (mtkravchenko.bitbucket.io).
+# Репозиторий lmx на Bitbucket удалён по решению владельца: в него ничего не копируется и не отправляется.
+# Папка bb/lmx на диске не читается и не меняется: сайт собирается из зеркала в рабочей папке $work.
 set -eu
 
-base=/Users/mtk0xf/nyahska_planet/git
-source_dir=$base/LMX
-bitbucket=$base/bb/lmx
-gitlab=$base/gitlab/lmx
-public_repo=$base/bb/mtkravchenko.bitbucket.io
+# Пути по умолчанию как раньше. LMX_SYNC_TEST_* переопределяют их только для локальных проверок
+# (dev/k3-work/mac-haiku/mirror-try/check_mirror_publish.sh).
+base=${LMX_SYNC_TEST_BASE:-/Users/mtk0xf/nyahska_planet/git}
+source_dir=${LMX_SYNC_TEST_SOURCE:-$base/LMX}
+gitlab=${LMX_SYNC_TEST_GITLAB:-$base/gitlab/lmx}
+public_repo=${LMX_SYNC_TEST_SITE:-$base/bb/mtkravchenko.bitbucket.io}
 
-# --gitlab: отправить только GitLab. Папки Bitbucket на диске обновляются как обычно, но ни коммита, ни отправки в них нет:
-# 24 декабря 2026 года Bitbucket отказал, пространство больше 1 ГБ.
+# --gitlab: отправить только GitLab. Сайт собирается и выгружается в рабочую папку как обычно, но не отправляется.
+# --dry-run: всё до отправки как обычно; ничего не отправляется, ветки не двигаются. Для сайта печатаются
+# число изменённых файлов и размер пакета.
 only=
-if [ "$#" -eq 1 ] && [ "$1" = --gitlab ]; then
-    only=$gitlab
-elif [ "$#" -ne 0 ]; then
-    echo "Запустите скрипт без аргументов или с --gitlab." >&2
-    exit 2
-fi
-for repo in "$source_dir" "$bitbucket" "$gitlab" "$public_repo"; do
+dry=
+for arg in "$@"; do
+    case "$arg" in
+        --gitlab) only=$gitlab ;;
+        --dry-run) dry=1 ;;
+        *)
+            echo "Запустите скрипт без аргументов или с --gitlab и/или --dry-run." >&2
+            exit 2
+            ;;
+    esac
+done
+for repo in "$source_dir" "$gitlab" "$public_repo"; do
     if [ ! -d "$repo" ] || [ ! -e "$repo/.git" ]; then
         echo "Не найден репозиторий: $repo" >&2
         exit 1
     fi
 done
-for repo in "$bitbucket" "$gitlab" "$public_repo"; do
+for repo in "$gitlab" "$public_repo"; do
     if [ "$(git -C "$repo" branch --show-current)" != main ]; then
         echo "Для публикации нужна ветка main в $repo." >&2
         exit 1
@@ -33,6 +42,9 @@ done
 work=$(mktemp -d "${TMPDIR:-/tmp}/sync-lmx.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT
 trap 'exit 1' HUP INT TERM
+bb_mirror=$work/bb-lmx
+result=0
+site_blocked=
 
 # Публикуется только то, что уже закоммичено и отправлено в main (24 декабря 2026 года): в рабочей папке лежат
 # незаконченные файлы других агентов, и раньше они попадали в зеркала. Источник — чистая выгрузка origin/main.
@@ -46,46 +58,70 @@ source_dir=$work/source
 printf 'Источник: main %s\n' "$revision"
 cd "$source_dir"
 
-# Локализует адрес сайта и репозитория в ресурсах html/ после копирования зеркала.
+# Локализует адреса сайта и репозитория в ресурсах зеркала после копирования.
+# Аргументы: зеркало, хост (gitlab или bitbucket) и папка проекта ($source_dir): по её дереву решается,
+# ссылка на ветку main ведёт на файл (/-/blob/) или на папку (/-/tree/). Адрес репозитория одинаков для
+# обоих зеркал: корень — gitlab.com/michael0xf/lmx. Ссылки на коммит (blob/tree/src с 40 знаками) не заменяются
+# корнем: GitHub-ссылки на коммит остаются, Bitbucket-ссылки на коммит переводятся на GitHub.
 localize_mirror() {
-    python3 - "$1" "$2" <<'PY'
+    python3 - "$1" "$2" "$3" <<'PY'
+import re
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
-mirror, host = sys.argv[1], sys.argv[2]
+mirror, host, project = sys.argv[1], sys.argv[2], Path(sys.argv[3])
 root = Path(mirror)
 
 if host == "gitlab":
-    replacements = [
+    sites = [
         ("https://michael0xf.github.io/LMX", "https://michael0xf.gitlab.io/lmx"),
         ("https://michael0xf.github.io/lastcontact", "https://michael0xf.gitlab.io/lastcontact"),
-        ("https://github.com/michael0xf/LMX/blob/main/", "https://gitlab.com/michael0xf/lmx/-/blob/main/"),
-        ("https://github.com/michael0xf/LMX/tree/main/", "https://gitlab.com/michael0xf/lmx/-/tree/main/"),
-        ("https://github.com/michael0xf/LMX", "https://gitlab.com/michael0xf/lmx"),
-        ("https://github.com/michael0xf/lmx/blob/main/", "https://gitlab.com/michael0xf/lmx/-/blob/main/"),
-        ("https://github.com/michael0xf/lmx/tree/main/", "https://gitlab.com/michael0xf/lmx/-/tree/main/"),
-        ("https://github.com/michael0xf/lmx", "https://gitlab.com/michael0xf/lmx"),
         ("https://lmx-ff21e8.gitlab.io", "https://michael0xf.gitlab.io/lmx"),
     ]
-    not_found = ("/LMX/", "/lmx/")
 elif host == "bitbucket":
-    replacements = [
+    sites = [
         ("https://michael0xf.github.io/LMX", "https://mtkravchenko.bitbucket.io/lmx"),
         ("https://michael0xf.github.io/lastcontact/michael0xf.html",
          "https://mtkravchenko.bitbucket.io/michael0xf.html"),
         ("https://michael0xf.github.io/lastcontact", "https://mtkravchenko.bitbucket.io"),
-        ("https://github.com/michael0xf/LMX/blob/main/", "https://bitbucket.org/mtkravchenko/lmx/src/main/"),
-        ("https://github.com/michael0xf/LMX/tree/main/", "https://bitbucket.org/mtkravchenko/lmx/src/main/"),
-        ("https://github.com/michael0xf/LMX", "https://bitbucket.org/mtkravchenko/lmx"),
-        ("https://github.com/michael0xf/lmx/blob/main/", "https://bitbucket.org/mtkravchenko/lmx/src/main/"),
-        ("https://github.com/michael0xf/lmx/tree/main/", "https://bitbucket.org/mtkravchenko/lmx/src/main/"),
-        ("https://github.com/michael0xf/lmx", "https://bitbucket.org/mtkravchenko/lmx"),
     ]
-    not_found = ("/LMX/", "/lmx/")
 else:
     raise SystemExit(f"unknown mirror host: {host}")
+not_found = ("/LMX/", "/lmx/")
 
-# Только ресурсы сайта: документация может упоминать GitHub как текст.
+GITHUB = r"https://github\.com/michael0xf/(?:LMX|lmx)"
+BITBUCKET = r"https://bitbucket\.org/mtkravchenko/lmx"
+COMMIT = r"[0-9a-f]{40}(?![0-9a-f])"
+BRANCH_PATH = r"""([^"'<> )\]\\`]*)"""
+
+
+def commit_link(match):
+    kind = "tree" if match.group(1) == "tree" else "blob"
+    return f"https://github.com/michael0xf/LMX/{kind}/{match.group(2)}"
+
+
+def branch_link(match):
+    raw = match.group(1)
+    path = unquote(re.split(r"[#?]", raw)[0]).rstrip("/.,;")
+    kind = "tree" if not path or (project / path).is_dir() else "blob"
+    return f"https://gitlab.com/michael0xf/lmx/-/{kind}/main/{raw}"
+
+
+def repo_links(text):
+    text = re.sub(BITBUCKET + r"/(blob|tree|src)/(" + COMMIT + ")", commit_link, text)
+    text = re.sub(r"(?:" + GITHUB + "|" + BITBUCKET + r")/(?:blob|tree|src)/main/" + BRANCH_PATH,
+                  branch_link, text)
+    return re.sub(r"(?:" + GITHUB + "|" + BITBUCKET + r")(?![\w-])(?!/(?:blob|tree)/" + COMMIT + ")",
+                  "https://gitlab.com/michael0xf/lmx", text)
+
+
+def fix(text):
+    for old, new in sites:
+        text = text.replace(old, new)
+    return repo_links(text)
+
+
 targets = [root / name for name in ("index.html", "404.html", "robots.txt", "LICENSE")]
 html = root / "html"
 if html.is_dir():
@@ -96,9 +132,7 @@ for path in targets:
         text = path.read_text(encoding="utf-8")
     except (UnicodeDecodeError, OSError):
         continue
-    updated = text
-    for old, new in replacements:
-        updated = updated.replace(old, new)
+    updated = fix(text)
     if path.name == "404.html":
         updated = updated.replace(f'url={not_found[0]}', f'url={not_found[1]}')
         updated = updated.replace(f'href="{not_found[0]}"', f'href="{not_found[1]}"')
@@ -110,7 +144,7 @@ PY
 
 # Файлы на Bitbucket хранятся в git обычным способом, без Git LFS (решение владельца, 23 декабря 2026 года).
 # Bitbucket Pages отдаёт вместо файлов LFS их указатели по 130 байт: не работали поиск, картинки и документы.
-# История не копится и без LFS: каждая публикация — один orphan-коммит с force-push.
+# История не копится и без LFS: каждая публикация — один коммит поверх кончика ветки на сервере.
 # Убирает правила LFS, если они остались, и кладёт в индекс сами файлы вместо указателей.
 drop_bitbucket_lfs() {
     if [ -f .gitattributes ] && grep -q 'filter=lfs' .gitattributes; then
@@ -124,33 +158,207 @@ drop_bitbucket_lfs() {
     fi
 }
 
-# Bitbucket destinations always publish as one orphan commit on main (force-push).
-# History never accumulates, so delete+recreate is not needed for quota.
-# Skip only when main is already a single commit with the same tree.
-publish_bitbucket_orphan() {
+# Сайт Bitbucket (mtkravchenko.bitbucket.io). Новый коммит строится поверх кончика ветки на сервере, а не поверх локального
+# main: локальный main — неотправленный коммит без общей истории с сервером. Отправка обычная, без force.
+# Ожидаемый кончик — refs/remotes/origin/main до выборки. Если сервер ушёл вперёд, ничего не отправляется
+# и не перезаписывается: печатаются оба хеша, а ожидание в refs/remotes/origin/main сохраняется.
+publish_site() {
     message=$1
+    expected=$(git rev-parse --verify -q refs/remotes/origin/main || true)
+    if ! git fetch --quiet origin main 2>"$work/site-fetch.log"; then
+        sed -E 's#(https?|ssh|git)://[^[:space:]]*#<адрес>#g' "$work/site-fetch.log" >&2
+        printf '%s: не удалось выбрать origin/main, ничего не отправлено.\n' "$PWD" >&2
+        return 1
+    fi
+    server=$(git rev-parse --verify -q FETCH_HEAD)
+    if [ -z "$expected" ] || [ "$expected" != "$server" ]; then
+        printf '%s: кончик ветки на сервере %s, ожидался %s. Ничего не отправлено и не перезаписано.\n' \
+            "$PWD" "$server" "${expected:-нет}" >&2
+        if [ -n "$expected" ]; then
+            git update-ref refs/remotes/origin/main "$expected"
+        else
+            git update-ref -d refs/remotes/origin/main 2>/dev/null || true
+        fi
+        return 1
+    fi
+    tree=$(git write-tree)
+    if [ "$tree" = "$(git rev-parse "$server^{tree}")" ]; then
+        printf '%s: дерево совпадает с кончиком ветки на сервере, ничего не отправлено.\n' "$PWD"
+        return 0
+    fi
     identity=$(git var GIT_AUTHOR_IDENT)
     author=${identity%% <*}
-    tree=$(git write-tree)
-    if [ "$(git rev-list --count HEAD)" -eq 1 ] \
-        && [ "$tree" = "$(git rev-parse 'HEAD^{tree}')" ]; then
-        printf '%s: уже один orphan-коммит, дерево без изменений.\n' "$PWD"
+    commit=$(git commit-tree "$tree" -p "$server" -m "[$author] $message")
+    if [ -n "$dry" ]; then
+        files=$(git diff-tree -r --name-only "$server" "$commit" | wc -l | tr -d ' ')
+        bytes=$(printf '%s\n' "$commit" "^$server" | git pack-objects --revs --thin --stdout | wc -c | tr -d ' ')
+        mb=$(awk -v b="$bytes" 'BEGIN { printf "%.2f", b / 1048576 }')
+        printf '%s: --dry-run: изменённых файлов %s, пакет %s МБ (%s байт). Ничего не отправлено, main не сдвинут.\n' \
+            "$PWD" "$files" "$mb" "$bytes"
         return 0
     fi
-    commit=$(git commit-tree "$tree" -m "[$author] $message")
+    if ! git push --quiet origin "$commit:refs/heads/main" 2>"$work/site-push.log"; then
+        sed -E 's#(https?|ssh|git)://[^[:space:]]*#<адрес>#g' "$work/site-push.log" >&2
+        printf '%s: сайт не отправлен (без force).\n' "$PWD" >&2
+        return 1
+    fi
     git update-ref refs/heads/main "$commit"
-    git reset --hard "$commit"
-    if git push --force --quiet origin refs/heads/main:refs/heads/main 2>"$work/push.log"; then
-        printf '%s: orphan main отправлен (force) в origin/main.\n' "$PWD"
-        return 0
-    fi
-    printf '%s: не удалось force-push orphan main в origin/main.\n' "$PWD" >&2
-    sed -E 's#(https?://)[^/@[:space:]]+@#\1#g' "$work/push.log" >&2
-    return 1
+    printf '%s: сайт отправлен поверх %s.\n' "$PWD" "$server"
 }
 
-for mirror in "$bitbucket" "$gitlab"; do
-    list=$work/$(basename "$(dirname "$mirror")").files
+# Списки файлов для зеркал. Правила игнорирования проверяем и в источнике, и в зеркале.
+add_new_files() {
+    python3 - "$1" "$2" "$3" <<'PY'
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+source, prefix, manifest = sys.argv[1:]
+scope = prefix or "."
+prefix = os.fsencode(prefix)
+
+def files(repo, *options):
+    data = subprocess.check_output(["git", "-C", repo, "ls-files", "-z", *options])
+    return set(data.split(b"\0")[:-1])
+
+copied = {p.removeprefix(b"./") for p in Path(manifest).read_bytes().split(b"\0") if p}
+new = {p.removeprefix(prefix) for p in files(".", "--others", "--", scope)} & copied
+if new:
+    visible = files(".", "--others", "--exclude-standard", "--", scope)
+    if os.path.exists(os.path.join(source, ".git")):
+        tracked = files(source, "--cached")
+        untracked = files(source, "--others", "--exclude-standard")
+    else:
+        # выгрузка main: всё, что в ней есть, отслеживается
+        tracked, untracked = new, set()
+    paths = sorted(prefix + p for p in new if p in tracked or (p in untracked and prefix + p in visible))
+    if paths:
+        subprocess.run(["git", "--literal-pathspecs", "add", "-f", "--pathspec-from-file=-",
+                        "--pathspec-file-nul"], input=b"\0".join(paths) + b"\0", check=True)
+PY
+}
+
+# Старый адрес репозитория Bitbucket не должен попасть на сайт: ни в текст, ни внутри сжатых файлов .gz
+# (индекс поиска). Возвращает ошибку, если адрес найден; аргумент — папка сайта.
+old_address_check() {
+    python3 - "$1" <<'PY'
+import gzip
+import re
+import sys
+from pathlib import Path
+
+pattern = re.compile(rb"bitbucket\.org/mtkravchenko/lmx", re.IGNORECASE)
+root = Path(sys.argv[1])
+hits = []
+for path in sorted(root.rglob("*")):
+    if not path.is_file() or path.is_symlink():
+        continue
+    data = path.read_bytes()
+    found = pattern.search(data) is not None
+    if not found and path.name.endswith(".gz"):
+        try:
+            found = pattern.search(gzip.decompress(data)) is not None
+        except (OSError, EOFError):
+            found = False
+    if found:
+        hits.append(path.relative_to(root).as_posix())
+if hits:
+    sample = ", ".join(hits[:8])
+    more = f" (+{len(hits) - 8} more)" if len(hits) > 8 else ""
+    print(f"на сайте остался старый адрес Bitbucket: {sample}{more}", file=sys.stderr)
+    sys.exit(1)
+print("старый адрес Bitbucket на сайте не найден.")
+PY
+}
+
+# Guardrails so a later sync fails loudly instead of publishing a broken tree.
+verify_mirrors() {
+    python3 - "$public_repo/lmx" "$bb_mirror" "$gitlab" "$source_dir" <<'PY'
+import re
+import sys
+from pathlib import Path
+
+pages, bitbucket, gitlab, source = map(Path, sys.argv[1:])
+errors = []
+
+# lmx-dev holds the reader highlighter modules published beside html/.
+allowed = {"404.html", "docs", "html", "index.html", "lmx-dev", "robots.txt", "sitemap.xml"}
+top = {p.name for p in pages.iterdir() if p.name != ".DS_Store"} if pages.is_dir() else set()
+extra = sorted(top - allowed)
+missing = sorted(allowed - top)
+if extra:
+    errors.append("Pages lmx/ has non-site paths: " + ", ".join(extra))
+if missing:
+    errors.append("Pages lmx/ missing site paths: " + ", ".join(missing))
+
+# Only LMX-owned hosts that localize_mirror rewrites. Third-party github.com
+# citations in operator pages (upstream source links) are intentional content.
+# Ссылки на коммит (blob/tree и 40 знаков) остаются на GitHub по правилу: их не считаем ошибкой.
+site_needle = "https://michael0xf.github.io/"
+github_link = re.compile(r"https://github\.com/michael0xf/[^\s\"'<>)\]\\`]*")
+commit_path = re.compile(r"/(?:blob|tree)/[0-9a-f]{40}(?![0-9a-f])")
+src_html = source / "html"
+for label, root in (("bitbucket mirror", bitbucket), ("gitlab/lmx", gitlab), ("pages", pages)):
+    html = root / "html"
+    hits = []
+    extras = []
+    if html.is_dir():
+        for path in html.rglob("*"):
+            if not path.is_file():
+                continue
+            rel = path.relative_to(root)
+            # Mirrors rebuild html/search-index after host localization; those
+            # content-addressed shards differ from LMX source by design.
+            if rel.parts[:2] != ("html", "search-index") and not (
+                    src_html / rel.relative_to("html")).is_file():
+                extras.append(rel.as_posix())
+            if label == "pages":
+                continue
+            try:
+                text = path.read_text(encoding="utf-8")
+            except (UnicodeDecodeError, OSError):
+                continue
+            if site_needle in text or any(not commit_path.search(link) for link in github_link.findall(text)):
+                hits.append(rel.as_posix())
+    if extras:
+        sample = ", ".join(extras[:8])
+        more = f" (+{len(extras) - 8} more)" if len(extras) > 8 else ""
+        errors.append(f"{label} html/ has files deleted from LMX source: {sample}{more}")
+    if hits:
+        sample = ", ".join(hits[:8])
+        more = f" (+{len(hits) - 8} more)" if len(hits) > 8 else ""
+        errors.append(f"{label} html/ still has LMX GitHub host links: {sample}{more}")
+
+for label, robots, expect in (
+    ("bitbucket mirror", bitbucket / "robots.txt", "mtkravchenko.bitbucket.io/lmx"),
+    ("gitlab/lmx", gitlab / "robots.txt", "michael0xf.gitlab.io/lmx"),
+):
+    text = robots.read_text(encoding="utf-8") if robots.is_file() else ""
+    if expect not in text:
+        errors.append(f"{label} robots.txt missing localized Sitemap host {expect}")
+
+if errors:
+    print("sync verify failed:", file=sys.stderr)
+    for item in errors:
+        print("  - " + item, file=sys.stderr)
+    sys.exit(1)
+print("sync verify: Pages site-only; mirror html hosts localized.")
+PY
+}
+
+# Зеркала: Bitbucket — только в $bb_mirror, для сборки сайта (папка bb/lmx не используется); GitLab — как раньше.
+for mirror in "$bb_mirror" "$gitlab"; do
+    if [ "$mirror" = "$bb_mirror" ]; then
+        name=bb
+        host=bitbucket
+        mkdir "$bb_mirror"
+        git init --quiet "$bb_mirror"
+    else
+        name=gitlab
+        host=gitlab
+    fi
+    list=$work/$name.files
     # Чёрный список: не переносим VCS и локальные настройки хоста публикации.
     # Корневые build (результаты прогонов) и .venv (Python сервера MCP) тоже не переносим:
     # rsync падал, когда файл в build удаляли во время копирования. Вложенные build копируются как раньше.
@@ -189,168 +397,62 @@ for dirpath, dirnames, filenames in os.walk(mirror, topdown=True):
             removed += 1
 print(f"pruned {removed} stale mirror files not in source")
 PY
-    if [ "$mirror" = "$gitlab" ]; then
-        localize_mirror "$mirror" gitlab
-    else
-        localize_mirror "$mirror" bitbucket
-    fi
+    localize_mirror "$mirror" "$host" "$source_dir"
     # Sitemap берёт базовый адрес из локализованного robots.txt зеркала.
     python3 "$mirror/tools/build_site_index.py"
 done
 
-printf '%s → %s/lmx/\n' "$bitbucket" "$public_repo"
-# Сборщик берёт документы и адреса сайта из зеркала Bitbucket.
-python3 "$bitbucket/tools/build_site_index.py" --publish-to "$work/site"
+printf 'LMX → %s/lmx/\n' "$public_repo"
+# Сборщик берёт документы и адреса сайта из зеркала Bitbucket в рабочей папке.
+python3 "$bb_mirror/tools/build_site_index.py" --publish-to "$work/site"
 # stage_site writes .nojekyll for GitHub Actions Pages; Bitbucket Pages publish
 # allowlist is site-only and rejects that host marker.
 rm -f "$work/site/.nojekyll"
-# Только файлы сайта; --delete убирает прежний полный слепок проекта.
-rsync -rltpc --delete --delay-updates -- "$work/site/" "$public_repo/lmx/"
-
-printf '%s/lmx/ → %s\n' "$public_repo" "$bitbucket"
-# Опубликованный сайт перекрывает те же пути в проектном зеркале Bitbucket.
-rsync -rltpc --delay-updates -- "$public_repo/lmx/" "$bitbucket/"
-# Do not leave the GitHub-only marker on the Bitbucket project mirror either.
-rm -f "$bitbucket/.nojekyll"
-
+# Индекс зеркала Bitbucket готовится только в рабочей папке, без коммита: как раньше, но без папки bb/lmx.
+(
+    cd "$bb_mirror"
+    drop_bitbucket_lfs
+    add_new_files "$source_dir" "" "$work/bb.files"
+    git add -A
+    # build_site_index regenerates content-addressed search shards; ensure
+    # renamed shards are picked up even if an ignore rule would drop them.
+    git add -A -- html/search-index
+)
+# Старый адрес репозитория Bitbucket не должен попасть на сайт: при его наличии сайт не публикуется.
+if ! old_address_check "$work/site"; then
+    site_blocked=1
+    result=1
+fi
+if [ -z "$site_blocked" ]; then
+    # Только файлы сайта; --delete убирает прежний полный слепок проекта.
+    rsync -rltpc --delete --delay-updates -- "$work/site/" "$public_repo/lmx/"
+fi
 (cd "$work/site" && find . \( -type f -o -type l \) -print0) > "$work/site.files"
 
-# Добавляем новые файлы из списка копирования. Правила игнорирования проверяем
-# и в источнике, и в зеркале. Уже отслеживаемые в источнике файлы переносим как есть.
-add_new_files() {
-    python3 - "$1" "$2" "$3" <<'PY'
-import os
-from pathlib import Path
-import subprocess
-import sys
-
-source, prefix, manifest = sys.argv[1:]
-scope = prefix or "."
-prefix = os.fsencode(prefix)
-
-def files(repo, *options):
-    data = subprocess.check_output(["git", "-C", repo, "ls-files", "-z", *options])
-    return set(data.split(b"\0")[:-1])
-
-copied = {p.removeprefix(b"./") for p in Path(manifest).read_bytes().split(b"\0") if p}
-new = {p.removeprefix(prefix) for p in files(".", "--others", "--", scope)} & copied
-if new:
-    visible = files(".", "--others", "--exclude-standard", "--", scope)
-    if os.path.exists(os.path.join(source, ".git")):
-        tracked = files(source, "--cached")
-        untracked = files(source, "--others", "--exclude-standard")
-    else:
-        # выгрузка main: всё, что в ней есть, отслеживается
-        tracked, untracked = new, set()
-    paths = sorted(prefix + p for p in new if p in tracked or (p in untracked and prefix + p in visible))
-    if paths:
-        subprocess.run(["git", "--literal-pathspecs", "add", "-f", "--pathspec-from-file=-",
-                        "--pathspec-file-nul"], input=b"\0".join(paths) + b"\0", check=True)
-PY
-}
-
-# Guardrails so a later sync fails loudly instead of publishing a broken tree.
-verify_mirrors() {
-    python3 - "$public_repo/lmx" "$bitbucket" "$gitlab" "$source_dir" <<'PY'
-import sys
-from pathlib import Path
-
-pages, bitbucket, gitlab, source = map(Path, sys.argv[1:])
-errors = []
-
-# lmx-dev holds the reader highlighter modules published beside html/.
-allowed = {"404.html", "docs", "html", "index.html", "lmx-dev", "robots.txt", "sitemap.xml"}
-top = {p.name for p in pages.iterdir() if p.name != ".DS_Store"}
-extra = sorted(top - allowed)
-missing = sorted(allowed - top)
-if extra:
-    errors.append("Pages lmx/ has non-site paths: " + ", ".join(extra))
-if missing:
-    errors.append("Pages lmx/ missing site paths: " + ", ".join(missing))
-
-# Only LMX-owned hosts that localize_mirror rewrites. Third-party github.com
-# citations in operator pages (upstream source links) are intentional content.
-needles = ("https://github.com/michael0xf/", "https://michael0xf.github.io/")
-src_html = source / "html"
-for label, root in (("bb/lmx", bitbucket), ("gitlab/lmx", gitlab), ("pages", pages)):
-    html = root / "html"
-    hits = []
-    extras = []
-    if html.is_dir():
-        for path in html.rglob("*"):
-            if not path.is_file():
-                continue
-            rel = path.relative_to(root)
-            # Mirrors rebuild html/search-index after host localization; those
-            # content-addressed shards differ from LMX source by design.
-            if rel.parts[:2] != ("html", "search-index") and not (
-                    src_html / rel.relative_to("html")).is_file():
-                extras.append(rel.as_posix())
-            if label == "pages":
-                continue
-            try:
-                text = path.read_text(encoding="utf-8")
-            except (UnicodeDecodeError, OSError):
-                continue
-            if any(n in text for n in needles):
-                hits.append(rel.as_posix())
-    if extras:
-        sample = ", ".join(extras[:8])
-        more = f" (+{len(extras) - 8} more)" if len(extras) > 8 else ""
-        errors.append(f"{label} html/ has files deleted from LMX source: {sample}{more}")
-    if hits:
-        sample = ", ".join(hits[:8])
-        more = f" (+{len(hits) - 8} more)" if len(hits) > 8 else ""
-        errors.append(f"{label} html/ still has LMX GitHub host links: {sample}{more}")
-
-for label, robots, expect in (
-    ("bb/lmx", bitbucket / "robots.txt", "mtkravchenko.bitbucket.io/lmx"),
-    ("gitlab/lmx", gitlab / "robots.txt", "michael0xf.gitlab.io/lmx"),
-):
-    text = robots.read_text(encoding="utf-8") if robots.is_file() else ""
-    if expect not in text:
-        errors.append(f"{label} robots.txt missing localized Sitemap host {expect}")
-
-if errors:
-    print("sync verify failed:", file=sys.stderr)
-    for item in errors:
-        print("  - " + item, file=sys.stderr)
-    sys.exit(1)
-print("sync verify: Pages site-only; mirror html hosts localized.")
-PY
-}
-
-result=0
-for repo in "$bitbucket" "$gitlab" "$public_repo"; do
+for repo in "$gitlab" "$public_repo"; do
     if [ -n "$only" ] && [ "$repo" != "$only" ]; then
         printf '%s: не отправляется (--gitlab).\n' "$repo"
         continue
     fi
     cd "$repo"
     if [ "$repo" = "$public_repo" ]; then
+        if [ -n "$site_blocked" ]; then
+            printf '%s: не отправляется: в сайте остался старый адрес Bitbucket.\n' "$repo" >&2
+            continue
+        fi
         scope=lmx/
         message='Update the public LMX site'
         drop_bitbucket_lfs
-        add_new_files "$bitbucket" "$scope" "$work/site.files"
-        # Full-tree stage: orphan commit must snapshot the whole Pages repo.
+        add_new_files "$bb_mirror" "$scope" "$work/site.files"
+        # Полное дерево: коммит сайта строится из всего Pages-репозитория.
         git add -A
-        if ! publish_bitbucket_orphan "$message"; then
+        if ! publish_site "$message"; then
             result=1
         fi
         continue
     fi
-    if [ "$repo" = "$bitbucket" ]; then
-        message='Sync the LMX mirror'
-        drop_bitbucket_lfs
-        add_new_files "$source_dir" "" "$work/bb.files"
-        # Full-tree stage so orphan main always matches the working mirror.
-        git add -A
-        # build_site_index regenerates content-addressed search shards; ensure
-        # renamed shards are picked up even if an ignore rule would drop them.
-        git add -A -- html/search-index
-        if ! publish_bitbucket_orphan "$message"; then
-            result=1
-        fi
+    if [ -n "$dry" ]; then
+        printf '%s: --dry-run: не коммитится и не отправляется.\n' "$repo"
         continue
     fi
 
@@ -389,4 +491,5 @@ for repo in "$bitbucket" "$gitlab" "$public_repo"; do
 done
 
 verify_mirrors || result=1
+old_address_check "$public_repo/lmx" || result=1
 exit "$result"

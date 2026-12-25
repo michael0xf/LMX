@@ -603,11 +603,10 @@ def check_examples_index(base):
     # Non-LMX companions (especially .py) are not Pages-routed the same way as .lm3;
     # require relative index links so mirror host rewriting cannot hide them.
     require_relative = {path for path in expected if path.suffix.lower() not in lmx_suffixes}
-    # Absolute blob links: source may use GitHub; sync rewrites html/ to GitLab or Bitbucket.
+    # Absolute blob links: source may use GitHub; sync rewrites html/ to GitLab.
     blob_prefixes = (
         ("https://github.com/michael0xf/LMX/blob/main/", "/michael0xf/LMX/blob/main/"),
         ("https://gitlab.com/michael0xf/lmx/-/blob/main/", "/michael0xf/lmx/-/blob/main/"),
-        ("https://bitbucket.org/mtkravchenko/lmx/src/main/", "/mtkravchenko/lmx/src/main/"),
     )
     pages = [ROOT / f"html/examples.{lang}.md" for lang in ("en", "ru")]
     for page in pages:

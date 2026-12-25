@@ -243,11 +243,11 @@ class TypeSourceLinksTests(unittest.TestCase):
         expected = content[content.index(render.BEGIN):content.index(render.END) + len(render.END)]
         self.assertIn(render.GITHUB, expected)
         localized = content.replace(
-            render.GITHUB, 'https://bitbucket.org/mtkravchenko/lmx/src/main/')
+            render.GITHUB, 'https://gitlab.com/michael0xf/lmx/-/blob/main/')
         start, end = render.validated_catalogue_span(localized, expected, page)
         self.assertEqual(localized[start:end],
                          expected.replace(render.GITHUB,
-                                          'https://bitbucket.org/mtkravchenko/lmx/src/main/'))
+                                          'https://gitlab.com/michael0xf/lmx/-/blob/main/'))
 
     def test_site_accepts_verified_catalogue_labels_and_still_checks_other_links(self):
         spec = importlib.util.spec_from_file_location('type_catalogue_site_fixture',

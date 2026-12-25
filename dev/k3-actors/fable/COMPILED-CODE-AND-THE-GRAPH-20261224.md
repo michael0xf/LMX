@@ -953,3 +953,26 @@ Before the binding of the general ones changes: the count of who leans on a bare
 such an entry (the methods, which write, who reads the cell after); each is mended by an explicit path. What lifts
 2 one day: a record of the Thread's frame, set while the owner is active, for owners that have an address-taken
 method needing their places — a slice of its own, not now.
+
+**CORRECTION to «An owner's places through an entry» (mac-opus, his run, 25 Dec).** Two things in it were wrong.
+(a) His, relayed by me: through an entry a bare write does NOT go to the graph's cell — the entry hands copies
+since fifth's percall; point 1 was met already. (b) Mine: «the general signatures are the entry of a new lane,
+where no owner can be active» — true of a Thread's body, not of a signature. His probe: `entry :@Calls\Host
+@(lexical\bump)`, `entry(@Data)` twice, `bump` does `calls := calls + 1`, `calls` is run's input, 5: the
+interpreter gives 6, 7 and run sees 7; the compiled program 6, 6 and run sees 5, with no word; older than his
+part. The book wants the interpreter's (17.2). Refusing every such address breaks running.lm2, a lawful use (its
+bodies write `isolation` bare in Threads of their own).
+
+Ruled: his (1) now — the address of a method with hidden places refused (15) where it is kept in a place, called,
+or handed to a function of C; allowed as an actual of a call of the language. The hole it leaves (a method that
+receives the address and calls it in the same Thread while the owner is active) is written down as a hole, the
+program kept open with the book's answer, no row pinning the wrong number. (2) is what the book describes and is
+a part of its own: each activation that owns places needed by an address-taken method sets a record of their
+addresses in the Thread's frame and restores the former at every exit; the entry asks it of the running Thread and
+takes the per-call copy only where there is none; it lifts `method_ref_hidden` for every signature.
+
+**To settle before (2), not settled:** running.lm2 :263-269 sets `RunningCheck\isolation := 9` by a path, binds
+`owner_read` into a node, invokes it in the SAME Thread while a method of RunningCheck is active, and expects 9
+(«reads the published value of the owner's place»). With the record the entry would hand the active method's own
+place (5). Is such an invoke a call of the method (17.2) or a turn of the body's graph? If no sentence decides, to
+the author with the two programs.

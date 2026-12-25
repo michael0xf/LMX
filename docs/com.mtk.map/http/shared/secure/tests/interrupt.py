@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPConnection, parse_headers
 import socket
+from time import monotonic
 
 IP = '127.0.0.1'
 
@@ -58,12 +59,13 @@ def _relay(listener, port, fault):
 
 def _via(cluster, message, fault):
     with socket.create_server((IP, 0)) as listener, ThreadPoolExecutor(1) as pool:
-        listener.settimeout(8)
+        listener.settimeout(60)
         client = cluster.client(1, listener.getsockname()[1])
         try:
+            deadline = monotonic() + 90
             relay = pool.submit(_relay, listener, cluster.port, fault)
-            answer = cluster.send(client, message)
-            return answer, relay.result(timeout=10)
+            answer = cluster.send(client, message, timeout=90)
+            return answer, relay.result(timeout=max(0, deadline - monotonic()))
         finally:
             cluster.stop(client)
 

@@ -43,8 +43,8 @@ class Cluster:
         return env
 
     @staticmethod
-    def line(proc):
-        assert select.select([proc.stdout], [], [], 30)[0], 'timeout'
+    def line(proc, timeout=30):
+        assert select.select([proc.stdout], [], [], timeout)[0], 'timeout'
         line = proc.stdout.readline()
         assert line, ('exited', proc.poll())
         return line
@@ -75,11 +75,11 @@ class Cluster:
         for i in self.keys:
             self.clients[i] = self.client(i, self.port)
 
-    def send(self, proc, message):
+    def send(self, proc, message, timeout=30):
         raw = message if isinstance(message, str) else json.dumps(message, separators=(',', ':'))
         proc.stdin.write(raw.encode() + b'\n')
         proc.stdin.flush()
-        return json.loads(self.line(proc))
+        return json.loads(self.line(proc, timeout))
 
     def call(self, actor, message):
         return self.send(self.clients[actor], message)

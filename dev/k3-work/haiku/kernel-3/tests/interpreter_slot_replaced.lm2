@@ -1,21 +1,21 @@
 # A SLOT OF A DATA STRUCTURE REPLACED BY A MACHINE-CODE METHOD, AND A PATH THROUGH THE SLOT INTERPRETED IN THE SAME TURN (speed, 25 December 2026;
 # the conditions of fable_pc on the method lists; LMX_semantics :3005 «Interpretation uses this value immediately», :3037 «calls the native implementation
-# of a method where one exists»). DataBox is a DATA Structure whose slot `slot` is a method. MachineNew is a method made with the program, so it is machine
-# code. Reader is a method that the interpreter runs; it reads the path DataBox\slot. Before the replacement the path gives 1 both in the machine code and
-# in the interpreter. The slot then holds the address of MachineNew\slot, as the view of the slots stores an address (view_slots); in the same turn the
+# of a method where one exists»). SlotBox is a DATA Structure whose slot `slot` is a method. SlotNew is a method made with the program, so it is machine
+# code. SlotReader is a method that the interpreter runs; it reads the path SlotBox\slot. Before the replacement the path gives 1 both in the machine code and
+# in the interpreter. The slot then holds the address of SlotNew\slot, as the view of the slots stores an address (view_slots); in the same turn the
 # interpreter gives 8 through the path, and the machine code made before still gives 1. The number of the case that failed, 0 where all are right
-DataBox:
+SlotBox:
     return: int
     slot:
         return: 1
-MachineNew:
+SlotNew:
     return: int
     slot:
         return: 8
-Reader:
+SlotReader:
     return: int
     run:
-        return: DataBox\slot()
+        return: SlotBox\slot()
 InterpreterSlotReplaced:
     import: @layout
     holder_slot:
@@ -80,15 +80,15 @@ InterpreterSlotReplaced:
     return: int
     run:
         graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
-        reader :@KernelLmx InterpreterSlotReplaced\graph_first_second_third\node(graph "Reader" "run" 0)
-        box :@KernelLmx InterpreterSlotReplaced\graph_first_second_third\node(graph "DataBox" 0 0)
-        newcell :@KernelLmx InterpreterSlotReplaced\graph_first_second_third\node(graph "MachineNew" "slot" 0)
+        reader :@KernelLmx InterpreterSlotReplaced\graph_first_second_third\node(graph "SlotReader" "run" 0)
+        box :@KernelLmx InterpreterSlotReplaced\graph_first_second_third\node(graph "SlotBox" 0 0)
+        newcell :@KernelLmx InterpreterSlotReplaced\graph_first_second_third\node(graph "SlotNew" "slot" 0)
         if: reader = 0 || box = 0 || newcell = 0
             return: 2
         # before the replacement the machine code and the interpreter agree: 1
-        if: DataBox\slot() != 1 || InterpreterSlotReplaced\method_number\interpreted(reader) != 1
+        if: SlotBox\slot() != 1 || InterpreterSlotReplaced\method_number\interpreted(reader) != 1
             return: 1
-        # the slot takes the address of MachineNew\slot (a slot is replaced by storing an address, as view_slots does)
+        # the slot takes the address of SlotNew\slot (a slot is replaced by storing an address, as view_slots does)
         at :size_t InterpreterSlotReplaced\holder_slot\index(box "slot")
         if: at >= length(box)
             return: 3
@@ -97,7 +97,7 @@ InterpreterSlotReplaced:
         # the same turn: the interpreter reads the path through the slot and gives 8; the machine code made before keeps its 1
         if: InterpreterSlotReplaced\method_number\interpreted(reader) != 8
             return: 4
-        if: DataBox\slot() != 1
+        if: SlotBox\slot() != 1
             return: 5
         return: 0
 end: InterpreterSlotReplaced

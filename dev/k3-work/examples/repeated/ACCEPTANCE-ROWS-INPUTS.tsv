@@ -1,0 +1,6 @@
+repeated_input_position	repeated_input_position.lm2	REPEATED_INPUT_POSITION\run	34	examples: two inputs of one name, both given by position
+repeated_input_named	repeated_input_named.lm2	REPEATED_INPUT_NAMED\run	34	examples: two inputs of one name, both given as (i)x := v, the second first
+repeated_input_write	repeated_input_write.lm2	REPEATED_INPUT_WRITE\run	13	examples: two inputs of one name, (1)x written in the body
+repeated_input_bare_read	repeated_input_bare_read.lm2	REPEATED_INPUT_BARE_READ\run	refused:11 the name is declared more than once at this level; write (i)name in Model\read	examples: two inputs of one name, a bare read
+repeated_input_bare_named	repeated_input_bare_named.lm2	REPEATED_INPUT_BARE_NAMED\run	refused:11 the name is declared more than once at this level; write (i)name in REPEATED_INPUT_BARE_NAMED\run	examples: two inputs of one name, a bare x := 5 is ambiguous (7.2.1)
+interpreter_repeated_inputs	interpreter_repeated_inputs.lm2	InterpreterRepeatedInputs\run	0	examples: the same texts asked of the interpreter

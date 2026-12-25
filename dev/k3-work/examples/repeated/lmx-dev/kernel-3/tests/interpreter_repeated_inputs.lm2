@@ -1,0 +1,50 @@
+include: "<stddef.h>"
+
+# interpreter_repeated_inputs (examples, 25 December 2026): a method whose group declares `x` twice takes two inputs: by position, or as `(i)x := v`; `(i)x` reads and writes them; a bare `x` is
+# refused. The same texts as the translator's rows repeated_input*. The number of the case that failed, 0 where all are right
+InterpreterRepeatedInputs:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        if: InterpreterRepeatedInputs\text_expected\gives("Model:\n    x :int 5\n    x :int 8\n    return: int\n    read:\n        return: (0)x * 10 + (1)x\n---\nmain:\n    return: int\n    run:\n        return: Model\\read(3, 4)\n" 34 0) = 0
+            return: 1
+        if: InterpreterRepeatedInputs\text_expected\gives("Model:\n    x :int 5\n    x :int 8\n    return: int\n    read:\n        return: (0)x * 10 + (1)x\n---\nmain:\n    return: int\n    run:\n        return: Model\\read((1)x := 4, (0)x := 3)\n" 34 0) = 0
+            return: 2
+        if: InterpreterRepeatedInputs\text_expected\gives("Model:\n    x :int 5\n    x :int 8\n    return: int\n    read:\n        return: (1)x\n---\nmain:\n    return: int\n    run:\n        return: Model\\read(x := 5)\n" 0 "the name is declared more than once at this level; write (i)name") = 0
+            return: 3
+        if: InterpreterRepeatedInputs\text_expected\gives("Model:\n    x :int 5\n    x :int 8\n    return: int\n    read:\n        (1)x := (1)x + (0)x\n        return: (1)x\n---\nmain:\n    return: int\n    run:\n        return: Model\\read(5, 8)\n" 13 0) = 0
+            return: 4
+        if: InterpreterRepeatedInputs\text_expected\gives("Model:\n    x :int 5\n    x :int 8\n    return: int\n    read:\n        return: x\n---\nmain:\n    return: int\n    run:\n        return: Model\\read(3, 4)\n" 0 "a name declared more than once at one level is ambiguous without an occurrence (B5)") = 0
+            return: 5
+        return: 0

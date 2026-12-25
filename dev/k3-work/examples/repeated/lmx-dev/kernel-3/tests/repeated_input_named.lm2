@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# repeated_input_named: a group that declares `x` twice takes two inputs; both given as (i)x := v, the second first
+Model:
+    x :int 5
+    x :int 8
+    return: int
+    read:
+        return: (0)x * 10 + (1)x
+REPEATED_INPUT_NAMED:
+    import: @layout
+    return: int
+    run:
+        return: Model\read((1)x := 4, (0)x := 3)

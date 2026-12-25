@@ -1436,3 +1436,33 @@ the convention, and the table. Case: a Thread registered with a filled graph (on
 before. mac's order does not turn back yet: the walk now answers ok on a whole-program graph, so the order hides
 no refusal; what remains is about 4 s per registration of a graph that carries the whole kernel. It turns back
 with THE-START share 3 or by Opus's decision on the seconds.
+
+**Laid for 207 (Opus; speed's dev/k3-work/speed/reg):** the one test in `scan`, the table, the case
+registration_walk (red before); 108 cases of threads, mail, checks and ownership pass (speed's runs).
+
+**An owner that stands in neither chain (Opus's question, 25 Dec; D; nothing run).** `find` (reparent.lm2 :140-165;
+graph_transfer.lm2 `arena_address\find`) looks in the subject's home and its Thread ancestors, the canonical
+arena, the view and the new parent's chain; not found gives `owner = 0` and `follow` answers ok. An arena outside
+both chains and memory that is no arena's take the same road; the kernel keeps no list of all arenas. Ruled: ok is
+right and stays. 15.7.2's own reason: «Otherwise the former supervision chain would no longer guarantee the
+owner's lifetime» — the check guards against a MOVE losing a guarantee; an owner in neither chain had none to
+lose. Such a reference cannot arise on the checked levels; raw L2 checks nothing. No registry of arenas is to be
+added for it. Owed: a comment with this reason where `follow` passes `owner = 0`.
+
+**Section 38 ANSWERED by the author (25 Dec, my chat, word for word).** To my two variants — (A) the slot keeps its
+name, (B) the name goes with the record, «Так написано в книге семантики с 14 декабря, и так устроена таблица
+имён в ядре»: «строку "destinationSlots[0] := sourceSlots[1]" я не заметил. … вариант Б, правильно там все
+написано. А почему у тебя вообще возник такой вопроса?» Then: «если бы ты написал destinationSlots\x :=
+sourceSlots\y то было бы копирование значения, а так ты написал копирование слота». And before it, on the
+example: «Просто для того чтобы запись ушла в граф, нужно сделать явное присваивание через "\"».
+
+So: the name table, the semantics (12.1.5, 13.6, 14.1.1) and the contract stand. My recommendation of A is
+withdrawn; his words of 1 December on the slot's name are superseded for the table's key. An indexed store
+through a `@[]@` view copies the slot (the held address); a store by a named path copies the value.
+
+**What I drew from it (D):** a path written in the source is bound to its place at translation (17.3.4, 17.3.5),
+so the compiled program of view_slots is right; a look-up by name at run and the printing read the record's name;
+the interpreter gives what compiled code gives for a written path (mac-opus's design; condition: a binding of a
+path to a place, never a second table of names). The guide 7.1 keeps its example; its two explaining sentences
+(«preserves its name», «The names belong to the owning slots») get one wording with the semantics, a patch through
+mac-opus.

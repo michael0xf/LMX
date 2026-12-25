@@ -78,3 +78,9 @@ No site link was found for the other writers (they write under docs/ or lmx-dev/
 
 - Class A (rebuilds a standing output): 14 files; A-or-B or A-B-C groups: 33 files (mixed folders, see the table).
 - Class B (a check nobody runs): mostly the folders marked B; class C (trace of finished work): 211 files.
+
+## Corrections from opus (25 December)
+
+- `tools/lmx_dev/daily_wsl.sh` is not in the nobody list: coder runs it every midnight, by opus's word.
+- `docs/runtime_server/native/check/*.mjs` are not in the nobody list: the native README names them and mac ran them today, by opus's word.
+- The per-file TSV carries these notes in its last column (`run_as_stated_by_opus_25_dec`).

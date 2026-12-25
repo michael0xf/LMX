@@ -1,296 +1,296 @@
-path	lang	lines	folder_group	class	writes_output	output_the_site_refers_to	tracked_output_literals	site_references
-claude/fable_chat.bat	bat	13	claude	C				
-claude/fable_chat.sh	sh	9	claude	C				
-claude/fable_chat_cli.bat	bat	34	claude	C				
-claude_chat/attach.bat	bat	11	claude_chat	C				
-claude_chat/chat.py	py	6	claude_chat	C				
-claude_chat/grok.py	py	183	claude_chat	C	yes			
-claude_chat/grok_active.py	py	434	claude_chat	C	yes			
-claude_chat/grok_uds_pull.py	py	245	claude_chat	C	yes			
-claude_chat/test_grok_uds_pull.py	py	50	claude_chat	C				
-docs/c99_archive/tools/audit_runtime_inputs.py	py	141	docs/c99_archive/tools	C	yes			
-docs/com.mtk.map/validation/temporary/check.py	py	566	docs/com.mtk.map/validation	C	yes			
-docs/com.mtk.map/validation/temporary/clearshell_probe.py	py	81	docs/com.mtk.map/validation	C	yes			
-docs/com.mtk.map/validation/temporary/commander_catalogue.sh	sh	19	docs/com.mtk.map/validation	C				
-docs/com.mtk.map/validation/temporary/commander_help.py	py	195	docs/com.mtk.map/validation	A (writes an output the site refers to)	yes	yes	docs/com.mtk.map/lmx_commander/examples/keys.lmx; docs/runtime_server/fixtures/catalogue/queries/00_validate.sql	html/commander-service.en.md; html/search-index/manifest.json
-docs/com.mtk.map/validation/temporary/document.py	py	128	docs/com.mtk.map/validation	C	yes			
-docs/com.mtk.map/validation/temporary/engine.py	py	150	docs/com.mtk.map/validation	C	yes			
-docs/com.mtk.map/validation/temporary/http_demo.py	py	205	docs/com.mtk.map/validation	C				
-docs/com.mtk.map/validation/temporary/manager.py	py	1097	docs/com.mtk.map/validation	C				
-docs/com.mtk.map/validation/temporary/oldkit.py	py	266	docs/com.mtk.map/validation	C	yes			
-docs/com.mtk.map/validation/temporary/site_syntax.py	py	45	docs/com.mtk.map/validation	C	yes			
-docs/com.mtk.map/validation/temporary/terminals.py	py	166	docs/com.mtk.map/validation	C	yes			
-docs/com.mtk.map/validation/temporary/web.py	py	261	docs/com.mtk.map/validation	A (writes an output the site refers to)	yes	yes	html/reader.js; html/viewer.css	html/examples.html; html/examples.html
-docs/core_catalog/bridge/run_generated_shim_tests.py	py	169	docs/core_catalog/bridge	B	yes			
-docs/core_catalog/bridge/run_profile_gate_tests.py	py	66	docs/core_catalog/bridge	B	yes			
-docs/core_catalog/tools/add_nnabla_catalog.py	py	312	docs/core_catalog/tools	A, B or C	yes			
-docs/core_catalog/tools/apply_native_admission_audit.py	py	132	docs/core_catalog/tools	A, B or C	yes		docs/core_catalog/validation/native_admission_findings_20261130.json	
-docs/core_catalog/tools/apply_package_notation_docs.py	py	205	docs/core_catalog/tools	A (writes an output the site refers to)	yes	yes	docs/core_catalog/bindings/help/base_cmpfit.md; docs/core_catalog/bindings/help/base_cmpfit.ru.md; docs/core_catalog/bindings/help/documents_gumbo.md	html/operators/math-fit.en.md; html/operators/math-fit.ru.md
-docs/core_catalog/tools/argument_cglm_semantics.py	py	143	docs/core_catalog/tools	A, B or C	yes		docs/core_catalog/bindings/help/index.json.gz; docs/core_catalog/bindings/method_help_sources.json	
-docs/core_catalog/tools/argument_decimal_semantics.py	py	214	docs/core_catalog/tools	A, B or C	yes		docs/core_catalog/bindings/help/index.json.gz; docs/core_catalog/bindings/method_help_sources.json	
-docs/core_catalog/tools/argument_nuklear_semantics.py	py	70	docs/core_catalog/tools	A, B or C	yes		docs/core_catalog/bindings/help/index.json.gz; docs/core_catalog/bindings/method_help_sources.json	
-docs/core_catalog/tools/argument_semantics.py	py	1088	docs/core_catalog/tools	A, B or C				
-docs/core_catalog/tools/audit_source_surfaces_20261129.py	py	138	docs/core_catalog/tools	A, B or C	yes			
-docs/core_catalog/tools/check_adapter_admission.py	py	225	docs/core_catalog/tools	A, B or C	yes			
-docs/core_catalog/tools/check_adapter_aliases.py	py	67	docs/core_catalog/tools	A, B or C	yes			
-docs/core_catalog/tools/check_native_bindings.py	py	198	docs/core_catalog/tools	A, B or C	yes			
-docs/core_catalog/tools/check_network_libraries.py	py	66	docs/core_catalog/tools	A, B or C	yes			
-docs/core_catalog/tools/check_signature_callbacks.py	py	99	docs/core_catalog/tools	A, B or C	yes			
-docs/core_catalog/tools/observe_archive_symbols.py	py	120	docs/core_catalog/tools	A, B or C	yes			
-docs/core_catalog/tools/rebuild_core.py	py	403	docs/core_catalog/tools	A (writes an output the site refers to)	yes	yes	docs/core_catalog/core/selfbuild_index.lmx; docs/spec/L2_spec_en.md; docs/spec/LMX_semantics.en.md	html/search-index/manifest.json; html/LMX_semantics.en.md
-docs/core_catalog/tools/selfbuild_signatures.py	py	108	docs/core_catalog/tools	A, B or C	yes			
-docs/core_catalog/tools/tests/test_check_lmx_sources.py	py	66	docs/core_catalog/tools	A, B or C	yes			
-docs/core_catalog/tools/write_package_change_log.py	py	94	docs/core_catalog/tools	A, B or C	yes			
-docs/core_catalog/types/test_c_abi_types.py	py	28	docs/core_catalog/types	B				
-docs/runtime_server/native/check/network.mjs	mjs	102	docs/runtime_server/native	B				
-docs/runtime_server/native/check/policy.mjs	mjs	74	docs/runtime_server/native	B				
-docs/runtime_server/native/check/provider.mjs	mjs	91	docs/runtime_server/native	B	yes			
-docs/spec/comparision/SBCL_comparison/tools/build_cl_coverage.py	py	234	docs/spec/comparision	A or B	yes			
-docs/spec/comparision/SBCL_comparison/tools/build_common_lisp_tests.py	py	64	docs/spec/comparision	A or B	yes			
-docs/spec/comparision/SBCL_comparison/tools/build_expression_review.py	py	49	docs/spec/comparision	A or B	yes			
-docs/spec/comparision/SBCL_comparison/tools/build_pdf.py	py	9	docs/spec/comparision	A or B				
-docs/spec/comparision/SBCL_comparison/tools/check_workflow_sources.py	py	220	docs/spec/comparision	A or B	yes			
-docs/spec/comparision/SBCL_comparison/tools/rebuild_implementations.py	py	274	docs/spec/comparision	A or B	yes			
-docs/spec/comparision/SBCL_comparison/tools/refresh_manifest.py	py	41	docs/spec/comparision	A or B	yes			
-docs/spec/comparision/SBCL_comparison/tools/run_common_lisp.py	py	66	docs/spec/comparision	A or B	yes			
-docs/spec/comparision/SBCL_comparison/tools/run_implementation_tests.py	py	43	docs/spec/comparision	A or B	yes			
-docs/spec/comparision/julia_comparison/tools/write_julia_tests.py	py	69	docs/spec/comparision	A or B	yes			
-docs/spec/comparision/tools/check_execution_contract.py	py	87	docs/spec/comparision	A or B	yes			
-docs/spec/comparision/tools/check_receiver_revision.py	py	98	docs/spec/comparision	A or B	yes			
-docs/spec/comparision/tools/check_style_variants.py	py	57	docs/spec/comparision	A or B	yes			
-docs/spec/comparision/tools/refresh_examples_pdfs.py	py	9	docs/spec/comparision	A or B				
-docs/spec/comparision/tools/refresh_examples_workbooks.mjs	mjs	7	docs/spec/comparision	A or B				
-docs/spec/comparision/tools/select_variants.py	py	71	docs/spec/comparision	A or B	yes			
-docs/spec/comparision/tools/update_receiver_comparisons.py	py	189	docs/spec/comparision	A or B	yes			
-docs/spec/examples/external_gpl_operators/run.py	py	217	docs/spec/examples	B	yes			
-docs/spec/patterns/01_ui_and_navigation/examples/typescript/001_mvc.ts	ts	14	docs/spec/patterns	C				
-docs/spec/patterns/01_ui_and_navigation/examples/typescript/002_mvp.ts	ts	17	docs/spec/patterns	C				
-docs/spec/patterns/01_ui_and_navigation/examples/typescript/003_mvvm.ts	ts	16	docs/spec/patterns	C				
-docs/spec/patterns/01_ui_and_navigation/examples/typescript/004_flux_redux.ts	ts	14	docs/spec/patterns	C				
-docs/spec/patterns/01_ui_and_navigation/examples/typescript/035_front_controller.ts	ts	6	docs/spec/patterns	C				
-docs/spec/patterns/01_ui_and_navigation/examples/typescript/036_page_controller.ts	ts	7	docs/spec/patterns	C				
-docs/spec/patterns/01_ui_and_navigation/examples/typescript/037_application_controller.ts	ts	8	docs/spec/patterns	C				
-docs/spec/patterns/03_domain_and_persistence/examples/python/017_unit_of_work.py	py	11	docs/spec/patterns	C				
-docs/spec/patterns/03_domain_and_persistence/examples/python/018_data_mapper.py	py	13	docs/spec/patterns	C	yes			
-docs/spec/patterns/03_domain_and_persistence/examples/python/019_active_record.py	py	8	docs/spec/patterns	C				
-docs/spec/patterns/03_domain_and_persistence/examples/python/020_table_data_gateway.py	py	6	docs/spec/patterns	C				
-docs/spec/patterns/03_domain_and_persistence/examples/python/021_row_data_gateway.py	py	5	docs/spec/patterns	C				
-docs/spec/patterns/03_domain_and_persistence/examples/python/022_dao.py	py	8	docs/spec/patterns	C				
-docs/spec/patterns/03_domain_and_persistence/examples/python/023_dto.py	py	7	docs/spec/patterns	C				
-docs/spec/patterns/03_domain_and_persistence/examples/python/024_domain_model.py	py	6	docs/spec/patterns	C				
-docs/spec/patterns/03_domain_and_persistence/examples/python/025_transaction_script.py	py	8	docs/spec/patterns	C	yes			
-docs/spec/patterns/03_domain_and_persistence/examples/python/026_table_module.py	py	7	docs/spec/patterns	C				
-docs/spec/patterns/03_domain_and_persistence/examples/python/027_service_layer.py	py	6	docs/spec/patterns	C				
-docs/spec/patterns/03_domain_and_persistence/examples/python/028_identity_map.py	py	6	docs/spec/patterns	C				
-docs/spec/patterns/03_domain_and_persistence/examples/python/029_lazy_load.py	py	8	docs/spec/patterns	C				
-docs/spec/patterns/03_domain_and_persistence/examples/python/030_query_object.py	py	8	docs/spec/patterns	C				
-docs/spec/patterns/03_domain_and_persistence/examples/python/031_specification.py	py	5	docs/spec/patterns	C				
-docs/spec/patterns/03_domain_and_persistence/examples/python/032_value_object.py	py	10	docs/spec/patterns	C				
-docs/spec/patterns/03_domain_and_persistence/examples/python/033_optimistic_offline_lock.py	py	3	docs/spec/patterns	C				
-docs/spec/patterns/03_domain_and_persistence/examples/python/034_pessimistic_offline_lock.py	py	8	docs/spec/patterns	C				
-docs/spec/patterns/03_domain_and_persistence/examples/python/094_find_by_id_implementation.py	py	5	docs/spec/patterns	C				
-docs/spec/patterns/03_domain_and_persistence/examples/python/095_specification_combinator_implementation.py	py	4	docs/spec/patterns	C				
-docs/spec/patterns/03_domain_and_persistence/examples/python/096_money_value_equality_implementation.py	py	11	docs/spec/patterns	C				
-docs/spec/patterns/03_domain_and_persistence/extended_comparisons/source/python/094_find_by_id_implementation_generalized.py	py	5	docs/spec/patterns	C				
-docs/spec/patterns/03_domain_and_persistence/extended_comparisons/source/python/095_specification_combinator_implementation_generalized.py	py	9	docs/spec/patterns	C				
-docs/spec/patterns/03_domain_and_persistence/extended_comparisons/source/python/096_money_value_equality_implementation_generalized.py	py	22	docs/spec/patterns	C				
-docs/spec/patterns/03_domain_and_persistence/validate_python.py	py	202	docs/spec/patterns	C	yes			
-docs/spec/patterns/08_objects_and_composition/examples/python/072_dependency_injection.py	py	8	docs/spec/patterns	C				
-docs/spec/patterns/08_objects_and_composition/examples/python/073_service_locator.py	py	9	docs/spec/patterns	C				
-docs/spec/patterns/08_objects_and_composition/examples/python/074_null_object.py	py	9	docs/spec/patterns	C				
-docs/spec/patterns/08_objects_and_composition/examples/python/075_object_pool.py	py	18	docs/spec/patterns	C				
-docs/spec/patterns/08_objects_and_composition/examples/python/076_simple_factory.py	py	9	docs/spec/patterns	C				
-docs/spec/patterns/08_objects_and_composition/examples/python/077_multiton.py	py	15	docs/spec/patterns	C				
-docs/spec/patterns/08_objects_and_composition/examples/python/078_marker_interface.py	py	14	docs/spec/patterns	C				
-docs/spec/patterns/08_objects_and_composition/examples/python/079_fluent_interface.py	py	12	docs/spec/patterns	C				
-docs/spec/patterns/08_objects_and_composition/examples/python/080_type_object.py	py	17	docs/spec/patterns	C				
-docs/spec/patterns/08_objects_and_composition/examples/python/081_extension_object.py	py	18	docs/spec/patterns	C				
-docs/spec/patterns/09_functional_computation/tools/curry_appendix.py	py	37	docs/spec/patterns	C	yes			
-docs/spec/patterns/09_functional_computation/tools/regenerate_publication.py	py	97	docs/spec/patterns	C	yes			
-docs/spec/patterns/09_functional_computation/tools/select_shortest.py	py	33	docs/spec/patterns	C	yes			
-docs/spec/patterns/10_algorithms/examples/javascript/104_edit_distance.js	js	15	docs/spec/patterns	C				
-docs/spec/patterns/10_algorithms/examples/python/100_lower_bound.py	py	12	docs/spec/patterns	C				
-docs/spec/patterns/10_algorithms/examples/python/101_breadth_first_search.py	py	15	docs/spec/patterns	C				
-docs/spec/patterns/10_algorithms/examples/python/102_topological_sort.py	py	15	docs/spec/patterns	C				
-docs/spec/patterns/10_algorithms/examples/python/104_edit_distance.py	py	13	docs/spec/patterns	C				
-docs/spec/patterns/10_algorithms/examples/python/105_dijkstra.py	py	20	docs/spec/patterns	C				
-docs/spec/patterns/10_algorithms/tests/run_foreign.py	py	341	docs/spec/patterns	C	yes			
-docs/spec/patterns/11_state_and_simulation_patterns/examples/javascript/108_fixed_timestep.mjs	mjs	20	docs/spec/patterns	C				
-docs/spec/patterns/11_state_and_simulation_patterns/tests/adapters/dirty_flag.mjs	mjs	38	docs/spec/patterns	C				
-docs/spec/patterns/11_state_and_simulation_patterns/tests/adapters/fixed_timestep.mjs	mjs	30	docs/spec/patterns	C				
-docs/spec/patterns/LMX_Fn_Receivers/tests/catalog_data_extraction.py	py	139	docs/spec/patterns	C				
-docs/spec/patterns/LMX_Fn_Receivers/tests/metadata_preservation.py	py	59	docs/spec/patterns	C				
-docs/spec/patterns/LMX_Fn_Receivers/tools/assemble.py	py	89	docs/spec/patterns	C	yes			
-docs/spec/patterns/LMX_Fn_Receivers/tools/audit_new_sources.py	py	168	docs/spec/patterns	C	yes			
-docs/spec/patterns/LMX_Fn_Receivers/tools/build_operation_catalog.py	py	133	docs/spec/patterns	C	yes			
-docs/spec/patterns/LMX_Fn_Receivers/tools/catalog_data.py	py	157	docs/spec/patterns	C				
-docs/spec/patterns/LMX_Fn_Receivers/tools/check_operand_depth_contract.py	py	186	docs/spec/patterns	C	yes			
-docs/spec/patterns/LMX_Fn_Receivers/tools/check_standard_objects.py	py	47	docs/spec/patterns	C	yes			
-docs/spec/patterns/LMX_Fn_Receivers/tools/check_static.py	py	239	docs/spec/patterns	C	yes			
-docs/spec/patterns/LMX_Fn_Receivers/tools/identifier_spelling.py	py	37	docs/spec/patterns	C				
-docs/spec/patterns/LMX_Fn_Receivers/tools/rebuild_acceptance.py	py	43	docs/spec/patterns	C	yes			
-docs/spec/patterns/LMX_Fn_Receivers/tools/rebuild_generic_acceptance.py	py	112	docs/spec/patterns	C	yes			
-docs/spec/patterns/LMX_Fn_Receivers/tools/sync_effects.py	py	465	docs/spec/patterns	C	yes			
-docs/spec/patterns/LMX_Fn_Receivers/tools/sync_metadata.py	py	123	docs/spec/patterns	C	yes			
-docs/spec/patterns/LMX_Fn_Receivers/tools/tests/test_source_boundaries.py	py	107	docs/spec/patterns	C	yes			
-docs/spec/patterns/LMX_Fn_Receivers/tools/tests/test_sync_effects.py	py	62	docs/spec/patterns	C				
-docs/spec/patterns/tools/apply_api_revision.py	py	152	docs/spec/patterns	C	yes			
-docs/spec/patterns/tools/apply_expression_variants_01_08.py	py	107	docs/spec/patterns	C	yes			
-docs/spec/patterns/tools/apply_reuse_variants_01_05.py	py	166	docs/spec/patterns	C	yes			
-docs/spec/patterns/tools/audit_artifacts.py	py	67	docs/spec/patterns	C	yes			
-docs/spec/patterns/tools/audit_doc_links.py	py	514	docs/spec/patterns	C	yes			
-docs/spec/patterns/tools/canonical_operations.py	py	48	docs/spec/patterns	C				
-docs/spec/patterns/tools/full_source_tables.py	py	97	docs/spec/patterns	C	yes			
-docs/spec/patterns/tools/guide_supplement.py	py	50	docs/spec/patterns	C				
-docs/spec/patterns/tools/lmx_execution_contract.py	py	92	docs/spec/patterns	C				
-docs/spec/patterns/tools/lmx_style_suite_reports.py	py	136	docs/spec/patterns	C	yes			
-docs/spec/patterns/tools/migrate_postfix_types.py	py	46	docs/spec/patterns	C	yes			
-docs/spec/patterns/tools/packet_metadata.py	py	51	docs/spec/patterns	C				
-docs/spec/patterns/tools/publish_pdfs.py	py	171	docs/spec/patterns	C	yes			
-docs/spec/patterns/tools/publish_workbooks.mjs	mjs	300	docs/spec/patterns	C				
-docs/spec/patterns/tools/rebuild_manifests.py	py	300	docs/spec/patterns	A (writes an output the site refers to)	yes	yes	docs/spec/ARCHIVE_MANIFEST.json; docs/spec/patterns/LMX_Fn_Receivers/MANIFEST.json	html/search-index/manifest.json
-docs/spec/patterns/tools/recount_patterns.py	py	686	docs/spec/patterns	C	yes			
-docs/spec/patterns/tools/refresh_algorithm_publication.py	py	104	docs/spec/patterns	C	yes			
-docs/spec/patterns/tools/refresh_core_comparison_index.py	py	116	docs/spec/patterns	C	yes			
-docs/spec/patterns/tools/refresh_gof_statistics.py	py	130	docs/spec/patterns	C	yes			
-docs/spec/patterns/tools/refresh_gof_workbooks.mjs	mjs	4	docs/spec/patterns	C				
-docs/spec/patterns/tools/refresh_group_csv.py	py	43	docs/spec/patterns	C	yes			
-docs/spec/patterns/tools/refresh_group_publication.py	py	136	docs/spec/patterns	C	yes			
-docs/spec/patterns/tools/refresh_pdfs.py	py	5	docs/spec/patterns	C				
-docs/spec/patterns/tools/refresh_receivers_document.py	py	80	docs/spec/patterns	C	yes			
-docs/spec/patterns/tools/refresh_validation_report.py	py	304	docs/spec/patterns	C	yes			
-docs/spec/patterns/tools/refresh_workbooks.mjs	mjs	19	docs/spec/patterns	C				
-docs/spec/patterns/tools/rename_readable_api.py	py	10	docs/spec/patterns	C				
-docs/spec/patterns/tools/report_minima.mjs	mjs	20	docs/spec/patterns	C				
-docs/spec/patterns/tools/sync_common_operation_examples.py	py	243	docs/spec/patterns	C	yes			
-docs/spec/patterns/tools/throws_metrics.py	py	349	docs/spec/patterns	C	yes			
-docs/spec/patterns/tools/validate_current_packet.py	py	627	docs/spec/patterns	C	yes			
-docs/spec/patterns/tools/verify_publication.py	py	519	docs/spec/patterns	C	yes			
-docs/spec/reference/operation_forms/translator_reference.py	py	60	docs/spec/reference	B				
-docs/spec/tools/array_expression_reference.py	py	713	docs/spec/tools	B				
-docs/spec/tools/array_storage_reference.py	py	448	docs/spec/tools	B				
-docs/spec/tools/check_type_declaration_sources.py	py	83	docs/spec/tools	B	yes			
-docs/spec/tools/expression_grouping_reference.py	py	428	docs/spec/tools	B				
-docs/spec/tools/operand_depth_reference.py	py	55	docs/spec/tools	B				
-docs/spec/tools/operation_call_reference.py	py	104	docs/spec/tools	B				
-docs/spec/tools/ternary_slices_reference.py	py	249	docs/spec/tools	B				
-docs/tools/build_expression_catalog.py	py	112	docs/tools	A?	yes			
-fable_chat/fable_chat.py	py	261	fable_chat	C	yes			
-lmx-dev/js-parser/expression.mjs	mjs	372	lmx-dev/js-parser	B				
-lmx-dev/js-parser/index.mjs	mjs	9	lmx-dev/js-parser	B				
-lmx-dev/js-parser/regions.mjs	mjs	38	lmx-dev/js-parser	B				
-lmx-dev/js-parser/source.mjs	mjs	178	lmx-dev/js-parser	B				
-lmx-dev/libraries/number/tests/run.sh	sh	50	lmx-dev/libraries/number/tests	B				
-lmx-dev/redesign/astra/migrate_bootstrap_sources.py	py	84	lmx-dev/redesign/astra	C	yes			
-lmx-dev/redesign/astra/migrate_restored_sources.py	py	102	lmx-dev/redesign/astra	A (writes an output the site refers to)	yes	yes	lmx-dev/redesign/astra/restoration_manifest.json; lmx-dev/redesign/astra/restored_source_migration.json; tests/migrate_repair_20261214.py	html/search-index/manifest.json; html/search-index/manifest.json
-lmx-dev/redesign/fable/tools/frames_census.py	py	221	lmx-dev/redesign/fable	C				
-lmx-dev/redesign/haiku/first-item/probes/abi_extent.py	py	63	lmx-dev/redesign/haiku	C				
-lmx-dev/redesign/haiku/first-item/probes/astra_callback_c.py	py	147	lmx-dev/redesign/haiku	C	yes			
-lmx-dev/redesign/haiku/first-item/probes/astra_probe_abi.py	py	145	lmx-dev/redesign/haiku	C				
-lmx-dev/redesign/haiku/first-item/probes/astra_probe_llp64.py	py	145	lmx-dev/redesign/haiku	C				
-lmx-dev/redesign/haiku/first-item/probes/astra_probe_target.py	py	152	lmx-dev/redesign/haiku	C				
-lmx-dev/redesign/haiku/first-item/probes/callback_in_wrapper.py	py	63	lmx-dev/redesign/haiku	C				
-lmx-dev/redesign/haiku/first-item/probes/count_callback.py	py	29	lmx-dev/redesign/haiku	C				
-lmx-dev/redesign/haiku/first-item/probes/counters.sh	sh	23	lmx-dev/redesign/haiku	C				
-lmx-dev/redesign/haiku/first-item/probes/emit_abi.py	py	41	lmx-dev/redesign/haiku	C	yes			
-lmx-dev/redesign/haiku/first-item/probes/fixture_translate.py	py	23	lmx-dev/redesign/haiku	C				
-lmx-dev/redesign/haiku/first-item/probes/typing_raw_pointer.py	py	56	lmx-dev/redesign/haiku	C				
-lmx-dev/redesign/haiku/forms/forms_samples.py	py	159	lmx-dev/redesign/haiku	C	yes			
-lmx-dev/redesign/haiku/nesting/apply_nesting.py	py	332	lmx-dev/redesign/haiku	C	yes			
-lmx-dev/redesign/haiku/nesting/check_calls.py	py	100	lmx-dev/redesign/haiku	C	yes			
-lmx-dev/redesign/haiku/nesting/count_calls.py	py	68	lmx-dev/redesign/haiku	C	yes			
-lmx-dev/redesign/haiku/nesting/nest_report.py	py	192	lmx-dev/redesign/haiku	C	yes			
-lmx-dev/redesign/haiku/nesting/report_tables.py	py	93	lmx-dev/redesign/haiku	C	yes			
-lmx-dev/redesign/haiku/nesting/resolution_diff.py	py	128	lmx-dev/redesign/haiku	C				
-lmx-dev/redesign/haiku/old-p0-check/old_p0_check.py	py	362	lmx-dev/redesign/haiku	C	yes			
-lmx-dev/redesign/haiku/old-p0-check/old_p0_closers.py	py	383	lmx-dev/redesign/haiku	C	yes			
-lmx-dev/redesign/haiku/operators-inventory/index_sites.py	py	85	lmx-dev/redesign/haiku	C	yes			
-lmx-dev/redesign/haiku/parser-port/author-set/steps_map.py	py	475	lmx-dev/redesign/haiku	A (writes an output the site refers to)	yes	yes	tests/parser/current/expectations.json	html/search-index/manifest.json
-lmx-dev/redesign/haiku/parser-port/groups_p0.py	py	416	lmx-dev/redesign/haiku	C	yes			
-lmx-dev/redesign/haiku/stage-0/check_sources_scan.py	py	137	lmx-dev/redesign/haiku	C	yes			
-lmx-dev/redesign/haiku/stage-0/check_sources_table.py	py	223	lmx-dev/redesign/haiku	C	yes			
-lmx-dev/redesign/haiku/stage-0/closure_inventory.py	py	544	lmx-dev/redesign/haiku	C	yes			
-lmx-dev/redesign/haiku/stage-0/freeze_inventory.py	py	257	lmx-dev/redesign/haiku	A (writes an output the site refers to)	yes	yes	lmx-dev/redesign/haiku/MODULE-LEDGER.md	html/search-index/manifest.json
-lmx-dev/redesign/haiku/stage-0/mechanisms/build_ledger.py	py	384	lmx-dev/redesign/haiku	C	yes			
-lmx-dev/redesign/sonnet/binding/binding_samples.py	py	1601	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/c-door/apply_closers.py	py	70	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/c-door/c_bodies.py	py	60	lmx-dev/redesign/sonnet	C				
-lmx-dev/redesign/sonnet/c-door/c_compare.py	py	29	lmx-dev/redesign/sonnet	C				
-lmx-dev/redesign/sonnet/c-door/cnames.py	py	83	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/c-door/platform_restructure.py	py	104	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/c-door/separators.py	py	170	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/c-door/wrappers.py	py	255	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/expression/compare/compare_seed.py	py	388	lmx-dev/redesign/sonnet	C				
-lmx-dev/redesign/sonnet/expression/compare/random_seed_cases.py	py	98	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/expression/expression_samples.py	py	439	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/handoff-20261210/dev-only/lower_dump.py	py	42	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/handoff-20261210/dev-only/lower_forms.py	py	35	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/handoff-20261210/tools/affected_wt.sh	sh	9	lmx-dev/redesign/sonnet	C				
-lmx-dev/redesign/sonnet/handoff-20261210/tools/cases.py	py	9	lmx-dev/redesign/sonnet	C				
-lmx-dev/redesign/sonnet/handoff-20261210/tools/locked.py	py	34	lmx-dev/redesign/sonnet	C				
-lmx-dev/redesign/sonnet/handoff-20261210/tools/mutF.py	py	27	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/handoff-20261210/tools/mutG.py	py	7	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/handoff-20261210/tools/mutH.py	py	15	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/handoff-20261210/tools/mutI.py	py	44	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/handoff-20261210/tools/verify_run.sh	sh	22	lmx-dev/redesign/sonnet	C				
-lmx-dev/redesign/sonnet/lowering/census_forms.py	py	79	lmx-dev/redesign/sonnet	C				
-lmx-dev/redesign/sonnet/lowering/lower_run.py	py	206	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/lowering/lower_samples.py	py	778	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/lowering/run_probes.py	py	315	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/lowering/test_compiler_replay.py	py	530	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/lowering/verify_signature_mutation.py	py	374	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/parser-port/goldens_compare.py	py	88	lmx-dev/redesign/sonnet	C				
-lmx-dev/redesign/sonnet/parser-port/level_compare.py	py	153	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/parser-port/level_corpora.py	py	545	lmx-dev/redesign/sonnet	C				
-lmx-dev/redesign/sonnet/parser-port/level_forms.py	py	99	lmx-dev/redesign/sonnet	C				
-lmx-dev/redesign/sonnet/parser-port/level_lexers.py	py	127	lmx-dev/redesign/sonnet	C				
-lmx-dev/redesign/sonnet/parser-port/level_tests.py	py	301	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/parser-port/lexer_reference.py	py	246	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/parser-port/parser_output_reference.py	py	310	lmx-dev/redesign/sonnet	A (writes an output the site refers to)	yes	yes	tests/parser/current/expectations.json	html/search-index/manifest.json
-lmx-dev/redesign/sonnet/parser-port/parser_set_samples.py	py	372	lmx-dev/redesign/sonnet	A (writes an output the site refers to)	yes	yes	lmx-dev/redesign/haiku/parser-port/author-set/steps.tsv; tests/parser/current/expectations.json; tests/parser/current/prefix_type_and_index_roles.lmx	html/search-index/manifest.json; html/search-index/manifest.json
-lmx-dev/redesign/sonnet/parser-port/tests_inventory.py	py	63	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/parser-port/tests_port.py	py	179	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/parser-port/two_old.py	py	49	lmx-dev/redesign/sonnet	C				
-lmx-dev/redesign/sonnet/rename/check_equiv.py	py	257	lmx-dev/redesign/sonnet	C				
-lmx-dev/redesign/sonnet/rename/collisions.py	py	49	lmx-dev/redesign/sonnet	C				
-lmx-dev/redesign/sonnet/rename/rename_groups.py	py	558	lmx-dev/redesign/sonnet	A (writes an output the site refers to)	yes	yes	lmx-dev/redesign/haiku/group-names-table-20261206-v2.tsv	html/search-index/manifest.json
-lmx-dev/redesign/sonnet/rename/rewrite_docs.py	py	79	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/typing/static_samples.py	py	506	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/redesign/sonnet/typing/typing_samples.py	py	494	lmx-dev/redesign/sonnet	C	yes			
-lmx-dev/review/astra/23-Dec-2026/replay.py	py	151	lmx-dev/review/astra/23-Dec-2026	C	yes		tools/lmx_dev/prepare_case.sh	
-lmx-dev/review/astra/24-Dec-2026/replay.py	py	242	lmx-dev/review/astra/24-Dec-2026	C	yes		tools/lmx_dev/prepare_case.sh	
-lmx-dev/review/fable-20261207/emit.py	py	39	lmx-dev/review/fable-20261207	C	yes			
-lmx-dev/review/fable-20261207/measure_c.py	py	58	lmx-dev/review/fable-20261207	C				
-lmx-dev/review/fable/tools/census_removed_forms.py	py	78	lmx-dev/review/fable/tools	C				
-lmx-dev/review/fable/tools/census_single.py	py	43	lmx-dev/review/fable/tools	C				
-memory/send_tb_final.py	py	118	memory	C				
-tests/doc_examples/tools/author/test_merge_doc_examples.py	py	20	tests/doc_examples/tools	B				
-tests/l2/current/assemble_migration.py	py	51	tests/l2/current	A (writes an output the site refers to)	yes	yes	tests/l2/current/data_frames/expectations.pending.json; tests/l2/dynamic_binding/expectations.pending.json; tests/l2/history/array_link_revision_2026-12-02/manifest.json	html/reader.js; html/reader.js
-tests/migrate_repair_20261214.py	py	176	tests	C	yes			
-tests/parser/imported/02-lingvamyxa/tests/l1/run_expr.ps1	ps1	174	tests/parser/imported/02-lingvamyxa	C				
-tests/parser/imported/02-lingvamyxa/tests/l1/run_legacy_p0.ps1	ps1	145	tests/parser/imported/02-lingvamyxa	C				
-tests/parser/imported/02-lingvamyxa/tests/l1/run_parser.ps1	ps1	136	tests/parser/imported/02-lingvamyxa	C				
-tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/run_p0_meta.ps1	ps1	202	tests/parser/imported/02-lingvamyxa	C				
-tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/run_p0_tree_contract.ps1	ps1	89	tests/parser/imported/02-lingvamyxa	C				
-tests/parser/imported/02-lingvamyxa/tests/run_c_surface_reference.ps1	ps1	70	tests/parser/imported/02-lingvamyxa	C				
-tests/parser/imported/03-l1/tests/l1/run_legacy_p0.ps1	ps1	130	tests/parser/imported/03-l1	C				
-tests/parser/imported/03-l1/tests/l1/run_parser.ps1	ps1	144	tests/parser/imported/03-l1	C				
-tests/test_grok_bridge.py	py	56	tests	C				
-tools/lmx_dev/__init__.py	py	1	tools/lmx_dev	B				
-tools/lmx_dev/bounds_check_wsl.sh	sh	16	tools/lmx_dev	B				
-tools/lmx_dev/daily_wsl.sh	sh	345	tools/lmx_dev	B				
-tools/lmx_dev/door.py	py	317	tools/lmx_dev	B	yes			
-tools/lmx_dev/install.ps1	ps1	12	tools/lmx_dev	B				
-tools/lmx_dev/natives_by_tool_wsl.sh	sh	132	tools/lmx_dev	B				
-tools/lmx_dev/previous-lmx-implementation/build.py	py	126	tools/lmx_dev/previous-lmx-implementation	C	yes			
-tools/lmx_dev/previous-lmx-implementation/verify.py	py	208	tools/lmx_dev/previous-lmx-implementation	A (writes an output the site refers to)	yes	yes	tools/lmx_dev/catalogue.json; tools/lmx_dev/entry.py	html/search-index/manifest.json
-tools/lmx_dev/previous-lmx-implementation/verify_runs.py	py	442	tools/lmx_dev/previous-lmx-implementation	A (writes an output the site refers to)	yes	yes	tools/lmx_dev/entry.py; tools/lmx_dev/tests/probes/valid.lm2	html/search-index/manifest.json; html/search-index/manifest.json
-tools/lmx_dev/site_examples.py	py	175	tools/lmx_dev	B	yes			
-tools/lmx_dev/start.bat	bat	10	tools/lmx_dev	B				
-tools/lmx_dev/tests/__init__.py	py	15	tools/lmx_dev/tests	B				
-tools/lmx_dev/tests/fake_door.py	py	63	tools/lmx_dev/tests	B				
-tools/lmx_dev/tests/native_recorder.py	py	86	tools/lmx_dev/tests	B				
-tools/lmx_dev/tests/slot_fixture.py	py	44	tools/lmx_dev/tests	B	yes			
-tools/lmx_dev/tests/slots_helper.py	py	40	tools/lmx_dev/tests	B	yes			
-tools/lmx_dev/unit_reach.py	py	332	tools/lmx_dev	B	yes			
-tools/lmx_dev/win32_check.sh	sh	44	tools/lmx_dev	B				
+path	lang	lines	folder_group	class	writes_output	output_the_site_refers_to	tracked_output_literals	site_references	run_as_stated_by_opus_25_dec
+claude/fable_chat.bat	bat	13	claude	C					
+claude/fable_chat.sh	sh	9	claude	C					
+claude/fable_chat_cli.bat	bat	34	claude	C					
+claude_chat/attach.bat	bat	11	claude_chat	C					
+claude_chat/chat.py	py	6	claude_chat	C					
+claude_chat/grok.py	py	183	claude_chat	C	yes				
+claude_chat/grok_active.py	py	434	claude_chat	C	yes				
+claude_chat/grok_uds_pull.py	py	245	claude_chat	C	yes				
+claude_chat/test_grok_uds_pull.py	py	50	claude_chat	C					
+docs/c99_archive/tools/audit_runtime_inputs.py	py	141	docs/c99_archive/tools	C	yes				
+docs/com.mtk.map/validation/temporary/check.py	py	566	docs/com.mtk.map/validation	C	yes				
+docs/com.mtk.map/validation/temporary/clearshell_probe.py	py	81	docs/com.mtk.map/validation	C	yes				
+docs/com.mtk.map/validation/temporary/commander_catalogue.sh	sh	19	docs/com.mtk.map/validation	C					
+docs/com.mtk.map/validation/temporary/commander_help.py	py	195	docs/com.mtk.map/validation	A (writes an output the site refers to)	yes	yes	docs/com.mtk.map/lmx_commander/examples/keys.lmx; docs/runtime_server/fixtures/catalogue/queries/00_validate.sql	html/commander-service.en.md; html/search-index/manifest.json	
+docs/com.mtk.map/validation/temporary/document.py	py	128	docs/com.mtk.map/validation	C	yes				
+docs/com.mtk.map/validation/temporary/engine.py	py	150	docs/com.mtk.map/validation	C	yes				
+docs/com.mtk.map/validation/temporary/http_demo.py	py	205	docs/com.mtk.map/validation	C					
+docs/com.mtk.map/validation/temporary/manager.py	py	1097	docs/com.mtk.map/validation	C					
+docs/com.mtk.map/validation/temporary/oldkit.py	py	266	docs/com.mtk.map/validation	C	yes				
+docs/com.mtk.map/validation/temporary/site_syntax.py	py	45	docs/com.mtk.map/validation	C	yes				
+docs/com.mtk.map/validation/temporary/terminals.py	py	166	docs/com.mtk.map/validation	C	yes				
+docs/com.mtk.map/validation/temporary/web.py	py	261	docs/com.mtk.map/validation	A (writes an output the site refers to)	yes	yes	html/reader.js; html/viewer.css	html/examples.html; html/examples.html	
+docs/core_catalog/bridge/run_generated_shim_tests.py	py	169	docs/core_catalog/bridge	B	yes				
+docs/core_catalog/bridge/run_profile_gate_tests.py	py	66	docs/core_catalog/bridge	B	yes				
+docs/core_catalog/tools/add_nnabla_catalog.py	py	312	docs/core_catalog/tools	A, B or C	yes				
+docs/core_catalog/tools/apply_native_admission_audit.py	py	132	docs/core_catalog/tools	A, B or C	yes		docs/core_catalog/validation/native_admission_findings_20261130.json		
+docs/core_catalog/tools/apply_package_notation_docs.py	py	205	docs/core_catalog/tools	A (writes an output the site refers to)	yes	yes	docs/core_catalog/bindings/help/base_cmpfit.md; docs/core_catalog/bindings/help/base_cmpfit.ru.md; docs/core_catalog/bindings/help/documents_gumbo.md	html/operators/math-fit.en.md; html/operators/math-fit.ru.md	
+docs/core_catalog/tools/argument_cglm_semantics.py	py	143	docs/core_catalog/tools	A, B or C	yes		docs/core_catalog/bindings/help/index.json.gz; docs/core_catalog/bindings/method_help_sources.json		
+docs/core_catalog/tools/argument_decimal_semantics.py	py	214	docs/core_catalog/tools	A, B or C	yes		docs/core_catalog/bindings/help/index.json.gz; docs/core_catalog/bindings/method_help_sources.json		
+docs/core_catalog/tools/argument_nuklear_semantics.py	py	70	docs/core_catalog/tools	A, B or C	yes		docs/core_catalog/bindings/help/index.json.gz; docs/core_catalog/bindings/method_help_sources.json		
+docs/core_catalog/tools/argument_semantics.py	py	1088	docs/core_catalog/tools	A, B or C					
+docs/core_catalog/tools/audit_source_surfaces_20261129.py	py	138	docs/core_catalog/tools	A, B or C	yes				
+docs/core_catalog/tools/check_adapter_admission.py	py	225	docs/core_catalog/tools	A, B or C	yes				
+docs/core_catalog/tools/check_adapter_aliases.py	py	67	docs/core_catalog/tools	A, B or C	yes				
+docs/core_catalog/tools/check_native_bindings.py	py	198	docs/core_catalog/tools	A, B or C	yes				
+docs/core_catalog/tools/check_network_libraries.py	py	66	docs/core_catalog/tools	A, B or C	yes				
+docs/core_catalog/tools/check_signature_callbacks.py	py	99	docs/core_catalog/tools	A, B or C	yes				
+docs/core_catalog/tools/observe_archive_symbols.py	py	120	docs/core_catalog/tools	A, B or C	yes				
+docs/core_catalog/tools/rebuild_core.py	py	403	docs/core_catalog/tools	A (writes an output the site refers to)	yes	yes	docs/core_catalog/core/selfbuild_index.lmx; docs/spec/L2_spec_en.md; docs/spec/LMX_semantics.en.md	html/search-index/manifest.json; html/LMX_semantics.en.md	
+docs/core_catalog/tools/selfbuild_signatures.py	py	108	docs/core_catalog/tools	A, B or C	yes				
+docs/core_catalog/tools/tests/test_check_lmx_sources.py	py	66	docs/core_catalog/tools	A, B or C	yes				
+docs/core_catalog/tools/write_package_change_log.py	py	94	docs/core_catalog/tools	A, B or C	yes				
+docs/core_catalog/types/test_c_abi_types.py	py	28	docs/core_catalog/types	B					
+docs/runtime_server/native/check/network.mjs	mjs	102	docs/runtime_server/native	B					named in docs/runtime_server/native/README; run by mac today (opus, 25 Dec)
+docs/runtime_server/native/check/policy.mjs	mjs	74	docs/runtime_server/native	B					named in docs/runtime_server/native/README; run by mac today (opus, 25 Dec)
+docs/runtime_server/native/check/provider.mjs	mjs	91	docs/runtime_server/native	B	yes				named in docs/runtime_server/native/README; run by mac today (opus, 25 Dec)
+docs/spec/comparision/SBCL_comparison/tools/build_cl_coverage.py	py	234	docs/spec/comparision	A or B	yes				
+docs/spec/comparision/SBCL_comparison/tools/build_common_lisp_tests.py	py	64	docs/spec/comparision	A or B	yes				
+docs/spec/comparision/SBCL_comparison/tools/build_expression_review.py	py	49	docs/spec/comparision	A or B	yes				
+docs/spec/comparision/SBCL_comparison/tools/build_pdf.py	py	9	docs/spec/comparision	A or B					
+docs/spec/comparision/SBCL_comparison/tools/check_workflow_sources.py	py	220	docs/spec/comparision	A or B	yes				
+docs/spec/comparision/SBCL_comparison/tools/rebuild_implementations.py	py	274	docs/spec/comparision	A or B	yes				
+docs/spec/comparision/SBCL_comparison/tools/refresh_manifest.py	py	41	docs/spec/comparision	A or B	yes				
+docs/spec/comparision/SBCL_comparison/tools/run_common_lisp.py	py	66	docs/spec/comparision	A or B	yes				
+docs/spec/comparision/SBCL_comparison/tools/run_implementation_tests.py	py	43	docs/spec/comparision	A or B	yes				
+docs/spec/comparision/julia_comparison/tools/write_julia_tests.py	py	69	docs/spec/comparision	A or B	yes				
+docs/spec/comparision/tools/check_execution_contract.py	py	87	docs/spec/comparision	A or B	yes				
+docs/spec/comparision/tools/check_receiver_revision.py	py	98	docs/spec/comparision	A or B	yes				
+docs/spec/comparision/tools/check_style_variants.py	py	57	docs/spec/comparision	A or B	yes				
+docs/spec/comparision/tools/refresh_examples_pdfs.py	py	9	docs/spec/comparision	A or B					
+docs/spec/comparision/tools/refresh_examples_workbooks.mjs	mjs	7	docs/spec/comparision	A or B					
+docs/spec/comparision/tools/select_variants.py	py	71	docs/spec/comparision	A or B	yes				
+docs/spec/comparision/tools/update_receiver_comparisons.py	py	189	docs/spec/comparision	A or B	yes				
+docs/spec/examples/external_gpl_operators/run.py	py	217	docs/spec/examples	B	yes				
+docs/spec/patterns/01_ui_and_navigation/examples/typescript/001_mvc.ts	ts	14	docs/spec/patterns	C					
+docs/spec/patterns/01_ui_and_navigation/examples/typescript/002_mvp.ts	ts	17	docs/spec/patterns	C					
+docs/spec/patterns/01_ui_and_navigation/examples/typescript/003_mvvm.ts	ts	16	docs/spec/patterns	C					
+docs/spec/patterns/01_ui_and_navigation/examples/typescript/004_flux_redux.ts	ts	14	docs/spec/patterns	C					
+docs/spec/patterns/01_ui_and_navigation/examples/typescript/035_front_controller.ts	ts	6	docs/spec/patterns	C					
+docs/spec/patterns/01_ui_and_navigation/examples/typescript/036_page_controller.ts	ts	7	docs/spec/patterns	C					
+docs/spec/patterns/01_ui_and_navigation/examples/typescript/037_application_controller.ts	ts	8	docs/spec/patterns	C					
+docs/spec/patterns/03_domain_and_persistence/examples/python/017_unit_of_work.py	py	11	docs/spec/patterns	C					
+docs/spec/patterns/03_domain_and_persistence/examples/python/018_data_mapper.py	py	13	docs/spec/patterns	C	yes				
+docs/spec/patterns/03_domain_and_persistence/examples/python/019_active_record.py	py	8	docs/spec/patterns	C					
+docs/spec/patterns/03_domain_and_persistence/examples/python/020_table_data_gateway.py	py	6	docs/spec/patterns	C					
+docs/spec/patterns/03_domain_and_persistence/examples/python/021_row_data_gateway.py	py	5	docs/spec/patterns	C					
+docs/spec/patterns/03_domain_and_persistence/examples/python/022_dao.py	py	8	docs/spec/patterns	C					
+docs/spec/patterns/03_domain_and_persistence/examples/python/023_dto.py	py	7	docs/spec/patterns	C					
+docs/spec/patterns/03_domain_and_persistence/examples/python/024_domain_model.py	py	6	docs/spec/patterns	C					
+docs/spec/patterns/03_domain_and_persistence/examples/python/025_transaction_script.py	py	8	docs/spec/patterns	C	yes				
+docs/spec/patterns/03_domain_and_persistence/examples/python/026_table_module.py	py	7	docs/spec/patterns	C					
+docs/spec/patterns/03_domain_and_persistence/examples/python/027_service_layer.py	py	6	docs/spec/patterns	C					
+docs/spec/patterns/03_domain_and_persistence/examples/python/028_identity_map.py	py	6	docs/spec/patterns	C					
+docs/spec/patterns/03_domain_and_persistence/examples/python/029_lazy_load.py	py	8	docs/spec/patterns	C					
+docs/spec/patterns/03_domain_and_persistence/examples/python/030_query_object.py	py	8	docs/spec/patterns	C					
+docs/spec/patterns/03_domain_and_persistence/examples/python/031_specification.py	py	5	docs/spec/patterns	C					
+docs/spec/patterns/03_domain_and_persistence/examples/python/032_value_object.py	py	10	docs/spec/patterns	C					
+docs/spec/patterns/03_domain_and_persistence/examples/python/033_optimistic_offline_lock.py	py	3	docs/spec/patterns	C					
+docs/spec/patterns/03_domain_and_persistence/examples/python/034_pessimistic_offline_lock.py	py	8	docs/spec/patterns	C					
+docs/spec/patterns/03_domain_and_persistence/examples/python/094_find_by_id_implementation.py	py	5	docs/spec/patterns	C					
+docs/spec/patterns/03_domain_and_persistence/examples/python/095_specification_combinator_implementation.py	py	4	docs/spec/patterns	C					
+docs/spec/patterns/03_domain_and_persistence/examples/python/096_money_value_equality_implementation.py	py	11	docs/spec/patterns	C					
+docs/spec/patterns/03_domain_and_persistence/extended_comparisons/source/python/094_find_by_id_implementation_generalized.py	py	5	docs/spec/patterns	C					
+docs/spec/patterns/03_domain_and_persistence/extended_comparisons/source/python/095_specification_combinator_implementation_generalized.py	py	9	docs/spec/patterns	C					
+docs/spec/patterns/03_domain_and_persistence/extended_comparisons/source/python/096_money_value_equality_implementation_generalized.py	py	22	docs/spec/patterns	C					
+docs/spec/patterns/03_domain_and_persistence/validate_python.py	py	202	docs/spec/patterns	C	yes				
+docs/spec/patterns/08_objects_and_composition/examples/python/072_dependency_injection.py	py	8	docs/spec/patterns	C					
+docs/spec/patterns/08_objects_and_composition/examples/python/073_service_locator.py	py	9	docs/spec/patterns	C					
+docs/spec/patterns/08_objects_and_composition/examples/python/074_null_object.py	py	9	docs/spec/patterns	C					
+docs/spec/patterns/08_objects_and_composition/examples/python/075_object_pool.py	py	18	docs/spec/patterns	C					
+docs/spec/patterns/08_objects_and_composition/examples/python/076_simple_factory.py	py	9	docs/spec/patterns	C					
+docs/spec/patterns/08_objects_and_composition/examples/python/077_multiton.py	py	15	docs/spec/patterns	C					
+docs/spec/patterns/08_objects_and_composition/examples/python/078_marker_interface.py	py	14	docs/spec/patterns	C					
+docs/spec/patterns/08_objects_and_composition/examples/python/079_fluent_interface.py	py	12	docs/spec/patterns	C					
+docs/spec/patterns/08_objects_and_composition/examples/python/080_type_object.py	py	17	docs/spec/patterns	C					
+docs/spec/patterns/08_objects_and_composition/examples/python/081_extension_object.py	py	18	docs/spec/patterns	C					
+docs/spec/patterns/09_functional_computation/tools/curry_appendix.py	py	37	docs/spec/patterns	C	yes				
+docs/spec/patterns/09_functional_computation/tools/regenerate_publication.py	py	97	docs/spec/patterns	C	yes				
+docs/spec/patterns/09_functional_computation/tools/select_shortest.py	py	33	docs/spec/patterns	C	yes				
+docs/spec/patterns/10_algorithms/examples/javascript/104_edit_distance.js	js	15	docs/spec/patterns	C					
+docs/spec/patterns/10_algorithms/examples/python/100_lower_bound.py	py	12	docs/spec/patterns	C					
+docs/spec/patterns/10_algorithms/examples/python/101_breadth_first_search.py	py	15	docs/spec/patterns	C					
+docs/spec/patterns/10_algorithms/examples/python/102_topological_sort.py	py	15	docs/spec/patterns	C					
+docs/spec/patterns/10_algorithms/examples/python/104_edit_distance.py	py	13	docs/spec/patterns	C					
+docs/spec/patterns/10_algorithms/examples/python/105_dijkstra.py	py	20	docs/spec/patterns	C					
+docs/spec/patterns/10_algorithms/tests/run_foreign.py	py	341	docs/spec/patterns	C	yes				
+docs/spec/patterns/11_state_and_simulation_patterns/examples/javascript/108_fixed_timestep.mjs	mjs	20	docs/spec/patterns	C					
+docs/spec/patterns/11_state_and_simulation_patterns/tests/adapters/dirty_flag.mjs	mjs	38	docs/spec/patterns	C					
+docs/spec/patterns/11_state_and_simulation_patterns/tests/adapters/fixed_timestep.mjs	mjs	30	docs/spec/patterns	C					
+docs/spec/patterns/LMX_Fn_Receivers/tests/catalog_data_extraction.py	py	139	docs/spec/patterns	C					
+docs/spec/patterns/LMX_Fn_Receivers/tests/metadata_preservation.py	py	59	docs/spec/patterns	C					
+docs/spec/patterns/LMX_Fn_Receivers/tools/assemble.py	py	89	docs/spec/patterns	C	yes				
+docs/spec/patterns/LMX_Fn_Receivers/tools/audit_new_sources.py	py	168	docs/spec/patterns	C	yes				
+docs/spec/patterns/LMX_Fn_Receivers/tools/build_operation_catalog.py	py	133	docs/spec/patterns	C	yes				
+docs/spec/patterns/LMX_Fn_Receivers/tools/catalog_data.py	py	157	docs/spec/patterns	C					
+docs/spec/patterns/LMX_Fn_Receivers/tools/check_operand_depth_contract.py	py	186	docs/spec/patterns	C	yes				
+docs/spec/patterns/LMX_Fn_Receivers/tools/check_standard_objects.py	py	47	docs/spec/patterns	C	yes				
+docs/spec/patterns/LMX_Fn_Receivers/tools/check_static.py	py	239	docs/spec/patterns	C	yes				
+docs/spec/patterns/LMX_Fn_Receivers/tools/identifier_spelling.py	py	37	docs/spec/patterns	C					
+docs/spec/patterns/LMX_Fn_Receivers/tools/rebuild_acceptance.py	py	43	docs/spec/patterns	C	yes				
+docs/spec/patterns/LMX_Fn_Receivers/tools/rebuild_generic_acceptance.py	py	112	docs/spec/patterns	C	yes				
+docs/spec/patterns/LMX_Fn_Receivers/tools/sync_effects.py	py	465	docs/spec/patterns	C	yes				
+docs/spec/patterns/LMX_Fn_Receivers/tools/sync_metadata.py	py	123	docs/spec/patterns	C	yes				
+docs/spec/patterns/LMX_Fn_Receivers/tools/tests/test_source_boundaries.py	py	107	docs/spec/patterns	C	yes				
+docs/spec/patterns/LMX_Fn_Receivers/tools/tests/test_sync_effects.py	py	62	docs/spec/patterns	C					
+docs/spec/patterns/tools/apply_api_revision.py	py	152	docs/spec/patterns	C	yes				
+docs/spec/patterns/tools/apply_expression_variants_01_08.py	py	107	docs/spec/patterns	C	yes				
+docs/spec/patterns/tools/apply_reuse_variants_01_05.py	py	166	docs/spec/patterns	C	yes				
+docs/spec/patterns/tools/audit_artifacts.py	py	67	docs/spec/patterns	C	yes				
+docs/spec/patterns/tools/audit_doc_links.py	py	514	docs/spec/patterns	C	yes				
+docs/spec/patterns/tools/canonical_operations.py	py	48	docs/spec/patterns	C					
+docs/spec/patterns/tools/full_source_tables.py	py	97	docs/spec/patterns	C	yes				
+docs/spec/patterns/tools/guide_supplement.py	py	50	docs/spec/patterns	C					
+docs/spec/patterns/tools/lmx_execution_contract.py	py	92	docs/spec/patterns	C					
+docs/spec/patterns/tools/lmx_style_suite_reports.py	py	136	docs/spec/patterns	C	yes				
+docs/spec/patterns/tools/migrate_postfix_types.py	py	46	docs/spec/patterns	C	yes				
+docs/spec/patterns/tools/packet_metadata.py	py	51	docs/spec/patterns	C					
+docs/spec/patterns/tools/publish_pdfs.py	py	171	docs/spec/patterns	C	yes				
+docs/spec/patterns/tools/publish_workbooks.mjs	mjs	300	docs/spec/patterns	C					
+docs/spec/patterns/tools/rebuild_manifests.py	py	300	docs/spec/patterns	A (writes an output the site refers to)	yes	yes	docs/spec/ARCHIVE_MANIFEST.json; docs/spec/patterns/LMX_Fn_Receivers/MANIFEST.json	html/search-index/manifest.json	
+docs/spec/patterns/tools/recount_patterns.py	py	686	docs/spec/patterns	C	yes				
+docs/spec/patterns/tools/refresh_algorithm_publication.py	py	104	docs/spec/patterns	C	yes				
+docs/spec/patterns/tools/refresh_core_comparison_index.py	py	116	docs/spec/patterns	C	yes				
+docs/spec/patterns/tools/refresh_gof_statistics.py	py	130	docs/spec/patterns	C	yes				
+docs/spec/patterns/tools/refresh_gof_workbooks.mjs	mjs	4	docs/spec/patterns	C					
+docs/spec/patterns/tools/refresh_group_csv.py	py	43	docs/spec/patterns	C	yes				
+docs/spec/patterns/tools/refresh_group_publication.py	py	136	docs/spec/patterns	C	yes				
+docs/spec/patterns/tools/refresh_pdfs.py	py	5	docs/spec/patterns	C					
+docs/spec/patterns/tools/refresh_receivers_document.py	py	80	docs/spec/patterns	C	yes				
+docs/spec/patterns/tools/refresh_validation_report.py	py	304	docs/spec/patterns	C	yes				
+docs/spec/patterns/tools/refresh_workbooks.mjs	mjs	19	docs/spec/patterns	C					
+docs/spec/patterns/tools/rename_readable_api.py	py	10	docs/spec/patterns	C					
+docs/spec/patterns/tools/report_minima.mjs	mjs	20	docs/spec/patterns	C					
+docs/spec/patterns/tools/sync_common_operation_examples.py	py	243	docs/spec/patterns	C	yes				
+docs/spec/patterns/tools/throws_metrics.py	py	349	docs/spec/patterns	C	yes				
+docs/spec/patterns/tools/validate_current_packet.py	py	627	docs/spec/patterns	C	yes				
+docs/spec/patterns/tools/verify_publication.py	py	519	docs/spec/patterns	C	yes				
+docs/spec/reference/operation_forms/translator_reference.py	py	60	docs/spec/reference	B					
+docs/spec/tools/array_expression_reference.py	py	713	docs/spec/tools	B					
+docs/spec/tools/array_storage_reference.py	py	448	docs/spec/tools	B					
+docs/spec/tools/check_type_declaration_sources.py	py	83	docs/spec/tools	B	yes				
+docs/spec/tools/expression_grouping_reference.py	py	428	docs/spec/tools	B					
+docs/spec/tools/operand_depth_reference.py	py	55	docs/spec/tools	B					
+docs/spec/tools/operation_call_reference.py	py	104	docs/spec/tools	B					
+docs/spec/tools/ternary_slices_reference.py	py	249	docs/spec/tools	B					
+docs/tools/build_expression_catalog.py	py	112	docs/tools	A?	yes				
+fable_chat/fable_chat.py	py	261	fable_chat	C	yes				
+lmx-dev/js-parser/expression.mjs	mjs	372	lmx-dev/js-parser	B					
+lmx-dev/js-parser/index.mjs	mjs	9	lmx-dev/js-parser	B					
+lmx-dev/js-parser/regions.mjs	mjs	38	lmx-dev/js-parser	B					
+lmx-dev/js-parser/source.mjs	mjs	178	lmx-dev/js-parser	B					
+lmx-dev/libraries/number/tests/run.sh	sh	50	lmx-dev/libraries/number/tests	B					
+lmx-dev/redesign/astra/migrate_bootstrap_sources.py	py	84	lmx-dev/redesign/astra	C	yes				
+lmx-dev/redesign/astra/migrate_restored_sources.py	py	102	lmx-dev/redesign/astra	A (writes an output the site refers to)	yes	yes	lmx-dev/redesign/astra/restoration_manifest.json; lmx-dev/redesign/astra/restored_source_migration.json; tests/migrate_repair_20261214.py	html/search-index/manifest.json; html/search-index/manifest.json	
+lmx-dev/redesign/fable/tools/frames_census.py	py	221	lmx-dev/redesign/fable	C					
+lmx-dev/redesign/haiku/first-item/probes/abi_extent.py	py	63	lmx-dev/redesign/haiku	C					
+lmx-dev/redesign/haiku/first-item/probes/astra_callback_c.py	py	147	lmx-dev/redesign/haiku	C	yes				
+lmx-dev/redesign/haiku/first-item/probes/astra_probe_abi.py	py	145	lmx-dev/redesign/haiku	C					
+lmx-dev/redesign/haiku/first-item/probes/astra_probe_llp64.py	py	145	lmx-dev/redesign/haiku	C					
+lmx-dev/redesign/haiku/first-item/probes/astra_probe_target.py	py	152	lmx-dev/redesign/haiku	C					
+lmx-dev/redesign/haiku/first-item/probes/callback_in_wrapper.py	py	63	lmx-dev/redesign/haiku	C					
+lmx-dev/redesign/haiku/first-item/probes/count_callback.py	py	29	lmx-dev/redesign/haiku	C					
+lmx-dev/redesign/haiku/first-item/probes/counters.sh	sh	23	lmx-dev/redesign/haiku	C					
+lmx-dev/redesign/haiku/first-item/probes/emit_abi.py	py	41	lmx-dev/redesign/haiku	C	yes				
+lmx-dev/redesign/haiku/first-item/probes/fixture_translate.py	py	23	lmx-dev/redesign/haiku	C					
+lmx-dev/redesign/haiku/first-item/probes/typing_raw_pointer.py	py	56	lmx-dev/redesign/haiku	C					
+lmx-dev/redesign/haiku/forms/forms_samples.py	py	159	lmx-dev/redesign/haiku	C	yes				
+lmx-dev/redesign/haiku/nesting/apply_nesting.py	py	332	lmx-dev/redesign/haiku	C	yes				
+lmx-dev/redesign/haiku/nesting/check_calls.py	py	100	lmx-dev/redesign/haiku	C	yes				
+lmx-dev/redesign/haiku/nesting/count_calls.py	py	68	lmx-dev/redesign/haiku	C	yes				
+lmx-dev/redesign/haiku/nesting/nest_report.py	py	192	lmx-dev/redesign/haiku	C	yes				
+lmx-dev/redesign/haiku/nesting/report_tables.py	py	93	lmx-dev/redesign/haiku	C	yes				
+lmx-dev/redesign/haiku/nesting/resolution_diff.py	py	128	lmx-dev/redesign/haiku	C					
+lmx-dev/redesign/haiku/old-p0-check/old_p0_check.py	py	362	lmx-dev/redesign/haiku	C	yes				
+lmx-dev/redesign/haiku/old-p0-check/old_p0_closers.py	py	383	lmx-dev/redesign/haiku	C	yes				
+lmx-dev/redesign/haiku/operators-inventory/index_sites.py	py	85	lmx-dev/redesign/haiku	C	yes				
+lmx-dev/redesign/haiku/parser-port/author-set/steps_map.py	py	475	lmx-dev/redesign/haiku	A (writes an output the site refers to)	yes	yes	tests/parser/current/expectations.json	html/search-index/manifest.json	
+lmx-dev/redesign/haiku/parser-port/groups_p0.py	py	416	lmx-dev/redesign/haiku	C	yes				
+lmx-dev/redesign/haiku/stage-0/check_sources_scan.py	py	137	lmx-dev/redesign/haiku	C	yes				
+lmx-dev/redesign/haiku/stage-0/check_sources_table.py	py	223	lmx-dev/redesign/haiku	C	yes				
+lmx-dev/redesign/haiku/stage-0/closure_inventory.py	py	544	lmx-dev/redesign/haiku	C	yes				
+lmx-dev/redesign/haiku/stage-0/freeze_inventory.py	py	257	lmx-dev/redesign/haiku	A (writes an output the site refers to)	yes	yes	lmx-dev/redesign/haiku/MODULE-LEDGER.md	html/search-index/manifest.json	
+lmx-dev/redesign/haiku/stage-0/mechanisms/build_ledger.py	py	384	lmx-dev/redesign/haiku	C	yes				
+lmx-dev/redesign/sonnet/binding/binding_samples.py	py	1601	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/c-door/apply_closers.py	py	70	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/c-door/c_bodies.py	py	60	lmx-dev/redesign/sonnet	C					
+lmx-dev/redesign/sonnet/c-door/c_compare.py	py	29	lmx-dev/redesign/sonnet	C					
+lmx-dev/redesign/sonnet/c-door/cnames.py	py	83	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/c-door/platform_restructure.py	py	104	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/c-door/separators.py	py	170	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/c-door/wrappers.py	py	255	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/expression/compare/compare_seed.py	py	388	lmx-dev/redesign/sonnet	C					
+lmx-dev/redesign/sonnet/expression/compare/random_seed_cases.py	py	98	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/expression/expression_samples.py	py	439	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/handoff-20261210/dev-only/lower_dump.py	py	42	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/handoff-20261210/dev-only/lower_forms.py	py	35	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/handoff-20261210/tools/affected_wt.sh	sh	9	lmx-dev/redesign/sonnet	C					
+lmx-dev/redesign/sonnet/handoff-20261210/tools/cases.py	py	9	lmx-dev/redesign/sonnet	C					
+lmx-dev/redesign/sonnet/handoff-20261210/tools/locked.py	py	34	lmx-dev/redesign/sonnet	C					
+lmx-dev/redesign/sonnet/handoff-20261210/tools/mutF.py	py	27	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/handoff-20261210/tools/mutG.py	py	7	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/handoff-20261210/tools/mutH.py	py	15	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/handoff-20261210/tools/mutI.py	py	44	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/handoff-20261210/tools/verify_run.sh	sh	22	lmx-dev/redesign/sonnet	C					
+lmx-dev/redesign/sonnet/lowering/census_forms.py	py	79	lmx-dev/redesign/sonnet	C					
+lmx-dev/redesign/sonnet/lowering/lower_run.py	py	206	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/lowering/lower_samples.py	py	778	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/lowering/run_probes.py	py	315	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/lowering/test_compiler_replay.py	py	530	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/lowering/verify_signature_mutation.py	py	374	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/parser-port/goldens_compare.py	py	88	lmx-dev/redesign/sonnet	C					
+lmx-dev/redesign/sonnet/parser-port/level_compare.py	py	153	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/parser-port/level_corpora.py	py	545	lmx-dev/redesign/sonnet	C					
+lmx-dev/redesign/sonnet/parser-port/level_forms.py	py	99	lmx-dev/redesign/sonnet	C					
+lmx-dev/redesign/sonnet/parser-port/level_lexers.py	py	127	lmx-dev/redesign/sonnet	C					
+lmx-dev/redesign/sonnet/parser-port/level_tests.py	py	301	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/parser-port/lexer_reference.py	py	246	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/parser-port/parser_output_reference.py	py	310	lmx-dev/redesign/sonnet	A (writes an output the site refers to)	yes	yes	tests/parser/current/expectations.json	html/search-index/manifest.json	
+lmx-dev/redesign/sonnet/parser-port/parser_set_samples.py	py	372	lmx-dev/redesign/sonnet	A (writes an output the site refers to)	yes	yes	lmx-dev/redesign/haiku/parser-port/author-set/steps.tsv; tests/parser/current/expectations.json; tests/parser/current/prefix_type_and_index_roles.lmx	html/search-index/manifest.json; html/search-index/manifest.json	
+lmx-dev/redesign/sonnet/parser-port/tests_inventory.py	py	63	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/parser-port/tests_port.py	py	179	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/parser-port/two_old.py	py	49	lmx-dev/redesign/sonnet	C					
+lmx-dev/redesign/sonnet/rename/check_equiv.py	py	257	lmx-dev/redesign/sonnet	C					
+lmx-dev/redesign/sonnet/rename/collisions.py	py	49	lmx-dev/redesign/sonnet	C					
+lmx-dev/redesign/sonnet/rename/rename_groups.py	py	558	lmx-dev/redesign/sonnet	A (writes an output the site refers to)	yes	yes	lmx-dev/redesign/haiku/group-names-table-20261206-v2.tsv	html/search-index/manifest.json	
+lmx-dev/redesign/sonnet/rename/rewrite_docs.py	py	79	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/typing/static_samples.py	py	506	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/redesign/sonnet/typing/typing_samples.py	py	494	lmx-dev/redesign/sonnet	C	yes				
+lmx-dev/review/astra/23-Dec-2026/replay.py	py	151	lmx-dev/review/astra/23-Dec-2026	C	yes		tools/lmx_dev/prepare_case.sh		
+lmx-dev/review/astra/24-Dec-2026/replay.py	py	242	lmx-dev/review/astra/24-Dec-2026	C	yes		tools/lmx_dev/prepare_case.sh		
+lmx-dev/review/fable-20261207/emit.py	py	39	lmx-dev/review/fable-20261207	C	yes				
+lmx-dev/review/fable-20261207/measure_c.py	py	58	lmx-dev/review/fable-20261207	C					
+lmx-dev/review/fable/tools/census_removed_forms.py	py	78	lmx-dev/review/fable/tools	C					
+lmx-dev/review/fable/tools/census_single.py	py	43	lmx-dev/review/fable/tools	C					
+memory/send_tb_final.py	py	118	memory	C					
+tests/doc_examples/tools/author/test_merge_doc_examples.py	py	20	tests/doc_examples/tools	B					
+tests/l2/current/assemble_migration.py	py	51	tests/l2/current	A (writes an output the site refers to)	yes	yes	tests/l2/current/data_frames/expectations.pending.json; tests/l2/dynamic_binding/expectations.pending.json; tests/l2/history/array_link_revision_2026-12-02/manifest.json	html/reader.js; html/reader.js	
+tests/migrate_repair_20261214.py	py	176	tests	C	yes				
+tests/parser/imported/02-lingvamyxa/tests/l1/run_expr.ps1	ps1	174	tests/parser/imported/02-lingvamyxa	C					
+tests/parser/imported/02-lingvamyxa/tests/l1/run_legacy_p0.ps1	ps1	145	tests/parser/imported/02-lingvamyxa	C					
+tests/parser/imported/02-lingvamyxa/tests/l1/run_parser.ps1	ps1	136	tests/parser/imported/02-lingvamyxa	C					
+tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/run_p0_meta.ps1	ps1	202	tests/parser/imported/02-lingvamyxa	C					
+tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/run_p0_tree_contract.ps1	ps1	89	tests/parser/imported/02-lingvamyxa	C					
+tests/parser/imported/02-lingvamyxa/tests/run_c_surface_reference.ps1	ps1	70	tests/parser/imported/02-lingvamyxa	C					
+tests/parser/imported/03-l1/tests/l1/run_legacy_p0.ps1	ps1	130	tests/parser/imported/03-l1	C					
+tests/parser/imported/03-l1/tests/l1/run_parser.ps1	ps1	144	tests/parser/imported/03-l1	C					
+tests/test_grok_bridge.py	py	56	tests	C					
+tools/lmx_dev/__init__.py	py	1	tools/lmx_dev	B					
+tools/lmx_dev/bounds_check_wsl.sh	sh	16	tools/lmx_dev	B					
+tools/lmx_dev/daily_wsl.sh	sh	345	tools/lmx_dev	B					daily_wsl.sh: run by coder every midnight (opus, 25 Dec)
+tools/lmx_dev/door.py	py	317	tools/lmx_dev	B	yes				
+tools/lmx_dev/install.ps1	ps1	12	tools/lmx_dev	B					
+tools/lmx_dev/natives_by_tool_wsl.sh	sh	132	tools/lmx_dev	B					
+tools/lmx_dev/previous-lmx-implementation/build.py	py	126	tools/lmx_dev/previous-lmx-implementation	C	yes				
+tools/lmx_dev/previous-lmx-implementation/verify.py	py	208	tools/lmx_dev/previous-lmx-implementation	A (writes an output the site refers to)	yes	yes	tools/lmx_dev/catalogue.json; tools/lmx_dev/entry.py	html/search-index/manifest.json	
+tools/lmx_dev/previous-lmx-implementation/verify_runs.py	py	442	tools/lmx_dev/previous-lmx-implementation	A (writes an output the site refers to)	yes	yes	tools/lmx_dev/entry.py; tools/lmx_dev/tests/probes/valid.lm2	html/search-index/manifest.json; html/search-index/manifest.json	
+tools/lmx_dev/site_examples.py	py	175	tools/lmx_dev	B	yes				
+tools/lmx_dev/start.bat	bat	10	tools/lmx_dev	B					
+tools/lmx_dev/tests/__init__.py	py	15	tools/lmx_dev/tests	B					
+tools/lmx_dev/tests/fake_door.py	py	63	tools/lmx_dev/tests	B					
+tools/lmx_dev/tests/native_recorder.py	py	86	tools/lmx_dev/tests	B					
+tools/lmx_dev/tests/slot_fixture.py	py	44	tools/lmx_dev/tests	B	yes				
+tools/lmx_dev/tests/slots_helper.py	py	40	tools/lmx_dev/tests	B	yes				
+tools/lmx_dev/unit_reach.py	py	332	tools/lmx_dev	B	yes				
+tools/lmx_dev/win32_check.sh	sh	44	tools/lmx_dev	B					

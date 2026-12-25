@@ -447,14 +447,17 @@ PY
         exit 1
     fi
     # Sitemap берёт базовый адрес из локализованного robots.txt зеркала.
-    build_index "$mirror"
+    # Зеркало Bitbucket не пересчитывает свой индекс: сайт собирается из закоммитированного (--publish-committed ниже).
+    [ "$mirror" = "$bb_mirror" ] || build_index "$mirror"
 done
 
 printf 'LMX → %s/lmx/\n' "$public_repo"
 # --gitlab: the Bitbucket site is not built or copied into its folder.
 if [ -z "$only" ]; then
     # Сборщик берёт документы и адреса сайта из зеркала Bitbucket в рабочей папке.
-    build_index "$bb_mirror" --publish-to "$work/site"
+    # Сайт Bitbucket собирается из закоммитированного индекса (--publish-committed): поиск и провенанс исходников
+    # по истории не пересчитываются (решение Opus, 25 декабря 2026).
+    build_index "$bb_mirror" --publish-committed --publish-to "$work/site"
     # stage_site writes .nojekyll for GitHub Actions Pages; Bitbucket Pages publish
     # allowlist is site-only and rejects that host marker.
     rm -f "$work/site/.nojekyll"

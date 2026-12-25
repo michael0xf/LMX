@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+Model:
+    v :int 7
+Holder:
+    empty :@Model 0
+    aimed_at :@Model @Model
+RecProbe:
+    return: int
+    run:
+        return: Model\v

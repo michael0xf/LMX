@@ -391,6 +391,632 @@ immutable:
                     here := here\parent
                 return: found
         ---
+        arena_cell_name_to_int:
+            arena :@KernelArena
+            cell :@KernelLmx
+            name :@KernelLmx
+            return: int
+            # 1 where cell, found under name, is a block that only declares, headed by a system TYPE word: none of its cells is a frame but a `:=` or a `return:` (a method is
+            # one); the twin, without the walk's state, of the walk's Walk state_frame_to_int declaring
+            declaring:
+                if: cell = 0 || name = 0 || length(name) = 0U
+                    return: 0
+                # a head that begins with @ or [ writes a TYPE, a pointer or an Array; else it is a system TYPE word
+                first :char ((cast: (@char) name\storage))[0]
+                if: first != '@' && first != '[' && Types\arena_bytes_description\get(arena (cast: (@char) name\storage) length(name)) = 0
+                    return: 0
+                held :@@ (cast: (@@) cell\storage)
+                at :size_t 0U
+                while: at < length(cell)
+                    kind :int Printer\arena_place\field(arena held + at)
+                    member :@KernelLmx Names\arena_slot\lookup(arena held + at)
+                    if: kind = Printer\field\frame && member != 0 && Printer\arena_name_word\equals(arena member "return") = 0 && Printer\arena_name_word\equals(arena member ":=") = 0
+                        return: 0
+                    at := at + 1U
+                return: 1
+        ---
+        arena_include_to_int:
+            arena :@KernelArena
+            slot :@@
+            return: int
+            # 1 where the include line in slot names a C header, `include: "<name>"` (told by the `<` as the unit writer tells it): it supplies names of C alone
+            c_header:
+                if: Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                given :@KernelLmx (cast: (@KernelLmx) slot@)
+                if: length(given) = 0U
+                    return: 0
+                operand :@@ (cast: (@@) given\storage)
+                if: operand@ = 0
+                    return: 0
+                kind :@KernelLmx Records\value\type_of((cast: (@byte) operand@))
+                if: kind != Types\arena_to_ref_lmx\characters(arena) && kind != Types\arena_to_ref_lmx\name(arena) && kind != Types\arena_to_ref_lmx\literal_spelling(arena)
+                    return: 0
+                text :@KernelLmx (cast: (@KernelLmx) operand@)
+                bytes :@char (cast: (@char) text\storage)
+                at :size_t 0U
+                while: at < length(text)
+                    if: bytes[at] = '<'
+                        return: 1
+                    at := at + 1U
+                return: 0
+        ---
+        arena_os_name_to_int:
+            arena :@KernelArena
+            slot :@@
+            levels :@BuilderLevels
+            name :@KernelLmx
+            return: int
+            # whether the `os:` in slot may supply name: a cell of one of its branches declares it, or a branch brings names (an import, a copy, a merge, an include of LMX
+            # text, a nested `os` that may); every branch is asked, whatever platform this runs on: the graph lies as written
+            supplies:
+                if: Records\value\type_of((cast: (@byte) slot@)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                branches :@KernelLmx (cast: (@KernelLmx) slot@)
+                held :@@ (cast: (@@) branches\storage)
+                at :size_t 0U
+                while: at < length(branches)
+                    kind :int Printer\arena_place\field(arena held + at)
+                    if: kind = Printer\field\comment || kind = Printer\field\skip
+                        at := at + 1U
+                        continue
+                    if: Records\value\type_of((cast: (@byte) held[at])) != Types\arena_to_ref_lmx\structure(arena)
+                        return: 1
+                    branch :@KernelLmx (cast: (@KernelLmx) held[at])
+                    row :@BuilderLevel 0
+                    if: levels != 0
+                        row := Builder\arena_levels_to_ref_row\get(arena levels branch)
+                    if: row != 0
+                        spot :size_t Builder\row_name_to_size_t\place(row name)
+                        if: row\names[spot] != 0 || row\composed != 0 || row\import_count != 0U || row\included != 0
+                            return: 1
+                        n :size_t 0U
+                        while: n < row\os_count
+                            if: Builder\arena_os_name_to_int\supplies(arena (cast: (@@) row\os_slots[n]) levels name) != 0
+                                return: 1
+                            n := n + 1U
+                        at := at + 1U
+                        continue
+                    # the branch as a level: a name under one of its modifier groups, a copy, a merge, a nested `os` that may supply it
+                    inner_found :@KernelLmx 0
+                    inner_matches :size_t 0U
+                    inner_reason :int 0
+                    Builder\arena_scope_cells_to_int\scanned(arena branch name @inner_found @inner_matches @inner_reason)
+                    if: inner_matches != 0U || inner_reason != 0
+                        return: 1
+                    cells :@@ (cast: (@@) branch\storage)
+                    i :size_t 0U
+                    while: i < length(branch)
+                        label :@KernelLmx Names\arena_slot\lookup(arena cells + i)
+                        if: label != 0
+                            if: label = name || Walk\lmx_text_to_int\among(label "import") != 0
+                                return: 1
+                            if: Walk\lmx_text_to_int\among(label "include") != 0 && Builder\arena_include_to_int\c_header(arena cells + i) = 0
+                                return: 1
+                        i := i + 1U
+                    at := at + 1U
+                return: 0
+        ---
+        arena_scope_cells_to_int:
+            arena :@KernelArena
+            body :@KernelLmx
+            name :@KernelLmx
+            found :@@KernelLmx
+            matches :@size_t
+            reason :@int
+            return: int
+            # the cells of one level, or of a modifier group standing in it: the Structures that bear name are counted into matches, a composition that may supply it into reason.
+            # A modifier group (`immutable:`, `const:`) holds declarations of the level, as the translator's level takes them
+            scanned:
+                cells :@@ (cast: (@@) body\storage)
+                at :size_t 0U
+                while: at < length(body)
+                    label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: label != 0
+                        if: reason@ = 0 && Walk\lmx_text_to_int\among(label "copy merge") != 0
+                            reason@ := 2
+                        if: reason@ = 0 && Walk\lmx_text_to_int\among(label "os") != 0 && Builder\arena_os_name_to_int\supplies(arena cells + at 0 name) != 0
+                            reason@ := 3
+                        kind :int Printer\arena_place\field(arena cells + at)
+                        if: (kind = Printer\field\frame || kind = Printer\field\group) && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
+                            inner :@KernelLmx (cast: (@KernelLmx) cells[at])
+                            if: label = name && Builder\arena_cell_name_to_int\declaring(arena inner name) = 0
+                                found@ := inner
+                                matches@ := matches@ + 1U
+                            if: label != name && Modifiers\arena_name_to_int\modifier(arena label) != 0
+                                Builder\arena_scope_cells_to_int\scanned(arena inner name found matches reason)
+                    at := at + 1U
+                return: 0
+        ---
+        arena_root_cells_to_int:
+            arena :@KernelArena
+            root :@KernelLmx
+            name :@KernelLmx
+            found :@@KernelLmx
+            matches :@size_t
+            return: int
+            # THE AUTHOR'S DOT RULE (LMX_blog/2026-12-25-package-with-the-dot-is-never-hidden.md): a name without the dot is looked up among the text's own declarations and what
+            # `import` exposes, a name with the dot among what is connected, and nothing hides it. For a PROGRAM's text the kernel's cells are connected things: it does not see
+            # their names without the dot (the words of the language and the modifiers apart); so of two of one name at the root its own is the one candidate
+            seen_by_program:
+                cells :@@ (cast: (@@) root\storage)
+                at :size_t arena\system_end
+                if: matches@ > 1U
+                    own :@KernelLmx 0
+                    count :size_t 0U
+                    while: at < length(root)
+                        if: Names\arena_slot\lookup(arena cells + at) = name && cells[at] != 0 && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
+                            own := (cast: (@KernelLmx) cells[at])
+                            count := count + 1U
+                        at := at + 1U
+                    if: count = 1U
+                        found@ := own
+                        matches@ := 1U
+                if: matches@ != 1U || Walk\lmx_text_to_int\among(name "layout sys tls prototype include import end os external Thread Message") != 0 || Modifiers\arena_name_to_int\modifier(arena name) != 0
+                    return: 0
+                top :@KernelLmx found@
+                while: top\parent != 0 && top\parent != root
+                    top := top\parent
+                k :size_t 0U
+                while: k < arena\system_end && k < length(root)
+                    if: (cast: (@byte) cells[k]) = (cast: (@byte) top)
+                        found@ := 0
+                        matches@ := 0U
+                        return: 0
+                    k := k + 1U
+                return: 0
+        ---
+        arena_asker_to_int:
+            arena :@KernelArena
+            level :@KernelLmx
+            at :size_t
+            return: int
+            # 1 where the place, the cell number at of level, is of the kernel's text: it stands in the root before the kernel's end (system_end), or under a cell that does;
+            # and where no end is told. at counts only where level is the root itself
+            systems:
+                if: arena\system_end = 0U
+                    return: 1
+                if: level = 0
+                    return: 0
+                if: level\parent = 0
+                    return: (cast: (int) (at < arena\system_end))
+                top_of :@KernelLmx level
+                while: top_of\parent\parent != 0
+                    top_of := top_of\parent
+                around :@KernelLmx top_of\parent
+                held :@@ (cast: (@@) around\storage)
+                i :size_t 0U
+                while: i < arena\system_end && i < length(around)
+                    if: (cast: (@byte) held[i]) = (cast: (@byte) top_of)
+                        return: 1
+                    i := i + 1U
+                return: 0
+        ---
+        arena_import_name_to_int:
+            arena :@KernelArena
+            level :@KernelLmx
+            levels :@BuilderLevels
+            name :@KernelLmx
+            return: int
+            # 1 where an `import:` among the cells of level MAY bring a Structure of that name: its operand's source holds one, or the source is not one that is told here
+            brings:
+                cells :@@ (cast: (@@) level\storage)
+                at :size_t 0U
+                while: at < length(level)
+                    label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: label != 0 && length(label) = 6U && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena) && Printer\arena_name_word\equals(arena label "import") != 0
+                        given :@KernelLmx (cast: (@KernelLmx) cells[at])
+                        operands :@@ (cast: (@@) given\storage)
+                        k :size_t 0U
+                        while: k < length(given)
+                            if: Builder\arena_operand_name_to_int\may(arena level operands + k levels name) != 0
+                                return: 1
+                            k := k + 1U
+                    at := at + 1U
+                return: 0
+        ---
+        arena_operand_name_to_int:
+            arena :@KernelArena
+            level :@KernelLmx
+            slot :@@
+            levels :@BuilderLevels
+            name :@KernelLmx
+            return: int
+            may:
+                source :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: source = 0
+                    return: 0
+                if: Printer\arena_name_word\equals(arena source "@") != 0 && Records\value\type_of((cast: (@byte) slot@)) = Types\arena_to_ref_lmx\structure(arena)
+                    prefixed :@KernelLmx (cast: (@KernelLmx) slot@)
+                    if: length(prefixed) != 1U
+                        return: 0
+                    source := Names\arena_slot\lookup(arena (cast: (@@) prefixed\storage))
+                else:
+                    ats :size_t Builder\word\ats(source)
+                    kept :size_t length(source)
+                    if: kept > 2U && ((cast: (@char) source\storage))[kept - 1U] = '*' && ((cast: (@char) source\storage))[kept - 2U] = '.'
+                        kept := kept - 2U
+                    else:
+                        if: ats = 0U
+                            return: 0
+                    if: ats >= kept
+                        return: 0
+                    source := Names\arena_bytes_count\intern(arena (cast: (@char) source\storage) + ats kept - ats)
+                if: source = 0
+                    return: 0
+                top :@KernelLmx level
+                while: top\parent != 0
+                    top := top\parent
+                owner :@KernelLmx 0
+                row :@BuilderLevel 0
+                if: levels != 0
+                    row := Builder\arena_levels_to_ref_row\get(arena levels top)
+                if: row != 0
+                    place :size_t Builder\row_name_to_size_t\place(row source)
+                    if: row\names[place] != 0
+                        owner := (cast: (@KernelLmx) row\held[place])
+                if: owner = 0
+                    found :@@ Walk\arena_named_to_ref_ref\found(arena top source)
+                    if: found = 0 || Records\value\type_of((cast: (@byte) found@)) != Types\arena_to_ref_lmx\structure(arena)
+                        return: 1
+                    owner := (cast: (@KernelLmx) found@)
+                held :@KernelLmx 0
+                matches :size_t 0U
+                reason :int 0
+                inner :@BuilderLevel 0
+                if: levels != 0
+                    inner := Builder\arena_levels_to_ref_row\get(arena levels owner)
+                if: inner != 0
+                    Builder\arena_level_row_to_int\asked(arena levels inner name @held @matches @reason)
+                else:
+                    Builder\arena_scope_cells_to_int\scanned(arena owner name @held @matches @reason)
+                if: matches != 0U || reason != 0
+                    return: 1
+                return: 0
+        ---
+        arena_to_ref_levels:
+            arena :@KernelArena
+            return: @BuilderLevels
+            # the lists of the levels for F, of one pass: 0 where memory is short (F scans then)
+            open:
+                made :@BuilderLevels (cast: (@BuilderLevels) Memory\count_size\allocate(1U sizeof(BuilderLevels)))
+                if: made != 0
+                    Memory\destination_value_count\fill(made 0 sizeof(BuilderLevels))
+                return: made
+        ---
+        levels_to_int:
+            levels :@BuilderLevels
+            return: int
+            close:
+                if: levels = 0
+                    return: 0
+                at :size_t 0U
+                while: at < levels\slots
+                    Builder\row_to_int\release((cast: (@BuilderLevel) levels\rows[at]))
+                    at := at + 1U
+                Memory\address\free(levels\rows)
+                Memory\address\free(levels)
+                return: 0
+        ---
+        row_to_int:
+            row :@BuilderLevel
+            return: int
+            release:
+                if: row = 0
+                    return: 0
+                Memory\address\free(row\names)
+                Memory\address\free(row\held)
+                Memory\address\free(row\matches)
+                Memory\address\free(row\os_slots)
+                Memory\address\free(row\import_slots)
+                Memory\address\free(row)
+                return: 0
+        ---
+        row_name_to_size_t:
+            row :@BuilderLevel
+            name :@KernelLmx
+            return: size_t
+            # the place of name in the table of the level: its entry, or the empty one where it would stand
+            place:
+                at :size_t Names\address_to_size_t\hash((cast: (@) name)) & (row\buckets - 1U)
+                while: row\names[at] != 0 && (cast: (@KernelLmx) row\names[at]) != name
+                    at := (at + 1U) & (row\buckets - 1U)
+                return: at
+        ---
+        row_name_to_int:
+            row :@BuilderLevel
+            name :@KernelLmx
+            return: int
+            # a name that a cell of the level itself bears, of whatever kind: an entry of the table. 1 where memory is short
+            labelled:
+                if: (row\used + 1U) * 2U >= row\buckets
+                    if: Builder\row_to_int_wide\grow(row) != 0
+                        return: 1
+                spot :size_t Builder\row_name_to_size_t\place(row name)
+                if: row\names[spot] = 0
+                    row\names[spot] := (cast: (@) name)
+                    row\used := row\used + 1U
+                return: 0
+        ---
+        row_name_cell_to_int:
+            row :@BuilderLevel
+            name :@KernelLmx
+            cell :@KernelLmx
+            return: int
+            # one Structure of the name more: the cell kept is the last one met, as the scan keeps it. 1 where memory is short
+            put:
+                if: (row\used + 1U) * 2U >= row\buckets
+                    if: Builder\row_to_int_wide\grow(row) != 0
+                        return: 1
+                at :size_t Builder\row_name_to_size_t\place(row name)
+                if: row\names[at] = 0
+                    row\names[at] := (cast: (@) name)
+                    row\used := row\used + 1U
+                row\held[at] := (cast: (@) cell)
+                row\matches[at] := row\matches[at] + 1U
+                return: 0
+        ---
+        row_to_int_wide:
+            row :@BuilderLevel
+            return: int
+            grow:
+                wide :size_t 16U
+                if: row\buckets != 0U
+                    wide := row\buckets * 2U
+                names :@@ (cast: (@@) Memory\count_size\allocate(wide sizeof(@)))
+                held :@@ (cast: (@@) Memory\count_size\allocate(wide sizeof(@)))
+                matches :@size_t (cast: (@size_t) Memory\count_size\allocate(wide sizeof(size_t)))
+                if: names = 0 || held = 0 || matches = 0
+                    Memory\address\free(names)
+                    Memory\address\free(held)
+                    Memory\address\free(matches)
+                    return: 1
+                Memory\destination_value_count\fill(names 0 wide * sizeof(@))
+                Memory\destination_value_count\fill(held 0 wide * sizeof(@))
+                Memory\destination_value_count\fill(matches 0 wide * sizeof(size_t))
+                old_names :@@ row\names
+                old_held :@@ row\held
+                old_matches :@size_t row\matches
+                old_wide :size_t row\buckets
+                row\names := names
+                row\held := held
+                row\matches := matches
+                row\buckets := wide
+                at :size_t 0U
+                while: at < old_wide
+                    if: old_names[at] != 0
+                        to :size_t Builder\row_name_to_size_t\place(row (cast: (@KernelLmx) old_names[at]))
+                        row\names[to] := old_names[at]
+                        row\held[to] := old_held[at]
+                        row\matches[to] := old_matches[at]
+                    at := at + 1U
+                Memory\address\free(old_names)
+                Memory\address\free(old_held)
+                Memory\address\free(old_matches)
+                return: 0
+        ---
+        row_slot_to_int:
+            row :@BuilderLevel
+            slot :@@
+            return: int
+            # one more of the cells that are asked again by the name. 1 where memory is short
+            keep_os:
+                if: row\os_count = row\os_room
+                    wide :size_t row\os_room * 2U + 4U
+                    made :@@ (cast: (@@) Memory\count_size\allocate(wide sizeof(@)))
+                    if: made = 0
+                        return: 1
+                    old :@@ row\os_slots
+                    if: row\os_count != 0U
+                        Memory\destination_source_count\copy(made old row\os_count * sizeof(@))
+                    Memory\address\free(old)
+                    row\os_slots := made
+                    row\os_room := wide
+                held :@@ row\os_slots
+                held[row\os_count] := (cast: (@) slot)
+                row\os_count := row\os_count + 1U
+                return: 0
+            keep_imported:
+                if: row\import_count = row\import_room
+                    wide :size_t row\import_room * 2U + 4U
+                    made :@@ (cast: (@@) Memory\count_size\allocate(wide sizeof(@)))
+                    if: made = 0
+                        return: 1
+                    old :@@ row\import_slots
+                    if: row\import_count != 0U
+                        Memory\destination_source_count\copy(made old row\import_count * sizeof(@))
+                    Memory\address\free(old)
+                    row\import_slots := made
+                    row\import_room := wide
+                held :@@ row\import_slots
+                held[row\import_count] := (cast: (@) slot)
+                row\import_count := row\import_count + 1U
+                return: 0
+        ---
+        arena_row_to_int:
+            arena :@KernelArena
+            row :@BuilderLevel
+            body :@KernelLmx
+            return: int
+            # the cells of the level, or of a modifier group in it, into its list: what the scan (arena_scope_cells_to_int) reads of them, and the `import:` cells of the level itself
+            fill:
+                cells :@@ (cast: (@@) body\storage)
+                at :size_t 0U
+                while: at < length(body)
+                    label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: label != 0
+                        if: Walk\lmx_text_to_int\among(label "copy merge") != 0
+                            row\composed := 1
+                        if: Walk\lmx_text_to_int\among(label "os") != 0
+                            if: Builder\row_slot_to_int\keep_os(row cells + at) != 0
+                                return: 1
+                        if: body = row\level && length(label) = 6U && Printer\arena_name_word\equals(arena label "import") != 0 && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
+                            if: Builder\row_slot_to_int\keep_imported(row cells + at) != 0
+                                return: 1
+                        if: body = row\level
+                            if: Builder\row_name_to_int\labelled(row label) != 0
+                                return: 1
+                            if: Walk\lmx_text_to_int\among(label "include") != 0 && Builder\arena_include_to_int\c_header(arena cells + at) = 0
+                                row\included := 1
+                        kind :int Printer\arena_place\field(arena cells + at)
+                        if: (kind = Printer\field\frame || kind = Printer\field\group) && Records\value\type_of((cast: (@byte) cells[at])) = Types\arena_to_ref_lmx\structure(arena)
+                            inner :@KernelLmx (cast: (@KernelLmx) cells[at])
+                            if: Builder\arena_cell_name_to_int\declaring(arena inner label) = 0
+                                if: Builder\row_name_cell_to_int\put(row label inner) != 0
+                                    return: 1
+                            if: Modifiers\arena_name_to_int\modifier(arena label) != 0
+                                if: Builder\arena_row_to_int\fill(arena row inner) != 0
+                                    return: 1
+                    at := at + 1U
+                return: 0
+        ---
+        arena_levels_to_ref_row:
+            arena :@KernelArena
+            levels :@BuilderLevels
+            level :@KernelLmx
+            return: @BuilderLevel
+            # the list of level: the one that stands, while the level has the length and the storage it was made for; else made anew. 0 where memory is short
+            get:
+                if: (levels\used + 1U) * 2U >= levels\slots
+                    wide :size_t 32U
+                    if: levels\slots != 0U
+                        wide := levels\slots * 2U
+                    rows :@@ (cast: (@@) Memory\count_size\allocate(wide sizeof(@)))
+                    if: rows = 0
+                        return: 0
+                    Memory\destination_value_count\fill(rows 0 wide * sizeof(@))
+                    k :size_t 0U
+                    while: k < levels\slots
+                        moved :@BuilderLevel (cast: (@BuilderLevel) levels\rows[k])
+                        if: moved != 0
+                            to :size_t Names\address_to_size_t\hash((cast: (@) moved\level)) & (wide - 1U)
+                            while: rows[to] != 0
+                                to := (to + 1U) & (wide - 1U)
+                            rows[to] := (cast: (@) moved)
+                        k := k + 1U
+                    Memory\address\free(levels\rows)
+                    levels\rows := rows
+                    levels\slots := wide
+                at :size_t Names\address_to_size_t\hash((cast: (@) level)) & (levels\slots - 1U)
+                row :@BuilderLevel (cast: (@BuilderLevel) levels\rows[at])
+                while: row != 0 && row\level != level
+                    at := (at + 1U) & (levels\slots - 1U)
+                    row := (cast: (@BuilderLevel) levels\rows[at])
+                if: row != 0 && row\made_length = length(level) && row\storage = (cast: (@) level\storage)
+                    return: row
+                if: row = 0
+                    levels\used := levels\used + 1U
+                else:
+                    Builder\row_to_int\release(row)
+                    levels\rows[at] := 0
+                row := (cast: (@BuilderLevel) Memory\count_size\allocate(1U sizeof(BuilderLevel)))
+                if: row = 0
+                    return: 0
+                Memory\destination_value_count\fill(row 0 sizeof(BuilderLevel))
+                row\level := level
+                row\storage := (cast: (@) level\storage)
+                row\made_length := length(level)
+                levels\rows[at] := (cast: (@) row)
+                if: Builder\row_to_int_wide\grow(row) != 0 || Builder\arena_row_to_int\fill(arena row level) != 0
+                    row\made_length := (cast: (size_t) -1)
+                    return: 0
+                return: row
+        ---
+        arena_level_row_to_int:
+            arena :@KernelArena
+            levels :@BuilderLevels
+            row :@BuilderLevel
+            name :@KernelLmx
+            found :@@KernelLmx
+            matches :@size_t
+            reason :@int
+            return: int
+            # what the scan says of the level, read from its list (its imports are asked apart: arena_row_import_to_int)
+            asked:
+                at :size_t Builder\row_name_to_size_t\place(row name)
+                if: row\names[at] != 0
+                    found@ := (cast: (@KernelLmx) row\held[at])
+                    matches@ := row\matches[at]
+                if: reason@ = 0 && row\composed != 0
+                    reason@ := 2
+                k :size_t 0U
+                while: reason@ = 0 && k < row\os_count
+                    if: Builder\arena_os_name_to_int\supplies(arena (cast: (@@) row\os_slots[k]) levels name) != 0
+                        reason@ := 3
+                    k := k + 1U
+                return: 0
+        ---
+        arena_row_import_to_int:
+            arena :@KernelArena
+            levels :@BuilderLevels
+            row :@BuilderLevel
+            name :@KernelLmx
+            reason :@int
+            return: int
+            # reason 4 where an `import:` of the level may bring the name
+            brought:
+                i :size_t 0U
+                while: reason@ = 0 && i < row\import_count
+                    given :@KernelLmx (cast: (@KernelLmx) (cast: (@@) row\import_slots[i])@)
+                    operands :@@ (cast: (@@) given\storage)
+                    o :size_t 0U
+                    while: reason@ = 0 && o < length(given)
+                        if: Builder\arena_operand_name_to_int\may(arena row\level operands + o levels name) != 0
+                            reason@ := 4
+                        o := o + 1U
+                    i := i + 1U
+                return: 0
+        ---
+        arena_level_name_told_to_ref_lmx:
+            arena :@KernelArena
+            level :@KernelLmx
+            position :size_t
+            levels :@BuilderLevels
+            name :@KernelLmx
+            told :@int
+            return: @KernelLmx
+            # ONE resolution of a declared name (the author, 25 December: the builder and the translator ask one method): the lexical levels back and up, the first that holds it.
+            # THE QUESTION IS «name → Structure» alone, answered by a frame or a group: a declared field is a place, not a Structure, and the last step of a static path to a
+            # PLACE of any TYPE is another question (keep the two apart). told: 0 no level holds it; 1 the cell; else «not static», with the reason and, where there is one, the
+            # cell that would be given without it: 2 a copy or merge on the way, 3 an os, 4 an import that brings the name, 5 two of one level
+            lexical:
+                told@ := 0
+                if: level = 0 || name = 0
+                    return: 0
+                reason :int 0
+                system :int Builder\arena_asker_to_int\systems(arena level position)
+                here :@KernelLmx level
+                while: here != 0
+                    found :@KernelLmx 0
+                    matches :size_t 0U
+                    row :@BuilderLevel 0
+                    if: levels != 0
+                        row := Builder\arena_levels_to_ref_row\get(arena levels here)
+                    if: row != 0
+                        Builder\arena_level_row_to_int\asked(arena levels row name @found @matches @reason)
+                        if: reason = 0
+                            Builder\arena_row_import_to_int\brought(arena levels row name @reason)
+                    else:
+                        Builder\arena_scope_cells_to_int\scanned(arena here name @found @matches @reason)
+                        if: reason = 0 && Builder\arena_import_name_to_int\brings(arena here 0 name) != 0
+                            reason := 4
+                    # at the root a name that heads a statement of its code (a sign, the one of a call by a path too; a word of the language) is no Structure
+                    if: here\parent = 0 && Walk\arena_name_to_int\heads_statement(arena name) != 0
+                        found := 0
+                        matches := 0U
+                    if: here\parent = 0 && arena\system_end != 0U && system = 0 && matches != 0U
+                        Builder\arena_root_cells_to_int\seen_by_program(arena here name @found @matches)
+                    if: matches > 1U && reason = 0
+                        reason := 5
+                    if: matches != 0U
+                        told@ := 1
+                        if: reason != 0
+                            told@ := reason
+                        return: found
+                    here := here\parent
+                told@ := reason
+                return: 0
+        ---
         arena_level_name_to_int:
             arena :@KernelArena
             level :@KernelLmx

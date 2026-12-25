@@ -114,6 +114,9 @@ immutable:
             real_written :@KernelLmx
             # the cell of the newest row of the table of common TYPEs, 0 while there is none
             common_rows :@@
+            # the spellings of the names of the system TYPEs, one for each cell of types in its order (Types arena open): a TYPE is found by the address of
+            # its word's spelling, not by the letters of each name
+            type_words :@KernelLmx
         KernelLinkFields:
             value :@KernelLmx
             next :@@
@@ -303,6 +306,9 @@ immutable:
             # The sealing of the kernel cuts here (dev/k3-actors/fable/KERNEL-NAMES-AND-PROGRAM-NAMES-20261223.md, its end): the kernel's items in the sealed chain, the root and
             # the program's cells in the mutable one; nothing is sealed yet
             kernel_end :size_t
+            # the root of the program whose machine code this is, set at its start (kernel/stub.lm2): compiled code reads the graph by the places of this root, so an entry
+            # gives the running Thread's graph only where it is this one (kernel/calls.lm2 method_to_ref_lmx)
+            program_graph :@KernelLmx
             # the Structure sys.translate looks at while its parent is only lent to it, else 0 (kernel/translator.lm2)
             lent :@KernelLmx
             # the rows of the name relation made while the run was open are one segment of its chain, from rows_sealed (the newest of them) up to, not with, rows_older:
@@ -489,6 +495,8 @@ immutable:
             # what the method's C function takes beside the values of the signature. Bits: 1, the graph first (lm0_graph); 2, hidden places of an outer owner;
             # 4, it declares failures (throws)
             takes :uint
+            # the C function that stands for the method's address where its own takes more than the signature: the entry (walk.lm2 state_entry_text_to_int); 0 where it has none
+            address :@
         ScheduleFields:
             owner :@@, arena :@@
             started :@ulong, limit :@ulong
@@ -975,11 +983,31 @@ immutable:
             # own, does not touch those of the path around it (WALK-STATE-IN-THE-FRAME, B)
             path_cell :@@, path_owner :@KernelLmx
             method_ref :@KernelLmx
+            # a place of an owner above that the method needs, by its name; 0 where it needs none
+            method_hidden :@KernelLmx
+            # the named block that the path of this value ends at, `M\f`: its text is the block's expression
+            path_block :@KernelLmx
             container :@KernelLmx
         # the names that the cells of a list of the CODE declare, by name: the cell of the list that the index was made for, and for each name the cells (in the order of the list) that hold a declaration of it: a record or
         # a declaration under that name, or a block that declares it among its members (a modifier holds declarations of its own, read as cells of the list that holds it). A query asks for the first of them before the cell
         # where the name is used; so that a list of a thousand statements is read once, and not once for every name that a statement uses. entries: key (the name), cell (its number in the list), next (the entry that stands
         # after it in the bucket, in the order of the cells); heads: the first entry of each bucket
+        # the list of one level for the resolution of a declared name (kernel/builder.lm2, arena_level_name_told_to_ref_lmx): the names of the Structures it declares, its modifier groups' too,
+        # each with its cell and how many bear it; the cells of its `os` and `import`, asked again by the name. made_length and storage: what it was made for
+        BuilderLevel:
+            level :@KernelLmx
+            storage :@
+            made_length :size_t
+            names :@@, held :@@, matches :@size_t
+            included :int
+            buckets :size_t, used :size_t
+            composed :int
+            os_slots :@@, os_count :size_t, os_room :size_t
+            import_slots :@@, import_count :size_t, import_room :size_t
+        # the lists of one pass, found by the address of the level (open addressing). The pass that asks makes it and closes it; never kept between two translations, never shared by two Threads
+        BuilderLevels:
+            rows :@@
+            slots :size_t, used :size_t
         ScopeIndex:
             container :@KernelLmx
             keys :@@, cells :@size_t, next :@size_t, heads :@size_t
@@ -1220,6 +1248,9 @@ immutable:
             # the methods whose address is taken while their group has hidden formals: the unit writes for each an entry with the public signature of the group (Walk state_entry_text_to_int)
             entries :@@
             entry_count :size_t
+            # the methods whose address is taken by their own name: the unit gives an entry to those of them that read the graph, which is known once all are written
+            by_address :@@
+            by_address_count :size_t, by_address_room :size_t
             # the names whose address the program takes, read once when the first path asks whether a group is state (Walk state_node_to_int pointed)
             pointed_names :@@
             pointed_count :size_t, pointed_room :size_t
@@ -1427,6 +1458,10 @@ immutable:
             # the serial of the locals lm_q<serial>_<n> that take the values of the failures of that call, 0 where none was made, and the methods through which the search for the TYPE of a value has gone
             fault_serial :size_t, fault_visits :@FailureVisit
             # the named blocks whose expressions are being typed or written, the innermost first
+            # 1 where the path that is walked next is asked for its value: one that ends at a named block has the block's
+            block_due :int
+            # the actuals of the call of a method that is written now, the inner one first
+            handing :@CallBinding
             open_blocks :@FailureVisit
             # 1 where the block just asked about is written as a part of the method (Walk state_block_into_to_int expression)
             block_within :int
@@ -1479,6 +1514,8 @@ immutable:
             # 1 while the first operand of a path is walked: a pointer to a Structure of the source is a TYPE of a word only there (Walk state_head_to_ref_lmx)
             structures :int
             # 1 (the default of Walk arena_to_ref_state open) where a pointer to a Structure of the source is a TYPE everywhere; 0 where it is a TYPE only in a path (the shadow sets it with LMX_WALK_FLOW=0 or 1)
+            # the lists of the levels of this translation (kernel/builder.lm2, F): made at the first ask, closed with the state
+            levels :@BuilderLevels
             flow :int
             # the place a path has reached (a Structure that it named, or the TYPE of a value), the TYPE of its last step, and whether the result description of a call told a TYPE this walk does not know
             pathtype :@KernelLmx, steptype :@KernelLmx

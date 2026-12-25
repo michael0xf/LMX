@@ -1,0 +1,191 @@
+--- a/walk.lm2
++++ b/walk.lm2
+@@ -1,4 +1,5 @@
+ include: "<stddef.h>"
++include: "<stdio.h>"
+ include: "<stdint.h>"
+ 
+ # The walk of a method over the graph the one-pass reader wrote (stage 2 of dev/k3-frames/sonnet/ONE-PASS-DESIGN-1216.md, sections 3 and 11), form F1: the literals, the names, the
+@@ -1035,9 +1036,14 @@
+                 while: at < length(body)
+                     label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                     if: label != 0 && Printer\arena_place\field(arena cells + at) = Printer\field\frame
+-                        if: label = name && Walk\state_frame_to_int\declaring(state (cast: (@KernelLmx) (cells + at)@)) = 0
+-                            state\named := state\named + 1
+-                            found := (cast: (@KernelLmx) (cells + at)@)
++                        if: label = name
++                            of_walk :int Walk\state_frame_to_int\declaring(state (cast: (@KernelLmx) (cells + at)@))
++                            of_mine :int Builder\arena_cell_name_to_int\declaring(arena (cast: (@KernelLmx) (cells + at)@) name)
++                            if: of_walk != of_mine
++                                c.printf("\nRsite under %.*s walk=%d mine=%d\n" (cast: (int) length(name)) (cast: (@char) name\storage) of_walk of_mine)
++                            if: of_walk = 0
++                                state\named := state\named + 1
++                                found := (cast: (@KernelLmx) (cells + at)@)
+                         if: label != name && Modifiers\arena_name_to_int\modifier(arena label) != 0
+                             inner :@KernelLmx Walk\state_modified_to_ref_lmx\under(state (cast: (@KernelLmx) (cells + at)@) name)
+                             if: inner != 0
+@@ -5239,7 +5245,11 @@
+                         if: frames = 1
+                             counted := 0
+                             if: entry\kind = Printer\field\frame
+-                                counted := (cast: (int) (Walk\state_frame_to_int\declaring(state (cast: (@KernelLmx) cell@)) = 0))
++                                of_walk :int Walk\state_frame_to_int\declaring(state (cast: (@KernelLmx) cell@))
++                                of_mine :int Builder\arena_cell_name_to_int\declaring(state\arena (cast: (@KernelLmx) cell@) name)
++                                if: of_walk != of_mine
++                                    c.printf("\nRsite places %.*s walk=%d mine=%d\n" (cast: (int) length(name)) (cast: (@char) name\storage) of_walk of_mine)
++                                counted := (cast: (int) (of_walk = 0))
+                         if: counted != 0
+                             if: node != 0 && (cast: (@byte) cell@) = (cast: (@byte) node)
+                                 return: count
+@@ -14888,7 +14898,11 @@
+                 if: label != 0 && (label = name || length(label) = 6U) && Printer\arena_place\field(arena slots + at) = Printer\field\frame
+                     if: label = name
+                         # a block named by a word of the system that only declares (`size_t: deadline now`: atoms or assignments, no method) is no Structure to be named by a path: the group of the same word (Clock size_t) is
+-                        if: Walk\state_frame_to_int\declaring(state (cast: (@KernelLmx) (slots + at)@)) = 0
++                        of_walk :int Walk\state_frame_to_int\declaring(state (cast: (@KernelLmx) (slots + at)@))
++                        of_mine :int Builder\arena_cell_name_to_int\declaring(arena (cast: (@KernelLmx) (slots + at)@) name)
++                        if: of_walk != of_mine
++                            c.printf("\nRsite direct %.*s walk=%d mine=%d\n" (cast: (int) length(name)) (cast: (@char) name\storage) of_walk of_mine)
++                        if: of_walk = 0
+                             state\named := state\named + 1
+                             found := (cast: (@KernelLmx) (slots + at)@)
+                 # «a modifier … preserves the root declaration meaning of the item it modifies» (LMX_semantics :933): a NAME finds the group under it
+@@ -15725,6 +15739,116 @@
+                     at := at + 1U
+                 return: 1
+         ---
++        state_fplace_cells_to_int:
++            state :@WalkState
++            body :@KernelLmx
++            name :@KernelLmx
++            return: int
++            # 1 where body, or a modifier group in it, declares name as a place
++            held:
++                arena :@KernelArena state\arena
++                cells :@@ (cast: (@@) body\storage)
++                at :size_t 0U
++                while: at < length(body)
++                    label :@KernelLmx Names\arena_slot\lookup(arena cells + at)
++                    kind :int Printer\arena_place\field(arena cells + at)
++                    if: label = name && (kind = Printer\field\declaration || kind = Printer\field\record)
++                        return: 1
++                    if: label != 0 && kind = Printer\field\frame && Modifiers\arena_name_to_int\modifier(arena label) != 0
++                        if: Walk\state_fplace_cells_to_int\held(state (cast: (@KernelLmx) cells[at]) name) != 0
++                            return: 1
++                    at := at + 1U
++                return: 0
++        ---
++        state_fplace_to_int:
++            state :@WalkState
++            from :@KernelLmx
++            name :@KernelLmx
++            return: int
++            # a level below the first that holds a Structure of the name, where the name is declared as a place
++            shadowed:
++                arena :@KernelArena state\arena
++                level :@KernelLmx from
++                while: level != 0 && state\levels != 0
++                    row :@BuilderLevel Builder\arena_levels_to_ref_row\get(arena state\levels level)
++                    if: row = 0
++                        return: 0
++                    spot :size_t Builder\row_name_to_size_t\place(row name)
++                    held_here :int 0
++                    if: row\names[spot] != 0
++                        if: row\matches[spot] != 0U
++                            return: 0
++                        if: (row\places[spot] & 1U) != 0U
++                            held_here := 1
++                    if: held_here != 0
++                        # a name written with the dot is the package's and nothing hides it (the author, 25 December): counted apart
++                        dotted :int 0
++                        k :size_t 0U
++                        while: k < length(name)
++                            if: ((cast: (@char) name\storage))[k] = '.'
++                                dotted := 1
++                            k := k + 1U
++                        if: dotted != 0
++                            c.printf("\nRdotplace %.*s" (cast: (int) length(name)) (cast: (@char) name\storage))
++                        else:
++                            c.printf("\nRplace %.*s" (cast: (int) length(name)) (cast: (@char) name\storage))
++                        at_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) level))
++                        if: at_name != 0
++                            c.printf(" in=%.*s" (cast: (int) length(at_name)) (cast: (@char) at_name\storage))
++                        asked_in :@KernelLmx Names\arena_address\lookup(arena (cast: (@) from))
++                        if: asked_in != 0
++                            c.printf(" from=%.*s" (cast: (int) length(asked_in)) (cast: (@char) asked_in\storage))
++                        c.fputc(10 c.stdout)
++                        return: 1
++                    level := level\parent
++                return: 0
++        ---
++        state_fcount_to_int:
++            state :@WalkState
++            from :@KernelLmx
++            name :@KernelLmx
++            walked :@KernelLmx
++            return: int
++            # the count of fable_pc: one mark a comparison in stdout, a line a mismatch
++            counted:
++                told :int 0
++                if: state\levels = 0
++                    state\levels := Builder\arena_to_ref_levels\open(state\arena)
++                state\asks := state\asks + 1U
++                mine :@KernelLmx Builder\arena_level_name_told_to_ref_lmx\lexical(state\arena from state\index state\levels name @told)
++                # every 64th ask: the list and the scan answer alike
++                if: (state\asks & 63U) = 0U
++                    scan_told :int 0
++                    by_scan :@KernelLmx Builder\arena_level_name_told_to_ref_lmx\lexical(state\arena from state\index 0 name @scan_told)
++                    c.fputc(6 c.stdout)
++                    if: by_scan != mine || scan_told != told
++                        c.printf("\nRlist %.*s list=%d scan=%d\n" (cast: (int) length(name)) (cast: (@char) name\storage) told scan_told)
++                mismatch :int 0
++                if: walked != 0
++                    Walk\state_fplace_to_int\shadowed(state from name)
++                if: told = 1
++                    if: walked != 0 && (cast: (@byte) mine) = (cast: (@byte) walked)
++                        c.fputc(1 c.stdout)
++                    else:
++                        mismatch := 1
++                if: told = 0
++                    if: walked != 0
++                        mismatch := 2
++                    else:
++                        c.fputc(2 c.stdout)
++                if: told > 1
++                    mark :int 16 + (told - 2) * 2
++                    if: mine != 0 && (cast: (@byte) mine) = (cast: (@byte) walked)
++                        mark := mark + 1
++                    c.fputc(mark c.stdout)
++                if: mismatch != 0
++                    c.printf("\nFdiff %d %.*s found=%d mine=%d" mismatch (cast: (int) length(name)) (cast: (@char) name\storage) (cast: (int) (walked != 0)) (cast: (int) (mine != 0)))
++                    place :@KernelLmx Names\arena_address\lookup(state\arena (cast: (@) from))
++                    if: place != 0
++                        c.printf(" place=%.*s" (cast: (int) length(place)) (cast: (@char) place\storage))
++                    c.fputc(10 c.stdout)
++                return: 0
++        ---
+         state_name_to_ref_lmx:
+             state :@WalkState
+             name :@KernelLmx
+@@ -15830,17 +15954,21 @@
+                 holder :@KernelLmx state\method
+                 if: state\origin != 0
+                     holder := state\origin
++                asked_from :@KernelLmx holder
+                 while: holder != 0
+                     found :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state holder name)
+                     # a second Structure of the name at the level makes it ambiguous without (i) (LMX_semantics :2118); the registries of C and a modifier's word are no names that are selected
+                     if: state\named = 1 && state\twice != 0 && Walk\lmx_text_to_int\among(name "layout tls prototype") = 0 && Modifiers\arena_name_to_int\modifier(state\arena name) = 0 && Walk\state_holder_name_to_size_t\occurrence(state holder name (cast: (size_t) -1) 0 1 0 0) > 1U
+                         state\named := 2
+                     if: state\named = 1
++                        Walk\state_fcount_to_int\counted(state asked_from name found)
+                         return: found
+                     if: state\named > 1
+                         state\rule := "a name that two Structures of one level hold is ambiguous without an occurrence (B5)"
++                        Walk\state_fcount_to_int\counted(state asked_from name 0)
+                         return: 0
+                     holder := holder\parent
++                Walk\state_fcount_to_int\counted(state asked_from name 0)
+                 return: 0
+             # the signature that a name stands for as an alias (`Body :: @(Calls\body_data)`, `S :: @Shape`): the Structure that gives the inputs and the `return:`, where it declares a result; 0 where the name is no alias of one.
+             # The alias is looked up from the method upward (or from state origin); the TYPE the alias names is then the function pointer `fnptr: S` of the declarations of the unit, the `@` right of `::` being no level

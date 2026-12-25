@@ -45,3 +45,15 @@ The root collector also loses the kernel's names (today a quarter of each collec
 ## Not known by me
 Whether any of the 38 kernel functions that take the graph is one a program calls; how a WALKED method in a made Thread of an own product finds a
 kernel method (fable_pc: by the path a row holds — the interpreter does not do that today).
+
+## fable_pc's four notes, taken (24 December)
+1. `kernel_end + k` is SCAFFOLDING. Its day of removal: when no product carries the kernel in its root the term is always 0 and goes. Slice 1 is proved as
+   written, and speed measures one product before and after (every root step gains a load and an add).
+2. THE BOUNDARY: the step counts from `kernel_end`, so k = index − `kernel_end` as the translator sees it. Not from `system_end`: the Stub zeroes it at
+   `begin` (`arena\system_end := 0U`), it does not exist at run. A package's cells lie between the two: a product with packages is «whole» until
+   `include`-is-a-package is written (group (e) of the count), so in an own product there is nothing between and k is the program's own index.
+3. «WHOLE» IS THE DEFAULT OF DOUBT: «own» only where the tool can show nothing of the kernel's graph is needed; a call handed the graph, a walked method
+   in a made Thread, a kernel place by a path, a test of the kernel's tree, a package — all «whole».
+4. Later, not in these slices: a kernel place read by a path can leave «whole» without the graph — the kernel stands under `immutable:`, so the
+   translator may give the value. Not to be forgotten.
+The work starts after coder's share, as fable_pc orders.

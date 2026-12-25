@@ -1244,3 +1244,39 @@ mend of the interpreter (dev/k3-work/texts/forest, 39de8f958, apply.py; case int
 generations yet, by his own line) and the sentence for the book (html-review/change-parent-13.6.md) are read: the
 first form taken, the Russian with the author's verb «запрещают»; it goes to html/ by Opus, no question to the
 author.
+
+## 35. The registration's walk on a whole-program graph REFUSES (25 Dec; speed's measure; D where marked; nothing run by me)
+
+The open half of section 31 is answered. speed (a scratch copy of join204, case test_in_data, the program's root in
+a cell of the new Thread's graph BEFORE `Thread\arena_parent_child\add`): the preflight answers `owner_refused`.
+6 375 271 list appends, 35 s even with the list search replaced by a table; unmended it does not end. The refusal
+is for six references that leave the chain, all into one arena that is neither the program's nor canonical and has
+no root and no Thread context: one Structure of 36 cells and five values of the kind `pointer`. The maker of that
+arena is not found yet. An ordinary Thread service: 2 items, 14-20 us, ok.
+
+The sentence: html/LMX_semantics.en.md 15.7.2 (:3117) «every eternal-branch owner used by that Message or its
+descendants must remain the using Message itself or an ancestor in its new Message chain. Otherwise the former
+supervision chain would no longer guarantee the owner's lifetime.»
+
+- (D) A reference from a Thread's graph into an arena that has no owner at all is a fault of its maker; the
+  walk's rule stands. speed looks for the maker (the holders' names, the door that opened the arena).
+- (D) mac's mend stays in 205: the six references were there before it; it removes the sweep. Its note and
+  comment must give the true reason of the order «register, then fill»: the walk refuses, not only is slow.
+- The order turns back when the maker is mended AND the walk is affordable; affordable means bounded by the
+  program's own cells (above `kernel_end`, with THE-START share 3), since a table in place of the list search
+  still leaves 35 s.
+
+**SECTION 35 IS WITHDRAWN (25 Dec, the same hour).** speed corrected his experiment: he had put `arena\root`, the
+arena's own bookkeeping record (KernelRootFields), into the Thread's graph, not the program's root; the six
+refused references are that record's fields into the arena the Stub opened. So the refusal, the «ownerless arena»
+and the 6.4 M items say nothing of a program's graph, and all three of my points in section 35 fall. Section 31
+stands as it was: the preflight's answer on a whole-program graph is not known; speed re-runs with the program's
+root. Mine to remember: I judged on the first number, before the holder names.
+
+**speed's re-run with the program's root (25 Dec; his run; no judgement yet, by his own ask).** `answer\root` handed
+to `checked` as mac does, filled before registration, case test_in_data: `owner_refused`; 6 375 314 items; 47 s on a
+loaded machine. The six refused references are again cells 30, 36, 40-42, 56 of the arena's root record
+(`arena\root`, KernelRootFields, 57 cells, nameless), pointing into the arena the Stub opened. The walk reaches
+that record in one step: it follows the PARENT header of the first item it takes (a 26-cell record). He is finding
+what that first item is. To hold against it when the line comes: 15.7.2 «The check concerns `Thread.parent`, not
+structural `Lmx.parent` or lexical visibility», and `parent` is a header, not containment (13.6).

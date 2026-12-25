@@ -1134,3 +1134,18 @@ was the missing form and only the trial's words are wrong. **The order (Opus's, 
 builder in one share with the ordinary words of a null pointer, after the whole run shows no new red (refusals
 compared by words); the store `\x := v` and the read of either kind follow as their own share, a store into such a
 field answering «not written yet» until then.
+
+## 29. The author's second patch of 24 December, 0cb1bfd28, read for changed rules (asked by Opus)
+
+Every changed sentence of html/LMX_semantics.en.md (39 added, 15 removed) and of the guide (128, 32) against its old
+text. **No rule changed its meaning.** The public label: the same, the «no fallback names» now in the example («A
+call through `chosen` cannot use `n`»). What signature matching transfers: the same; the clause «hidden autofill
+does not rescue that selection» is gone here and stands in 17.3.10. Name lookup: «by their original bytes», the
+same. «The form `a := value` names the receiving place» (7.6) is gone, its meaning kept by its neighbours.
+**For the call by a row:** «After explicit arguments have been supplied, omitted inputs follow the method's own names
+and rules»: the thunk must tell which positions were omitted; an omitted input is never a zero.
+**New checkable answers** (for examples): CoordinateProbe a second time 9797; a reversed slice write fails the shape
+test even with equal values; `f(1, a := 2)` fails; the guide's OneBranch 7 and 14, WindowPixel 1 and 0, AdvanceIndex
+123, Positions 74, PointRefs 85, HeaderProbe 2. For the frame value, the guide: «Edit an initializer in the graph
+and direct reads and interpretation immediately see the new record. A running method retains the value already in
+its frame.»

@@ -360,3 +360,19 @@ Context is explicitly reachable data or fixed profile configuration»). So:
   half even into 34 digits). mac-numbers' page had «no row» for the conversion; to be changed.
 - NaN is asked before `bf_cmp`: a comparison with a C counterpart keeps C's meaning (6.1).
 - The author is told of the 16-byte cell in one line; the 113 was put to him once and is not asked again.
+
+## Who makes the 16 bytes of a `real` from a numeral: the package (24 Dec, late; Opus's question for mac-numbers; D; nothing run)
+
+(K) the kernel itself, some 350 lines of exact arithmetic on limbs in numbers.lm2; (L) the package's reading method
+(60 lines of C over LibBF, 3163 numerals proved on three systems), the kernel holding what is written.
+**(L).** The author, 23 December: «мы используем библиотечные методы для операций с ними»; the book on the builder:
+«Wherever kernel operators suffice, the builder records finished primitives … When a method must run, the graph
+retains a description of the computation»; 24 December: «Граф лежит как написан»; the imprint is «минимально
+необходимая». `decimal` stands on the other side of the same line: its digits go into the cell with no library.
+**No second kind of value** (Opus's objection to a record «real with a text»): `x :real 0.1` is a declaration that
+stands as written, as `j :int f()` and the pointer declarations of today; its value is made in the frame when first
+needed (7.6.2) by the wrapper's one reading method; a record with the cell stands in the graph only after an
+explicit store or as a value computed at run. A numeral in an expression stays its spelling till a real receives
+it. Compiled code may keep a numeral's cell once made. Text out of a cell is the package's. A program that names
+`real` without the package gets the ordinary refusal of a name not found. A general reader with the format as data
+(53/11, 64/15, 113/15) only as a replacement of the `double` reader, if a measure asks.

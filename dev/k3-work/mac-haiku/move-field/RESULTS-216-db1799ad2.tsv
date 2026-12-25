@@ -1,0 +1,18 @@
+case	expected (table, kernel 216)	interpreter result	methods left to the interpreter	verdict
+move_field_01	0	value state=1 negative=0 magnitude=0	1	matches: value 0, expected 0
+move_field_02	0	value state=1 negative=0 magnitude=0	1	matches: value 0, expected 0
+move_field_03	0	value state=1 negative=0 magnitude=0	1	matches: value 0, expected 0
+move_field_04	0	value state=1 negative=0 magnitude=0	1	matches: value 0, expected 0
+move_field_05	0	value state=1 negative=0 magnitude=0	1	matches: value 0, expected 0
+move_field_06	0	value state=1 negative=0 magnitude=0	1	matches: value 0, expected 0
+move_field_07	16	refused: a move of a field held twice in its former parent	-	same refusal words as the table note; expected exit 16 is not reproduced (this wrapper exits 0)
+move_field_08	16	refused: a move of a field into itself or into a descendant	-	same refusal words as the table note; expected exit 16 is not reproduced (this wrapper exits 0)
+move_field_09	16	refused: a move of a field into itself or into a descendant	-	same refusal words as the table note; expected exit 16 is not reproduced (this wrapper exits 0)
+move_field_10	16	refused: a move of a field past the length of its new parent	-	same refusal words as the table note; expected exit 16 is not reproduced (this wrapper exits 0)
+move_field_11	16	refused: a move of a field past the length of its new parent	-	same refusal words as the table note; expected exit 16 is not reproduced (this wrapper exits 0)
+move_field_12	16	refused: a dereference of a null pointer	-	same refusal words as the table note; expected exit 16 is not reproduced (this wrapper exits 0)
+move_field_13	0	value state=1 negative=0 magnitude=0	2	matches: value 0, expected 0
+move_field_14	refused:11	moveField takes three arguments: the Structure, its new Parent and the index Box	-	matches: translator refusal, exit 11 (read from its output file)
+move_field_15	0	value state=1 negative=0 magnitude=0	1	matches: value 0, expected 0
+move_field_16	0	value state=1 negative=0 magnitude=0	1	matches: value 0, expected 0
+move_field_17	0	value state=1 negative=0 magnitude=0	1	matches: value 0, expected 0

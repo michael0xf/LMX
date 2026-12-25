@@ -3186,6 +3186,38 @@ immutable:
             state :@InterpreterState
             slot :@@
             return: int
+            # `return: (x y …)`: one Structure made as the expression is evaluated, a record a cell, handed over by reference (LMX_semantics :1270, :1886)
+            collected:
+                arena :@KernelArena state\arena
+                group :@KernelLmx (cast: (@KernelLmx) slot@)
+                made :@KernelLmx Records\arena_description_parent_count\create(arena Records\value\type_of((cast: (@byte) group)) 0 length(group))
+                if: made = 0
+                    return: Interpreter\flows\memory
+                made\length := length(group)
+                cells :@@ (cast: (@@) group\storage)
+                into :@@ (cast: (@@) made\storage)
+                at :size_t 0U
+                while: at < length(group)
+                    flow :int Interpreter\state_slot_to_int\computed(state cells + at)
+                    if: flow != Interpreter\flows\next
+                        return: flow
+                    answer :@StaticValue state\answer
+                    of :@KernelLmx answer\type
+                    if: of = 0 && answer\floating = 0
+                        of := Static\arena_negative_magnitude_to_ref_lmx\holding(arena answer\negative answer\magnitude)
+                    record :@byte Interpreter\state_type_value_to_ref_byte\record(state of answer)
+                    if: record = 0
+                        return: Interpreter\state_rule_to_int\refuse(state "a returned group with a value of this TYPE is not interpreted yet")
+                    into[at] := (cast: (@) record)
+                    at := at + 1U
+                gathered_at :@StaticValue state\answer
+                gathered_at\state := Static\states\known
+                gathered_at\negative := 0
+                gathered_at\floating := 0
+                gathered_at\exponent := 0
+                gathered_at\type := Types\arena_to_ref_lmx\lmx_pointer(arena)
+                gathered_at\magnitude := (cast: (ulonglong) (cast: (uintptr_t) made))
+                return: Interpreter\flows\next
             # whether the cell is a written list, each of its items a literal
             literal_list:
                 arena :@KernelArena state\arena
@@ -5107,7 +5139,12 @@ immutable:
                         return: got
                     Interpreter\state_value_object_to_int\handed(state result object)
                     return: Interpreter\flows\returned
-                flow :int Interpreter\state_slot_to_int\computed(state (cast: (@@) holder\storage))
+                given_cells :@@ (cast: (@@) holder\storage)
+                flow :int Interpreter\flows\next
+                if: Builder\list_place_to_int\cell(state\list given_cells) = Builder\cells\block && length((cast: (@KernelLmx) given_cells@)) > 1U
+                    flow := Interpreter\state_slot_to_int\collected(state given_cells)
+                else:
+                    flow := Interpreter\state_slot_to_int\computed(state given_cells)
                 if: flow != Interpreter\flows\next
                     return: flow
                 Memory\destination_source_count\copy(result state\answer sizeof(StaticValue))

@@ -298,7 +298,7 @@ Offset:
     по 1,9 ГБ.
     - Папка — `dev/k3-work/<агент>/`. В ней только изменённые файлы под своими путями (`kernel-3/kernel/walk.lm2`) и файл
       `BASE` с коммитом `main`, от которого они взяты.
-    - Любая правка в тот же час попадает в `main`, законченная она или нет: `sh tools/k3_share.sh <агент> "сообщение"`.
+    - Любая правка в тот же час попадает в `main`, законченная она или нет: `sh tools/k3_share.sh <агент> "сообщение"`. The script takes from the folder only what is changed there: a file that somebody else changed on `main` keeps that change, and a file changed on both sides stops the share (exit 8, with the list): merge it, then share again.
       Команда берёт только папку агента. Первое слово сообщения — состояние: `WIP`, «поколения равны», «red: причина».
     - В чужую папку и в `lmx-dev/kernel-3` агент не пишет. Ведущий сливает изменения в общий код руками, от `BASE`, после
       проверок.

@@ -18,6 +18,17 @@ C=; for n in 1 2 3 4 5; do
   O=$(git rev-parse origin/main)
   git merge-base --is-ancestor HEAD $O || { echo "STOP: the shared checkout has a commit that is not on main: $(git log --oneline -1)"; exit 5; }
   i read-tree "$O" && i add -A -- "$D" || exit 6
+  # what others changed in this folder since the checkout's HEAD is theirs: a file that is untouched here keeps the form of main, or this commit would take their change back; one
+  # changed on both sides is for its owner to merge (24 December 2026: a share put an old copy over the author's patch)
+  git diff --name-only --no-renames HEAD "$O" -- "$D" > "$T.theirs"; : > "$T.clash"
+  while IFS= read -r f; do
+    W=; [ -f "$f" ] && W=$(git hash-object --path="$f" "$f")
+    [ "$W" = "$(git rev-parse -q --verify "$O:$f" 2>/dev/null)" ] && continue
+    if [ "$W" = "$(git rev-parse -q --verify "HEAD:$f" 2>/dev/null)" ]; then
+      if git cat-file -e "$O:$f" 2>/dev/null; then git ls-tree "$O" -- "$f" | i update-index --index-info; else i update-index --force-remove -- "$f"; fi
+    else printf '%s\n' "$f" >> "$T.clash"; fi
+  done < "$T.theirs"
+  [ -s "$T.clash" ] && { echo "STOP: changed here AND on main, nothing is pushed; merge these first:"; sed 's/^/  /' "$T.clash"; exit 8; }
   X=$(i write-tree) || exit 6
   [ "$X" = "$(git rev-parse "$O^{tree}")" ] && { echo "nothing new in $D"; C=$O; break; }
   K=$(printf '%s\n' "[$A] $M" | g -c user.name="$A" commit-tree "$X" -p "$O") || exit 6

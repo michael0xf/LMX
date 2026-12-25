@@ -1,0 +1,1 @@
+interpreter_path	interpreter_path.lm2	InterpreterPath\run	0	in the interpreter a path goes through a pointer member of a Structure, is begun by an element of an Array of pointers, and the head path `(n)int` picks the n-th declaration or group of the TYPE

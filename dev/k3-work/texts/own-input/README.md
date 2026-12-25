@@ -12,4 +12,6 @@ Rows: own_input_kept, 87; own_input_shared, 0: the twin (fable_pc): the called m
 
 Why, beside 17.2: a name comes from the caller only where `context` is written (the author, 23 December, LMX_blog/2026-12-23-context-on-both-sides-allows-the-write.md).
 
-PROOF: waiting (RP28, over 214, after the six).
+The same sources of the kernel, translated by the tool before the mend and by the tool after it: the texts are byte-equal, and of the 97957 lines of C one differs, line 2, the stamp of the tool itself. So nothing in the kernel leaned on the old way.
+
+PROOF (RP28, macOS, 25 December, over 214, 94b9d978d, after the six): generations equal, C 807d6764a9b0e142; the 304 cases wait for the window.

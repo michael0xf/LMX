@@ -809,6 +809,8 @@ immutable:
             age :size_t
         InterpreterState:
             arena :@KernelArena
+            # the Structure that the computed step of a path has pointed at, between the two readers of the path (Interpreter state_holder_to_int recorded and based); 0 at any other time
+            stepped_to :@KernelLmx
             # why a library of numbers refused, 0 where none did (kernel/interpreter_numbers.lm2)
             library_rule :@char
             # how many calls of machine code have come back: each may have changed the graph (Interpreter state_heads_to_int aged)
@@ -1228,6 +1230,22 @@ immutable:
             piece_body :@KernelLmx
             piece_also :@KernelLmx
             # the calls whose bodies are being written: a name looked up from inside a body passes them by
+            # the groups whose context: names are being gathered (Walk state_node_size_size_to_int_reach)
+            # whether the program writes a `context:` at all: 0 not looked, 1 it does, 2 it does not
+            ctx_any :int
+            ctx_groups :@@
+            ctx_count :size_t
+            ctx_room :size_t
+            # the groups read for it, each once in a run: the groups a group calls (ctx_edges from ctx_info_from to ctx_info_to) and whether it can need a name
+            ctx_info_group :@@
+            ctx_info_flag :@size_t
+            ctx_info_from :@size_t
+            ctx_info_to :@size_t
+            ctx_info_count :size_t
+            ctx_info_room :size_t
+            ctx_edges :@size_t
+            ctx_edges_count :size_t
+            ctx_edges_room :size_t
             piece_skips :@@
             piece_skip_count :size_t
             piece_skip_room :size_t
@@ -1298,6 +1316,10 @@ immutable:
             graph_text :@LowerText
             # 1 while graph_place writes the read of an input that a call leaves out (graph_input): the read may find no program graph, and the declared value stands
             graph_soft :int
+            # 1 while the caller of graph_place asks for the ADDRESS of the value and not the value (the copy of a callee's place made at the call); graph_place says in
+            # address_given that what it wrote is that address
+            address_wanted :int
+            address_given :int
             # the module that declared the alias that aliased found last (its typedef is named by it: two modules may hold an alias of one name)
             alias_owner :@KernelLmx
             # where the text of a TYPE starts in the text being written (aliased_tail rewrites it from there)

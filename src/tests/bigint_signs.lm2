@@ -70,4 +70,18 @@ BigintSigns:
             return: 15
         if: t - t != 0 || t * 0 != 0 || -(t - t) != 0
             return: 16
+        # a machine integer of any TYPE goes into bigint exactly: into a place, beside a sign, in a comparison, by op=
+        deep :long -9000000000000000000
+        wide :ulonglong 18446744073709551615
+        y1 :bigint deep
+        y2 :bigint wide
+        if: y1 != -9000000000000000000 || y2 != 18446744073709551615 || y1 != deep || wide != y2
+            return: 17
+        y3 :bigint y2 * wide + deep
+        if: y3 != 340282366920938463417481119284349108225
+            return: 18
+        y3 -= wide
+        small :char 7
+        if: y3 + small != 340282366920938463399034375210639556617
+            return: 19
         return: 0

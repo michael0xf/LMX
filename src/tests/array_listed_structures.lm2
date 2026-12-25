@@ -1,0 +1,35 @@
+include: "<stddef.h>"
+
+# array_listed_structures.lm2 (examples, 24 December 2026; the program g047 of the book; fable_pc's ruling): an element of `[]Model` is a Structure and the
+# written list says which: `@Model` is that very Model, its address stands in the slot; a bare `Model` is a new instance with a copy of its fields. run returns
+# 0, or the number of the check that failed. The anonymous `[]Model: [@Model @Model]` is not here: it waits on the square forms.
+Model:
+    n :int 7
+    m :int 1
+
+ArrayListedStructures:
+    import: @layout
+    return: int
+    run:
+        same :[]Model [@Model @Model]
+        if: length(same) != 2 || same[1]\n != 7
+            return: 1
+        same[0]\n := 5
+        if: same[1]\n != 5 || Model\n != 5
+            return: 2
+        own :[]Model [Model Model]
+        own[0]\n := 3
+        if: own[1]\n != 5 || Model\n != 5
+            return: 3
+        mixed :[]Model [@Model Model]
+        mixed[0]\n := 4
+        if: Model\n != 4 || mixed[1]\n != 5
+            return: 4
+        mixed[1]\n := 9
+        if: Model\n != 4
+            return: 5
+        own[1]\m := 6
+        same[0] := own[1]
+        if: Model\m != 6 || Model\n != 5 || same[1]\m != 6
+            return: 6
+        return: 0

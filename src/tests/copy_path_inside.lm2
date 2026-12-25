@@ -1,0 +1,42 @@
+# (a) THE COPY'S OWN TARGET (helper, for fifth and fable_pc, 24 December 2026; case of the copy of a made Thread, base origin/main; not in the table).
+# `p :@int @(Shared\cell)` is a pointer place written as a path, and its target `cell` is INSIDE the part the made Thread copies (`sys.thread(@Shared)`).
+# The copy's method writes through its own place (`p@ := 11`); a write in the made Thread must not change the maker's cell, which stays 6.
+# Expected: 0. Ruled outcome: the copy's place aims at the copy's cell. A place that aimed at the maker's cell would make the maker's `Shared\cell` 11 (exit 3).
+Shared:
+    cell :int 6
+    p :@int @(Shared\cell)
+    write:
+        return: int
+        one:
+            p@ := 11
+            return: p@
+Heard:
+    done :int 0
+    a:
+        note:
+            Heard\done := Heard\done + 1
+PostCopyInside:
+    import: @layout
+    turns :int 0
+    worker :@ 0
+    return: int
+    turn:
+        PostCopyInside\turns := PostCopyInside\turns + 1
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        if: PostCopyInside\turns = 1
+            PostCopyInside\worker := sys.thread(@Shared)
+            asked :@ PostCopyInside\worker
+            post:
+                ask:
+                    asked\write\one()
+                answer:
+                    Heard\a\note
+        if: PostCopyInside\turns < 400 && arena\waits != 0
+            sys.endturn()
+        if: Heard\done != 1
+            return: 2
+        if: Shared\cell != 6
+            return: 3
+        return: (cast: (int) (arena\waits != 0))
+end: PostCopyInside

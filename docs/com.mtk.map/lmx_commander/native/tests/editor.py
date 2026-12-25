@@ -9,6 +9,43 @@ from terminal import Terminal
 F2, F3, F4, ESC = '\033OQ', '\033OR', '\033OS', '\033'
 
 
+def same_size_conflict(exe):
+    # ctime changes even though the name, identity and byte count stay put.
+    with tempfile.TemporaryDirectory() as name:
+        root = Path(name)
+        (root / 'Left').mkdir()
+        (root / 'Right').mkdir()
+        path = root / 'Left' / 'one.txt'
+        path.write_bytes(b'first')
+        before = path.stat()
+        term = Terminal(exe, root)
+        try:
+            term.wait('one.txt')
+            term.send('\033[B' + F4)
+            term.wait('Edit  ')
+            term.send('mine')
+            term.wait('Edit *')
+            with path.open('r+b') as f:
+                f.write(b'other')
+            after = path.stat()
+            assert (before.st_ino, before.st_size) == (after.st_ino, after.st_size)
+            assert before.st_ctime_ns != after.st_ctime_ns, 'ctime unchanged on this filesystem'
+            term.send(F2)
+            term.wait('SAVE')
+            term.send('Y')
+            term.wait('Conflict')
+            assert path.read_bytes() == b'other'
+            term.send(ESC)
+            term.wait('Edit *')
+            term.send(ESC)
+            term.wait('DISCARD CHANGES')
+            term.send('y')
+            term.wait('/demo/Right')
+        finally:
+            term.close()
+    print('PASS: detected external write to the same inode without a size change')
+
+
 def run(exe, output=None):
     with tempfile.TemporaryDirectory() as name:
         root = Path(name)
@@ -65,6 +102,7 @@ def run(exe, output=None):
             do(ESC, '/demo/Right')
         finally:
             term.close()
+    same_size_conflict(exe)
     print('PASS: opposite viewer, expand, find, edit, save, cancel, discard, conflict, Save As')
 
 

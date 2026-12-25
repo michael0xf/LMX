@@ -11,7 +11,7 @@ include: "<sys/un.h>"
 include: "<poll.h>"
 include: "<unistd.h>"
 
-# Linux local transport. The terminal has already ignored SIGPIPE.
+# POSIX local transport. The terminal has already ignored SIGPIPE.
 # The event loop alone owns this endpoint. Children cannot inherit its
 # descriptors across exec. Device and inode guard all cleanup by name.
 NcEndpoint:
@@ -39,7 +39,7 @@ NcEndpoint:
         make:
             dir :int Local\dir
             info :c.NcApiStat sys.c\zero(c.NcApiStat)
-            if: c.mkfifoat(dir name 384U) != 0 || c.fstatat(dir name @info c.AT_SYMLINK_NOFOLLOW) != 0
+            if: c.nc_api_fifo(dir name 384U) != 0 || c.fstatat(dir name @info c.AT_SYMLINK_NOFOLLOW) != 0
                 return: 0
             if: c.S_ISFIFO(info\st_mode) = 0 || info\st_uid != c.geteuid()
                 return: 0
@@ -114,13 +114,13 @@ NcEndpoint:
             addr :c.NcApiAddress sys.c\zero(c.NcApiAddress)
             if: c.strlen(path) >= sizeof(addr\sun_path)
                 return: -1
-            fd :int c.socket(c.AF_UNIX (c.SOCK_STREAM | c.SOCK_CLOEXEC | c.SOCK_NONBLOCK) 0)
+            fd :int c.nc_api_listener()
             if: fd < 0
                 return: -1
             addr\sun_family := c.AF_UNIX
             c.strcpy(addr\sun_path path)
             old :c.mode_t c.umask(127U)
-            rc :int c.bind(fd (cast: (@) @addr) sizeof(c.NcApiAddress))
+            rc :int c.nc_api_bind(fd @addr)
             c.umask(old)
             info :c.NcApiStat sys.c\zero(c.NcApiStat)
             if: rc != 0 || c.lstat(path @info) != 0 || c.S_ISSOCK(info\st_mode) = 0 || info\st_uid != c.geteuid() || (info\st_mode & 511U) != 384U
@@ -217,9 +217,7 @@ NcEndpoint:
                 Local\client := fd
                 if: c.fcntl(fd c.F_SETFD c.FD_CLOEXEC) < 0 || c.fcntl(fd c.F_SETFL c.O_NONBLOCK) < 0
                     return: -1
-                peer :c.NcApiPeer sys.c\zero(c.NcApiPeer)
-                n :c.socklen_t sizeof(c.NcApiPeer)
-                if: c.getsockopt(fd c.SOL_SOCKET c.SO_PEERCRED @peer @n) != 0 || n != sizeof(c.NcApiPeer) || peer\uid != c.geteuid()
+                if: c.nc_api_same_user(fd) = 0
                     return: -1
             Local\deadline := now + 5000U
             Local\active := 1

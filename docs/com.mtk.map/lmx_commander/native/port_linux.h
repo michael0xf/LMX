@@ -1,13 +1,15 @@
 #ifndef LMX_COMMANDER_LINUX_H
 #define LMX_COMMANDER_LINUX_H
 #include <stdio.h>
+#include <stdlib.h>
+#include <locale.h>
 #include <signal.h>
 #include <termios.h>
 #include <sys/ioctl.h>
 #include <poll.h>
 #include "assets.h"
 
-/* Linux struct tags have no typedefs in the system headers. */
+/* The POSIX system headers expose these records as struct tags. */
 typedef struct termios NcLineSettings;
 typedef struct winsize NcWindowSize;
 typedef struct pollfd NcInputPoll;
@@ -26,6 +28,10 @@ static void nc_restore(void) {
     tcsetattr(0, TCSANOW, &nc_saved);
 }
 static void nc_capture(const struct termios *original) {
+#if defined(__APPLE__)
+    /* The C.UTF-8 locale is not present on every release of macOS. */
+    if (MB_CUR_MAX < 4) setlocale(LC_CTYPE, "UTF-8");
+#endif
     nc_saved = *original;
     nc_raw = 1;
     atexit(nc_restore);

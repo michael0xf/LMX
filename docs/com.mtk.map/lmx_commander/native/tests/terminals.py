@@ -1,5 +1,6 @@
 """Shared bookmarks, both command paths and the live PTY switcher."""
 from pathlib import Path
+import os
 import sys
 import tempfile
 
@@ -66,7 +67,7 @@ def run(exe):
 
             press(TOGGLE, '>')
             page = press('uname suffix' + LEFT * 7 + ENTER, '[exit 0]')
-            assert 'Linux' in page and '>  suffix' in page and '> uname suffix' not in page, page
+            assert os.uname().sysname in page and '>  suffix' in page and '> uname suffix' not in page, page
             press(ESC, '>')
             press('wc -l' + ENTER, '> wc -l')
             press('Строка' + ENTER, '> Строка')

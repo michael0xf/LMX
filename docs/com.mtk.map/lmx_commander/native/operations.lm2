@@ -503,10 +503,10 @@ CmdFiles:
         regular :int
         return: int
         exclusive:
-            if: c.renameat2(src source dst target c.RENAME_NOREPLACE) = 0
+            if: c.nc_rename_exclusive(src source dst target) = 0
                 return: 0
             e :int c.errno
-            if: e != c.EINVAL && e != c.EOPNOTSUPP && e != c.ENOSYS
+            if: e != c.EINVAL && e != c.EOPNOTSUPP && e != c.ENOTSUP && e != c.ENOSYS
                 return: 0 - e
             if: regular = 0
                 return: -c.ENOTSUP

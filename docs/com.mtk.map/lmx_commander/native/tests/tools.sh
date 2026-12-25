@@ -37,7 +37,7 @@ mkfifo apps/pipe.desktop
 mkdir -p launchers theme/32x32/apps invalid/32x32/apps escape/32x32/apps
 printf '\211\120\116\107\015\012\032\012\000\000\000\015\111\110\104\122\000\000\000\001\000\000\000\001\010\004\000\000\000\265\034\014\002\000\000\000\013\111\104\101\124\170\332\143\144\370\017\000\001\005\001\001\047\030\343\146\000\000\000\000\111\105\116\104\256\102\140\202' > theme/32x32/apps/demo.png
 cp theme/32x32/apps/demo.png invalid/32x32/apps/demo.png
-printf '\201' | dd of=invalid/32x32/apps/demo.png bs=1 seek=19 conv=notrunc status=none
+printf '\201' | dd of=invalid/32x32/apps/demo.png bs=1 seek=19 conv=notrunc 2>/dev/null
 ln -s ../../../theme/32x32/apps/demo.png escape/32x32/apps/demo.png
 printf '[Desktop Entry]\nType=Application\nName=App\nName[ru]=Пример\nIcon=demo\nExec=touch ran\n' > launchers/demo.desktop
 cp launchers/demo.desktop launchers/hidden.desktop
@@ -46,7 +46,7 @@ sed 's@Icon=demo@Icon=../../demo@' launchers/demo.desktop > launchers/escape.des
 ln -s ../outside.desktop launchers/link.desktop
 printf '[Desktop Entry]\nType=Application\nName=Invalid\000bytes\n' > apps/binary.desktop
 cp apps/edit.desktop apps/long.desktop
-printf 'X' | dd of=apps/long.desktop bs=1 seek=131072 conv=notrunc status=none
+printf 'X' | dd of=apps/long.desktop bs=1 seek=131072 conv=notrunc 2>/dev/null
 # Unpadded MPEG-1 layer III frames, mono, 32 kbit/s at 44100 Hz.
 # Each 104-byte silent frame supplies 1152 samples; no external encoder.
 write_silence() {

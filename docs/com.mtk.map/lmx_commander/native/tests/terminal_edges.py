@@ -1,5 +1,6 @@
 """Black-box checks of terminal details through the distributed Commander."""
 from pathlib import Path
+import os
 import sys
 import tempfile
 import time
@@ -110,7 +111,7 @@ def switcher(exe):
             press('\033', 'Right.txt')
             press(ctrl_o, '>')
             page = press('uname suffix' + '\033[D' * 7 + '\r', '[exit 0]')
-            assert 'Linux\n[exit 0]' in page and page.splitlines()[-1] == '>  suffix'
+            assert os.uname().sysname + '\n[exit 0]' in page and page.splitlines()[-1] == '>  suffix'
             assert tty.raw.endswith(b'\033[24;3H\033[?25h'), tty.raw[-60:]
             # Editing before the suffix also proves that the caret returned
             # to the beginning of the remaining input.

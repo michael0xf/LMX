@@ -32,20 +32,21 @@ cat >"$work/shim/port_operations.h" <<'HEADER'
 #include "native_operations.h"
 static int cmd_check_count, cmd_check_denied;
 static int cmd_check_events(void) { return cmd_check_count; }
-static int cmd_check_rename(int src, const char *a, int dst, const char *b, unsigned flags) {
+static int cmd_check_rename(int src, const char *a, int dst, const char *b) {
     if (!strncmp(b, "fallback-", 9) || !strcmp(b, "unsupported")) {
         ++cmd_check_count; errno = EINVAL; return -1;
     }
     if (!strcmp(b, "denied") && !cmd_check_denied++) {
         ++cmd_check_count; errno = EACCES; return -1;
     }
-    return renameat2(src, a, dst, b, flags);
+    return nc_rename_exclusive(src, a, dst, b);
 }
 static int cmd_check_link(int src, const char *a, int dst, const char *b, int flags) {
     if (!strcmp(b, "unsupported")) { errno = EOPNOTSUPP; return -1; }
     return linkat(src, a, dst, b, flags);
 }
-#define renameat2 cmd_check_rename
+#undef nc_rename_exclusive
+#define nc_rename_exclusive cmd_check_rename
 #define linkat cmd_check_link
 HEADER
 cp "$port/port_operations.h" "$work/shim/native_operations.h"
@@ -74,8 +75,8 @@ cp "$port/port_operations.h" "$work/shim/native_operations.h"
     printf old >before
     printf old >victim
     printf new >other
-    dd if=/dev/zero of=large bs=1048576 count=3 status=none
-    printf 'tail' | dd of=large bs=1 seek=3145724 conv=notrunc status=none
+    dd if=/dev/zero of=large bs=1048576 count=3 2>/dev/null
+    printf 'tail' | dd of=large bs=1 seek=3145724 conv=notrunc 2>/dev/null
     # With LMX_FS_STRESS=100000 this tests a large single directory.
     seq "${LMX_FS_STRESS:-300}" | sed 's,^,many/,' | xargs touch
     "$work/bin/lmx" || { rc=$?; echo "failed file operation check $rc" >&2; exit "$rc"; }

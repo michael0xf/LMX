@@ -28,6 +28,7 @@ DEFAULT_RUNS = [
     ("build/mac-haiku/examples-515365346/run.out", "e1d4a6e47"),
     ("build/mac-haiku/examples-c81693b3d/run.out", "c81693b3d"),
     ("build/mac-haiku/examples-5fed73496/run.out", "5fed73496"),
+    ("build/examples/examples-0e2ced3a1/run.out", "0e2ced3a1"),
 ]
 # the judgement of a refusal that the book itself states (judgements.tsv): counted apart from 15 and 11
 BOOK = "refused, as the book says"

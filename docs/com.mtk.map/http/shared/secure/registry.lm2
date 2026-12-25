@@ -1,0 +1,124 @@
+include: "<cJSON.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+
+# A selected Mix document is one protected object. Its siblings are outside
+# this listener. Tickets are local: possession of an id or cursor proves nothing.
+MixRoster:
+    import: @layout
+    import: @MixAuthority
+    import: @MixData
+    State:
+        first :@ 0
+    ---
+    slot:
+        subject :int
+        return: @Ticket
+        current:
+            if: subject < 1 || subject > 5
+                return: 0
+            rows :@@ (cast: (@@) State\first)
+            return: (cast: (@Ticket) rows[subject])
+    user:
+        actor :int
+        return: int
+        rights:
+            t :@Ticket slot\current(actor)
+            if: t = 0
+                return: 0
+            bit :int t\mask & (0 - t\mask)
+            if: MixAuthority.check\allowed(@Chain t actor 1 bit)
+                return: t\mask
+            return: 0
+    issue:
+        actor :int
+        subject :int
+        mask :int
+        return: int
+        create:
+            chain :@Chain @Chain
+            parent :@Ticket slot\current(actor)
+            if: subject < 1 || subject > 5 || mask < 1 || mask > 7
+                return: 0
+            if: chain\count > 0
+                if: parent = 0 || subject = 1 || actor = subject || user\rights(subject) != 0
+                    return: 0
+                if: parent\mask = mask
+                    return: 0
+            ticket :@Ticket (cast: (@Ticket) Arrays.duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @(MixAuthority\Ticket))))
+            if: ticket = 0
+                return: 0
+            ticket\slot := chain\count
+            ticket\issuer := actor
+            ticket\subject := subject
+            ticket\mask := mask
+            ticket\ceiling := mask
+            ticket\epoch := 1
+            ticket\objectId := 1
+            ticket\until := 9223372036854775807LL
+            ticket\ancestor := parent
+            if: parent != 0 && MixAuthority.grant\narrow(chain parent actor ticket) = 0
+                return: 0
+            rows :@@ (cast: (@@) State\first)
+            rows[subject] := ticket
+            chain\count += 1
+            return: 1
+    start:
+        return: int
+        init:
+            chain :@Chain @Chain
+            chain\owner := 1
+            chain\epoch := 1
+            chain\count := 0
+            State\first := c.calloc(6U sizeof(@))
+            if: State\first = 0
+                return: 0
+            return: issue\create(1 1 7)
+    withdraw:
+        actor :int
+        subject :int
+        return: int
+        revoke:
+            target :@Ticket slot\current(subject)
+            if: target = 0 || subject = 1 || user\rights(subject) = 0
+                return: 0
+            if: actor != 1 && actor != target\issuer
+                return: 0
+            target\revoked := 1
+            # Walk the same chain used by admission. A fresh grant gets a
+            # new slot, so old cursor identifiers never return to service.
+            who :int 2
+            while: who <= 5
+                ticket :@Ticket slot\current(who)
+                if: ticket != 0 && user\rights(who) = 0
+                    ticket\revoked := 1
+                    name :[64]char
+                    c.snprintf(@name[0] 64U "%d_%d" who ticket\slot)
+                    h :@Handle MixData\State\handles
+                    while: h != 0
+                        if: h\peer != 0 && c.strcmp(h\peer @name[0]) = 0
+                            MixCursor.release\close(h)
+                        h := h\older
+                who += 1
+            return: 1
+            catch:
+                reason :@char
+                MapFailure:
+                    return: -1
+    people:
+        actor :int
+        return: @c.cJSON
+        describe:
+            out :@c.cJSON c.cJSON_CreateObject()
+            c.cJSON_AddBoolToObject(out "ok" 1)
+            c.cJSON_AddNumberToObject(out "actor" actor)
+            c.cJSON_AddNumberToObject(out "mask" user\rights(actor))
+            list :@c.cJSON c.cJSON_AddArrayToObject(out "members")
+            i :int 1
+            while: i <= 5
+                row :@c.cJSON c.cJSON_CreateObject()
+                c.cJSON_AddNumberToObject(row "actor" i)
+                c.cJSON_AddNumberToObject(row "mask" user\rights(i))
+                c.cJSON_AddItemToArray(list row)
+                i += 1
+            return: out

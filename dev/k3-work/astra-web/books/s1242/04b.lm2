@@ -1,0 +1,12 @@
+Public :: (step :@; return: int)
+Store:
+    a :@
+    return: int
+    take:
+        a()
+        return: 3
+Probe:
+    return: int
+    run:
+        f :@Public @(Store\take)
+        return: f(a := a :int 4)

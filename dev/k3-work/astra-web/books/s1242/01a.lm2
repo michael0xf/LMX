@@ -1,0 +1,16 @@
+Source:
+    hits :int 0
+    return: int
+    next:
+        \hits += 1
+        return: 7
+Sink:
+    n :int
+    return: int
+    take:
+        return: n
+Probe:
+    return: int
+    run:
+        ignored :int Sink\take(Source\next())
+        return: Source\hits

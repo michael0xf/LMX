@@ -13,6 +13,7 @@ for l in raw.split('\n'):
         if last and last['by']!=by and f.startswith('dev/k3-work/%s/'%by) and new==last['old'] and old==last['new']:
             now=g('rev-parse','-q','--verify','origin/main:'+f).strip() or '0'*40
             n+=1
-            print('removal ' if last['new']=='0'*40 else 'EDIT    ',('STANDS  ' if now==new else 'repaired'),h,ad,by,'took back',last['h'],'of',last['by'],f)
+            kind='a removal undone' if last['new']=='0'*40 else 'an added file gone' if last['old']=='0'*40 else 'AN EDIT UNDONE'
+            print(kind+(', stands' if now==new else ', repaired'),h[:9],ad,by,'over',last['h'][:9],'of',last['by'],f)
         hist[f]={'old':old,'new':new,'by':by,'h':h}
 print(n,'found since',since)

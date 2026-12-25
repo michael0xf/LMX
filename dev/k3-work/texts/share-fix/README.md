@@ -6,4 +6,12 @@ The script lays the whole folder of the agent, as it is on the disk, over the fr
 
 `sh try.sh SCRIPT` tries a script on repositories of its own: the old one fails six of seven cases, the mended one passes all.
 
-`python3 -B lost.py [SINCE]` lists the shares that took a change of another back. Since 18 December: 37 files; every one that still stands so is a REMOVAL undone (a file the lead had laid into the kernel and taken out of the agent's folder came back). They do no harm in the kernel, but an old overlay file may be laid a second time: each agent clears their own.
+`python3 -B lost.py [SINCE]` lists the shares that gave a file the form it had just before a change made under another name. Since 18 December, 37:
+
+| kind | how many | what it is |
+|---|---|---|
+| an edit undone | 1, repaired (9e99499de) | the author's counts.lm2, by 85abe11cd |
+| a removal undone | 1, repaired | a file of helper |
+| an added file gone | 35, of them 32 stand so | files of the agents' own folders, added by a commit under the name kravchenko (a merge, or a commit past the script) and cleared later; those looked at were cleared by their own agent. No loss seen |
+
+It sees only a change taken back whole and at the next step; a file in which both sides had changed something would not be listed.

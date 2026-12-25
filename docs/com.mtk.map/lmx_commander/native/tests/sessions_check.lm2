@@ -105,6 +105,12 @@ SessionCheck:
             at :int NcSessions\tick\lines() - 2
             if: c.strcmp(NcSessions\text\log(at) " [2Jfinal") != 0
                 return: 39
+            # A successful exec followed by exit 127 is distinct from the
+            # earlier chdir failure, which must leave no job in the book.
+            if: NcSessions\launch\start("." "exit 127" 0 20 68) != 0 || SessionCheck\probe\observed(0 -1 "") = 0
+                return: 41
+            if: c.strcmp(NcSessions\text\log(NcSessions\tick\lines() - 1) "[exit 127]") != 0
+                return: 42
             n :int 0
             while: n < 511
                 NcSessions\note\append("older")

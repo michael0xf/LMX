@@ -1,26 +1,23 @@
-# second-count-3 (mac-sonnet, 25 December 2026): for opus
+# second-count-3 (mac-sonnet, 25 December 2026): for opus, into 217
 
-`python3 apply.py KERNELFOLDER` over kernel 215 (fd4d6a9c3): `interpreter.lm2`, `unit.lm2`, `walk.lm2`.
+`python3 apply.py KERNELFOLDER` over kernel 216 (db1799ad2a): `interpreter.lm2`, `unit.lm2`, `walk.lm2`.
 
 ## What it does
-Rows of the second count that now give their value by the interpreter: `call_result` (a block `T: a b c`; `third :int` from a floating value),
-`type_of_name` (`type(x)` as the TYPE of an input), `lmx_places` (`@@` takes a pointer to a pointer of any TYPE), `sys_priority`
-(`sys.priority` calls the method inside its group, the arena written for it).
+Rows of the second count that give their value by the interpreter with it: `type_of_name` (`type(x)` as the TYPE of an input), `lmx_places`
+(`@@` takes a pointer to a pointer of any TYPE), `sys_priority` (`sys.priority` calls the method inside its group, the arena written for it);
+`third :int` from a floating value converts as a store does.
 Translator words: `h :Holder` as an input names the rule; `return: int` in CODE says «a return of a TYPE word is no value».
-Not yet: `call_result_more` (`p :@T`), `c_type_result` (a result of a C struct TYPE).
+The block `T: a b c` of the earlier form of this share is gone: 216 does it itself.
+Not yet: `call_result_more` (`p :@T`), `c_type_result`.
 
-## What was proven, and what was not (macOS, over 215)
-1. **The full proof, with an earlier test in `body()`**: generations equal, interpreter_check 0 failed, MAIN SAME, 38 of 38 cases of the
-   build's checks, 118 of 118 refused_* and interpreter_* rows (with root_place_formal), 180 rows of the own count without a wrong value.
-2. **`body()` was changed after it.** The earlier test ran the whole search for the marker on every call written `f: a b`, and that search is
-   long: `family_types` passed the 20 s of the count. Now it first asks cheaply whether the group holds a declaration of that name.
-3. **The final file, by the long way** (the kernel compiled from the patched sources with the case), with `../iterate-native` laid too, all as
-   their rows expect: call_result, family_types (25 s with its translation), family_types_control, type_of_name, sys_priority, lmx_places,
-   iterate_book, iterate_named, iterate_square, iterate_twice, piece_call, double_control, double_family, array_input, end_without_value,
-   returned_value. **Generations, the refusals and the whole count were not run on the final file.** Prove it again over 216.
+## Proven on macOS over 216, together with `../iterate-native`
+Generations equal; interpreter_check 0 failed; MAIN SAME; 38 of 38 cases of the build's checks; 119 of 119 refused_* and interpreter_* rows
+with root_place_formal; 180 rows of the own count, none with a wrong value. Calls of translating the kernel: main 2328961815, with both
+2328093387.
 
-A case of the count built the short way takes the interpreter from the tool, not from the folder's files. Two of my checks after the change
-were of that kind and checked nothing, and what I said from them, that 215 itself takes 67 s on `family_types`, was wrong: what was measured
-was this share's earlier `body()`.
+`family_types` and `family_types_control` did not fit the 20 s of the count. That is 216's own: with 216's own tool `family_types` takes 73 s
+of processor, with this share's 58 s, each with its own interpreter; `family_types_control` with this share gives 1 as its row asks, in 79 s.
+The cause and a cure are `../marker-cheap`.
 
-Calls of translating the kernel, with the earlier `body()`: main 2305003567, with this share 2301352713.
+A gap of 216, not of this share: `calculate(2, h, 4)` with a block `T: a b c` and `h :double` is refused by the interpreter (T is taken from
+the first argument of the block), where the translator gives 5.0 (T from the typed arguments).

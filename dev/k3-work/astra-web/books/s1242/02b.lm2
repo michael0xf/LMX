@@ -1,0 +1,15 @@
+Source:
+    hits :int 0
+    return: int
+    next:
+        \hits += 1
+        return: 7
+Store:
+    @: a b
+    take:
+        a()
+Probe:
+    return: int
+    run:
+        Store\take(b := b :int Source\next(), a := other :int 0)
+        return: Source\hits

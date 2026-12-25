@@ -1,0 +1,20 @@
+Source:
+    n :int 0
+    return: int
+    next:
+        \n += 1
+        return: \n
+Keep:
+    step :@
+    return: int
+    read:
+        p :@ parent(step)
+        step()
+        step()
+        if: p != parent(step)
+            return: 99
+        return: item
+Probe:
+    return: int
+    run:
+        return: Keep\read(item :int Source\next())

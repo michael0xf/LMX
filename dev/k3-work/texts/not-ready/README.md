@@ -13,7 +13,8 @@ opus, by LMX_semantics 17.3.4, Â«a missing source fails when its use is reachedÂ
 
 Tests: translate_not_ready (four refusals), not_ready_later (exit 16), not_ready (four right programs that name such a place and do not read it). called_reads has the ninth: a read under a condition that does not hold.
 
-LEFT: a read under a condition that DOES hold still gives 0 in silence, in all three cases. The stop has to stand at the read: for a method of a group inside, the address handed can be 0 and be asked for; for a method of the same group the place comes by value, and a sign has to come beside it. Not written.
+LEFT, known and not right (opus, 25 December: to be left so for now): a read under a condition that DOES hold still gives 0 in silence, in all three cases. The interpreter stops by words.
+The way for the day it is wanted: such a call, and no other, gets a second C function of the method, in which each statement that names the missing place stops by words (as two TYPEs of an automatic input give two functions of one method); it goes on through every method that the place is handed to. A sign beside the value would cost an argument on every call of every group with such an input.
 
 THE TWO CALLS OF THE KERNEL that a first, coarser look refused are right, read by eye: L1Receivers\include_text never reads `unit`; L1Receivers\scalar_unit_text calls scalar_check\write, which has a `holder` of its own and is given it.
 

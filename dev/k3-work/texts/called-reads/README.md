@@ -23,4 +23,4 @@ NOT HERE: a declared value whose call does read its own place, or a place comput
 
 NOT EXAMINED: the same shallow look serves another question, whether a call leaves out an input that has NO value and that the method reads. Looking deeper there refuses two calls of the kernel itself (L1Unit\write, `holder`; L1EmitHeader\parts\includes, `unit`). Whether these are faults of the kernel or of the look I have not read; that question keeps its old look.
 
-PROOF (RP9): running, not ended.
+PROOF (RP10, macOS, 25 December, over d68226d63 with ../own-initial laid): generations equal, C c3ee46a9e1aa51cc; the C of main by the two tools the same byte for byte; 146 cases asked, 146 passed.

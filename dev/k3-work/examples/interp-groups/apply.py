@@ -29,7 +29,7 @@ lay('''                    last :@KernelLmx Names\\arena_slot\\lookup(arena step
                         if: Printer\\arena_place\\field(arena cells + at) = Printer\\field\\record && Names\\arena_slot\\lookup(arena cells + at) = last
                             found := cells + at
                             count := count + 1U
-                        if: length(holder) > 2U && Types\\arena_bytes_description\\get(arena (cast: (@char) (Names\\arena_slot\\lookup(arena steps + length(holder) - 2U))\\storage) length(Names\\arena_slot\\lookup(arena steps + length(holder) - 2U))) != 0 && Printer\\arena_place\\field(arena cells + at) = Printer\\field\\frame && Names\\arena_slot\\lookup(arena cells + at) != 0 && Printer\\arena_name\\composite(arena Names\\arena_slot\\lookup(arena cells + at)) = 0 && Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena cells + at) ":=") != 0
+                        if: group_head != 0 && Printer\\arena_place\\field(arena cells + at) = Printer\\field\\frame && Names\\arena_slot\\lookup(arena cells + at) != 0 && Printer\\arena_name\\composite(arena Names\\arena_slot\\lookup(arena cells + at)) = 0 && Printer\\arena_name_word\\equals(arena Names\\arena_slot\\lookup(arena cells + at) ":=") != 0
                             pair :@KernelLmx (cast: (@KernelLmx) cells[at])
                             if: length(pair) = 2U && Names\\arena_slot\\lookup(arena (cast: (@@) pair\\storage)) = last && (Printer\\arena_place\\field(arena (cast: (@@) pair\\storage) + 1U) = Printer\\field\\literal || Printer\\arena_place\\field(arena (cast: (@@) pair\\storage) + 1U) = Printer\\field\\record)
                                 found := (cast: (@@) pair\\storage) + 1U
@@ -40,6 +40,12 @@ lay('''                count :size_t 0U
                 if: Interpreter\\state_slot_to_int\\composed(state steps + length(holder) - 1U) != 0
 ''', '''                count :size_t 0U
                 of_group :int 0
+                # the TYPE word that the step before the last one is, asked once: a computed step, `(f(x))`, has no name
+                group_head :@KernelLmx 0
+                if: length(holder) > 2U && Printer\\arena_place\\field(arena steps + length(holder) - 2U) = Printer\\field\\atom
+                    before_last :@KernelLmx Names\\arena_slot\\lookup(arena steps + length(holder) - 2U)
+                    if: before_last != 0 && Printer\\arena_name\\composite(arena before_last) = 0 && Types\\arena_bytes_description\\get(arena (cast: (@char) before_last\\storage) length(before_last)) != 0
+                        group_head := before_last
                 if: Interpreter\\state_slot_to_int\\composed(state steps + length(holder) - 1U) != 0
 ''')
 lay('''                state\\target := (cast: (@byte) found@)
@@ -50,7 +56,7 @@ lay('''                state\\target := (cast: (@byte) found@)
                 state\\aimed_type := 0
                 # a member of a group is of the TYPE its group is headed by (the compiled code writes it so)
                 if: of_group != 0
-                    state\\aimed_type := Interpreter\\state_word_to_ref_lmx\\typed(state Names\\arena_slot\\lookup(arena steps + length(holder) - 2U))
+                    state\\aimed_type := Interpreter\\state_word_to_ref_lmx\\typed(state group_head)
                 return: Interpreter\\flows\\next
         ---
         # a place declared''')

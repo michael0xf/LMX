@@ -1,1 +1,1 @@
-interpreter_groups	interpreter_groups.lm2	InterpreterGroups\run	0	in the interpreter a member of a type group is read and written by its path S\\int\\a and by the leading \\a from a method
+interpreter_groups	interpreter_groups.lm2	InterpreterGroups\run	0	in the interpreter a member of a type group is read and written by its path S\\int\\a and by the leading \\a from a method; a computed step `S\(took\one())\n` beside it (with computed-step)

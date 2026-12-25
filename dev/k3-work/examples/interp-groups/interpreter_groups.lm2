@@ -41,4 +41,7 @@ InterpreterGroups:
             return: 1
         if: InterpreterGroups\text_expected\gives("S:\n    int: a := 4, b := 6\n    return: int\n    bump:\n        \\a := 20\n        return: \\a\n---\nmain:\n    return: int\n    run:\n        a :int S\\bump()\n        return: a * 100 + S\\int\\a\n" 2020 0) = 0
             return: 2
+        # a computed step stands before the last name too: it has no name, and is no head of a group (needs texts' computed-step)
+        if: InterpreterGroups\text_expected\gives("Model:\n    n :int 7\nS:\n    int: a := 4, b := 6\n    f :int 7\ntook:\n    return: @Model\n    one:\n        return: @Model\n---\nmain:\n    return: int\n    run:\n        return: S\\(took\\one())\\n * 10 + S\\int\\a\n" 74 0) = 0
+            return: 3
         return: 0

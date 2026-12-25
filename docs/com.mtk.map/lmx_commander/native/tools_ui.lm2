@@ -288,7 +288,7 @@ CommanderTools:
             if: fd < 0
                 return: -1
             path :[64]char
-            c.snprintf(@path[0] 64U "/proc/self/fd/%d" fd)
+            c.snprintf(@path[0] 64U c.nc_audio_descriptor fd)
             engine :@c.ma_engine (cast: (@c.ma_engine) c.calloc(1U sizeof(c.ma_engine)))
             sound :@c.ma_sound (cast: (@c.ma_sound) c.calloc(1U sizeof(c.ma_sound)))
             if: engine != 0 && sound != 0 && c.ma_engine_init(0 engine) = c.MA_SUCCESS

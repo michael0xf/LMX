@@ -32,6 +32,7 @@ if [ -z "${ATOMIC:-}" ] && [ -f /usr/lib/x86_64-linux-gnu/libatomic.so.1 ]; then
     ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1
 fi
 lmx_target "$(dirname "$tool")/lmx.build" "${ATOMIC:-}"
+if [ "$(uname -s)" = Darwin ]; then CFLAGS="$CFLAGS -D_DARWIN_C_SOURCE"; fi
 vendor=$root/third_party/lmx_c99_compact/vendor
 vt=$vendor/libvterm
 audio=

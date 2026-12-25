@@ -26,7 +26,8 @@ class Terminal:
         self.app = subprocess.Popen([exe], cwd=tmp, stdin=self.slave, stdout=self.slave,
                                     stderr=self.slave, start_new_session=True,
                                     env=dict(HOME=str(tmp), PATH='/usr/bin:/bin', TERM='xterm-256color',
-                                             LC_ALL='C.UTF-8', LESSHISTFILE='-', LMX_LEFT='Left',
+                                             LC_ALL='en_US.UTF-8' if sys.platform == 'darwin' else 'C.UTF-8',
+                                             LESSHISTFILE='-', LMX_LEFT='Left',
                                              LMX_RIGHT='Right', **env))
 
     def resize(self, w, h):

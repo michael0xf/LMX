@@ -27,7 +27,7 @@ printf alone > left/single
 printf other > right/other
 printf back > left/tree/a/again
 printf excluded > left/tree/a/omit
-dd if=/dev/zero of=left/tree/keep bs=150000 count=1 status=none
+dd if=/dev/zero of=left/tree/keep bs=150000 count=1 2>/dev/null
 for name in one two; do
     path=abc/skip/under/with/$name
     mkdir -p "$path"

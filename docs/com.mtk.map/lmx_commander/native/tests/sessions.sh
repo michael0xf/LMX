@@ -21,4 +21,5 @@ lmx_target "$(dirname "$tool")/lmx.build" "${ATOMIC:-}"
 ${CC:-tcc} $CFLAGS -std=c99 -I"$here" -I"$vt/include" -o "$tmp/product/lmx" "$tmp/product/lmx.c" "$vt/src/"*.c $LIBS
 cd "$tmp/home"
 printf '%s\n' 'include: fixture' > example.txt
-HOME=$PWD LC_ALL=C.UTF-8 LESS= LESSHISTFILE=- LESSSECURE=1 timeout 90 ../product/lmx
+export HOME=$PWD LC_ALL=${LMX_TEST_UTF8:-C.UTF-8} LESS= LESSHISTFILE=- LESSSECURE=1
+python3 -B -c 'import subprocess, sys; sys.exit(subprocess.run(["../product/lmx"], timeout=90).returncode)'

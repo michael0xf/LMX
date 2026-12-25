@@ -22,4 +22,4 @@ cp "$here/window.lm2" "$work/src/modules/"
 printf '%s\n' 'WindowCheck.start\run()' > "$work/program.lm2"
 "$tool" "$docs/../validation/native/recipe.lm2" "$work/src" "$work/program.lm2" "$work/bin"
 "${CC:-tcc}" $CFLAGS -std=c99 -o "$work/bin/lmx" "$work/bin/lmx.c" $LIBS
-LC_ALL=C.UTF-8 "$work/bin/lmx" || { rc=$?; echo "window check failed at $rc" >&2; exit "$rc"; }
+LC_ALL=${LMX_TEST_UTF8:-C.UTF-8} "$work/bin/lmx" || { rc=$?; echo "window check failed at $rc" >&2; exit "$rc"; }

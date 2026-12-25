@@ -1,6 +1,13 @@
 #ifndef LMX_COMMANDER_PORT_APPS_H
 #define LMX_COMMANDER_PORT_APPS_H
 
+/* Reopen only the descriptor pinned and checked in L2. */
+#if defined(__APPLE__)
+#define nc_audio_descriptor "/dev/fd/%d"
+#else
+#define nc_audio_descriptor "/proc/self/fd/%d"
+#endif
+
 /* Build miniaudio once with just the enabled codecs and backends.
  * Device lifetime and all filesystem access are in tools_ui.lm2. */
 #define MA_NO_WAV

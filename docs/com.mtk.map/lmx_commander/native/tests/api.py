@@ -1,4 +1,5 @@
 """Drive the compiled Commander through its PTY and its local LMX endpoint."""
+import errno
 import os
 from pathlib import Path
 import select
@@ -61,7 +62,7 @@ def check(reply, status='ok'):
     return reply
 
 
-def exercise(term, api, root):
+def exercise(term, api, root, raw_name):
     def request(op, result='ok', **args):
         return check(exchange(term, api, fields(op, **args)), result)
 
@@ -97,7 +98,9 @@ def exercise(term, api, root):
     page = request('list', side='right')
     if os.environ.get('LMX_TEST_100K'):
         page = request('list', side='right', offset=100001)
-    assert 'other.txt' in page and r'x\377name' in page, page
+    assert 'other.txt' in page, page
+    if raw_name:
+        assert r'x\377name' in page, page
     assert 'name: "link"\n        directory: 1\n' in page
     request('delete', 'invalid', source=str(right) + r'/x\377name')
     if os.environ.get('LMX_TEST_100K'):
@@ -172,7 +175,14 @@ def run(exe):
         (root / 'Left' / 'Бета').mkdir()
         (root / 'Left' / 'a"b{c}').touch()
         (root / 'Right' / 'other.txt').touch()
-        (root / 'Right' / os.fsdecode(b'x\xffname')).touch()
+        raw_name = True
+        try:
+            (root / 'Right' / os.fsdecode(b'x\xffname')).touch()
+        except OSError as exc:
+            if sys.platform != 'darwin' or exc.errno not in (errno.EILSEQ, errno.EINVAL):
+                raise
+            print('SKIP non-UTF-8 filename rejected by filesystem')
+            raw_name = False
         (root / 'Right' / 'link').symlink_to('../Left')
         if os.environ.get('LMX_TEST_100K'):
             for i in range(100000):
@@ -182,7 +192,7 @@ def run(exe):
         try:
             term.resize(180, 26)
             term.wait('alpha.txt')
-            exercise(term, api, root)
+            exercise(term, api, root, raw_name)
         finally:
             term.close()
         assert not api.exists()

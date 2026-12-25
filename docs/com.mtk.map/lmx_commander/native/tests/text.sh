@@ -25,16 +25,19 @@ printf '%s\n' 'TextCheck.tests\run()' > "$work/src/program.lm2"
     printf 'Аβ🌍\r\nline1\r\nline2\r\n' >unicode
     printf 'А🌍\r\nnew!\r\nline1\r\nline2\r\n' >expected
     chmod 0640 unicode
-    dd if=/dev/zero of=large bs=1048576 count=3 status=none
+    dd if=/dev/zero of=large bs=1048576 count=3 2>/dev/null
     { printf x; cat large; } >kept
     printf independent >external
     printf busy >rescue
     touch empty
     ln -s empty link
-    truncate -s 5368709120 sparse
+    printf x | dd of=sparse bs=1 seek=5368709119 2>/dev/null
     "$work/bin/lmx" || { rc=$?; echo "failed text check $rc" >&2; exit "$rc"; }
     cmp expected unicode
-    test "$(stat -c %a unicode)" = 640
+    case $(uname -s) in
+        Darwin) test "$(stat -f %Lp unicode)" = 640 ;;
+        *) test "$(stat -c %a unicode)" = 640 ;;
+    esac
     test "$(cat large)" = independent
     test "$(cat held)" = busy
     test "$(cat empty)" = 1

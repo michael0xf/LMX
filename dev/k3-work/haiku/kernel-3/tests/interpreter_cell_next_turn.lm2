@@ -11,7 +11,7 @@ CellNative:
         return: 4
 CellTurns:
     turns :int 0
-    node :@KernelLmx 0
+    address :ulonglong 0
 InterpreterCellNext:
     import: @layout
     graph_first_second_third:
@@ -105,11 +105,11 @@ InterpreterCellNext:
             # the machine code writes into the graph: the return of CellText\value takes the value of CellNew\value (6)
             if: InterpreterCellNext\method_from\given(method fresh) != 0
                 return: 3
-            # the node is kept for the next turn: the arena of the Thread keeps the graph that the text gave
-            CellTurns\node := method
+            # the node is kept for the next turn as its address (an integer field, as the turns of door_turns are kept); the arena keeps the graph
+            CellTurns\address := (cast: (ulonglong) method)
             sys.endturn()
         # the next turn: the interpreter shows the change; the machine code of the native method still gives 4
-        kept :@KernelLmx CellTurns\node
+        kept :@KernelLmx (cast: (@KernelLmx) CellTurns\address)
         if: kept = 0
             return: 6
         if: InterpreterCellNext\method_number\interpreted(kept) != 6

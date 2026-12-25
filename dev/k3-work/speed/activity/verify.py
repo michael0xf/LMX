@@ -5,7 +5,7 @@ def find(rx):
     found = re.findall(r"^static int (%s[0-9a-f]{16})\(([^\n]*)\)\n\{\n" % rx, s, re.M)
     assert len(found) == 1, (rx, [f[0] for f in found])
     return found[0]
-fn, args = find("l_Walk_state_slot_to_int_supplied_[a-z_]*?")
+fn, args = find("l_Walk_state_slot_to_int_supplied_asked_")
 old, _ = find("l_Walk_state_node_slot_size_to_int_piece_s_")
 at = re.search(r"^static int %s\([^\n]*\)\n\{\n" % fn, s, re.M).start()
 s = s[:at] + s[at:].replace(fn + "(", fn + "_in(", 1)

@@ -1,0 +1,117 @@
+diff --git a/kernel-3/kernel/walk.lm2 b/kernel-3/kernel/walk.lm2
+index 989677b..af0e0c6 100644
+--- a/kernel-3/kernel/walk.lm2
++++ b/kernel-3/kernel/walk.lm2
+@@ -155,6 +155,7 @@ immutable:
+                 Memory\address\free(state\written_groups)
+                 Memory\address\free(state\reach_table)
+                 Memory\address\free(state\signs)
++                Memory\address\free(state\supplied_set)
+                 Memory\address\free(state\type_slots)
+                 # the cells stand in blocks: the first of 512, then each of the size of all before it (state_size_to_int grown)
+                 if: state\cells != 0
+@@ -12995,7 +12996,86 @@ immutable:
+                             return: 1
+                     at := at + 1U
+                 if: state\piece_root != 0
+-                    return: Walk\state_node_slot_size_to_int_piece\supplied(state state\piece_root slot 0U)
++                    return: Walk\state_slot_to_int_supplied\asked(state slot)
++                return: 0
++        ---
++        # whether the cell slot is an actual of a call that stands anywhere inside the statement being written (state piece_root): the question is of the cell's
++        # address only, so it cannot go up from it; one walk of the statement collects such cells and the later asks look in the set. The graph of a statement
++        # does not change while it is written
++        state_slot_to_int_supplied:
++            state :@WalkState
++            slot :@@
++            return: int
++            place:
++                at :size_t (Names\address_to_size_t\hash((cast: (@) slot)) & (state\supplied_room - 1U))
++                while: state\supplied_set[at] != 0 && state\supplied_set[at] != (cast: (@) slot)
++                    at := (at + 1U) & (state\supplied_room - 1U)
++                return: (cast: (int) at)
++            kept:
++                if: state\supplied_count * 2U >= state\supplied_room
++                    wider :size_t 64U
++                    if: state\supplied_room != 0U
++                        wider := 2U * state\supplied_room
++                    made :@@ (cast: (@@) Memory\count_size\allocate(wider sizeof(@)))
++                    if: made = 0
++                        return: 1
++                    Memory\destination_value_count\fill(made 0 wider * sizeof(@))
++                    old :@@ state\supplied_set
++                    had :size_t state\supplied_room
++                    state\supplied_set := made
++                    state\supplied_room := wider
++                    i :size_t 0U
++                    while: i < had
++                        if: old[i] != 0
++                            state\supplied_set[place(state (cast: (@@) old[i]))] := old[i]
++                        i := i + 1U
++                    Memory\address\free(old)
++                at :int place(state slot)
++                if: state\supplied_set[at] = 0
++                    state\supplied_set[at] := (cast: (@) slot)
++                    state\supplied_count := state\supplied_count + 1U
++                return: 0
++            asked:
++                if: state\supplied_root != state\piece_root
++                    if: state\supplied_room != 0U
++                        Memory\destination_value_count\fill(state\supplied_set 0 state\supplied_room * sizeof(@))
++                    state\supplied_count := 0U
++                    state\supplied_root := 0
++                    # where memory is short the statement is walked at this ask as before
++                    if: Walk\state_node_to_int_supplied\collected(state state\piece_root 0U) != 0
++                        return: Walk\state_node_slot_size_to_int_piece\supplied(state state\piece_root slot 0U)
++                    state\supplied_root := state\piece_root
++                if: state\supplied_count = 0U
++                    return: 0
++                return: (cast: (int) (state\supplied_set[place(state slot)] != 0))
++        ---
++        # the walk of the statement at node that fills the set: the same cells that Walk state_node_slot_size_to_int_piece supplied answers 1 for
++        state_node_to_int_supplied:
++            state :@WalkState
++            node :@@
++            depth :size_t
++            return: int
++            collected:
++                arena :@KernelArena state\arena
++                field :int Printer\arena_place\field(arena node)
++                if: (field != Printer\field\frame && field != Printer\field\group) || depth = (cast: (size_t) -1)
++                    return: 0
++                holder :@KernelLmx (cast: (@KernelLmx) node@)
++                if: holder = 0
++                    return: 0
++                head :@KernelLmx Names\arena_slot\lookup(arena node)
++                cells :@@ (cast: (@@) holder\storage)
++                calls :int 0
++                if: field = Printer\field\frame && head != 0
++                    if: Walk\lmx_text_to_int\among(head "if else while for each until return break continue throw catch := cast sizeof") = 0 && Operations\list_name_to_ref_sign\row(state\ops head) = 0
++                        calls := 1
++                at :size_t 0U
++                while: at < length(holder)
++                    if: calls != 0 && Walk\state_slot_to_int_supplied\kept(state cells + at) != 0
++                        return: 1
++                    if: Walk\state_node_to_int_supplied\collected(state cells + at depth + 1U) != 0
++                        return: 1
++                    at := at + 1U
+                 return: 0
+         ---
+         # whether slot is an actual of a call that stands anywhere inside the statement at node
+diff --git a/kernel-3/kernel/layout.lm2 b/kernel-3/kernel/layout.lm2
+index d6c89a3..356fac0 100644
+--- a/kernel-3/kernel/layout.lm2
++++ b/kernel-3/kernel/layout.lm2
+@@ -1273,6 +1273,12 @@ immutable:
+             piece_skip_room :size_t
+             # the pieces of a statement: the call, receiver and record number of each; the statement being written, and the nested calls marked in its text
+             piece_root :@@
++            # the cells of the statement supplied_root that are direct cells of a call Frame, as a set of their addresses (Walk state_slot_to_int_supplied):
++            # collected at the first ask for a root, anew when an ask comes for another; its room is kept from statement to statement
++            supplied_root :@@
++            supplied_set :@@
++            supplied_room :size_t
++            supplied_count :size_t
+             piece_frames :@@
+             piece_receivers :@@
+             piece_numbers :@size_t

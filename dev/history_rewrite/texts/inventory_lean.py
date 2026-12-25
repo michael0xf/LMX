@@ -1,4 +1,4 @@
-# inventory_lean.py COPY.git OUT.json MAIN: the inventory of ../rewrite.py (binary-only), the same form, for a copy with many commits and a computer with little memory.
+# inventory_lean.py COPY.git OUT.json MAIN: every branch and tag of the copy, main's own files protected; the inventory of ../rewrite.py (binary-only), the same form, for a copy with many commits and a computer with little memory.
 # rewrite.py holds every file of every commit; here the binary blobs are found first, by the same signatures, and only they are followed through the trees, each tree read once.
 import sys,json,subprocess,os,collections
 from pathlib import Path
@@ -7,7 +7,7 @@ import rewrite as R
 src,out,main=Path(sys.argv[1]),Path(sys.argv[2]),sys.argv[3]
 def git(*a): return subprocess.run(['git','-C',str(src),*a],check=True,stdout=subprocess.PIPE).stdout
 prot={e.split()[2].decode() for e in git('ls-tree','-r','-z',main).split(b'\0') if e}
-objs=sorted({l.split(b' ',1)[0].decode() for l in git('rev-list','--objects',main).splitlines()})
+objs=sorted({l.split(b' ',1)[0].decode() for l in git('rev-list','--objects','--branches','--tags').splitlines()})
 kinds=subprocess.run(['git','-C',str(src),'cat-file','--batch-check=%(objectname) %(objecttype)'],input='\n'.join(objs)+'\n',text=True,stdout=subprocess.PIPE,check=True).stdout.split('\n')
 blobs=[l.split()[0] for l in kinds if l.endswith(' blob')]
 binary={}
@@ -29,7 +29,7 @@ def follow(oid):
         elif o in binary: r.append((name,mode.zfill(6),o))
     memo[oid]=tuple(r); return memo[oid]
 uses=collections.defaultdict(lambda: collections.defaultdict(list))
-for l in git('log','--format=%H %T',main).decode().splitlines():
+for l in git('log','--format=%H %T','--branches','--tags').decode().splitlines():
     c,t=l.split()
     for p,m,b in follow(t): uses[b][p,m].append(c)
 res={}

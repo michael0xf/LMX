@@ -14,9 +14,19 @@ The author, 25 December: «Готовь очистку»; «историю ин�
 
 - `inventory_lean.py`: the inventory of ../rewrite.py for a computer with little memory: 140237 blobs, 3983 old binaries, 48 of them stay (47 ZIP and one ELF under names that are no archive's; 9 MiB).
 - `trial.py`: the rewriting with any day of the cut, by ../rewrite.py and its checks.
+- `fast.py`: the same commits by the same rules in three minutes, for the hour of the stop. It is used only if on one S it gives the N of `trial.py` to the byte.
+
+## The trials of 25 December
+
+| What | S | N | Left | Commits | Time |
+| --- | --- | --- | --- | --- | --- |
+| GitHub, cut at 15 December 03:00 UTC, old binaries gone (fast.py) | 2cf205cb8 | 84eb8bc7a45c | 490 MiB of 2526 | 4540 of 7126 | 3 min |
+
+GitHub's refs/pull/1 to 3 hold 474 MiB that no branch holds and that nobody can push away. December's receipt says that the size in GitHub's API does not count them: the branches alone were 478 MB, all refs 796 MB, the API gave 481 MB. The journals of October and November are reachable through them; on GitLab they become branches archive/pull-1 to -3.
+The archive of this Mac: /Users/mtk0xf/nyahska_planet/history-backups/2026-12-25/. The second is opus's on Windows.
 
 **Every repository stays public** (the author, 25 December: «следите за тем что все репозитории public»): asked without signing in, before the replacement and after it: GitHub LMX and LastContact, GitLab lmx and lastcontact, Bitbucket mtkravchenko.bitbucket.io; by the API, by the page, and by `git ls-remote` with no credentials.
 
-The sites above all («и сайты особенно»), and if one of these is found closed, it is made public at once, without asking («нет, сразу делайте public»); the author is told afterwards which. `sh dev/history_rewrite/texts/public_check.sh` asks everything in half a minute: five repositories, the three sites of LMX with their books, their search by the sums of its files, and the two sites of LastContact. 25 December, 13:10: all 28 ok.
+The sites above all («и сайты особенно»), and if one of these is found closed, it is made public at once, without asking («нет, сразу делайте public»); the author is told afterwards which. `sh dev/history_rewrite/texts/public_check.sh` asks everything in half a minute: five repositories, the three sites of LMX with their books, their search by the sums of its files, and the two sites of LastContact. 25 December, soon after 13:00: all 28 ok.
 
 The Bitbucket repository holds more than LMX: the author's own pages, books and pictures lie at its root. When it becomes one commit, every file of its last tree stays byte for byte; only the 7 commits before go. It and GitLab's mirror are archived whole before, as GitHub is.

@@ -37,6 +37,10 @@ LMX_LEFT="$PWD" LMX_RIGHT="$PWD/docs" "$D/bin/lmx_commander"
 
 [Текстовый интерфейс агента](API.md) включается при запуске. Только пользователь у терминала может подтвердить операцию с файлами.
 
+**Alt+B** добавляет текущий каталог или открытый для просмотра файл в общий список. Вызовите его клавишами **Alt+T**. В начале списка можно выбрать панель, затем следуют работающие программы и сохранённые пути. Для сортировки откройте меню нужной стороны и выберите **Сортировка**. **Delete** удаляет только закладку.
+
+**F9**, выбор стороны в меню **Files** и **Commands**, справка и общие настройки занимают весь экран. Нажмите **Esc**, чтобы вернуться к прежним спискам. В развёрнутом просмотре первое нажатие **Esc** возвращает две панели, второе закрывает документ.
+
 ## Меню Tools
 
 Нажмите **Alt+Y**. В [списке приложений](tests/frames/applications.txt) за встроенными командами следуют ярлыки Linux из `/usr/share/applications` или каталога `LMX_APPLICATIONS`. Нажатие **Enter** на ярлыке показывает его описание. Поле `Exec` не выполняется.
@@ -78,6 +82,11 @@ sh "$N/tests/sessions.sh" "$TOOL"
 sh "$N/tests/tools.sh" "$TOOL"
 sh "$N/tests/text.sh" "$TOOL"
 sh "$N/tests/marks.sh" "$TOOL"
+sh "$N/tests/paths.sh" "$TOOL"
+sh "$N/tests/source.sh" "$TOOL"
+python3 -B "$N/tests/terminals.py" "$D/bin/lmx_commander"
+python3 -B "$N/tests/screens.py" "$D/bin/lmx_commander"
+python3 -B "$N/tests/source.py" "$D/bin/lmx_commander"
 LMX_TEST_AUDIO=1 sh "$N/build.sh" "$TOOL" "$D/silent"
 python3 -B "$N/tests/apps.py" "$D/silent/lmx_commander"
 ```

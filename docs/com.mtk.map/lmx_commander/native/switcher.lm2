@@ -1,0 +1,143 @@
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<strings.h>"
+
+# Both panels share one list of paths. Keep path ownership separate from
+# the visible order. Rebuilding a view never changes insertion order.
+NcPins:
+    import: @layout
+    Store:
+        paths :@@char 0
+        count :int 0
+        room :int 0
+        order :@int 0
+        children :int -1
+        serial :int 0
+        named :int 0
+        revision :int 0
+    ---
+    bookmark:
+        path :@char
+        return: int
+        add:
+            if: path = 0 || path[0] = 0
+                return: 0
+            paths :@@char Store\paths
+            count :int Store\count
+            i :int 0
+            while: i < count
+                if: c.strcmp(paths[i] path) = 0
+                    return: 1
+                i += 1
+            if: count = Store\room
+                if: count > 536870000
+                    return: 0
+                room :int 2 * count + 16
+                keys :@int (cast: (@int) c.realloc(Store\order (cast: (size_t) (room + 16)) * sizeof(int)))
+                if: keys = 0
+                    return: 0
+                Store\order := keys
+                paths := (cast: (@@char) c.realloc(paths (cast: (size_t) room) * sizeof(@)))
+                if: paths = 0
+                    return: 0
+                Store\paths := paths
+                Store\room := room
+            paths[count] := c.strdup(path)
+            if: paths[count] = 0
+                return: 0
+            Store\count += 1
+            Store\children := -1
+            return: 1
+    # 0 and -1 are pinned panel rows. Positive values are stable PTY
+    # identifiers. Other negative values index the invocation-neutral paths.
+    key:
+        index :int
+        return: int
+        at:
+            if: index < 2
+                return: 0 - index
+            if: index >= 2 + Store\children + Store\count
+                return: 0
+            keys :@int Store\order
+            return: keys[index - 2]
+        find:
+            i :int 0
+            while: i < 2 + Store\children + Store\count
+                if: NcPins\key\at(i) = index
+                    return: i
+                i += 1
+            return: 0
+        remove:
+            if: index > -2
+                return: 0
+            i :int 0 - index - 2
+            if: i >= Store\count
+                return: 0
+            paths :@@char Store\paths
+            c.free(paths[i])
+            Store\count -= 1
+            while: i < Store\count
+                paths[i] := paths[i + 1]
+                i += 1
+            Store\children := -1
+            return: 1
+        sort:
+            Store\named := index
+            Store\children := -1
+            return: 1
+    label:
+        key :int
+        return: @char
+        name:
+            if: key > 0
+                return: NcSessions\text\name(key)
+            if: key > -2 || 0 - key - 2 >= Store\count
+                return: ""
+            paths :@@char Store\paths
+            return: paths[0 - key - 2]
+    list:
+        return: int
+        update:
+            jobs :int NcSessions\tick\count()
+            serial :int NcSessions\Book\serial
+            total :int jobs + Store\count
+            if: jobs = Store\children && serial = Store\serial
+                return: 2 + total
+            keys :@int Store\order
+            if: keys = 0
+                keys := (cast: (@int) c.calloc(16U sizeof(int)))
+                if: keys = 0
+                    return: 2
+                Store\order := keys
+            i :int 0
+            while: i < total
+                key :int jobs - i - 2
+                if: i < jobs
+                    key := NcSessions\index\id(i)
+                j :int i
+                if: Store\named
+                    label :@char NcPins\label\name(key)
+                    while: j > 0 && c.strcasecmp(label NcPins\label\name(keys[j - 1])) < 0
+                        keys[j] := keys[j - 1]
+                        j -= 1
+                keys[j] := key
+                i += 1
+            Store\children := jobs
+            Store\serial := serial
+            Store\revision += 1
+            return: 2 + total
+        close:
+            paths :@@char Store\paths
+            i :int 0
+            while: i < Store\count
+                c.free(paths[i])
+                i += 1
+            c.free(paths)
+            c.free(Store\order)
+            Store\paths := 0
+            Store\order := 0
+            Store\room := 0
+            Store\count := 0
+            Store\children := -1
+            Store\named := 0
+            return: 0

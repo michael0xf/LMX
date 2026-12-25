@@ -78,6 +78,7 @@ def run(exe, output=None):
             expanded = do(F3, 'c.sqrt(4)')
             assert '/demo/Right' not in expanded
             segment('d', 'c.sqrt')
+            do(ESC, '/demo/Left')
             do(ESC, '/demo/Right')
             frame = do(DOWN + F3, 'head: 17')
             assert 'Reader ' not in frame and b'\x1b[38;2;' not in term.raw.rsplit(b'\x1b[2J', 1)[-1]

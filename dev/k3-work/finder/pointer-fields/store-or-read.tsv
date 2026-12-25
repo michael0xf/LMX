@@ -31,7 +31,6 @@ thread_names	thread_names.lm2:12	kept :@Thread 0	Keeper.inner.kept :@Thread 0	DE
 thread_names	thread_names.lm2:18	w :@Thread	Taker.w :@Thread (no value)	DECL (no value; the input)	declares the input of take
 thread_names	thread_names.lm2:21	return: w	Taker.w :@Thread	READ	returns the input
 thread_names	thread_names.lm2:24	m :@Message	Mail.m :@Message (no value)	DECL (no value; the input)	declares the input of see
-thread_names	thread_names.lm2:28	return: 1	Mail.m :@Message	READ	(only in the if of m = 0 at 27)
 thread_names	thread_names.lm2:27	if: m = 0	Mail.m :@Message	READ	compares the input
 thread_names	thread_names.lm2:32	one :@Thread sys.thread(@Counter)	local one :@Thread sys.thread(@Counter)	DECL (initial value from a call)	declares the local
 thread_names	thread_names.lm2:33	if: one = 0	local one	READ	compares the local

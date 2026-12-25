@@ -1,0 +1,37 @@
+#!/bin/sh
+# Build one distributable executable from the seed Tool and the Mix documents.
+set -eu
+[ "$#" = 2 ] || { echo "usage: build.sh TOOL OUT" >&2; exit 2; }
+tool=$(realpath "$1")
+root=$(cd "$(dirname "$0")/../../../.." && pwd)
+here=$root/docs/com.mtk.map/lmx_commander/native
+docs=$here/..
+mkdir -p "$2"
+out=$(cd "$2" && pwd)
+dir=$(mktemp -d "$out/.commander.XXXXXXXX")
+trap 'rm -rf "$dir"' EXIT
+trap 'exit 1' INT TERM HUP
+mkdir -p "$dir/src/modules" "$dir/bin"
+for name in document tools list shell terminal viewer; do
+    cp "$docs/$name.lm2" "$dir/src/modules/"
+done
+for name in window; do
+    cp "$here/$name.lm2" "$dir/src/modules/"
+done
+# Keep the original UTF-8 bytes. The LMX Reader interprets these on startup.
+for name in layout menus; do
+    printf 'static unsigned char nc_%s_doc[] = {\n' "$name"
+    od -An -v -tu1 "$docs/$name.lmx" | awk '{for(i=1;i<=NF;i++)printf "%s,",$i;print ""}'
+    echo '0};'
+done >"$dir/assets.h"
+printf '%s\n' 'NcWindow.app\run()' > "$dir/program.lm2"
+"$tool" "$docs/../validation/native/recipe.lm2" "$dir/src" "$dir/program.lm2" "$dir/bin"
+. "$root/tools/lmx_dev/target_row.sh"
+if [ -z "${ATOMIC:-}" ] && [ -f /usr/lib/x86_64-linux-gnu/libatomic.so.1 ]; then
+    ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1
+fi
+lmx_target "$(dirname "$tool")/lmx.build" "${ATOMIC:-}"
+${CC:-tcc} $CFLAGS -std=c99 -I"$dir" -I"$here" -o "$dir/lmx_commander" "$dir/bin/lmx.c" $LIBS
+mv -f "$dir/bin/lmx.lmx" "$out/lmx_commander.lmx"
+mv -f "$dir/lmx_commander" "$out/lmx_commander"
+echo "built $out/lmx_commander"

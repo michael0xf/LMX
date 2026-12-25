@@ -1,0 +1,30 @@
+Top     Files   Cmd     Terms   Tools   Options Bottom
+>
+/demo/Left
+  1 /..
+  2 /Входящие
+  3  заказ.lmx
+
+
+
+
+
+
+
+
+ 1 / 3  LMX Commander
+/demo/Right
+  1 /..
+  2  reply.lmx
+
+
+
+
+
+
+
+
+
+ 1 / 2  LMX Commander
+     1 Help    2 Menu    3 View    4 Edit    5 Copy
+6 RenMov  7 MkDir   8 Delete  9 PullDn  10 Quit

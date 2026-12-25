@@ -1,0 +1,147 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<sys/stat.h>"
+include: "<dyad.h>"
+include: "<sodium/utils.h>"
+
+# Dedicated protected /wwm service. It has no legacy password or routing
+# handler. Select the branch by its owner's pinned public identity and port.
+MixShared:
+    import: @layout
+    import: http.*
+    calls:
+        raw :@
+        return: int
+        handle:
+            req :@Request http.request\read(raw)
+            http.response\header(req "Cache-Control" "no-store")
+            if: req\query != 0 || http.route\post(req "/wwm") = 0
+                return: http.reply\text(req 403 "denied")
+            media :@char http.header\get(req "Content-Type")
+            if: media = 0 || c.strcasecmp(media "application/lmx") != 0 || req\size > 131072U || req\body = 0 || c.strlen(req\body) != req\size
+                return: http.reply\text(req 403 "denied")
+            reply :@char MixLink.request\handle(req\body)
+            if: reply = 0
+                return: http.reply\text(req 403 "denied")
+            sent :int http.reply\document(req 200 reply)
+            c.free(reply)
+            return: sent
+    server:
+        ip :@char
+        port :int
+        return: int
+        serve:
+            http.Request\maximum := 139264
+            bound :int http.endpoint\listen(ip port @(MixShared.calls\handle) 0)
+            if: bound <= 0
+                return: 4
+            c.dyad_setUpdateTimeout(0.02)
+            c.printf("%d\n" bound)
+            c.fflush(c.stdout)
+            me :@KernelLmx Thread\ref_lmx\current()
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+            last :int 0
+            while: http.loop\poll() > 0
+                if: MixGuard\State\sequence - last >= 16
+                    last := MixGuard\State\sequence
+                    if: Collection\arena_thread\collect(arena me) != 0
+                        return: 5
+            http.loop\close()
+            return: 0
+    client:
+        ip :@char
+        port :int
+        return: int
+        serve:
+            if: port = 0
+                return: 2
+            # Private stdin/out only. No fallback to shell, arguments, HTTP
+            # parameters or environment variables for the client's payload.
+            line :[65538]char
+            input :@char @line[0]
+            while: c.fgets(input 65538 c.stdin) != 0
+                n :size_t c.strlen(input)
+                if: n = 0U || input[n - 1U] != 10
+                    return: 6
+                input[n - 1U] := 0
+                answer :@char MixLink.remote\call(ip port input)
+                c.sodium_memzero(input n)
+                if: answer = 0
+                    c.puts("{\"ok\":false,\"error\":\"unknown\"}")
+                else:
+                    c.puts(answer)
+                    c.sodium_memzero(answer c.strlen(answer))
+                    c.free(answer)
+                if: c.fflush(c.stdout) != 0
+                    return: 7
+            return: 0
+    restore:
+        keys :@char
+        data :@char
+        return: int
+        load:
+            if: MixVault.start\open(keys data) = 0 || MixGuard.start\init() = 0
+                return: 0
+            n :int MixVault.scan\count()
+            if: n < 1
+                return: 0
+            i :int 0
+            while: i < n
+                record :@char MixVault.row\next()
+                if: record = 0
+                    return: 0
+                size :size_t c.strlen(record)
+                ok :int 0
+                if: i = 0
+                    ok := (c.strcmp(record MixPins\State\fingerprint) = 0)
+                else:
+                    ok := MixGuard.restore\step(record)
+                c.sodium_memzero(record size)
+                c.free(record)
+                if: ok = 0
+                    return: 0
+                i += 1
+            return: 1
+    service:
+        keys :@char
+        mode :@char
+        return: int
+        start:
+            if: keys = 0 || MixSodium.start\ready() = 0
+                return: 2
+            if: mode != 0 && c.strcmp(mode "keygen") = 0
+                return: 1 - MixLink.start\create(keys)
+            ip :@char c.getenv("LMX_MIX_IP")
+            if: ip = 0
+                ip := "127.0.0.1"
+            numeric :@char c.getenv("LMX_MIX_PORT")
+            port :int 0
+            if: numeric != 0
+                port := MixDirectory.valid\port(numeric)
+            if: port < 0 || MixDirectory.valid\address(ip) = 0
+                return: 2
+            if: mode = 0 || c.strcmp(mode "client") = 0
+                if: MixLink.start\client(keys) = 0
+                    return: 3
+                return: client\serve(ip port)
+            data :@char c.getenv("LMX_MIX_DATA")
+            if: data = 0 || MixLink.start\owner(keys) = 0
+                return: 3
+            if: c.strcmp(mode "init") = 0
+                if: MixVault.start\create(keys data) = 0
+                    return: 3
+                return: 1 - MixVault.log\append(MixPins\State\fingerprint)
+            if: c.strcmp(mode "owner") != 0 || restore\load(keys data) = 0
+                return: 3
+            return: server\serve(ip port)
+    start:
+        return: int
+        run:
+            c.umask(63U)
+            status :int service\start(c.getenv("LMX_MIX_KEYS") c.getenv("LMX_MIX_MODE"))
+            MixVault.finish\close()
+            MixLink.endpoints\close()
+            if: status != 0
+                c.fputs("Mix: configuration, storage or channel unavailable\n" c.stderr)
+            return: status

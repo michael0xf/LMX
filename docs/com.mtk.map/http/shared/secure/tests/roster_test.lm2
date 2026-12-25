@@ -22,5 +22,13 @@ RosterCheck:
                 return: 9
             if: MixRoster.issue\create(1 4 2) = 0 || MixRoster.user\rights(4) != 2
                 return: 10
+            # Losing delegation also invalidates every descendant. A new
+            # read-only ticket does not restore the former issuer's power.
+            if: MixRoster.issue\create(2 3 1) != 1 || MixRoster.withdraw\revoke(1 2) != 1
+                return: 11
+            if: MixRoster.issue\create(1 2 1) != 1 || MixRoster.user\rights(3) != 0
+                return: 12
+            if: MixRoster.issue\create(1 3 1) != 1 || MixRoster.withdraw\revoke(2 3) != 0 || MixRoster.user\rights(3) != 1
+                return: 13
             c.puts("PASS: strict subset, cascade, regrant, issuer, write without read")
             return: 0

@@ -1,0 +1,278 @@
+include: "<cJSON.h>"
+include: "<stdlib.h>"
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<unistd.h>"
+include: "<sodium/utils.h>"
+
+# A single local owner, not a forwarding listener. No incoming identity,
+# route, ACL or storage field can be injected through the operation payload.
+MixGuard:
+    import: @layout
+    import: @MixDirectory
+    import: @MixData
+    import: @MapTypes
+    State:
+        service :@ 0
+        sequence :int 0
+        actor :int 0
+        text :@char 0
+        reply :@char 0
+        done :int 0
+    ---
+    start:
+        return: int
+        init:
+            s :@Service @(MixDirectory.Service)
+            s\owner := 1
+            State\service := s
+            if: MixReceipts.storage\open(s) = 0 || MapDocumentMessage.action\run(s 0) = 0
+                return: 0
+            return: MixRoster.start\init()
+    # Check field names as whole words, including duplicate keys. Only grant
+    # has a mask: it describes the recipient's proposed rights, never the actor.
+    grammar:
+        args :@c.cJSON
+        op :@char
+        return: int
+        valid:
+            if: op = 0 || c.strlen(op) > 16U
+                return: 0
+            permitted :@char 0
+            if: c.strcmp(op "members") = 0
+                permitted := " id op "
+            if: c.strcmp(op "grant") = 0
+                permitted := " id op subject mask "
+            if: c.strcmp(op "revoke") = 0
+                permitted := " id op subject "
+            if: c.strcmp(op "open") = 0
+                permitted := " id op position bias "
+            if: c.strcmp(op "move") = 0
+                permitted := " id op cursor position "
+            if: c.strcmp(op "snapshot") = 0 || c.strcmp(op "close") = 0
+                permitted := " id op cursor "
+            if: c.strcmp(op "edit") = 0
+                permitted := " id op cursor baseRevision remove cells "
+            if: permitted = 0
+                return: 0
+            item :@c.cJSON args\child
+            while: item != 0
+                name :@char item\string
+                if: name = 0 || name[0] = 0 || c.strlen(name) > 20U || c.strspn(name "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ") != c.strlen(name)
+                    return: 0
+                word :[32]char
+                c.snprintf(@word[0] 32U " %s " name)
+                if: c.strstr(permitted @word[0]) = 0 || MixWire.field\get(args name) != item
+                    return: 0
+                item := item\next
+            return: 1
+    policy:
+        mask :int
+        op :@char
+        return: int
+        allows:
+            if: c.strcmp(op "grant") = 0 || c.strcmp(op "revoke") = 0
+                return: mask & 4
+            if: c.strcmp(op "members") = 0
+                return: mask != 0
+            if: c.strcmp(op "edit") = 0
+                return: mask & 2
+            if: c.strcmp(op "snapshot") = 0
+                return: mask & 1
+            return: mask & 3
+    action:
+        actor :int
+        mask :int
+        peer :@char
+        op :@char
+        args :@c.cJSON
+        return: @c.cJSON
+        apply:
+            if: c.strcmp(op "members") = 0
+                return: MixRoster.people\describe(actor)
+            if: c.strcmp(op "grant") = 0 || c.strcmp(op "revoke") = 0
+                subject :int MixWire.number\read(args "subject" -1)
+                issued :int 0
+                if: c.strcmp(op "grant") = 0
+                    issued := MixRoster.issue\create(actor subject MixWire.number\read(args "mask" -1))
+                else:
+                    issued := MixRoster.withdraw\revoke(actor subject)
+                if: issued < 0
+                    return: 0
+                if: issued = 0
+                    denial :@c.cJSON MixWire.error\make("denied" 0)
+                    if: denial != 0
+                        c.cJSON_DeleteItemFromObjectCaseSensitive(denial "revision")
+                    return: denial
+                ack :@c.cJSON c.cJSON_CreateObject()
+                c.cJSON_AddBoolToObject(ack "ok" 1)
+                return: ack
+            handle :@Handle 0
+            if: MixWire.field\get(args "cursor") != 0
+                key :@char MixWire.string\read(args "cursor")
+                if: key = 0
+                    return: MixWire.error\make("unknownCursor" 0)
+                handle := MixCursor.lookup\find(peer key)
+                if: handle = 0
+                    return: MixWire.error\make("unknownCursor" 0)
+            s :@Service (cast: (@Service) State\service)
+            doc :@Doc (cast: (@Doc) s\root)
+            out :@c.cJSON MixCursor.operation\apply(doc handle peer "" op args)
+            if: out != 0 && (mask & 1) = 0
+                c.cJSON_DeleteItemFromObjectCaseSensitive(out "cells")
+            return: out
+    failure:
+        return: @char
+        deny:
+            return: c.strdup("{\"ok\":false,\"error\":\"denied\"}")
+        stop:
+            # A mutation may be in RAM only. Never serve the next command
+            # or disclose a successful reply before the commit boundary.
+            c._exit(74)
+            return: 0
+    # Journal framing uses one byte of actor, a newline, the unmodified
+    # request, a newline and the compact reply. Raw newlines are forbidden.
+    transaction:
+        actor :int
+        text :@char
+        args :@c.cJSON
+        mask :int
+        replay :int
+        return: @char
+        decide:
+            id :@char MixWire.string\read(args "id")
+            op :@char MixWire.string\read(args "op")
+            if: id = 0 || id[0] = 0 || c.strlen(id) > 64U || c.strspn(id "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_-") != c.strlen(id)
+                return: failure\deny()
+            if: grammar\valid(args op) = 0 || policy\allows(mask op) = 0
+                return: failure\deny()
+            ticket :@MixAuthority.Ticket MixRoster.slot\current(actor)
+            identity :[16]char
+            peer :[64]char
+            c.snprintf(@identity[0] 16U "%d" actor)
+            width :int c.snprintf(@peer[0] 64U "%d_%d:" actor ticket\slot)
+            s :@Service (cast: (@Service) State\service)
+            old :@char MixReceipts.request\lookup(s @identity[0] id text)
+            if: old != 0
+                answer :@char 0
+                if: c.strncmp(old @peer[0] (cast: (size_t) width)) = 0
+                    answer := c.strdup(old + width)
+                else:
+                    if: c.strcmp(old "idConflict") = 0
+                        answer := c.strdup("{\"ok\":false,\"error\":\"idConflict\"}")
+                    else:
+                        if: c.strcmp(old "receiptLimit") = 0
+                            answer := c.strdup("{\"ok\":false,\"error\":\"receiptLimit\"}")
+                        else:
+                            answer := failure\deny()
+                c.free(old)
+                return: answer
+            if: MixReceipts.storage\pending(s) = 0
+                return: failure\stop()
+            # Keep the last four slots and enough bytes for four withdrawals.
+            # No fresh grants or failed attempts can consume this reserve.
+            ledger :@MixReceipts.Ledger (cast: (@MixReceipts.Ledger) s\ledger)
+            if: ledger\end >= 8184U || ledger\used + ledger\held > 28311552U
+                allowed :int 0
+                if: c.strcmp(op "revoke") = 0
+                    subject :int MixWire.number\read(args "subject" -1)
+                    target :@MixAuthority.Ticket MixRoster.slot\current(subject)
+                    if: subject > 1 && target != 0 && MixRoster.user\rights(subject) != 0
+                        allowed := (actor = 1 || actor = target\issuer)
+                if: allowed = 0
+                    MixReceipts.result\save(s 0)
+                    return: c.strdup("{\"ok\":false,\"error\":\"receiptLimit\"}")
+            value :@c.cJSON action\apply(actor mask @peer[0] op args)
+            if: value = 0
+                return: failure\stop()
+            result :@char c.cJSON_PrintUnformatted(value)
+            c.cJSON_Delete(value)
+            if: result = 0 || c.strlen(result) > 150000U
+                return: failure\stop()
+            space :size_t c.strlen(text) + c.strlen(result) + 80U
+            tmp :@char (cast: (@char) c.malloc(space))
+            if: tmp = 0
+                return: failure\stop()
+            c.snprintf(tmp space "%s%s" @peer[0] result)
+            if: MixReceipts.result\save(s tmp) = 0
+                return: failure\stop()
+            if: replay = 0
+                c.snprintf(tmp space "%d\n%s\n%s" actor text result)
+                if: MixVault.log\append(tmp) = 0
+                    return: failure\stop()
+            c.sodium_memzero(tmp space)
+            c.free(tmp)
+            return: result
+    owner:
+        actor :int
+        text :@char
+        replay :int
+        return: @char
+        apply:
+            mask :int MixRoster.user\rights(actor)
+            if: mask = 0 || text = 0 || c.strlen(text) > 65536U || c.strpbrk(text "\r\n") != 0
+                return: failure\deny()
+            args :@c.cJSON MessageValues.raw\object(text)
+            if: args = 0
+                return: failure\deny()
+            result :@char transaction\decide(actor text args mask replay)
+            c.cJSON_Delete(args)
+            return: result
+    restore:
+        record :@char
+        return: int
+        step:
+            if: record[0] < '1' || record[0] > '5' || record[1] != 10
+                return: 0
+            input :@char record + 2U
+            end :@char c.strchr(input 10)
+            if: end = 0
+                return: 0
+            end[0] := 0
+            actual :@char owner\apply(record[0] - '0' input 1)
+            same :int actual != 0 && c.strcmp(actual end + 1U) = 0
+            c.free(actual)
+            return: same
+    # One listener, one outstanding turn. Only the number enters the queue.
+    turn:
+        n :int
+        return: int
+        apply:
+            if: n != State\sequence || State\text = 0
+                return: 0
+            State\reply := owner\apply(State\actor State\text 0)
+            if: State\reply != 0
+                return: n
+            return: 0
+    answer:
+        n :int
+        accepted:
+            State\done := n
+    request:
+        actor :int
+        text :@char
+        return: @char
+        dispatch:
+            me :@KernelLmx Thread\ref_lmx\current()
+            if: State\text != 0 || State\sequence = 2147483647
+                return: 0
+            State\sequence += 1
+            n :int State\sequence
+            State\done := 0
+            State\actor := actor
+            State\text := text
+            post:
+                ask:
+                    me\MixGuard\turn\apply(n)
+                answer:
+                    MixGuard\answer\accepted
+            Exchange\item_end\turned(me 1)
+            sent :int Exchange\item_end\turned(me 0)
+            received :int Exchange\item_end\turned(me 0)
+            State\text := 0
+            reply :@char State\reply
+            State\reply := 0
+            if: sent != 1 || received != 1 || State\done != n
+                c.free(reply)
+                return: 0
+            return: reply

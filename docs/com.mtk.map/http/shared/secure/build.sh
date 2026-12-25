@@ -14,7 +14,7 @@ app=$root/docs/com.mtk.map/http/app
 cd "$root"
 lib=$root/lmx-dev/libraries
 cp "$app/http.lm2" "$app/../address.lm2" "$lib/door/json/values.lm2" \
-    "$lib/door/"*.lm2 "$lib/wwm/"*.lm2 "$here/../../../rights/"*.lm2 "$modules/"
+    "$lib/wwm/"*.lm2 "$here/../../../rights/"*.lm2 "$modules/"
 sh docs/com.mtk.map/src/native/bind.sh "$modules"
 if [ "$#" -gt 0 ]; then
     program=$(realpath "$1")
@@ -26,7 +26,10 @@ else
         if [ "$module" != "$program" ]; then cp "$module" "$modules/"; fi
     done
 fi
-(cd "$out" && "$tool" "$app/check/recipe.lm2" "$out/src" "$program" "$out/product")
+mkdir "$out/src/door"
+cp "$lib/door/door.lm2" "$out/src/door/"
+sed 's/^    packages: modules$/& door/' "$app/check/recipe.lm2" > "$out/recipe.lm2"
+(cd "$out" && "$tool" "$out/recipe.lm2" "$out/src" "$program" "$out/product")
 . tools/lmx_dev/target_row.sh
 . tools/lmx_dev/packages.sh
 LMX_LIBRARIES=$root/third_party/lmx_c99_compact/vendor

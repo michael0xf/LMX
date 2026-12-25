@@ -1,0 +1,662 @@
+include: "<wchar.h>"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<decNumber.h>"
+include: "<decContext.h>"
+include: "<port_apps.h>"
+
+# The November calculator follows ClearShell: * / ^ share precedence, unary
+# signs bind first, and a closing parenthesis at the end can be omitted.
+# Keep exact source ranges until decimal128 evaluation, without conversion through double.
+CommanderTools:
+    import: @layout
+    Pool:
+        free :@ 0
+    Shelf:
+        idle :@ 0
+        entries :@@ 0
+        size :int 0
+        capacity :int 0
+        folder :@ 0
+        music :int 0
+        audio :@ 0
+        selected :int 0
+        stopped :int 0
+    ---
+    calc:
+        text :@char
+        out :@char
+        return: int
+        # out must have room for 128 bytes.
+        evaluate:
+            if: text = 0 || out = 0
+                return: 1
+            n :size_t c.strlen(text)
+            if: n = 0U || n > 256U
+                return: 2
+            work :[257]char
+            c.strcpy(@work[0] text)
+            buffer :[768]int
+            tokens :@int @buffer[0]
+            count :int 0
+            error :int 0
+            status :int CommanderTools\syntax\parse(text (cast: (int) n) tokens 256 @count @error)
+            if: status != 0
+                return: status
+            stack :@c.decNumber (cast: (@c.decNumber) c.calloc(257U sizeof(c.decNumber)))
+            if: stack = 0
+                return: 2
+            status := CommanderTools\decimal\compute(@work[0] tokens count stack out)
+            c.free(stack)
+            return: status
+    decimal:
+        work :@char
+        tokens :@int
+        count :int
+        stack :@c.decNumber
+        out :@char
+        return: int
+        compute:
+            ctx :c.decContext sys.c\zero(c.decContext)
+            c.decContextDefault(@ctx c.DEC_INIT_DECIMAL128)
+            depth :int 0
+            i :int 0
+            while: i < count
+                op :int tokens[i * 3]
+                if: op = 0
+                    start :int tokens[i * 3 + 1]
+                    stop :int start + tokens[i * 3 + 2]
+                    saved :char work[stop]
+                    work[stop] := 0
+                    c.decNumberFromString(stack + depth work + start @ctx)
+                    work[stop] := saved
+                    depth += 1
+                else:
+                    if: depth < 1
+                        return: 3
+                    b :@c.decNumber stack + depth - 1
+                    if: op = 6
+                        c.decNumberMinus(b b @ctx)
+                    else:
+                        depth -= 1
+                        if: depth < 1
+                            return: 3
+                        a :@c.decNumber b - 1
+                        if: op = 1
+                            c.decNumberAdd(a a b @ctx)
+                        if: op = 2
+                            c.decNumberSubtract(a a b @ctx)
+                        if: op = 3
+                            c.decNumberMultiply(a a b @ctx)
+                        if: op = 4
+                            c.decNumberDivide(a a b @ctx)
+                        if: op = 5
+                            c.decNumberPower(a a b @ctx)
+                if: c.decContextTestStatus(@ctx c.DEC_Errors) != 0
+                    return: 5
+                i += 1
+            if: depth != 1
+                return: 3
+            c.decNumberToString(stack out)
+            return: 0
+    # November postfix order, stored as (kind, source offset, byte count).
+    # A failed parse retains its valid prefix and leaves unused slots intact.
+    syntax:
+        text :@char
+        lengthOfText :int
+        tokens :@int
+        capacity :int
+        count :@int
+        error :@int
+        return: int
+        parse:
+            if: text = 0 || tokens = 0 || count = 0 || error = 0
+                return: 1
+            count[0] := 0
+            error[0] := 0
+            if: lengthOfText < 0 || lengthOfText > 256 || capacity < 0
+                return: 2
+            work :[257]char
+            c.memcpy(@work[0] text (cast: (size_t) lengthOfText))
+            work[lengthOfText] := 0
+            pos :int 0
+            code :int CommanderTools\expression\parse(@work[0] @pos tokens capacity count error 1)
+            if: code != 0 || pos = lengthOfText
+                return: code
+            error[0] := pos
+            return: CommanderTools\bad\status(work[pos])
+    bad:
+        ch :char
+        return: int
+        status:
+            if: (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') || (ch & 128) != 0
+                return: 4
+            return: 3
+    token:
+        tokens :@int
+        capacity :int
+        count :@int
+        error :@int
+        kind :int
+        start :int
+        size :int
+        return: int
+        add:
+            if: count[0] >= capacity
+                error[0] := start
+                return: 2
+            at :int count[0] * 3
+            tokens[at] := kind
+            tokens[at + 1] := start
+            tokens[at + 2] := size
+            count[0] += 1
+            return: 0
+    expression:
+        input :@char
+        pos :@int
+        tokens :@int
+        capacity :int
+        count :@int
+        error :@int
+        minimum :int
+        return: int
+        parse:
+            while: input[pos[0]] = ' '
+                pos[0] += 1
+            start :int pos[0]
+            ch :char input[start]
+            code :int 0
+            if: ch = '(' || ch = '-' || ch = '+'
+                pos[0] += 1
+                if: ch = '('
+                    code := CommanderTools\expression\parse(input pos tokens capacity count error 1)
+                    if: input[pos[0]] = ')'
+                        pos[0] += 1
+                else:
+                    code := CommanderTools\expression\parse(input pos tokens capacity count error 3)
+                    if: ch = '-' && code = 0
+                        code := CommanderTools\token\add(tokens capacity count error 6 start 0)
+            else:
+                i :int start
+                while: input[i] >= '0' && input[i] <= '9'
+                    i += 1
+                if: input[i] = '.'
+                    i += 1
+                    while: input[i] >= '0' && input[i] <= '9'
+                        i += 1
+                    if: i = start + 1
+                        error[0] := start
+                        return: 3
+                if: i = start
+                    error[0] := start
+                    return: CommanderTools\bad\status(ch)
+                pos[0] := i
+                code := CommanderTools\token\add(tokens capacity count error 0 start (i - start))
+            while: code = 0
+                while: input[pos[0]] = ' '
+                    pos[0] += 1
+                at :int pos[0]
+                op :char input[at]
+                kind :int 0
+                if: op = '+'
+                    kind := 1
+                if: op = '-'
+                    kind := 2
+                if: op = '*'
+                    kind := 3
+                if: op = '/'
+                    kind := 4
+                if: op = '^'
+                    kind := 5
+                rank :int 1
+                if: kind > 2
+                    rank := 2
+                if: kind = 0 || rank < minimum
+                    return: 0
+                pos[0] += 1
+                code := CommanderTools\expression\parse(input pos tokens capacity count error (rank + 1))
+                if: code = 0
+                    code := CommanderTools\token\add(tokens capacity count error kind at 0)
+            return: code
+    ---
+    strings:
+        input :@char
+        return: int
+        # Reject malformed UTF-8, terminal control bytes, and C1 controls.
+        printable:
+            if: input = 0 || input[0] = 0
+                return: 0
+            i :int 0
+            while: input[i] != 0
+                n :int input[i] & 255
+                if: n < 32 || n = 127
+                    return: 0
+                i += 1
+                if: n >= 128
+                    if: n < 194 || n > 244
+                        return: 0
+                    first :int input[i] & 255
+                    if: (n = 194 || n = 224) && first < 160
+                        return: 0
+                    if: (n = 237 && first >= 160) || (n = 240 && first < 144) || (n = 244 && first >= 144)
+                        return: 0
+                    left :int 1
+                    if: n >= 224
+                        left := 2
+                    if: n >= 240
+                        left := 3
+                    while: left > 0
+                        if: (input[i] & 192) != 128
+                            return: 0
+                        i += 1
+                        left -= 1
+            return: 1
+        enabled:
+            return: c.strcasecmp(input "true") = 0 || c.strcmp(input "1") = 0 || c.strcasecmp(input "yes") = 0 || c.strcasecmp(input "on") = 0
+    trim:
+        line :@char
+        return: @char
+        both:
+            line := line + c.strspn(line " \t\r")
+            n :size_t c.strlen(line)
+            while: n > 0U
+                last :char line[n - 1U]
+                if: last != ' ' && last != '\t' && last != '\r'
+                    break
+                n -= 1U
+                line[n] := 0
+            return: line
+    collect:
+        shelf :@Shelf
+        filename :@char
+        name :@char
+        icon :@char
+        return: int
+        add:
+            if: shelf\size = shelf\capacity
+                room :int 2 * shelf\capacity + 32
+                wider :@@ (cast: (@@) c.realloc(shelf\entries ((cast: (size_t) room) * sizeof(@))))
+                if: wider = 0
+                    return: 1
+                shelf\entries := wider
+                shelf\capacity := room
+            row :@@char (cast: (@@char) c.calloc(3U sizeof(@)))
+            if: row = 0
+                return: 1
+            row[0] := c.strdup(name)
+            row[1] := c.strdup(filename)
+            row[2] := c.strdup(icon)
+            table :@@ shelf\entries
+            table[shelf\size] := row
+            shelf\size += 1
+            return: row[0] = 0 || row[1] = 0 || row[2] = 0
+    # Read only the display metadata of the primary Desktop Entry group.
+    # Never interpret Exec, TryExec, environment variables or actions.
+    desktop:
+        shelf :@Shelf
+        filename :@char
+        data :@char
+        return: int
+        parse:
+            label :@char 0
+            russian :@char 0
+            icon :@char ""
+            entry :int 0
+            app :int 0
+            while: data[0] != 0
+                line :@char data
+                data := data + c.strcspn(data "\n")
+                if: data[0] != 0
+                    data[0] := 0
+                    data := data + 1U
+                line := CommanderTools\trim\both(line)
+                if: line[0] = '['
+                    if: entry
+                        break
+                    entry := c.strcmp(line "[Desktop Entry]") = 0
+                    continue
+                if: entry = 0 || line[0] = '#'
+                    continue
+                sep :@char c.strchr(line '=')
+                if: sep = 0
+                    continue
+                sep[0] := 0
+                key :@char CommanderTools\trim\both(line)
+                value :@char CommanderTools\trim\both(sep + 1U)
+                if: c.strcmp(key "Hidden") = 0 || c.strcmp(key "NoDisplay") = 0
+                    if: CommanderTools\strings\enabled(value)
+                        return: 0
+                if: c.strcmp(key "Type") = 0
+                    app := c.strcmp(value "Application") = 0
+                if: c.strcmp(key "Name") = 0
+                    label := value
+                if: c.strcmp(key "Name[ru]") = 0 && value[0] != 0
+                    russian := value
+                if: c.strcmp(key "Icon") = 0 && c.strlen(value) <= 128U && CommanderTools\strings\printable(value)
+                    icon := value
+            if: russian != 0
+                label := russian
+            if: app = 0 || CommanderTools\strings\printable(label) = 0 || c.strlen(label) > 640U
+                return: 0
+            return: CommanderTools\collect\add(shelf filename label icon)
+    order:
+        a :@
+        b :@
+        return: int
+        # Compare digit runs by value without converting them to machine ints.
+        after:
+            first :@@char (cast: (@@char) a)
+            x :@char first[0]
+            second :@@char (cast: (@@char) b)
+            y :@char second[0]
+            while: x[0] != 0 && y[0] != 0
+                if: x[0] >= '0' && x[0] <= '9' && y[0] >= '0' && y[0] <= '9'
+                    x := x + c.strspn(x "0")
+                    y := y + c.strspn(y "0")
+                    n :size_t c.strspn(x "0123456789")
+                    m :size_t c.strspn(y "0123456789")
+                    if: n != m
+                        return: n > m
+                    cmp :int c.memcmp(x y n)
+                    if: cmp != 0
+                        return: cmp > 0
+                    x := x + n
+                    y := y + n
+                else:
+                    different :int c.strncasecmp(x y 1U)
+                    if: different != 0
+                        return: different > 0
+                    x := x + 1U
+                    y := y + 1U
+            if: x[0] != y[0]
+                return: x[0] != 0
+            return: c.strcmp(first[1] second[1]) > 0
+    list:
+        folder :@char
+        mode :int
+        return: @
+        # 1 desktop entries, 2 tracks directly inside a directory.
+        open:
+            if: folder = 0 || (mode != 1 && mode != 2)
+                return: 0
+            shelf :@Shelf (cast: (@Shelf) CommanderTools\Pool\free)
+            if: shelf = 0
+                shelf := (cast: (@Shelf) Arrays\duplicate_fields_to_ref_lmx\made((cast: (@KernelLmx) @Shelf)))
+            else:
+                CommanderTools\Pool\free := shelf\idle
+            if: shelf = 0
+                return: 0
+            shelf\folder := c.opendir(folder)
+            shelf\selected := -1
+            if: shelf\folder = 0
+                shelf\idle := CommanderTools\Pool\free
+                CommanderTools\Pool\free := shelf
+                return: 0
+            shelf\music := 0
+            if: mode = 2
+                shelf\music := 1
+            while: 1
+                filename :@char c.nc_apps_next(shelf\folder)
+                if: filename = 0
+                    break
+                extension :@char c.strrchr(filename '.')
+                if: extension = 0 || CommanderTools\strings\printable(filename) = 0
+                    continue
+                result :int 0
+                if: mode = 2
+                    if: c.strcasecmp(extension ".mp3") = 0 && c.nc_apps_regular(shelf\folder filename)
+                        result := CommanderTools\collect\add(shelf filename filename "")
+                else:
+                    if: c.strcmp(extension ".desktop") = 0
+                        data :@char c.nc_apps_read(shelf\folder filename 131072U)
+                        if: data != 0
+                            result := CommanderTools\desktop\parse(shelf filename data)
+                            c.free(data)
+                if: result != 0
+                    CommanderTools\rows\close(shelf)
+                    return: 0
+            table :@@ shelf\entries
+            gap :int 1
+            while: gap < shelf\size / 3
+                gap := gap * 3 + 1
+            while: gap > 0
+                i :int gap
+                while: i < shelf\size
+                    row :@@char (cast: (@@char) table[i])
+                    j :int i
+                    while: j >= gap && CommanderTools\order\after(table[j - gap] row)
+                        table[j] := table[j - gap]
+                        j -= gap
+                    table[j] := row
+                    i += 1
+                gap := gap / 3
+            return: shelf
+    entry:
+        handle :@
+        index :int
+        return: @char
+        label:
+            shelf :@Shelf (cast: (@Shelf) handle)
+            if: shelf = 0 || index < 0 || index >= shelf\size
+                return: ""
+            table :@@ shelf\entries
+            row :@@char (cast: (@@char) table[index])
+            return: row[0]
+        file:
+            shelf :@Shelf (cast: (@Shelf) handle)
+            if: shelf = 0 || index < 0 || index >= shelf\size
+                return: ""
+            table :@@ shelf\entries
+            row :@@char (cast: (@@char) table[index])
+            return: row[1]
+        icon:
+            shelf :@Shelf (cast: (@Shelf) handle)
+            if: shelf = 0 || index < 0 || index >= shelf\size
+                return: ""
+            table :@@ shelf\entries
+            row :@@char (cast: (@@char) table[index])
+            return: row[2]
+    rows:
+        handle :@
+        return: int
+        count:
+            shelf :@Shelf (cast: (@Shelf) handle)
+            if: shelf = 0
+                return: 0
+            return: shelf\size
+        close:
+            shelf :@Shelf (cast: (@Shelf) handle)
+            if: shelf = 0
+                return: 0
+            c.nc_audio_close(shelf\audio)
+            c.closedir(shelf\folder)
+            table :@@ shelf\entries
+            i :int 0
+            while: i < shelf\size
+                row :@@char (cast: (@@char) table[i])
+                c.free(row[0])
+                c.free(row[1])
+                c.free(row[2])
+                c.free(row)
+                i += 1
+            c.free(table)
+            shelf\entries := 0
+            shelf\audio := 0
+            shelf\folder := 0
+            shelf\size := 0
+            shelf\capacity := 0
+            shelf\stopped := 0
+            shelf\idle := CommanderTools\Pool\free
+            CommanderTools\Pool\free := shelf
+            return: 0
+        current:
+            shelf :@Shelf (cast: (@Shelf) handle)
+            if: shelf = 0
+                return: -1
+            return: shelf\selected
+        elapsed:
+            shelf :@Shelf (cast: (@Shelf) handle)
+            if: shelf = 0 || shelf\audio = 0
+                return: 0
+            ms :int c.nc_audio_time(shelf\audio 0)
+            return: ms / 1000
+        duration:
+            shelf :@Shelf (cast: (@Shelf) handle)
+            if: shelf = 0 || shelf\audio = 0
+                return: 0
+            ms :int c.nc_audio_time(shelf\audio 1)
+            return: (ms + 500) / 1000
+        paused:
+            shelf :@Shelf (cast: (@Shelf) handle)
+            if: shelf = 0
+                return: 0
+            return: shelf\stopped
+    player:
+        handle :@
+        action :int
+        value :int
+        return: int
+        # 0 tick, 1 play index, 2 pause/resume, 3/4 seek by one second,
+        # 5/6 previous/next, 7 stop, 8 seek to second. End of list stops.
+        step:
+            shelf :@Shelf (cast: (@Shelf) handle)
+            if: shelf = 0 || shelf\music = 0 || action < 0 || action > 8
+                return: -1
+            active :@ shelf\audio
+            if: action = 0
+                if: active = 0 || shelf\stopped || c.nc_audio_done(active) = 0
+                    return: 0
+                action := 6
+            if: action = 1 && (value < 0 || value >= shelf\size)
+                return: -1
+            if: active = 0 && action != 1 && action != 7
+                return: -1
+            if: action = 2
+                if: c.nc_audio_pause(active (1 - shelf\stopped)) != 0
+                    return: -1
+                shelf\stopped := 1 - shelf\stopped
+                return: 0
+            if: action = 3 || action = 4 || action = 8
+                lengthMs :int c.nc_audio_time(active 1)
+                position :int 0
+                if: action = 8
+                    if: value < 0 || value > 2147483
+                        return: -1
+                    position := value * 1000
+                    if: lengthMs > 0 && position > lengthMs
+                        return: -1
+                else:
+                    now :int c.nc_audio_time(active 0)
+                    jump :int -1
+                    if: action = 4
+                        jump := 1
+                    position := MixaPlaylist\position\step(now lengthMs jump)
+                if: position >= 0
+                    return: c.nc_audio_seek(active position)
+                if: action = 3
+                    action := 5
+                else:
+                    action := 6
+            if: action = 5 || action = 6
+                direction :int -1
+                if: action = 6
+                    direction := 1
+                value := MixaPlaylist\select\next(shelf\size shelf\selected direction 0 0)
+                if: value < 0
+                    action := 7
+            c.nc_audio_close(active)
+            shelf\stopped := 0
+            shelf\selected := -1
+            shelf\audio := 0
+            if: action = 7
+                return: 0
+            name :@char CommanderTools\entry\file(handle value)
+            shelf\audio := c.nc_audio_play(shelf\folder name)
+            if: shelf\audio = 0
+                return: -1
+            shelf\selected := value
+            return: 0
+    meter:
+        handle :@
+        columns :int
+        return: int
+        # Reserve space on one terminal line for a name, marker and clock.
+        width:
+            if: columns < 20
+                return: 0
+            span :int columns / 4
+            if: span > 72
+                span := 72
+            return: span
+    slider:
+        handle :@
+        columns :int
+        column :int
+        return: int
+        click:
+            if: CommanderTools\rows\current(handle) < 0
+                return: -1
+            if: column = 0
+                return: CommanderTools\player\step(handle 2 0)
+            size :int CommanderTools\meter\width(handle columns)
+            if: size < 2
+                return: -1
+            t :int CommanderTools\rows\duration(handle)
+            elapsed :int CommanderTools\rows\elapsed(handle)
+            time :[32]char
+            length :int c.snprintf(@time[0] 32U "%d:%02d/%d:%02d" (elapsed / 60) (elapsed % 60) (t / 60) (t % 60))
+            start :int columns - length - size - 2
+            if: start < 5 || column < start || column >= start + size || t <= 0
+                return: -1
+            return: CommanderTools\player\step(handle 8 ((column - start) * t / size))
+    line:
+        handle :@
+        columns :int
+        out :@char
+        room :size_t
+        return: int
+        # Return the complete one-line status in the caller's UTF-8 buffer.
+        # Name truncation follows display cells, not bytes.
+        draw:
+            if: out = 0 || room = 0U
+                return: -1
+            out[0] := 0
+            index :int CommanderTools\rows\current(handle)
+            if: index < 0
+                return: 0
+            name :@char CommanderTools\entry\label(handle index)
+            t :int CommanderTools\rows\duration(handle)
+            elapsed :int CommanderTools\rows\elapsed(handle)
+            time :[32]char
+            length :int c.snprintf(@time[0] 32U "%d:%02d/%d:%02d" (elapsed / 60) (elapsed % 60) (t / 60) (t % 60))
+            size :int CommanderTools\meter\width(handle columns)
+            width :int columns - length - size - 6
+            if: size = 0 || width < 1
+                return: c.snprintf(out room "%s %s" @time[0] name)
+            mark :int 0
+            if: t > 0
+                mark := elapsed * size / t
+            if: mark >= size
+                mark := size - 1
+            bar :[73]char
+            c.memset(@bar[0] '-' (cast: (size_t) size))
+            bar[mark] := '*'
+            bar[size] := 0
+            state :c.mbstate_t sys.c\zero(c.mbstate_t)
+            letter :c.wchar_t sys.c\zero(c.wchar_t)
+            cells :int 0
+            n :int 0
+            while: name[n] != 0
+                count :size_t c.mbrtowc(@letter name + n 4U @state)
+                if: count = 0U || count > 4U
+                    break
+                w :int c.wcwidth(letter)
+                if: w < 0 || cells + w > width
+                    break
+                cells += w
+                n += (cast: (int) count)
+            symbol :char '>'
+            if: CommanderTools\rows\paused(handle)
+                symbol := '='
+            return: c.snprintf(out room "%c %.*s%*s [%s] %s" symbol n name (width - cells) "" @bar[0] @time[0])

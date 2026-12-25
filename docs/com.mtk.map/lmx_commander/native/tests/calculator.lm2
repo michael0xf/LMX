@@ -1,0 +1,258 @@
+# Direct port of the 77 checks in the archived November test
+# dev/mixa_sandbox/lmx_commander/tests/mixa_calculator_syntax_selftest.lm1.
+# Each return number identifies the corresponding original assertion, in order.
+# An operation occupies three ints (kind, source offset and byte length).
+TestCalculator:
+    lexeme:
+        source :@char
+        ops :@int
+        index :int
+        expected :@char
+        return: int
+        equal:
+            offset :int ops[index * 3 + 1]
+            width :int ops[index * 3 + 2]
+            if: offset < 0 || width < 0 || c.strlen(expected) != (cast: (size_t) width)
+                return: 0
+            if: (cast: (size_t) (offset + width)) > c.strlen(source)
+                return: 0
+            return: c.memcmp(source + offset expected (cast: (size_t) width)) = 0
+    check:
+        return: int
+        run:
+            values :[96]int
+            reference :[96]int
+            ops :@int @values[0]
+            sentinel :@int @reference[0]
+            count :int 0
+            error :int 0
+            rc :int 0
+            e :@char 0
+            # NULL arg checks
+            rc := CommanderTools\syntax\parse(0 3 ops 32 @count @error)
+            if: rc != 1
+                return: 1
+            e := "2+3"
+            rc := CommanderTools\syntax\parse(e 3 0 32 @count @error)
+            if: rc != 1
+                return: 2
+            # NULL out_count / err_pos arguments are rejected
+            rc := CommanderTools\syntax\parse(e 3 ops 32 0 @error)
+            if: rc != 1
+                return: 3
+            rc := CommanderTools\syntax\parse(e 3 ops 32 @count 0)
+            if: rc != 1
+                return: 4
+            # "2+3*4" -> 2 3 4 * + (term binds tighter than expression)
+            e := "2+3*4"
+            rc := CommanderTools\syntax\parse(e 5 ops 32 @count @error)
+            if: rc != 0
+                return: 5
+            if: count != 5
+                return: 6
+            if: ops[0 * 3] != 0
+                return: 7
+            if: TestCalculator\lexeme\equal(e ops 0 "2") = 0
+                return: 8
+            if: ops[4 * 3] != 1
+                return: 9
+            if: ops[3 * 3] != 3
+                return: 10
+            # "2^3^2" -> 2 3 ^ 2 ^ (left-associative, ^ at */ precedence)
+            e := "2^3^2"
+            rc := CommanderTools\syntax\parse(e 5 ops 32 @count @error)
+            if: rc != 0
+                return: 11
+            if: count != 5
+                return: 12
+            if: ops[0 * 3] != 0
+                return: 13
+            if: ops[1 * 3] != 0
+                return: 14
+            if: ops[2 * 3] != 5
+                return: 15
+            if: ops[3 * 3] != 0
+                return: 16
+            if: ops[4 * 3] != 5
+                return: 17
+            # "2*3^2" -> 2 3 * 2 ^ (same-precedence left-to-right chain)
+            e := "2*3^2"
+            rc := CommanderTools\syntax\parse(e 5 ops 32 @count @error)
+            if: rc != 0
+                return: 18
+            if: count != 5
+                return: 19
+            if: ops[2 * 3] != 3
+                return: 20
+            if: ops[4 * 3] != 5
+                return: 21
+            # "-2^2" -> 2 NEG 2 ^ (unary binds in factor, before term-level ^)
+            e := "-2^2"
+            rc := CommanderTools\syntax\parse(e 4 ops 32 @count @error)
+            if: rc != 0
+                return: 22
+            if: count != 4
+                return: 23
+            if: ops[0 * 3] != 0
+                return: 24
+            if: ops[1 * 3] != 6
+                return: 25
+            if: ops[2 * 3] != 0
+                return: 26
+            if: ops[3 * 3] != 5
+                return: 27
+            # nested parens "(2+3)*4" -> 2 3 + 4 *
+            e := "(2+3)*4"
+            rc := CommanderTools\syntax\parse(e 7 ops 32 @count @error)
+            if: rc != 0
+                return: 28
+            if: count != 5
+                return: 29
+            if: ops[2 * 3] != 1
+                return: 30
+            if: ops[4 * 3] != 3
+                return: 31
+            # "0.1+0.2" -> lexemes preserved EXACTLY as source spellings
+            e := "0.1+0.2"
+            rc := CommanderTools\syntax\parse(e 7 ops 32 @count @error)
+            if: rc != 0
+                return: 32
+            if: TestCalculator\lexeme\equal(e ops 0 "0.1") = 0
+                return: 33
+            if: TestCalculator\lexeme\equal(e ops 1 "0.2") = 0
+                return: 34
+            # acceptance - bare decimal point requires a digit
+            e := "."
+            rc := CommanderTools\syntax\parse(e 1 ops 32 @count @error)
+            if: rc != 3
+                return: 35
+            if: error != 0
+                return: 36
+            e := "-."
+            rc := CommanderTools\syntax\parse(e 2 ops 32 @count @error)
+            if: rc != 3
+                return: 37
+            if: error != 1
+                return: 38
+            e := "+."
+            rc := CommanderTools\syntax\parse(e 2 ops 32 @count @error)
+            if: rc != 3
+                return: 39
+            # acceptance - whitespace between tokens
+            e := " 2 + 3 "
+            rc := CommanderTools\syntax\parse(e 7 ops 32 @count @error)
+            if: rc != 0 || count != 3
+                return: 40
+            if: TestCalculator\lexeme\equal(e ops 0 "2") = 0
+                return: 41
+            if: TestCalculator\lexeme\equal(e ops 1 "3") = 0
+                return: 42
+            if: ops[2 * 3] != 1
+                return: 43
+            # acceptance - unary plus (reference eval2 line ~813)
+            e := "+2"
+            rc := CommanderTools\syntax\parse(e 2 ops 32 @count @error)
+            if: rc != 0 || count != 1
+                return: 44
+            if: ops[0 * 3] != 0
+                return: 45
+            e := "+.5"
+            rc := CommanderTools\syntax\parse(e 3 ops 32 @count @error)
+            if: rc != 0 || count != 1
+                return: 46
+            if: TestCalculator\lexeme\equal(e ops 0 ".5") = 0
+                return: 47
+            # acceptance - "-.5" -> ".5" NUMBER then NEG (digit after '.')
+            e := "-.5"
+            rc := CommanderTools\syntax\parse(e 3 ops 32 @count @error)
+            if: rc != 0 || count != 2
+                return: 48
+            if: ops[0 * 3] != 0
+                return: 49
+            if: ops[1 * 3] != 6
+                return: 50
+            if: TestCalculator\lexeme\equal(e ops 0 ".5") = 0
+                return: 51
+            # acceptance - trailing dot "5." (still a number lexeme)
+            e := "5."
+            rc := CommanderTools\syntax\parse(e 2 ops 32 @count @error)
+            if: rc != 0 || count != 1
+                return: 52
+            if: TestCalculator\lexeme\equal(e ops 0 "5.") = 0
+                return: 53
+            # malformed - trailing garbage "2 3" (no operator between)
+            e := "2 3"
+            rc := CommanderTools\syntax\parse(e 3 ops 32 @count @error)
+            if: rc != 3
+                return: 54
+            if: error != 2
+                return: 55
+            # malformed - dangling operator "2+" (factor hits end of input)
+            e := "2+"
+            rc := CommanderTools\syntax\parse(e 2 ops 32 @count @error)
+            if: rc != 3
+                return: 56
+            # capacity guard + sentinel - "2+3" needs 3 tokens
+            c.memset(ops 170 (96U * sizeof(int)))
+            c.memset(sentinel 170 (96U * sizeof(int)))
+            e := "2+3"
+            rc := CommanderTools\syntax\parse(e 3 ops 1 @count @error)
+            if: rc != 2
+                return: 57
+            if: count != 1
+                return: 58
+            if: error != 2
+                return: 59
+            if: c.memcmp(ops + (1 * 3) sentinel + (1 * 3) (31U * 3U * sizeof(int))) != 0
+                return: 60
+            if: TestCalculator\lexeme\equal(e ops 0 "2") = 0
+                return: 61
+            c.memset(ops 170 (96U * sizeof(int)))
+            rc := CommanderTools\syntax\parse(e 3 ops 2 @count @error)
+            if: rc != 2
+                return: 62
+            if: count != 2
+                return: 63
+            if: error != 1
+                return: 64
+            if: c.memcmp(ops + (2 * 3) sentinel + (2 * 3) (30U * 3U * sizeof(int))) != 0
+                return: 65
+            if: TestCalculator\lexeme\equal(e ops 0 "2") = 0
+                return: 66
+            if: TestCalculator\lexeme\equal(e ops 1 "3") = 0
+                return: 67
+            c.memset(ops 170 (96U * sizeof(int)))
+            rc := CommanderTools\syntax\parse(e 3 ops 0 @count @error)
+            if: rc != 2
+                return: 68
+            if: count != 0
+                return: 69
+            if: error != 0
+                return: 70
+            if: c.memcmp(ops + (0 * 3) sentinel + (0 * 3) (32U * 3U * sizeof(int))) != 0
+                return: 71
+            # unsupported - variable/letter "x+2"
+            e := "x+2"
+            rc := CommanderTools\syntax\parse(e 3 ops 32 @count @error)
+            if: rc != 4
+                return: 72
+            if: error != 0
+                return: 73
+            # unsupported - function name "sin(2)"
+            e := "sin(2)"
+            rc := CommanderTools\syntax\parse(e 6 ops 32 @count @error)
+            if: rc != 4
+                return: 74
+            # unsupported - degree postfix "90\xC2\xB0" (high-byte UTF8)
+            e := "90°"
+            rc := CommanderTools\syntax\parse(e 4 ops 32 @count @error)
+            if: rc != 4
+                return: 75
+            # REFERENCE-PRESERVED oddity - unmatched paren "(2+3"
+            e := "(2+3"
+            rc := CommanderTools\syntax\parse(e 4 ops 32 @count @error)
+            if: rc != 0
+                return: 76
+            if: count != 3
+                return: 77
+            return: 0

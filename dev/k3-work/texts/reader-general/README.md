@@ -29,12 +29,14 @@ Refused by adjacency still: `x@y`, `a*@b`, `a *b`, `(a)-b`, `p\- f`, `p\ -f`. A 
 - `generated.py`: 4432 texts, every prefix, postfix and infix sign to depth 2 around names and paths, against the same with all the brackets the TABLE prescribes (a parser of its own, which knows nothing of the Reader): 0 differ. It found the postfix hole above.
 - The records: `kernel-3/tests` (reader-own-reference.txt: two refusals became readings, seven new; pair-refused.lm2: the counts) and `records.py TESTSFOLDER` (parser-set-reference.txt 352 and 768, by words). reader_check, parser_set, parser_stream, writer_marks: exit 0.
 
+- The writer (toLmx), `apply_writer.py`: a step of a path is an operand that waits, as the right side of any sign is, so it takes no bracket of its own (`a\\b`, `p\-f`); where a further step follows and the prefix is weaker than the path, the bracket stands. A name may end with an exact first member. coder has the same file for sys.toLmx (`refusal`, `into`): other places, laid by words.
+- `generated.py back` / `backcheck`: the 4432 texts and their bracketed forms, 8864, read, written by toLmx, read again: 0 read back otherwise. pair and writer_marks: exit 0.
+
 ## The refusals of the inventory, judged
 
 Of the 43 rows that «name a pair», 38 are a bracket, a quote or a mark left open, a word with no boundary, or the parts of `?:`: the rule is the book's own and none depends on which two signs meet. Five named a pair: `\\`, `\@`, `@\`, the dot before a backquote, the sign glued on both sides. All five are gone.
 
 ## To do
 
-1. The writer (toLmx), coder: pair.lm2 is red till then, cases 661, 1593, 1594, 1630, 1653, 1668: a step that begins with `\` gets a bracket, which the graph does not hold; the name ``a.`op` `` is taken for no name.
-2. The walk and the interpreter: `p\@f` answers what `p\(@f)` answers. Today both are refused with 15, by different words (call_method against path_noname): the step `@f` is taken for a call.
-3. lmx-dev/js-parser: the same branches, if it has them. tests/parser/current/expectations.json: depth_joined_operator_refused becomes «accept_source» (opus).
+1. The walk and the interpreter: `p\@f` answers what `p\(@f)` answers. Today both are refused with 15, by different words (call_method against path_noname): the step `@f` is taken for a call.
+2. lmx-dev/js-parser: the same branches, if it has them. tests/parser/current/expectations.json: depth_joined_operator_refused becomes «accept_source» (opus).

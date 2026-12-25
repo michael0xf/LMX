@@ -71,7 +71,64 @@ def norm(s): # the printed graph as nested lists, a nameless cell with one thing
         return r
     return many()
 C=cases()
-if sys.argv[1]=='write':
+if sys.argv[1]=='back':       # back OUT.lm2 PROBE.lm2: each text and its bracketed form is read, written by toLmx, and read again; `backcheck PRINTED` compares the two graphs
+    q=lambda x:x.replace('\\','\\\\')
+    src=open(sys.argv[3],encoding='utf-8').read(); i=src.index('    text:\n        text :@char')
+    L=[x for c in C for x in c]
+    body='''    text:
+        text :@char
+        return: int
+        shown:
+            home :@KernelArena Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current())
+            at :size_t 0U
+            while: text[at] != 0
+                past :size_t at
+                while: text[past] != '\\n'
+                    past := past + 1U
+                refused :@P0Document 0
+                graph :@KernelLmx L1Graph\\arena_bytes_count_refusal\\read(home text + at past + 1U - at @refused)
+                again :@KernelLmx 0
+                made :@KernelLmx 0
+                if: graph != 0
+                    made := Writer\\arena_structure\\text(home graph)
+                if: made != 0
+                    written :@char (cast: (@char) made\\storage)
+                    again := L1Graph\\arena_bytes_count_refusal\\read(home written length(made) @refused)
+                    k :size_t 0U
+                    while: k < length(made)
+                        c.printf("%c" (cast: (int) written[k]))
+                        k := k + 1U
+                c.printf("|")
+                if: again = 0
+                    c.printf("REFUSED|REFUSED\\n")
+                if: again != 0
+                    k :size_t 0U
+                    while: k < length(graph)
+                        ProbeShape\\arena_cell_deep\\shown(home (cast: (@@) graph\\storage) + k, 1)
+                        k := k + 1U
+                    c.printf("|")
+                    k := 0U
+                    while: k < length(again)
+                        ProbeShape\\arena_cell_deep\\shown(home (cast: (@@) again\\storage) + k, 1)
+                        k := k + 1U
+                    c.printf("~\\n")
+                at := past + 1U
+            return: 0
+    ---
+    return: int
+    run:
+'''+''.join('        ProbeShape\\text\\shown("%s")\n'%''.join(q(x)+'\\n' for x in L[k:k+40]) for k in range(0,len(L),40))+'        return: 0\nend: ProbeShape\n'
+    open(sys.argv[2],'w',encoding='utf-8').write(src[:i]+body); print(len(L),'texts')
+elif sys.argv[1]=='backcheck':
+    L=[x for c in C for x in c]; R=open(sys.argv[2],encoding='utf-8',errors='replace').read(); R=re.split(r'(?<=~)\n|(?<=REFUSED\|REFUSED)\n',R); bad=0; longer=0
+    for w,r in zip(L,R):
+        out,a,b=r.rstrip('~').rsplit('|',2); out=out.strip()
+        if a!=b or a=='REFUSED':
+            bad+=1
+            if len(sys.argv)>3 or bad<=20: print('%-20s written %-22r %s | %s'%(w,out,a,b))
+        elif out!=w: longer+=1
+    print(len(L),'texts,',len(R)-1,'answers;',bad,'read back otherwise;',longer,'written otherwise than they stood, with the same graph')
+elif sys.argv[1]=='write':
     q=lambda x:x.replace('\\','\\\\')
     src=open(sys.argv[3],encoding='utf-8').read(); i=src.index('    text:\n        text :@char'); 
     L=[x for c in C for x in c]

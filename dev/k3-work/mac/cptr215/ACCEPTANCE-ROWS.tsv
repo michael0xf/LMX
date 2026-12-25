@@ -1,0 +1,1 @@
+c_macro_pointer	c_macro_pointer.lm2	CMacroPointer\run	0	mac: a pointer to a TYPE of C goes to a macro of C by that TYPE (FD_SET in glibc, sigemptyset on macOS)

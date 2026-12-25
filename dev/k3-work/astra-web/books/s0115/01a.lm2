@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        n :int (cast: (int) length(((3 7))))
+        return: n

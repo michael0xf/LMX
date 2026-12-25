@@ -76,7 +76,7 @@ CommanderCheck:
                 return: 17
             CommanderTools\rows\close(apps)
             c.puts("Separate panels, desktop metadata, icons, filtering and track order OK")
-            # The six playlist checks in validation/temporary/check.py, screens().
+            # The six playlist cases from the screens group in CHECKS.md.
             if: MixaPlaylist\select\next(3 2 1 0 0) != -1
                 return: 40
             if: MixaPlaylist\select\next(3 2 1 1 0) != 0

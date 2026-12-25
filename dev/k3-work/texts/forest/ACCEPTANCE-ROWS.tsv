@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_forest	interpreter_forest.lm2	InterpreterForest\run	0	sys.changeParent in the interpreter refuses a ring of one, of two, a descendant several levels down; any other change goes

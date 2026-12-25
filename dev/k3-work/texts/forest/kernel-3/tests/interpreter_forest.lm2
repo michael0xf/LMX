@@ -1,0 +1,65 @@
+include: "<stddef.h>"
+
+# sys.changeParent KEEPS THE LEXICAL FOREST IN THE INTERPRETER (25 December 2026): a change that would make a Structure its own ancestor is refused and nothing is written; any other goes.
+# Each case is a text of its own; the number of the case that failed, 0 where all are right
+InterpreterForest:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        # sys.changeParent(@A @A); 1
+        if: InterpreterForest\text_expected\gives("G:\n    A:\n        x :int 1\n        B:\n            y :int 2\n            C:\n                z :int 3\n    D:\n        w :int 4\n    return: int\n    run:\n        sys.changeParent(@A @A)\n        return: 1\n" 0ULL "a change of the parent that would make a Structure its own ancestor") = 0
+            return: 1
+        # sys.changeParent(@A @(A\B)); 1
+        if: InterpreterForest\text_expected\gives("G:\n    A:\n        x :int 1\n        B:\n            y :int 2\n            C:\n                z :int 3\n    D:\n        w :int 4\n    return: int\n    run:\n        sys.changeParent(@A @(A\\B))\n        return: 1\n" 0ULL "a change of the parent that would make a Structure its own ancestor") = 0
+            return: 2
+        # sys.changeParent(@A @(A\B\C)); 1
+        if: InterpreterForest\text_expected\gives("G:\n    A:\n        x :int 1\n        B:\n            y :int 2\n            C:\n                z :int 3\n    D:\n        w :int 4\n    return: int\n    run:\n        sys.changeParent(@A @(A\\B\\C))\n        return: 1\n" 0ULL "a change of the parent that would make a Structure its own ancestor") = 0
+            return: 3
+        # sys.changeParent(@D @A); sys.changeParent(@A @D); 1
+        if: InterpreterForest\text_expected\gives("G:\n    A:\n        x :int 1\n        B:\n            y :int 2\n            C:\n                z :int 3\n    D:\n        w :int 4\n    return: int\n    run:\n        sys.changeParent(@D @A)\n        sys.changeParent(@A @D)\n        return: 1\n" 0ULL "a change of the parent that would make a Structure its own ancestor") = 0
+            return: 4
+        # sys.changeParent(@D @(A\B\C)); parent(parent(@D)) = @(A\B)
+        if: InterpreterForest\text_expected\gives("G:\n    A:\n        x :int 1\n        B:\n            y :int 2\n            C:\n                z :int 3\n    D:\n        w :int 4\n    return: int\n    run:\n        sys.changeParent(@D @(A\\B\\C))\n        return: parent(parent(@D)) = @(A\\B)\n" 1ULL) = 0
+            return: 5
+        # sys.changeParent(@(A\B) @D); parent(@(A\B)) = @D
+        if: InterpreterForest\text_expected\gives("G:\n    A:\n        x :int 1\n        B:\n            y :int 2\n            C:\n                z :int 3\n    D:\n        w :int 4\n    return: int\n    run:\n        sys.changeParent(@(A\\B) @D)\n        return: parent(@(A\\B)) = @D\n" 1ULL) = 0
+            return: 6
+        # sys.changeParent(@(A\B) @A); parent(@(A\B)) = @A
+        if: InterpreterForest\text_expected\gives("G:\n    A:\n        x :int 1\n        B:\n            y :int 2\n            C:\n                z :int 3\n    D:\n        w :int 4\n    return: int\n    run:\n        sys.changeParent(@(A\\B) @A)\n        return: parent(@(A\\B)) = @A\n" 1ULL) = 0
+            return: 7
+        # sys.changeParent(@(A\B) @D); sys.changeParent(@A @(A\B)); parent(parent(@A)) = @D
+        if: InterpreterForest\text_expected\gives("G:\n    A:\n        x :int 1\n        B:\n            y :int 2\n            C:\n                z :int 3\n    D:\n        w :int 4\n    return: int\n    run:\n        sys.changeParent(@(A\\B) @D)\n        sys.changeParent(@A @(A\\B))\n        return: parent(parent(@A)) = @D\n" 1ULL) = 0
+            return: 8
+        return: 0
+end: InterpreterForest

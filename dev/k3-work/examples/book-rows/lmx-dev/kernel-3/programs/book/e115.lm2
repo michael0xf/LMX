@@ -1,0 +1,29 @@
+include: "<stddef.h>"
+
+# e115: example 117 (LMX_semantics.en.md:2958)
+Library:
+    const: limit :int 10
+    counter :int 0
+    Settings:
+        width :int 2
+
+Other:
+    Tool:
+        value :int 3
+
+Use:
+    import: @Library @Other
+    return: int
+    get:
+        return: limit + Settings\width + Tool\value
+
+E115:
+    import: @layout
+    return: int
+    run:
+        differs :int 0
+        got :int Use\get()
+        if: got != 15
+            Platform.text_code\line("e115 limit width value, 10 2 3" (cast: (int) (got)))
+            differs := 1
+        return: differs

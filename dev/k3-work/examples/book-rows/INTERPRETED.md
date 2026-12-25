@@ -20,3 +20,7 @@ Refused, by the words:
 | an address of this form is not interpreted yet | e100 |
 
 Not measured: e085, e087, e105. e119 and e120 translate for longer than the 60 s of the count's runner when two go at once; with 600 s both give 0.
+
+Later the same day, kernel 212 (222390610):
+- e107 and e124 give 0 by the interpreter too (mac-opus's `choose(T)` and `required:` in code): 8 refused of the 89, not 10.
+- e115, a row since `../import-const` (the compiled way): the interpreter refuses it, `a name that no place of the method has is not interpreted yet`: it does not look into `import:` for a bare name. To be done by examples with the interpreter's other rows.

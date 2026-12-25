@@ -4,7 +4,7 @@
 import pathlib, sys
 
 where = pathlib.Path(sys.argv[1]) / "interpreter.lm2"
-text = where.read_text()
+text = open(where, newline="").read()
 
 old = "                    flow := Interpreter\\state_slot_to_int\\computed(state (cast: (@@) holder\\storage) + 2U)\n                else:\n"
 new = """                    value_at :@@ (cast: (@@) holder\\storage) + 2U
@@ -30,4 +30,4 @@ new = """                    value_at :@@ (cast: (@@) holder\\storage) + 2U
 """
 assert text.count(old) == 1, text.count(old)
 text = text.replace(old, new)
-where.write_text(text)
+open(where, "w", newline="").write(text)

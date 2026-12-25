@@ -12,7 +12,7 @@ dir=$(mktemp -d "$out/.commander.XXXXXXXX")
 trap 'rm -rf "$dir"' EXIT
 trap 'exit 1' INT TERM HUP
 mkdir -p "$dir/src/modules" "$dir/bin"
-for name in document tools playlist list shell terminal viewer; do
+for name in document syntax tools playlist list shell terminal viewer; do
     cp "$docs/$name.lm2" "$dir/src/modules/"
 done
 cp "$docs/ports/vterm.lm2" "$dir/src/modules/"

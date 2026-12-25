@@ -51,6 +51,11 @@ NcWindow:
         target :@char 0
         active :int 0
         reader :@ 0
+        ink :@char 0
+        inkSize :int 0
+        diagnostic :int 0
+        problemLine :int 0
+        problemColumn :int 0
         filename :@char 0
         editable :int 0
         full :int 0
@@ -527,6 +532,7 @@ NcWindow:
             State\reader := r
             State\editable := edit
             c.strcpy(State\filename path)
+            coloring\load()
             r\saved := r\focus
             r\oldTop := r\top
             r\mode := 3
@@ -546,6 +552,122 @@ NcWindow:
                     i += 1
                 count += 1
             return: i
+    # Read the current F3 document through CmdText, never by reopening a
+    # filename. Keep the original byte offsets across CRLF and a UTF-8 BOM.
+    coloring:
+        return: int
+        clear:
+            c.free(State\ink)
+            State\ink := 0
+            State\inkSize := 0
+            State\diagnostic := 0
+            return: 0
+        load:
+            coloring\clear()
+            suffix :@char c.strrchr(State\filename '.')
+            if: suffix = 0 || State\editable
+                return: 0
+            if: c.strcasecmp(suffix ".lm2") != 0 && c.strcasecmp(suffix ".lm3") != 0 && c.strcasecmp(suffix ".lmx") != 0
+                return: 0
+            length :longlong CmdText\progress\size()
+            if: length <= 0 || length > 1048576
+                return: 0
+            size :size_t (cast: (size_t) length)
+            data :@char (cast: (@char) c.malloc(size + 1U))
+            if: data = 0
+                return: 0
+            pos :int 0
+            while: pos < length
+                buf :@char CmdText\span\get(pos)
+                n :int CmdText\State\available
+                if: buf = 0 || n <= 0 || pos + n > length
+                    c.free(data)
+                    return: 0
+                c.memcpy(data + pos buf (cast: (size_t) n))
+                pos += n
+            data[pos] := 0
+            if: c.memchr(data 0 size) != 0
+                c.free(data)
+                return: 0
+            skip :size_t 0U
+            if: sourceText\bom(data)
+                skip := 3U
+            ink :@char (cast: (@char) c.calloc(size + 1U 1U))
+            if: ink != 0 && size > skip
+                line :size_t 0U
+                column :size_t 0U
+                State\diagnostic := MixaSyntax\source\paint(data + skip (size - skip) ink + skip @line @column)
+                State\problemLine := (cast: (int) line)
+                State\problemColumn := (cast: (int) column)
+                State\ink := ink
+                State\inkSize := pos
+            else:
+                c.free(ink)
+            c.free(data)
+            return: 0
+    sourceText:
+        s :@char
+        return: int
+        bom:
+            return: (s[0] & 255) = 239 && (s[1] & 255) = 187 && (s[2] & 255) = 191
+    palette:
+        role :char
+        return: int
+        # The low digit also selects a fallback on the ten-colour console.
+        color:
+            if: role = 'n'
+                return: 10
+            if: role = 'm'
+                return: 19
+            if: role = 'f'
+                return: 12
+            if: role = 'h' || role = 'g'
+                return: 17
+            if: role = 'c'
+                return: 16
+            if: role = 'd'
+                return: 29
+            if: role = 's'
+                return: 22
+            if: role = 'o'
+                return: 15
+            if: role = 'p'
+                return: 13
+            return: 0
+    sourceLine:
+        y :int
+        x :int
+        width :int
+        row :int
+        s :@char
+        start :int
+        style :int
+        return: int
+        paint:
+            if: row = 0 && State\editable = 0 && start < 3 && sourceText\bom(s)
+                start := 3
+            offset :longlong CmdText\line\start(row)
+            if: State\ink = 0 || offset < 0 || offset + (cast: (longlong) c.strlen(s)) > State\inkSize
+                c.nc_put(y x width style s + start)
+                return: 0
+            ink :@char State\ink + offset
+            c.nc_put(y x width 0 "")
+            while: width > 0 && s[start] != 0
+                role :char ink[start]
+                end :int start + 1
+                while: s[end] != 0 && ink[end] = role
+                    end += 1
+                saved :char s[end]
+                s[end] := 0
+                count :int c.nc_length(s + start)
+                if: count > width
+                    count := width
+                c.nc_put(y x count palette\color(role) s + start)
+                s[end] := saved
+                width -= count
+                x += count
+                start := end
+            return: 1
     reader:
         p :@Page
         return: int
@@ -591,14 +713,17 @@ NcWindow:
                     State\caretX := p\x + 6 + width
                     State\caretY := p\y + 1 + i
                 c.nc_put(p\y + 1 + i p\x 6 2 @digits[0])
-                c.nc_put(p\y + 1 + i p\x + 6 p\w - 6 style s + start)
+                sourceLine\paint((p\y + 1 + i) (p\x + 6) (p\w - 6) n s start style)
                 i += 1
             c.snprintf(s 16384U "%d:%d  ^G Find  F3 Expand  Esc Close" (row + 1) (col + 1))
+            if: State\diagnostic != 0
+                c.snprintf(s 16384U "Reader %d at %d:%d  ^G Find   Esc Close" State\diagnostic State\problemLine State\problemColumn)
             if: State\editable
                 c.snprintf(s 16384U "%d:%d  F2 Save  ^G Find  F3 Expand  Esc Close" (row + 1) (col + 1))
             c.nc_put(p\y + p\h - 1 p\x p\w 6 s)
             return: 1
         close:
+            coloring\clear()
             released :int CmdText\view\close()
             State\reader := 0
             State\full := 0
@@ -1519,6 +1644,7 @@ NcWindow:
                         State\active := 0
                     dirty := 1
             if: State\reader != 0
+                coloring\clear()
                 closed :int CmdText\view\close()
             if: State\phase != 0
                 aborted :int CmdFiles\drive\cancel()

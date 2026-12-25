@@ -1,0 +1,54 @@
+include: "<stdio.h>"
+include: "<string.h>"
+
+# Direct counterparts of source_view in validation/temporary/check.py.
+# Compare one role per Unicode scalar and also check all continuation bytes.
+SourceCheck:
+    sample:
+        text :@char
+        roles :@char
+        invalid :int
+        return: int
+        compare:
+            line :size_t 0U
+            column :size_t 0U
+            size :size_t c.strlen(text)
+            raw :[1025]char
+            ink :@char @raw[0]
+            if: size >= 1025U
+                return: 1
+            code :int MixaSyntax\source\paint(text size ink @line @column)
+            if: invalid
+                if: code = 0 || line = 0U
+                    return: 2
+            else:
+                if: code != 0 || line != 0U || column != 0U
+                    return: 3
+            i :size_t 0U
+            j :size_t 0U
+            while: i < size
+                if: roles[j] = 0 || ink[i] != roles[j]
+                    c.printf("role mismatch at byte %zu, scalar %zu\n" i j)
+                    return: 4
+                i += 1U
+                while: i < size && (text[i] & 192) = 128
+                    if: ink[i] != roles[j]
+                        return: 5
+                    i += 1U
+                j += 1U
+            return: roles[j] != 0
+    main:
+        return: int
+        run:
+            text :@char "Глава:\r\n    ёж :int 42 # comment\r\n    note: \"😀\" # text\r\n"
+            roles :@char "hhhhhp      nn pnnn mm ccccccccc      hhhhp sss cccccc  "
+            if: SourceCheck\sample\compare(text roles 0)
+                return: 10
+            if: SourceCheck\sample\compare("input:\n    value := call(42\n" "hhhhhp     nnnnn oo ffffpmm " 1)
+                return: 11
+            if: SourceCheck\sample\compare("input:\n    ⛳ :int 5\n" "hhhhhp     n pnnn m " 0)
+                return: 12
+            if: SourceCheck\sample\compare("row:\n    a :: @Row\n    x := c.sqrt(4)\n" "hhhp     g oo onnn     n oo ddddddpmp " 0)
+                return: 13
+            c.puts("PASS: Reader diagnostics, CRLF, UTF-8 byte ranges and ten source roles")
+            return: 0

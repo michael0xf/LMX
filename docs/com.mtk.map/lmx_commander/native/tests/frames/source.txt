@@ -1,0 +1,20 @@
+Left         Files         Commands      Terminals    Tools         Options       Right
+>
+/demo/Left                                      View  /demo/Left/view.lm2
+  1 /..                                             1 Глава:
+  2  view.lm2                                       2     ёж :int 42 # comment
+  3  view.lm3                                       3     note: "😀 " # text
+  4  view.lmx                                       4
+  5  view.txt
+  6  x.lm2
+  7  y.LM3
+  8  z.lmx
+
+
+
+
+
+
+
+ 2 / 8  LMX Commander                           1:1  ^G Find  F3 Expand  Esc Close
+1 Help   2 Menu    3 View   4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  10 Quit

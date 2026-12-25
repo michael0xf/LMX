@@ -1,6 +1,6 @@
 Left         Files         Commands      Terminals    Tools         Options       Right
 >
-Результат  0.3                                  /demo/Right
+Left > Tools > Результат  0.3                   /demo/Right
   1  Продолжить с результатом                     1 /..
   2  Изменить выражение                           2  10.MP3
   3  Новое выражение                              3  2.mp3
@@ -16,5 +16,5 @@ Left         Files         Commands      Terminals    Tools         Options     
 
 
 
- 1 / 3  LMX Commander                            1 / 4  LMX Commander
+ 1 / 3  LMX Commander                            1 / 4  LMX Commander  Alt+B Bookmark  Alt+T
 1 Help   2 Menu    3 View   4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  10 Quit

@@ -1,6 +1,6 @@
 Left         Files         Commands      Terminals    Tools         Options       Right
 >
-/demo/Left                                      /demo/Right
+a > tree > /demo/Left > Выделения               /demo/Right
   1 /..                                           1 /..
   2 *tree                                         2 *other
   3  single

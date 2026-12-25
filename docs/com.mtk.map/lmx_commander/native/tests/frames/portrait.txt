@@ -1,6 +1,6 @@
 Top     Files   Cmd     Terms   Tools   Options Bottom
 >
-/demo/Left
+Left > Входящие > /demo/Left > Tools
   1 /..
   2 /Входящие
   3  заказ.lmx

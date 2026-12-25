@@ -18,10 +18,10 @@ LMX_LEFT="$PWD" LMX_RIGHT="$PWD/docs" ./lmx_commander
 In this example the panels show `Left` and `Right`. The cursor is on `заказ.lmx`. Press **F5**. A prompt appears in the middle of the [screen](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/copy.txt).
 
 ```text
-
 Keyboard  COPY
 /demo/Left/заказ.lmx
 /demo/Right/заказ.lmx
+Y Confirm   Esc Cancel
 ```
 
 Check both names. Press **Y** to start copying or **Esc** to cancel. If a path is cut off, enlarge the terminal. On error, correct the cause and press **R** to retry or **S** to skip the current entry. Commander lists skipped entries when the operation ends.
@@ -71,7 +71,7 @@ Choose **Selections** from the panel menu. The list shows selected [paths](readi
 In the terminal press **Alt+M** to open the [current selection](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/collection.txt). A plus sign marks an included path and a minus sign marks an exception. Here `again` is the only file copied from `tree/a`. Use **↑** and **↓** in the [confirmation prompt](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/group.txt) to inspect each path.
 
 ```text
-Выделения                                       /demo/Right
+tree > a > tree > Left > Tools > Выделения      /demo/Right
   1 +/demo/Left/tree                              1 /..
   2 +/demo/Left/tree/a/again                      2 *other
   3 +/demo/Left/single
@@ -89,9 +89,11 @@ For example, select `reply.lmx` on the right. After opening the file, press **Ct
 
 The **Expand** button in the viewer extends the text across both panels. Press **Esc** to restore the previous size at the same position in the text. Press **Esc** again to close the viewer and return to the original list.
 
-The **all** button extends the search to documents in the histories of both panels. Select a result to open the document at the matching text.
+In the terminal, press **Ctrl+G**, type the text and press **Tab** to list matches in files viewed on either panel. Select a line and press **Enter**. Save any edits before switching to a different file. The graphical window uses the **all** button to search the history.
 
-The header of each panel records the navigation history, including menu choices. **Ctrl+B** goes back one step and **Ctrl+F** goes forward. After a step back, the later entries remain available in a lighter colour. Opening a different document from that point replaces the rest of the path.
+To find a filename, choose **Find names** in a panel menu. Press **Enter** to search the current directory or **Tab** to include both directories. Selecting a result moves the cursor to its name. Press **Enter** again to open it. You can also use **Ctrl+G** to find a menu entry by its caption.
+
+The header of each panel records the [navigation history](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/trail.txt), including menu choices. **Ctrl+B** goes back one step and **Ctrl+F** goes forward. After a step back, the later entries remain available in a lighter colour. Opening a different document from that point replaces the rest of the path.
 
 [![After returning to the directory, reply.lmx remains in the panel header.](../docs/com.mtk.map/lmx_commander/lmx-commander-history.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-history.png)
 
@@ -194,9 +196,11 @@ One control line above the list shows the filename, position slider, elapsed tim
 
 ### Notepad, archives and processes
 
-**Notepad** keeps a note in memory for the duration of the session. Close and reopen Notepad to return to the note.
+In **Notepad**, press **Insert** and type a line. **Enter** stores it and **Esc** cancels the edit. Open Notepad on the other panel as well. Both panels share the notes and each keeps its own cursor position. The notes are discarded when you quit Commander.
 
 To inspect an archive, place the cursor on a ZIP file and choose **Tools → ZIP archives**. The panel lists its contents without extracting the files.
+
+In the terminal, **Commands → Operation plans** lists the plans you confirmed. Each operation reports its outcome when it finishes. **Share → Copy path to terminal** inserts the selected filename into an empty command line, quoting it for the shell.
 
 Use **Processes** to enter a command, review the command history and terminal output, open a [separate terminal](#terminal) or return to a [running program](#bookmarks).
 
@@ -231,6 +235,10 @@ Directories, menus, dialog boxes and text share one format. The viewer displays 
 In the [window description](../docs/com.mtk.map/lmx_commander/layout.lmx), the top menu and function keys are two button bars. Between them a `workspace` item groups the two panels and the terminal. You can insert the same item in any list, for instance between two paragraphs.
 
 Choose **F2 → Nested document**. In the [example](../docs/com.mtk.map/lmx_commander/example.lmx), the first and fourth entries are text. A button bar takes the place of row 2 and another workspace takes the place of row 3. The lists inside it each start at 1.
+
+In the terminal, open the document [on both panels](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/nested.txt). Press **Enter** on row 3 and then **Ctrl+O**. Run `echo Микс` in the nested terminal. Press **Esc** to return control to the outer window. The second instance has its own log without that command.
+
+The graphical window shows the same document below.
 
 [![A document containing a second workspace on the left. On the right, the search has highlighted MixPath in the source file.](../docs/com.mtk.map/lmx_commander/lmx-commander.png)](../docs/com.mtk.map/lmx_commander/lmx-commander.png)
 

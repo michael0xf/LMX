@@ -1,6 +1,6 @@
 Left         Files         Commands      Terminals    Tools         Options       Right
 >
-MP3-плеер                                       /demo/Right
+Left > Tools > MP3-плеер                        /demo/Right
   1 >2.mp3                                        1 /..
   2  10.MP3                                       2  10.MP3
                                                   3  2.mp3
@@ -16,5 +16,5 @@ MP3-плеер                                       /demo/Right
 
 
 
-= 2.mp3                 [*----------] 0:00/0:06  1 / 4  LMX Commander
+= 2.mp3                 [*----------] 0:00/0:06  1 / 4  LMX Commander  Alt+B Bookmark  Alt+T
 1 Help   2 Menu    3 View   4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  10 Quit

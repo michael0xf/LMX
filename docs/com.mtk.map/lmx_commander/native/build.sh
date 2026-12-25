@@ -16,7 +16,7 @@ for name in document tools playlist list shell terminal viewer; do
     cp "$docs/$name.lm2" "$dir/src/modules/"
 done
 cp "$docs/ports/vterm.lm2" "$dir/src/modules/"
-for name in window sessions tools_ui operations api text; do
+for name in window sessions marks tools_ui operations api text; do
     cp "$here/$name.lm2" "$dir/src/modules/"
 done
 # Keep the original UTF-8 bytes. The LMX Reader interprets these on startup.

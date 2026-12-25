@@ -1,0 +1,20 @@
+Left         Files         Commands      Terminals    Tools         Options       Right
+>
+Выделения                                       /demo/Right
+  1 +/demo/Left/tree                              1 /..
+  2 +/demo/Left/tree/a/again                      2 *other
+  3 +/demo/Left/single
+  4 -/demo/Left/tree/a
+  5  Снять все
+  6  F5  Копировать в другую панель
+  7  Копировать сюда
+  8  F6  Переместить
+  9  F8  Удалить
+ 10  Продолжить  CALC
+ 11  Назад
+
+
+
+
+3 selected   Ins Toggle   Esc Back              1 selected   Alt+M List
+1 Help   2 Menu    3 View   4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  10 Quit

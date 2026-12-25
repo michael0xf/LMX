@@ -1,5 +1,22 @@
 # Methods nobody calls: kernel 214 → kernel 216 (helper, 25 December 2026)
 
+> **STATUS: WITHDRAWN. Do not lay any patch from this folder.** The 46 removals were checked only by generations,
+> and equal generations show only that the TOOL does not call a method. The kernel's text goes into every PROGRAM,
+> and the programs, tests and forms the translator writes for them call methods the tool never needs.
+>
+> Verified refusals in Opus's trial t241 (all 46 removals on 216): 22 cases hold `a form is not written yet` in their
+> `tool.out`; the `tool.err` files are empty. Refused names that are removal rows, with their refusal lines: `watch` 9,
+> `stages` 8, `allocation` 8, `fields` 4, `bind` 3, `exit` 1. Refusals whose names are not removal rows, not yet
+> explained: `array_library_array <x>` and `an Array actual ...` (the removed method behind them is not identified),
+> and `graph_place_read base|text|file` (4 lines; no removal row carries these names).
+>
+> A right list needs, for each method: (1) no caller in the tool; (2) no caller in lmx-dev/kernel-3/tests, programs,
+> lmx-dev/libraries and docs/runtime_server; (3) its name not written as text in the translator; (4) a whole acceptance
+> table green without it. Finder's four-column check (RIGHT-LIST-CHECK-20261225.tsv): 21 rows are clean on all four
+> columns; `watch` is one of them and is refused by the trial, so 20 remain candidates: rows 13, 15, 17, 27, 29, 40, 41,
+> 42, 52, 56, 57, 58, 59, 69, 80, 83, 95, 97, 98, 100. Condition (4) is not yet run on them. Until a list passes (4),
+> the MANIFEST and both patches are a proposal, not a removal.
+
 Base: kernel 214, commit 94b9d978d. Source of the candidates: finder's sweep
 (dev/k3-work/finder/UNCALLED-214-REFS-20261225.tsv, 96 rows: 77 NO-REF, 19 REF; the file column
 comes from dev/k3-work/finder/UNCALLED-20261225.tsv, same row numbers).

@@ -15,4 +15,4 @@ By the second count: choose_kept_type, required_supplied, root_for_forms, root_u
 
 LEFT: choose_operation. `type(c + i)` with c of wchar_t and i of int is told as wchar_t, and in C it is int; one rule (Static) serves the count of constants too, so it is not touched here without a look at the translator.
 
-PROOF (RP16): running, not ended.
+PROOF (RP16, macOS, 25 December, over 0e2ced3a1 with ../suffix-type, by the short way): generations equal; the C and text of main by the two tools the same; 145 cases asked, 145 passed. On Linux opus ran 98 of 98 with both.

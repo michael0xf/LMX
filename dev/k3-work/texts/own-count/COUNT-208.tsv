@@ -68,7 +68,7 @@ stored_no_operand	0	same
 absent_places	0	same
 c_words	0	same
 shape_input	0	same
-pair	0	slow
+pair	0	same
 pointer_model	0	same
 disabled_places	0	same
 occurrences	0	same
@@ -304,8 +304,8 @@ unset_locals_65	0	same
 unset_locals_96	0	same
 test_override_rev	3	not measured		not translated: tool: the check of the build positive returned 0: the build stops
 valued_path_read	0	same
-endturn_deep	0	turn ended
-endturn_past_catch	0	turn ended
+endturn_deep	0	same
+endturn_past_catch	0	same
 endturn_not_reached	9	same
 array_other_type	0	same
 running_endless	0	not measured		not translated: the name is declared more than once at this level; write (i)name Thread
@@ -315,7 +315,7 @@ running_operation	0	not measured		not translated: the name is declared more than
 running_answer	0	same
 array_fill	0	same
 array_block_copy	0	same
-mail_admit_ends	0	turn ended
+mail_admit_ends	0	same
 mail_admit_posts	0	same
 mail_admit_takes	0	same
 mail_admit_skips	0	same
@@ -326,7 +326,7 @@ group_pointer_takes_array	0	same
 choose_uint_or_ulong	0	same
 platforms_same	0	same
 omitted_under_shadow	0	same
-turn_lent_root	0	turn ended
+turn_lent_root	0	same
 platforms_operation	0	same
 choose_operation	0	refused	texts	a call of what is not one method of the program is not interpreted yet
 dl_07_dyn_longer	0	same
@@ -371,8 +371,8 @@ p6_address_dump	0	same
 immutable_frame_copy	83	same
 group_fill	0	same
 mail_own_word	0	same
-root_turns_three	3	turn ended
-success_write	0	turn ended
+root_turns_three	3	same
+success_write	0	ends the process, with the exit of the table
 success_local	5	same
 door_input	0	same
 signature_inline	0	refused	texts	a declared value is named before it is computed at the call
@@ -384,12 +384,12 @@ bell	0	same
 root_read	0	not measured		not translated: a form is not written yet: name limit
 root_write	0	not measured		not translated: a form is not written yet: name k
 root_hidden	0	same
-keep_count	3	turn ended
-keep_bare	1	turn ended
+keep_count	3	same
+keep_bare	1	same
 book_e105	0	not measured		not translated: a form is not written yet: name pixel
 post_form	0	same
 throws_copy_operator	21	same
-keep_outer	1	turn ended
+keep_outer	1	same
 array_literal	0	same
 signature_literal	0	same
 required_supplied	12	refused	texts	a call of what is not one method of the program is not interpreted yet
@@ -398,7 +398,7 @@ exchange_loop	0	same
 common_table	0	same
 root_once	0	not measured		not translated: a form is not written yet: name k
 root_slot	0	not measured		not translated: a form is not written yet: name k
-two_threads	0	turn ended
+two_threads	0	same
 sljit_wide	0	refused	mac	a value of this TYPE from a call of C is not interpreted yet
 shared_ref_5	0	same
 include_inside	0	same
@@ -406,12 +406,12 @@ include_unreached	0	same
 own_service	0	same
 root_service	8	not measured		not translated: the name is declared more than once at this level; write (i)name Thread
 own_thread	0	not measured		not translated: the name is declared more than once at this level; write (i)name Thread
-post_named	0	turn ended
+post_named	0	same
 dot_call	0	same
 native_rows_call	0	refused	mac-numbers	the library of this method is not among the components of the build (packages: numbers): Decimal
 block_defaults	0	same
 dot_own_thread	0	not measured		not translated: the name is declared more than once at this level; write (i)name Thread
-post_values	0	turn ended
+post_values	0	same
 shared_ref_1	0	same
 shared_ref_2	0	same
 shared_ref_3	0	same
@@ -422,12 +422,12 @@ book_g023	0	same
 root_int_block	0	same
 dot_import	0	same
 root_int_write	0	same
-post_undelivered	0	turn ended
-post_result	0	turn ended
-post_catch	0	turn ended
+post_undelivered	0	same
+post_result	0	same
+post_catch	0	same
 shared_ref_4	0	same
 root_call	0	not measured		not translated: a form is not written yet: call_method sumPtr
-post_graphs	0	turn ended
+post_graphs	0	same
 book_e085	0	not measured		not translated: a form is not written yet: call_method sumPtr
 book_e087	0	not measured		not translated: a form is not written yet: call_method chosen
 decimal_signs	0	same
@@ -436,16 +436,16 @@ decimal_values	0	same
 decimal_compare	0	same
 power_check	0	same
 operator_branches	0	same
-post_timeout	0	turn ended
+post_timeout	0	same
 root_kernel_name	0	not measured		not translated: a form is not written yet: call_method chosen
 decimal_compare_signs	0	same
 catalogue_calls_start	0	same
 rows_interpreted	0	refused	texts	a name that no place of the method has is not interpreted yet
 at_group_input	0	same with 209		the running program holds no machine code of a method whose address is taken as `@`: go
 lmx_field	0	same
-post_catch_values	0	turn ended
-model_input	0	turn ended
-hex_reader	0	slow
+post_catch_values	0	same
+model_input	0	same
+hex_reader	0	same
 decimal_beside_int	0	same
 choose_kept_type	0	refused	texts	a call of what is not one method of the program is not interpreted yet
 sizeof_array	0	same
@@ -460,29 +460,29 @@ type_formal_condition	0	same
 type_formal_local	0	same
 type_return_and_named	0	same
 type_word_places	0	same
-post_actual_fails	0	turn ended
-post_interpreted	0	turn ended
+post_actual_fails	0	same
+post_interpreted	0	same
 linear_grouping	0	same
 root_book_e072	0	same
 root_through	0	same
 type_word_names	0	same
-post_open_wait	0	turn ended
+post_open_wait	0	same
 memory_returned	0	same
 local_decimal	0	same
 type_word_input	0	same
 path_through_root	0	same
 linear_own	0	same
 root_through_own	0	same
-post_several	0	turn ended
+post_several	0	same
 decimal_places	0	same
 decimal_case_array	0	same with 209		a call of what is not one method of the program is not interpreted yet
-post_nine	0	turn ended
-post_made_inside	0	turn ended
+post_nine	0	same
+post_made_inside	0	same
 type_of_primitive	0	refused	texts	a read of a place that holds no value
 decimal_from_int	0	same
 thread_names	0	not measured		not translated: the name is declared more than once at this level; write (i)name Thread
-post_main	0	turn ended
-post_main_fails	0	turn ended
+post_main	0	same
+post_main_fails	0	same
 decimal_int_sign	0	same
 power_signs	0	same
 layout_import	0	same
@@ -493,15 +493,15 @@ power_fold_constants	0	same
 power_real	0	same
 root_until_fence	0	same
 root_until_method	0	same
-door_turns	0	turn ended
+door_turns	0	same
 control_calls_c04	0	same
 control_calls_c20	0	not measured		not translated: a form is not written yet: an operation whose operands only a conversion joins p
 control_calls_c21	0	not measured		not translated: a form is not written yet: an operation whose operands only a conversion joins p
 decimal_bare_operands	0	same
 catalogue_text	0	same
-post_bare_number	0	turn ended
-post_ends_native	0	turn ended
-post_ends_turn	0	turn ended
+post_bare_number	0	same
+post_ends_native	0	same
+post_ends_turn	0	same
 pointer_field_initial	0	same
 type_from_actual	0	refused	mac-numbers	a written number with a fraction is decimal, which the interpreter does not hold yet
 array_pointer	0	same
@@ -520,7 +520,7 @@ decimal_fold_quantum	0	same
 decimal_field_minus	0	same
 interpreter_inputs	0	same
 iterate_named	0	refused	mac-sonnet	an expression of this form is not interpreted yet
-post_native_made	0	turn ended
+post_native_made	0	same with address-row
 type_of_value	0	same
 interpreter_pointers	0	same
 root_list_call	0	same with 209		a value that is no number is not interpreted yet
@@ -562,7 +562,7 @@ root_group_three	0	same with 209		an assignment of this form is not interpreted 
 interpreter_owner	0	same
 root_book_p_e099	0	same
 interpreter_parent	0	same
-interpreter_stopped	0	turn ended
+interpreter_stopped	0	ends the process, with the exit of the table
 bigint_signs	0	same
 bigint_add_sub	0	refused	mac-numbers	an operation with no value
 bigint_mul	0	same
@@ -587,9 +587,9 @@ interpreter_number	0	same
 bigint_integers	0	same
 path_written_head	0	same
 interpreter_context	0	other value		14 for 0
-copy_path_inside	0	turn ended
-copy_path_outside	2	turn ended
-copy_path_block	0	turn ended
+copy_path_inside	0	same
+copy_path_outside	2	same with address-row
+copy_path_block	0	same
 c_call_strcmp	0	same
 c_call_strstr	0	same
 c_call_printf_int	0	same
@@ -647,7 +647,7 @@ context_callback_same_name	7	same
 context_forward	0	same
 context_chain_through	9	same
 context_chain_line	21	same
-copy_path_stored	0	turn ended
+copy_path_stored	0	same
 interpreter_steps	0	same
 to_lmx_forward	0	same
 context_missing_unused	7	same

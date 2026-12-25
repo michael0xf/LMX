@@ -1789,3 +1789,32 @@ translator keeps packages in the own text, counted from kernel_end like the prog
 did (464 alike). Agreed: a package is what the program connected; the doubt is struck from the rule. The 49 not
 built for package flags are judged by the acceptance. Coming by the author's rule of today: a package is one file
 and one root cell named by the file — the numbering changes by count only.
+
+**Section 47, continued (25 Dec, speed's runs; D, mine).** The proof by count of the interpreter's new check, old
+deciding: parser_random 1 197 328 asks, 0 lost «changed»; 63 interpreter rows and some 80 wrapped rows 0. With the
+FINAL check (levels' names only): one disagreement, interpreter_kept, the text with `changed(4)` — machine code
+renames the atom `value` of `return: value` deep in the code of `read\of` to `other` between two calls of one turn;
+the row expects 508 (5, then 8) and passes. speed's correction of my design, to the stricter side: no counter of
+renames — a nameless record named by machine code is a FIRST bind of an old record, so the levels' names are
+compared whenever `binds` moved; only `forgets` is new. iterate_book segfaults by main's tool too: a red row for
+Opus.
+Ruled: the split stands, the method's own names are not re-read within the turn (book :3343, the time of an
+executable edit before the boundary is unspecified; the row asserts more than the book gives). But «passes, not
+read why» is no proof. My reading, to be confirmed by speed from the code: execution walks the cells as they stand
+and looks the new atom up; the kept list of outer names is only an aid for the entry. Owed by reading: (1) what the
+interpreter does on a free name the kept list lacks — the ordinary lexical look-up, with method and lines; (2) that
+nothing kept can dangle after such an edit (interned names, not addresses of code cells). Also owed: walk_check,
+float_printer, fold_random_gen to their end; haiku's three cases; no reuse of arena memory a head may point at
+inside a turn but by collection, revert and join; parser_random before and after.
+
+**Section 47, settled by reading (speed, 25 Dec; I opened main's interpreter.lm2 :390, :681-683 for the pair).**
+A bare name the kept list does not bind is read by the ordinary look-up: `selected`, then
+`state_name_to_ref_ref\visible` (frames and links), then `declared_in_graph` (the lexical climb along the groups'
+record cells); the bare write does the same pair. So the third text of interpreter_kept passes by design and keeps
+508. Nothing kept points into the method's own code (heads and opens are record cells of the levels above, labels
+are interned names) — speed's reading, not opened by me.
+The one difference a stale list makes, and it is a different VALUE: a word newly named in the code that an outer
+level holds under `context:` gets no caller's link until the list is made anew, so in the same turn it reads the
+lexical place; from the next turn, the caller's. Inside the turn that is the book's unspecified time (:3343). Owed:
+a row ACROSS the boundary (rename in one turn, read in the next, the caller's place for the context name) — the
+proof that «next turn» is kept.

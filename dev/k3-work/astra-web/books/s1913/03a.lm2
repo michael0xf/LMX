@@ -1,0 +1,9 @@
+Source:
+    x :int 11
+Alias:
+    link: Source
+Probe:
+    return: int
+    run:
+        Source\x := 17
+        return: Alias\link\x

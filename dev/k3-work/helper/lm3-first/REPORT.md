@@ -59,7 +59,8 @@ Python output on the three states, kept in `baseline/`:
 
 - clean: `spec manifest stale: 0 []`, exit 0 (`python-clean.out`)
 - stale (one line appended to `ARRAY_EXPRESSIONS.en.md`): `spec manifest stale: 1 ['ARRAY_EXPRESSIONS.en.md']`, exit 1 (`python-stale.out`)
-- after `fix`: `spec manifest stale: 1 [...]`, exit 0 (`python-fix.out`); the manifest's change is 13 lines of `fix.diff`
+- after `fix`: `spec manifest stale: 1 [...]`, exit 0 (`python-fix.out`); the manifest's real change is two lines of one entry,
+  `bytes` 24261 to 24291 and the `sha256` of `ARRAY_EXPRESSIONS.en.md`; `fix.diff` shows them with their context
 - after `fix`, checked again: `spec manifest stale: 0 []`, exit 0 (`python-after-fix.out`)
 
 LM3 output on these states: none.

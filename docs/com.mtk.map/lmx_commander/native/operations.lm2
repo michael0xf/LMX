@@ -16,6 +16,9 @@ CmdFiles:
         path :@ 0
         stream :@ 0
         buffer :@char 0
+        before :longlong 0
+        names :@char 0
+        skipped :int 0
     ---
     progress:
         return: longlong
@@ -23,6 +26,46 @@ CmdFiles:
             return: CmdFiles\State\bytes
         files:
             return: CmdFiles\State\files
+    # Keep at most 32 names and a scratch slot for the current error. Count
+    # all skips. The path is relative to the parent of the selected entry.
+    report:
+        index :int
+        return: @char
+        name:
+            if: index = -1
+                return: CmdFiles\report\capture(32)
+            if: index < 0 || index >= 32 || index >= CmdFiles\State\skipped || CmdFiles\State\names = 0
+                return: 0
+            return: CmdFiles\State\names + index * 4096
+        capture:
+            p :@c.CmdFsPath (cast: (@c.CmdFsPath) CmdFiles\State\path)
+            if: p = 0 || index < 0 || index > 32
+                return: 0
+            if: CmdFiles\State\names = 0
+                CmdFiles\State\names := (cast: (@char) c.calloc(33U 4096U))
+                if: CmdFiles\State\names = 0
+                    return: 0
+            buf :@char CmdFiles\State\names + index * 4096
+            buf[0] := 0
+            used :int 0
+            if: CmdFiles\State\phase = 4
+                p := p\up
+            while: p != 0
+                part :@char p\source
+                if: CmdFiles\State\action = 7
+                    part := p\target
+                n :int (cast: (int) c.strlen(part))
+                if: n + used + 2 > 4096
+                    return: buf
+                if: used > 0
+                    c.memmove((buf + n + 1) buf (used + 1))
+                    buf[n] := '/'
+                    used += 1
+                c.memcpy(buf part n)
+                used += n
+                buf[used] := 0
+                p := p\up
+            return: buf
     result:
         code :int
         return: int
@@ -51,6 +94,8 @@ CmdFiles:
         start:
             if: CmdFiles\State\path != 0
                 return: CmdFiles\State\status
+            CmdFiles\drive\clear()
+            CmdFiles\State\kind := 0
             CmdFiles\State\action := action
             CmdFiles\State\files := 0
             CmdFiles\State\bytes := 0
@@ -67,7 +112,7 @@ CmdFiles:
                 if: rc < 0
                     return: CmdFiles\result\stop(rc)
                 rc := c.cmd_fs_stat(p)
-                if: rc < 0
+                if: rc < 0 && rc != -c.ENOENT && rc != -c.EACCES
                     return: CmdFiles\result\stop(rc)
                 CmdFiles\State\kind := rc
             if: action != 8
@@ -75,7 +120,31 @@ CmdFiles:
                 if: rc < 0
                     return: CmdFiles\result\stop(rc)
             CmdFiles\State\phase := 1
+            if: action != 7 && CmdFiles\State\kind < 0
+                CmdFiles\State\phase := 5
             CmdFiles\State\status := 1
+            return: 1
+    # Same no-replacement contract for moving a regular file and publishing
+    # a completed private copy. Never fall back to plain rename or truncate.
+    rename:
+        src :int
+        source :@char
+        dst :int
+        target :@char
+        regular :int
+        return: int
+        exclusive:
+            if: c.renameat2(src source dst target c.RENAME_NOREPLACE) = 0
+                return: 0
+            e :int c.errno
+            if: e != c.EINVAL && e != c.EOPNOTSUPP && e != c.ENOSYS
+                return: 0 - e
+            if: regular = 0
+                return: -c.ENOTSUP
+            if: c.linkat(src source dst target 0) != 0
+                return: 0 - c.errno
+            # Both names now refer to one file. The caller checks identity
+            # before removing the old name and can retry just that step.
             return: 1
     node:
         p :@c.CmdFsPath
@@ -105,6 +174,8 @@ CmdFiles:
         # The next iteration reads a sibling, or terminates at the root.
         done:
             CmdFiles\State\files += 1
+            return: CmdFiles\node\advance(p)
+        advance:
             if: p\up = 0
                 return: 0
             CmdFiles\State\phase := 4
@@ -117,16 +188,80 @@ CmdFiles:
                 parent :@c.CmdFsPath c.cmd_fs_close(p)
                 CmdFiles\State\path := parent
                 if: CmdFiles\State\action = 8
-                    rc := c.cmd_fs_remove(parent 1)
-                    if: rc < 0
-                        return: rc
+                    CmdFiles\State\phase := 6
+                    return: 1
                 return: CmdFiles\node\done(parent)
-            rc := c.cmd_fs_stat(p)
+            CmdFiles\State\phase := 5
+            return: 1
+        # On permission repair or a temporarily missing name, refresh the
+        # source version only for an explicit copy retry of the same inode.
+        refresh:
+            s :c.CmdFsStat
+            if: c.fstatat(p\src p\source @s c.AT_SYMLINK_NOFOLLOW) < 0
+                return: 0 - c.errno
+            if: c.cmd_fs_id(@s @p\entry) = 0
+                return: -c.ESTALE
+            p\entry := s
+            CmdFiles\State\phase := 1
+            return: 1
+        inspect:
+            rc :int c.cmd_fs_stat(p)
             if: rc < 0
                 return: rc
             CmdFiles\State\kind := rc
             CmdFiles\State\phase := 1
             return: 1
+        # Phase 6 removes an exhausted directory. Phase 7 finishes an EXDEV
+        # move. Phase 8 follows linkat; the link has changed the ctime.
+        remove:
+            rc :int 0
+            if: CmdFiles\State\phase = 8 || CmdFiles\State\phase = 7
+                # A pause after linkat/publication must not let a third
+                # party take the destination and make us erase the source.
+                now :c.CmdFsStat
+                if: c.fstatat(p\dst p\target @now c.AT_SYMLINK_NOFOLLOW) < 0
+                    return: 0 - c.errno
+                if: CmdFiles\State\phase = 8
+                    if: c.cmd_fs_id(@now @p\entry) = 0
+                        return: -c.ESTALE
+                else:
+                    stream :@c.CmdFsFile (cast: (@c.CmdFsFile) CmdFiles\State\stream)
+                    if: c.cmd_fs_id(@now @stream\entry) = 0
+                        return: -c.ESTALE
+            if: CmdFiles\State\phase = 8
+                rc := c.cmd_fs_same(p 0)
+                if: rc = 0 && c.unlinkat(p\src p\source 0) != 0
+                    return: 0 - c.errno
+            else:
+                rc := c.cmd_fs_remove(p (CmdFiles\State\phase = 6))
+            if: rc < 0
+                return: rc
+            return: CmdFiles\node\done(p)
+        skip:
+            if: CmdFiles\State\skipped < 32
+                CmdFiles\report\capture(CmdFiles\State\skipped)
+            CmdFiles\State\skipped += 1
+            if: CmdFiles\State\phase = 4
+                p := c.cmd_fs_close(p)
+                CmdFiles\State\path := p
+            return: CmdFiles\node\advance(p)
+        link:
+            rc :int CmdFiles\drive\reserve()
+            if: rc < 0
+                return: rc
+            buf :@char CmdFiles\State\buffer
+            n :int (cast: (int) c.readlinkat(p\src p\source buf 65536U))
+            if: n < 0
+                return: 0 - c.errno
+            if: n >= 65536
+                return: -c.ENAMETOOLONG
+            buf[n] := 0
+            rc := c.cmd_fs_same(p 1)
+            if: rc < 0
+                return: rc
+            if: c.symlinkat(buf p\dst p\target) != 0
+                return: 0 - c.errno
+            return: CmdFiles\node\done(p)
         begin:
             action :int CmdFiles\State\action
             rc :int 0
@@ -139,7 +274,10 @@ CmdFiles:
             if: rc < 0
                 return: rc
             if: action = 6
-                rc := c.cmd_fs_move(p)
+                rc := CmdFiles\rename\exclusive(p\src p\source p\dst p\target (CmdFiles\State\kind = 1))
+                if: rc = 1
+                    CmdFiles\State\phase := 8
+                    return: 1
                 if: rc = 0
                     return: CmdFiles\node\done(p)
                 # Cross-volume copy + unlink is safe only for a regular file.
@@ -153,8 +291,10 @@ CmdFiles:
                 if: rc < 0
                     return: rc
                 return: CmdFiles\node\done(p)
+            if: CmdFiles\State\kind = 3
+                return: CmdFiles\node\link(p)
             if: CmdFiles\State\kind != 1
-                return: -c.ENOTSUP
+                return: CmdFiles\node\skip(p)
             rc := c.cmd_fs_vacant(p)
             if: rc < 0
                 return: rc
@@ -163,6 +303,7 @@ CmdFiles:
                 return: -c.ENOMEM
             stream\input := -1
             stream\output := -1
+            CmdFiles\State\before := CmdFiles\State\bytes
             CmdFiles\State\stream := stream
             rc := c.cmd_fs_input(p stream)
             if: rc < 0
@@ -174,12 +315,10 @@ CmdFiles:
             return: 1
         transfer:
             stream :@c.CmdFsFile (cast: (@c.CmdFsFile) CmdFiles\State\stream)
+            ready :int CmdFiles\drive\reserve()
+            if: ready < 0
+                return: ready
             buf :@char CmdFiles\State\buffer
-            if: buf = 0
-                buf := (cast: (@char) c.malloc(65536U))
-                if: buf = 0
-                    return: -c.ENOMEM
-                CmdFiles\State\buffer := buf
             n :int c.cmd_fs_read(stream buf 65536)
             if: n < 0
                 return: n
@@ -201,24 +340,70 @@ CmdFiles:
             rc :int c.cmd_fs_same(p 1)
             if: rc < 0
                 return: rc
-            rc := c.cmd_fs_publish(p CmdFiles\State\stream)
-            if: rc < 0
-                return: rc
-            c.cmd_fs_release(p CmdFiles\State\stream)
-            CmdFiles\State\stream := 0
-            if: CmdFiles\State\action = 6
-                rc := c.cmd_fs_remove(p 0)
+            stream :@c.CmdFsFile (cast: (@c.CmdFsFile) CmdFiles\State\stream)
+            if: c.cmd_fs_ours(p stream) = 0
+                return: -c.ESTALE
+            if: CmdFiles\State\phase = 3
+                rc := CmdFiles\rename\exclusive(p\dst stream\work p\dst p\target 1)
                 if: rc < 0
                     return: rc
+                if: rc = 1
+                    CmdFiles\State\phase := 9
+                    return: 1
+            else:
+                if: c.unlinkat(p\dst stream\work 0) != 0
+                    return: 0 - c.errno
+            name :@char stream\work
+            name[0] := 0
+            if: CmdFiles\State\action = 6
+                CmdFiles\State\phase := 7
+                return: 1
+            c.cmd_fs_release(p stream)
+            CmdFiles\State\stream := 0
             return: CmdFiles\node\done(p)
     drive:
         return: int
+        reserve:
+            if: CmdFiles\State\buffer = 0
+                CmdFiles\State\buffer := (cast: (@char) c.malloc(65536U))
+                if: CmdFiles\State\buffer = 0
+                    return: -c.ENOMEM
+            return: 0
+        skipped:
+            return: CmdFiles\State\skipped
+        clear:
+            c.free(CmdFiles\State\names)
+            CmdFiles\State\names := 0
+            CmdFiles\State\skipped := 0
+            return: 0
+        discard:
+            if: CmdFiles\State\stream != 0
+                c.cmd_fs_release(CmdFiles\State\path CmdFiles\State\stream)
+                CmdFiles\State\stream := 0
+                CmdFiles\State\bytes := CmdFiles\State\before
+                CmdFiles\State\phase := 1
+            return: 0
+        skip:
+            if: CmdFiles\State\status != 2
+                return: CmdFiles\State\status
+            CmdFiles\drive\discard()
+            CmdFiles\State\error := 0
+            CmdFiles\State\status := 1
+            if: CmdFiles\node\skip(CmdFiles\State\path) = 0
+                return: CmdFiles\result\stop(0)
+            return: 1
+        kind:
+            return: CmdFiles\State\kind
         status:
             return: CmdFiles\State\status
         error:
             return: CmdFiles\State\error
         retry:
             if: CmdFiles\State\status = 2
+                if: CmdFiles\State\phase = 1 && CmdFiles\State\action = 5
+                    e :int CmdFiles\State\error
+                    if: e = c.ENOENT || e = c.EACCES || e = c.EPERM
+                        CmdFiles\State\phase := 10
                 CmdFiles\State\error := 0
                 CmdFiles\State\status := 1
             return: CmdFiles\State\status
@@ -242,12 +427,22 @@ CmdFiles:
                 if: phase = 2
                     rc := CmdFiles\node\transfer(p)
                     chunks -= 1
-                if: phase = 3
+                if: phase = 3 || phase = 9
                     rc := CmdFiles\node\publish(p)
                 if: phase = 4
                     rc := CmdFiles\node\next(p)
-                if: rc = -c.EEXIST
-                    CmdFiles\State\error := c.EEXIST
+                if: phase = 5
+                    rc := CmdFiles\node\inspect(p)
+                if: phase = 10
+                    rc := CmdFiles\node\refresh(p)
+                if: phase = 6 || phase = 7 || phase = 8
+                    rc := CmdFiles\node\remove(p)
+                if: rc = -c.ESTALE || rc = -c.EINVAL || rc = -c.ELOOP
+                    return: CmdFiles\result\stop(rc)
+                if: rc < 0
+                    if: phase = 1 || phase = 2
+                        CmdFiles\drive\discard()
+                    CmdFiles\State\error := 0 - rc
                     CmdFiles\State\status := 2
                     return: 2
                 if: rc <= 0

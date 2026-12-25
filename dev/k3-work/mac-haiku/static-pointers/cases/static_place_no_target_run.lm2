@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# (3b) THE SAME TEXT GIVEN TO sys.fromLmx AT RUN (opus, 25 December): the reader refuses a pointer to a place that does not exist and names the
+# path in words on stderr; sys.fromLmx gives 0. The program ends with 0 when it sees that refusal (graph = 0), and with 1 when a graph was built.
+StaticPlaceNoTargetRun:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        source :@char "Shared:\n    cell :int 10\n    p :@int @(Shared\\missing)\n"
+        bytes :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+        graph :@KernelLmx sys.fromLmx(arena bytes)
+        if: graph != 0
+            return: 1
+        return: 0

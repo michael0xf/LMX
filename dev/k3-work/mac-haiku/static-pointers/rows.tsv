@@ -1,7 +1,8 @@
 # case	test file	entry	expected exit	note
-static_place_round_trip	static_place_round_trip.lm2	StaticPlaceRoundTrip\run	0	a pointer to a place: the store reaches cell; sys.toLmx and sys.fromLmx round trip; the second print equals the first (book condition 1, 4)
-static_place_later_target	static_place_later_target.lm2	StaticPlaceLaterTarget\run	0	the target is declared later in the text: completed before any code runs (book condition 3)
-static_place_no_target	static_place_no_target.lm2	StaticPlaceNoTarget\run	refused:?	no target: a refusal by words that name the path (book condition 3); the rule code is set with the rule
-static_bare_name_two_calls	static_bare_name_two_calls.lm2	StaticBareName\run	0	a bare name of a sibling is the call's own place: two calls, two places (the book, 17.2 and 7.6.2)
-static_same_text_translator	static_same_text_translator.lm2	SameTextTranslator\run	9	the same text through the translator: the value of run is 9
-static_same_text_interpreter	static_same_text_interpreter.lm2	SameTextInterpreter\run	0	the same text through the interpreter: InterpreterCheck gives 9 (0 means the case gives what is expected)
+static_place_round_trip	static_place_round_trip.lm2	StaticPlaceRoundTrip\run	0	1: a pointer to a place: the store reaches cell; sys.toLmx and sys.fromLmx round trip; the second print equals the first (book conditions 1, 4)
+static_place_later_target	static_place_later_target.lm2	StaticPlaceLaterTarget\run	0	2: the target is declared later in the text: completed before any code runs (book condition 3)
+static_place_no_target	static_place_no_target.lm2	StaticPlaceNoTarget\run	refused:11	3a: the program itself names a missing place: the translator refuses by rule 11 (opus)
+static_place_no_target_run	static_place_no_target_run.lm2	StaticPlaceNoTargetRun\run	0	3b: the same text through sys.fromLmx at run: 0 and the words on stderr (opus, coder)
+static_bare_name_two_calls	static_bare_name_two_calls.lm2	StaticBareName\run	0	4: a bare name of a sibling is the call's own place: two calls, two places (17.2, 7.6.2)
+static_same_text_translator	static_same_text_translator.lm2	SameTextTranslator\run	9	5a: the same text through the translator: the value of run is 9
+static_same_text_interpreter	static_same_text_interpreter.lm2	SameTextInterpreter\run	0	5b: the same text through the interpreter: InterpreterCheck gives 9 (0 means the case gives what is expected)

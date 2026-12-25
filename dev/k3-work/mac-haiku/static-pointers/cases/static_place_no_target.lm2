@@ -1,7 +1,7 @@
 include: "<stddef.h>"
 
-# (3) NO TARGET (condition 3): the path names no place of the program. The builder refuses by words that name the path, and nothing runs.
-# The expectation is the refusal (its rule code is set with the rule); a program that runs and exits is a failure of the case.
+# (3a) NO TARGET IN THE PROGRAM ITSELF (condition 3): the path names no place of the program; the translator refuses it by rule 11 (opus), and nothing runs.
+# Expected: refused:11 in the table. The same text at run is case 3b (static_place_no_target_run.lm2).
 StaticPlaceNoTarget:
     import: @layout
     return: int

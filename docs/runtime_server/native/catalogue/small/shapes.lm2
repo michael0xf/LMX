@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+Shapes:
+    import: @layout
+    flat:
+        return: int
+        area:
+            width :int 2
+            height :int 3
+            return: width * height

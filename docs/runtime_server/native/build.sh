@@ -12,8 +12,9 @@ MODULES="$MODULES $N/owner.lm2 $N/params.lm2 $N/stdio.lm2 $N/wire.lm2 $N/events.
 export MODULES
 PROGRAM="$N/program.lm2" APP_PACKAGE="$N" EXTRA_PACKAGES="ai sqlite" BUILD_CATALOGUE=1 \
     sh docs/com.mtk.map/http/app/check/build.sh "$1/lmx" "$2"
-# One offline import of the Tool's lmx.rows. No interpreter process is
-# needed for graph access, SQLite or the HTTP application at run time.
-python3 -B "$V/commander_rows.py" "$2"
+# One offline import of the Tool's lmx.rows, by a program in LMX (catalogue/README.md). No interpreter
+# process is needed for graph access, SQLite or the HTTP application at run time.
+sh "$N/catalogue/build.sh" "$1/lmx" "$2/store"
+(cd "$2" && store/product/lmx)
 sh "$V/commander_catalogue.sh" "$1" "$2"
 cp "$E/keys.lmx" "$E/endpoint.md" "$N/session.md" docs/runtime_server/src/text_api.lmx "$2/"

@@ -17,7 +17,24 @@ MODULES="$S/demo.lm2 $S/shapes.lm2" PROGRAM=$S/program.lm2 sh $B "$1" "$O/plain"
 ! grep -q 'sqlite3_' "$O/plain/product/lmx.c" || failed "the product carries SQLite without the line"
 
 BUILD_CATALOGUE=1 MODULES="$S/demo.lm2 $S/shapes.lm2" PROGRAM=$S/program.lm2 sh $B "$1" "$O/app" > "$O/app.log" 2>&1 || failed "the program is not built with the line ($O/app.log)"
-grep -q '^catalogue: files 4, methods 5, calls 3,' "$O/app.log" || failed "the counts: $(grep '^catalogue:' "$O/app.log")"
+grep -q '^catalogue: files 4, methods 5, calls 3, names 6$' "$O/app.log" || failed "the counts: $(grep '^catalogue:' "$O/app.log")"
+# Every B row belongs to the method it names. A previous root must not
+# lend a name to a later method, even when the counts happen to agree.
+awk -F'|' '$1=="B" && ($2=="Demo" || $2=="Shapes") {
+    prefix=$2 " " $3 " " $4
+    sub(/^B\|[^|]*\|[^|]*\|[^|]*\|/, "")
+    n=split($0,items,";")
+    for (i=1;i<=n;i++) if (items[i]!="") print prefix " " items[i]
+}' "$O/app/product/lmx.rows" | LC_ALL=C sort -u > "$O/bindings"
+cat > "$O/expected" <<'BINDINGS'
+Demo start run got|1|4|0
+Demo start run through|1|4|3
+Demo start total inside|1|4|1
+Demo start total v|1|4|0
+Shapes flat area height|1|4|1
+Shapes flat area width|1|4|0
+BINDINGS
+cmp -s "$O/expected" "$O/bindings" || failed "names do not belong to their root ($O/bindings)"
 store=$(ls "$(dirname "$1")"/catalogue-*/product/lmx 2>/dev/null | tail -1)
 [ -n "$store" ] || failed "no catalogue program beside the tool"
 # the two tables that no other producer writes, every row of them, written out by hand
@@ -36,7 +53,7 @@ cp "$O/app/build.sqlite" "$O/kept.sqlite" || failed "no build.sqlite"
 # an import over a base that stands already: it is replaced, and no half file is left
 (cd "$O/app" && "$store") > "$O/again.log" 2>&1 || failed "an import over a standing base fails ($O/again.log)"
 [ ! -e "$O/app/build.sqlite.new" ] || failed "build.sqlite.new is left"
-grep -q '^catalogue: files 4, methods 5, calls 3,' "$O/again.log" || failed "the counts of the second import: $(cat "$O/again.log")"
+grep -q '^catalogue: files 4, methods 5, calls 3, names 6$' "$O/again.log" || failed "the counts of the second import: $(cat "$O/again.log")"
 cp "$O/app/build.sqlite" "$O/kept.sqlite" || failed "no build.sqlite after the second import"
 
 # an import that ends half way, the new file already begun: the published base stays as it was

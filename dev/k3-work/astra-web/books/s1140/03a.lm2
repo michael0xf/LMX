@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        a :[2][3]int [1 2 3 4 5 6]
+        b :[2][3]int [1 2 3 4 5 6]
+        return: type(a) = type(b)

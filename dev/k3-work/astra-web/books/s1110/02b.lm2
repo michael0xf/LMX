@@ -1,0 +1,12 @@
+SelectSignature :: (count :int; text :[]char; return: int)
+First:
+    s :[]char
+    n :int
+    return: int
+    select:
+        return: n
+Probe:
+    return: int
+    run:
+        chosen :@SelectSignature @(First\select)
+        return: chosen(text := "x", count := 3)

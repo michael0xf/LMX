@@ -1,0 +1,9 @@
+Numbers:
+    int: a b c
+    return: int
+    total:
+        return: 10 * a + 3 * b + c
+Probe:
+    return: int
+    run:
+        return: Numbers\total(b := 2, a := 1, c := 3)

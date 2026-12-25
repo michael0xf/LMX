@@ -1,0 +1,10 @@
+Probe:
+    return: int
+    run:
+        n :int 3
+        catch:
+            return: int
+            Read:
+                n :int 7
+                return: n
+        return: Probe\run\catch\Read()

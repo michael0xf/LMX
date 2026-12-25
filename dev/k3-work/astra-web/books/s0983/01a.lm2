@@ -1,0 +1,10 @@
+D:
+    const:
+        n :int 4
+    return: int
+    read:
+        return: n + D\const\n
+Probe:
+    return: int
+    run:
+        return: D\read()

@@ -1,0 +1,11 @@
+Receive:
+    x :lmx
+    y :lmx
+    required: y
+    return: int
+    check:
+        return: x = (int -> int)
+Probe:
+    return: int
+    run:
+        return: Receive\check(int -> (int int))

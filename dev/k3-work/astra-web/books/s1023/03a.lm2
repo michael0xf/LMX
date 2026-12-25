@@ -1,0 +1,11 @@
+SumSignature :: (int: a b; return: int)
+SumContext:
+    int: a b
+    return: int
+    sum:
+        return: a + b
+Probe:
+    return: int
+    run:
+        sumPtr :@SumSignature @(SumContext\sum)
+        return: sumPtr(a := 2, b := 3)

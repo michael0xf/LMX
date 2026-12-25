@@ -1,0 +1,11 @@
+D:
+    return: int
+    const:
+        Inner(return: 7)
+    Call:
+        p :@ @Inner
+        return: p()
+Probe:
+    return: int
+    run:
+        return: D\Call()

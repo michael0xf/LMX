@@ -1,0 +1,11 @@
+Labels :: (int: first second; return: int)
+Method:
+    int: x y
+    return: int
+    join:
+        return: 10 * x + y
+Probe:
+    return: int
+    run:
+        p :@Labels @(Method\join)
+        return: p(p0 := 3, second := 9)

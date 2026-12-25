@@ -1,0 +1,10 @@
+PrioritiesTemplate:
+    name :[]char
+    return: int
+Data:
+    label :[]char "+"
+    return: int
+Probe:
+    return: int
+    run:
+        return: satisfies(@Data, @PrioritiesTemplate)

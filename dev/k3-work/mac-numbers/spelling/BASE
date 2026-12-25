@@ -1,0 +1,2 @@
+fd4d6a9c3 (215) + dev/k3-work/mac-numbers/lower2 (part two). Take after part two: kernel-3/kernel/{sys,platform,walk}.lm2, kernel-3/tests/import_sys_star.lm2 and the row of ACCEPTANCE-ROWS.tsv.
+sys and platform: the old spelling of declarations (`@char: path`) written `path :@char`. walk: `import: sys.platform.*`, the name walked member by member.

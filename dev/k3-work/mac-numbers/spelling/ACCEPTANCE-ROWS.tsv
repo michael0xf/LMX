@@ -1,0 +1,1 @@
+import_sys_star	import_sys_star.lm2	ImportSysStar\run	0	import: sys.platform.* puts the members of sys\platform under their bare names

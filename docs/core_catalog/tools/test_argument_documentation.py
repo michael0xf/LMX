@@ -28,7 +28,8 @@ class ArgumentDocumentationTest(unittest.TestCase):
             (base / "vendor/example").mkdir(parents=True)
             (base / "SOURCES.json").write_text(json.dumps({"components": [{"id": "test:source", "paths": ["vendor/example"]}]}))
             path = base / "vendor/example/api.c"
-            path.write_text(source)
+            # Git checks the exact fixture bytes, including LF on Windows.
+            path.write_bytes(source.encode("utf-8"))
             data = (pinned_source if pinned_source is not None else source).encode()
             blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
             with patch.object(subject, "_pinned_files", return_value={path.relative_to(root).as_posix(): blob}):

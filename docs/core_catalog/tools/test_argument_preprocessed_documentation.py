@@ -23,8 +23,9 @@ class PreprocessedArgumentDocumentationTest(unittest.TestCase):
             content = ('#define PUBLIC(x) api_##x\n'
                        '/** @param amount Number of samples to consume. */\n'
                        'void PUBLIC(consume)(int amount);\n')
-            path.write_text(content)
-            data = content.encode()
+            # The preprocessor must see the same bytes as the pinned Git blob.
+            data = content.encode('utf-8')
+            path.write_bytes(data)
             blob = hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
             row = {'id':'id', 'component':'sample:library', 'symbol':'api_consume',
                    'arguments':[{'c_name':'n','c_type':'int','description':''}]}
@@ -37,7 +38,7 @@ class PreprocessedArgumentDocumentationTest(unittest.TestCase):
                 self.assertEqual(meaning['related_sources'][0]['line'], 3)
                 row['arguments'][0]['c_type'] = 'float'
                 self.assertEqual(subject.collect_preprocessed_arguments(root,[row],'exact-revision'), {})
-                path.write_text(content.replace('samples','packets'))
+                path.write_bytes(data.replace(b'samples', b'packets'))
                 with self.assertRaisesRegex(ValueError, 'differs from pinned'):
                     subject.collect_preprocessed_arguments(root,[row],'exact-revision')
 

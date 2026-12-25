@@ -74,3 +74,7 @@ Ready and waiting here (NOT to lay alone): kernel-3/kernel/builder.lm2 (the two 
 ## C, where it stands (read, not written)
 
 `state_through_to_int\pointer` (walk.lm2 about :2080) already says «a pointer» for a declaration whose TYPE begins with `@`; `state_through_text_to_int\written` (about :1980) takes only a RECORD cell and answers -1 for a declaration, so the path writer at about :17594 refuses 15 «a path through a pointer field of the graph». To write: for a declaration cell the pointed Model comes from the TYPE and the value from the cell at run — a record gives its address, a written declaration the address of the Structure its initializer names (fixed at translation by the owner's path); not a static resolution alone, since a store may have changed the cell.
+
+## helper's correction: the 21 compared different modes
+
+The trial's whole run writes the whole unit (605 of 675 rows, 0 bytes taken as stored), j200b takes the kernel's stored C: B, C and the others are NOT to be taken as caused by `owed`/`aimed` until the trial-against-control comparison of one mode is in. The three store rows (holder_field, start_by_path, pointer_field) are per-row facts and stand.

@@ -424,7 +424,7 @@ InterpreterRandomCheck3:
             parts[3] := arguments
             list :@@ (cast: (@@) tests\storage)
             list[0] := item
-            code :int Interpreter\arena_tests_to_int\checked(own tests)
+            code :int Interpreter\arena_root_tests_to_int\checked(own document\root tests)
             if: code != expected
                 Platform\text_code\line("another verdict" code)
                 return: 1

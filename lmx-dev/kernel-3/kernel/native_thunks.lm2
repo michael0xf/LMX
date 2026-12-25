@@ -349,18 +349,90 @@ immutable:
                 number :size_t 0U
                 start :size_t 0U
                 p :size_t 0U
+                # a call written only under `os:` has its thunk there too: a text for each row of the table of targets and the last for `default:`. The natives are written by
+                # the L1 writer (kernel/l1_emit_fn.lm2): the body of `default:` stands in the module itself, and each named branch in the top group `os:` under the same path
+                named :int 0
+                while: Target\row_column\cell((cast: (size_t) named) 0) != 0
+                    named += 1
+                every :int (1 << (named + 1)) - 1
+                under :@@ (cast: (@@) Memory\count_size\allocate(8U sizeof(@)))
+                if: under = 0 || named >= 8
+                    return: 1
+                row :int 0
+                while: row <= named
+                    under[row] := (cast: (@) LowerOut\to_ref_text\new())
+                    if: under[row] = 0
+                        return: 1
+                    row += 1
                 while: program != 0 && p < shapes\used
                     if: shapes\bytes[p] != '\n'
                         p := p + 1U
                         continue
-                    if: NativeThunks\text_bytes_count_number_to_int\c_thunk(shapes\bytes + start p - start number table thunks "LmProgramC") != 0
-                        return: 1
+                    mask :int (cast: (int) shapes\bytes[start]) - '0'
+                    if: mask = every
+                        if: NativeThunks\text_bytes_count_number_to_int\c_thunk(shapes\bytes + start + 1U p - start - 1U number table thunks "LmProgramC\\thunk") != 0
+                            return: 1
+                    else:
+                        one :@LowerText LowerOut\to_ref_text\new()
+                        stub :@LowerText LowerOut\to_ref_text\new()
+                        if: one = 0 || stub = 0 || NativeThunks\text_bytes_count_number_to_int\c_thunk(shapes\bytes + start + 1U p - start - 1U number table one "LmProgramC\\thunk") != 0 || LowerOut\text_word_to_int\add(stub "        s") != 0 || LowerOut\text_number_to_int\write(stub number) != 0 || LowerOut\text_word_to_int\add(stub ":\n            return: 1\n") != 0
+                            return: 1
+                        # the row names a thunk that stands on every platform and calls the one under `os:`: a const table takes no name of a method that has only branches
+                        # the natives are L1, where a method is called by its C name
+                        under_path :@LowerText LowerOut\to_ref_text\new()
+                        if: under_path = 0 || LowerOut\text_word_to_int\add(under_path "LmProgramC\\thunk_os\\s") != 0 || LowerOut\text_number_to_int\write(under_path number) != 0
+                            return: 1
+                        under_name :@char L1CName\name(0, 0U, 0U, under_path\bytes, under_path\used)
+                        if: under_name = 0 || LowerOut\text_word_to_int\add(thunks "        s") != 0 || LowerOut\text_number_to_int\write(thunks number) != 0 || LowerOut\text_word_to_int\add(thunks ":\n            return: c.") != 0 || LowerOut\text_word_to_int\add(thunks under_name) != 0 || LowerOut\text_word_to_int\add(thunks "(actuals, result, failure, entry, graph)\n") != 0
+                            return: 1
+                        Memory\address\free(under_name)
+                        LowerOut\text_to_int\release(under_path)
+                        other :int (mask >> named) & 1
+                        row := 0
+                        while: row <= named
+                            here :int (mask >> row) & 1
+                            # a named branch stands only where its platform differs from what `default:` does; `default:` stands always
+                            if: row = named || here != other
+                                body :@LowerText stub
+                                if: here != 0
+                                    body := one
+                                if: row = named
+                                    if: LowerOut\text_bytes_count_to_int\add((cast: (@LowerText) under[row]) body\bytes body\used) != 0
+                                        return: 1
+                                else:
+                                    if: NativeThunks\text_bytes_count_text_to_int\indented(body\bytes body\used (cast: (@LowerText) under[row])) != 0
+                                        return: 1
+                            row += 1
+                        LowerOut\text_to_int\release(one)
+                        LowerOut\text_to_int\release(stub)
                     number := number + 1U
                     p := p + 1U
                     start := p
                 if: number != 0U
-                    if: LowerOut\text_word_to_int\add(methods "LmProgramC:\n    thunk:\n        actuals :@@\n        result :@\n        failure :@\n        entry :@\n        graph :@\n        return: int\n") != 0 || LowerOut\text_bytes_count_to_int\add(methods thunks\bytes thunks\used) != 0
+                    if: LowerOut\text_word_to_int\add(methods "LmProgramC:\n") != 0
                         return: 1
+                    if: thunks\used != 0U && (LowerOut\text_word_to_int\add(methods "    thunk:\n        actuals :@@\n        result :@\n        failure :@\n        entry :@\n        graph :@\n        return: int\n") != 0 || LowerOut\text_bytes_count_to_int\add(methods thunks\bytes thunks\used) != 0)
+                        return: 1
+                    plain :@LowerText (cast: (@LowerText) under[named])
+                    if: plain\used != 0U && (LowerOut\text_word_to_int\add(methods "    thunk_os:\n        actuals :@@\n        result :@\n        failure :@\n        entry :@\n        graph :@\n        return: int\n") != 0 || LowerOut\text_bytes_count_to_int\add(methods plain\bytes plain\used) != 0)
+                        return: 1
+                    opened :int 0
+                    row := 0
+                    while: row < named
+                        held :@LowerText (cast: (@LowerText) under[row])
+                        if: held\used != 0U
+                            if: opened = 0
+                                if: LowerOut\text_word_to_int\add(methods "os:\n") != 0
+                                    return: 1
+                                opened := 1
+                            if: LowerOut\text_word_to_int\add(methods "    ") != 0 || LowerOut\text_word_to_int\add(methods Target\row_column\cell((cast: (size_t) row) 0)) != 0 || LowerOut\text_word_to_int\add(methods ":\n        LmProgramC:\n            thunk_os:\n                actuals :@@\n                result :@\n                failure :@\n                entry :@\n                graph :@\n                return: int\n") != 0 || LowerOut\text_bytes_count_to_int\add(methods held\bytes held\used) != 0
+                                return: 1
+                        row += 1
+                row := 0
+                while: row <= named
+                    LowerOut\text_to_int\release((cast: (@LowerText) under[row]))
+                    row += 1
+                Memory\address\free((cast: (@) under))
                 if: LowerOut\text_word_to_int\add(methods "const:\n    lm_program_c_rows :[]lm_c_row [") != 0 || LowerOut\text_bytes_count_to_int\add(methods table\bytes table\used) != 0 || LowerOut\text_word_to_int\add(methods "[0 0 0]]\n") != 0
                     return: 1
                 LowerOut\text_to_int\release(thunks)
@@ -560,7 +632,7 @@ immutable:
                     return: 1
                 # the row: the name, the key (what follows the name), the C name of the thunk
                 path :@LowerText LowerOut\to_ref_text\new()
-                if: path = 0 || LowerOut\text_word_to_int\add(path shape_prefix) != 0 || LowerOut\text_word_to_int\add(path "\\thunk\\s") != 0 || LowerOut\text_number_to_int\write(path number) != 0
+                if: path = 0 || LowerOut\text_word_to_int\add(path shape_prefix) != 0 || LowerOut\text_word_to_int\add(path "\\s") != 0 || LowerOut\text_number_to_int\write(path number) != 0
                     return: 1
                 c_name :@char L1CName\name(0, 0U, 0U, path\bytes, path\used)
                 if: c_name = 0 || LowerOut\text_word_to_int\add(out "[\"") != 0 || LowerOut\text_bytes_count_to_int\add(out name name_size) != 0 || LowerOut\text_word_to_int\add(out "\" \"") != 0 || LowerOut\text_bytes_count_to_int\add(out line + name_size + 1U size - name_size - 1U) != 0 || LowerOut\text_word_to_int\add(out "\" ") != 0 || LowerOut\text_word_to_int\add(out c_name) != 0 || LowerOut\text_word_to_int\add(out "] ") != 0
@@ -569,6 +641,23 @@ immutable:
                 LowerOut\text_to_int\release(path)
                 LowerOut\text_to_int\release(call)
                 LowerOut\text_to_int\release(key)
+                return: 0
+        ---
+        # the lines of a text two levels deeper, added to out
+        text_bytes_count_text_to_int:
+            bytes :@char
+            count :size_t
+            out :@LowerText
+            return: int
+            indented:
+                from :size_t 0U
+                at :size_t 0U
+                while: at < count
+                    if: bytes[at] = '\n'
+                        if: LowerOut\text_word_to_int\add(out "        ") != 0 || LowerOut\text_bytes_count_to_int\add(out bytes + from at + 1U - from) != 0
+                            return: 1
+                        from := at + 1U
+                    at := at + 1U
                 return: 0
         ---
         text_bytes_count_stars_to_int:

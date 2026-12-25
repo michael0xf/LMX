@@ -248,8 +248,42 @@ fi
 total=$(wc -l < "$LIST")
 echo "=== the acceptance by the tool: $TOOL ($(sha256sum "$TOOL" | cut -c1-16)…); the sources: $SOURCES ($(ls "$SOURCES/kernel" | wc -l) files of the kernel); $total cases; $JOBS at once"
 TAB=$(printf '\t')
-while IFS="$TAB" read -r name file entry expected note; do
-    [ -n "$name" ] || continue
+# A row that is wrong is RED before anything is prepared (25 December: an entry that no file declared was built as a Structure of the root and ended with 0).
+# Wrong: fewer than five fields, a control character in a field, an entry that the case's file does not declare.
+CR=$(printf '\r')
+row_fault() {
+    case $(printf '%s' "$1" | tr -d '\t') in *[[:cntrl:]]*) echo "a control character in a field"; return 0 ;; esac
+    [ "$(printf '%s\n' "$1" | awk -F'\t' '{ print NF }')" -ge 5 ] || { echo "fewer than five fields (name, file, entry, exit, note)"; return 0; }
+    row_file=$(printf '%s\n' "$1" | cut -f2); row_entry=$(printf '%s\n' "$1" | cut -f3); row_exit=$(printf '%s\n' "$1" | cut -f4)
+    [ "$row_entry" = - ] || [ "$row_exit" = n/a ] || [ ! -f "$SOURCES/tests/$row_file" ] && return 1
+    # each part of the entry is a header `part:` of the file, deeper than the one before it and inside its block
+    ENTRY_ASKED=$row_entry awk '
+        BEGIN { n = split(ENVIRON["ENTRY_ASKED"], part, "\\"); want = 1 }
+        { sub(/\r$/, "") }
+        /^[ \t]*$/ || /^[ \t]*#/ { next }
+        {
+            match($0, /^ */); deep = RLENGTH
+            while (want > 1 && deep <= at[want - 1]) want--
+            line = substr($0, deep + 1)
+            if (line == part[want] ":") { at[want] = deep; if (want == n) { found = 1; exit }; want++ }
+        }
+        END { exit found ? 0 : 1 }
+    ' "$SOURCES/tests/$row_file" && return 1
+    echo "the file $row_file does not declare the entry $row_entry"
+    return 0
+}
+while IFS= read -r row; do
+    row=${row%"$CR"}
+    [ -n "$row" ] || continue
+    if fault=$(row_fault "$row"); then
+        bad=$(printf '%s\n' "$row" | cut -f1 | tr -cd 'A-Za-z0-9_.-')
+        mkdir -p "$OUT/${bad:-unnamed_row}"
+        printf '%s\tFAIL the row is wrong: %s\n' "${bad:-unnamed_row}" "$fault" > "$OUT/${bad:-unnamed_row}/result.tsv"
+        continue
+    fi
+    IFS="$TAB" read -r name file entry expected note <<ROW
+$row
+ROW
     expected=$(printf '%s' "$expected" | tr -d '\r')
     entry=$(printf '%s' "$entry" | tr -d '\r')
     while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ] || { [ "$(jobs -rp | wc -l)" -gt 0 ] && [ "$(awk '/^MemAvailable/ {print int($2/1024)}' /proc/meminfo)" -lt 1200 ]; }; do sleep 0.3; done

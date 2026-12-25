@@ -208,7 +208,11 @@ main() {
         fi
         start=$(date +%s)
         # the LONG way is meant here, once a day: every program with the whole kernel in it, which the short way of a publication (LMX_CASE_WAY=short) does not translate
-        bash "$W/tree/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$W/tree" "$W/gens/b/3/lmx" "$W/acceptance" --jobs 8 $ONLY_CASES > "$run/acceptance.log" 2>&1
+        # the whole place is for this acceptance alone: the cycle itself is started in an ordinary place (room_wsl.sh sh daily_wsl.sh),
+        # so that a kernel's table runs beside the clean clone, the generations, the layout and the form gate
+        whole=""
+        [ "${ROOM_PLACE:-}" = whole ] || whole="bash $CLONE/tools/lmx_dev/room_wsl.sh --whole"
+        $whole bash "$W/tree/tools/lmx_dev/acceptance_by_tool_wsl.sh" "$W/tree" "$W/gens/b/3/lmx" "$W/acceptance" --jobs 8 $ONLY_CASES > "$run/acceptance.log" 2>&1
         summary=$(grep -a '^=== [0-9]' "$run/acceptance.log" | tail -n 1 | sed 's/^=== //')
         win32_line=$(grep -a '^win32: ' "$run/acceptance.log" | tail -n 1)
         case $win32_line in "win32: RED"*) red "the acceptance: $win32_line" ;; ?*) say "- the acceptance: $win32_line" ;; esac

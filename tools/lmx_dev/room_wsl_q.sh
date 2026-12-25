@@ -94,7 +94,8 @@ fi
 flock $FD_GATE
 while [ "$(free_mib)" -lt "$MIN" ]; do sleep 5; done
 log "start $WHO place=$PLACE free=$(free_mib)MiB cmd=$*"
-"$@" <&0 30>&- 40>&- &
+# the run is told what place it holds: a run that asks for the whole place from inside must not ask where it holds it already
+ROOM_PLACE="$PLACE" "$@" <&0 30>&- 40>&- &
 PID=$!
 sleep "$GATE_S"
 flock -u $FD_GATE

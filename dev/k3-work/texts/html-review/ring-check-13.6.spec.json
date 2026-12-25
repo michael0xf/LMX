@@ -1,0 +1,22 @@
+[
+ [
+  "en",
+  "Checked modes refuse a parent that is Struct itself or one of its descendants; native L2 does not add this check automatically.",
+  "Every mode, native L2 included, refuses a parent that is Struct itself or one of its descendants."
+ ],
+ [
+  "en",
+  "Checked modes refuse a move into the Structure itself or a descendant; native L2 does not add this check automatically.",
+  "Every mode, native L2 included, refuses a move into the Structure itself or a descendant."
+ ],
+ [
+  "ru",
+  "Проверяемые режимы запрещают назначать родителем саму Struct или её потомка; нативный L2 не добавляет эту проверку автоматически.",
+  "Все режимы, включая нативный L2, запрещают назначать родителем саму Struct или её потомка."
+ ],
+ [
+  "ru",
+  "Проверяемые режимы запрещают перенос структуры внутрь самой себя или своего потомка; нативный L2 не добавляет эту проверку автоматически.",
+  "Все режимы, включая нативный L2, запрещают перенос структуры внутрь самой себя или своего потомка."
+ ]
+]

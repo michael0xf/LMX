@@ -16,18 +16,6 @@ Two causes, two mends, `apply.py KERNELFOLDER` (walk.lm2, layout.lm2, by words):
 
 Test translate_own_initial, five texts: the one above; the same one level deeper; two lines that need each other (refused); a line whose call reads the very place (refused); two such lines and the call after them.
 
-LEFT, old, and not a fall: the same need INSIDE a group,
-```
-Main:
-    r :int P\read()
-    P:
-        return: int
-        read:
-            return: r
-    return: int
-    go:
-        return: r
-```
-is translated, and the program answers 0: the declared value is computed at the head of `go`, and `r`, not filled yet, is handed to `P\read`. The interpreter has not been asked. The table of needs cannot refuse it as it is: a method that stands in the owner itself is marked as needing every place, so a right program (`r :int Main\calc()`, where calc does not read r) would be refused too.
+The same need INSIDE a group is mended by ../called-reads.
 
-PROOF (RP8): running, not ended.
+PROOF (RP8, macOS, 25 December, over c9e72137e): generations equal; the C of main by the two tools the same byte for byte; 142 cases asked, 142 passed.

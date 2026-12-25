@@ -1,0 +1,135 @@
+# A PLACE WHOSE DECLARED VALUE IS A CALL, AND WHO READS IT (25 December 2026): the value is computed at the head of a method where the method, or a method it calls by a path, `P\read()`, reads the place. Before
+# this the calls by a path were not looked into, and a right program read 0 in silence. The number of the case that failed, 0 where all are right; the refusals: translate_called_reads
+CalledReadsC:
+    r :int P\other()
+    P:
+        return: int
+        read:
+            return: r
+        other:
+            return: 5
+    return: int
+    go:
+        return: P\read() + r
+CalledReadsE:
+    r :int F\seven()
+    F:
+        return: int
+        seven:
+            return: 7
+    P:
+        return: int
+        read:
+            return: r
+        other:
+            return: 5
+    return: int
+    go:
+        return: P\read()
+CalledReadsG:
+    r :int calc()
+    return: int
+    calc:
+        return: 6
+    go:
+        return: r
+CalledReadsH:
+    r :int P\calc()
+    P:
+        return: int
+        calc:
+            r :int 3
+            return: r + 1
+    return: int
+    go:
+        return: r
+CalledReadsI:
+    r :int F\seven()
+    F:
+        return: int
+        seven:
+            return: 7
+    P:
+        return: int
+        first:
+            return: second()
+        second:
+            return: r
+    return: int
+    go:
+        return: P\first()
+CalledReadsJ:
+    r :int F\seven()
+    F:
+        return: int
+        seven:
+            return: 7
+    P:
+        r :int 2
+        return: int
+        read:
+            return: r
+    return: int
+    go:
+        return: P\read()
+CalledReadsK:
+    r :int F\seven()
+    F:
+        return: int
+        seven:
+            return: 7
+    Outer:
+        Q:
+            return: int
+            deep:
+                return: r
+    return: int
+    go:
+        return: Outer\Q\deep()
+CalledReadsL:
+    r :int F\seven()
+    F:
+        return: int
+        seven:
+            return: 7
+    P:
+        return: int
+        read:
+            return: r
+        other:
+            return: 5
+    return: int
+    go:
+        if: 1
+            got :int P\read()
+            return: got
+        return: 0
+CalledReads:
+    return: int
+    run:
+        # another method of the same group reads it, the one that gives the value does not
+        if: CalledReadsC\go() != 10
+            return: 1
+        # only a method of a group inside reads it
+        if: CalledReadsE\go() != 7
+            return: 2
+        # a method of the group itself gives it
+        if: CalledReadsG\go() != 6
+            return: 3
+        # a local of the same name is another place
+        if: CalledReadsH\go() != 4
+            return: 4
+        # it is read two calls away
+        if: CalledReadsI\go() != 7
+            return: 5
+        # a nearer place has the name
+        if: CalledReadsJ\go() != 2
+            return: 6
+        # a group inside a group
+        if: CalledReadsK\go() != 7
+            return: 7
+        # the call stands in a branch
+        if: CalledReadsL\go() != 7
+            return: 8
+        return: 0
+end: CalledReads

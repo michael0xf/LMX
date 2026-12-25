@@ -24,7 +24,7 @@ try{playwright=require('playwright');}catch{playwright=require(join(process.env.
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const inputs=['html/reader.js','html/navigation.js','html/navigation-trail.mjs','html/navigation-context-codec.mjs','html/reading-navigation-titles.mjs', 'html/markdown-details.mjs','html/viewer.css',
   'html/site-search.mjs','html/site-search-core.mjs','html/site-search-worker.mjs','html/source-links.mjs',
-  'html/introduction.html','html/introduction.en.md','html/introduction.ru.md'];
+  'html/introduction.html','html/index.html','html/index.en.md','html/index.ru.md'];
 const inputHashes=Object.fromEntries(await Promise.all(inputs.map(async path=>[path,sha(await readFile(join(sourceRoot,path)))])));
 const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json',
   '.gz':'application/gzip','.css':'text/css','.svg':'image/svg+xml'};
@@ -59,7 +59,7 @@ const server=createServer(async(req,res)=>{
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const origin='http://127.0.0.1:'+server.address().port;
 const htmlDir=new URL(origin+'/LMX/html/');
-const checks=[],errors=[],introductionAnchors=[];
+const checks=[],errors=[],indexAnchors=[];
 let browser;
 const ready=async page=>{await page.locator('.doc-page[aria-busy="false"]').waitFor();await page.waitForTimeout(180);};
 const ancestors=page=>page.locator('.navigation-ancestor-link');
@@ -78,7 +78,7 @@ try{
   const context=await browser.newContext({viewport:{width:1100,height:420}});
   const page=await context.newPage();page.setDefaultTimeout(60000);
   page.on('pageerror',error=>errors.push(error.message));
-  let savedIndexHash=null,searchPosition=null,searchReturn=null,introductionPosition=null;
+  let savedIndexHash=null,searchPosition=null,searchReturn=null,indexPosition=null;
   if(!paginationOnly){
   const legacyTrail=[
     ['html/introduction.html?lang=ru','page-2-line-26','Документы проекта LMX'],
@@ -104,36 +104,43 @@ try{
   assert.equal(new URL(await ancestors(sharedPage).last().getAttribute('href')).hash,'#page-1-line-16');
   await separate.close();
   checks.push('Legacy shared context becomes a shorter readable URL and preserves every clicked caption and position in an empty browser context');
+  await page.goto(origin+'/LMX/html/introduction.html?lang=ru#project-documents');await ready(page);
+  assert.equal(new URL(page.url()).pathname,'/LMX/html/index.html');
+  assert.equal(new URL(page.url()).searchParams.get('lang'),'ru');
   for(const language of ['en','ru']){
-    await page.goto(origin+'/LMX/html/introduction.html?lang='+language);await ready(page);
+    await page.goto(origin+'/LMX/html/index.html?lang='+language);await ready(page);
+    const first=await page.locator('.doc-page ol > li a').evaluateAll(links=>links.slice(0,4).map(a=>new URL(a.href).searchParams.get('doc')));
+    assert.deepEqual(first,['language','commander','agents','microservice']);
     const arrival=new URL(page.url()).searchParams.get('arrival');
-    assert(arrival,'The loaded introduction must exercise a URL with its arrival descriptor');
+    assert(arrival,'The loaded index must exercise a URL with its arrival descriptor');
     for(let repeat=0;repeat<2;repeat++){
       await page.evaluate(()=>window.scrollTo(0,0));
       const fixed=page.locator('.project-documents-link');
       assert.equal(new URL(await fixed.getAttribute('href')).hash,'#project-documents');
       await fixed.click();await ready(page);
-      const row=page.locator('.doc-page .line-row[data-line="41"]');
+      const row=page.locator('.doc-page .line-row:has(#md-project-documents)');
+      const listLine=Number(await row.getAttribute('data-line'));
+      assert(listLine>1);
       assert.equal(await row.count(),1);
       const bounds=await row.boundingBox();
       const headerBottom=await page.locator('.toolbar-row').evaluate(element=>element.getBoundingClientRect().bottom);
       assert(bounds && bounds.y>=headerBottom-2 && bounds.y<headerBottom+12,
-        language+' introduction click '+(repeat+1)+' must align numbered row41 below the header');
-      assert(bounds.y+bounds.height<=420,'Numbered introduction row41 remains visible');
-      assert.match(await page.evaluate(()=>window.captureReaderPosition()),/-line-41$/);
+        language+' index click '+(repeat+1)+' must align the document list below the header');
+      assert(bounds.y+bounds.height<=420,'Document list anchor remains visible');
+      assert((await page.evaluate(()=>window.captureReaderPosition())).endsWith('-line-'+listLine));
       assert.equal(new URL(page.url()).searchParams.get('lang'),language);
       assert.equal(new URL(page.url()).searchParams.get('arrival'),arrival);
       assert.equal(await fixed.count(),1);assert.equal(await currentLink(page).count(),0);
-      introductionAnchors.push({language,repeat:repeat+1,row:41,top:bounds.y,height:bounds.height,headerBottom,
+      indexAnchors.push({language,repeat:repeat+1,row:listLine,top:bounds.y,height:bounds.height,headerBottom,
         text:await row.locator('.line-content').innerText()});
     }
   }
   assert.equal(await ancestors(page).count(),0);
   assert.equal(await currentLink(page).count(),0);
   assert.equal(await page.locator('.project-documents-link').count(),1);
-  const introductionLink=page.locator('.doc-page a[href*="operators.html"]').first();
-  const [introDeparture]=await Promise.all([
-    introductionLink.evaluate(link=>{
+  const landingLink=page.locator('.doc-page a[href*="operators.html"]').first();
+  const [indexDeparture]=await Promise.all([
+    landingLink.evaluate(link=>{
       link.scrollIntoView({block:'center'});
       const stale=new URL(location.href);stale.hash='page-1-line-1';history.replaceState(null,'',stale);
       link.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,button:0}));
@@ -142,28 +149,28 @@ try{
     page.waitForURL(url=>url.pathname.endsWith('/operators.html')),
   ]);
   await ready(page);
-  const landingTrail=readNavigationTrail(introDeparture,{htmlDir});
+  const landingTrail=readNavigationTrail(indexDeparture,{htmlDir});
   assert.equal(landingTrail.length,1);assert.equal(landingTrail[0].fixedRoot,true);
   assert.notEqual(landingTrail[0].position,'page-1-line-1');
-  introductionPosition='#'+landingTrail[0].position;
+  indexPosition='#'+landingTrail[0].position;
   assert.equal(await ancestors(page).count(),0);
   await page.locator('.doc-page a[href*="document-json.ru.md"]').first().click();await ready(page);
   assert.equal(await ancestors(page).count(),1);
   await page.locator('.language-switch a[lang="en"]').click();await ready(page);
   assert.equal(await ancestors(page).count(),1);
   await page.reload();await ready(page);
-  const introductionReturn=new URL(await page.locator('.project-documents-link').getAttribute('href'));
-  assert.equal(introductionReturn.pathname,'/LMX/html/introduction.html');
-  assert.equal(introductionReturn.searchParams.get('lang'),'ru');
-  assert.equal(introductionReturn.hash,introductionPosition);assert.equal(introductionReturn.searchParams.has('trail'),false);
+  const indexReturn=new URL(await page.locator('.project-documents-link').getAttribute('href'));
+  assert.equal(indexReturn.pathname,'/LMX/html/index.html');
+  assert.equal(indexReturn.searchParams.get('lang'),'ru');
+  assert.equal(indexReturn.hash,indexPosition);assert.equal(indexReturn.searchParams.has('trail'),false);
   await page.locator('.project-documents-link').click();await ready(page);
-  assert.equal(new URL(page.url()).pathname,'/LMX/html/introduction.html');
-  assert.equal(new URL(page.url()).hash,introductionPosition);
-  assert.equal(await page.evaluate(()=>window.captureReaderPosition()),introductionPosition);
+  assert.equal(new URL(page.url()).pathname,'/LMX/html/index.html');
+  assert.equal(new URL(page.url()).hash,indexPosition);
+  assert.equal(await page.evaluate(()=>window.captureReaderPosition()),indexPosition);
   assert.equal(await ancestors(page).count(),0);
   assert.equal(await currentLink(page).count(),0);
   assert.equal(new URL(page.url()).searchParams.has('trail'),false);
-  checks.push('On introduction the fixed link repeatedly aligns numbered row41 in RU/EN despite arrival context, without a duplicate current link; from a deeper route it restores the hidden RU departure position after an edition change and reload');
+  checks.push('On the index the fixed link repeatedly aligns the document list in RU/EN despite arrival context, without a duplicate current link; from a deeper route it restores the hidden RU departure position after an edition change and reload');
 
   await page.goto(origin+'/LMX/html/operators.html?lang=ru');await ready(page);
   assert.equal(await ancestors(page).count(),0);
@@ -173,6 +180,12 @@ try{
   const [capturedHref]=await Promise.all([
     indexLink.evaluate(link=>{
       link.scrollIntoView({block:'center'});
+      // A bookmark restores the top of a row. Align it before comparing screen
+      // numbers, since a wrapped paragraph can straddle a screen boundary.
+      const line=window.captureReaderPosition().split('-line-')[1];
+      const row=document.querySelector('.doc-page .line-row[data-line="'+line+'"]');
+      const toolbar=document.querySelector('.toolbar-row').getBoundingClientRect();
+      window.scrollBy(0,row.getBoundingClientRect().top-toolbar.bottom-3);
       const stale=new URL(location.href);stale.hash='page-1-line-1';history.replaceState(null,'',stale);
       link.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,button:0}));
       const href=link.href;link.click();return href;
@@ -233,7 +246,11 @@ try{
   await searchReady(page);assert.equal(await ancestors(page).count(),3);
   assert.equal(new URL(page.url()).searchParams.get('q'),query);
   const resultLinks=await page.locator('.site-search-result > a').evaluateAll(links=>links.map(link=>link.href));
-  assert.equal(resultLinks.length,9);
+  // The published corpus grows. The same results must return in the same order.
+  const resultPaths=links=>links.map(href=>new URL(href).searchParams.get('doc'));
+  const originalResults=resultPaths(resultLinks);
+  assert(originalResults.length>=9 && originalResults.every(Boolean));
+  assert.equal(new Set(originalResults).size,originalResults.length);
   let chosen=-1;
   for(let index=resultLinks.length-1;index>=0;index--){
     const doc=new URL(resultLinks[index]).searchParams.get('doc');
@@ -252,6 +269,8 @@ try{
   await searchAncestor.click();await searchReady(page);
   assert.equal(new URL(page.url()).searchParams.get('q'),query);
   assert.equal(await ancestors(page).count(),3);
+  const restored=await page.locator('.site-search-result > a').evaluateAll(links=>links.map(link=>link.href));
+  assert.deepEqual(resultPaths(restored),originalResults);
   assert.equal(await page.evaluate(()=>window.captureReaderPosition()),searchPosition);
   checks.push('Index → detail → actual C source → all search → result preserves every ancestor and restores search after its asynchronous results');
 
@@ -260,6 +279,7 @@ try{
   await detailAncestor.click();await ready(page);
   assert.equal(await ancestors(page).count(),1);
   assert.equal(new URL(page.url()).hash,new URL(detailReturn).hash);
+  assert.equal(new URL(await ancestors(page).first().getAttribute('href')).hash,savedIndexHash);
   await ancestors(page).first().click();await ready(page);
   assert.equal(await ancestors(page).count(),0);
   assert.equal(new URL(page.url()).searchParams.get('lang'),'ru');
@@ -278,16 +298,16 @@ try{
   assert.equal(await ancestors(page).count(),0);
   assert.equal(await page.locator('.navigation-trail-error').count(),1);
   await page.locator('.project-documents-link').click();await ready(page);
-  assert.equal(new URL(page.url()).pathname,'/LMX/html/introduction.html');
+  assert.equal(new URL(page.url()).pathname,'/LMX/html/index.html');
   assert.equal(new URL(page.url()).searchParams.has('trail'),false);
   assert.equal(await ancestors(page).count(),0);
   assert.equal(await currentLink(page).count(),0);
   await page.goto(origin+'/LMX/html/read.html?doc=catalog&lang=ru');await ready(page);
   assert.equal(await ancestors(page).count(),0);
   assert.equal(await currentLink(page).count(),0);
-  assert.match(await page.locator('.doc-page').innerText(),/Lingvamyxa/);
-  assert.equal(new URL(await page.locator('.project-documents-link').getAttribute('href')).pathname,'/LMX/html/introduction.html');
-  checks.push('Bare anchors and direct entries invent no ancestors; malformed context is nonblocking, introduction clears it, and legacy catalog resolves to introduction');
+  assert.match(await page.locator('.doc-page').innerText(),/LMX Commander/);
+  assert.equal(new URL(await page.locator('.project-documents-link').getAttribute('href')).pathname,'/LMX/html/index.html');
+  checks.push('Bare anchors and direct entries invent no ancestors; malformed context is nonblocking, the project index clears it, and legacy bookmarks resolve to the index');
   }
 
   // A small controlled corpus exercises the real worker/reader beyond item50
@@ -331,7 +351,7 @@ try{
   for(const path of inputs)assert.equal(sha(await readFile(join(sourceRoot,path))),inputHashes[path],path+' changed during browser acceptance');
   assert.deepEqual(errors,[]);
   const report={result:'PASS',engine,browser:await browser.version(),sourceRoot,input_sha256:inputHashes,
-    checks,introductionAnchors,introductionPosition,savedIndexHash,searchPosition,searchReturn:searchReturn?new URL(searchReturn).pathname+new URL(searchReturn).search+new URL(searchReturn).hash:null,
+    checks,indexAnchors,indexPosition,savedIndexHash,searchPosition,searchReturn:searchReturn?new URL(searchReturn).pathname+new URL(searchReturn).search+new URL(searchReturn).hash:null,
     pagination:{results:70,shown:100,position:expandedPosition,controlledCorpus:true},
     pageErrors:errors};
   await writeFile(join(output,engine+(paginationOnly?'-pagination':'')+'.json'),JSON.stringify(report,null,2)+'\n');

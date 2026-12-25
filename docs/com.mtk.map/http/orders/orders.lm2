@@ -1,0 +1,186 @@
+include: "<stdio.h>"
+include: "<string.h>"
+
+# Both text fields borrow a buffer for one synchronous HTTP request.
+Order:
+    id :@char 0
+    sku :@char 0
+    qty :int 0
+
+OrderField:
+    value :@char
+    return: int
+    valid:
+        if: value = 0
+            return: 0
+        n :size_t c.strlen(value)
+        if: n = 0U || n > 32U
+            return: 0
+        if: c.strspn(value "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-") != n
+            return: 0
+        return: 1
+    quantity:
+        total :int 0
+        while: value[0] != 0
+            if: value[0] < '0' || value[0] > '9'
+                return: 0
+            total := total * 10 + value[0] - '0'
+            value := value + 1U
+        return: total
+
+OrderStore:
+    import: @layout
+    import: @db.sqlite
+    connection:
+        database :@
+        return: int
+        create:
+            return: db.sqlite\db_text_to_int\exec(database "CREATE TABLE IF NOT EXISTS orders(id TEXT PRIMARY KEY NOT NULL, sku TEXT NOT NULL, qty INTEGER NOT NULL CHECK(qty BETWEEN 1 AND 9999))")
+        probe:
+            return: db.sqlite\db_text_to_int\exec(database "SELECT id,sku,qty FROM orders LIMIT 1")
+    fields:
+        stmt :@
+        id :@char
+        sku :@char
+        qty :int
+        return: int
+        bind:
+            if: db.sqlite\statement_place_text_to_int\bind(stmt 1 id) != 0
+                return: -1
+            if: db.sqlite\statement_place_text_to_int\bind(stmt 2 sku) != 0
+                return: -1
+            return: db.sqlite\statement_place_int_to_int\bind(stmt 3 qty)
+    row:
+        database :@
+        order :@Order
+        return: int
+        # 1 written, 0 duplicate, -1 database error. The INSERT is atomic.
+        insert:
+            stmt :@ db.sqlite\db_text_to_ref\prepare(database "INSERT INTO orders(id,sku,qty) VALUES(?1,?2,?3) ON CONFLICT(id) DO NOTHING")
+            if: stmt = 0
+                return: -1
+            result :int -1
+            if: OrderStore\fields\bind(stmt order\id order\sku order\qty) = 0
+                if: db.sqlite\statement_to_int\step(stmt) = db.sqlite\code\done()
+                    result := db.sqlite\db_to_int\changes(database)
+            db.sqlite\statement_to_int\finalize(stmt)
+            return: result
+        # Copy the borrowed SQLite text before finalizing the statement.
+        find:
+            stmt :@ db.sqlite\db_text_to_ref\prepare(database "SELECT sku,qty FROM orders WHERE id=?1")
+            if: stmt = 0
+                return: -1
+            result :int -1
+            if: db.sqlite\statement_place_text_to_int\bind(stmt 1 order\id) = 0
+                status :int db.sqlite\statement_to_int\step(stmt)
+                if: status = db.sqlite\code\done()
+                    result := 0
+                if: status = db.sqlite\code\row()
+                    sku :@char (cast: (@char) c.sqlite3_column_text((cast: (@c.sqlite3_stmt) stmt) 0))
+                    if: OrderField\valid(sku)
+                        c.strcpy(order\sku sku)
+                        order\qty := db.sqlite\statement_column_to_int\column(stmt 1)
+                        if: order\qty >= 1 && order\qty <= 9999
+                            result := 1
+            db.sqlite\statement_to_int\finalize(stmt)
+            return: result
+
+OrderSite:
+    import: @layout
+    import: http.*
+    raw :@
+    return: int
+    handle:
+        req :@Request http.request\read(raw)
+        if: http.route\get(req "/health")
+            if: OrderStore\connection\probe(req\userData) != 0
+                return: http.reply\text(req 503 "database unavailable")
+            return: http.reply\text(req 200 "ok")
+        if: http.route\post(req "/finish")
+            http.control\drain(req)
+            return: http.reply\text(req 200 "finished")
+        id :[33]char
+        sku :[33]char
+        order :@Order @(Order)
+        order\sku := @sku[0]
+        order\id := @id[0]
+        result :int OrderSite\request\dispatch(req order)
+        order\id := 0
+        order\sku := 0
+        order\qty := 0
+        return: result
+    ---
+    request:
+        req :@Request
+        order :@Order
+        return: int
+        dispatch:
+            if: http.route\post(req "/orders")
+                count :[5]char
+                form :int http.form\get(req "id" order\id 33U)
+                if: form = -3
+                    return: http.reply\text(req 415 "form expected")
+                if: form != 1 || http.form\get(req "sku" order\sku 33U) != 1 || http.form\get(req "qty" @count[0] 5U) != 1
+                    return: http.reply\text(req 400 "expected id, sku, qty")
+                order\qty := OrderField\quantity(@count[0])
+                if: OrderField\valid(order\id) = 0 || OrderField\valid(order\sku) = 0 || order\qty = 0
+                    return: http.reply\text(req 400 "invalid order")
+                saved :int OrderStore\row\insert(req\userData order)
+                if: saved < 0
+                    return: http.reply\text(req 503 "database unavailable")
+                if: saved = 0
+                    return: http.reply\text(req 409 "duplicate order")
+                return: OrderSite\response\send(req 201 order)
+            key :@char http.route\getUnder(req "/orders/")
+            if: key != 0
+                if: OrderField\valid(key) = 0
+                    return: http.reply\text(req 400 "invalid id")
+                order\id := key
+                found :int OrderStore\row\find(req\userData order)
+                if: found < 0
+                    return: http.reply\text(req 503 "database unavailable")
+                if: found = 0
+                    return: http.reply\text(req 404 "unknown order")
+                return: OrderSite\response\send(req 200 order)
+            return: 0
+    ---
+    response:
+        req :@Request
+        status :int
+        order :@Order
+        return: int
+        send:
+            # The two strings use the restricted alphabet checked by valid.
+            body :[128]char
+            n :int c.snprintf(@body[0] 128U "{\"id\":\"%s\",\"sku\":\"%s\",\"qty\":%d}" order\id order\sku order\qty)
+            if: n < 0 || n >= 128
+                return: http.reply\text(req 500 "encoding failed")
+            if: status = 201
+                resource :[48]char
+                c.snprintf(@resource[0] 48U "/orders/%s" order\id)
+                http.response\header(req "Location" @resource[0])
+            return: http.reply\json(req status @body[0])
+
+OrderApp:
+    import: @layout
+    start:
+        return: int
+        run:
+            database :@ db.sqlite\path_to_ref\open("orders.sqlite")
+            if: database = 0
+                return: 1
+            if: OrderStore\connection\create(database) != 0
+                db.sqlite\db_to_int\close(database)
+                return: 2
+            port :int http.application\listen(0 @(OrderSite\handle) database)
+            if: port = 0
+                db.sqlite\db_to_int\close(database)
+                return: 3
+            c.printf("%d\n" port)
+            c.fflush(c.stdout)
+            while: http.loop\poll() > 0
+                continue
+            stopped :int http.loop\close()
+            if: db.sqlite\db_to_int\close(database) != 0 || stopped = 0
+                return: 4
+            return: 0

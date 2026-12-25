@@ -168,6 +168,8 @@ a:focus-visible { outline: 2px solid cyan; outline-offset: 2px; }
 .doc-page .reading-figure .line-content { display: block; max-width: 100%; }
 .doc-page img.reading-illustration { display: block; width: auto; max-width: 100%; height: auto; margin: 0 auto; }
 .doc-page ul, .doc-page ol { padding-inline-start: 2ch; }
+/* Give two-digit section numbers room outside the line-number gutter. */
+.doc-page p:has(#md-project-documents) + ol { padding-inline-start: 4ch; --line-gutter-width: 4ch; }
 .doc-page li > :is(ul,ol) { margin-bottom: 0; }
 .doc-page table { border-collapse: collapse; font: inherit; }
 .doc-page .table-scroll { max-width: 100%; box-sizing: border-box; margin-bottom: 1.42em; padding-left: calc(var(--line-gutter-width) + var(--line-gutter-gap)); overflow-x: auto; }

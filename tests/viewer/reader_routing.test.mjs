@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { runInNewContext } from "node:vm";
 import * as sourceLinks from "../../html/source-links.mjs";
 
@@ -14,14 +15,14 @@ function between(start, stop) {
 function routing(query = "") {
   const htmlDir = new URL("https://example.test/LMX/html/");
   const site = new URL("../", htmlDir);
-  const introductionUrl = new URL("introduction.html?lang=ru", htmlDir);
+  const indexUrl = new URL("index.html?lang=ru", htmlDir);
   const api = runInNewContext(
     between("  function legacyCatalogDestination(url)", "\n  function backDestination")
     + between("  function documentUrl(doc)", "\n  function operatorPath")
     + between("  function sourceLanguage(name)", "\n  const searchDescriptions")
     + between("  function linkUrl(href, source)", "\n  let sourceLinks")
     + "\n({documentUrl,sourceLanguage,linkUrl});",
-    { URL, htmlDir, site, introductionUrl, address: new URL("read.html" + query, htmlDir), sourceLinks,
+    { URL, htmlDir, site, indexUrl, address: new URL("read.html" + query, htmlDir), sourceLinks,
       sourceExtensions: new Set(["c", "h", "cpp", "cxx", "cc", "c++", "h++", "lm2"]),
       entries: {}, canonicalSources: {}, lang: "ru",
       patternPath: () => null, operatorPath: () => null, methodHelpPath: () => null });
@@ -40,25 +41,61 @@ test("repository search paths use the site root and explicit legacy viewer paths
   assert.equal(pinned.documentUrl("LMX_grammar.en.md").href, new URL("LMX_grammar.en.md", api.site).href);
 });
 
-test("the retired catalog routes to introduction without retaining a separate viewer entry", () => {
-  const alias = runInNewContext(between("  const requestedKey =", "  const canonicalSources =")
-    + "\n({key,entries});", { page: "reader", requested: "catalog" });
-  assert.equal(alias.key, "introduction");
-  assert.equal(alias.entries.catalog, undefined);
-  assert.equal(alias.entries.introduction[0], "html/introduction.html");
+test("the retired introduction and catalog routes share the project index", () => {
+  for (const requested of ["index", "catalog", "introduction", "intro"]) {
+    const alias = runInNewContext(between("  const requestedKey =", "  const canonicalSources =")
+      + "\n({key,entries});", { page: "reader", requested });
+    assert.equal(alias.key, "index");
+    assert.equal(alias.entries.catalog, undefined);
+    assert.equal(alias.entries.introduction, undefined);
+    assert.equal(alias.entries.index[0], "html/index.html");
+  }
   const api = routing();
-  for (const [source, language] of [["catalog.html?lang=en#language", "en"], ["catalog.ru.md#language", "ru"]]) {
+  for (const [source, language] of [["catalog.html?lang=en#language", "en"], ["catalog.ru.md#language", "ru"],
+    ["introduction.html?lang=en#language", "en"], ["introduction.ru.md#language", "ru"]]) {
     const output = new URL(api.linkUrl(source, api.htmlDir));
-    assert.equal(output.pathname, "/LMX/html/introduction.html");
+    assert.equal(output.pathname, "/LMX/html/index.html");
     assert.equal(output.searchParams.get("lang"), language);
     assert.equal(output.hash, "#language");
   }
+  for (const old of ["introduction.ru.md", "html/introduction.ru.md", "catalog.ru.md"]) {
+    assert.equal(api.documentUrl(old).href, new URL("index.ru.md", api.htmlDir).href);
+    const pinned = routing("?ref=abc123");
+    assert.equal(pinned.documentUrl(old).href, new URL(old, api.site).href);
+  }
+  assert.equal(api.documentUrl("./introduction.ru.md#project-documents").href,
+    new URL("index.ru.md#project-documents", api.htmlDir).href);
   const external = "https://outside.test/catalog.html";
   assert.equal(api.linkUrl(external, api.htmlDir), external);
   const pinned = new URL(api.linkUrl("https://github.com/michael0xf/LMX/blob/" + "a".repeat(40)
     + "/html/catalog.en.md#L3", api.htmlDir));
   assert.equal(pinned.searchParams.get("doc"), "html/catalog.en.md");
   assert.equal(pinned.searchParams.get("ref"), "a".repeat(40));
+});
+
+test("both editions render a stable project list and the language page links back to its anchor", () => {
+  const markdownit = createRequire(import.meta.url)("../../html/vendor/markdown-it.min.js");
+  const md = runInNewContext(between("  function installBorderedTables(", "\n  function patternPath(") + "\nmd",
+    { window: { markdownit } });
+  const { htmlDir } = routing();
+  const render = (name, lang) => md.render(readFileSync(
+    new URL(`../../html/${name}.${lang}.md`, import.meta.url), "utf8"));
+  const links = list => Array.from(list.matchAll(/<li><a href="([^"]+)"/g),
+    ([, href]) => new URL(href.replaceAll("&amp;", "&"), htmlDir));
+  const route = link => link.searchParams.get("doc") || link.pathname.split("/").pop();
+  for (const lang of ["ru", "en"]) {
+    const index = render("index", lang);
+    assert.match(index, /<p><span id="md-project-documents"><\/span><strong>[^<]+<\/strong><\/p>\s*<ol>/);
+    const contents = links(index.split('id="md-project-documents"')[1]);
+    assert.equal(contents.length, 15);
+    assert.deepEqual(contents.slice(0, 4).map(route), ["language", "commander", "agents", "microservice"]);
+    assert.equal(contents.filter(link => route(link) === "commander").length, 1);
+    const language = links(render("language", lang).split("<ol>").at(-1));
+    assert.deepEqual(language.map(route), ["patterns.html", "grammar", "semantics", "guide",
+      "operators.html", "agents", "microservice", "index.html"]);
+    assert.equal(language.at(-1).hash, "#project-documents");
+    for (const link of [...contents.slice(0, 4), ...language]) assert.equal(link.searchParams.get("lang"), lang);
+  }
 });
 
 test("C/C++ raw extensions and header templates keep their precise language labels", () => {

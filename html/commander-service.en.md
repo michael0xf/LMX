@@ -1,8 +1,8 @@
 # Commander keyboard reference
 
-[Assignment for the agent](commander.en.md#service) · [MCP connection](commander.en.md#mcp)
+[Assignment for the agent](commander.en.md#service) · [MCP connection](agents.en.md#mcp)
 
-The articles come from [keys.lmx](../docs/com.mtk.map/lmx_commander/examples/keys.lmx). On startup, it selects the second row of the list, prints the article on **F5**, then prints the HTTP port number and the address for the agent. Commander’s list module selects the row. This example displays the result in the terminal in place of the second panel.
+The articles come from [keys.lmx](../docs/com.mtk.map/lmx_commander/examples/keys.lmx). On startup, the program selects the second row of the list, prints the article on **F5**, then prints the HTTP port number and the address for the agent. Commander’s list module selects the row. This example displays the result in the terminal in place of the second panel.
 
 ## Selecting an article
 
@@ -70,10 +70,12 @@ On Linux, [build the Tool](https://github.com/michael0xf/LMX/blob/main/docs/com.
 
 To run the application yourself, use `cd "$D/help"` and run `./product/lmx`. The build directory contains the articles, interface description and both SQLite databases. The second output line gives the port number. With the default settings, substitute it for PORT in `http://127.0.0.1:PORT/help/copy` and open the URL in a browser. To stop this example, run `curl -X POST http://127.0.0.1:PORT/finish` in a second terminal.
 
-The third line is the complete URL for the [agent client](commander.en.md#chat). The call to `http.endpoint\listen` opens the port and associates it with the list view. Thus `select` moves the cursor in the list the user sees.
+The third line is the complete URL for the [agent client](agents.en.md#chat). The call to `http.endpoint\listen` opens the port and associates it with the list view. Thus `select` moves the cursor in the list the user sees.
 
 The [handler](https://github.com/michael0xf/LMX/blob/main/docs/runtime_server/native/server.lm2) serves the description and accepts LMX messages at `/mcp`. The [`mcp` package](operators/basic.en.md#mcp-api) parses each message. The L3 program checks whether the operation may proceed and whether an answer already exists for this request ID. The `HelpSite\handle` method shown above serves articles and exports.
 
 The [startup settings](https://github.com/michael0xf/LMX/blob/main/docs/runtime_server/native/README.md) let you specify the network address, port and command that launches an MCP provider. The application connects to the provider itself. The agent keeps using the same URL.
 
 For the next assignment, ask the agent to append an item with key `move`, caption `F6` and text «F6 — Перемещение.». Save `keys.lmx` in the build directory and open `/help/move`. The service reads the new article without a restart. Check the original path `/help/copy` and an unknown key `/help/missing` as well. The latter returns 404.
+
+[The LMX language](language.en.md) · [Building a microservice](microservice.en.md) · [All project documents](index.en.md#project-documents)

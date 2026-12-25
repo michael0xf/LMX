@@ -6,7 +6,7 @@
 
 [Reading for the Curious](read.html?doc=html/reading/index.en.md&lang=en) — concepts and mechanisms, with explanations, diagrams and source passages.
 
-[Project documents LMX](introduction.html?lang=en)
+[Project documents LMX](index.html?lang=en)
 
 Choose a task and open its group. The name above the table gives the path to its methods. For external libraries see the [call examples](#adapter-examples).
 
@@ -945,4 +945,4 @@ The examples below put these rules together. A numeric function may need only a 
 - [Linear activation in Genann](../docs/core_catalog/bindings/help/genann_genann.md#example).
 - [A `sqrt` wrapper: argument validation and handling `NumericDomain`](../docs/core_catalog/core/wrapper_examples.lm2#L6).
 
-[Project documents LMX](introduction.html?lang=en)
+[Project documents LMX](index.html?lang=en)

@@ -62,7 +62,7 @@ class ReadingEntryTests(unittest.TestCase):
             root = Path(directory)
             (root / "html").mkdir()
             for language in ("en", "ru"):
-                introduction = root / ("html/introduction." + language + ".md")
+                introduction = root / ("html/index." + language + ".md")
                 operators = root / ("html/operators." + language + ".md")
                 introduction.write_text("Opening prose stays unchanged.\n\n"
                                         "1. [Language](language.md)\n"
@@ -86,18 +86,21 @@ class ReadingEntryTests(unittest.TestCase):
                     (root / name).write_bytes(data)
                 self.assertEqual(build.entry_pages(root, language), first)
 
-    def test_reading_follows_commander_even_with_a_book_and_two_more_links(self):
+    def test_reading_follows_operators_with_commander_higher_in_the_list(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "html").mkdir()
             for lang in ("en", "ru"):
-                intro = f"html/introduction.{lang}.md"
+                intro = f"html/index.{lang}.md"
                 (root / intro).write_text(f"1. [LMX Commander](read.html?doc=commander&lang={lang})\n"
-                                          "2. Book\n3. Author\n4. Repository\n")
+                                          f"2. [API](read.html?doc=agents&lang={lang})\n"
+                                          f"3. [Service](read.html?doc=microservice&lang={lang})\n"
+                                          f"4. [Operators](operators.html?lang={lang})\n"
+                                          "5. Book\n6. Author\n7. Repository\n")
                 (root / f"html/operators.{lang}.md").write_text("# Operators\n\nOverview.\n")
                 first = build.entry_pages(root, lang)[intro].decode()
                 self.assertEqual(validation.validate_introduction(first, lang), 1)
-                self.assertIn("\n3. Book\n4. Author\n5. Repository\n", first)
+                self.assertIn("\n6. Book\n7. Author\n8. Repository\n", first)
                 (root / intro).write_text(first)
                 self.assertEqual(build.entry_pages(root, lang)[intro].decode(), first)
                 with self.assertRaises(ValueError):
@@ -220,10 +223,10 @@ class ReadingEntryTests(unittest.TestCase):
 
     def test_existing_html_relative_reader_bookmarks_keep_their_actual_targets(self):
         text = "[Types](read.html?doc=operators%2Ftypes.en.md&lang=en)"
-        self.assertEqual(validation.reader_targets(text, "html/introduction.en.md"), [
+        self.assertEqual(validation.reader_targets(text, "html/index.en.md"), [
             {"document": "html/operators/types.en.md", "anchor": "", "label": "html/operators/types.en.md"}])
         text = "[Types](read.html?doc=operators%2Ftypes.en.md&lang=en&ref=pinned)"
-        self.assertEqual(validation.reader_targets(text, "html/introduction.en.md")[0]["document"],
+        self.assertEqual(validation.reader_targets(text, "html/index.en.md")[0]["document"],
                          "operators/types.en.md")
 
     def test_peer_connections_are_reciprocal_and_both_parent_sets_include_the_exact_source_anchor(self):

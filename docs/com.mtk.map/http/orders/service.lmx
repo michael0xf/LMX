@@ -1,0 +1,38 @@
+service:
+    name: "orders"
+    profile: "local"
+    http:
+        host: "127.0.0.1"
+        port: 0
+    storage:
+        driver: "sqlite"
+        path: "orders.sqlite"
+    model:
+        record: "Order"
+        table: "orders"
+        key: "id"
+        field:
+            name: "id"
+            rule: "code"
+        field:
+            name: "sku"
+            rule: "code"
+        field:
+            name: "qty"
+            min: 1
+            max: 9999
+    rules:
+        code:
+            alphabet: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-"
+            min: 1
+            max: 32
+    route:
+        method: "POST"
+        path: "/orders"
+        form: "Order"
+        action: "insert"
+    route:
+        method: "GET"
+        path: "/orders/{id}"
+        action: "find"
+    readiness: "/health"

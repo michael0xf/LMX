@@ -20,7 +20,7 @@
     "lmx", "lm2", "lm3", "lm1", "c", "h", "inc", "inl", "cc", "cpp", "c++", "cxx", "hh", "hpp", "h++", "hxx",
     "cs", "erl", "hrl", "go", "hs", "lhs", "java", "js", "mjs", "cjs", "jsx", "json",
     "jl", "lisp", "cl", "lsp", "pl", "pm", "py", "py3", "rs", "scala", "sc",
-    "sh", "bash", "zsh", "ts", "mts", "cts", "tsx", "ebnf", "bnf"
+    "sh", "bash", "zsh", "sql", "ts", "mts", "cts", "tsx", "ebnf", "bnf"
   ]);
   let patternDocuments = new Set();
   const address = new URL(location.href);
@@ -30,9 +30,12 @@
   const requested = address.searchParams.has("ref") ? originalDoc :
     originalDoc.replace(/^(?:\.\.\/)?docs\/spec\/patterns\/examples\//, "docs/spec/comparision/");
   const requestedKey = page === "reader" ? requested : page;
-  const key = requestedKey === "catalog" ? "introduction" : requestedKey;
+  const key = ["catalog", "introduction", "intro"].includes(requestedKey) ? "index" : requestedKey;
   const entries = {
-    introduction: ["html/introduction.html", "html/introduction", "Introduction", "Введение"],
+    index: ["html/index.html", "html/index", "Project documents LMX", "Документы проекта LMX"],
+    language: ["html/read.html", "html/language", "The LMX language", "Язык LMX"],
+    agents: ["html/read.html", "html/agents", "API for agents", "API для агентов"],
+    microservice: ["html/read.html", "html/microservice", "Building a microservice", "Создание микросервиса"],
     patterns: ["html/patterns.html", "html/patterns", "Design pattern comparisons", "Сравнительные примеры шаблонов проектирования"],
     examples: ["html/examples.html", "html/examples", "Source code examples", "Примеры исходного кода"],
     operators: ["html/operators.html", "html/operators", "Language operators", "Операторы языка"],
@@ -63,9 +66,9 @@
     return url;
   }
 
-  const introductionUrl = entryUrl("introduction", lang);
+  const indexUrl = entryUrl("index", lang);
   const title = known ? t(entries[key][2], entries[key][3]) : t("Document reader", "Просмотр документа");
-  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v56</span></span>`;
+  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v60</span></span>`;
   document.title = title + " · LMX";
   document.body.insertAdjacentHTML("beforeend", `
     <canvas class="fractal-background" data-fractal-background aria-hidden="true"></canvas>
@@ -89,8 +92,8 @@
       </div>
     </div>`);
   for (const link of document.querySelectorAll(".project-documents-link")) {
-    link.href = introductionUrl;
-    link.title = t("Introduction", "Введение");
+    link.href = indexUrl.href + "#project-documents";
+    link.title = t(entries.index[2], entries.index[3]);
   }
   let navigationTrail, navigationTrailRequest;
   function navigationTrailNotice(error) {
@@ -161,7 +164,7 @@
   }
 
   function loadNavigationTrail() {
-    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=56", htmlDir).href)
+    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=60", htmlDir).href)
       .then(module => {
         navigationTrail = module;
         renderNavigationAncestors();
@@ -191,10 +194,11 @@
 
   function legacyCatalogDestination(url) {
     if (url.origin !== htmlDir.origin) return null;
-    const markdown = ["en", "ru"].find(code => url.pathname === new URL("catalog." + code + ".md", htmlDir).pathname);
-    if (!markdown && url.pathname !== new URL("catalog.html", htmlDir).pathname) return null;
-    const result = new URL(introductionUrl);
-    const language = markdown || url.searchParams.get("lang");
+    if (!url.pathname.startsWith(htmlDir.pathname)) return null;
+    const alias = /^(?:catalog|introduction)(?:\.html|\.(en|ru)\.md)$/.exec(url.pathname.slice(htmlDir.pathname.length));
+    if (!alias) return null;
+    const result = new URL(indexUrl);
+    const language = alias[1] || url.searchParams.get("lang");
     if (language === "en" || language === "ru") result.searchParams.set("lang", language);
     result.hash = url.hash;
     return result;
@@ -205,7 +209,7 @@
       const previous = new URL(referrer);
       if (/^https?:$/.test(previous.protocol)) return legacyCatalogDestination(previous) || previous;
     } catch {}
-    return introductionUrl;
+    return indexUrl;
   }
 
   function followBack(event) {
@@ -354,10 +358,15 @@
     if (!doc) return null;
     // Canonical links/search results carry repository paths, including root
     // README files. Keep the explicit old html-relative routes working too.
-    if (/^(?:\.{1,2}\/|\/|[a-z][a-z0-9+.-]*:)/i.test(doc)) return new URL(doc, htmlDir);
-    const legacyName = /^(introduction|catalog|patterns|examples|operators|commander|LMX_semantics|LMX_grammar|LMX_semantics_guide)\.(?:en|ru)\.md$/i.test(doc);
-    if (!address.searchParams.has("ref") && (doc.startsWith("operators/") || legacyName)) return new URL(doc, htmlDir);
-    return new URL(doc, site);
+    const pinned = address.searchParams.has("ref");
+    const explicit = /^(?:\.{1,2}\/|\/|[a-z][a-z0-9+.-]*:)/i.test(doc);
+    const legacyName = /^(index|introduction|catalog|language|agents|microservice|patterns|examples|operators|commander|LMX_semantics|LMX_grammar|LMX_semantics_guide)\.(?:en|ru)\.md$/i.test(doc);
+    const url = new URL(doc, explicit || !pinned && (doc.startsWith("operators/") || legacyName) ? htmlDir : site);
+    if (!pinned && url.href.startsWith(htmlDir.href)) {
+      const retired = /^(?:catalog|introduction)\.(en|ru)\.md$/.exec(url.pathname.slice(htmlDir.pathname.length));
+      if (retired) url.pathname = htmlDir.pathname + "index." + retired[1] + ".md";
+    }
+    return url;
   }
 
   function operatorPath(url) {
@@ -422,7 +431,19 @@
   }
 
   const searchDescriptions = {
-    "introduction": [
+    "index": [
+      "LMX project documentation on the language, LMX Commander, agent APIs and microservices.",
+      "Документация проекта LMX. Язык, LMX Commander, API для агентов и создание микросервисов."
+    ],
+    "agents": [
+      "How an agent connects to an LMX application, discovers its tools and checks the result.",
+      "Как агент подключается к приложению на LMX, получает описание инструментов и проверяет результат."
+    ],
+    "microservice": [
+      "Build an HTTP service for orders in LMX and store the orders in SQLite.",
+      "Как создать на LMX HTTP-сервис для приёма заказов и хранить заказы в SQLite."
+    ],
+    "language": [
       "Lingvamyxa (LMX) is a self-hosted actor language for live programming. Explore its graph-based data model, grammar and design pattern comparisons.",
       "Lingvamyxa (LMX) — самоприменимый акторный язык для программирования в ходе исполнения. Введение в модель данных, грамматику языка и примеры реализации шаблонов."
     ],
@@ -467,7 +488,7 @@
     for (const language of ["en", "ru"]) {
       const route = pattern ? patternReaderUrl(pattern, language)
         : operator ? operatorReaderUrl(operator, language) : entryUrl(key, language);
-      const relative = key === "introduction"
+      const relative = key === "index"
         ? (language === "en" ? "./" : "?lang=ru")
         : route.href.slice(site.href.length);
       const href = new URL(relative, base).href;
@@ -505,8 +526,8 @@
       return sourceLinks.sourceReaderUrl(reference, { htmlUrl: htmlDir, language: lang }).href;
     }
     if (!url.href.startsWith(site.href)) return url.href;
-    const introduction = legacyCatalogDestination(url);
-    if (introduction) return introduction.href;
+    const landing = legacyCatalogDestination(url);
+    if (landing) return landing.href;
     for (const [name, entry] of Object.entries(entries)) {
       for (const language of ["en", "ru"]) {
         const sources = [entry[1], canonicalSources[name]].filter(Boolean);

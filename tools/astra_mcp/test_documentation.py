@@ -33,15 +33,38 @@ class DocumentationTests(unittest.TestCase):
         self.assertIn(samples[4].replace("tools-1", "list-1"), rule["text"])
         for lang in ("ru", "en"):
             with self.subTest(language=lang):
-                guide = (ROOT / f"html/commander.{lang}.md").read_text(encoding="utf-8")
+                commander = (ROOT / f"html/commander.{lang}.md").read_text(encoding="utf-8")
+                self.assertIn(f"](agents.{lang}.md)", commander)
+                guide = (ROOT / f"html/agents.{lang}.md").read_text(encoding="utf-8")
                 instructions = guide.split('<a id="agents">')[1]
                 self.assertNotIn("menus.lmx", instructions)
                 for part in ("GET", "POST", "tools/list", "tools/call", source, "#mcp-api"):
                     self.assertIn(part, instructions)
+                messages = re.findall(r'^```lmx\n(.*?)^```$', instructions, re.M | re.S)
+                requests = [body for body in messages if body.startswith("message:\n    id:")]
+                self.assertEqual(requests, [samples[i] for i in (0, 1, 3, 4, 5)])
+                examples = check_examples(ROOT, [f"html/agents.{lang}.md"])
+                self.assertEqual((examples["total"], examples["result"]), (6, "accepted"))
                 basic = (ROOT / f"html/operators/basic.{lang}.md").read_text(encoding="utf-8")
                 self.assertIn(samples[0], basic.split('<a id="mcp-api">')[1])
                 result = check_examples(ROOT, [f"html/commander-service.{lang}.md"])
                 self.assertEqual((result["total"], result["result"]), (2, "accepted"))
+
+    def test_order_guide_uses_the_application_and_service_description(self):
+        directory = "docs/com.mtk.map/http/orders"
+        source = (ROOT / directory / "orders.lm2").read_text(encoding="utf-8")
+        description = (ROOT / directory / "service.lmx").read_text(encoding="utf-8")
+        self.assertEqual(check_file(ROOT, directory + "/service.lmx")["result"], "accepted")
+        for lang in ("ru", "en"):
+            with self.subTest(language=lang):
+                path = f"html/microservice.{lang}.md"
+                article = (ROOT / path).read_text(encoding="utf-8")
+                samples = re.findall(r"^```(lm2|lmx|sql)\n(.*?)^```$", article, re.M | re.S)
+                self.assertEqual([kind for kind, _ in samples], ["lm2", "lm2", "sql", "lmx"])
+                for kind, sample in samples:
+                    self.assertIn(sample.strip(), description if kind == "lmx" else source)
+                result = check_examples(ROOT, [path])
+                self.assertEqual((result["total"], result["result"]), (3, "accepted"))
 
     def test_foreign_fences_are_not_validated_as_lmx(self):
         text = "~~~python\na-b\n~~~\n\n~~~lmx\ni :int (2 + 2)\n~~~\n"

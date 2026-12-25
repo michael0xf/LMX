@@ -307,8 +307,8 @@ def public_page(table, lang, output, sources=None):
     title = text(lang, '# Types and declarations', '# Типы и объявления')
     previous_title_anchor = text(lang, 'types-and-implementations', 'типы-и-реализации')
     nav = text(lang,
-        f'[Basic operators](basic.{lang}.md) · [All operator groups](../operators.{lang}.md) · [Project documents LMX](../introduction.html?lang={lang})',
-        f'[Базовые операторы](basic.{lang}.md) · [Все группы операторов](../operators.{lang}.md) · [Документы проекта LMX](../introduction.html?lang={lang})')
+        f'[Basic operators](basic.{lang}.md) · [All operator groups](../operators.{lang}.md) · [Project documents LMX](../index.html?lang={lang})',
+        f'[Базовые операторы](basic.{lang}.md) · [Все группы операторов](../operators.{lang}.md) · [Документы проекта LMX](../index.html?lang={lang})')
     return '<a id="' + previous_title_anchor + '"></a>\n\n' + title + '\n\n' + nav + '\n\n' + render_catalog(table, lang, output, sources) + '\n' + render_varargs(lang, output)
 
 

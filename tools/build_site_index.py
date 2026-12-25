@@ -29,7 +29,7 @@ SOURCE_SUFFIXES = LMX_SUFFIXES | {
     ".c", ".h", ".cc", ".cpp", ".cxx", ".hh", ".hpp", ".hxx", ".cs",
     ".erl", ".hrl", ".go", ".hs", ".lhs", ".java", ".js", ".mjs", ".cjs",
     ".jsx", ".json", ".jl", ".lisp", ".cl", ".lsp", ".pl", ".pm", ".py",
-    ".py3", ".rs", ".scala", ".sc", ".sh", ".bash", ".zsh", ".ts", ".mts",
+    ".py3", ".rs", ".scala", ".sc", ".sh", ".bash", ".zsh", ".sql", ".ts", ".mts",
     ".cts", ".tsx", ".ebnf", ".bnf", ".inc", ".inl",
 }
 DOCUMENT_SUFFIXES = {".md", ".txt"} | SOURCE_SUFFIXES
@@ -113,10 +113,15 @@ def html_document_names(directory):
     return frozenset(p.name for p in directory.iterdir() if p.is_file()) if directory.is_dir() else frozenset()
 
 
+PROJECT_PAGES = ("language", "commander", "agents", "microservice")
+
+
 def reader_document(doc, base, lang="en"):
     """Map read.html?doc= to a repository path; site docs avoid html-relative ../."""
-    if doc == "commander":
-        return f"html/commander.{lang}.md"
+    if doc in PROJECT_PAGES:
+        return f"html/{doc}.{lang}.md"
+    if doc in ("catalog", "introduction", "index"):
+        return f"html/index.{lang}.md"
     if doc in BOOKS:
         return f"docs/spec/LMX_{BOOKS[doc]}.{lang}.md"
     html_aliases = html_document_names(ROOT / "html")
@@ -1316,15 +1321,16 @@ def sitemap_document(base):
 
     languages = ("en", "ru")
     add_pair({"en": "./", "ru": "?lang=ru"})
-    for name in ("introduction", "patterns", "examples", "operators"):
+    for name in ("index", "patterns", "examples", "operators"):
         add_pair({lang: f"html/{name}.html?lang={lang}" for lang in languages})
 
     docs = []
     for reader_id, book in (("semantics", "semantics"), ("grammar", "grammar"), ("guide", "semantics_guide")):
         add_pair({lang: f"html/read.html?doc={reader_id}&lang={lang}" for lang in languages})
         docs.extend(f"docs/spec/LMX_{book}.{lang}.md" for lang in languages)
-    add_pair({lang: f"html/read.html?doc=commander&lang={lang}" for lang in languages})
-    docs.extend(reader_document("commander", base, lang) for lang in languages)
+    for page in PROJECT_PAGES:
+        add_pair({lang: f"html/read.html?doc={page}&lang={lang}" for lang in languages})
+        docs.extend(reader_document(page, base, lang) for lang in languages)
     operator_pages = sorted({source.relative_to(ROOT / "html").as_posix().rsplit(".", 2)[0]
                              for source in (ROOT / "html/operators").rglob("*.md")
                              if source.name.endswith((".en.md", ".ru.md"))})

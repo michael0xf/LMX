@@ -10,6 +10,9 @@ import { extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const project = fileURLToPath(new URL("../../", import.meta.url));
+const readerEntry = await readFile(join(project, "html/read.html"), "utf8");
+const [, viewerRevision] = readerEntry.match(/reader\.js\?v=(\d+)/);
+const viewerVersion = "v" + viewerRevision;
 const require = createRequire(import.meta.url);
 let playwright;
 try { playwright = require("playwright"); }
@@ -32,9 +35,9 @@ const HEADER = "third_party/lmx_c99_compact/include/lmx_stroud.h";
 const BODY = "third_party/lmx_c99_compact/vendor/stroud_rule/stroud_rule.c";
 const CARD = "html/operators/math-integrate.ru.md";
 const METHOD = "capi_e69f21b031d76d1d";
+const LEGACY_LM1 = "seed/base/src/l1src/own.h.lm1";
 const LMX = [
   "docs/spec/patterns/LMX_Fn_Receivers/tests/regex/case_07b.lmx",
-  "seed/base/src/l1src/own.h.lm1",
   "lmx-dev/redesign/haiku/operators-inventory/probes/24-sys-assert.lm2",
   "tests/doc_examples/src/ARROW_EXAMPLES.b18.lm3",
 ];
@@ -52,16 +55,22 @@ const immutable = (revision, path) => {
   assert.match(revision, /^[a-f0-9]{40}$/);
   return execFileSync("git", ["show", `${revision}:${path}`], { cwd: project, maxBuffer: 8 * 1024 * 1024 });
 };
-const rawUrl = (path, revision = PIN) => `https://raw.githubusercontent.com/michael0xf/LMX/${revision}/${path}`;
+const rawUrl = (path, revision = sourceIndex.files[path].revision) => `https://raw.githubusercontent.com/michael0xf/LMX/${revision}/${path}`;
 const rawFiles = new Map();
 const proofs = [];
 for (const path of [HEADER, BODY]) {
-  const bytes = immutable(PIN, path);
-  assert.equal(sha256(bytes), sourceIndex.files[path].sha256);
+  const {revision, sha256: digest} = sourceIndex.files[path];
+  const bytes = immutable(revision, path);
+  assert.equal(sha256(bytes), digest);
   rawFiles.set(rawUrl(path), bytes);
-  proofs.push({ path, revision: PIN, sha256: sha256(bytes), bytes: bytes.length, gitBlobVerified: true });
+  proofs.push({ path, revision, sha256: digest, bytes: bytes.length, gitBlobVerified: true });
 }
-assert.equal(sourceIndex.files[BODY].revision, PIN, "Implementation fallback retains the proven native source pin");
+const bodyRevision = sourceIndex.files[BODY].revision;
+// The LM1 seed is available in the historical revision only.
+const legacyBytes = immutable(PIN, LEGACY_LM1);
+rawFiles.set(rawUrl(LEGACY_LM1, PIN), legacyBytes);
+proofs.push({ path: LEGACY_LM1, revision: PIN, sha256: sha256(legacyBytes),
+  bytes: legacyBytes.length, gitBlobVerified: true });
 const lmxFiles = new Map();
 for (const path of LMX) {
   const entry = sourceIndex.files[path];
@@ -95,7 +104,7 @@ const reader = (doc, line = null) => site + "html/read.html?" + new URLSearchPar
 const checks = [], rawRequests = [], blockedExternalRequests = [], pageErrors = [];
 const report = { result: "RUNNING", engine, base: head, inputHashes, sourceProofs: proofs,
   checks, rawRequests, blockedExternalRequests, pageErrors, sourceExecution: "NOT_RUN" };
-let browser, page, forced404 = false, forced404Count = 0;
+let browser, page, forced404 = false, forced404Count = 0, published404Count = 0;
 let failure;
 
 async function ready() {
@@ -147,7 +156,7 @@ async function gitRows(path, revision, line = null, click = false) {
     assert.equal(row.inline, true, "Git uses the same inline flow as the other navigation links");
     assert.equal(row.upper, true);
     assert.equal(row.footerCount, 0);
-    assert.equal(row.versionText, "v50");
+    assert.equal(row.versionText, viewerVersion);
     assert.equal(row.versionLast, true, "Version is last in the common navigation flow");
     assert.equal(row.currentBeforeGit, true, "The current document is the last document entry immediately before Git");
     assert.equal(row.gitBeforeVersion, true);
@@ -215,6 +224,10 @@ try {
       rawRequests.push({ url, sha256: sha256(bytes), bytes: bytes.length });
       await route.fulfill({ status: 200, body: bytes,
         headers: { "Content-Type": "text/plain; charset=utf-8", "Access-Control-Allow-Origin": "*" } });
+    } else if (forced404 && url === "https://michael0xf.github.io/LMX/" + BODY) {
+      published404Count++;
+      await route.fulfill({ status: 404, body: "Missing published copy",
+        headers: { "Access-Control-Allow-Origin": "*" } });
     } else if (url.startsWith(origin + "/")) {
       if (forced404 && url === site + BODY) {
         forced404Count++;
@@ -235,17 +248,28 @@ try {
     assert.equal(href.origin, origin);
     assert.equal(href.pathname, "/LMX/html/read.html");
     assert.equal(href.searchParams.get("doc"), path);
-    assert.equal(href.searchParams.get("ref"), PIN);
+    assert.equal(href.searchParams.get("ref"), null);
     assert.equal(href.hash, "#line-" + line);
     const before = rawRequests.length;
     await link.click();
     await sourceContent(path, rawFiles.get(rawUrl(path)), line);
-    assert.equal(new URL(page.url()).searchParams.get("ref"), PIN);
-    assert.deepEqual(rawRequests.slice(before).map(item => item.url), [rawUrl(path)]);
-    const rows = await gitRows(path, PIN, line);
-    checks.push({ name: "Real Source card link opens the exact pinned file and physical line",
-      method: METHOD, label, path, revision: PIN, line, initialLinkUrl: href.href, loadedUrl: page.url(), gitRows: rows });
+    assert.equal(new URL(page.url()).searchParams.get("ref"), null);
+    assert.equal(rawRequests.length, before, "Ordinary source cards prefer the published local copy");
+    const {revision} = sourceIndex.files[path];
+    const rows = await gitRows(path, revision, line);
+    checks.push({ name: "Real Source card opens the published file at its physical line",
+      method: METHOD, label, path, revision, line, initialLinkUrl: href.href, loadedUrl: page.url(), gitRows: rows });
   }
+
+  const historical = new URL(reader(LEGACY_LM1, 1));
+  historical.searchParams.set("ref", PIN);
+  const before = rawRequests.length;
+  await page.goto(historical.href);
+  await sourceContent(LEGACY_LM1, legacyBytes, 1);
+  assert.equal(new URL(page.url()).searchParams.get("ref"), PIN);
+  assert.deepEqual(rawRequests.slice(before).map(item => item.url), [rawUrl(LEGACY_LM1, PIN)]);
+  checks.push({ name: "An explicit revision opens the historical LM1 seed",
+    path: LEGACY_LM1, revision: PIN, gitRows: await gitRows(LEGACY_LM1, PIN, 1) });
 
   const implementation = await cardLink("stroud_rule.c:3543 (cn_geg_00_1)");
   const implementationUrl = new URL(await implementation.getAttribute("href"));
@@ -256,16 +280,17 @@ try {
   await implementation.click();
   await sourceContent(BODY, rawFiles.get(rawUrl(BODY)), 3543);
   assert.equal(forced404Count, 1);
+  assert.equal(published404Count, 1);
   assert.deepEqual(rawRequests.slice(beforeFallback).map(item => item.url), [rawUrl(BODY)]);
-  const fallbackRows = await gitRows(BODY, PIN, 3543, true);
-  checks.push({ name: "Implementation click recovers local HTTP404 from exact Git bytes with CORS",
+  const fallbackRows = await gitRows(BODY, bodyRevision, 3543, true);
+  checks.push({ name: "After local and published 404s the reader retrieves exact Git bytes with CORS",
     method: METHOD, line: 3543, local404: forced404Count, rawUrl: rawUrl(BODY),
     sourceSha256: sha256(rawFiles.get(rawUrl(BODY))), gitRows: fallbackRows });
   forced404 = false;
 
   await page.evaluate(() => { location.hash = "line-3620"; });
   await sourceContent(BODY, rawFiles.get(rawUrl(BODY)), 3620);
-  await gitRows(BODY, PIN, 3620);
+  await gitRows(BODY, bodyRevision, 3620);
   checks.push({ name: "The inline Git link follows a physical line anchor", line: 3620 });
 
   await page.evaluate(() => {
@@ -273,7 +298,7 @@ try {
     const toolbar = document.querySelector(".toolbar-row").getBoundingClientRect();
     scrollTo({ top: scrollY + row.top - Math.ceil(toolbar.height) - 4, behavior: "instant" });
   });
-  await gitRows(BODY, PIN, 4000);
+  await gitRows(BODY, bodyRevision, 4000);
   assert.equal(await currentSourceLine(), 4000);
   checks.push({ name: "The inline Git link follows the current physical source position after scrolling", line: 4000 });
 
@@ -294,7 +319,7 @@ try {
     return row && [...document.querySelectorAll(".github-source-link")].every(link => new URL(link.href).hash === "#L" + row.dataset.line);
   });
   const afterSearch = await currentSourceLine();
-  await gitRows(BODY, PIN, afterSearch);
+  await gitRows(BODY, bodyRevision, afterSearch);
   checks.push({ name: "Search selects the exact function and the inline Git link tracks the resulting source position",
     selectedLine, currentVisibleLine: afterSearch, query });
   const screenshot = join(output, `source-browser-${engine}.png`);
@@ -303,7 +328,7 @@ try {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.evaluate(() => { location.hash = "line-3620"; });
   await sourceContent(BODY, rawFiles.get(rawUrl(BODY)), 3620);
-  const mobileRows = await gitRows(BODY, PIN, 3620);
+  const mobileRows = await gitRows(BODY, bodyRevision, 3620);
   const mobileScreenshot = join(output, `source-browser-${engine}-mobile.png`);
   await page.screenshot({ path: mobileScreenshot });
   report.mobileScreenshot = mobileScreenshot;
@@ -329,7 +354,7 @@ try {
     ({ hidden: row.hidden, display: getComputedStyle(row).display, href: row.querySelector("a").getAttribute("href") })));
   assert.deepEqual(unknownRows, [{ hidden: true, display: "none", href: null }]);
   assert.equal(await page.locator(".site-footer-bottom").count(), 0);
-  assert.equal(await page.locator(".site-footer-links > :last-child").textContent(), "v50");
+  assert.equal(await page.locator(".site-footer-links > :last-child").textContent(), viewerVersion);
   assert.equal(await page.locator(".doc-page").getAttribute("data-github-source-url"), null);
   checks.push({ name: "An unknown local file has no invented GitHub link", rows: unknownRows });
 

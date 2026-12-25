@@ -38,9 +38,13 @@ test('A → B → A cuts the cycle; same-document language/find/hash navigation 
   assert.equal(new URL(ancestorLinks(english,options)[0].href).searchParams.get('lang'),'ru');
 });
 
-test('Introduction is the sole fixed document; old catalog routes redirect to its real asset',()=>{
+test('The index is the only fixed entry for current and legacy document links',()=>{
   const b=move(A,B,'Index');
   for(const target of ['https://example.test/LMX/', 'https://example.test/LMX/index.html?lang=ru',
+    'https://example.test/LMX/html/', 'https://example.test/LMX/html/index.html?lang=en',
+    'https://example.test/LMX/html/read.html?doc=index&lang=ru',
+    'https://example.test/LMX/html/read.html?doc=intro&lang=ru',
+    'https://example.test/LMX/html/read.html?doc=html/index.ru.md&lang=ru',
     'https://example.test/LMX/html/introduction.html?lang=en', 'https://example.test/LMX/html/catalog.html?lang=ru',
     'https://example.test/LMX/html/read.html?doc=introduction&lang=ru',
     'https://example.test/LMX/html/read.html?doc=introduction.ru.md&lang=ru',
@@ -49,7 +53,7 @@ test('Introduction is the sole fixed document; old catalog routes redirect to it
     'https://example.test/LMX/html/read.html?doc=html/catalog.ru.md&lang=ru']){
     assert.equal(currentPageLink(target,options),null);
     const root=move(b,target,'Math');assert.equal(new URL(root).searchParams.has('trail'),false);
-    assert.equal(new URL(root).pathname,'/LMX/html/introduction.html');
+    assert.equal(new URL(root).pathname,'/LMX/html/index.html');
     assert.equal(currentPageLink(root,options),null);
     const departure=move(root,B,'Root');
     assert.equal(readNavigationTrail(departure,options).length,1);
@@ -57,12 +61,12 @@ test('Introduction is the sole fixed document; old catalog routes redirect to it
     assert.equal(new URL(move(b+'&trail=malformed',target,'Math')).searchParams.has('trail'),false);
   }
   const explicit=move(b,'https://example.test/LMX/html/catalog.html?lang=en&find=needle#theme-media','Math');
-  assert.equal(new URL(explicit).pathname,'/LMX/html/introduction.html');
+  assert.equal(new URL(explicit).pathname,'/LMX/html/index.html');
   assert.equal(new URL(explicit).hash,'#theme-media');assert.equal(new URL(explicit).searchParams.get('find'),'needle');
 });
 
-test('The fixed project link restores the hidden introduction edition/position across chains and cycles',()=>{
-  const intro='https://example.test/LMX/html/introduction.html?lang=ru';
+test('The fixed project link restores the hidden index edition/position across chains and cycles',()=>{
+  const intro='https://example.test/LMX/html/index.html?lang=ru';
   const a=move(intro,A,'Документы проекта LMX','#page-9-line-70');
   const b=move(a,B,'Операторы','#page-3-line-20');
   const c=move(b,C,'Математика','#page-7-line-90');
@@ -85,13 +89,20 @@ test('The fixed project link restores the hidden introduction edition/position a
   }
   const renewed=move(returned,B,'Документы проекта LMX','#page-12-line-99');
   assert.equal(projectDocumentsLink(renewed,options),intro+'#page-12-line-99');
-  assert.equal(projectDocumentsLink(B,options),intro);
+  assert.equal(projectDocumentsLink(B,options),intro+'#project-documents');
   assert.throws(()=>readNavigationTrail(payload(C,[['html/operators.html?lang=ru','page-1','Operators'],
     ['html/introduction.html?lang=ru','page-2','Introduction']]),options),NavigationTrailError);
 });
 
 test('Actual entry aliases and reader language pairs share identity without merging unsuffixed documents',()=>{
   const identity=url=>canonicalViewerReference(url,options)?.identity;
+  for (const name of ['language','commander','agents','microservice']) {
+    const item='html/read.html?doc='+name+'&lang=ru';
+    assert.equal(identity(item),'entry:'+name);
+    assert.equal(identity('html/read.html?doc=html/'+name+'.en.md&lang=en'),identity(item));
+    assert.equal(identity('html/read.html?doc='+name+'.ru.md&lang=ru'),identity(item));
+    assert.equal(canonicalViewerReference(item,options).fixedRoot,false);
+  }
   assert.equal(identity(A),identity('html/read.html?doc=operators&lang=en'));
   assert.equal(identity(A),identity('html/read.html?doc=html/operators.en.md&lang=en'));
   assert.equal(identity('html/read.html?doc=grammar&lang=ru'),identity('html/read.html?doc=docs/spec/LMX_grammar.en.md&lang=en'));
@@ -228,7 +239,7 @@ test('Missing click labels wait for the loaded title; malformed arrival descript
     assert.throws(()=>initializeCurrentArrival(bad,{...options,title:'Fallback'}),NavigationTrailError);
     assert.throws(()=>currentPageLink(bad,options),NavigationTrailError);
     assert.throws(()=>move(bad,C,'Fallback'),NavigationTrailError);
-    assert.equal(new URL(move(bad,'https://example.test/LMX/html/introduction.html','Fallback')).pathname,'/LMX/html/introduction.html');
+    assert.equal(new URL(move(bad,'https://example.test/LMX/html/introduction.html','Fallback')).pathname,'/LMX/html/index.html');
   }
 });
 

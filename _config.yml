@@ -80,8 +80,10 @@ include:
   - '[v]iewer.html'
   - '[l]mx-commander.png'
   - '[l]mx-commander-vertical.png'
-  # Commander and the HTTP article link to http/app/check/site.lm2.
+  # HTTP examples used by Commander and the microservice guide.
   - '[h]ttp'
+  - '[o]rders'
+  - '[m]apping.sql'
   - '[a]pp'
   - '[c]heck'
   - spec

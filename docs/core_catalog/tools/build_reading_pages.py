@@ -400,8 +400,8 @@ def render_topic(leaf, topic, context, taxonomy, language, connections=()):
 def render_index(taxonomy, language):
     document='html/reading/index.'+language+'.md'
     title=INDEX_TITLES[language]
-    parents=[{'document':'html/introduction.'+language+'.md','anchor':'',
-              'label':'Введение' if language=='ru' else 'Introduction'}]
+    parents=[{'document':'html/index.'+language+'.md','anchor':'',
+              'label':'Документы проекта LMX' if language=='ru' else 'Project documents LMX'}]
     docs=[{'document':'html/operators.'+language+'.md','anchor':'reading-index-link',
            'label':'Операторы и полная справка' if language=='ru' else 'Operators and full reference'}]
     nav=routes.render_parent_links(parents,docs,from_document=document,language=language)
@@ -446,7 +446,7 @@ def render_index(taxonomy, language):
 
 
 def entry_pages(root,language):
-    intro_path='html/introduction.'+language+'.md'
+    intro_path='html/index.'+language+'.md'
     source=(root/intro_path).read_text()
     link=routes.reader_url('html/reading/index.'+language+'.md',language,from_document=intro_path)
     caption=INDEX_TITLES[language]
@@ -454,21 +454,21 @@ def entry_pages(root,language):
                  else ' — concepts and mechanisms, with explanations, diagrams and source passages.')
     numbered=list(re.finditer(r'(?m)^\d+\. .+$',source))
     if not numbered:
-        raise ValueError('Introduction has no numbered navigation: '+intro_path)
+        raise ValueError('Project index has no numbered navigation: '+intro_path)
     old=next((match for match in numbered if 'html/reading/index.' in match[0]),None)
-    # Refresh an existing link in place. Its neighbours belong to the introduction.
+    # Refresh an existing link in place. Its neighbours belong to the project index.
     entry='['+caption+']('+link+')'+explanation
     if old:
         source=source[:old.start()]+old[0].split('.',1)[0]+'. '+entry+source[old.end():]
     else:
-        commander=next((i for i,m in enumerate(numbered) if 'doc=commander&' in m[0]),None)
-        index=commander+1 if commander is not None else len(numbered)-1
+        operators_item=next((i for i,m in enumerate(numbered) if '](operators.html?' in m[0]),None)
+        index=operators_item+1 if operators_item is not None else len(numbered)-1
         number=int(numbered[0][0].split('.',1)[0])+index
         for match in reversed(numbered[index:]):
             n=int(match[0].split('.',1)[0])
             source=source[:match.start()]+str(n+1)+'.'+match[0].split('.',1)[1]+source[match.end():]
-        if commander is not None:
-            pos=numbered[commander].end()
+        if operators_item is not None:
+            pos=numbered[operators_item].end()
             source=source[:pos]+'\n'+str(number)+'. '+entry+source[pos:]
         else:
             pos=numbered[index].start()

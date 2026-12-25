@@ -6,7 +6,7 @@
 
 [Занимательное чтение](read.html?doc=html/reading/index.ru.md&lang=ru) — понятия и механизмы: от задачи к объяснениям, рисункам и источникам.
 
-[Документы проекта LMX](introduction.html?lang=ru)
+[Документы проекта LMX](index.html?lang=ru)
 
 Выберите действие, затем откройте нужную группу. Имя над таблицей показывает путь к методам группы. Если операция обращается к внешней библиотеке, рядом с ней есть ссылка на [пример вызова](#adapter-examples).
 
@@ -947,4 +947,4 @@
 - [Линейная функция активации Genann](../docs/core_catalog/bindings/help/genann_genann.ru.md#example).
 - [Обёртка `sqrt`: проверка аргумента и обработка `NumericDomain`](../docs/core_catalog/core/wrapper_examples.lm2#L6).
 
-[Документы проекта LMX](introduction.html?lang=ru)
+[Документы проекта LMX](index.html?lang=ru)

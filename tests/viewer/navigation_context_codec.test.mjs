@@ -9,7 +9,7 @@ const reader = (doc, language = 'ru', revision) => {
   return 'html/read.html?' + parameters;
 };
 const userTrail = [
-  ['html/introduction.html?lang=ru', 'page-2-line-26', 'Документы проекта LMX'],
+  ['html/index.html?lang=ru', 'page-2-line-26', 'Документы проекта LMX'],
   ['html/operators.html?lang=ru', 'page-3-line-50', 'Операторы языка'],
   [reader('html/operators/geo-tessellation.ru.md'), 'page-2-line-23', 'Разбиение геометрических фигур'],
   [reader('docs/core_catalog/bindings/help/text_hash_extra_libtess2.ru.md'), 'page-1-line-16', 'Полная справка'],
@@ -35,7 +35,7 @@ test('The user route is readable, portable and substantially shorter after URL e
 test('Only exact stable captions are omitted; a different clicked label remains explicit', () => {
   for (const row of userTrail) assert.equal(encodeTrailTuples([row]).split(';').length, 2);
   const rows = [
-    ['html/introduction.html?lang=ru', 'line-31', 'Введение'],
+    ['html/index.html?lang=ru', 'line-31', 'Введение'],
     ['html/operators.html?lang=ru', 'page-1', 'Все операции'],
     [reader('html/operators/math.ru.md'), 'line-20', 'Математика'],
     [reader('docs/core_catalog/bindings/help/base_x.ru.md'), '', 'Точный прототип функции'],
@@ -52,7 +52,7 @@ test('Only exact stable captions are omitted; a different clicked label remains 
 
 test('Reading references use current title aliases while older v2 literals remain readable', () => {
   const rows = [
-    ['html/introduction.html?lang=ru', 'page-3-line-40', 'Введение'],
+    ['html/index.html?lang=ru', 'page-3-line-40', 'Введение'],
     [reader('html/reading/index.ru.md'), 'page-3-line-45', 'Занимательное чтение'],
     [reader('html/reading/encryption.ru.md'), 'page-4-line-96', 'Как encryption и authentication защищают сообщение'],
   ];
@@ -75,8 +75,9 @@ test('Reading references use current title aliases while older v2 literals remai
 
 test('Reader paths, entry editions and pinned revisions retain their exact reference', () => {
   const refs = [
-    'html/introduction.html?lang=en', 'html/operators.html?lang=ru', 'html/patterns.html?lang=en',
+    'html/index.html?lang=en', 'html/operators.html?lang=ru', 'html/patterns.html?lang=en',
     'html/examples.html?lang=ru', reader('grammar'), reader('semantics', 'en'), reader('guide'),
+    reader('language'), reader('commander'), reader('agents'), reader('microservice', 'en'),
     reader('docs/core_catalog/types/README.ru.md'), reader('docs/core_catalog/types/README.en.md', 'en'),
     reader('html/operators/math.en.md', 'ru', 'a'.repeat(40)),
     reader('docs/core_catalog/bindings/help/base_x.md', 'en', 'main'),

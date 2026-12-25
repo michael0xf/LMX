@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Reading illustrations, introduction paragraph 41 and copied navigation URLs. */
+/** Reading illustrations, the document list and copied navigation URLs. */
 import assert from 'node:assert/strict';
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import {createServer} from 'node:http';
@@ -49,7 +49,7 @@ await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const base = 'http://127.0.0.1:' + server.address().port + '/LMX/';
 const reader = (name, language = 'ru') => base + 'html/read.html?'
   + new URLSearchParams({doc:'html/reading/' + name + '.' + language + '.md', lang:language});
-const checks = [], images = [], introductions = [], errors = [], screenshots = [];
+const checks = [], images = [], indexAnchors = [], errors = [], screenshots = [];
 let browser;
 async function frames(page) {
   await page.evaluate(async () => {
@@ -148,32 +148,34 @@ try {
   for (const viewport of [{width:375, height:812}, {width:1100, height:420}]) {
     await page.setViewportSize(viewport);
     for (const language of ['ru', 'en']) {
-      await page.goto(base + 'html/introduction.html?lang=' + language); await ready(page);
+      await page.goto(base + 'html/index.html?lang=' + language); await ready(page);
       const arrival = new URL(page.url()).searchParams.get('arrival');
-      assert.equal(await page.locator('#md-project-documents').evaluate(element => element.closest('.line-row').dataset.line), '41');
+      const row = page.locator('.doc-page .line-row:has(#md-project-documents)');
+      const line = Number(await row.getAttribute('data-line'));
+      assert(line > 1);
       for (let repeat = 0; repeat < 2; repeat++) {
         await page.evaluate(() => window.scrollTo(0, 0));
         const link = page.locator('.project-documents-link');
         assert.equal(new URL(await link.getAttribute('href')).hash, '#project-documents');
         await link.click(); await ready(page);
-        const position = await page.locator('.line-row[data-line="41"]').evaluate(row => ({
+        const position = await row.evaluate(row => ({
           top:row.getBoundingClientRect().top,
           headerBottom:document.querySelector('.toolbar-row').getBoundingClientRect().bottom,
           text:row.querySelector('.line-content').textContent,
         }));
         assert(position.top >= position.headerBottom - 2 && position.top < position.headerBottom + 12,
-          language + ': paragraph 41 begins immediately below the fixed toolbar');
-        assert.match(await page.evaluate(() => window.captureReaderPosition()), /-line-41$/);
+          language + ': the document list begins immediately below the fixed toolbar');
+        assert((await page.evaluate(() => window.captureReaderPosition())).endsWith('-line-' + line));
         assert.equal(new URL(page.url()).searchParams.get('arrival'), arrival, 'Repeated jumps preserve the original arrival');
-        introductions.push({language, viewport, repeat:repeat + 1, ...position});
+        indexAnchors.push({language, viewport, repeat:repeat + 1, ...position});
         if (output && viewport.width === 375 && language === 'ru' && repeat === 0) {
-          const file = join(resolve(output), 'introduction-paragraph-41-ru-375.png');
+          const file = join(resolve(output), 'index-document-list-ru-375.png');
           await page.screenshot({path:file}); screenshots.push(file);
         }
       }
     }
   }
-  checks.push('The fixed introduction link reaches paragraph 41 below the toolbar in both languages, on desktop and mobile, including repeated clicks');
+  checks.push('The fixed project link reaches the document list below the toolbar in both languages, on desktop and mobile, including repeated clicks');
 
   await page.goto(reader('index')); await ready(page);
   const topic = page.locator('.doc-page a').filter({hasText:'Как encryption и authentication защищают сообщение'}).first();
@@ -193,7 +195,7 @@ try {
   await fresh.close();
   checks.push('An ordinary reading link survives copying into a fresh browser context with short aliases, the same arrival anchor, and readable breadcrumb titles');
   assert.deepEqual(errors, [], 'No reader JavaScript errors');
-  const report = {status:'PASS', browser:engine, browserVersion:browser.version(), checks, images, introductions, screenshots};
+  const report = {status:'PASS', browser:engine, browserVersion:browser.version(), checks, images, indexAnchors, screenshots};
   if (output) {
     await writeFile(join(resolve(output), 'reading-mobile.json'), JSON.stringify(report, null, 2) + '\n');
   }

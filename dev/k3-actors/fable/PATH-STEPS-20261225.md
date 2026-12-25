@@ -113,3 +113,29 @@ print for the last line?
 Code on steps of a path; mac-opus's binding in either form; the case view_slots (in no join). May go: the guide
 patch for 7.1 (its two sentences are true under I; under II the example's last line changes and the patch is
 redone).
+
+## 7. CLOSED by the author (25 December, my chat, word for word)
+
+He: «скажи, эта привязка же относится только работающему нативному коду? В интерпретаторе этой привязки нет?» I
+answered yes: the slot number exists only in the machine code the translator made; the interpreter looks a step up
+by name each time. He: «Ну так в доках должно было быть написано что мы можем изменить граф и изменения которые
+касаются компилируемого кода уходят в него только при явной компиляции на endturn. Проблема только в твоем
+неполном выражении "работающая программа"».
+
+The book has it, html/LMX_semantics.en.md :3363-3365: «Already selected CODE and active frames retain their
+targets. The old machine code remains valid for those frames … Editing the graph leaves native entries in place.
+To guarantee an update at the next entry, complete a successful explicit compilation followed by `endturn`. Before
+that boundary the time at which an executable edit takes effect is unspecified.»
+
+So:
+- Model I is dropped. A step stays a name; the path stays as written (24 December stands untouched); `sys.toLmx`
+  prints it as written. Nothing changes in the graph or the kernel; no count is owed.
+- His «да» reads: machine code already made keeps its place until an explicit compilation at `endturn`. There is
+  no third place: the graph is one, native code is its projection as of the last compilation.
+- The interpreter reads the graph as it stands; its refusal of `S\a` after the slot copy is right. mac-opus's
+  binding is cancelled for good.
+- view_slots is rewritten to what is specified and does not demand equality inside the window.
+- The guide patch for 7.1 is redone: «the written path stays bound to that slot» is true only of code already
+  compiled.
+- Mine: I wrote «the running program» where the exact words are «the machine code already compiled, until an
+  explicit compilation at endturn».

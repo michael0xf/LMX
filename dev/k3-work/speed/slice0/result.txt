@@ -1,0 +1,682 @@
+absent_places same 0
+array_block_copy same 0
+array_assign same 0
+ai_message same 0
+array_declared_from_array same 0
+array_fill same 0
+array_flat_six same 0
+array_computed same 0
+array_input same 0
+array_links_copy DIFFERS exit whole 0 cut 134 Aborted
+array_list_self same 0
+array_grown same 0
+array_literal same 0
+array_of_model_pointers same 0
+array_listed_structures DIFFERS exit whole 0 cut 134 Aborted
+array_longlong_from_long same 0
+array_of_structures same 0
+array_other_type same 0
+array_pointer same 0
+array_pointer_null same 16
+array_result same 0
+array_resized same 0
+array_run_length_same same 0
+array_run_length_short same 134
+array_shape_parted same 0
+array_three_axes same 0
+array_two_axes_index same 0
+arrays same 0
+arrays_control same 1
+arrays_family same 0
+at_group_input same 0
+at_limit_declared same 134
+axes_63_declared same 0
+b4_array_input_emitter same 0
+bigint_add_sub notbuilt-p0
+bigint_compare notbuilt-p0
+base same 0
+bigint_divide notbuilt-p0
+bigint_int_beside notbuilt-p0
+bigint_integers notbuilt-p0
+bell same 0
+bigint_method_local notbuilt-p0
+bigint_methods notbuilt-p0
+bigint_mul notbuilt-p0
+bigint_power notbuilt-p0
+bigint_unary_place notbuilt-p0
+bigint_signs notbuilt-p0
+bigint_print same 0
+book_e067 DIFFERS exit whole 0 cut 134 Aborted
+block_defaults same 0
+book_e085 same 0
+book_e087 same 0
+book_e105 same 0
+atoms_in_graph same 0
+book_e120 DIFFERS exit whole 0 cut 134 Aborted
+book_e121 same 0
+book_example_103 same 0
+book_g023 DIFFERS exit whole 0 cut 134 Aborted
+branch_copy same 0
+builder_continue same 0
+builder_pair same 0
+c4_unit_reader_refused same 0
+c_call_atomic_load_4 same 0
+c_call_atomic_store_4 same 0
+c_call_compare_strcmp same 0
+c_call_compare_strstr same 0
+c_call_fflush same 0
+c_call_platforms same 0
+c_call_printf_char same 0
+c_call_printf_double same 0
+c_call_printf_int same 0
+c_call_snprintf same 0
+c_call_strstr same 0
+c_call_taken_input same 0
+c_call_taken_assigned same 0
+c_call_strcmp same 0
+c_call_taken_returned same 0
+c_call_taken_pointee same 0
+c_fraction_written same 0
+c_rows_forms same 0
+c_type_result same 0
+c_type_place same 0
+c_words same 0
+call_result same 0
+call_result_more same 0
+cast_places same 0
+callback same 0
+catalogue_calls_start same 0
+catalogue_text same 0
+catch_after_call_control same 0
+catch_after_call same 0
+catch_before_call same 0
+catch_before_call_control same 0
+catch_break same 0
+catch_break_control same 0
+catch_nested_blocks_control same 0
+catch_nested_blocks same 0
+catch_rethrow same 0
+catch_rethrow_control same 0
+char_array_text same 0
+child same 0
+choose_kept_type same 0
+choose_operation same 0
+choose_uint_or_ulong same 0
+choose_type same 0
+climbed_parent same 0
+collect_current same 0
+common_table same 0
+collision_assertions DIFFERS exit whole 0 cut 134 Aborted
+collect_waits DIFFERS exit whole 0 cut 1 
+computed_default same 0
+computed_step same 0
+const_table_call DIFFERS exit whole 0 cut 134 Aborted
+conditional same 0
+const_table_refused DIFFERS exit whole 15 cut 134 Aborted
+const_table_sum DIFFERS exit whole 0 cut 134 Aborted
+context_callback_same_name same 7
+context_chain same 0
+context_chain_line same 21
+context_chain_through same 9
+context_input DIFFERS exit whole 0 cut 134 Aborted
+context_forward same 0
+context_middle same 0
+context_type same 0
+context_type_block same 0
+control_calls_c04 same 0
+control_calls_c20 same 0
+control_calls_c21 same 0
+control_calls_c24 same 0
+control_calls_c23 same 0
+control_calls_control same 1
+control_calls_family same 0
+conversion_memory same 0
+conversion_rule same 0
+conversions same 0
+copy_address same 0
+copy_merge_frame DIFFERS exit whole 0 cut 134 Aborted
+copy_path_block DIFFERS exit whole 0 cut 134 Aborted
+copy_path_inside DIFFERS exit whole 0 cut 134 Aborted
+copy_path_outside DIFFERS exit whole 2 cut 134 Aborted
+copy_path_stored DIFFERS exit whole 0 cut 134 Aborted
+counted_calls same 0
+decimal_add notbuilt-p0
+decimal_bare_operands notbuilt-p0
+decimal_beside_int notbuilt-p0
+decimal_case_array notbuilt-p0
+decimal_compare notbuilt-p0
+decimal_compare_signs notbuilt-p0
+data_rows same 0
+decimal_field notbuilt-p0
+decimal_field_minus notbuilt-p0
+decimal_fold_quantum notbuilt-p0
+deadline_expiry same 134
+decimal_from_int notbuilt-p0
+decimal_input notbuilt-p0
+decimal_int_sign notbuilt-p0
+decimal_local notbuilt-p0
+decimal_ops notbuilt-p0
+decimal_places notbuilt-p0
+decimal_point_numerals notbuilt-p0
+decimal_result notbuilt-p0
+decimal_signs notbuilt-p0
+decimal_text notbuilt-p0
+decimal_type_array notbuilt-p0
+decimal_type_keep notbuilt-p0
+decimal_values notbuilt-p0
+decimal_print same 0
+default_of_sibling same 0
+decl_zero_method same 134
+definition_collision_check DIFFERS exit whole 0 cut 139 Segmentation fault
+deep_pointer same 0
+deliver_letter same 0
+disabled_places same 0
+dl_07_dyn_longer same 0
+dl_08_dyn_shorter same 0
+dl_09_dyn_empty same 0
+dl_10_2d_open_six same 0
+dl_12_2d_same same 0
+dl_13_2d_flat_six same 0
+dl_17_dyn_assign_two same 0
+doc_examples same 0
+door_input same 0
+dl_18_dyn_assign_five same 0
+door_text DIFFERS exit whole 0 cut 134 Aborted
+door_turns DIFFERS exit whole 0 cut 3 
+dot_call same 0
+dot_import same 0
+dot_os_member same 7
+dot_own_thread same 0
+double_control same 1
+double_family same 0
+each_forms same 0
+element_copy same 0
+end_without_value DIFFERS exit whole 0 cut 134 Aborted
+element_list same 0
+endturn_deep DIFFERS exit whole 0 cut 134 Aborted
+endturn_past_catch DIFFERS exit whole 0 cut 134 Aborted
+endturn_not_reached same 9
+enter_array_probe same 0
+enter_probe same 0
+exchange same 0
+executor same 0
+exchange_loop DIFFERS output (exit 0)
+executor_close_deferred same 0
+executor_mail same 0
+extents same 0
+family_types same 0
+family_types_control same 1
+float_midpoint same 0
+fold same 0
+float_printer same 0
+fold_bases same 0
+fold_quotient same 0
+fold_random same 0
+fold_random_gen same 0
+folded_field same 0
+forms same 0
+graph_copy_bytes same 0
+graph_tables same 0
+graph_tool_types same 0
+group_arrays same 0
+group_arrays_mixed same 0
+group_assign same 0
+group_elements same 0
+group_fill same 0
+group_occurrence same 0
+group_occurrence_written same 0
+group_pointer same 0
+group_pointer_takes_array same 0
+group_structure same 0
+held_bytes same 0
+group_run_length same 134
+holder_field same 0
+hex_reader same 0
+immutable_frame_copy same 83
+implicit_declaration notbuilt-p0
+immutable_read same 0
+in_07_2d_same same 0
+in_08_2d_flat_six same 0
+in_15_open_2d_from_six same 0
+include_inside same 0
+include_unreached same 0
+index_paths DIFFERS exit whole 0 cut 134 Aborted
+int_control same 1
+int_family same 0
+int_pow same 0
+interpreter_bigint notbuilt-p0
+interpreter_alias same 0
+interpreter_alias_chain same 0
+interpreter_bare DIFFERS exit whole 0 cut 3 
+interpreter_computed_step same 0
+interpreter_decimal notbuilt-p0
+interpreter_context same 0
+interpreter_decimal_refused notbuilt-p0
+interpreter_copy same 0
+interpreter_decimal_no_package DIFFERS exit whole 0 cut 134 Aborted
+interpreter_fill same 0
+interpreter_forest same 0
+interpreter_forms same 0
+interpreter_groups same 0
+interpreter_heads same 0
+interpreter_index DIFFERS exit whole 0 cut 1 
+interpreter_inputs DIFFERS exit whole 0 cut 1 
+interpreter_kept DIFFERS exit whole 0 cut 1 
+interpreter_check DIFFERS exit whole 0 cut 134 Aborted
+interpreter_lent DIFFERS exit whole 0 cut 2 
+interpreter_number_steps notbuilt-p0
+interpreter_live DIFFERS exit whole 0 cut 134 Aborted
+interpreter_number DIFFERS exit whole 0 cut 1 
+interpreter_over_text DIFFERS exit whole 0 cut 3 
+interpreter_owner same 0
+interpreter_parent DIFFERS exit whole 0 cut 1 
+interpreter_pointers DIFFERS exit whole 0 cut 8 
+interpreter_random_s1 DIFFERS exit whole 0 cut 134 Aborted
+interpreter_random_s2 DIFFERS exit whole 0 cut 134 Aborted
+interpreter_random_s3 DIFFERS exit whole 0 cut 134 Aborted
+interpreter_reach DIFFERS exit whole 0 cut 1 
+interpreter_records DIFFERS exit whole 0 cut 1 
+interpreter_signatures DIFFERS exit whole 0 cut 7 
+interpreter_sizeof same 0
+interpreter_standing DIFFERS exit whole 0 cut 1 
+interpreter_sizes DIFFERS exit whole 0 cut 1 
+interpreter_steps DIFFERS exit whole 0 cut 1 
+interpreter_stopped DIFFERS exit whole 0 cut 3 
+interpreter_through DIFFERS exit whole 0 cut 1 
+interpreter_sys DIFFERS exit whole 0 cut 1 
+interpreter_told same 0
+interpreter_turns_hold same 0
+interpreter_whole same 0
+interpreter_zero DIFFERS exit whole 0 cut 1 
+iterate_book DIFFERS exit whole 0 cut 134 Aborted
+iterate_named DIFFERS exit whole 0 cut 134 Aborted
+iterate_square same 0
+iterate_twice DIFFERS exit whole 0 cut 134 Aborted
+keep_bare same 1
+keep_count same 3
+keep_outer same 1
+kernel_lines same 0
+l1_emit_decl DIFFERS exit whole 0 cut 134 Aborted
+l1_emit_expr DIFFERS exit whole 0 cut 134 Aborted
+l1_emit_fn DIFFERS exit whole 0 cut 134 Aborted
+l1_emit_header DIFFERS exit whole 0 cut 139 Segmentation fault
+l1_emit_stmt DIFFERS exit whole 0 cut 134 Aborted
+l1_graph same 0
+l1_platform same 0
+l1_receivers DIFFERS exit whole 0 cut 134 Aborted
+l1_state same 0
+l1_text DIFFERS exit whole 0 cut 134 Aborted
+l1_two_routes same 0
+l1_unit DIFFERS exit whole 0 cut 139 Segmentation fault
+layout_alias same 0
+layout_scalar_wrong notbuilt-p0
+layout_import same 0
+layout_scalar same 0
+left_out_from_frame same 0
+left_out_unread same 0
+level_wide DIFFERS exit whole 0 cut 134 Aborted
+lexical_path DIFFERS exit whole 0 cut 134 Aborted
+linear_grouping same 0
+linear_own same 0
+literal_typed same 0
+lmx_field DIFFERS exit whole 0 cut 134 Aborted
+lmx_places DIFFERS exit whole 0 cut 134 Aborted
+lexer same 0
+local_array_init same 0
+local_decimal same 0
+long_numerals DIFFERS exit whole 0 cut 134 Aborted
+losses same 0
+losses_return_element same 0
+losses_return_expression same 0
+join_index same 0
+losses_return_input same 0
+losses_return_local same 0
+losses_return_local_array same 0
+losses_type_groups same 0
+made_reach DIFFERS exit whole 0 cut 134 Aborted
+mail same 0
+mail_admit_ends DIFFERS exit whole 0 cut 134 Aborted
+mail_admit_posts same 0
+mail_admit_skips same 0
+mail_admit_takes same 0
+mail_own_word same 0
+mark_byte same 0
+memory same 0
+model_input DIFFERS exit whole 0 cut 134 Aborted
+modified_name same 0
+memory_returned same 0
+modified_row_direct same 0
+name_identity same 0
+named_lookup same 0
+named_through same 0
+names same 0
+native_row same 0
+native_rows_call same 0
+names_index same 0
+native_rows_check same 0
+nested_same_name same 0
+nested_whole same 0
+number_in_record same 0
+number_to_pointer same 0
+operator_branches notbuilt-p0
+numbers_pairs same 0
+occurrences same 0
+omitted_under_shadow same 0
+orphan_carry same 0
+orphan_print_after_adopt same 0
+os_native_rows same 0
+own_service same 0
+own_thread same 0
+owner_given DIFFERS exit whole 0 cut 139 Segmentation fault
+owner_lent DIFFERS exit whole 0 cut 139 Segmentation fault
+ownership same 0
+p0_right_tail same 0
+p0_square_terminal same 0
+p6_address_dump same 0
+pair DIFFERS exit whole 1 cut 134 Aborted
+parser_parallel same 0
+parser_service same 0
+parser_random same 0
+parser_stream same 0
+path_group_address same 0
+path_into_literals same 0
+path_store same 0
+path_through_root DIFFERS exit whole 0 cut 134 Aborted
+path_written_head DIFFERS exit whole 0 cut 134 Aborted
+physical DIFFERS exit whole 0 cut 134 Aborted
+piece_call same 0
+places same 0
+places_context same 0
+places_graph same 0
+platform_file same 0
+platform_names same 0
+platforms_operation same 0
+platforms_asked DIFFERS exit whole 0 cut 139 Segmentation fault
+platforms_same same 0
+parser_set same 0
+point_numerals same 0
+pointer_control same 1
+pointer_deref_field same 0
+pointer_family same 0
+pointer_field_initial same 0
+pointer_field same 0
+pointer_model same 0
+pointer_field_zero same 0
+pointer_part same 0
+pointer_path_nested DIFFERS exit whole 0 cut 134 Aborted
+pointer_return same 0
+post_bare_number DIFFERS exit whole 0 cut 134 Aborted
+post_actual_fails DIFFERS exit whole 0 cut 134 Aborted
+post_catch DIFFERS exit whole 0 cut 134 Aborted
+post_ends_native DIFFERS exit whole 0 cut 134 Aborted
+post_catch_values DIFFERS exit whole 0 cut 134 Aborted
+post_ends_turn DIFFERS exit whole 0 cut 134 Aborted
+post_form DIFFERS exit whole 0 cut 134 Aborted
+post_graphs DIFFERS exit whole 0 cut 134 Aborted
+post_main DIFFERS exit whole 0 cut 134 Aborted
+post_made_inside DIFFERS exit whole 0 cut 134 Aborted
+post_interpreted DIFFERS exit whole 0 cut 134 Aborted
+post_main_fails DIFFERS exit whole 0 cut 134 Aborted
+post_native_made DIFFERS exit whole 0 cut 134 Aborted
+post_nine DIFFERS exit whole 0 cut 134 Aborted
+post_named DIFFERS exit whole 0 cut 134 Aborted
+post_result DIFFERS exit whole 0 cut 134 Aborted
+post_several DIFFERS exit whole 0 cut 134 Aborted
+post_timeout DIFFERS exit whole 0 cut 134 Aborted
+post_open_wait DIFFERS exit whole 0 cut 134 Aborted
+power_check notbuilt-p0
+power_fold notbuilt-p0
+post_undelivered DIFFERS exit whole 0 cut 134 Aborted
+post_values DIFFERS exit whole 0 cut 134 Aborted
+power_signs notbuilt-p0
+postfix_update same 0
+power_fold_constants same 0
+power_real same 0
+prefix_address_path same 0
+real_places notbuilt-p0
+prototype_result same 0
+recipe same 0
+refused_rows_a DIFFERS exit whole 0 cut 139 Segmentation fault
+printer same 0
+refused_rows_b DIFFERS exit whole 0 cut 139 Segmentation fault
+reader_check same 0
+refused_rows_d DIFFERS exit whole 0 cut 139 Segmentation fault
+refused_rows_c DIFFERS exit whole 0 cut 139 Segmentation fault
+refused_test_in_code same 3
+refused_rows_e DIFFERS exit whole 0 cut 139 Segmentation fault
+refused_rows_g DIFFERS exit whole 0 cut 139 Segmentation fault
+refused_test_no_input same 3
+refused_test_of_requirement same 253
+refused_rows_f DIFFERS exit whole 0 cut 139 Segmentation fault
+refused_test_override same 0
+refused_test_requirement_minus same 3
+refused_test_requirement_two same 3
+refused_test_returns_minus same 3
+refused_test_returns_two same 3
+refused_test_second same 3
+refused_test_throws same 3
+refused_test_two_calls same 0
+repair_graph same 0
+refused_test_zero same 0
+required_missing same 16
+required_supplied same 12
+returned_cell same 0
+return_of_address same 0
+returned_local same 0
+returned_value same 0
+root_book_e072 DIFFERS exit whole 0 cut 134 Aborted
+root_arrays same 24
+root_book_p_e099 DIFFERS exit whole 0 cut 134 Aborted
+root_call same 0
+root_cast_forms same 0
+root_dot_seven same 7
+root_each DIFFERS exit whole 7 cut 134 Aborted
+root_field_copy DIFFERS exit whole 0 cut 134 Aborted
+root_for DIFFERS exit whole 7 cut 134 Aborted
+root_for_forms same 0
+root_field_index DIFFERS exit whole 0 cut 134 Aborted
+root_group_swap same 0
+root_group_three same 0
+root_hidden same 0
+root_int_block same 0
+root_int_write same 0
+root_lines DIFFERS exit whole 57 cut 134 Aborted
+root_kernel_name same 0
+root_list_call same 0
+root_locals same 56
+root_loops DIFFERS exit whole 53 cut 134 Aborted
+root_once DIFFERS exit whole 0 cut 134 Aborted
+root_read DIFFERS exit whole 0 cut 134 Aborted
+root_return DIFFERS exit whole 0 cut 134 Aborted
+root_service same 8
+root_slot DIFFERS exit whole 0 cut 134 Aborted
+root_through DIFFERS exit whole 0 cut 134 Aborted
+root_through_own DIFFERS exit whole 0 cut 134 Aborted
+root_turns DIFFERS exit whole 35 cut 134 Aborted
+root_turns_three same 3
+root_until DIFFERS exit whole 7 cut 134 Aborted
+root_until_fence same 0
+root_until_forms same 0
+root_until_method same 0
+root_write DIFFERS exit whole 0 cut 134 Aborted
+routed_actuals same 0
+routed_places same 0
+running same 0
+rows_interpreted DIFFERS exit whole 0 cut 134 Aborted
+running_answer same 0
+running_continue same 0
+running_endless same 0
+running_message same 0
+running_nested same 0
+running_operation same 0
+shape_input same 0
+shared_ref_1 same 0
+shared_ref_2 same 0
+shared_ref_3 same 0
+shared_ref_4 same 0
+shared_ref_5 DIFFERS exit whole 0 cut 134 Aborted
+signature_aliases same 0
+signature_inline same 0
+signature_literal same 0
+signed_numbers same 0
+signs_table same 0
+sized_literals DIFFERS exit whole 0 cut 134 Aborted
+sizeof_array same 0
+sizeof_pointed same 8
+sizeof_told same 0
+sljit_int notbuilt-p0
+sljit_wide notbuilt-p0
+sodium_vectors notbuilt-p0
+sqlite_backup_busy notbuilt-p0
+sqlite_examples notbuilt-p0
+skip_read same 134
+sqlite_methods notbuilt-p0
+sqlite_purchases notbuilt-p0
+sqlite_two_threads notbuilt-p0
+splice_check same 0
+square_forms DIFFERS exit whole 0 cut 134 Aborted
+squares same 0
+stack_left same 0
+stale_actual DIFFERS exit whole 14 cut 134 Aborted
+stale_bump DIFFERS exit whole 221 cut 134 Aborted
+service_text DIFFERS output (exit 0)
+stale_int DIFFERS exit whole 7 cut 134 Aborted
+stale_interp same 0
+stale_loop DIFFERS exit whole 6 cut 134 Aborted
+stale_twice DIFFERS exit whole 41 cut 134 Aborted
+stale_zero DIFFERS exit whole 0 cut 134 Aborted
+start_by_path same 0
+step_names_modifier same 0
+static_rules same 0
+stored_no_operand same 0
+struct_occurrence same 0
+success_local same 5
+success_write same 0
+sys_priority same 0
+sys_thread DIFFERS exit whole 0 cut 134 Aborted
+target_branches same 0
+sys_thread_two DIFFERS exit whole 7 cut 134 Aborted
+terra_arena_page_index same 0
+test_data_group same 0
+test_in_code same 3
+test_of_requirement same 3
+test_in_data same 3
+test_uncalled same 0
+test_unknown_candidate same 3
+test_override_rev same 3
+thread same 0
+thread_leave same 0
+thread_methods same 0
+thread_names DIFFERS exit whole 0 cut 134 Aborted
+thread_stack same 0
+throws_chain same 0
+throws_copy_operator same 21
+throws_depth same 0
+throws_depth_control same 0
+throws_in_argument DIFFERS exit whole 0 cut 134 Aborted
+throws_in_argument_control DIFFERS exit whole 0 cut 134 Aborted
+throws_in_condition DIFFERS exit whole 0 cut 134 Aborted
+throws_in_condition_control DIFFERS exit whole 0 cut 134 Aborted
+throws_in_sum DIFFERS exit whole 0 cut 134 Aborted
+throws_in_two DIFFERS exit whole 0 cut 134 Aborted
+throws_in_sum_control DIFFERS exit whole 0 cut 134 Aborted
+throws_in_two_control DIFFERS exit whole 0 cut 134 Aborted
+throws_propagate same 0
+throws_value same 0
+throws_propagate_control same 0
+throws_value_before_exit same 0
+throws_value_control same 0
+throws_value_depth same 0
+throws_value_before_exit_control DIFFERS exit whole 0 cut 134 Aborted
+throws_value_depth_control DIFFERS exit whole 0 cut 134 Aborted
+throws_value_rethrow DIFFERS exit whole 0 cut 134 Aborted
+throws_value_rethrow_control_nested DIFFERS exit whole 0 cut 134 Aborted
+throws_value_rethrow_control DIFFERS exit whole 0 cut 134 Aborted
+throws_value_rethrow_nested DIFFERS exit whole 0 cut 134 Aborted
+throws_value_shared same 0
+throws_value_shared_control DIFFERS exit whole 0 cut 134 Aborted
+throws_value_taken_control DIFFERS exit whole 0 cut 134 Aborted
+throws_value_taken DIFFERS exit whole 0 cut 134 Aborted
+throws_value_two same 0
+throws_value_two_control DIFFERS exit whole 0 cut 134 Aborted
+throws_values same 0
+to_lmx_forward DIFFERS exit whole 0 cut 134 Aborted
+to_lmx_fresh DIFFERS exit whole 0 cut 134 Aborted
+turn_lent same 0
+turn_lent_ground same 0
+translate_asked DIFFERS exit whole 0 cut 139 Segmentation fault
+turn_lent_root same 0
+two_threads DIFFERS exit whole 0 cut 134 Aborted
+type_array_element same 0
+type_array_formal same 0
+type_body_reads same 0
+type_block_of_structure same 0
+type_from_actual notbuilt-p0
+type_formal_argument same 0
+type_formal_condition same 0
+type_formal_local same 0
+type_given_back DIFFERS exit whole 0 cut 134 Aborted
+type_of_value notbuilt-p0
+type_of_array same 0
+type_of_name same 0
+type_of_primitive same 0
+type_return_and_named same 0
+type_word_input same 0
+type_word_names same 0
+type_written same 0
+type_word_places same 0
+unread_default same 0
+types_arenas same 0
+unset_locals_63 same 0
+unset_locals_64 same 0
+unset_locals_65 same 0
+unset_locals_96 same 0
+unset_shadowed same 0
+unset_then_written same 0
+valued_path_read DIFFERS exit whole 0 cut 134 Aborted
+unset_void_written same 0
+view_slots same 0
+walk_check same 0
+walk_random_c1_branch_control same 1
+walk_random_c1 same 0
+walk_random_c1_negative_control same 1
+walk_random_c2 same 0
+walk_random_c2_branch_control same 1
+walk_random_c2_negative_control same 1
+walk_random_c3 same 0
+walk_random_c3_branch_control same 1
+walk_random_c3_negative_control same 1
+walk_random_gen same 0
+walk_random_gen3 same 0
+walk_random_s1 same 0
+walk_random_s1_branch_control same 1
+walk_random_s1_negative_control same 1
+walk_random_s2 same 0
+walk_random_s2_branch_control same 1
+walk_random_s2_negative_control same 1
+walk_random_s3 same 0
+walk_random_s3_branch_control same 1
+walk_random_s3_negative_control same 1
+walk_v3_hand9_negative_control same 1
+walk_v3_hand9 same 0
+walk_v3_p1_decl_paren same 0
+walk_v3_p1_explicit_negative_control same 1
+walk_v3_p1_explicit same 0
+walk_v3_p1_decl_paren_negative_control same 1
+walk_v3_p5_slots same 0
+walk_v3_s1_negative_control same 1
+walk_v3_refused_p2_pointer same 0
+walk_v3_p5_slots_negative_control same 1
+walk_v3_s1 same 0
+walk_v3_s3 same 0
+walk_v3_s2_negative_control same 1
+walk_v3_s3_negative_control same 1
+walk_v3_s2 same 0
+watchdog_deferred same 0
+zero_first_declared same 0
+zero_first_value same 0
+writer_marks DIFFERS exit whole 0 cut 134 Aborted
+watchdog_past same 134
+zeroed_object same 0
+zero_last_value same 0
+zero_last_declared same 0

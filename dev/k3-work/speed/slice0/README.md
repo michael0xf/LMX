@@ -1,16 +1,18 @@
-# slice 0 of fifth's START-SHARE3-PLAN: which programs must start with the whole graph (speed, 25 December)
+# slice 0 of fifth's START-SHARE3-PLAN: which programs can start by their own text (speed, 25 December)
 
-`count.py ACCEPTANCE_DIR TOOL_C out.tsv`, read from each product's own C (no kernel change). Run over 548 products of a
-daily acceptance while it ran (tool of 10c3b39fc; `slice0.tsv`).
+**Proven by running, on the 682 products of join206's acceptance** (`cutrun.sh ACCEPTANCE TOOL_C OUT`, in WSL): each
+product is cut by hand (helper's `cut.py` for the text; `cut_c.py`: kernel_end 0, every root step of index >= kernel_end
+counted from it) and run beside the whole one, both built by the same command; exit and output compared (`result.txt`).
 
-**391 own, 157 whole** by this first rule: a program's functions (names the tool's C has not) reach, by calls or by taking
-an address, a function that reads the root below the product's `kernel_end`, or one of them calls translate,
-fromLmx/toLmx, the interpreter, the Door, a letter by path, or makes a Thread.
+- **468 run alike** on their own text;
+- **160 differ** (108 abort, 14 segfault, the rest another exit or output): they need the kernel's graph, **or the hand
+  cut is at fault for them; the two are not told apart**. fifth's slice 1 (root steps printed as kernel_end + k) makes the
+  cut exact; run this again then;
+- **54 not built** by the script's plain compile command (packages' flags): not checked.
 
-Groups (they overlap): a program function reads a kernel place itself (b, c) 73; reaches a kernel function that reads it
-22; calls translate 26, fromLmx/toLmx 74, the interpreter 9, the Door 5, a letter by path 0, makes a Thread 75.
+A run alike proves only the path that ran.
 
-**Not yet proven:** (d) tests in the kernel's tree and (e) packages are not told apart (a package's cells lie below
-`kernel_end`, so a read of them counts as a kernel read); a call through a pointer out of a row is not followed; «own»
-is not yet checked by running the cut product (helper's cut needs root steps counted from `kernel_end`, fifth's slice 1,
-where the program reads its own places by the root).
+**`count.py`'s count of 391 own / 157 whole is wrong, do not use it:** in a method's C `lm0_graph` is the method's owner,
+not the root, and the root is reached by climbing (`Records owner_above_to_ref up`) and then an index; the script
+counted indices from the wrong Structure. Its lists of who calls translate, toLmx, the interpreter, the Door and who
+makes a Thread are by names and stand; among the 468 that run alike, 99 make such a call.

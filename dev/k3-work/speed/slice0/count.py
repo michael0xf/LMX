@@ -6,7 +6,7 @@ import glob, os, re, sys, collections
 acc, toolc = sys.argv[1], sys.argv[2]
 NAME = re.compile(r"\bl_[A-Za-z0-9_]+_[0-9a-f]{16}\b")
 DEF = re.compile(r"^static [^\n;=]*?\b(l_[A-Za-z0-9_]+_[0-9a-f]{16})\([^\n]*\)\n\{\n(.*?)^\}\n", re.M | re.S)
-ROOT = re.compile(r"l_Records_owner_index_to_ref_read_[0-9a-f]{16}\(lm0_graph, (\d+)U\)")
+ROOT = re.compile(r"l_Records_owner_index(?:_input)?_to_ref_read_[0-9a-f]{16}\(lm0_graph, (\d+)U[),]")
 short = lambda n: n[2:-17]
 tool = {short(m[1]) for m in DEF.finditer(open(toolc, errors="replace").read())}
 ASK = [("translate", r"sys_translate|Tool_arena_recipe|L1Unit|Walk_"), ("fromLmx/toLmx", r"(to|from)Lmx|Writer_|L1Graph_arena_bytes_count_refusal_read"),

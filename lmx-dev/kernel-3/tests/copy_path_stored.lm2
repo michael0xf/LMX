@@ -1,0 +1,46 @@
+# (c) A RECORD (helper, for fifth and fable_pc, 24 December 2026; base origin/main; not in the table). The maker makes an explicit store `Shared\p := @(Shared\cell)`
+# (declared with 0: a named store into a declaration without a ready value is refused, LMX_semantics 14.1.1) BEFORE it makes the Thread: the place then holds a record that aims at the maker's `cell`. The made Thread's copier copies the target too, so the
+# record must aim at the COPY's `cell`; a call through it by the row (`asked\write\one()`, which writes `p@ := 11`) then works there and writes the
+# copy only. Expected: 0. A record that still aimed at the maker's cell would make the maker's `Shared\cell` 11 (exit 3).
+Shared:
+    cell :int 6
+    p :@int 0
+    write:
+        return: int
+        one:
+            p@ := 11
+            return: p@
+Heard:
+    done :int 0
+    a:
+        note:
+            Heard\done := Heard\done + 1
+    b:
+        note:
+            Heard\done := Heard\done + 1
+PostCopyStored:
+    import: @layout
+    turns :int 0
+    worker :@ 0
+    return: int
+    turn:
+        PostCopyStored\turns := PostCopyStored\turns + 1
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        if: PostCopyStored\turns = 1
+            Shared\p := @(Shared\cell)
+            PostCopyStored\worker := sys.thread(@Shared)
+            asked :@ PostCopyStored\worker
+            post:
+                ask:
+                    asked\write\one()
+                answer:
+                    Heard\a\note
+        if: PostCopyStored\turns < 400 && arena\waits != 0
+            sys.endturn()
+        if: Heard\done != 1
+            return: 2
+        if: Shared\cell != 6
+            return: 3
+        return: (cast: (int) (arena\waits != 0))
+end: PostCopyStored

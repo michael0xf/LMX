@@ -1,0 +1,22 @@
+include: "<stddef.h>"
+
+Shared:
+    n :int 5
+    use:
+        return: int
+        one:
+            return: n
+
+StaleActual:
+    import: @layout
+    twice:
+        a :int
+        return: int
+        of:
+            return: a * 2
+    ---
+    return: int
+    run:
+        Shared\n := 7
+        return: StaleActual\twice\of(Shared\use\one())
+end: StaleActual

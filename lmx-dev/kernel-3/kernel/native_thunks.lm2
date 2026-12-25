@@ -619,17 +619,22 @@ immutable:
                     if: LowerOut\text_word_to_int\add(call "(cast: (") != 0 || NativeThunks\text_bytes_count_stars_to_int\typed(call word word_size 1) != 0 || LowerOut\text_word_to_int\add(call ") actuals[") != 0 || LowerOut\text_number_to_int\write(call place) != 0 || LowerOut\text_word_to_int\add(call "U])[0U]") != 0
                         return: 1
                     place := place + 1U
-                if: LowerOut\text_word_to_int\add(thunks "        s") != 0 || LowerOut\text_number_to_int\write(thunks number) != 0 || LowerOut\text_word_to_int\add(thunks ":\n            ") != 0
-                    return: 1
-                if: result_size != 4U || Memory\left_right_count\compare(result "void" 4U) != 0
-                    if: LowerOut\text_word_to_int\add(thunks "lm_out :") != 0 || NativeThunks\text_bytes_count_stars_to_int\typed(thunks result result_size 1) != 0 || LowerOut\text_word_to_int\add(thunks " (cast: (") != 0 || NativeThunks\text_bytes_count_stars_to_int\typed(thunks result result_size 1) != 0 || LowerOut\text_word_to_int\add(thunks ") result)\n            lm_out[0U] := ") != 0
+                # THE SIZE OF A C TYPE (walk.lm2 state_sized_to_int): the key is `c.T sizeof`, and the thunk answers sizeof(c.T), for the interpreter to make its own object
+                if: result_size = 6U && Memory\left_right_count\compare(result "sizeof" 6U) = 0
+                    if: LowerOut\text_word_to_int\add(thunks "        s") != 0 || LowerOut\text_number_to_int\write(thunks number) != 0 || LowerOut\text_word_to_int\add(thunks ":\n            lm_out :@size_t (cast: (@size_t) result)\n            lm_out[0U] := sizeof(") != 0 || LowerOut\text_bytes_count_to_int\add(thunks name name_size) != 0 || LowerOut\text_word_to_int\add(thunks ")\n            return: 0\n") != 0
                         return: 1
-                if: LowerOut\text_word_to_int\add(thunks "c.") != 0 || LowerOut\text_bytes_count_to_int\add(thunks name name_size) != 0 || LowerOut\text_char_to_int\put(thunks '(') != 0 || LowerOut\text_bytes_count_to_int\add(thunks call\bytes call\used) != 0 || LowerOut\text_char_to_int\put(thunks ')') != 0
-                    return: 1
-                if: tail != 0U && (LowerOut\text_char_to_int\put(thunks ' ') != 0 || LowerOut\text_bytes_count_to_int\add(thunks line + tail size - tail) != 0)
-                    return: 1
-                if: LowerOut\text_word_to_int\add(thunks "\n            return: 0\n") != 0
-                    return: 1
+                else:
+                    if: LowerOut\text_word_to_int\add(thunks "        s") != 0 || LowerOut\text_number_to_int\write(thunks number) != 0 || LowerOut\text_word_to_int\add(thunks ":\n            ") != 0
+                        return: 1
+                    if: result_size != 4U || Memory\left_right_count\compare(result "void" 4U) != 0
+                        if: LowerOut\text_word_to_int\add(thunks "lm_out :") != 0 || NativeThunks\text_bytes_count_stars_to_int\typed(thunks result result_size 1) != 0 || LowerOut\text_word_to_int\add(thunks " (cast: (") != 0 || NativeThunks\text_bytes_count_stars_to_int\typed(thunks result result_size 1) != 0 || LowerOut\text_word_to_int\add(thunks ") result)\n            lm_out[0U] := ") != 0
+                            return: 1
+                    if: LowerOut\text_word_to_int\add(thunks "c.") != 0 || LowerOut\text_bytes_count_to_int\add(thunks name name_size) != 0 || LowerOut\text_char_to_int\put(thunks '(') != 0 || LowerOut\text_bytes_count_to_int\add(thunks call\bytes call\used) != 0 || LowerOut\text_char_to_int\put(thunks ')') != 0
+                        return: 1
+                    if: tail != 0U && (LowerOut\text_char_to_int\put(thunks ' ') != 0 || LowerOut\text_bytes_count_to_int\add(thunks line + tail size - tail) != 0)
+                        return: 1
+                    if: LowerOut\text_word_to_int\add(thunks "\n            return: 0\n") != 0
+                        return: 1
                 # the row: the name, the key (what follows the name), the C name of the thunk
                 path :@LowerText LowerOut\to_ref_text\new()
                 if: path = 0 || LowerOut\text_word_to_int\add(path shape_prefix) != 0 || LowerOut\text_word_to_int\add(path "\\s") != 0 || LowerOut\text_number_to_int\write(path number) != 0

@@ -426,7 +426,7 @@ immutable:
                         named :@KernelLmx Names\arena_address\lookup(arena (cast: (@) value))
                         if: named != 0 && length(named) != 0U
                             ending :char (((cast: (@char) named\storage) + (length(named) - 1U))@)
-                            if: ending >= '0' && ending <= '9'
+                            if: (ending >= '0' && ending <= '9') || ending = '.'
                                 Printer\state_bytes_count\write(state (cast: (@char) named\storage) length(named))
                                 return
                     Printer\state_place_type_hex\floating(state value target family = Types\arena_to_ref_lmx\hex(arena))

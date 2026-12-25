@@ -1,0 +1,78 @@
+# `++` AND `--` OF A decimal AND A bigint IN THE INTERPRETER (kernel 204 left the value as it was, in silence): the methods are called by letters alone, so the interpreter runs
+# them. Each of the four forms on a local of both TYPEs, the value a form before and after its place gives, and a step of a field and of an element of an Array. Every number computed by hand
+Steps:
+    good :int 0
+    ran :int 0
+    total :decimal 0.5
+    wholes:
+        k :int
+        take:
+            x :bigint 99999999999999999999
+            x++
+            if: x = 100000000000000000000
+                Steps\good := Steps\good + 1
+            ++x
+            if: x = 100000000000000000001
+                Steps\good := Steps\good + 2
+            x--
+            if: x = 100000000000000000000
+                Steps\good := Steps\good + 4
+            --x
+            if: x = 99999999999999999999
+                Steps\good := Steps\good + 8
+            before :bigint x++
+            if: before = 99999999999999999999 && x = 100000000000000000000
+                Steps\good := Steps\good + 16
+            after :bigint --x
+            if: after = 99999999999999999999 && x = 99999999999999999999
+                Steps\good := Steps\good + 32
+    decimals:
+        k :int
+        take:
+            x :decimal 1.5
+            x++
+            if: x = 2.5
+                Steps\good := Steps\good + 64
+            ++x
+            if: x = 3.5
+                Steps\good := Steps\good + 128
+            x--
+            if: x = 2.5
+                Steps\good := Steps\good + 256
+            --x
+            if: x = 1.5
+                Steps\good := Steps\good + 512
+            before :decimal x++
+            if: before = 1.5 && x = 2.5
+                Steps\good := Steps\good + 1024
+            after :decimal --x
+            if: after = 1.5 && x = 1.5
+                Steps\good := Steps\good + 2048
+    places:
+        k :int
+        take:
+            Steps\total++
+            if: Steps\total = 1.5
+                Steps\good := Steps\good + 4096
+            row :[2]bigint
+            row[1] := 41
+            row[1]++
+            if: row[1] = 42
+                Steps\good := Steps\good + 8192
+Counted:
+    n :int 0
+    return: int
+    go:
+        me :@ Thread.ref_lmx\current()
+        Counted\n := Counted\n + 1
+        if: Counted\n = 1
+            post:
+                ask:
+                    me\Steps\wholes\take(1)
+                    me\Steps\decimals\take(1)
+                    me\Steps\places\take(1)
+        if: Counted\n < 400 && Steps\good != 16383
+            sys.endturn()
+        Platform.text_code\line("good", Steps\good)
+        return: (cast: (int) (Steps\good != 16383))
+Counted\go()

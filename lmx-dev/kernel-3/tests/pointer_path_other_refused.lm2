@@ -1,0 +1,18 @@
+include: "<stddef.h>"
+
+# a target that differs from the place's Model deep inside is still refused: the Models are two Structures
+Links:
+    Parent:
+        Child:
+            a :int 1
+    Other:
+        Child:
+            a :long 1
+    Seen:
+        p :@Parent 0
+PointerPathOther:
+    return: int
+    run:
+        Links\Seen\p := @(Links\Other)
+        return: 0
+end: PointerPathOther

@@ -504,4 +504,33 @@ immutable:
                 if: base = 0
                     return: Interpreter\state_rule_to_int\refuse(state "a value of this TYPE from a call of C is not interpreted yet")
                 return: Interpreter\state_type_record_value_to_int\loaded(state base (cast: (@byte) tail) state\answer)
+        ---
+        # the size of the C TYPE `word` (`c.T`), from the row the program wrote for it (walk.lm2 state_sized_to_int); 0 where it wrote none
+        state_word_to_size_t:
+            state :@InterpreterState
+            word :@char
+            return: size_t
+            c_sized:
+                rows :@KernelCRow (cast: (@KernelCRow) c.lm_program_c_rows)
+                at :size_t 0U
+                while: rows[at]\name != 0
+                    if: c.strcmp(rows[at]\name word) = 0 && c.strcmp(rows[at]\key "sizeof") = 0
+                        break
+                    at := at + 1U
+                if: rows[at]\name = 0
+                    return: 0U
+                thunks :@@ (cast: (@@) Memory\count_size\allocate(1U sizeof(@)))
+                shaped :@KernelNativeRow (cast: (@KernelNativeRow) Memory\count_size\allocate(1U sizeof(KernelNativeRow)))
+                answered :@byte (cast: (@byte) Memory\count_size\allocate(64U 1U))
+                failed :@byte (cast: (@byte) Memory\count_size\allocate(64U 1U))
+                size :size_t 0U
+                if: thunks != 0 && shaped != 0 && answered != 0 && failed != 0
+                    thunks[0] := rows[at]\thunk
+                    if: Calls\row_thunks_count_actuals_result_failure_graph\call(shaped thunks 1U 0 (cast: (@) answered) (cast: (@) failed) 0) = 0
+                        size := (cast: (@size_t) answered)@
+                Memory\address\free(thunks)
+                Memory\address\free(shaped)
+                Memory\address\free(answered)
+                Memory\address\free(failed)
+                return: size
 end: NativeRows

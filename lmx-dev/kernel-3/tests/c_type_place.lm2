@@ -1,0 +1,116 @@
+include: "<stddef.h>"
+include: "<stdint.h>"
+include: "<string.h>"
+include: "<pthread.h>"
+
+# A PLACE OF A C TYPE THAT THE REGISTRY DOES NOT HOLD, run by the interpreter: its zeroed object is of the size the program's row of `sizeof` says, zero again each
+# time its declaration runs in a loop, and its address goes to C. A copy of the whole object is refused. CTypeAligned is run by the interpreter alone: the address of
+# 16 is what the interpreter gives its own object; compiled C places the object by the alignment of its TYPE, which C does not make 16 (Linux: 8 for a mutex)
+CTypePlaceForm:
+    import: @layout
+    return: int
+    run:
+        m :c.pthread_mutex_t sys.c\zero(c.pthread_mutex_t)
+        if: c.pthread_mutex_init(@m 0) != 0
+            return: 1
+        if: c.pthread_mutex_lock(@m) != 0
+            return: 2
+        if: c.pthread_mutex_unlock(@m) != 0
+            return: 3
+        if: c.pthread_mutex_lock((cast: (@c.pthread_mutex_t) @m)) != 0
+            return: 7
+        if: c.pthread_mutex_unlock((cast: (@c.pthread_mutex_t) @m)) != 0
+            return: 8
+        s :size_t sizeof(c.pthread_mutex_t)
+        if: s < 8U
+            return: 4
+        bad :int 0
+        n :int 0
+        while: n < 2
+            z :c.pthread_mutex_t sys.c\zero(c.pthread_mutex_t)
+            w :c.pthread_mutex_t sys.c\zero(c.pthread_mutex_t)
+            if: c.memcmp(@z @w s) != 0
+                bad += 1
+            c.memset(@z 1 s)
+            n += 1
+        if: bad != 0
+            return: 6
+        return: 10
+CTypeAligned:
+    import: @layout
+    return: int
+    run:
+        m :c.pthread_mutex_t sys.c\zero(c.pthread_mutex_t)
+        c.pthread_mutex_init(@m 0)
+        at :uintptr_t (cast: (uintptr_t) @m)
+        if: at % 16U != 0U
+            return: 5
+        return: 10
+CTypeCopy:
+    import: @layout
+    return: int
+    run:
+        a :c.pthread_mutex_t sys.c\zero(c.pthread_mutex_t)
+        b :c.pthread_mutex_t sys.c\zero(c.pthread_mutex_t)
+        a := b
+        return: 1
+CTypePlace:
+    import: @layout
+    own_expected:
+        group_name :@char
+        method_name :@char
+        expected :ulonglong
+        return: int
+        # 1 where the interpreter gives the expected known value of the method of the program's own graph
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            group :@@ Walk\arena_named_to_ref_ref\found(arena graph Names\arena_bytes_count\find(arena group_name Memory\text\measure(group_name)))
+            if: group = 0
+                Platform\text\line("the group of the method is not in the program")
+                return: 0
+            method :@@ Walk\arena_named_to_ref_ref\found(arena (cast: (@KernelLmx) group@) Names\arena_bytes_count\find(arena method_name Memory\text\measure(method_name)))
+            if: method = 0
+                Platform\text\line("the method is not in its group")
+                return: 0
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena (cast: (@KernelLmx) group@) (cast: (@KernelLmx) method@) 0 value @rule 0 0)
+            # a turn of the run that ended (sys.endturn, or a stop of the Thread) is `ended`, never a value: until the interpreter answers ended for it,
+            # it answers returned with a known 0, and the arena's flag tells the turn apart
+            if: arena\turn_ended != 0
+                flow := Interpreter\flows\ended
+            right :int (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            # a value with a sign is not the expected one, whatever its magnitude: StaticValue keeps the sign apart, in negative
+            if: right != 0 && value\negative != 0
+                right := 0
+                Platform\text\line("the value is negative")
+            if: right = 0
+                if: flow = Interpreter\flows\ended
+                    Platform\text\line("ended")
+                if: rule != 0
+                    Platform\text\line(rule)
+                if: rule = 0 && flow != Interpreter\flows\ended && value\negative = 0
+                    c.printf("no value of the expected one: flow %d, state %d, magnitude %llu, expected %llu\n" flow value\state value\magnitude expected)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        never :int 0
+        if: never != 0
+            CTypeCopy\run()
+            CTypeAligned\run()
+        compiled :int CTypePlaceForm\run()
+        if: compiled != 10
+            c.printf("the compiled form gave %d\n" compiled)
+            return: 2
+        if: CTypePlace\own_expected\gives("CTypePlaceForm" "run" 10ULL) = 0
+            return: 1
+        if: CTypePlace\own_expected\gives("CTypeAligned" "run" 10ULL) = 0
+            return: 4
+        if: CTypePlace\own_expected\gives("CTypeCopy" "run" 1ULL) != 0
+            return: 3
+        return: 0
+end: CTypePlace

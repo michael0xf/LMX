@@ -638,7 +638,6 @@ root_each	../programs/root_each.lm2	-	7	`each:` in the code of a root
 root_unresolved_dot	../programs/root_unresolved_dot.lm2	Try\run	refused:11 the name is not declared sys.noSuchTable in Try\run	a name that was not resolved is refused by its name
 root_unresolved_dot_known	../programs/root_unresolved_dot_known.lm2	Try\run	refused:11 the name is not declared sys.operators in Try\run	a name that was not resolved is refused by its name
 turn_lent_ground	turn_lent_ground.lm2	TurnLentGroundCheck\run	0	a lent turn: what the runner makes on the lender's arena stands while the turn is lent (the lender takes no collection)
-interpreter_steps	interpreter_steps.lm2	InterpreterSteps\run	0	steps over records of the registry of C in the interpreter: p + n, p[i]\field, an index inside of a path, a path that begins at a cast
 array_computed	array_computed.lm2	ArrayComputed\run	0	a local Array of a computed extent: written, read, its length, returned, extent 0, one that changes between calls, from an input (:2766); two computed axes not written yet
 level_wide	level_wide.lm2	LevelWide\run	0	Fifth: a method of the interpreter with 262 blocks nested one in another, each with one local, read in the innermost block (sum 34453); refused at 250 by the interpreter on main's tree (checked 24 December: the case fails there with the words of that refusal, and passes on Fifth's tree), with the places' levels kept in a byte
 interpreter_index	interpreter_index.lm2	InterpreterIndex\run	0	an index after an expression, (cast: (@T) x)[i], parent(p) and sys.alignof(T) in the interpreter
@@ -711,8 +710,6 @@ array_listed_structures	array_listed_structures.lm2	ArrayListedStructures\run	0	
 interpreter_lent	interpreter_lent.lm2	InterpreterLent\run	0	the address of a place that holds nothing may be taken, in the interpreter, and what is written by it is read
 context_middle	context_middle.lm2	ContextMiddle\run	0	a chain whose middle method takes the name: the writer changes its copy
 refused_context_middle	refused_context_middle.lm2	RefusedContextMiddle\run	refused:11 the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) x in Middle\through	the nearest place is declared without context:
-refused_context_chain	refused_context_chain.lm2	RefusedContextChain\run	refused:15 a form is not written yet: a context place of a caller further up, which does not pass through this method yet x in Middle\through	a place of a caller further up does not pass through a method yet
-refused_context_chain_line	refused_context_chain_line.lm2	RefusedContextChainLine\run	refused:15 a form is not written yet: a context place of a caller further up, which does not pass through this method yet x in Middle\through	the same for a context: line
 context_chain	context_chain.lm2	ContextChain\run	0	`context:` in the code of a method: the place of the caller, read where the line stands and written through (book e120, e121)
 refused_context_write	refused_context_write.lm2	RefusedContextWrite\run	refused:11 the caller declares the place without context: and the callee writes it: a direct dynamic write is refused (LMX_semantics 17.3.3) x in RefusedContextWrite\run	a direct dynamic write to a place declared without context:
 book_e120	book_e120.lm2	E120\run	0	the book's example of 17.3.3: a callee writes the place of its caller declared with context:
@@ -727,7 +724,6 @@ copy_merge_frame	copy_merge_frame.lm2	CopyMergeFrame\run	0	a method of a Structu
 refused_code_address	refused_code_address.lm2	RefusedCodeAddress\run	refused:15 a form is not written yet: an operation whose operands only a conversion joins piece in Work\call	an address handed to an input that keeps a body and is called is refused, not a fall of the translator
 decl_zero_method	decl_zero_method.lm2	DeclZeroMethod\run	134	a read through a null owner stops in the words of a null pointer
 sys_priority	sys_priority.lm2	SysPriority\run	0	sys.priority of built-in signs, literal and placed names
-real_places	real_places.lm2	RealPlaces\run	0	packages: numbers; the TYPE real: places, a copy, an assignment, an input, a result, elements of an Array, the text of a value
 real_suffix_refused	real_suffix_refused.lm2	RealSuffix\run	refused:11 a real takes a written number without a suffix 1.0f in RealSuffix\run	packages: numbers; a suffix at a real place
 real_no_package	real_places.lm2	RealPlaces\run	refused:11 the library of this method is not among the components of the build (packages: numbers): Real 0.1 in RealPlaces\run	a real without its library
 to_lmx_fresh	to_lmx_fresh.lm2	SharedRef1\run	0	sys.toLmx(@S) into a fresh arena: the same text as with the arena of the Thread (was exit 139)
@@ -735,3 +731,35 @@ interpreter_over_text	interpreter_over_text.lm2	InterpreterOverText\run	0	a meth
 ai_message	../programs/ai_message.lm2	AiMessage\run	0	packages: ai; one good message reaches the handler with its id, method and tool arguments, and the method answers the handler code (7); the dump of the permitted node reads back into an equal one; a repeated method is no method (the handler gets none and answers 9); a repeated id, two expressions and a text cut in the middle give 0 and call nothing
 interpreter_alias_chain	interpreter_alias_chain.lm2	InterpreterAliasChain\run	0	the alias chain of seventeen (lawful, resolved) and the cycle of two (refused by name, the words of the interpreter)
 c_call_platforms	c_call_platforms.lm2	CForeignCheck\run	0	mac: the rows of the calls of C stand under the os: of their methods (win, mac, default), the rows after them are found
+point_numerals	point_numerals.lm2	PointNumerals\run	0	numbers written with a leading or a trailing point, C99
+decimal_point_numerals	decimal_point_numerals.lm2	DecimalPoint\run	0	packages: numbers; the same at decimal places
+sizeof_told	sizeof_told.lm2	SizeofTold\run	0	sizeof of a call and of divisions evaluates nothing
+pointer_path_nested	pointer_path_nested.lm2	PointerPathNested\run	0	a path names a Structure that holds Structures, as its bare name does
+pointer_path_other_refused	pointer_path_other_refused.lm2	PointerPathOther\run	refused:15 a form is not written yet: a pointer place takes a target of its Model's own layout: this one is not told to be one Links\Seen\p in PointerPathOther\run	another Model deep inside
+real_places	real_places.lm2	RealPlaces\run	0	packages: numbers; the TYPE real: places, a copy, an assignment, an input, a result, elements of an Array, the text of a value
+interpreter_forest	interpreter_forest.lm2	InterpreterForest\run	0	sys.changeParent in the interpreter refuses a ring of one, of two, a descendant several levels down; any other change goes
+interpreter_groups	interpreter_groups.lm2	InterpreterGroups\run	0	in the interpreter a member of a type group is read and written by its path S\\int\\a and by the leading \\a from a method; a computed step `S\(took\one())\n` beside it (with computed-step)
+computed_step	computed_step.lm2	ComputedStep\run	0	a computed step of a path, p\(E)\x, p\(E), p\@f: the path goes on from the pointer that E gives in the current frame; E runs once
+refused_computed_after_call	refused_computed_after_call.lm2	RefusedComputedAfterCall\run	refused:15 a form is not written yet: a computed step after a step that runs	a step that runs before the computed one
+refused_computed_no_pointer	refused_computed_no_pointer.lm2	RefusedComputedNoPointer\run	refused:11 a computed step of a path gives no pointer	LMX_grammar, Paths, computed steps
+interpreter_computed_step	interpreter_computed_step.lm2	InterpreterComputedStep\run	0	the computed step of a path in the interpreter: read, written, its call runs once, and four refusals
+stale_int	stale_int.lm2	StaleInt\run	7	store then call
+stale_bump	stale_bump.lm2	StaleBump\run	221	two calls, each its own place
+stale_zero	stale_zero.lm2	StaleZero\run	0	store into a pointer declared with 0 then call
+stale_twice	stale_twice.lm2	StaleTwice\run	41	two calls in one expression, each its own place
+stale_loop	stale_loop.lm2	StaleLoop\run	6	a call inside of a loop whose body stores
+stale_actual	stale_actual.lm2	StaleActual\run	14	a call as an actual of another
+interpreter_whole	interpreter_whole.lm2	InterpreterWhole\run	0	in the interpreter A := B of declared Structures copies the fields; a different count or layout is refused before the first write, in the words of the compiled program
+c_type_place	c_type_place.lm2	CTypePlace\run	0	only: default mac; a place of a C TYPE the registry does not hold, run by the interpreter: the size of its row, 16-byte address, zero again in a loop, its address to C, a whole copy refused
+stale_interp	stale_interp.lm2	StaleInterp\run	0	the six texts of a store and then a call, by the interpreter
+interpreter_fill	interpreter_fill.lm2	InterpreterFill\run	0	in the interpreter a group assignment fills an Array at its place with the value, every right value taken before the first store (the case group_fill)
+context_by_address	context_by_address.lm2	ContextByAddress\run	refused:15 a form is not written yet: context_address	a method with a context input is not reached by its address: told, not a wrong value
+context_callback_same_name	context_callback_same_name.lm2	ContextCallbackSameName\run	7	an address of a method whose holder shares the name of a link of a chain
+refused_context_generic	refused_context_generic.lm2	RefusedContextGeneric\run	refused:15 a context place of a generic TYPE is not handed on through a method that does not see the TYPE at the name x	a context place of a generic TYPE through a method that does not see it is refused by words
+context_forward	context_forward.lm2	ContextForward\run	0	the chain of context: through methods that hand the address on, their own place first
+context_chain_through	context_chain_through.lm2	ContextChainThrough\run	9	a chain of context: through a method with no place of the name
+context_chain_line	context_chain_line.lm2	ContextChainLine\run	21	the same for a context: line in the code of the far method
+copy_path_stored	copy_path_stored.lm2	PostCopyStored\turn	0	an explicit store into a pointer declared with 0, before the Thread is made: it aims at the copy's cell
+interpreter_steps	interpreter_steps.lm2	InterpreterSteps\run	0	steps over records of the registry of C in the interpreter: p + n, p[i]\field, an index inside of a path, a path that begins at a cast
+interpreter_number_steps	../programs/interpreter_number_steps.lm2	-	0	packages: numbers; ++ and -- of a decimal and a bigint in the interpreter
+to_lmx_forward	to_lmx_forward.lm2	ToLmxForward\run	0	a reference to a Structure declared later in the printed one is written @(\B) and read back

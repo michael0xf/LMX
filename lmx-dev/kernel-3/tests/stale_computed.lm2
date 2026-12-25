@@ -1,0 +1,18 @@
+# NOT RIGHT IF IT FAILS: a declared value computed from a place that a store changes must be run when needed, not at the caller's head (LMX_semantics 7.6.2)
+include: "<stddef.h>"
+
+Shared:
+    base :int 1
+    n :int base + 1
+    use:
+        return: int
+        one:
+            return: n
+
+StaleComputed:
+    import: @layout
+    return: int
+    run:
+        Shared\base := 10
+        return: Shared\use\one()
+end: StaleComputed

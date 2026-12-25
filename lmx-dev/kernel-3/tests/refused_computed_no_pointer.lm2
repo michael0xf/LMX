@@ -1,0 +1,10 @@
+# a computed step «must return the pointer for the next transition» (LMX_grammar, Paths, computed steps)
+RefusedComputedNoPointer:
+    import: @layout
+    S:
+        f :int 7
+    return: int
+    run:
+        k :int 5
+        return: S\(k + 1)
+end: RefusedComputedNoPointer

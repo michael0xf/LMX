@@ -1,0 +1,21 @@
+include: "<stddef.h>"
+
+# a place of a generic TYPE handed on by a method that does not see the TYPE: not written yet, told by words (no C that the compiler then refuses)
+Held:
+    T :lmx
+    context: x :T
+    return: T
+    fromCaller:
+        return: x
+
+Middle:
+    return: int
+    through:
+        return: Held\fromCaller()
+
+RefusedContextGeneric:
+    import: @layout
+    return: int
+    run:
+        x :int 21
+        return: Middle\through()

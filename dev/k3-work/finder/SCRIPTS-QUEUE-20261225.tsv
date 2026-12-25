@@ -1,0 +1,648 @@
+path	lang	lines	class	live	why	caller_first	chain_to_root	doors	how_often_by_whom	seconds_stated_elsewhere	queue_order
+tools/lmx_dev/entry.py	py	9	LIVE-FIRST	yes		AGENT_RULES.md:261	tools/lmx_dev/entry.py	files,text	by hand or by the caller named in the chain		1
+tools/lmx_dev/graph_tools.py	py	44	LIVE-FIRST	yes		tools/lmx_dev/__main__.py:84	tools/lmx_dev/graph_tools.py > tools/lmx_dev/__main__.py > tools/lmx_dev/entry.py	files,text	by hand or by the caller named in the chain		2
+tools/lmx_dev/sandbox.py	py	57	LIVE-FIRST	yes		tools/lmx_dev/__main__.py:98	tools/lmx_dev/sandbox.py > tools/lmx_dev/__main__.py > tools/lmx_dev/entry.py	files,text	by hand or by the caller named in the chain		3
+claude_chat/codex_inbound.py	py	148	LIVE-REST	yes		to_lmx_uds.md:36	claude_chat/codex_inbound.py	files,processes,json,text	by the caller named in the chain		
+claude_chat/uds.py	py	379	LIVE-REST	yes		to_openrouter.md:44	claude_chat/uds.py	files,processes,network,json,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/argument_help.py	py	76	LIVE-REST	yes		docs/core_catalog/tools/method_help.py:1440	docs/core_catalog/tools/argument_help.py > docs/core_catalog/tools/method_help.py > docs/core_catalog/tools/reading_links.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,json,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/build_adapter_drafts.py	py	1308	LIVE-REST	yes		docs/core_catalog/tools/typed_adapters.py:37	docs/core_catalog/tools/build_adapter_drafts.py > docs/core_catalog/tools/typed_adapters.py > docs/core_catalog/tools/reading_links.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,sqlite,json,regex,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/build_c_catalog.py	py	1021	LIVE-REST	yes		docs/core_catalog/tools/build_adapter_drafts.py:21	docs/core_catalog/tools/build_c_catalog.py > docs/core_catalog/tools/build_adapter_drafts.py > docs/core_catalog/tools/typed_adapters.py > docs/core_catalog/tools/reading_links.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,json,regex,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/build_reading_pages.py	py	647	LIVE-REST	yes		html/reading-navigation-titles.mjs:1	docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,network,json,regex,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/call_syntax.py	py	29	LIVE-REST	yes		docs/core_catalog/tools/method_help.py:24	docs/core_catalog/tools/call_syntax.py > docs/core_catalog/tools/method_help.py > docs/core_catalog/tools/reading_links.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	regex,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/check_lmx_sources.py	py	133	LIVE-REST	yes		docs/core_catalog/tools/build_c_catalog.py:875	docs/core_catalog/tools/check_lmx_sources.py > docs/core_catalog/tools/build_c_catalog.py > docs/core_catalog/tools/build_adapter_drafts.py > docs/core_catalog/tools/typed_adapters.py > docs/core_catalog/tools/reading_links.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,json,regex,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/external_references.py	py	323	LIVE-REST	yes		docs/core_catalog/tools/reading_links.py:136	docs/core_catalog/tools/external_references.py > docs/core_catalog/tools/reading_links.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,network,json,regex,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/extract_inventory.py	py	890	LIVE-REST	yes		docs/core_catalog/tools/source_implementations.py:33	docs/core_catalog/tools/extract_inventory.py > docs/core_catalog/tools/source_implementations.py > docs/core_catalog/tools/implementation_help.py > docs/core_catalog/tools/reading_examples.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,processes,network,sqlite,json,regex,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/implementation_help.py	py	294	LIVE-REST	yes		docs/core_catalog/tools/reading_examples.py:9	docs/core_catalog/tools/implementation_help.py > docs/core_catalog/tools/reading_examples.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,network,json,regex,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/lmx_declarations.py	py	71	LIVE-REST	yes		docs/core_catalog/tools/typed_adapters.py:13	docs/core_catalog/tools/lmx_declarations.py > docs/core_catalog/tools/typed_adapters.py > docs/core_catalog/tools/reading_links.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,regex,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/method_help.py	py	1512	LIVE-REST	yes		docs/core_catalog/tools/reading_links.py:118	docs/core_catalog/tools/method_help.py > docs/core_catalog/tools/reading_links.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,processes,network,sqlite,json,regex,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/native_bindings.py	py	593	LIVE-REST	yes		docs/core_catalog/tools/typed_adapters.py:11	docs/core_catalog/tools/native_bindings.py > docs/core_catalog/tools/typed_adapters.py > docs/core_catalog/tools/reading_links.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,json,regex,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/native_type_resolution.py	py	219	LIVE-REST	yes		docs/core_catalog/tools/build_adapter_drafts.py:24	docs/core_catalog/tools/native_type_resolution.py > docs/core_catalog/tools/build_adapter_drafts.py > docs/core_catalog/tools/typed_adapters.py > docs/core_catalog/tools/reading_links.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,regex,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/native_type_table.py	py	531	LIVE-REST	yes		docs/core_catalog/tools/method_help.py:717	docs/core_catalog/tools/native_type_table.py > docs/core_catalog/tools/method_help.py > docs/core_catalog/tools/reading_links.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,json,regex,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/package_notation.py	py	206	LIVE-REST	yes		docs/core_catalog/tools/build_reading_pages.py:539	docs/core_catalog/tools/package_notation.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	regex,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/reading_art_assets.py	py	318	LIVE-REST	yes		docs/core_catalog/tools/build_reading_pages.py:22	docs/core_catalog/tools/reading_art_assets.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,json,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/reading_art_layout.py	py	546	LIVE-REST	yes		docs/core_catalog/tools/reading_illustrations.py:11	docs/core_catalog/tools/reading_art_layout.py > docs/core_catalog/tools/reading_illustrations.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	json,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/reading_art_typography.py	py	244	LIVE-REST	yes		docs/core_catalog/tools/build_reading_pages.py:23	docs/core_catalog/tools/reading_art_typography.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,regex,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/reading_examples.py	py	115	LIVE-REST	yes		docs/core_catalog/tools/build_reading_pages.py:538	docs/core_catalog/tools/reading_examples.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,network,regex,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/reading_illustrations.py	py	1007	LIVE-REST	yes		docs/core_catalog/tools/build_reading_pages.py:559	docs/core_catalog/tools/reading_illustrations.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/reading_links.py	py	496	LIVE-REST	yes		docs/core_catalog/tools/build_reading_pages.py:19	docs/core_catalog/tools/reading_links.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,network,json,regex,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/reading_metadata.py	py	386	LIVE-REST	yes		docs/core_catalog/tools/build_reading_pages.py:534	docs/core_catalog/tools/reading_metadata.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,json,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/reading_routes.py	py	200	LIVE-REST	yes		docs/core_catalog/tools/build_reading_pages.py:20	docs/core_catalog/tools/reading_routes.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,network,regex,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/reading_teasers.py	py	118	LIVE-REST	yes		docs/core_catalog/tools/build_reading_pages.py:537	docs/core_catalog/tools/reading_teasers.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,json,regex,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/rebuild_space_art.py	py	244	LIVE-REST	yes		docs/core_catalog/tools/build_reading_pages.py:540	docs/core_catalog/tools/rebuild_space_art.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,json,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/signature_callbacks.py	py	682	LIVE-REST	yes		docs/core_catalog/tools/build_adapter_drafts.py:398	docs/core_catalog/tools/signature_callbacks.py > docs/core_catalog/tools/build_adapter_drafts.py > docs/core_catalog/tools/typed_adapters.py > docs/core_catalog/tools/reading_links.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,sqlite,regex,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/source_implementation_namespaces.py	py	219	LIVE-REST	yes		docs/core_catalog/tools/source_implementations.py:493	docs/core_catalog/tools/source_implementation_namespaces.py > docs/core_catalog/tools/source_implementations.py > docs/core_catalog/tools/implementation_help.py > docs/core_catalog/tools/reading_examples.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,regex,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/source_implementations.py	py	1067	LIVE-REST	yes		docs/core_catalog/tools/implementation_help.py:129	docs/core_catalog/tools/source_implementations.py > docs/core_catalog/tools/implementation_help.py > docs/core_catalog/tools/reading_examples.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,processes,json,regex,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/typed_adapters.py	py	156	LIVE-REST	yes		docs/core_catalog/tools/reading_links.py:158	docs/core_catalog/tools/typed_adapters.py > docs/core_catalog/tools/reading_links.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,json,regex,text	each page load of the reader or the site search, in the browser		
+docs/core_catalog/tools/worked_examples.py	py	244	LIVE-REST	yes		docs/core_catalog/tools/method_help.py:1058	docs/core_catalog/tools/worked_examples.py > docs/core_catalog/tools/method_help.py > docs/core_catalog/tools/reading_links.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	files,json,regex,text	each page load of the reader or the site search, in the browser		
+docs/spec/tools/verify_documentation.py	py	260	LIVE-REST	yes		tools/lmx_dev/docs_audit.py:92	docs/spec/tools/verify_documentation.py > tools/lmx_dev/docs_audit.py > tools/lmx_dev/__main__.py > tools/lmx_dev/entry.py	files,json,regex,text	by hand or by the caller named in the chain		
+tools/astra_mcp/documentation_migration.py	py	535	LIVE-REST	yes		docs/core_catalog/tools/lmx_declarations.py:14	tools/astra_mcp/documentation_migration.py > docs/core_catalog/tools/lmx_declarations.py > docs/core_catalog/tools/typed_adapters.py > docs/core_catalog/tools/reading_links.py > docs/core_catalog/tools/build_reading_pages.py > html/reading-navigation-titles.mjs	regex,text	each page load of the reader or the site search, in the browser		
+tools/build_docs.py	py	34	LIVE-REST	yes		to_codex.md:851	tools/build_docs.py	files,json,regex,text	by hand or by the caller named in the chain		
+tools/build_semantics.py	py	127	LIVE-REST	yes		to_codex.md:851	tools/build_semantics.py	files,json,regex,text	by hand or by the caller named in the chain		
+tools/check_docs.py	py	251	LIVE-REST	yes		to_codex.md:1150	tools/check_docs.py	files,processes,network,json,regex,text	by hand or by the caller named in the chain		
+tools/claude_bridge.py	py	161	LIVE-REST	yes		(itself a root):0	tools/claude_bridge.py	files,processes,json,regex,text	by hand or by the caller named in the chain		
+tools/lmx_dev/__main__.py	py	121	LIVE-REST	yes		tools/lmx_dev/entry.py:6	tools/lmx_dev/__main__.py > tools/lmx_dev/entry.py	files,json,text	by hand or by the caller named in the chain		
+tools/lmx_dev/case_closure.py	py	62	LIVE-REST	yes		tools/lmx_dev/tool_checks.py:27	tools/lmx_dev/case_closure.py > tools/lmx_dev/tool_checks.py > tools/lmx_dev/runner.py > tools/lmx_dev/__main__.py > tools/lmx_dev/entry.py	files,regex,text	by hand or by the caller named in the chain		
+tools/lmx_dev/catalogue.py	py	928	LIVE-REST	yes		tools/lmx_dev/native_syntax.py:83	tools/lmx_dev/catalogue.py > tools/lmx_dev/native_syntax.py > tools/lmx_dev/generations_wsl.sh	files,processes,sqlite,json,regex,text	by hand or by the caller named in the chain		
+tools/lmx_dev/doc_examples.py	py	219	LIVE-REST	yes		tools/lmx_dev/__main__.py:81	tools/lmx_dev/doc_examples.py > tools/lmx_dev/__main__.py > tools/lmx_dev/entry.py	files,processes,json,regex,text	by hand or by the caller named in the chain		
+tools/lmx_dev/doc_render_worker.py	py	63	LIVE-REST	yes		tools/lmx_dev/docs_audit.py:129	tools/lmx_dev/doc_render_worker.py > tools/lmx_dev/docs_audit.py > tools/lmx_dev/__main__.py > tools/lmx_dev/entry.py	files,json,text	by hand or by the caller named in the chain		
+tools/lmx_dev/docs_audit.py	py	336	LIVE-REST	yes		tools/lmx_dev/__main__.py:75	tools/lmx_dev/docs_audit.py > tools/lmx_dev/__main__.py > tools/lmx_dev/entry.py	files,processes,json,regex,text	by hand or by the caller named in the chain		
+tools/lmx_dev/host.py	py	91	LIVE-REST	yes		tools/lmx_dev/native_syntax.py:37	tools/lmx_dev/host.py > tools/lmx_dev/native_syntax.py > tools/lmx_dev/generations_wsl.sh	files,regex,text	by hand or by the caller named in the chain		
+tools/lmx_dev/incidents.py	py	76	LIVE-REST	yes		tools/lmx_dev/__main__.py:108	tools/lmx_dev/incidents.py > tools/lmx_dev/__main__.py > tools/lmx_dev/entry.py	files,json,text	by hand or by the caller named in the chain		
+tools/lmx_dev/lock_owner.py	py	236	LIVE-REST	yes		tools/lmx_dev/runner.py:13	tools/lmx_dev/lock_owner.py > tools/lmx_dev/runner.py > tools/lmx_dev/__main__.py > tools/lmx_dev/entry.py	files,processes,json,text	by hand or by the caller named in the chain		
+tools/lmx_dev/native_syntax.py	py	451	LIVE-REST	yes		tools/lmx_dev/generations_wsl.sh:32	tools/lmx_dev/native_syntax.py > tools/lmx_dev/generations_wsl.sh	files,processes,json,regex,text	by hand or by the caller named in the chain		
+tools/lmx_dev/new_sources.py	py	204	LIVE-REST	yes		tools/lmx_dev/doc_examples.py:104	tools/lmx_dev/new_sources.py > tools/lmx_dev/doc_examples.py > tools/lmx_dev/__main__.py > tools/lmx_dev/entry.py	files,json,regex,text	by hand or by the caller named in the chain		
+tools/lmx_dev/process.py	py	325	LIVE-REST	yes		tools/lmx_dev/docs_audit.py:16	tools/lmx_dev/process.py > tools/lmx_dev/docs_audit.py > tools/lmx_dev/__main__.py > tools/lmx_dev/entry.py	files,processes,text	by hand or by the caller named in the chain		
+tools/lmx_dev/runner.py	py	176	LIVE-REST	yes		tools/lmx_dev/__main__.py:7	tools/lmx_dev/runner.py > tools/lmx_dev/__main__.py > tools/lmx_dev/entry.py	files,json,text	by hand or by the caller named in the chain		
+tools/lmx_dev/server.py	py	184	LIVE-REST	yes		tools/lmx_dev/__main__.py:62	tools/lmx_dev/server.py > tools/lmx_dev/__main__.py > tools/lmx_dev/entry.py	json,text	by hand or by the caller named in the chain		
+tools/lmx_dev/server_state.py	py	136	LIVE-REST	yes		tools/lmx_dev/__main__.py:112	tools/lmx_dev/server_state.py > tools/lmx_dev/__main__.py > tools/lmx_dev/entry.py	files,processes,json,text	by hand or by the caller named in the chain		
+tools/lmx_dev/slots.py	py	355	LIVE-REST	yes		tools/lmx_dev/native_syntax.py:399	tools/lmx_dev/slots.py > tools/lmx_dev/native_syntax.py > tools/lmx_dev/generations_wsl.sh	files,json,regex,text	by hand or by the caller named in the chain		
+tools/lmx_dev/spec.py	py	163	LIVE-REST	yes		tools/lmx_dev/__main__.py:8	tools/lmx_dev/spec.py > tools/lmx_dev/__main__.py > tools/lmx_dev/entry.py	files,json,regex,text	by hand or by the caller named in the chain		
+tools/lmx_dev/tool_checks.py	py	197	LIVE-REST	yes		tools/lmx_dev/runner.py:167	tools/lmx_dev/tool_checks.py > tools/lmx_dev/runner.py > tools/lmx_dev/__main__.py > tools/lmx_dev/entry.py	files,regex,text	by hand or by the caller named in the chain		
+tools/lmx_dev/worker.py	py	144	LIVE-REST	yes		tools/lmx_dev/server.py:4	tools/lmx_dev/worker.py > tools/lmx_dev/server.py > tools/lmx_dev/__main__.py > tools/lmx_dev/entry.py	files,json,text	by hand or by the caller named in the chain		
+tools/lmx_dev/worker_client.py	py	95	LIVE-REST	yes		tools/lmx_dev/server.py:17	tools/lmx_dev/worker_client.py > tools/lmx_dev/server.py > tools/lmx_dev/__main__.py > tools/lmx_dev/entry.py	files,processes,json,text	by hand or by the caller named in the chain		
+tools/run_parser.py	py	151	LIVE-REST	yes		to_sol.archive-2026-12-03.md:1403	tools/run_parser.py	files,processes,json,regex,text	by hand or by the caller named in the chain		
+tools/astra_mcp/backend.py	py	149	LMX-DONE	yes	tools/astra_mcp/native (registry.lm2, provider.lm2, program) serves the same stdio MCP; judgment by function, native/README.md	tools/astra_mcp/test_protocol.py:12	tools/astra_mcp/backend.py > tools/astra_mcp/test_protocol.py > lmx-dev/redesign/astra/check_restored_tools.py	files,processes,json,text	by the caller named in the chain		
+tools/astra_mcp/entry.py	py	10	LMX-DONE	yes	tools/astra_mcp/native (registry.lm2, provider.lm2, program) serves the same stdio MCP; judgment by function, native/README.md	tools/astra_mcp/README.md:1	tools/astra_mcp/entry.py	files,text	by hand or by the caller named in the chain		
+tools/astra_mcp/server.py	py	268	LMX-DONE	yes	tools/astra_mcp/native (registry.lm2, provider.lm2, program) serves the same stdio MCP; judgment by function, native/README.md	tools/astra_mcp/entry.py:7	tools/astra_mcp/server.py > tools/astra_mcp/entry.py	files,json,text	by hand or by the caller named in the chain		
+tools/astra_mcp/tool_registry.py	py	115	LMX-DONE	yes	tools/astra_mcp/native (registry.lm2, provider.lm2, program) serves the same stdio MCP; judgment by function, native/README.md	tools/astra_mcp/test_protocol.py:14	tools/astra_mcp/tool_registry.py > tools/astra_mcp/test_protocol.py > lmx-dev/redesign/astra/check_restored_tools.py	text	by the caller named in the chain		
+html/c-highlight.mjs	mjs	186	EXCEPTION	yes	loaded by the reader in the browser (html/reader.js and the modules it imports)	html/reader.js:611	html/c-highlight.mjs	processes,text	each page load of the reader or the site search, in the browser		
+html/code-languages.mjs	mjs	46	EXCEPTION	yes	loaded by the reader in the browser (html/reader.js and the modules it imports)	html/reader.js:622	html/code-languages.mjs	processes,text	each page load of the reader or the site search, in the browser		
+html/fractal.js	js	319	EXCEPTION	yes	loaded by the reader in the browser (html/reader.js and the modules it imports)	html/examples.html:16	html/fractal.js	processes,text	each page load of the reader or the site search, in the browser		
+html/markdown-details.mjs	mjs	101	EXCEPTION	yes	loaded by the reader in the browser (html/reader.js and the modules it imports)	html/reader.js:587	html/markdown-details.mjs	processes,text	each page load of the reader or the site search, in the browser		
+html/navigation-context-codec.mjs	mjs	276	EXCEPTION	yes	loaded by the reader in the browser (html/reader.js and the modules it imports)	tools/build_site_index.py:52	html/navigation-context-codec.mjs	processes,text	each page load of the reader or the site search, in the browser		
+html/navigation-trail.mjs	mjs	353	EXCEPTION	yes	loaded by the reader in the browser (html/reader.js and the modules it imports)	html/reader.js:164	html/navigation-trail.mjs	processes,text	each page load of the reader or the site search, in the browser		
+html/navigation.js	js	620	EXCEPTION	yes	loaded by the reader in the browser (html/reader.js and the modules it imports)	html/examples.html:14	html/navigation.js	processes,text	each page load of the reader or the site search, in the browser		
+html/reader.js	js	1045	EXCEPTION	yes	loaded by the reader in the browser (html/reader.js and the modules it imports)	html/examples.html:15	html/reader.js	processes,text	each page load of the reader or the site search, in the browser		
+html/reading-navigation-titles.mjs	mjs	148	EXCEPTION	yes	loaded by the reader in the browser (html/reader.js and the modules it imports)	tools/build_site_index.py:53	html/reading-navigation-titles.mjs	processes,text	each page load of the reader or the site search, in the browser		
+html/site-search-core.mjs	mjs	113	EXCEPTION	yes	loaded by the reader in the browser (html/reader.js and the modules it imports)	tools/build_site_search.mjs:9	html/site-search-core.mjs	processes,text	each page load of the reader or the site search, in the browser		
+html/site-search-worker.mjs	mjs	56	EXCEPTION	yes	loaded by the reader in the browser (html/reader.js and the modules it imports)	html/site-search.mjs:84	html/site-search-worker.mjs > html/site-search.mjs	processes,text	each page load of the reader or the site search, in the browser		
+html/site-search.mjs	mjs	115	EXCEPTION	yes	loaded by the reader in the browser (html/reader.js and the modules it imports)	html/reader.js:232	html/site-search.mjs	processes,text	each page load of the reader or the site search, in the browser		
+html/source-links.mjs	mjs	271	EXCEPTION	yes	loaded by the reader in the browser (html/reader.js and the modules it imports)	html/reader.js:573	html/source-links.mjs	processes,text	each page load of the reader or the site search, in the browser		
+html/vendor/markdown-it.min.js	js	15	EXCEPTION	yes	loaded by the reader in the browser (html/reader.js and the modules it imports)	tools/build_site_search.mjs:14	html/vendor/markdown-it.min.js	processes,text	each page load of the reader or the site search, in the browser		
+html/vendor/prism-1.30.0/prism-languages.mjs	mjs	51	EXCEPTION	yes	loaded by the reader in the browser (html/reader.js and the modules it imports)	tests/viewer/languages_browser.mjs:50	html/vendor/prism-1.30.0/prism-languages.mjs > tests/viewer/languages_browser.mjs	processes,text	by the caller named in the chain		
+lmx-dev/js-parser/highlight.mjs	mjs	55	EXCEPTION	yes	loaded by html/reader.js:600 in the reader's browser	html/reader.js:600	lmx-dev/js-parser/highlight.mjs	processes,text	by the caller named in the chain		
+tools/build_site_index.py	py	1622	EXCEPTION	yes	the Pages workflow stages the site with it (.github/workflows/pages.yml:34); the site is not served without it	.github/workflows/pages.yml:34	tools/build_site_index.py	files,processes,network,json,regex,text	by hand or by the caller named in the chain	804 s (dev/k3-work/speed/SLOWEST.md; not on a page of ours)	
+tools/build_site_search.mjs	mjs	295	EXCEPTION	yes	called by tools/build_site_index.py:428 for the site search of the Pages build	tools/build_site_index.py:428	tools/build_site_search.mjs	processes,text	by hand or by the caller named in the chain		
+claude_chat/chat_status.py	py	64	DOC-ONLY	yes	named only in a documented command line of claude_chat/README.md:1; run by hand, if at all	claude_chat/README.md:1	claude_chat/chat_status.py > claude_chat/README.md	files,json,text	by the caller named in the chain		
+docs/c99_archive/tools/audit_symbols.py	py	119	DOC-ONLY	yes	named only in a documented command line of docs/c99_archive/BUILD_AND_VERIFY.ru.md:1; run by hand, if at all	docs/c99_archive/BUILD_AND_VERIFY.ru.md:1	docs/c99_archive/tools/audit_symbols.py > docs/c99_archive/BUILD_AND_VERIFY.ru.md	files,processes,json,regex,text	by the caller named in the chain		
+docs/c99_archive/tools/check_retention.py	py	83	DOC-ONLY	yes	named only in a documented command line of docs/c99_archive/HEADLESS_AND_RETENTION.ru.md:1; run by hand, if at all	docs/c99_archive/HEADLESS_AND_RETENTION.ru.md:1	docs/c99_archive/tools/check_retention.py > docs/c99_archive/HEADLESS_AND_RETENTION.ru.md	files,json,text	by the caller named in the chain		
+docs/com.mtk.map/validation/check_coverage.py	py	53	DOC-ONLY	yes	named only in a documented command line of docs/com.mtk.map/validation/README.md:2; run by hand, if at all	docs/com.mtk.map/validation/README.md:2	docs/com.mtk.map/validation/check_coverage.py > docs/com.mtk.map/validation/README.md	files,json,text	by the caller named in the chain		
+docs/com.mtk.map/validation/p0_host_oracle.py	py	146	DOC-ONLY	yes	named only in a documented command line of docs/com.mtk.map/validation/README.md:3; run by hand, if at all	docs/com.mtk.map/validation/README.md:3	docs/com.mtk.map/validation/p0_host_oracle.py > docs/com.mtk.map/validation/README.md	files,json,regex,text	by the caller named in the chain		
+docs/com.mtk.map/validation/static_check.py	py	163	DOC-ONLY	yes	named only in a documented command line of docs/com.mtk.map/validation/README.md:1; run by hand, if at all	docs/com.mtk.map/validation/README.md:1	docs/com.mtk.map/validation/static_check.py > docs/com.mtk.map/validation/README.md	files,network,json,regex,text	by the caller named in the chain		
+docs/com.mtk.map/validation/temporary/http_app.py	py	84	DOC-ONLY	yes	named only in a documented command line of docs/com.mtk.map/http/app/README.md:1; run by hand, if at all	docs/com.mtk.map/http/app/README.md:1	docs/com.mtk.map/validation/temporary/http_app.py > docs/com.mtk.map/http/app/README.md	processes,network,text	by the caller named in the chain		
+docs/core_catalog/bridge/run_cwalk_adapter.py	py	70	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/ADAPTER_DRAFTS_2026-11-29.ru.md:6; run by hand, if at all	docs/core_catalog/ADAPTER_DRAFTS_2026-11-29.ru.md:6	docs/core_catalog/bridge/run_cwalk_adapter.py > docs/core_catalog/ADAPTER_DRAFTS_2026-11-29.ru.md	files,processes,json,text	by the caller named in the chain		
+docs/core_catalog/bridge/run_tests.py	py	131	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/README.ru.md:2; run by hand, if at all	docs/core_catalog/README.ru.md:2	docs/core_catalog/bridge/run_tests.py > docs/core_catalog/README.ru.md	files,processes,json,text	by the caller named in the chain		
+docs/core_catalog/matrix/validation/run_host_probe.py	py	124	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/matrix/validation/README.ru.md:2; run by hand, if at all	docs/core_catalog/matrix/validation/README.ru.md:2	docs/core_catalog/matrix/validation/run_host_probe.py > docs/core_catalog/matrix/validation/README.ru.md	files,processes,json,regex,text	by the caller named in the chain		
+docs/core_catalog/matrix/validation/run_review_20261202.py	py	120	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/matrix/validation/README.ru.md:1; run by hand, if at all	docs/core_catalog/matrix/validation/README.ru.md:1	docs/core_catalog/matrix/validation/run_review_20261202.py > docs/core_catalog/matrix/validation/README.ru.md	files,processes,json,regex,text	by the caller named in the chain		
+docs/core_catalog/new_primitives/run_reference.py	py	145	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/README.ru.md:3; run by hand, if at all	docs/core_catalog/README.ru.md:3	docs/core_catalog/new_primitives/run_reference.py > docs/core_catalog/README.ru.md	files,processes,json,regex,text	by the caller named in the chain		
+docs/core_catalog/sqlite_catalog/tools/build_catalog_db.py	py	259	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/sqlite_catalog/README.ru.md:1; run by hand, if at all	docs/core_catalog/sqlite_catalog/README.ru.md:1	docs/core_catalog/sqlite_catalog/tools/build_catalog_db.py > docs/core_catalog/sqlite_catalog/README.ru.md	files,sqlite,json,regex,text	by the caller named in the chain		
+docs/core_catalog/sqlite_catalog/tools/catalog_store.py	py	224	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/sqlite_catalog/README.ru.md:1; run by hand, if at all	docs/core_catalog/sqlite_catalog/tools/build_catalog_db.py:17	docs/core_catalog/sqlite_catalog/tools/catalog_store.py > docs/core_catalog/sqlite_catalog/README.ru.md	files,sqlite,json,regex,text	by the caller named in the chain		
+docs/core_catalog/sqlite_catalog/tools/inspect_catalog_db.py	py	94	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/sqlite_catalog/README.ru.md:2; run by hand, if at all	docs/core_catalog/sqlite_catalog/README.ru.md:2	docs/core_catalog/sqlite_catalog/tools/inspect_catalog_db.py > docs/core_catalog/sqlite_catalog/README.ru.md	files,sqlite,json,text	by the caller named in the chain		
+docs/core_catalog/sqlite_catalog/validation/run_native_probe.py	py	52	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/sqlite_catalog/README.ru.md:7; run by hand, if at all	docs/core_catalog/sqlite_catalog/README.ru.md:7	docs/core_catalog/sqlite_catalog/validation/run_native_probe.py > docs/core_catalog/sqlite_catalog/README.ru.md	files,processes,sqlite,json,text	by the caller named in the chain		
+docs/core_catalog/sqlite_catalog/validation/test_import.py	py	79	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/sqlite_catalog/README.ru.md:6; run by hand, if at all	docs/core_catalog/sqlite_catalog/README.ru.md:6	docs/core_catalog/sqlite_catalog/validation/test_import.py > docs/core_catalog/sqlite_catalog/README.ru.md	files,json,text	by the caller named in the chain		
+docs/core_catalog/sqlite_catalog/validation/test_store.py	py	175	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/sqlite_catalog/README.ru.md:5; run by hand, if at all	docs/core_catalog/sqlite_catalog/README.ru.md:5	docs/core_catalog/sqlite_catalog/validation/test_store.py > docs/core_catalog/sqlite_catalog/README.ru.md	files,sqlite,json,text	by the caller named in the chain		
+docs/core_catalog/tools/argument_documentation.py	py	923	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/tools/README.md:17; run by hand, if at all	docs/core_catalog/tools/README.md:17	docs/core_catalog/tools/argument_documentation.py > docs/core_catalog/tools/README.md	files,processes,json,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/argument_hdf5_documentation.py	py	251	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/tools/README.md:18; run by hand, if at all	docs/core_catalog/tools/README.md:18	docs/core_catalog/tools/argument_hdf5_documentation.py > docs/core_catalog/tools/README.md	files,json,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/argument_inferred_semantics.py	py	447	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/tools/README.md:23; run by hand, if at all	docs/core_catalog/tools/README.md:23	docs/core_catalog/tools/argument_inferred_semantics.py > docs/core_catalog/tools/README.md	files,json,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/argument_miniaudio_semantics.py	py	894	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/tools/README.md:22; run by hand, if at all	docs/core_catalog/tools/README.md:22	docs/core_catalog/tools/argument_miniaudio_semantics.py > docs/core_catalog/tools/README.md	files,json,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/argument_object_semantics.py	py	150	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/tools/README.md:23; run by hand, if at all	docs/core_catalog/tools/argument_inferred_semantics.py:27	docs/core_catalog/tools/argument_object_semantics.py > docs/core_catalog/tools/README.md	files,sqlite,json,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/argument_prepared_contents.py	py	406	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/tools/README.md:19; run by hand, if at all	docs/core_catalog/tools/README.md:19	docs/core_catalog/tools/argument_prepared_contents.py > docs/core_catalog/tools/README.md	files,sqlite,json,text	by the caller named in the chain		
+docs/core_catalog/tools/argument_preprocessed_documentation.py	py	156	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/tools/ARGUMENT_HELP_ROUND2.md:2; run by hand, if at all	docs/core_catalog/tools/argument_round2_khronos_graphics.py:30	docs/core_catalog/tools/argument_preprocessed_documentation.py > docs/core_catalog/tools/ARGUMENT_HELP_ROUND2.md	files,processes,json,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/argument_round2_data_network.py	py	2573	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/tools/ARGUMENT_HELP_ROUND2.md:1; run by hand, if at all	docs/core_catalog/tools/ARGUMENT_HELP_ROUND2.md:1	docs/core_catalog/tools/argument_round2_data_network.py > docs/core_catalog/tools/ARGUMENT_HELP_ROUND2.md	files,network,sqlite,json,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/argument_round2_khronos_graphics.py	py	495	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/tools/ARGUMENT_HELP_ROUND2.md:2; run by hand, if at all	docs/core_catalog/tools/ARGUMENT_HELP_ROUND2.md:2	docs/core_catalog/tools/argument_round2_khronos_graphics.py > docs/core_catalog/tools/ARGUMENT_HELP_ROUND2.md	files,processes,json,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/argument_round2_media_utilities.py	py	2615	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/tools/ARGUMENT_HELP_ROUND2.md:4; run by hand, if at all	docs/core_catalog/tools/ARGUMENT_HELP_ROUND2.md:4	docs/core_catalog/tools/argument_round2_media_utilities.py > docs/core_catalog/tools/ARGUMENT_HELP_ROUND2.md	files,network,json,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/argument_round2_numeric_archive.py	py	181	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/tools/ARGUMENT_HELP_ROUND2.md:3; run by hand, if at all	docs/core_catalog/tools/ARGUMENT_HELP_ROUND2.md:3	docs/core_catalog/tools/argument_round2_numeric_archive.py > docs/core_catalog/tools/ARGUMENT_HELP_ROUND2.md	files,json,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/build_argument_help.py	py	164	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/tools/README.md:21; run by hand, if at all	docs/core_catalog/tools/README.md:21	docs/core_catalog/tools/build_argument_help.py > docs/core_catalog/tools/README.md	files,json,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/build_lesson_figures.py	py	742	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/reading/README.md:6; run by hand, if at all	docs/core_catalog/reading/README.md:6	docs/core_catalog/tools/build_lesson_figures.py > docs/core_catalog/reading/README.md	files,text	by the caller named in the chain		
+docs/core_catalog/tools/build_library_help.py	py	690	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/GROUPED_ADAPTERS.en.md:3; run by hand, if at all	docs/core_catalog/GROUPED_ADAPTERS.en.md:3	docs/core_catalog/tools/build_library_help.py > docs/core_catalog/GROUPED_ADAPTERS.en.md	files,json,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/build_method_help.py	py	295	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/GROUPED_ADAPTERS.en.md:6; run by hand, if at all	docs/core_catalog/GROUPED_ADAPTERS.en.md:6	docs/core_catalog/tools/build_method_help.py > docs/core_catalog/GROUPED_ADAPTERS.en.md	files,json,text	by the caller named in the chain		
+docs/core_catalog/tools/build_reading_preview.py	py	373	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/reading/README.md:8; run by hand, if at all	docs/core_catalog/reading/README.md:8	docs/core_catalog/tools/build_reading_preview.py > docs/core_catalog/reading/README.md	files,processes,network,json,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/build_signatures.py	py	638	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/signatures/README.ru.md:1; run by hand, if at all	docs/core_catalog/signatures/README.ru.md:1	docs/core_catalog/tools/build_signatures.py > docs/core_catalog/signatures/README.ru.md	files,json,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/check_adapter_drafts.py	py	312	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/ADAPTER_DRAFTS_2026-11-29.ru.md:2; run by hand, if at all	docs/core_catalog/ADAPTER_DRAFTS_2026-11-29.ru.md:2	docs/core_catalog/tools/check_adapter_drafts.py > docs/core_catalog/ADAPTER_DRAFTS_2026-11-29.ru.md	files,json,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/check_additional_libraries.py	py	142	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/additions/NONNUMERIC.ru.md:2; run by hand, if at all	docs/core_catalog/additions/NONNUMERIC.ru.md:2	docs/core_catalog/tools/check_additional_libraries.py > docs/core_catalog/additions/NONNUMERIC.ru.md	files,processes,json,text	by the caller named in the chain		
+docs/core_catalog/tools/check_callback_slot_adapters.py	py	126	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/signatures/CALLBACK_STORAGE.ru.md:2; run by hand, if at all	docs/core_catalog/signatures/CALLBACK_STORAGE.ru.md:2	docs/core_catalog/tools/check_callback_slot_adapters.py > docs/core_catalog/signatures/CALLBACK_STORAGE.ru.md	files,processes,json,text	by the caller named in the chain		
+docs/core_catalog/tools/check_library_help.py	py	511	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/GROUPED_ADAPTERS.en.md:3; run by hand, if at all	docs/core_catalog/tools/build_library_help.py:513	docs/core_catalog/tools/check_library_help.py > docs/core_catalog/GROUPED_ADAPTERS.en.md	files,json,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/check_nnabla_native.py	py	85	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/reference/nnabla_c_runtime_nnabla_c_runtime.md:1; run by hand, if at all	docs/core_catalog/reference/nnabla_c_runtime_nnabla_c_runtime.md:1	docs/core_catalog/tools/check_nnabla_native.py > docs/core_catalog/reference/nnabla_c_runtime_nnabla_c_runtime.md	files,processes,json,text	by the caller named in the chain		
+docs/core_catalog/tools/check_signatures.py	py	447	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/bindings/README.md:16; run by hand, if at all	docs/core_catalog/tools/refresh_argument_types.py:21	docs/core_catalog/tools/check_signatures.py > docs/core_catalog/bindings/README.md	files,sqlite,json,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/check_worked_examples.py	py	138	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/README.ru.md:1; run by hand, if at all	docs/core_catalog/README.ru.md:1	docs/core_catalog/tools/check_worked_examples.py > docs/core_catalog/README.ru.md	files,processes,json,text	by the caller named in the chain		
+docs/core_catalog/tools/import_khronos_arguments.py	py	479	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/tools/README.md:20; run by hand, if at all	docs/core_catalog/tools/README.md:20	docs/core_catalog/tools/import_khronos_arguments.py > docs/core_catalog/tools/README.md	files,processes,json,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/library_help_types.py	py	69	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/GROUPED_ADAPTERS.en.md:3; run by hand, if at all	docs/core_catalog/tools/build_library_help.py:19	docs/core_catalog/tools/library_help_types.py > docs/core_catalog/GROUPED_ADAPTERS.en.md	regex,text	by the caller named in the chain		
+docs/core_catalog/tools/method_source_links.py	py	105	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/GROUPED_ADAPTERS.en.md:6; run by hand, if at all	docs/core_catalog/tools/build_method_help.py:20	docs/core_catalog/tools/method_source_links.py > docs/core_catalog/GROUPED_ADAPTERS.en.md	files,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/migrate_callback_slots.py	py	152	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/signatures/CALLBACK_STORAGE.ru.md:1; run by hand, if at all	docs/core_catalog/signatures/CALLBACK_STORAGE.ru.md:1	docs/core_catalog/tools/migrate_callback_slots.py > docs/core_catalog/signatures/CALLBACK_STORAGE.ru.md	files,json,text	by the caller named in the chain		
+docs/core_catalog/tools/prune_deleted_vendor_catalog.py	py	449	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/validation/VENDOR_PRUNING_2026-11-30.ru.md:1; run by hand, if at all	docs/core_catalog/validation/VENDOR_PRUNING_2026-11-30.ru.md:1	docs/core_catalog/tools/prune_deleted_vendor_catalog.py > docs/core_catalog/validation/VENDOR_PRUNING_2026-11-30.ru.md	files,json,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/rebuild_extra_headers.py	py	45	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/additions/NONNUMERIC.ru.md:1; run by hand, if at all	docs/core_catalog/additions/NONNUMERIC.ru.md:1	docs/core_catalog/tools/rebuild_extra_headers.py > docs/core_catalog/additions/NONNUMERIC.ru.md	files,text	by the caller named in the chain		
+docs/core_catalog/tools/refresh_argument_types.py	py	413	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/bindings/README.md:16; run by hand, if at all	docs/core_catalog/bindings/README.md:16	docs/core_catalog/tools/refresh_argument_types.py > docs/core_catalog/bindings/README.md	files,json,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/refresh_binding_aliases.py	py	229	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/bindings/README.md:18; run by hand, if at all	docs/core_catalog/bindings/README.md:18	docs/core_catalog/tools/refresh_binding_aliases.py > docs/core_catalog/bindings/README.md	files,json,text	by the caller named in the chain		
+docs/core_catalog/tools/refresh_readable_types.py	py	289	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/bindings/README.md:1; run by hand, if at all	docs/core_catalog/bindings/README.md:1	docs/core_catalog/tools/refresh_readable_types.py > docs/core_catalog/bindings/README.md	files,json,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/render_type_table.py	py	391	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/bindings/README.md:2; run by hand, if at all	docs/core_catalog/bindings/README.md:2	docs/core_catalog/tools/render_type_table.py > docs/core_catalog/bindings/README.md	files,network,sqlite,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/type_source_links.py	py	314	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/bindings/README.md:2; run by hand, if at all	docs/core_catalog/tools/render_type_table.py:17	docs/core_catalog/tools/type_source_links.py > docs/core_catalog/bindings/README.md	files,sqlite,json,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/validate_inventory.py	py	226	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/README.ru.md:6; run by hand, if at all	docs/core_catalog/README.ru.md:6	docs/core_catalog/tools/validate_inventory.py > docs/core_catalog/README.ru.md	files,network,sqlite,json,regex,text	by the caller named in the chain		
+docs/core_catalog/tools/validate_reading_pages.py	py	523	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/reading/README.md:4; run by hand, if at all	docs/core_catalog/reading/README.md:4	docs/core_catalog/tools/validate_reading_pages.py > docs/core_catalog/reading/README.md	files,network,json,regex,text	by the caller named in the chain	528 s (dev/k3-work/speed/SLOWEST.md; not on a page of ours)	
+docs/core_catalog/types/audit_abi_sources.py	py	78	DOC-ONLY	yes	named only in a documented command line of docs/spec/C_ABI_TYPES_2026-11-29.md:2; run by hand, if at all	docs/spec/C_ABI_TYPES_2026-11-29.md:2	docs/core_catalog/types/audit_abi_sources.py > docs/spec/C_ABI_TYPES_2026-11-29.md	files,json,regex,text	by the caller named in the chain		
+docs/core_catalog/types/build_abi_types.py	py	171	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/ADAPTER_DRAFTS_2026-11-29.ru.md:3; run by hand, if at all	docs/core_catalog/ADAPTER_DRAFTS_2026-11-29.ru.md:3	docs/core_catalog/types/build_abi_types.py > docs/core_catalog/ADAPTER_DRAFTS_2026-11-29.ru.md	files,json,text	by the caller named in the chain		
+docs/core_catalog/types/c_abi_types.py	py	269	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/ADAPTER_DRAFTS_2026-11-29.ru.md:3; run by hand, if at all	docs/core_catalog/types/build_abi_types.py:11	docs/core_catalog/types/c_abi_types.py > docs/core_catalog/ADAPTER_DRAFTS_2026-11-29.ru.md	regex,text	by the caller named in the chain		
+docs/core_catalog/types/check_abi_types.py	py	117	DOC-ONLY	yes	named only in a documented command line of docs/spec/C_ABI_TYPES_2026-11-29.md:3; run by hand, if at all	docs/spec/C_ABI_TYPES_2026-11-29.md:3	docs/core_catalog/types/check_abi_types.py > docs/spec/C_ABI_TYPES_2026-11-29.md	files,processes,json,text	by the caller named in the chain		
+docs/runtime_server/native/build.sh	sh	20	DOC-ONLY	yes	named only in a documented command line of docs/runtime_server/native/README.md:1; run by hand, if at all	docs/runtime_server/native/README.md:1	docs/runtime_server/native/build.sh > docs/runtime_server/native/README.md	files,processes,text	whoever runs that check or build		
+docs/runtime_server/native/check.sh	sh	184	DOC-ONLY	yes	named only in a documented command line of tools/astra_mcp/native/README.md:5; run by hand, if at all	tools/astra_mcp/native/README.md:5	docs/runtime_server/native/check.sh > tools/astra_mcp/native/README.md	files,processes,text	whoever runs that check or build		
+docs/spec/comparision/tools/refresh_examples_statistics.py	py	361	DOC-ONLY	yes	named only in a documented command line of docs/tools/SYNC_LMX_METADATA.md:5; run by hand, if at all	docs/tools/SYNC_LMX_METADATA.md:5	docs/spec/comparision/tools/refresh_examples_statistics.py > docs/tools/SYNC_LMX_METADATA.md	files,json,regex,text	by the caller named in the chain		
+docs/spec/examples/data_frames/register.py	py	167	DOC-ONLY	yes	named only in a documented command line of tests/REVIEW_2026-12-02_DRAFTS.md:4; run by hand, if at all	tests/REVIEW_2026-12-02_DRAFTS.md:4	docs/spec/examples/data_frames/register.py > tests/REVIEW_2026-12-02_DRAFTS.md	files,json,text	by the caller named in the chain		
+docs/spec/examples/dynamic_binding/register.py	py	106	DOC-ONLY	yes	named only in a documented command line of tests/REVIEW_2026-12-02_DRAFTS.md:5; run by hand, if at all	tests/REVIEW_2026-12-02_DRAFTS.md:5	docs/spec/examples/dynamic_binding/register.py > tests/REVIEW_2026-12-02_DRAFTS.md	files,json,text	by the caller named in the chain		
+docs/spec/patterns/03_domain_and_persistence/examples/python/016_repository.py	py	10	DOC-ONLY	yes	named only in a documented command line of html/vendor/prism-1.30.0/README.md:5; run by hand, if at all	tests/viewer/language_cases.mjs:140	docs/spec/patterns/03_domain_and_persistence/examples/python/016_repository.py > html/vendor/prism-1.30.0/README.md	text	by the caller named in the chain		
+docs/spec/patterns/09_functional_computation/tools/check_publication.py	py	98	DOC-ONLY	yes	named only in a documented command line of docs/spec/patterns/EXPLICIT_HELPERS_2026-11-29.md:1; run by hand, if at all	docs/spec/patterns/EXPLICIT_HELPERS_2026-11-29.md:1	docs/spec/patterns/09_functional_computation/tools/check_publication.py > docs/spec/patterns/EXPLICIT_HELPERS_2026-11-29.md	files,json,regex,text	by the caller named in the chain		
+docs/spec/patterns/11_state_and_simulation_patterns/examples/javascript/107_dirty_flag.mjs	mjs	26	DOC-ONLY	yes	named only in a documented command line of html/vendor/prism-1.30.0/README.md:5; run by hand, if at all	tests/viewer/language_cases.mjs:148	docs/spec/patterns/11_state_and_simulation_patterns/examples/javascript/107_dirty_flag.mjs > html/vendor/prism-1.30.0/README.md	processes,text	by the caller named in the chain		
+docs/spec/patterns/tools/build_publication_data.py	py	449	DOC-ONLY	yes	named only in a documented command line of docs/spec/patterns/EXPLICIT_HELPERS_2026-11-29.md:3; run by hand, if at all	docs/spec/patterns/EXPLICIT_HELPERS_2026-11-29.md:3	docs/spec/patterns/tools/build_publication_data.py > docs/spec/patterns/EXPLICIT_HELPERS_2026-11-29.md	files,json,regex,text	by the caller named in the chain		
+docs/spec/patterns/tools/lmx_style_variants.py	py	172	DOC-ONLY	yes	named only in a documented command line of docs/spec/patterns/EXPLICIT_HELPERS_2026-11-29.md:3; run by hand, if at all	docs/spec/patterns/tools/build_publication_data.py:17	docs/spec/patterns/tools/lmx_style_variants.py > docs/spec/patterns/EXPLICIT_HELPERS_2026-11-29.md	files,regex,text	by the caller named in the chain		
+docs/spec/patterns/tools/refresh_statistics.py	py	413	DOC-ONLY	yes	named only in a documented command line of docs/spec/patterns/EXPLICIT_HELPERS_2026-11-29.md:2; run by hand, if at all	docs/spec/patterns/EXPLICIT_HELPERS_2026-11-29.md:2	docs/spec/patterns/tools/refresh_statistics.py > docs/spec/patterns/EXPLICIT_HELPERS_2026-11-29.md	files,processes,json,regex,text	by the caller named in the chain		
+docs/tools/normalize_lmx_closers.py	py	348	DOC-ONLY	yes	named only in a documented command line of docs/tools/NORMALIZE_LMX_CLOSERS.md:1; run by hand, if at all	docs/tools/NORMALIZE_LMX_CLOSERS.md:1	docs/tools/normalize_lmx_closers.py > docs/tools/NORMALIZE_LMX_CLOSERS.md	files,json,regex,text	by the caller named in the chain		
+docs/tools/sync_lmx_documentation_metadata.py	py	605	DOC-ONLY	yes	named only in a documented command line of docs/tools/SYNC_LMX_METADATA.md:1; run by hand, if at all	docs/tools/SYNC_LMX_METADATA.md:1	docs/tools/sync_lmx_documentation_metadata.py > docs/tools/SYNC_LMX_METADATA.md	files,json,regex,text	by the caller named in the chain		
+docs/tools/test_normalize_lmx_closers.py	py	124	DOC-ONLY	yes	named only in a documented command line of docs/tools/NORMALIZE_LMX_CLOSERS.md:3; run by hand, if at all	docs/tools/NORMALIZE_LMX_CLOSERS.md:3	docs/tools/test_normalize_lmx_closers.py > docs/tools/NORMALIZE_LMX_CLOSERS.md	text	by the caller named in the chain		
+html/vendor/prism-1.30.0/build_bundle.py	py	81	DOC-ONLY	yes	named only in a documented command line of html/vendor/prism-1.30.0/README.md:1; run by hand, if at all	html/vendor/prism-1.30.0/README.md:1	html/vendor/prism-1.30.0/build_bundle.py > html/vendor/prism-1.30.0/README.md	files,json,text	each page load of the reader or the site search, in the browser		
+include_languages/validation/run_host_probe.py	py	66	DOC-ONLY	yes	named only in a documented command line of include_languages/validation/README.md:2; run by hand, if at all	include_languages/validation/README.md:2	include_languages/validation/run_host_probe.py > include_languages/validation/README.md	files,processes,json,text	by the caller named in the chain		
+include_languages/validation/static_check.py	py	157	DOC-ONLY	yes	named only in a documented command line of include_languages/validation/README.md:1; run by hand, if at all	include_languages/validation/README.md:1	include_languages/validation/static_check.py > include_languages/validation/README.md	files,network,json,regex,text	by the caller named in the chain		
+lmx-dev/c99.py	py	247	DOC-ONLY	yes	named only in a documented command line of design/acceptance-speed/MEMORY.md:1; run by hand, if at all	design/acceptance-speed/MEMORY.md:1	lmx-dev/c99.py > design/acceptance-speed/MEMORY.md	files,processes,json,text	by the caller named in the chain		
+lmx-dev/js-parser/check.mjs	mjs	90	DOC-ONLY	yes	named only in a documented command line of lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md:5; run by hand, if at all	tools/astra_mcp/documentation_backend.py:34	lmx-dev/js-parser/check.mjs > lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md	processes,text	by the caller named in the chain		
+lmx-dev/js-parser/cli.mjs	mjs	59	DOC-ONLY	yes	named only in a documented command line of lmx-dev/js-parser/README.md:2; run by hand, if at all	lmx-dev/js-parser/README.md:2	lmx-dev/js-parser/cli.mjs > lmx-dev/js-parser/README.md	processes,text	by the caller named in the chain		
+lmx-dev/js-parser/lexer.mjs	mjs	440	DOC-ONLY	yes	named only in a documented command line of html/vendor/prism-1.30.0/README.md:5; run by hand, if at all	tests/viewer/languages_browser.mjs:49	lmx-dev/js-parser/lexer.mjs > html/vendor/prism-1.30.0/README.md	processes,text	by the caller named in the chain		
+lmx-dev/js-parser/tests/repair.test.mjs	mjs	193	DOC-ONLY	yes	named only in a documented command line of lmx-dev/js-parser/README.md:1; run by hand, if at all	lmx-dev/js-parser/README.md:1	lmx-dev/js-parser/tests/repair.test.mjs > lmx-dev/js-parser/README.md	processes,text	by the caller named in the chain		
+lmx-dev/js-parser/tests/viewer.test.mjs	mjs	1146	DOC-ONLY	yes	named only in a documented command line of html/vendor/prism-1.30.0/README.md:2; run by hand, if at all	html/vendor/prism-1.30.0/README.md:2	lmx-dev/js-parser/tests/viewer.test.mjs > html/vendor/prism-1.30.0/README.md	processes,text	by the caller named in the chain		
+lmx-dev/libraries/catalogue/small/check.sh	sh	72	DOC-ONLY	yes	named only in a documented command line of lmx-dev/libraries/catalogue/README.md:1; run by hand, if at all	lmx-dev/libraries/catalogue/README.md:1	lmx-dev/libraries/catalogue/small/check.sh > lmx-dev/libraries/catalogue/README.md	files,processes,text	whoever runs that check or build		
+lmx-dev/libraries/catalogue/small/publication.sh	sh	58	DOC-ONLY	yes	named only in a documented command line of lmx-dev/libraries/catalogue/README.md:2; run by hand, if at all	lmx-dev/libraries/catalogue/README.md:2	lmx-dev/libraries/catalogue/small/publication.sh > lmx-dev/libraries/catalogue/README.md	files,processes,text	by the caller named in the chain		
+lmx-dev/redesign/astra/check_restored_sources.py	py	42	DOC-ONLY	yes	named only in a documented command line of lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md:5; run by hand, if at all	lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md:5	lmx-dev/redesign/astra/check_restored_sources.py > lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md	files,json,text	by the caller named in the chain		
+lmx-dev/redesign/astra/check_restored_tools.py	py	129	DOC-ONLY	yes	named only in a documented command line of lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md:4; run by hand, if at all	lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md:4	lmx-dev/redesign/astra/check_restored_tools.py > lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md	files,processes,json,text	by the caller named in the chain		
+lmx-dev/redesign/sonnet/parser-port/parser_output_samples.py	py	38	DOC-ONLY	yes	named only in a documented command line of lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md:4; run by hand, if at all	lmx-dev/redesign/astra/check_restored_tools.py:88	lmx-dev/redesign/sonnet/parser-port/parser_output_samples.py > lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md	files,text	by the caller named in the chain		
+lmx-dev/redesign/sonnet/parser-port/parser_stream_samples.py	py	161	DOC-ONLY	yes	named only in a documented command line of lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md:4; run by hand, if at all	lmx-dev/redesign/astra/check_restored_tools.py:90	lmx-dev/redesign/sonnet/parser-port/parser_stream_samples.py > lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md	files,text	by the caller named in the chain		
+lmx-dev/redesign/sonnet/parser-port/pending_sample_report.py	py	33	DOC-ONLY	yes	named only in a documented command line of lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md:4; run by hand, if at all	lmx-dev/redesign/sonnet/parser-port/parser_output_samples.py:8	lmx-dev/redesign/sonnet/parser-port/pending_sample_report.py > lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md	files,json,text	by the caller named in the chain		
+lmx-dev/review/fable/probes/run_probes.py	py	108	DOC-ONLY	yes	named only in a documented command line of lmx-dev/review/fable/README.md:1; run by hand, if at all	lmx-dev/review/fable/README.md:1	lmx-dev/review/fable/probes/run_probes.py > lmx-dev/review/fable/README.md	files,processes,regex,text	by the caller named in the chain		
+lmx-dev/test_c99.py	py	68	DOC-ONLY	yes	named only in a documented command line of lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md:4; run by hand, if at all	lmx-dev/redesign/astra/check_restored_tools.py:87	lmx-dev/test_c99.py > lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md	files,processes,text	by the caller named in the chain		
+tests/catch_groups/check_sources.py	py	109	DOC-ONLY	yes	named only in a documented command line of tests/catch_groups/README.md:1; run by hand, if at all	tests/catch_groups/README.md:1	tests/catch_groups/check_sources.py > tests/catch_groups/README.md	files,json,text	by the caller named in the chain		
+tests/doc_examples/tools/author/audit_merged_catalogue.py	py	370	DOC-ONLY	yes	named only in a documented command line of tests/REVIEW_2026-12-02_DRAFTS.md:6; run by hand, if at all	tests/REVIEW_2026-12-02_DRAFTS.md:6	tests/doc_examples/tools/author/audit_merged_catalogue.py > tests/REVIEW_2026-12-02_DRAFTS.md	files,json,regex,text	by the caller named in the chain		
+tests/doc_examples/tools/author/merge_doc_examples.py	py	1026	DOC-ONLY	yes	named only in a documented command line of docs/core_catalog/GROUPED_ADAPTERS.en.md:8; run by hand, if at all	docs/core_catalog/GROUPED_ADAPTERS.en.md:8	tests/doc_examples/tools/author/merge_doc_examples.py > docs/core_catalog/GROUPED_ADAPTERS.en.md	files,json,regex,text	by the caller named in the chain		
+tests/doc_examples/typed/check.py	py	112	DOC-ONLY	yes	named only in a documented command line of tests/doc_examples/typed/README.md:1; run by hand, if at all	tests/doc_examples/typed/README.md:1	tests/doc_examples/typed/check.py > tests/doc_examples/typed/README.md	files,processes,regex,text	by the caller named in the chain		
+tests/draft_examples/check_sync.py	py	296	DOC-ONLY	yes	named only in a documented command line of tests/REVIEW_2026-12-02_DRAFTS.md:3; run by hand, if at all	tests/REVIEW_2026-12-02_DRAFTS.md:3	tests/draft_examples/check_sync.py > tests/REVIEW_2026-12-02_DRAFTS.md	files,json,regex,text	by the caller named in the chain		
+tests/l2/current/check_migration.py	py	179	DOC-ONLY	yes	named only in a documented command line of tests/REVIEW_2026-12-02_DRAFTS.md:1; run by hand, if at all	tests/REVIEW_2026-12-02_DRAFTS.md:1	tests/l2/current/check_migration.py > tests/REVIEW_2026-12-02_DRAFTS.md	files,json,text	by the caller named in the chain		
+tests/spec_revision_examples/check_sync.py	py	177	DOC-ONLY	yes	named only in a documented command line of tests/REVIEW_2026-12-02_DRAFTS.md:2; run by hand, if at all	tests/REVIEW_2026-12-02_DRAFTS.md:2	tests/spec_revision_examples/check_sync.py > tests/REVIEW_2026-12-02_DRAFTS.md	files,json,text	by the caller named in the chain		
+tests/spec_revision_examples/sync_from_sources.py	py	332	DOC-ONLY	yes	named only in a documented command line of tests/spec_revision_examples/README.md:2; run by hand, if at all	tests/spec_revision_examples/README.md:2	tests/spec_revision_examples/sync_from_sources.py > tests/spec_revision_examples/README.md	files,json,regex,text	by the caller named in the chain		
+tests/viewer/language_cases.mjs	mjs	168	DOC-ONLY	yes	named only in a documented command line of html/vendor/prism-1.30.0/README.md:5; run by hand, if at all	tests/viewer/languages_browser.mjs:51	tests/viewer/language_cases.mjs > html/vendor/prism-1.30.0/README.md	processes,text	by the caller named in the chain		
+tests/viewer/languages_browser.mjs	mjs	255	DOC-ONLY	yes	named only in a documented command line of html/vendor/prism-1.30.0/README.md:5; run by hand, if at all	html/vendor/prism-1.30.0/README.md:5	tests/viewer/languages_browser.mjs > html/vendor/prism-1.30.0/README.md	processes,text	by the caller named in the chain		
+tests/viewer/navigation_large_source.test.mjs	mjs	54	DOC-ONLY	yes	named only in a documented command line of html/vendor/prism-1.30.0/README.md:2; run by hand, if at all	html/vendor/prism-1.30.0/README.md:2	tests/viewer/navigation_large_source.test.mjs > html/vendor/prism-1.30.0/README.md	processes,text	by the caller named in the chain		
+tests/viewer/prism_browser.mjs	mjs	386	DOC-ONLY	yes	named only in a documented command line of html/vendor/prism-1.30.0/README.md:3; run by hand, if at all	html/vendor/prism-1.30.0/README.md:3	tests/viewer/prism_browser.mjs > html/vendor/prism-1.30.0/README.md	processes,text	by the caller named in the chain		
+tests/viewer/prism_c.test.mjs	mjs	188	DOC-ONLY	yes	named only in a documented command line of html/vendor/prism-1.30.0/README.md:2; run by hand, if at all	html/vendor/prism-1.30.0/README.md:2	tests/viewer/prism_c.test.mjs > html/vendor/prism-1.30.0/README.md	processes,text	by the caller named in the chain		
+tests/viewer/prism_languages.test.mjs	mjs	213	DOC-ONLY	yes	named only in a documented command line of html/vendor/prism-1.30.0/README.md:2; run by hand, if at all	html/vendor/prism-1.30.0/README.md:2	tests/viewer/prism_languages.test.mjs > html/vendor/prism-1.30.0/README.md	processes,text	by the caller named in the chain		
+tests/viewer/reader_routing.test.mjs	mjs	114	DOC-ONLY	yes	named only in a documented command line of html/vendor/prism-1.30.0/README.md:2; run by hand, if at all	html/vendor/prism-1.30.0/README.md:2	tests/viewer/reader_routing.test.mjs > html/vendor/prism-1.30.0/README.md	processes,text	by the caller named in the chain		
+tests/viewer/reader_tables.test.mjs	mjs	60	DOC-ONLY	yes	named only in a documented command line of html/vendor/prism-1.30.0/README.md:2; run by hand, if at all	html/vendor/prism-1.30.0/README.md:2	tests/viewer/reader_tables.test.mjs > html/vendor/prism-1.30.0/README.md	processes,text	by the caller named in the chain		
+tests/viewer/site_search.test.mjs	mjs	233	DOC-ONLY	yes	named only in a documented command line of html/site-search.README.md:4; run by hand, if at all	html/site-search.README.md:4	tests/viewer/site_search.test.mjs > html/site-search.README.md	processes,text	by the caller named in the chain		
+tools/astra_mcp/__init__.py	py	1	DOC-ONLY	yes	named only in a documented command line of lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md:4; run by hand, if at all	tools/astra_mcp/backend.py:44	tools/astra_mcp/__init__.py > lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md	text	by the caller named in the chain		
+tools/astra_mcp/documentation_backend.py	py	126	DOC-ONLY	yes	named only in a documented command line of lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md:5; run by hand, if at all	lmx-dev/redesign/astra/check_restored_sources.py:17	tools/astra_mcp/documentation_backend.py > lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md	files,processes,json,regex,text	by the caller named in the chain		
+tools/astra_mcp/native/catalogue.mjs	mjs	109	DOC-ONLY	yes	named only in a documented command line of tools/astra_mcp/native/README.md:4; run by hand, if at all	tools/astra_mcp/native/README.md:4	tools/astra_mcp/native/catalogue.mjs > tools/astra_mcp/native/README.md	processes,text	by hand or by the caller named in the chain		
+tools/astra_mcp/native/check.mjs	mjs	185	DOC-ONLY	yes	named only in a documented command line of tools/astra_mcp/native/README.md:3; run by hand, if at all	tools/astra_mcp/native/README.md:3	tools/astra_mcp/native/check.mjs > tools/astra_mcp/native/README.md	processes,text	by hand or by the caller named in the chain		
+tools/astra_mcp/test_documentation.py	py	106	DOC-ONLY	yes	named only in a documented command line of lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md:4; run by hand, if at all	lmx-dev/redesign/astra/check_restored_tools.py:81	tools/astra_mcp/test_documentation.py > lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md	files,regex,text	by the caller named in the chain		
+tools/astra_mcp/test_documentation_migration.py	py	34	DOC-ONLY	yes	named only in a documented command line of lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md:4; run by hand, if at all	lmx-dev/redesign/astra/check_restored_tools.py:81	tools/astra_mcp/test_documentation_migration.py > lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md	text	by the caller named in the chain		
+tools/astra_mcp/test_protocol.py	py	367	DOC-ONLY	yes	named only in a documented command line of lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md:4; run by hand, if at all	lmx-dev/redesign/astra/check_restored_tools.py:80	tools/astra_mcp/test_protocol.py > lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md	files,processes,json,text	by the caller named in the chain		
+tools/lmx_dev/stdio_client.py	py	74	DOC-ONLY	yes	named only in a documented command line of lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md:6; run by hand, if at all	tools/lmx_dev/verify.py:13	tools/lmx_dev/stdio_client.py > lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md	files,processes,json,text	by hand or by the caller named in the chain		
+tools/lmx_dev/tests/as_windows.py	py	21	DOC-ONLY	yes	named only in a documented command line of tools/lmx_dev/README.md:5; run by hand, if at all	tools/lmx_dev/tests/test_native_syntax.py:7	tools/lmx_dev/tests/as_windows.py > tools/lmx_dev/README.md	regex,text	by hand or by the caller named in the chain		
+tools/lmx_dev/tests/test_catalogue.py	py	681	DOC-ONLY	yes	named only in a documented command line of lmx-dev/review/astra/24-Dec-2026/reproduce.md:9; run by hand, if at all	lmx-dev/review/astra/24-Dec-2026/reproduce.md:9	tools/lmx_dev/tests/test_catalogue.py > lmx-dev/review/astra/24-Dec-2026/reproduce.md	files,sqlite,json,text	by hand or by the caller named in the chain		
+tools/lmx_dev/tests/test_catalogue_rows.py	py	250	DOC-ONLY	yes	named only in a documented command line of lmx-dev/review/astra/24-Dec-2026/reproduce.md:9; run by hand, if at all	lmx-dev/review/astra/24-Dec-2026/reproduce.md:9	tools/lmx_dev/tests/test_catalogue_rows.py > lmx-dev/review/astra/24-Dec-2026/reproduce.md	files,sqlite,json,text	by hand or by the caller named in the chain		
+tools/lmx_dev/tests/test_machine_lock.py	py	93	DOC-ONLY	yes	named only in a documented command line of lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md:4; run by hand, if at all	lmx-dev/redesign/astra/check_restored_tools.py:84	tools/lmx_dev/tests/test_machine_lock.py > lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md	files,processes,json,text	by the caller named in the chain		
+tools/lmx_dev/tests/test_native_syntax.py	py	438	DOC-ONLY	yes	named only in a documented command line of tools/lmx_dev/README.md:5; run by hand, if at all	tools/lmx_dev/tests/test_tool_checks.py:15	tools/lmx_dev/tests/test_native_syntax.py > tools/lmx_dev/README.md	files,processes,json,text	by hand or by the caller named in the chain		
+tools/lmx_dev/tests/test_server_state.py	py	154	DOC-ONLY	yes	named only in a documented command line of tools/lmx_dev/README.md:5; run by hand, if at all	tools/lmx_dev/README.md:5	tools/lmx_dev/tests/test_server_state.py > tools/lmx_dev/README.md	files,json,text	by hand or by the caller named in the chain		
+tools/lmx_dev/tests/test_services.py	py	205	DOC-ONLY	yes	named only in a documented command line of tools/lmx_dev/README.md:5; run by hand, if at all	tools/lmx_dev/README.md:5	tools/lmx_dev/tests/test_services.py > tools/lmx_dev/README.md	files,processes,text	by hand or by the caller named in the chain		
+tools/lmx_dev/tests/test_tool_checks.py	py	156	DOC-ONLY	yes	named only in a documented command line of tools/lmx_dev/README.md:5; run by hand, if at all	tools/lmx_dev/README.md:5	tools/lmx_dev/tests/test_tool_checks.py > tools/lmx_dev/README.md	files,json,text	by hand or by the caller named in the chain		
+tools/lmx_dev/verify.py	py	57	DOC-ONLY	yes	named only in a documented command line of lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md:6; run by hand, if at all	lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md:6	tools/lmx_dev/verify.py > lmx-dev/redesign/astra/TOOLS-RESTORATION.ru.md	files,json,text	by hand or by the caller named in the chain		
+claude_chat/inject.js	js	44	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	claude_chat/uds.py:112	claude_chat/inject.js > claude_chat/uds.py	processes,text	by the caller named in the chain		
+docs/com.mtk.map/http/app/check/build.sh	sh	68	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	docs/runtime_server/native/build.sh:14	docs/com.mtk.map/http/app/check/build.sh	files,processes,text	whoever runs that check or build		
+docs/com.mtk.map/validation/temporary/build.sh	sh	22	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	(itself a root):0	docs/com.mtk.map/validation/temporary/build.sh	files,processes,text	whoever runs that check or build		
+lmx-dev/libraries/catalogue/build.sh	sh	9	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	tools/lmx_dev/target_row.sh:48	lmx-dev/libraries/catalogue/build.sh > tools/lmx_dev/target_row.sh	files,processes,text	by hand or by the caller named in the chain		
+tools/astra_mcp/native/build.sh	sh	11	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	docs/runtime_server/native/build.sh:20	tools/astra_mcp/native/build.sh	files,processes,text	whoever runs that check or build		
+tools/build_from_seed.sh	sh	109	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	AGENTS.md:96	tools/build_from_seed.sh	files,processes,text	by hand or by the caller named in the chain		
+tools/darwin_cc.sh	sh	32	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	(itself a root):0	tools/darwin_cc.sh	files,processes,text	by hand or by the caller named in the chain		
+tools/k3_share.sh	sh	53	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	AGENTS.md:100	tools/k3_share.sh	files,processes,text	by hand or by the caller named in the chain		
+tools/k3_work.sh	sh	141	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	AGENT_RULES.md:226	tools/k3_work.sh	files,processes,text	by hand or by the caller named in the chain		
+tools/layout_src.sh	sh	56	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	AGENTS.md:90	tools/layout_src.sh	files,processes,text	by hand or by the caller named in the chain		
+tools/lmx_dev/acceptance_by_tool_wsl.sh	sh	312	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	tools/build_from_seed.sh:18	tools/lmx_dev/acceptance_by_tool_wsl.sh	files,processes,text	by hand or by the caller named in the chain		
+tools/lmx_dev/fast_check_wsl.sh	sh	16	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	AGENTS.md:96	tools/lmx_dev/fast_check_wsl.sh	files,processes,text	by hand or by the caller named in the chain		
+tools/lmx_dev/form_gate_wsl.sh	sh	227	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	to_fable2_fast_build.md:23	tools/lmx_dev/form_gate_wsl.sh	files,processes,text	by hand or by the caller named in the chain		
+tools/lmx_dev/generations_wsl.sh	sh	159	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	to_fable2_fast_build.md:23	tools/lmx_dev/generations_wsl.sh	files,processes,text	by hand or by the caller named in the chain		
+tools/lmx_dev/host.sh	sh	56	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	tools/lmx_dev/host.py:5	tools/lmx_dev/host.sh > tools/lmx_dev/host.py > tools/lmx_dev/native_syntax.py > tools/lmx_dev/generations_wsl.sh	files,processes,text	by hand or by the caller named in the chain		
+tools/lmx_dev/packages.sh	sh	127	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	docs/com.mtk.map/http/app/check/build.sh:33	tools/lmx_dev/packages.sh	files,processes,text	by hand or by the caller named in the chain		
+tools/lmx_dev/prepare_case.sh	sh	120	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	tools/lmx_dev/packages.sh:3	tools/lmx_dev/prepare_case.sh > tools/lmx_dev/packages.sh	files,processes,text	by hand or by the caller named in the chain		
+tools/lmx_dev/room_wsl.sh	sh	5	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	AGENTS.md:20	tools/lmx_dev/room_wsl.sh	files,processes,text	by hand or by the caller named in the chain		
+tools/lmx_dev/room_wsl_q.sh	sh	105	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	tools/lmx_dev/room_wsl.sh:2	tools/lmx_dev/room_wsl_q.sh > tools/lmx_dev/room_wsl.sh	files,processes,text	by hand or by the caller named in the chain		
+tools/lmx_dev/start.sh	sh	19	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	.mcp.json:6	tools/lmx_dev/start.sh	files,processes,text	by hand or by the caller named in the chain		
+tools/lmx_dev/syntax_build_wsl.sh	sh	79	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	tools/lmx_dev/native_syntax.py:54	tools/lmx_dev/syntax_build_wsl.sh > tools/lmx_dev/native_syntax.py > tools/lmx_dev/generations_wsl.sh	files,processes,text	by hand or by the caller named in the chain		
+tools/lmx_dev/syntax_many_wsl.sh	sh	27	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	tools/lmx_dev/native_syntax.py:55	tools/lmx_dev/syntax_many_wsl.sh > tools/lmx_dev/native_syntax.py > tools/lmx_dev/generations_wsl.sh	files,processes,text	by hand or by the caller named in the chain		
+tools/lmx_dev/target_row.sh	sh	51	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	docs/com.mtk.map/http/app/check/build.sh:32	tools/lmx_dev/target_row.sh	files,processes,text	by hand or by the caller named in the chain		
+tools/lmx_dev/tool_check_wsl.sh	sh	64	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	tools/lmx_dev/tool_checks.py:26	tools/lmx_dev/tool_check_wsl.sh > tools/lmx_dev/tool_checks.py > tools/lmx_dev/runner.py > tools/lmx_dev/__main__.py > tools/lmx_dev/entry.py	files,processes,text	by hand or by the caller named in the chain		
+tools/sync_lmx_mirrors.sh	sh	535	LIVE-NOT-PYTHON	yes	not Python (sh/mjs/js/bat/ps1/ts): outside the Python rule	(itself a root):0	tools/sync_lmx_mirrors.sh	files,processes,text	by hand or by the caller named in the chain		
+claude/fable_chat.bat	bat	13	NOT-RUN	no	no living caller found			files,processes,text			
+claude/fable_chat.sh	sh	9	NOT-RUN	no	no living caller found			files,processes,text			
+claude/fable_chat_cli.bat	bat	34	NOT-RUN	no	no living caller found			files,processes,text			
+claude_chat/attach.bat	bat	11	NOT-RUN	no	no living caller found			files,processes,text			
+claude_chat/chat.py	py	6	NOT-RUN	no	no living caller found			files,text			
+claude_chat/grok.py	py	183	NOT-RUN	no	no living caller found			files,processes,json,regex,text			
+claude_chat/grok_active.py	py	434	NOT-RUN	no	no living caller found			files,json,text			
+claude_chat/grok_uds_pull.py	py	245	NOT-RUN	no	no living caller found			files,json,regex,text			
+claude_chat/test_grok_uds_pull.py	py	50	NOT-RUN	no	no living caller found			files,text			
+docs/c99_archive/tools/audit_runtime_inputs.py	py	141	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/com.mtk.map/http/app/check/exchange.sh	sh	21	NOT-RUN	no	no living caller found			files,processes,text			
+docs/com.mtk.map/validation/temporary/check.py	py	566	NOT-RUN	no	no living caller found			files,text			
+docs/com.mtk.map/validation/temporary/clearshell_probe.py	py	81	NOT-RUN	no	no living caller found			files,processes,text			
+docs/com.mtk.map/validation/temporary/commander_catalogue.sh	sh	19	NOT-RUN	no	no living caller found			files,processes,text			
+docs/com.mtk.map/validation/temporary/commander_help.py	py	195	NOT-RUN	no	no living caller found			files,processes,network,sqlite,json,regex,text			
+docs/com.mtk.map/validation/temporary/commander_help.sh	sh	23	NOT-RUN	no	no living caller found			files,processes,text			
+docs/com.mtk.map/validation/temporary/document.py	py	128	NOT-RUN	no	no living caller found			files,json,text			
+docs/com.mtk.map/validation/temporary/engine.py	py	150	NOT-RUN	no	no living caller found			files,processes,text			
+docs/com.mtk.map/validation/temporary/http_demo.py	py	205	NOT-RUN	no	no living caller found			files,processes,network,regex,text			
+docs/com.mtk.map/validation/temporary/manager.py	py	1097	NOT-RUN	no	no living caller found			files,regex,text			
+docs/com.mtk.map/validation/temporary/oldkit.py	py	266	NOT-RUN	no	no living caller found			files,processes,regex,text			
+docs/com.mtk.map/validation/temporary/site_syntax.py	py	45	NOT-RUN	no	no living caller found			processes,text			
+docs/com.mtk.map/validation/temporary/terminals.py	py	166	NOT-RUN	no	no living caller found			files,processes,text			
+docs/com.mtk.map/validation/temporary/web.py	py	261	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/core_catalog/bridge/run_generated_shim_tests.py	py	169	NOT-RUN	no	no living caller found			files,processes,json,regex,text			
+docs/core_catalog/bridge/run_profile_gate_tests.py	py	66	NOT-RUN	no	no living caller found			files,processes,json,text			
+docs/core_catalog/sqlite_catalog/tools/emit_schema.py	py	34	NOT-RUN	no	no living caller found			files,sqlite,json,regex,text			
+docs/core_catalog/tools/add_nnabla_catalog.py	py	312	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/core_catalog/tools/apply_native_admission_audit.py	py	132	NOT-RUN	no	no living caller found			files,json,text			
+docs/core_catalog/tools/apply_package_notation_docs.py	py	205	NOT-RUN	no	no living caller found			files,processes,json,regex,text			
+docs/core_catalog/tools/argument_cglm_semantics.py	py	143	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/core_catalog/tools/argument_decimal_semantics.py	py	214	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/core_catalog/tools/argument_nuklear_semantics.py	py	70	NOT-RUN	no	no living caller found			files,json,text			
+docs/core_catalog/tools/argument_semantics.py	py	1088	NOT-RUN	no	no living caller found			files,processes,regex,text			
+docs/core_catalog/tools/audit_source_surfaces_20261129.py	py	138	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/core_catalog/tools/check_adapter_admission.py	py	225	NOT-RUN	no	no living caller found			files,processes,json,regex,text			
+docs/core_catalog/tools/check_adapter_aliases.py	py	67	NOT-RUN	no	no living caller found			files,json,text			
+docs/core_catalog/tools/check_native_bindings.py	py	198	NOT-RUN	no	no living caller found			files,processes,json,text			
+docs/core_catalog/tools/check_network_libraries.py	py	66	NOT-RUN	no	no living caller found			files,processes,json,text			
+docs/core_catalog/tools/check_signature_callbacks.py	py	99	NOT-RUN	no	no living caller found			files,sqlite,json,text			
+docs/core_catalog/tools/observe_archive_symbols.py	py	120	NOT-RUN	no	no living caller found			files,processes,json,regex,text			
+docs/core_catalog/tools/rebuild_core.py	py	403	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/core_catalog/tools/selfbuild_signatures.py	py	108	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/core_catalog/tools/test_argument_cglm_semantics.py	py	47	NOT-RUN	no	no living caller found			files,json,text			
+docs/core_catalog/tools/test_argument_decimal_semantics.py	py	73	NOT-RUN	no	no living caller found			files,text			
+docs/core_catalog/tools/test_argument_documentation.py	py	375	NOT-RUN	no	no living caller found			files,network,json,text			
+docs/core_catalog/tools/test_argument_hdf5_documentation.py	py	63	NOT-RUN	no	no living caller found			files,text			
+docs/core_catalog/tools/test_argument_help.py	py	59	NOT-RUN	no	no living caller found			text			
+docs/core_catalog/tools/test_argument_inferred_semantics.py	py	328	NOT-RUN	no	no living caller found			files,sqlite,json,text			
+docs/core_catalog/tools/test_argument_miniaudio_semantics.py	py	169	NOT-RUN	no	no living caller found			files,text			
+docs/core_catalog/tools/test_argument_nuklear_semantics.py	py	22	NOT-RUN	no	no living caller found			text			
+docs/core_catalog/tools/test_argument_prepared_contents.py	py	39	NOT-RUN	no	no living caller found			files,text			
+docs/core_catalog/tools/test_argument_preprocessed_documentation.py	py	46	NOT-RUN	no	no living caller found			files,text			
+docs/core_catalog/tools/test_argument_round2_data_network.py	py	267	NOT-RUN	no	no living caller found			files,network,sqlite,text			
+docs/core_catalog/tools/test_argument_round2_khronos_graphics.py	py	308	NOT-RUN	no	no living caller found			files,text			
+docs/core_catalog/tools/test_argument_round2_media_utilities.py	py	169	NOT-RUN	no	no living caller found			files,text			
+docs/core_catalog/tools/test_argument_round2_numeric_archive.py	py	302	NOT-RUN	no	no living caller found			files,json,text			
+docs/core_catalog/tools/test_argument_semantics.py	py	240	NOT-RUN	no	no living caller found			files,json,text			
+docs/core_catalog/tools/test_build_argument_help.py	py	37	NOT-RUN	no	no living caller found			text			
+docs/core_catalog/tools/test_build_method_help.py	py	441	NOT-RUN	no	no living caller found			files,json,text			
+docs/core_catalog/tools/test_build_reading_pages.py	py	275	NOT-RUN	no	no living caller found			files,regex,text			
+docs/core_catalog/tools/test_call_syntax.py	py	37	NOT-RUN	no	no living caller found			text			
+docs/core_catalog/tools/test_document_routes.py	py	52	NOT-RUN	no	no living caller found			text			
+docs/core_catalog/tools/test_external_references.py	py	194	NOT-RUN	no	no living caller found			files,sqlite,json,text			
+docs/core_catalog/tools/test_header_adapter_links.py	py	197	NOT-RUN	no	no living caller found			network,regex,text			
+docs/core_catalog/tools/test_implementation_help.py	py	245	NOT-RUN	no	no living caller found			files,network,json,text			
+docs/core_catalog/tools/test_import_khronos_arguments.py	py	80	NOT-RUN	no	no living caller found			files,text			
+docs/core_catalog/tools/test_lesson_figures.py	py	99	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/core_catalog/tools/test_library_help_types.py	py	140	NOT-RUN	no	no living caller found			text			
+docs/core_catalog/tools/test_method_help.py	py	476	NOT-RUN	no	no living caller found			files,processes,json,text			
+docs/core_catalog/tools/test_method_source_links.py	py	119	NOT-RUN	no	no living caller found			files,json,text			
+docs/core_catalog/tools/test_native_output_paths.py	py	52	NOT-RUN	no	no living caller found			files,text			
+docs/core_catalog/tools/test_native_type_resolution.py	py	99	NOT-RUN	no	no living caller found			files,text			
+docs/core_catalog/tools/test_native_type_table.py	py	299	NOT-RUN	no	no living caller found			files,processes,json,text			
+docs/core_catalog/tools/test_package_notation.py	py	121	NOT-RUN	no	no living caller found			sqlite,text			
+docs/core_catalog/tools/test_reading_art_layout.py	py	176	NOT-RUN	no	no living caller found			files,json,text			
+docs/core_catalog/tools/test_reading_examples.py	py	100	NOT-RUN	no	no living caller found			files,text			
+docs/core_catalog/tools/test_reading_links.py	py	366	NOT-RUN	no	no living caller found			files,json,text			
+docs/core_catalog/tools/test_reading_metadata.py	py	228	NOT-RUN	no	no living caller found			files,json,text			
+docs/core_catalog/tools/test_reading_routes.py	py	104	NOT-RUN	no	no living caller found			files,network,text			
+docs/core_catalog/tools/test_reading_space.py	py	124	NOT-RUN	no	no living caller found			files,json,text			
+docs/core_catalog/tools/test_rebuild_core.py	py	41	NOT-RUN	no	no living caller found			files,json,text			
+docs/core_catalog/tools/test_refresh_argument_types.py	py	38	NOT-RUN	no	no living caller found			text			
+docs/core_catalog/tools/test_refresh_binding_aliases.py	py	177	NOT-RUN	no	no living caller found			files,json,text			
+docs/core_catalog/tools/test_refresh_readable_types.py	py	96	NOT-RUN	no	no living caller found			text			
+docs/core_catalog/tools/test_signature_package_notation.py	py	20	NOT-RUN	no	no living caller found			text			
+docs/core_catalog/tools/test_source_implementation_namespaces.py	py	100	NOT-RUN	no	no living caller found			files,json,text			
+docs/core_catalog/tools/test_source_implementations.py	py	301	NOT-RUN	no	no living caller found			files,json,text			
+docs/core_catalog/tools/test_type_source_links.py	py	396	NOT-RUN	no	no living caller found			files,network,json,regex,text			
+docs/core_catalog/tools/test_typed_adapters.py	py	81	NOT-RUN	no	no living caller found			files,json,text			
+docs/core_catalog/tools/test_worked_examples.py	py	106	NOT-RUN	no	no living caller found			files,network,json,regex,text			
+docs/core_catalog/tools/test_worked_native_profiles.py	py	58	NOT-RUN	no	no living caller found			files,text			
+docs/core_catalog/tools/tests/test_check_lmx_sources.py	py	66	NOT-RUN	no	no living caller found			files,text			
+docs/core_catalog/tools/write_package_change_log.py	py	94	NOT-RUN	no	no living caller found			files,processes,text			
+docs/core_catalog/types/test_c_abi_types.py	py	28	NOT-RUN	no	no living caller found			text			
+docs/runtime_server/native/check/network.mjs	mjs	102	NOT-RUN	no	no living caller found			processes,text			
+docs/runtime_server/native/check/policy.mjs	mjs	74	NOT-RUN	no	no living caller found			processes,text			
+docs/runtime_server/native/check/provider.mjs	mjs	91	NOT-RUN	no	no living caller found			processes,text			
+docs/runtime_server/native/check/session.mjs	mjs	151	NOT-RUN	no	no living caller found			processes,text			
+docs/spec/comparision/SBCL_comparison/tools/build_cl_coverage.py	py	234	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/comparision/SBCL_comparison/tools/build_common_lisp_tests.py	py	64	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/comparision/SBCL_comparison/tools/build_expression_review.py	py	49	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/comparision/SBCL_comparison/tools/build_pdf.py	py	9	NOT-RUN	no	no living caller found			files,text			
+docs/spec/comparision/SBCL_comparison/tools/build_workbook.mjs	mjs	11	NOT-RUN	no	no living caller found			processes,text			
+docs/spec/comparision/SBCL_comparison/tools/check_workflow_sources.py	py	220	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/comparision/SBCL_comparison/tools/rebuild.py	py	206	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/comparision/SBCL_comparison/tools/rebuild_implementations.py	py	274	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/comparision/SBCL_comparison/tools/refresh_manifest.py	py	41	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/comparision/SBCL_comparison/tools/run_common_lisp.py	py	66	NOT-RUN	no	no living caller found			files,processes,json,regex,text			
+docs/spec/comparision/SBCL_comparison/tools/run_implementation_tests.py	py	43	NOT-RUN	no	no living caller found			files,processes,json,regex,text			
+docs/spec/comparision/SBCL_comparison/tools/validate.py	py	214	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/comparision/haskell_comparision/tools/check.py	py	148	NOT-RUN	no	no living caller found			files,processes,json,regex,text			
+docs/spec/comparision/haskell_comparision/tools/rebuild.py	py	116	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/comparision/julia_comparison/tools/check.py	py	198	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/comparision/julia_comparison/tools/rebuild.py	py	204	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/comparision/julia_comparison/tools/write_julia_tests.py	py	69	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/comparision/perl_comparison/tools/rebuild.py	py	224	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/comparision/perl_comparison/tools/validate.py	py	152	NOT-RUN	no	no living caller found			files,processes,json,regex,text			
+docs/spec/comparision/tools/check_execution_contract.py	py	87	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/comparision/tools/check_receiver_revision.py	py	98	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/comparision/tools/check_style_variants.py	py	57	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/comparision/tools/refresh_examples_pdfs.py	py	9	NOT-RUN	no	no living caller found			files,text			
+docs/spec/comparision/tools/refresh_examples_workbooks.mjs	mjs	7	NOT-RUN	no	no living caller found			processes,text			
+docs/spec/comparision/tools/select_variants.py	py	71	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/comparision/tools/update_receiver_comparisons.py	py	189	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/examples/external_gpl_operators/run.py	py	217	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/patterns/01_ui_and_navigation/examples/typescript/001_mvc.ts	ts	14	NOT-RUN	no	no living caller found			processes,text			
+docs/spec/patterns/01_ui_and_navigation/examples/typescript/002_mvp.ts	ts	17	NOT-RUN	no	no living caller found			processes,text			
+docs/spec/patterns/01_ui_and_navigation/examples/typescript/003_mvvm.ts	ts	16	NOT-RUN	no	no living caller found			processes,text			
+docs/spec/patterns/01_ui_and_navigation/examples/typescript/004_flux_redux.ts	ts	14	NOT-RUN	no	no living caller found			processes,text			
+docs/spec/patterns/01_ui_and_navigation/examples/typescript/035_front_controller.ts	ts	6	NOT-RUN	no	no living caller found			processes,text			
+docs/spec/patterns/01_ui_and_navigation/examples/typescript/036_page_controller.ts	ts	7	NOT-RUN	no	no living caller found			processes,text			
+docs/spec/patterns/01_ui_and_navigation/examples/typescript/037_application_controller.ts	ts	8	NOT-RUN	no	no living caller found			processes,text			
+docs/spec/patterns/03_domain_and_persistence/examples/python/017_unit_of_work.py	py	11	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/03_domain_and_persistence/examples/python/018_data_mapper.py	py	13	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/03_domain_and_persistence/examples/python/019_active_record.py	py	8	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/03_domain_and_persistence/examples/python/020_table_data_gateway.py	py	6	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/03_domain_and_persistence/examples/python/021_row_data_gateway.py	py	5	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/03_domain_and_persistence/examples/python/022_dao.py	py	8	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/03_domain_and_persistence/examples/python/023_dto.py	py	7	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/03_domain_and_persistence/examples/python/024_domain_model.py	py	6	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/03_domain_and_persistence/examples/python/025_transaction_script.py	py	8	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/03_domain_and_persistence/examples/python/026_table_module.py	py	7	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/03_domain_and_persistence/examples/python/027_service_layer.py	py	6	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/03_domain_and_persistence/examples/python/028_identity_map.py	py	6	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/03_domain_and_persistence/examples/python/029_lazy_load.py	py	8	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/03_domain_and_persistence/examples/python/030_query_object.py	py	8	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/03_domain_and_persistence/examples/python/031_specification.py	py	5	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/03_domain_and_persistence/examples/python/032_value_object.py	py	10	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/03_domain_and_persistence/examples/python/033_optimistic_offline_lock.py	py	3	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/03_domain_and_persistence/examples/python/034_pessimistic_offline_lock.py	py	8	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/03_domain_and_persistence/examples/python/094_find_by_id_implementation.py	py	5	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/03_domain_and_persistence/examples/python/095_specification_combinator_implementation.py	py	4	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/03_domain_and_persistence/examples/python/096_money_value_equality_implementation.py	py	11	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/03_domain_and_persistence/extended_comparisons/source/python/094_find_by_id_implementation_generalized.py	py	5	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/03_domain_and_persistence/extended_comparisons/source/python/095_specification_combinator_implementation_generalized.py	py	9	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/03_domain_and_persistence/extended_comparisons/source/python/096_money_value_equality_implementation_generalized.py	py	22	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/03_domain_and_persistence/validate_python.py	py	202	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/patterns/08_objects_and_composition/examples/python/072_dependency_injection.py	py	8	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/08_objects_and_composition/examples/python/073_service_locator.py	py	9	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/08_objects_and_composition/examples/python/074_null_object.py	py	9	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/08_objects_and_composition/examples/python/075_object_pool.py	py	18	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/08_objects_and_composition/examples/python/076_simple_factory.py	py	9	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/08_objects_and_composition/examples/python/077_multiton.py	py	15	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/08_objects_and_composition/examples/python/078_marker_interface.py	py	14	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/08_objects_and_composition/examples/python/079_fluent_interface.py	py	12	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/08_objects_and_composition/examples/python/080_type_object.py	py	17	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/08_objects_and_composition/examples/python/081_extension_object.py	py	18	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/09_functional_computation/tools/curry_appendix.py	py	37	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/patterns/09_functional_computation/tools/regenerate_publication.py	py	97	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/patterns/09_functional_computation/tools/select_shortest.py	py	33	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/patterns/09_functional_computation/tools/sync_receiver_bodies.py	py	96	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/patterns/10_algorithms/examples/javascript/104_edit_distance.js	js	15	NOT-RUN	no	no living caller found			processes,text			
+docs/spec/patterns/10_algorithms/examples/python/100_lower_bound.py	py	12	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/10_algorithms/examples/python/101_breadth_first_search.py	py	15	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/10_algorithms/examples/python/102_topological_sort.py	py	15	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/10_algorithms/examples/python/104_edit_distance.py	py	13	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/10_algorithms/examples/python/105_dijkstra.py	py	20	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/10_algorithms/tests/run_foreign.py	py	341	NOT-RUN	no	no living caller found			files,processes,json,text			
+docs/spec/patterns/11_state_and_simulation_patterns/examples/javascript/108_fixed_timestep.mjs	mjs	20	NOT-RUN	no	no living caller found			processes,text			
+docs/spec/patterns/11_state_and_simulation_patterns/tests/adapters/dirty_flag.mjs	mjs	38	NOT-RUN	no	no living caller found			processes,text			
+docs/spec/patterns/11_state_and_simulation_patterns/tests/adapters/fixed_timestep.mjs	mjs	30	NOT-RUN	no	no living caller found			processes,text			
+docs/spec/patterns/11_state_and_simulation_patterns/tests/validate.py	py	233	NOT-RUN	no	no living caller found			files,processes,json,regex,text			
+docs/spec/patterns/LMX_Fn_Receivers/tests/catalog_data_extraction.py	py	139	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/patterns/LMX_Fn_Receivers/tests/metadata_preservation.py	py	59	NOT-RUN	no	no living caller found			files,text			
+docs/spec/patterns/LMX_Fn_Receivers/tools/assemble.py	py	89	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/patterns/LMX_Fn_Receivers/tools/audit_new_sources.py	py	168	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/patterns/LMX_Fn_Receivers/tools/build_operation_catalog.py	py	133	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/patterns/LMX_Fn_Receivers/tools/catalog_data.py	py	157	NOT-RUN	no	no living caller found			regex,text			
+docs/spec/patterns/LMX_Fn_Receivers/tools/check_operand_depth_contract.py	py	186	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/patterns/LMX_Fn_Receivers/tools/check_standard_objects.py	py	47	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/patterns/LMX_Fn_Receivers/tools/check_static.py	py	239	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/patterns/LMX_Fn_Receivers/tools/identifier_spelling.py	py	37	NOT-RUN	no	no living caller found			regex,text			
+docs/spec/patterns/LMX_Fn_Receivers/tools/rebuild_acceptance.py	py	43	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/patterns/LMX_Fn_Receivers/tools/rebuild_catalog.py	py	4	NOT-RUN	no	no living caller found			files,text			
+docs/spec/patterns/LMX_Fn_Receivers/tools/rebuild_core_inventory.py	py	153	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/patterns/LMX_Fn_Receivers/tools/rebuild_generic_acceptance.py	py	112	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/patterns/LMX_Fn_Receivers/tools/sync_effects.py	py	465	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/patterns/LMX_Fn_Receivers/tools/sync_metadata.py	py	123	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/patterns/LMX_Fn_Receivers/tools/tests/test_source_boundaries.py	py	107	NOT-RUN	no	no living caller found			files,text			
+docs/spec/patterns/LMX_Fn_Receivers/tools/tests/test_sync_effects.py	py	62	NOT-RUN	no	no living caller found			files,text			
+docs/spec/patterns/tools/apply_api_revision.py	py	152	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/patterns/tools/apply_expression_variants_01_08.py	py	107	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/patterns/tools/apply_reuse_variants_01_05.py	py	166	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/patterns/tools/audit_artifacts.py	py	67	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/patterns/tools/audit_doc_links.py	py	514	NOT-RUN	no	no living caller found			files,network,json,regex,text			
+docs/spec/patterns/tools/canonical_operations.py	py	48	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/patterns/tools/full_source_tables.py	py	97	NOT-RUN	no	no living caller found			files,regex,text			
+docs/spec/patterns/tools/guide_supplement.py	py	50	NOT-RUN	no	no living caller found			files,regex,text			
+docs/spec/patterns/tools/lmx_execution_contract.py	py	92	NOT-RUN	no	no living caller found			regex,text			
+docs/spec/patterns/tools/lmx_style_suite_reports.py	py	136	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/patterns/tools/migrate_postfix_types.py	py	46	NOT-RUN	no	no living caller found			files,regex,text			
+docs/spec/patterns/tools/packet_metadata.py	py	51	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/patterns/tools/publish_pdfs.py	py	171	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/patterns/tools/publish_workbooks.mjs	mjs	300	NOT-RUN	no	no living caller found			processes,text			
+docs/spec/patterns/tools/rebuild_manifests.py	py	300	NOT-RUN	no	no living caller found			files,processes,json,regex,text			
+docs/spec/patterns/tools/recount_patterns.py	py	686	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/patterns/tools/refresh_algorithm_publication.py	py	104	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/patterns/tools/refresh_core_comparison_index.py	py	116	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/patterns/tools/refresh_gof_statistics.py	py	130	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/patterns/tools/refresh_gof_workbooks.mjs	mjs	4	NOT-RUN	no	no living caller found			processes,text			
+docs/spec/patterns/tools/refresh_group_csv.py	py	43	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/patterns/tools/refresh_group_publication.py	py	136	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/patterns/tools/refresh_pdfs.py	py	5	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/tools/refresh_receivers_document.py	py	80	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/patterns/tools/refresh_validation_report.py	py	304	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/patterns/tools/refresh_workbooks.mjs	mjs	19	NOT-RUN	no	no living caller found			processes,text			
+docs/spec/patterns/tools/rename_readable_api.py	py	10	NOT-RUN	no	no living caller found			text			
+docs/spec/patterns/tools/report_minima.mjs	mjs	20	NOT-RUN	no	no living caller found			processes,text			
+docs/spec/patterns/tools/sync_common_operation_examples.py	py	243	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/patterns/tools/throws_metrics.py	py	349	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/patterns/tools/validate_current_packet.py	py	627	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/patterns/tools/verify_publication.py	py	519	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/reference/operation_forms/test_translator_reference.py	py	331	NOT-RUN	no	no living caller found			text			
+docs/spec/reference/operation_forms/translator_reference.py	py	60	NOT-RUN	no	no living caller found			files,text			
+docs/spec/tools/array_expression_reference.py	py	713	NOT-RUN	no	no living caller found			text			
+docs/spec/tools/array_storage_reference.py	py	448	NOT-RUN	no	no living caller found			text			
+docs/spec/tools/check_type_declaration_sources.py	py	83	NOT-RUN	no	no living caller found			files,json,regex,text			
+docs/spec/tools/expression_grouping_reference.py	py	428	NOT-RUN	no	no living caller found			text			
+docs/spec/tools/operand_depth_reference.py	py	55	NOT-RUN	no	no living caller found			text			
+docs/spec/tools/operation_call_reference.py	py	104	NOT-RUN	no	no living caller found			text			
+docs/spec/tools/register_array_expression_examples.py	py	96	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/tools/register_array_storage_examples.py	py	115	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/tools/register_assignment_examples.py	py	146	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/tools/register_expression_slices_examples.py	py	123	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/tools/register_operator_depth_examples.py	py	92	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/tools/ternary_slices_reference.py	py	249	NOT-RUN	no	no living caller found			text			
+docs/spec/tools/test_array_expression_reference.py	py	328	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/validation/array_storage_reference_test.py	py	565	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/validation/expression_grouping_reference_test.py	py	480	NOT-RUN	no	no living caller found			files,text			
+docs/spec/validation/operand_depth_reference_test.py	py	127	NOT-RUN	no	no living caller found			files,json,text			
+docs/spec/validation/ternary_slices_reference_test.py	py	205	NOT-RUN	no	no living caller found			files,json,text			
+docs/tools/build_expression_catalog.py	py	112	NOT-RUN	no	no living caller found			files,json,text			
+fable_chat/fable_chat.py	py	261	NOT-RUN	no	no living caller found			files,json,text			
+html/vendor/prism-1.30.0/prism-c.mjs	mjs	19	NOT-RUN	no	no living caller found			processes,text			
+lmx-dev/js-parser/expression.mjs	mjs	372	NOT-RUN	no	no living caller found			processes,text			
+lmx-dev/js-parser/index.mjs	mjs	9	NOT-RUN	no	no living caller found			processes,text			
+lmx-dev/js-parser/model.mjs	mjs	80	NOT-RUN	no	no living caller found			processes,text			
+lmx-dev/js-parser/regions.mjs	mjs	38	NOT-RUN	no	no living caller found			processes,text			
+lmx-dev/js-parser/source.mjs	mjs	178	NOT-RUN	no	no living caller found			processes,text			
+lmx-dev/js-parser/tests/by_table.test.mjs	mjs	21	NOT-RUN	no	no living caller found			processes,text			
+lmx-dev/js-parser/tests/highlight.test.mjs	mjs	208	NOT-RUN	no	no living caller found			processes,text			
+lmx-dev/js-parser/tests/package_notation.test.mjs	mjs	115	NOT-RUN	no	no living caller found			processes,text			
+lmx-dev/js-parser/tests/parser.test.mjs	mjs	317	NOT-RUN	no	no living caller found			processes,text			
+lmx-dev/js-parser/tests/signatures.test.mjs	mjs	31	NOT-RUN	no	no living caller found			processes,text			
+lmx-dev/libraries/number/tests/run.sh	sh	50	NOT-RUN	no	no living caller found			files,processes,text			
+lmx-dev/redesign/astra/migrate_bootstrap_sources.py	py	84	NOT-RUN	no	no living caller found			files,json,regex,text			
+lmx-dev/redesign/astra/migrate_restored_sources.py	py	102	NOT-RUN	no	no living caller found			files,json,regex,text			
+lmx-dev/redesign/fable/tools/frames_census.py	py	221	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/haiku/first-item/probes/abi_extent.py	py	63	NOT-RUN	no	no living caller found			text			
+lmx-dev/redesign/haiku/first-item/probes/astra_callback_c.py	py	147	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/haiku/first-item/probes/astra_probe_abi.py	py	145	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/haiku/first-item/probes/astra_probe_llp64.py	py	145	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/haiku/first-item/probes/astra_probe_target.py	py	152	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/haiku/first-item/probes/callback_in_wrapper.py	py	63	NOT-RUN	no	no living caller found			text			
+lmx-dev/redesign/haiku/first-item/probes/count_callback.py	py	29	NOT-RUN	no	no living caller found			files,regex,text			
+lmx-dev/redesign/haiku/first-item/probes/counters.sh	sh	23	NOT-RUN	no	no living caller found			files,processes,text			
+lmx-dev/redesign/haiku/first-item/probes/emit_abi.py	py	41	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/haiku/first-item/probes/fixture_translate.py	py	23	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/haiku/first-item/probes/typing_raw_pointer.py	py	56	NOT-RUN	no	no living caller found			text			
+lmx-dev/redesign/haiku/forms/forms_samples.py	py	159	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/haiku/nesting/apply_nesting.py	py	332	NOT-RUN	no	no living caller found			files,sqlite,regex,text			
+lmx-dev/redesign/haiku/nesting/check_calls.py	py	100	NOT-RUN	no	no living caller found			files,sqlite,regex,text			
+lmx-dev/redesign/haiku/nesting/count_calls.py	py	68	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/haiku/nesting/nest_report.py	py	192	NOT-RUN	no	no living caller found			files,sqlite,text			
+lmx-dev/redesign/haiku/nesting/report_tables.py	py	93	NOT-RUN	no	no living caller found			files,sqlite,text			
+lmx-dev/redesign/haiku/nesting/resolution_diff.py	py	128	NOT-RUN	no	no living caller found			files,json,text			
+lmx-dev/redesign/haiku/old-p0-check/old_p0_check.py	py	362	NOT-RUN	no	no living caller found			files,processes,json,regex,text			
+lmx-dev/redesign/haiku/old-p0-check/old_p0_closers.py	py	383	NOT-RUN	no	no living caller found			files,processes,json,text			
+lmx-dev/redesign/haiku/operators-inventory/index_sites.py	py	85	NOT-RUN	no	no living caller found			files,regex,text			
+lmx-dev/redesign/haiku/parser-port/author-set/steps_map.py	py	475	NOT-RUN	no	no living caller found			files,json,regex,text			
+lmx-dev/redesign/haiku/parser-port/groups_p0.py	py	416	NOT-RUN	no	no living caller found			files,regex,text			
+lmx-dev/redesign/haiku/stage-0/check_sources_scan.py	py	137	NOT-RUN	no	no living caller found			files,json,regex,text			
+lmx-dev/redesign/haiku/stage-0/check_sources_table.py	py	223	NOT-RUN	no	no living caller found			files,json,text			
+lmx-dev/redesign/haiku/stage-0/closure_inventory.py	py	544	NOT-RUN	no	no living caller found			files,json,regex,text			
+lmx-dev/redesign/haiku/stage-0/freeze_inventory.py	py	257	NOT-RUN	no	no living caller found			files,processes,text			
+lmx-dev/redesign/haiku/stage-0/mechanisms/build_ledger.py	py	384	NOT-RUN	no	no living caller found			files,regex,text			
+lmx-dev/redesign/sonnet/binding/binding_samples.py	py	1601	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/sonnet/c-door/apply_closers.py	py	70	NOT-RUN	no	no living caller found			files,processes,text			
+lmx-dev/redesign/sonnet/c-door/c_bodies.py	py	60	NOT-RUN	no	no living caller found			files,regex,text			
+lmx-dev/redesign/sonnet/c-door/c_compare.py	py	29	NOT-RUN	no	no living caller found			files,regex,text			
+lmx-dev/redesign/sonnet/c-door/cnames.py	py	83	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/sonnet/c-door/platform_restructure.py	py	104	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/sonnet/c-door/separators.py	py	170	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/sonnet/c-door/wrappers.py	py	255	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/sonnet/expression/compare/compare_seed.py	py	388	NOT-RUN	no	no living caller found			files,regex,text			
+lmx-dev/redesign/sonnet/expression/compare/random_seed_cases.py	py	98	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/sonnet/expression/expression_samples.py	py	439	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/sonnet/handoff-20261210/dev-only/lower_dump.py	py	42	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/sonnet/handoff-20261210/dev-only/lower_forms.py	py	35	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/sonnet/handoff-20261210/tools/affected_wt.sh	sh	9	NOT-RUN	no	no living caller found			files,processes,text			
+lmx-dev/redesign/sonnet/handoff-20261210/tools/cases.py	py	9	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/sonnet/handoff-20261210/tools/locked.py	py	34	NOT-RUN	no	no living caller found			files,processes,text			
+lmx-dev/redesign/sonnet/handoff-20261210/tools/mutF.py	py	27	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/sonnet/handoff-20261210/tools/mutG.py	py	7	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/sonnet/handoff-20261210/tools/mutH.py	py	15	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/sonnet/handoff-20261210/tools/mutI.py	py	44	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/sonnet/handoff-20261210/tools/verify_run.sh	sh	22	NOT-RUN	no	no living caller found			files,processes,text			
+lmx-dev/redesign/sonnet/lowering/census_forms.py	py	79	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/sonnet/lowering/lower_run.py	py	206	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/sonnet/lowering/lower_samples.py	py	778	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/sonnet/lowering/run_probes.py	py	315	NOT-RUN	no	no living caller found			files,processes,json,text			
+lmx-dev/redesign/sonnet/lowering/test_compiler_replay.py	py	530	NOT-RUN	no	no living caller found			files,processes,json,text			
+lmx-dev/redesign/sonnet/lowering/verify_signature_mutation.py	py	374	NOT-RUN	no	no living caller found			files,json,regex,text			
+lmx-dev/redesign/sonnet/parser-port/goldens_compare.py	py	88	NOT-RUN	no	no living caller found			files,regex,text			
+lmx-dev/redesign/sonnet/parser-port/level_compare.py	py	153	NOT-RUN	no	no living caller found			files,processes,regex,text			
+lmx-dev/redesign/sonnet/parser-port/level_corpora.py	py	545	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/sonnet/parser-port/level_forms.py	py	99	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/sonnet/parser-port/level_lexers.py	py	127	NOT-RUN	no	no living caller found			files,regex,text			
+lmx-dev/redesign/sonnet/parser-port/level_tests.py	py	301	NOT-RUN	no	no living caller found			files,processes,regex,text			
+lmx-dev/redesign/sonnet/parser-port/lexer_reference.py	py	246	NOT-RUN	no	no living caller found			files,processes,regex,text			
+lmx-dev/redesign/sonnet/parser-port/parser_output_reference.py	py	310	NOT-RUN	no	no living caller found			files,processes,json,regex,text			
+lmx-dev/redesign/sonnet/parser-port/parser_set_samples.py	py	372	NOT-RUN	no	no living caller found			files,json,regex,text			
+lmx-dev/redesign/sonnet/parser-port/tests_inventory.py	py	63	NOT-RUN	no	no living caller found			files,json,text			
+lmx-dev/redesign/sonnet/parser-port/tests_port.py	py	179	NOT-RUN	no	no living caller found			files,json,regex,text			
+lmx-dev/redesign/sonnet/parser-port/two_old.py	py	49	NOT-RUN	no	no living caller found			files,processes,regex,text			
+lmx-dev/redesign/sonnet/rename/check_equiv.py	py	257	NOT-RUN	no	no living caller found			files,json,text			
+lmx-dev/redesign/sonnet/rename/collisions.py	py	49	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/sonnet/rename/rename_groups.py	py	558	NOT-RUN	no	no living caller found			files,json,regex,text			
+lmx-dev/redesign/sonnet/rename/rewrite_docs.py	py	79	NOT-RUN	no	no living caller found			files,json,regex,text			
+lmx-dev/redesign/sonnet/typing/static_samples.py	py	506	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/redesign/sonnet/typing/typing_samples.py	py	494	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/review/astra/23-Dec-2026/replay.py	py	151	NOT-RUN	no	no living caller found			files,processes,json,text			
+lmx-dev/review/astra/24-Dec-2026/replay.py	py	242	NOT-RUN	no	no living caller found			files,processes,sqlite,json,text			
+lmx-dev/review/fable-20261207/emit.py	py	39	NOT-RUN	no	no living caller found			files,text			
+lmx-dev/review/fable-20261207/measure_c.py	py	58	NOT-RUN	no	no living caller found			files,regex,text			
+lmx-dev/review/fable/tools/census_removed_forms.py	py	78	NOT-RUN	no	no living caller found			processes,text			
+lmx-dev/review/fable/tools/census_single.py	py	43	NOT-RUN	no	no living caller found			files,regex,text			
+memory/send_tb_final.py	py	118	NOT-RUN	no	no living caller found			files,processes,text			
+tests/doc_examples/tools/author/test_merge_doc_examples.py	py	20	NOT-RUN	no	no living caller found			files,text			
+tests/l2/current/assemble_migration.py	py	51	NOT-RUN	no	no living caller found			files,json,text			
+tests/migrate_repair_20261214.py	py	176	NOT-RUN	no	no living caller found			files,json,regex,text			
+tests/parser/current/dynamic_binding/sync.py	py	93	NOT-RUN	no	no living caller found			files,json,text			
+tests/parser/imported/02-lingvamyxa/tests/l1/run_expr.ps1	ps1	174	NOT-RUN	no	no living caller found			files,processes,text			
+tests/parser/imported/02-lingvamyxa/tests/l1/run_legacy_p0.ps1	ps1	145	NOT-RUN	no	no living caller found			files,processes,text			
+tests/parser/imported/02-lingvamyxa/tests/l1/run_parser.ps1	ps1	136	NOT-RUN	no	no living caller found			files,processes,text			
+tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/run_p0_meta.ps1	ps1	202	NOT-RUN	no	no living caller found			files,processes,text			
+tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/run_p0_tree_contract.ps1	ps1	89	NOT-RUN	no	no living caller found			files,processes,text			
+tests/parser/imported/02-lingvamyxa/tests/run_c_surface_reference.ps1	ps1	70	NOT-RUN	no	no living caller found			files,processes,text			
+tests/parser/imported/03-l1/tests/l1/run_legacy_p0.ps1	ps1	130	NOT-RUN	no	no living caller found			files,processes,text			
+tests/parser/imported/03-l1/tests/l1/run_parser.ps1	ps1	144	NOT-RUN	no	no living caller found			files,processes,text			
+tests/required_actual/astra_cases.py	py	40	NOT-RUN	no	no living caller found			files,json,text			
+tests/required_actual/gen_rows.py	py	53	NOT-RUN	no	no living caller found			files,json,text			
+tests/spec_revision_examples/sync_from_sources_test.py	py	176	NOT-RUN	no	no living caller found			files,processes,json,text			
+tests/test_claude_bridge.py	py	74	NOT-RUN	no	no living caller found			files,processes,json,text			
+tests/test_grok_bridge.py	py	56	NOT-RUN	no	no living caller found			files,text			
+tests/test_parser_pending.py	py	32	NOT-RUN	no	no living caller found			files,text			
+tests/viewer/layout_browser.mjs	mjs	281	NOT-RUN	no	no living caller found			processes,text			
+tests/viewer/markdown_details.test.mjs	mjs	238	NOT-RUN	no	no living caller found			processes,text			
+tests/viewer/navigation_context_codec.test.mjs	mjs	166	NOT-RUN	no	no living caller found			processes,text			
+tests/viewer/navigation_trail.test.mjs	mjs	299	NOT-RUN	no	no living caller found			processes,text			
+tests/viewer/navigation_trail_browser.mjs	mjs	342	NOT-RUN	no	no living caller found			processes,text			
+tests/viewer/published_copy.test.mjs	mjs	59	NOT-RUN	no	no living caller found			processes,text			
+tests/viewer/reading_mobile_browser.mjs	mjs	204	NOT-RUN	no	no living caller found			processes,text			
+tests/viewer/site_search_browser.mjs	mjs	170	NOT-RUN	no	no living caller found			processes,text			
+tests/viewer/source_browser.mjs	mjs	356	NOT-RUN	no	no living caller found			processes,text			
+tests/viewer/source_links.test.mjs	mjs	306	NOT-RUN	no	no living caller found			processes,text			
+tests/viewer/test_docs_source_links.py	py	123	NOT-RUN	no	no living caller found			files,network,text			
+tests/viewer/test_intro_examples.py	py	26	NOT-RUN	no	no living caller found			files,regex,text			
+tests/viewer/test_site_search_publication.py	py	79	NOT-RUN	no	no living caller found			files,text			
+tests/viewer/test_site_sitemap.py	py	89	NOT-RUN	no	no living caller found			files,json,text			
+tools/lmx_dev/__init__.py	py	1	NOT-RUN	no	no living caller found			text			
+tools/lmx_dev/bounds_check_wsl.sh	sh	16	NOT-RUN	no	no living caller found			files,processes,text			
+tools/lmx_dev/daily_wsl.sh	sh	345	NOT-RUN	no	no living caller found			files,processes,text			
+tools/lmx_dev/door.py	py	317	NOT-RUN	no	no living caller found			files,processes,regex,text			
+tools/lmx_dev/install.ps1	ps1	12	NOT-RUN	no	no living caller found			files,processes,text			
+tools/lmx_dev/natives_by_tool_wsl.sh	sh	132	NOT-RUN	no	no living caller found			files,processes,text			
+tools/lmx_dev/previous-lmx-implementation/build.py	py	126	NOT-RUN	no	no living caller found			files,processes,json,text			
+tools/lmx_dev/previous-lmx-implementation/verify.py	py	208	NOT-RUN	no	no living caller found			files,processes,json,text			
+tools/lmx_dev/previous-lmx-implementation/verify_runs.py	py	442	NOT-RUN	no	no living caller found			files,processes,json,text			
+tools/lmx_dev/site_examples.py	py	175	NOT-RUN	no	no living caller found			files,processes,json,regex,text			
+tools/lmx_dev/start.bat	bat	10	NOT-RUN	no	no living caller found			files,processes,text			
+tools/lmx_dev/tests/__init__.py	py	15	NOT-RUN	no	no living caller found			files,text			
+tools/lmx_dev/tests/fake_door.py	py	63	NOT-RUN	no	no living caller found			regex,text			
+tools/lmx_dev/tests/native_recorder.py	py	86	NOT-RUN	no	no living caller found			files,processes,regex,text			
+tools/lmx_dev/tests/slot_fixture.py	py	44	NOT-RUN	no	no living caller found			files,processes,json,text			
+tools/lmx_dev/tests/slots_helper.py	py	40	NOT-RUN	no	no living caller found			files,json,text			
+tools/lmx_dev/tests/test_check_routes.py	py	129	NOT-RUN	no	no living caller found			files,json,text			
+tools/lmx_dev/tests/test_doc_examples.py	py	209	NOT-RUN	no	no living caller found			files,json,text			
+tools/lmx_dev/tests/test_docs_audit.py	py	177	NOT-RUN	no	no living caller found			files,processes,json,text			
+tools/lmx_dev/tests/test_door.py	py	170	NOT-RUN	no	no living caller found			files,text			
+tools/lmx_dev/tests/test_echo_words.py	py	51	NOT-RUN	no	no living caller found			files,processes,text			
+tools/lmx_dev/tests/test_host.py	py	109	NOT-RUN	no	no living caller found			files,processes,text			
+tools/lmx_dev/tests/test_packages.py	py	409	NOT-RUN	no	no living caller found			files,processes,regex,text			
+tools/lmx_dev/tests/test_prepare_names.py	py	195	NOT-RUN	no	no living caller found			files,processes,text			
+tools/lmx_dev/tests/test_process_memory.py	py	42	NOT-RUN	no	no living caller found			files,text			
+tools/lmx_dev/tests/test_project_entry.py	py	21	NOT-RUN	no	no living caller found			files,json,text			
+tools/lmx_dev/tests/test_run_pruning.py	py	75	NOT-RUN	no	no living caller found			files,json,text			
+tools/lmx_dev/tests/test_slots.py	py	416	NOT-RUN	no	no living caller found			files,processes,json,text			
+tools/lmx_dev/tests/test_subprocess_stdin.py	py	54	NOT-RUN	no	no living caller found			files,processes,text			
+tools/lmx_dev/tests/test_worker.py	py	99	NOT-RUN	no	no living caller found			files,json,text			
+tools/lmx_dev/unit_reach.py	py	332	NOT-RUN	no	no living caller found			files,regex,text			
+tools/lmx_dev/win32_check.sh	sh	44	NOT-RUN	no	no living caller found			files,processes,text			

@@ -1,0 +1,4 @@
+# case	test file	entry	expected exit	note
+named_blocks_read	named_blocks_read.lm2	NamedBlocksRead\run	0	named blocks that read places and call: each occurrence computed, a value read only through a block computed at the call
+interpreter_named_blocks_read	interpreter_named_blocks_read.lm2	InterpreterNamedBlocksRead\run	0	the same question in the interpreter
+refused_named_block_place	refused_named_block_place.lm2	RefusedBlockPlace\run	refused:15 a form is not written yet: a named block with a name that is seen otherwise from the method R5 in RefusedBlockPlace\run	a block that names a variable of the root: not written yet (this row stands INSTEAD of the one of named-blocks)

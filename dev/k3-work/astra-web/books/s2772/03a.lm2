@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        a :[]int [3 4 5]
+        v :[]int [8]
+        b :[]int splice(a 1 1 v)
+        return: (cast: (int) length(b))

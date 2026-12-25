@@ -1,0 +1,11 @@
+Sub:
+    a :int
+    b :int
+    return: int
+    take:
+        return: a - b
+Probe:
+    return: int
+    run:
+        a :[]int [5]
+        return: foldl(a 20 @(Sub\take))

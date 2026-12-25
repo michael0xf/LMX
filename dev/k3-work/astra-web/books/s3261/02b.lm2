@@ -1,0 +1,8 @@
+Chain:
+    color :int 3
+    color :int 7
+Probe:
+    return: int
+    run:
+        visible :int Chain\(0)color
+        return: visible * 10 + Chain\(0)color

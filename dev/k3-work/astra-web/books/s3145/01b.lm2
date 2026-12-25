@@ -1,0 +1,18 @@
+Order:
+    units :int 4
+Check:
+    item :@
+    count :int 0
+    return: int
+    positive:
+        \count += 1
+        return: item\units > 0
+Consumer:
+    op :@
+    test: op @(Check\positive)
+Probe:
+    return: int
+    run:
+        if: 0
+            satisfies(@Order @Order @Consumer)
+        return: Check\count

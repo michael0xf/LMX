@@ -1,0 +1,15 @@
+Probe:
+    import: @layout
+    return: int
+    run:
+        pool :@KernelArena Message\chunk_size\open(4096U)
+        aMem :@KernelArena Message\canonical_chunk_size\open(pool 4096U)
+        a :@KernelLmx Thread\arena_graph_limit\create(aMem Graph\arena_parent_count\create(aMem 0 0U) 1000U)
+        other :@KernelArena Message\canonical_chunk_size\open(pool 4096U)
+        Retention\arena_to_int\open(aMem)
+        branch :@KernelLmx Graph\arena_parent_count\create(aMem 0 1U)
+        value :@int RuntimeRecords\arena_value_to_ref_int\make(other 4)
+        Retention\arena_to_int\close(aMem)
+        cells :@@ (cast: (@@) branch\storage)
+        cells[0] := value
+        return: Retention\arena_branch\check(aMem branch) = 0

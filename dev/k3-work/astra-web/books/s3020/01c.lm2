@@ -1,0 +1,11 @@
+Probe:
+    import: @layout
+    return: int
+    run:
+        base :@KernelArena Message\chunk_size\open(4096U)
+        mem :@KernelArena Message\canonical_chunk_size\open(base 4096U)
+        root :@KernelLmx Graph\arena_parent_count\create(mem 0 0U)
+        value :@KernelLmx Message\arena_graph\thread(mem root)
+        common :int Message\item_to_ref_MessageFields\fields(value) != 0
+        extra :int Thread\item_to_ref_ThreadFields\fields(value) != 0
+        return: common * 10 + extra

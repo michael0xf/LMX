@@ -1,0 +1,11 @@
+Calculator:
+    first :int
+    second :int
+    return: int
+    value:
+        return: first * 10 + second
+Probe:
+    return: int
+    run:
+        handler :@ partial(@(Calculator\value), prefix := (2))
+        return: handler(3)

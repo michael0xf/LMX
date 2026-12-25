@@ -1,0 +1,8 @@
+Probe:
+    return: int
+    run:
+        a :[]int [3 4 5]
+        v :[]int [8]
+        b :[]int replaceRange(a 1 2 v)
+        b[1] := 9
+        return: a[1]

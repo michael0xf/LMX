@@ -1,0 +1,11 @@
+Owner:
+    field :int 6
+    number :int 6
+    target :@int
+    write:
+        target@ := 8
+Probe:
+    return: int
+    run:
+        Owner\write(target := @(Owner\field))
+        return: Owner\field

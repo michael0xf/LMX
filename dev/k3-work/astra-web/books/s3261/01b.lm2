@@ -1,0 +1,20 @@
+Reservation:
+    prefix :[]int
+    address :[]int
+    return: int
+    covers:
+        if: length(prefix) > length(address)
+            return: 0
+        i :int 0
+        while: i < length(prefix)
+            if: prefix[i] != address[i]
+                return: 0
+            i += 1
+        return: 1
+Probe:
+    return: int
+    run:
+        held :[]int [34 3 7]
+        first :int Reservation\covers(held [34 3 7])
+        second :int Reservation\covers(held [34 3 1])
+        return: 10 * first + second

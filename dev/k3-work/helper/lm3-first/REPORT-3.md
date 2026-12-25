@@ -1,5 +1,8 @@
 # LM3 trial, report 3: runner v2 and the true list (kernel 217)
 
+SUPERSEDED by `REPORT-4.md`: its refusal of direct C calls came from the text not being owned by the program; runner v3 (moveField into its own
+Structure) makes those calls run. The table of v2 stands for v2 only.
+
 Supersedes `REPORT-2.md`. Its table of the direct calls holds for v1. Its reading of the Thread arena as the way to unlock
 direct C calls does not hold (section 2). Every number below is from a file in `probes/c/`, `probes/a/`, `probes/b/`, or from
 a line of the kernel that is named.

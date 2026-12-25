@@ -1,0 +1,29 @@
+include: "<stdio.h>"
+include: "<string.h>"
+
+# tests/sha256_vectors.lm2 (helper, 25 December 2026; Opus's order): the sha256 of crypto_hash_sha256 (FIPS 180-4), the portable C of libsodium that
+# group D of crypto.sources gives, with the package's module crypto.sodium (sodium.lm2, which starts the library). Three checks: the empty text, "abc"
+# (the FIPS 180-4 example) and the 56-byte text of FIPS 180-2 (two blocks). Each digest is written as hex (sodium_bin2hex) and compared with the
+# published hex. Exit 0 where all pass; otherwise the number of the check that fails: 1 the library does not start; 2 the empty text; 3 "abc";
+# 4 the 56-byte text.
+SHA256Vectors:
+    import: @crypto.sodium
+    return: int
+    run:
+        if: crypto.sodium\start\init() < 0
+            return: 1
+        out :[32]byte
+        hex :[257]char
+        c.crypto_hash_sha256(@out[0] "" 0ULL)
+        c.sodium_bin2hex(@hex[0] 257U @out[0] 32U)
+        if: c.strcmp(@hex[0] "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855") != 0
+            return: 2
+        c.crypto_hash_sha256(@out[0] "abc" 3ULL)
+        c.sodium_bin2hex(@hex[0] 257U @out[0] 32U)
+        if: c.strcmp(@hex[0] "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015a5") != 0
+            return: 3
+        c.crypto_hash_sha256(@out[0] "abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq" 56ULL)
+        c.sodium_bin2hex(@hex[0] 257U @out[0] 32U)
+        if: c.strcmp(@hex[0] "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1") != 0
+            return: 4
+        return: 0

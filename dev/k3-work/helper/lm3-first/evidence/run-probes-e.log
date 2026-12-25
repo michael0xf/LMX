@@ -1,0 +1,97 @@
+===== probe N1.lm3 (case-lm3e) =====
+/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/lm3-first/run-c.sh: line 15: 1600665 Done                    printf '%s\n' "$path"
+     1600666 Segmentation fault      | timeout 120 "$BIN" > "$P/$n.$C.out" 2> "$P/$n.$C.err"
+exit 139, stdout 0 bytes, stderr 43 bytes
+--- stdout:
+--- stderr:
+timeout: the monitored command dumped core
+===== probe N2.path (case-lm3e) =====
+exit 1, stdout 29 bytes, stderr 0 bytes
+--- stdout:
+lm3: the file cannot be read
+--- stderr:
+===== probe N3.lm3 (case-lm3e) =====
+/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/lm3-first/run-c.sh: line 15: 1600982 Done                    printf '%s\n' "$path"
+     1600983 Segmentation fault      | timeout 120 "$BIN" > "$P/$n.$C.out" 2> "$P/$n.$C.err"
+exit 139, stdout 0 bytes, stderr 43 bytes
+--- stdout:
+--- stderr:
+timeout: the monitored command dumped core
+===== probe P1.lm3 (case-lm3e) =====
+/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/lm3-first/run-c.sh: line 15: 1601116 Done                    printf '%s\n' "$path"
+     1601117 Segmentation fault      | timeout 120 "$BIN" > "$P/$n.$C.out" 2> "$P/$n.$C.err"
+exit 139, stdout 0 bytes, stderr 43 bytes
+--- stdout:
+--- stderr:
+timeout: the monitored command dumped core
+===== probe P2.lm3 (case-lm3e) =====
+/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/lm3-first/run-c.sh: line 15: 1601179 Done                    printf '%s\n' "$path"
+     1601180 Segmentation fault      | timeout 120 "$BIN" > "$P/$n.$C.out" 2> "$P/$n.$C.err"
+exit 139, stdout 0 bytes, stderr 43 bytes
+--- stdout:
+--- stderr:
+timeout: the monitored command dumped core
+===== probe P3.lm3 (case-lm3e) =====
+/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/lm3-first/run-c.sh: line 15: 1601336 Done                    printf '%s\n' "$path"
+     1601337 Segmentation fault      | timeout 120 "$BIN" > "$P/$n.$C.out" 2> "$P/$n.$C.err"
+exit 139, stdout 0 bytes, stderr 43 bytes
+--- stdout:
+--- stderr:
+timeout: the monitored command dumped core
+===== probe P4.lm3 (case-lm3e) =====
+/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/lm3-first/run-c.sh: line 15: 1601610 Done                    printf '%s\n' "$path"
+     1601611 Segmentation fault      | timeout 120 "$BIN" > "$P/$n.$C.out" 2> "$P/$n.$C.err"
+exit 139, stdout 0 bytes, stderr 43 bytes
+--- stdout:
+--- stderr:
+timeout: the monitored command dumped core
+===== probe P5.lm3 (case-lm3e) =====
+/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/lm3-first/run-c.sh: line 15: 1601763 Done                    printf '%s\n' "$path"
+     1601764 Segmentation fault      | timeout 120 "$BIN" > "$P/$n.$C.out" 2> "$P/$n.$C.err"
+exit 139, stdout 0 bytes, stderr 43 bytes
+--- stdout:
+--- stderr:
+timeout: the monitored command dumped core
+===== probe S1.lm2 (case-lm3e) =====
+/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/lm3-first/run-c.sh: line 15: 1601873 Done                    printf '%s\n' "$path"
+     1601874 Segmentation fault      | timeout 120 "$BIN" > "$P/$n.$C.out" 2> "$P/$n.$C.err"
+exit 139, stdout 0 bytes, stderr 43 bytes
+--- stdout:
+--- stderr:
+timeout: the monitored command dumped core
+===== probe J1.lm2 (case-lm3e) =====
+/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/lm3-first/run-c.sh: line 15: 1601954 Done                    printf '%s\n' "$path"
+     1601955 Segmentation fault      | timeout 120 "$BIN" > "$P/$n.$C.out" 2> "$P/$n.$C.err"
+exit 139, stdout 0 bytes, stderr 43 bytes
+--- stdout:
+--- stderr:
+timeout: the monitored command dumped core
+===== probe J2.lm2 (case-lm3e) =====
+/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/lm3-first/run-c.sh: line 15: 1602070 Done                    printf '%s\n' "$path"
+     1602071 Segmentation fault      | timeout 120 "$BIN" > "$P/$n.$C.out" 2> "$P/$n.$C.err"
+exit 139, stdout 0 bytes, stderr 43 bytes
+--- stdout:
+--- stderr:
+timeout: the monitored command dumped core
+===== probe C0.lm2 (case-lm3e) =====
+/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/lm3-first/run-c.sh: line 15: 1602153 Done                    printf '%s\n' "$path"
+     1602154 Segmentation fault      | timeout 120 "$BIN" > "$P/$n.$C.out" 2> "$P/$n.$C.err"
+exit 139, stdout 0 bytes, stderr 43 bytes
+--- stdout:
+--- stderr:
+timeout: the monitored command dumped core
+===== probe P1.lm2 (case-lm3e) =====
+/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/lm3-first/run-c.sh: line 15: 1602281 Done                    printf '%s\n' "$path"
+     1602282 Segmentation fault      | timeout 120 "$BIN" > "$P/$n.$C.out" 2> "$P/$n.$C.err"
+exit 139, stdout 0 bytes, stderr 43 bytes
+--- stdout:
+--- stderr:
+timeout: the monitored command dumped core
+===== probe K1.lm3 (case-lm3e) =====
+/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/lm3-first/run-c.sh: line 15: 1602395 Done                    printf '%s\n' "$path"
+     1602396 Segmentation fault      | timeout 120 "$BIN" > "$P/$n.$C.out" 2> "$P/$n.$C.err"
+exit 139, stdout 0 bytes, stderr 43 bytes
+--- stdout:
+--- stderr:
+timeout: the monitored command dumped core
+run-c done: case-lm3e N1.lm3 N2.path N3.lm3 P1.lm3 P2.lm3 P3.lm3 P4.lm3 P5.lm3 S1.lm2 J1.lm2 J2.lm2 C0.lm2 P1.lm2 K1.lm3

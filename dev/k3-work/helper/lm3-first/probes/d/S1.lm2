@@ -1,0 +1,10 @@
+main:
+    return: int
+    run:
+        digest :@char c.malloc(32U)
+        if: digest = 0
+            return: 2
+        text :@char (cast: (@char) "abc")
+        c.crypto_hash_sha256(digest text 3U)
+        c.free(digest)
+        return: 1

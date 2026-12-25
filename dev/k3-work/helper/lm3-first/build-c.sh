@@ -25,7 +25,8 @@ export LMX_LIBRARIES="${LMX_LIBRARIES:-$REPO/third_party/lmx_c99_compact/vendor}
 cp "$MINE/$RUNNER" "$K3/tests/lm3.lm2" || exit 2
 echo "== runner: $(wc -c < "$K3/tests/lm3.lm2") bytes, copied from $MINE/$RUNNER"
 mkdir -p "$PKG/crypto" "$PKG/json" "$CASE/product" || exit 2
-cp -r "$K3/../libraries/crypto/." "$PKG/crypto/" || exit 2
+# the crypto package is copied from the repository now: its group D (sha256) is newer than the export tree
+cp -r "$REPO/lmx-dev/libraries/crypto/." "$PKG/crypto/" || exit 2
 cp "$K3/../libraries/door/json/values.lm2" "$PKG/json/" || exit 2
 cp "$MINE/probes/b/pkg/json/json.sources" "$MINE/probes/b/pkg/json/json.defines" "$PKG/json/" || exit 2
 echo "== packages staged:"; ls "$PKG/crypto" "$PKG/json"

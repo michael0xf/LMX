@@ -1,0 +1,6 @@
+main:
+    return: int
+    run:
+        obj :@c.cJSON (cast: (@c.cJSON) 0)
+        obj := MessageValues.raw\object("{\"a\":1}")
+        return: 1

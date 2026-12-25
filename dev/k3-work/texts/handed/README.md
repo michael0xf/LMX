@@ -10,4 +10,4 @@ Test interpreter_handed. The number that a compiled method returns is replaced i
 
 HOW FAR THE COUNTS WERE TRULY INTERPRETED: see COUNT.md.
 
-PROOF (RP12, by the short way, with ../top-rows laid): running, not ended.
+PROOF (RP12, macOS, 25 December, over d68226d63 with ../top-rows laid, by the short way): generations equal; the C of main by the two tools the same byte for byte; 169 cases asked, 169 passed, c_type_place among them.

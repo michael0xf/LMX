@@ -4,4 +4,4 @@
 
 Test interpreter_element_type, five cases. decimal_case_array itself has not been run by the second count: it wants mac-numbers' library in the harness.
 
-PROOF: none of its own yet.
+PROOF (RP13): laid with every part that waits for 209 (own-initial, called-reads, not-ready, top-rows, handed); running, not ended.

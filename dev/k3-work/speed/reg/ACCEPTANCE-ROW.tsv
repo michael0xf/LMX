@@ -1,0 +1,1 @@
+registration_walk	registration_walk.lm2	RegistrationWalkCheck\run	0	a Thread whose graph holds one field, filled before it is registered, is taken: the walk does not follow a parent that is the root record of the arena of its own record; a reference into a stranger's arena is refused as before

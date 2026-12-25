@@ -1,0 +1,56 @@
+include: "<stdio.h>"
+
+immutable:
+    RegistrationWalkCheck:
+        import: @layout
+        # a Thread of its own arena whose graph has one field, made under canonical; the arena is told to the caller
+        canonical_output_graph:
+            canonical :@KernelArena
+            output :@@KernelArena
+            graph :@@KernelLmx
+            return: @KernelLmx
+            create:
+                arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+                if: arena = 0
+                    return: 0
+                made :@KernelLmx Graph\arena_parent_count\create(arena 0 1U)
+                if: made = 0
+                    return: 0
+                output@ := arena
+                graph@ := made
+                return: Thread\arena_graph_limit\create(arena made 100000U)
+        return: int
+        run:
+            canonical :@KernelArena Message\chunk_size\open(4096U)
+            if: canonical = 0
+                return: 1
+            @KernelArena: parent_arena := 0, child_arena := 0, other_arena := 0, stranger_arena := 0
+            @KernelLmx: parent_graph := 0, child_graph := 0, other_graph := 0, stranger_graph := 0
+            @KernelLmx:
+                parent := canonical_output_graph\create(canonical @parent_arena @parent_graph)
+                child := canonical_output_graph\create(canonical @child_arena @child_graph)
+                other := canonical_output_graph\create(canonical @other_arena @other_graph)
+                stranger := canonical_output_graph\create(canonical @stranger_arena @stranger_graph)
+            if: parent = 0 || child = 0 || other = 0 || stranger = 0
+                return: 2
+            # a spelling is made under the root record of its arena: the walk of the child's graph does not go from there into the arena's own tables, whose links point to the
+            # arena that opened this one, so a child that holds one field is registered
+            spelled :@KernelLmx Names\arena_bytes_count\intern(child_arena "field" 5U)
+            if: spelled = 0
+                return: 3
+            cells :@@ (cast: (@@) child_graph\storage)
+            cells[0] := (cast: (@) spelled)
+            if: Reparent\child_proposed\preflight(child parent) != 0
+                return: 4
+            if: Thread\arena_parent_child\add(parent_arena parent child) != 0
+                return: 5
+            # and a child that holds a value of its parent's arena is not taken from that parent by a Thread whose chain lacks it, as before
+            if: Thread\arena_parent_child\add(stranger_arena stranger other) != 0
+                return: 6
+            others :@@ (cast: (@@) other_graph\storage)
+            others[0] := (cast: (@) stranger_graph)
+            if: Reparent\child_proposed\preflight(other parent) != Reparent\status\owner_refused
+                return: 7
+            if: Thread\child_parent\move(other parent) != Thread\status\owner_refused
+                return: 8
+            return: 0

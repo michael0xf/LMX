@@ -48,9 +48,11 @@ class Terminal:
             prev = hit.end()
         def normalize(row):
             line = ''.join(row).rstrip()
-            # Preserve the second column only when both panel titles share a row.
-            if line.startswith(str(self.tmp)) and line.count(str(self.tmp)) > 1:
-                line = line.replace(str(self.tmp) + '/Right', ' ' * (len(str(self.tmp)) - 5) + '/demo/Right')
+            # Normalize each title independently without shifting the other pane.
+            if self.w >= self.h * 2 and line.startswith(str(self.tmp)) and len(line) > self.w // 2:
+                start = self.w // 2
+                left = line[:start].replace(str(self.tmp), '/demo')
+                line = left.ljust(start) + line[start:]
             return line.replace(str(self.tmp), '/demo')
         return '\n'.join(normalize(row) for row in screen)
 

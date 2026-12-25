@@ -1,0 +1,20 @@
+Left         Files         Commands      Terminals    Tools         Options       Right
+>
+/demo/Left                                      Edit *  /demo/Left/order.lmx
+  1 /..                                             1 # Тест
+  2  order.lmx                                      2 order:
+                                                    3     id: "A17"
+                                                    4     city: "Киев"
+                                                    5
+
+
+
+
+
+
+
+
+
+
+ 2 / 2  LMX Commander                           2:1  F2 Save  ^G Find  F3 Expand  Esc Close
+1 Help   2 Menu    3 View   4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  10 Quit

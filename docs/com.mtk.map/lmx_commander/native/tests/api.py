@@ -105,6 +105,7 @@ def exercise(term, api, root):
     request('delete', 'invalid', source='alpha.txt')
     request('delete', 'invalid', source='/')
     request('mkdir', 'invalid', target=str(right / 'missing') + r'\012' + 'name')
+    request('copy', 'invalid', source=left / 'absent', target=right / 'new')
     request('copy', 'invalid', source=left / 'absent' / 'alpha.txt', target=right / 'new')
     request('delete', 'invalid', source=left / 'alpha.txt', confirm=1)
     for bad in [b'not a message\n', b'message:\n    op: "status"\n    op: "status"\n\n',

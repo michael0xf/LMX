@@ -1,0 +1,436 @@
+# `post:` IN A METHOD THAT THE INTERPRETER RUNS (html/LMX_semantics 15.11; dev/k3-work/texts/post/README.md): a method that a letter calls may ask another Thread itself. It calls the methods of Exchange that the translator's lines call
+# (walk.lm2, state_slot_indent_text_to_int_post), with values in place of written lines: there is one mail
+immutable:
+    InterpreterPost:
+        import: @layout
+        state_slot_to_int:
+            state :@InterpreterState
+            slot :@@
+            return: int
+            posted:
+                arena :@KernelArena state\arena
+                holder :@KernelLmx (cast: (@KernelLmx) slot@)
+                # a value that the translator computes has no Thread whose turn would send the letter
+                if: arena != Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                    return: Interpreter\state_rule_to_int\refuse(state "a post: outside of the turn of a Thread")
+                parts :@PostParts (cast: (@PostParts) Memory\count_size\allocate(1U sizeof(PostParts)))
+                if: parts = 0
+                    return: Interpreter\flows\memory
+                wanted :@KernelLmx 0
+                flow :int Interpreter\flows\next
+                if: Walk\arena_holder_parts_wanted_to_int\read(arena holder parts @wanted) != 0
+                    flow := Interpreter\state_rule_to_int\refuse(state "a part of a post: that the book does not name, or one written twice")
+                if: flow = Interpreter\flows\next
+                    flow := InterpreterPost\state_parts_to_int\sent(state parts)
+                Memory\address\free(parts)
+                return: flow
+        ---
+        state_holder_to_int:
+            state :@InterpreterState
+            holder :@KernelLmx
+            return: int
+            # `sys.thread(@S)`: a Thread whose graph is a copy of the Structure S of this Thread's graph; the one that runs is its maker. The value is the reference to it, 0 where it could not be made
+            made:
+                arena :@KernelArena state\arena
+                if: arena != Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+                    return: Interpreter\state_rule_to_int\refuse(state "sys.thread outside of the turn of a Thread")
+                flow :int Interpreter\state_slot_to_int\computed(state (cast: (@@) holder\storage))
+                if: flow != Interpreter\flows\next
+                    return: flow
+                answer :@StaticValue state\answer
+                aimed :@KernelLmx 0
+                if: Interpreter\state_type_to_int\pointered(state answer\type) != 0
+                    aimed := Walk\arena_type_to_ref_lmx\target(arena answer\type)
+                graph :@KernelLmx (cast: (@KernelLmx) (cast: (uintptr_t) answer\magnitude))
+                if: aimed = 0 || graph = 0 || answer\type = Types\arena_to_ref_lmx\thread_pointer(arena)
+                    return: Interpreter\state_rule_to_int\refuse(state "sys.thread takes the address of a Structure")
+                if: Walk\arena_type_to_int\structure(arena aimed) = 0 && Walk\arena_type_to_int\link(arena aimed) = 0
+                    return: Interpreter\state_rule_to_int\refuse(state "sys.thread takes the address of a Structure")
+                thread :@KernelLmx Thread\made_to_ref_lmx\of(graph)
+                answer\state := Static\states\known
+                answer\negative := 0
+                answer\floating := 0
+                answer\exponent := 0
+                answer\type := Types\arena_to_ref_lmx\thread_pointer(arena)
+                answer\magnitude := (cast: (ulonglong) (cast: (uintptr_t) thread))
+                return: Interpreter\flows\next
+        ---
+        state_group_slot_to_int:
+            state :@InterpreterState
+            group :@KernelLmx
+            slot :@@
+            return: int
+            # whether the cell of the group declares a Structure and is no statement (Walk declares, the rule of a root)
+            declares:
+                arena :@KernelArena state\arena
+                if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                    return: 0
+                walking :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
+                if: walking = 0
+                    return: 0
+                return: Walk\state_holder_name_body_to_int\declares(walking group Names\arena_slot\lookup(arena slot) (cast: (@KernelLmx) slot@))
+        ---
+        arena_graph_to_int:
+            arena :@KernelArena
+            graph :@KernelLmx
+            return: int
+            # 1 where the Structure of a Thread has CODE of its own: a statement among its cells. `return: T` describes a result, and is none
+            main:
+                walking :@WalkState Walk\arena_to_ref_state\open(arena)
+                if: walking = 0
+                    return: 0
+                cells :@@ (cast: (@@) graph\storage)
+                found :int 0
+                at :size_t 0U
+                while: found = 0 && at < length(graph)
+                    field :int Printer\arena_place\field(arena cells + at)
+                    name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: field = Printer\field\group && name = 0
+                        found := 1
+                    if: field = Printer\field\frame && name != 0
+                        if: Walk\arena_name_to_int\heads_statement(arena name) != 0
+                            found := (cast: (int) (Walk\lmx_text_to_int\among(name "return throws catch") = 0))
+                        else:
+                            if: Walk\lmx_text_to_int\among(name "import include end os layout test") = 0 && Modifiers\arena_name_to_int\modifier(arena name) = 0
+                                found := (cast: (int) (Walk\state_holder_name_body_to_int\declares(walking graph name (cast: (@KernelLmx) cells[at])) = 0))
+                    at := at + 1U
+                Walk\state_to_int\release(walking)
+                return: found
+        ---
+        arena_item_to_int:
+            arena :@KernelArena
+            item :@KernelLmx
+            return: int
+            # ONE TURN OF THE MAIN ALGORITHM, from its first line, its locals anew: after `sys.endturn()` another is due, when the letters have had theirs; once it returns there is none, and the Thread lives for its letters. A failure that nobody
+            # catches stops the Thread (:1707). 0 the turn is over; 2 it failed
+            turned:
+                graph :@KernelLmx Thread\item_to_ref_lmx\graph(item)
+                value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+                if: graph = 0 || value = 0
+                    Memory\address\free(value)
+                    return: 2
+                arena\main_due := 0
+                arena\turn_ended := 0
+                words :@char 0
+                flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena graph graph 0 value @words 0 0)
+                if: flow = Interpreter\flows\returned || flow = Interpreter\flows\ended
+                    if: arena\turn_ended != 0
+                        arena\main_due := 2
+                    Memory\address\free(value\rule)
+                    Memory\address\free(value)
+                    return: 0
+                Platform\text\warn("a Thread stops: its main algorithm did not come to its end:")
+                if: value\rule != 0
+                    Platform\text\warn(value\rule)
+                if: words != 0
+                    Platform\text\warn(words)
+                Memory\address\free(value\rule)
+                Memory\address\free(value)
+                fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(item)
+                if: fields != 0
+                    Memory\flag_value\store(fields\running 0)
+                return: 2
+        ---
+        arena_slot_to_int:
+            arena :@KernelArena
+            slot :@@
+            return: int
+            # whether the cell is `door.tell`, named or called: a name of the kernel stands in a document by the dot, as in a program
+            tells:
+                word :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: word = 0
+                    return: 0
+                return: Printer\arena_name_word\equals(arena word "door.tell")
+        ---
+        state_actuals_to_int:
+            state :@InterpreterState
+            actuals :@KernelLmx
+            return: int
+            # the statement `door.tell(x)`: a value of any TYPE that has a text, a text as written, an Array
+            told:
+                arena :@KernelArena state\arena
+                if: length(actuals) != 1U
+                    return: Interpreter\state_rule_to_int\refuse(state "door.tell takes one value")
+                valued :@@ (cast: (@@) actuals\storage)
+                written :@KernelLmx (cast: (@KernelLmx) valued@)
+                record :@byte 0
+                if: Builder\list_place_to_int\cell(state\list valued) = Builder\cells\value
+                    if: Records\value\type_of((cast: (@byte) written)) != Types\arena_to_ref_lmx\name(arena) && Interpreter\state_type_to_ref_lmx\element(state Records\value\type_of((cast: (@byte) written))) != 0
+                        record := (cast: (@byte) written)
+                if: record = 0
+                    record := Interpreter\state_slot_to_ref_byte\arrayed(state valued)
+                answer :@StaticValue state\answer
+                if: record = 0
+                    flow :int Interpreter\state_slot_to_int\computed(state valued)
+                    if: flow != Interpreter\flows\next
+                        return: flow
+                    # a number as written goes to the agent as it goes into a letter
+                    if: answer\type = 0
+                        record := Exchange\arena_state_value_to_ref_byte\travelled(arena state answer)
+                        if: record = 0
+                            return: Interpreter\state_rule_to_int\refuse(state "door.tell: this value has no text")
+                if: Door\state_value_record\tell(state answer record) != 0
+                    return: Interpreter\state_rule_to_int\refuse(state "door.tell: no document of an agent is served here")
+                answer\type := 0
+                return: Interpreter\flows\next
+        ---
+        lmx:
+            part :@KernelLmx
+            return: int
+            written:
+                if: part = 0
+                    return: 0
+                return: (cast: (int) (length(part) != 0U))
+        ---
+        state_parts_to_int:
+            state :@InterpreterState
+            parts :@PostParts
+            return: int
+            sent:
+                if: InterpreterPost\lmx\written(parts\asks) = 0
+                    return: Interpreter\state_rule_to_int\refuse(state "post: asks nothing: it has no `ask:` with a call")
+                waits :int 0
+                if: InterpreterPost\lmx\written(parts\answers) != 0 || InterpreterPost\lmx\written(parts\losses) != 0 || InterpreterPost\lmx\written(parts\catches) != 0 || InterpreterPost\lmx\written(parts\lates) != 0
+                    waits := 1
+                wait :@ExchangeWait 0
+                if: waits != 0
+                    wait := Exchange\post_wait\begun()
+                    if: wait = 0
+                        return: Interpreter\flows\memory
+                    wait\document := Door\ref_char\serving()
+                flow :int Interpreter\flows\next
+                if: waits != 0
+                    flow := InterpreterPost\state_part_wait_to_int\rows(state parts\answers wait 0)
+                    if: flow = Interpreter\flows\next && InterpreterPost\lmx\written(parts\losses) != 0
+                        if: Exchange\wait_lost_ask\undelivered(wait Exchange\post_lmx\formed(parts\losses)) != 0
+                            flow := Interpreter\flows\memory
+                    if: flow = Interpreter\flows\next && InterpreterPost\lmx\written(parts\catches) != 0
+                        Exchange\wait_lmx\caught(wait parts\catches)
+                    if: flow = Interpreter\flows\next && InterpreterPost\lmx\written(parts\lates) != 0
+                        if: Exchange\wait_late_ask\unanswered(wait Exchange\post_lmx\formed(parts\lates)) != 0
+                            flow := Interpreter\flows\memory
+                    if: flow = Interpreter\flows\next && parts\limits != 0
+                        flow := InterpreterPost\state_limits_wait_to_int\limited(state parts\limits wait)
+                if: flow = Interpreter\flows\next
+                    flow := InterpreterPost\state_part_wait_to_int\rows(state parts\asks wait parts)
+                # all is formed before the first of them leaves (15.11.1)
+                if: flow = Interpreter\flows\next
+                    flow := InterpreterPost\parts_wait_to_int\left(parts wait)
+                InterpreterPost\parts_wait_to_int\dropped(parts wait)
+                # what did not come to be sent leaves no wait behind
+                if: flow != Interpreter\flows\next && wait != 0
+                    left :@ExchangeWait Exchange\arena_number\taken(state\arena wait\number)
+                    if: left != 0
+                        Exchange\wait_to_int\released(left)
+                return: flow
+        ---
+        parts_wait_to_int:
+            parts :@PostParts
+            wait :@ExchangeWait
+            return: int
+            # the asks leave, the last with the wait of the post, those before it each with a twin
+            left:
+                while: parts\formed != 0
+                    ask :@ExchangeAsk (cast: (@ExchangeAsk) parts\formed)
+                    parts\formed := ask\next
+                    ask\next := 0
+                    failed :int 0
+                    if: wait != 0 && parts\formed != 0
+                        failed := Exchange\post_ask_twin\sent(ask wait)
+                    else:
+                        failed := Exchange\post_ask_wait\sent(ask wait)
+                    if: failed != 0
+                        return: Interpreter\flows\memory
+                return: Interpreter\flows\next
+            # those that did not come to leave are given back
+            dropped:
+                while: parts\formed != 0
+                    kept :@ExchangeAsk (cast: (@ExchangeAsk) parts\formed)
+                    parts\formed := kept\next
+                    Exchange\ask\released(kept)
+                return: 0
+        ---
+        state_limits_wait_to_int:
+            state :@InterpreterState
+            limits :@KernelLmx
+            wait :@ExchangeWait
+            return: int
+            # `timeout: ms: time :int 500`, a setting (15.11.2), computed where the post is formed
+            limited:
+                arena :@KernelArena state\arena
+                unit_slot :@@ (cast: (@@) limits\storage)
+                if: length(limits) != 1U || Printer\arena_place\field(arena unit_slot) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena unit_slot) "ms") = 0
+                    return: Interpreter\state_rule_to_int\refuse(state "a timeout: other than `ms: time` is not interpreted yet")
+                unit :@KernelLmx (cast: (@KernelLmx) unit_slot@)
+                setting :@@ (cast: (@@) unit\storage)
+                declared :@KernelLmx 0
+                if: length(unit) = 1U
+                    Builder\arena_place_declared_to_ref_lmx\head(arena setting @declared)
+                    if: declared = 0
+                        declared := Names\arena_slot\lookup(arena setting)
+                if: declared = 0 || Printer\arena_name_word\equals(arena declared "time") = 0
+                    return: Interpreter\state_rule_to_int\refuse(state "a timeout: other than `ms: time` is not interpreted yet")
+                flow :int Interpreter\flows\next
+                if: Printer\arena_place\field(arena setting) = Printer\field\declaration
+                    flow := Interpreter\state_slot_to_int\computed(state (cast: (@@) ((cast: (@KernelLmx) setting@))\storage) + 2U)
+                else:
+                    flow := Interpreter\state_record_value_to_int\loaded(state (cast: (@byte) setting@) state\answer)
+                if: flow != Interpreter\flows\next
+                    return: flow
+                if: state\answer\floating != 0
+                    return: Interpreter\state_rule_to_int\refuse(state "the time of a timeout: is no whole number")
+                if: state\answer\negative = 0
+                    Exchange\wait_milliseconds\limited(wait (cast: (longlong) state\answer\magnitude))
+                return: Interpreter\flows\next
+        ---
+        state_part_wait_to_int:
+            state :@InterpreterState
+            part :@KernelLmx
+            wait :@ExchangeWait
+            # 0 for `answer:`; for `ask:` the parts, which hold the asks that are formed
+            asking :@PostParts
+            return: int
+            rows:
+                if: part = 0
+                    return: Interpreter\flows\next
+                cells :@@ (cast: (@@) part\storage)
+                at :size_t 0U
+                while: at < length(part)
+                    field :int Printer\arena_place\field(state\arena cells + at)
+                    if: field != Printer\field\comment && field != Printer\field\skip
+                        flow :int InterpreterPost\state_slot_wait_asking_to_int\row(state cells + at wait asking)
+                        if: flow != Interpreter\flows\next
+                            return: flow
+                    at := at + 1U
+                return: Interpreter\flows\next
+        ---
+        state_slot_wait_asking_to_int:
+            state :@InterpreterState
+            slot :@@
+            wait :@ExchangeWait
+            asking :@PostParts
+            return: int
+            # one row, a path of names that ends in a call; of an ask the first step is the Thread that is asked
+            row:
+                arena :@KernelArena state\arena
+                answer :int (cast: (int) (asking = 0))
+                # the agent whose document this is: the value goes out by the door
+                if: answer != 0 && InterpreterPost\arena_slot_to_int\tells(arena slot) != 0
+                    if: wait\document = 0
+                        return: Interpreter\state_rule_to_int\refuse(state "door.tell: no document of an agent is served here")
+                    wait\door := 1
+                    input :@DoorInput (cast: (@DoorInput) arena\door)
+                    input\later := 1
+                    return: Interpreter\flows\next
+                if: Printer\arena_place\field(arena slot) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "\\") = 0
+                    return: Interpreter\state_rule_to_int\refuse(state "a row of a post: that is no path to a method")
+                path :@KernelLmx (cast: (@KernelLmx) slot@)
+                steps :@@ (cast: (@@) path\storage)
+                count :size_t length(path)
+                from :size_t 1U
+                if: answer != 0
+                    # an answer is found from the root of the Thread's graph when it is called: the first name is asked as that of a call is, and one that names the root itself is no step from it
+                    from := 0U
+                    root :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+                    first :@KernelLmx 0
+                    if: Printer\arena_place\field(arena steps) = Printer\field\atom
+                        first := Interpreter\state_name_to_ref_lmx\modeled(state Names\arena_slot\lookup(arena steps))
+                    if: first != 0 && first = root
+                        from := 1U
+                    else:
+                        if: first = 0 || first\parent != root
+                            return: Interpreter\state_rule_to_int\refuse(state "an answer of a post: by a path that does not begin at the root is not interpreted yet")
+                if: count < from + 2U
+                    return: Interpreter\state_rule_to_int\refuse(state "a post: to a method that stands in no group is not interpreted yet")
+                actuals :@KernelLmx 0
+                if: Printer\arena_place\field(arena steps + (count - 1U)) = Printer\field\frame
+                    actuals := (cast: (@KernelLmx) steps[count - 1U])
+                if: answer = 0 && actuals = 0
+                    return: Interpreter\state_rule_to_int\refuse(state "ask: names a method and does not call it")
+                given :size_t 0U
+                if: actuals != 0
+                    given := length(actuals)
+                ask :@ExchangeAsk 0
+                if: answer != 0
+                    ask := Exchange\post_names_actuals\formed(count - from given)
+                else:
+                    flow :int Interpreter\state_slot_to_int\computed(state steps)
+                    if: flow != Interpreter\flows\next
+                        return: flow
+                    if: Interpreter\state_type_to_int\pointered(state state\answer\type) = 0
+                        return: Interpreter\state_rule_to_int\refuse(state "ask: begins with what is no Thread")
+                    ask := Exchange\post_to_names_actuals\formed((cast: (@) (cast: (uintptr_t) state\answer\magnitude)) count - from given)
+                if: ask = 0
+                    return: Interpreter\flows\memory
+                done :int InterpreterPost\state_ask_to_int\filled(state ask steps + from count - from actuals)
+                if: done != Interpreter\flows\next
+                    Exchange\ask\released(ask)
+                    return: done
+                failed :int 0
+                if: answer != 0
+                    failed := Exchange\wait_ask\answer(wait ask)
+                else:
+                    if: asking\formed = 0
+                        asking\formed := ask
+                    else:
+                        behind :@ExchangeAsk (cast: (@ExchangeAsk) asking\formed_last)
+                        behind\next := ask
+                    asking\formed_last := ask
+                if: failed != 0
+                    return: Interpreter\flows\memory
+                return: Interpreter\flows\next
+        ---
+        state_ask_to_int:
+            state :@InterpreterState
+            ask :@ExchangeAsk
+            steps :@@
+            count :size_t
+            actuals :@KernelLmx
+            return: int
+            # the names of the path and the values of the actuals, in their order
+            filled:
+                arena :@KernelArena state\arena
+                at :size_t 0U
+                while: at < count
+                    if: at + 1U < count && Printer\arena_place\field(arena steps + at) != Printer\field\atom
+                        return: Interpreter\state_rule_to_int\refuse(state "a step of the path of a post: that is no name")
+                    if: Exchange\ask_name\step(ask Names\arena_slot\lookup(arena steps + at)) != 0
+                        return: Interpreter\flows\memory
+                    at := at + 1U
+                if: actuals = 0
+                    return: Interpreter\flows\next
+                cells :@@ (cast: (@@) actuals\storage)
+                at := 0U
+                while: at < length(actuals)
+                    valued :@@ cells + at
+                    label :@KernelLmx 0
+                    if: Printer\arena_place\field(arena valued) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena valued) ":=") != 0
+                        pair :@KernelLmx (cast: (@KernelLmx) valued@)
+                        if: length(pair) != 2U || Printer\arena_place\field(arena (cast: (@@) pair\storage)) != Printer\field\atom
+                            return: Interpreter\state_rule_to_int\refuse(state "a named argument of this form is not interpreted yet")
+                        label := Names\arena_slot\lookup(arena (cast: (@@) pair\storage))
+                        valued := (cast: (@@) pair\storage) + 1U
+                    written :@KernelLmx (cast: (@KernelLmx) valued@)
+                    # a text as written: an Array of characters in the cell itself, where a name would stand under the TYPE of names
+                    spelled :int 0
+                    if: Builder\list_place_to_int\cell(state\list valued) = Builder\cells\value
+                        if: Records\value\type_of((cast: (@byte) written)) != Types\arena_to_ref_lmx\name(arena) && Interpreter\state_type_to_ref_lmx\element(state Records\value\type_of((cast: (@byte) written))) != 0
+                            spelled := 1
+                    if: spelled != 0
+                        Exchange\ask_text_count\given(ask (cast: (@char) written\storage) length(written))
+                    else:
+                        passed :@byte Interpreter\state_slot_to_ref_byte\arrayed(state valued)
+                        if: passed != 0
+                            Interpreter\state_value_object_to_int\handed(state state\answer passed)
+                        else:
+                            flow :int Interpreter\state_slot_to_int\computed(state valued)
+                            if: flow != Interpreter\flows\next
+                                return: flow
+                        if: Exchange\arena_ask_value_to_int\given(arena ask state\answer) != 0
+                            return: Interpreter\state_rule_to_int\refuse(state "post: an address of this Thread is nothing in another; give the value, an Array or a Structure")
+                    if: label != 0
+                        Exchange\ask_name\label(ask label)
+                    if: ask\failed != 0
+                        return: Interpreter\flows\memory
+                    at := at + 1U
+                return: Interpreter\flows\next

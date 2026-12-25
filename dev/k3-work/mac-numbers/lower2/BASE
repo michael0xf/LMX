@@ -1,0 +1,1 @@
+fd4d6a9c3 (215). Part two of the lower-case names, for 216: take kernel-3/kernel/{sys,platform,stub,interpreter_post}.lm2 from here; then run ../rename/lower_names.py ROOT --sys over the tree (tests, programs, libraries, com.mtk.map, runtime_server, tools): it writes sys.platform / sys.memory, and `return: sys.door\answered()` in package door.

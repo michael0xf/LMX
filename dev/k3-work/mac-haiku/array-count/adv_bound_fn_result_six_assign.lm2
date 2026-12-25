@@ -1,0 +1,10 @@
+Six:
+    return: []int
+    run:
+        return: [1 2 3 4 5 6]
+Probe:
+    return: int
+    run:
+        values :[2][3]int
+        values := Six\run()
+        return: values[1][1]

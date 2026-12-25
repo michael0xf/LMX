@@ -21,8 +21,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path.cwd()
-HERE = ROOT / "dev/k3-work/mac-haiku/book-finds"
-OUT = ROOT / "build/mac-haiku/book-finds"
+HERE = ROOT / os.environ.get("FINDS_DIR", "dev/k3-work/mac-haiku/book-finds")
+OUT = ROOT / "build/mac-haiku" / os.environ.get("FINDS_OUT", "book-finds")
 TOOL = (ROOT / os.environ.get("TOOL", "build/mac-haiku/tool217/lmx")).resolve()
 CC = os.environ.get("CC", "clang")
 RECIPE = 'recipe:\n    program: examples\n    product: "lmx.c"\n    checks:\n'

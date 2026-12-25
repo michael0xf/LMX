@@ -1,0 +1,8 @@
+# experiments for the note «square» on a declaration with a written list (mac-haiku, 25 December 2026): one-axis and two-axis extents, five and six and seven elements
+# case	test file	entry	expected exit	note
+v01_fixed1_five_for_six	v01_fixed1_five_for_six.lm2	Probe\run	refused:11	one axis [6]int with five elements
+v02_fixed1_six_for_six	v02_fixed1_six_for_six.lm2	Probe\run	5	one axis [6]int with six elements: the element 4 is 5
+v03_1x6_five	v03_1x6_five.lm2	Probe\run	refused:11	[1][6]int with five elements
+v04_3x2_five	v04_3x2_five.lm2	Probe\run	refused:11	[3][2]int with five elements
+v05_3x2_six	v05_3x2_six.lm2	Probe\run	6	[3][2]int with six elements: row 2 column 1 is 6
+v06_fixed1_seven_for_six	v06_fixed1_seven_for_six.lm2	Probe\run	refused:11	one axis [6]int with seven elements

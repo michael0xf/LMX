@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        a :[2][3]double [1 2 3 4 5 6]
+        return: (cast: (int) (a[0][2])) * 10 + (cast: (int) (a[1][0]))

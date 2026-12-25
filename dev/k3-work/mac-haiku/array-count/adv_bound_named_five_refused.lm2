@@ -1,0 +1,7 @@
+Probe:
+    return: int
+    run:
+        b :[5]int [1 2 3 4 5]
+        a :[2][3]int
+        a := b
+        return: a[1][1]

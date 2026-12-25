@@ -1,0 +1,16 @@
+Local:
+    uri :[]char
+    bytes :[]char
+    return: int
+    deliver:
+        if: length(uri) = 0
+            return: 0
+        message :@ sys.fromLmx(bytes)
+        return: message\units > 0
+Order:
+    units :int 3
+Probe:
+    return: int
+    run:
+        payload :[]char sys.toLmx(@Order)
+        return: Local\deliver("https://archive.example.org/inbox/save" payload)

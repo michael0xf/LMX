@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        s :[]char "abcd"
+        return: hasPrefix(s "bc")

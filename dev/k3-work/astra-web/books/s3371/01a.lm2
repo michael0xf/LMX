@@ -1,0 +1,16 @@
+Owner:
+    value :int 2
+    apply:
+        throws: NoReply
+        \value := 9
+        throw: NoReply()
+Probe:
+    return: int
+    run:
+        before :int Owner\value
+        Owner\apply()
+        catch:
+            NoReply:
+                if: 0
+                    Owner\value := before
+        return: Owner\value

@@ -1,0 +1,12 @@
+Factory:
+    n :int
+    return: @int
+    make:
+        held :int n
+        return: @held
+Probe:
+    return: int
+    run:
+        first :@int Factory\make(6)
+        second :@int Factory\make(8)
+        return: second@

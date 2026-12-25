@@ -1,0 +1,20 @@
+Probe:
+    import: @layout
+    return: int
+    run:
+        pool :@KernelArena Message\chunk_size\open(4096U)
+        aMem :@KernelArena Message\canonical_chunk_size\open(pool 4096U)
+        a :@KernelLmx Thread\arena_graph_limit\create(aMem Graph\arena_parent_count\create(aMem 0 0U) 1000U)
+        bMem :@KernelArena Message\canonical_chunk_size\open(pool 4096U)
+        b :@KernelLmx Thread\arena_graph_limit\create(bMem Graph\arena_parent_count\create(bMem 0 0U) 1000U)
+        cMem :@KernelArena Message\canonical_chunk_size\open(pool 4096U)
+        c :@KernelLmx Thread\arena_graph_limit\create(cMem Graph\arena_parent_count\create(cMem 0 1U) 1000U)
+        Thread\arena_parent_child\add(aMem a b)
+        Thread\arena_parent_child\add(bMem b c)
+        Retention\arena_to_int\open(aMem)
+        branch :@KernelLmx Graph\arena_parent_count\create(aMem 0 0U)
+        Retention\arena_to_int\close(aMem)
+        slots :@@ (cast: (@@) Thread\item_to_ref_lmx\graph(c)\storage)
+        slots[0] := branch
+        Reparent\child_proposed\prepare(c a)
+        return: slots[0] != branch

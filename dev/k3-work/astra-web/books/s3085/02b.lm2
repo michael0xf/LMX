@@ -1,0 +1,13 @@
+Source:
+    x :int 3
+    return: int
+    read:
+        return: x
+Extra:
+    flag :int 0
+Probe:
+    return: int
+    run:
+        local :@ (merge(@Source @Extra))
+        local\x := 9
+        return: Source\read()

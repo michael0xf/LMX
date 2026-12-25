@@ -1,0 +1,17 @@
+Sample:
+    n :int 8
+Check:
+    item :@
+    return: int
+    valid:
+        return: item\n > 0
+Use:
+    op :@
+    test: op @(Check\valid)
+Probe:
+    return: int
+    run:
+        first :int satisfies(@Sample @Sample @Use)
+        Sample\n := 0
+        second :int satisfies(@Sample @Sample @Use)
+        return: 10 * first + second

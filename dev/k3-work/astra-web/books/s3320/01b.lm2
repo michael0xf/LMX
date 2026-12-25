@@ -1,0 +1,12 @@
+Compute:
+    seed :int
+    return: int
+    next:
+        value :int seed + 1
+        return: value
+Probe:
+    return: int
+    run:
+        first :int Compute\next(4)
+        second :int Compute\next(4)
+        return: first * 10 + second

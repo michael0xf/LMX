@@ -1,0 +1,5 @@
+Probe:
+    return: int
+    run:
+        p :@ optional("a")
+        return: hasPrefix("abc" p)

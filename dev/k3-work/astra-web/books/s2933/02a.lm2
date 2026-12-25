@@ -1,0 +1,13 @@
+Library:
+    const: limit :int 10
+    counter :int 0
+    Settings:
+        width :int 2
+Other:
+    Tool:
+        value :int 3
+Probe:
+    import: @Library @Other
+    return: int
+    run:
+        return: limit + Settings\width + Tool\value + Library\counter

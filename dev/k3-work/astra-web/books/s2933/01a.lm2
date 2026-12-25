@@ -1,0 +1,9 @@
+Library:
+    const: limit :int 9
+Stored:
+    import: @Library
+Probe:
+    return: int
+    run:
+        import: @Library
+        return: limit

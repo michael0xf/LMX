@@ -1,0 +1,15 @@
+Document:
+    Row:
+        first :int 1
+        second :int 2
+Probe:
+    return: int
+    run:
+        text :[]char sys.toLmx(@Document)
+        i :int 1
+        while: i < length(text)
+            if: text[i] = 10 && text[i - 1] = 10
+                return: 0
+            i += 1
+        restored :@ sys.fromLmx(text)
+        return: length(restored\Row)

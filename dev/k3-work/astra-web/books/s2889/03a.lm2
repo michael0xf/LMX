@@ -1,0 +1,14 @@
+Calculator:
+    first :int
+    second :int
+    return: int
+    value:
+        return: first * 10 + second
+Probe:
+    return: int
+    run:
+        x :int 1
+        f :@ partial(@(Calculator\value), prefix := (x))
+        x := 4
+        g :@ partial(@(Calculator\value), prefix := (x))
+        return: f(2)

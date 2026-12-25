@@ -1,0 +1,6 @@
+Probe:
+    return: int
+    run:
+        text :[]char "Use:\n    a :int 5\n    return: int\n    read:\n        if: 0\n            required: a\n        return: 7"
+        doc :@ sys.fromLmx(text)
+        return: doc\Use\read()

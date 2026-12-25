@@ -1,0 +1,6 @@
+Record:
+    value :int 7
+Probe:
+    return: int
+    run:
+        return: Record\value

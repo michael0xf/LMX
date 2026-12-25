@@ -1,0 +1,44 @@
+file	line	method	text	verdict	note
+builder.lm2	22	arena_root\graph	return: Builder\arena_root_from\graph(arena root 0U @settled)	NO	Builder\arena_root_from\graph, a different getter
+builder.lm2	167	arena_root_bytes_count_refusal\continued	if: Builder\arena_root_from\graph(arena root old settled_out) != 0	NO	Builder getter
+calls.lm2	47	method_to_ref_lmx\running	graph :@KernelLmx Thread\item_to_ref_lmx\graph(thread)	ROOT	getter Thread\item_to_ref_lmx\graph result into local graph
+calls.lm2	48	method_to_ref_lmx\running	if: arena = 0 || graph = 0 || arena\program_graph != graph	ROOT	compares the getter result with arena\program_graph
+catalogue.lm2	59	number_path_text\told	if: Builder\arena_root\graph(arena document\root) != 0	NO	Builder getter
+deliver.lm2	93	letter\read	graph :@KernelLmx (cast: (@KernelLmx) (fields\graph)@)	CHECK	MessageFields.graph of a letter; root only if the letter is a Thread
+door.lm2	164	arena_thread_to_int\one	said :@KernelLmx Door\arena_root_source_count\answer(arena Thread\item_to_ref_lmx\graph(thread) come\text come\count)	ROOT	getter result passed to Door\arena_root_source_count\answer
+exchange.lm2	841	Exchange\letter_index	envelope :@KernelLmx (cast: (@KernelLmx) (message\graph)@)	CHECK	MessageFields.graph of a message; root only for a Thread item
+exchange.lm2	939	Exchange\arena_ask_to_ref_lmx	return: Exchange\arena_root_path\method(arena Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current()) ask\path)	ROOT	getter result passed to Exchange\arena_root_path\method
+exchange.lm2	1001	Exchange\call	asked :@KernelLmx Exchange\arena_root_path\method(arena Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current()) path)	ROOT	getter result passed to Exchange\arena_root_path\method
+executor_mail.lm2	259	item_out_err_code\take	payload :@KernelLmx arena_graph_sender\exit(arena, (cast: (@KernelLmx) (message\graph)@), thread)	CHECK	MessageFields.graph of a message passed to exit
+interpreter.lm2	8480	Interpreter\arena_group_method_arguments_result_rule_to_int	state\own_top := Thread\item_to_ref_lmx\graph(began)	ROOT	stores getter result into InterpreterState.own_top (layout.lm2:847)
+interpreter.lm2	8825	arena_service_letter\answer	envelope := (cast: (@KernelLmx) (message\graph)@)	CHECK	MessageFields.graph of a message
+interpreter_numbers.lm2	86	InterpreterNumbers\state_module_group_method	graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())	ROOT	getter result into local graph
+interpreter_post.lm2	107	arena_item_to_int\turned	graph :@KernelLmx Thread\item_to_ref_lmx\graph(item)	ROOT	getter result of item into local graph
+interpreter_post.lm2	334	state_slot_wait_asking_to_int\row	root :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())	ROOT	getter result into local root
+l1_graph.lm2	113	arena_bytes_count_refusal\read	if: graph = 0 || Builder\arena_root\graph(arena graph) != 0	NO	Builder getter
+layout.lm2	311	layout\KernelArena	program_graph :@KernelLmx	DECL	declaration of KernelArena.program_graph
+message.lm2	97	arena_graph_view_description_count\create	if: arena_item_view\graph(arena graph view) = 0	ROOT	passes graph to arena_item_view\graph check (root when called for a Thread)
+message.lm2	109	arena_graph_view_description_count\create	message\graph := RuntimeRecords\arena_value_to_ref_ref\make(arena graph)	ROOT-HOLDER-WRITE	writes the root into MessageFields.graph = ThreadFields.graph (start chain)
+parser_service.lm2	89	arena_service_letter\answer	envelope := (cast: (@KernelLmx) (message\graph)@)	CHECK	MessageFields.graph of a message
+parser_service.lm2	124	arena_service_request_home\reply	slots[ParserService\reply_fields\graph] := graph	CHECK	ParserService reply_fields.graph; source of graph not traced
+parser_service.lm2	212	arena_text_count\read	return: (cast: (@KernelLmx) slots[ParserService\reply_fields\graph])	CHECK	reads ParserService reply slot
+parser_service.lm2	314	letter_asker_service\payload	envelope := (cast: (@KernelLmx) (message\graph)@)	CHECK	MessageFields.graph of a message
+reparent.lm2	305	context_subject\scan	if: todo = 0 || context_subject_todo_value_place\follow(context, subject, todo, (cast: (@byte) (message\graph)@), message\graph) != 0	CHECK	MessageFields.graph of a message passed to follow
+splice.lm2	519	text_count_row_to_int\told	row[Splice\word\graph] := 0U	NO	Splice word index named graph, not a field of graphs
+splice.lm2	528	text_count_row_to_int\told	row[Splice\word\graph] := 1U	NO	Splice word index named graph
+stub.lm2	389	Stub\begin	arena\program_graph := root	ROOT-HOLDER-WRITE	writes the root into KernelArena.program_graph (start)
+thread.lm2	111	item_to_ref_lmx\graph	return: (cast: (@KernelLmx) (fields\graph)@)	ROOT-HOLDER-GETTER	getter Thread\item_to_ref_lmx\graph returns ThreadFields.graph
+thread.lm2	236	arena_item_graph_mail_schedule_view\bind	if: Arena\arena_address\owns_value(arena, (cast: (@byte) item)) = 0 || Message\arena_item_view\graph(arena graph view) = 0	ROOT	owns_value check on the graph argument of bind
+thread.lm2	248	arena_item_graph_mail_schedule_view\bind	if: (fields\mail)@ != 0 || (fields\slot)@ != 0 || (fields\graph)@ != graph	ROOT	compares ThreadFields.graph with the graph argument
+thread.lm2	882	arena_graph\body_row	if: context\graph = graph && (context\row != 0 || context\table = (roots\native)@)	ROOT	reads KernelContext.graph against the graph argument
+thread.lm2	884	arena_graph\body_row	context\graph := graph	ROOT-HOLDER-WRITE	writes KernelContext.graph := graph (the root via thread.lm2:917, 948)
+thread.lm2	917	item_entry\dispatch	graph :@KernelLmx (cast: (@KernelLmx) (fields\graph)@)	ROOT	reads ThreadFields.graph into local graph (item_entry\dispatch)
+thread_mail.lm2	85	item\take	return: (cast: (@KernelLmx) (fields\graph)@)	CHECK	getter take returns MessageFields.graph of a letter; NOT root unless the letter is a Thread
+thread_mail.lm2	116	arena_item_model_admit_result\select	graph :@KernelLmx (cast: (@KernelLmx) (letter\graph)@)	CHECK	letter graph
+thread_mail.lm2	133	arena_item_model_admit_result\select	result@ := (letter\graph)@	CHECK	letter graph
+tool.lm2	694	arena_recipe_sources_program_product\translate	onto := Thread\item_to_ref_lmx\graph(thread)	ROOT	getter result into local onto
+translator.lm2	275	arena_made_errors_declarations_methods_to_ref_lmx\attempt	refused := Builder\arena_root\graph(arena declaration_graph)	NO	Builder getter
+translator.lm2	289	arena_made_errors_declarations_methods_to_ref_lmx\attempt	refused := Builder\arena_root\graph(arena method_graph)	NO	Builder getter
+translator.lm2	395	arena_bytes_count_name_out_out_to_int\read	if: Builder\arena_root\graph(arena graph@) != 0	NO	Builder getter
+translator.lm2	485	arena_structure_to_ref_lmx\selected	structure\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())	ROOT-HOLDER-WRITE	writes the root into structure\parent; record of structure not typed here
+walk.lm2	20170	state_slot_text_to_int\path_name	if: state\holes != 0 && state\flat != 0 && held_row[Splice\word\graph] != 0U	NO	Splice word index

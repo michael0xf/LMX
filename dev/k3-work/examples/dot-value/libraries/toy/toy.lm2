@@ -1,0 +1,9 @@
+# a package of one file for the dot: a value and a method, reached by a text that does not include it (`toy.base`, `toy.decimal\half\of(10)`)
+toy:
+    decimal:
+        half:
+            x :int
+            return: int
+            of:
+                return: x / 2
+    base :int 40

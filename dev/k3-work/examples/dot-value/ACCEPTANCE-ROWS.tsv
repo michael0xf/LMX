@@ -1,0 +1,3 @@
+dot_package	../programs/dot_package.lm2	DotPackage\run	0	packages: toy; a value and a method of a package of one file by the dot, nothing included (the author, 16 December)
+refused_dot_package_value	../programs/refused_dot_package_value.lm2	DotPackageValue\run	refused:11 the package has no such member: toy.nothing in DotPackageValue\run	packages: toy; a value the package does not hold
+refused_dot_package_method	../programs/refused_dot_package_method.lm2	DotPackageMethod\run	refused:11 the package has no such member: toy.nothing in DotPackageMethod\run	packages: toy; a method path into a member the package does not hold

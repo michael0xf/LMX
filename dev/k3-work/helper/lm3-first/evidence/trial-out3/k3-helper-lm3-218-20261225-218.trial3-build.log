@@ -1,0 +1,100 @@
+== runner: 9521 bytes, copied from /mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/lm3-first/lm3-trial.lm2
+== packages staged:
+/tmp/k3-helper-lm3-218-20261225-218/pkgs-case-trial3/crypto:
+advapi32.lib.def
+crypto.defines
+crypto.lm2
+crypto.sources
+include
+include-win
+tests
+
+/tmp/k3-helper-lm3-218-20261225-218/pkgs-case-trial3/json:
+json.defines
+json.sources
+values.lm2
+== prepare_case.sh, entry lm3.start-run, packages crypto json
+--- recipe.lm2:
+recipe:
+    components: kernel
+    packages: crypto json test
+    product: "lmx.c"
+    checks:
+--- program.lm2:
+lm3.start\run()
+--- sources.packages:
+defines	-DCONFIGURED=1 -DHAVE_MMAP=1 -DHAVE_MPROTECT=1 -DHAVE_MLOCK=1 -DHAVE_SYS_MMAN_H=1 -DHAVE_POSIX_MEMALIGN=1 -DHAVE_SYSCONF=1 -DHAVE_PTHREAD=1 -DHAVE_MADVISE=1
+include	/tmp/k3-helper-lm3-218-20261225-218/pkgs-case-trial3/crypto/include
+include	/tmp/k3-helper-lm3-218-20261225-218/pkgs-case-trial3/crypto/include/sodium
+include	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include
+include	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/sodium/core.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/sodium/runtime.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/sodium/utils.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/sodium/version.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/sodium/codecs.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/randombytes/randombytes.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/randombytes/sysrandom/randombytes_sysrandom.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_verify/verify.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/xchacha20poly1305/aead_xchacha20poly1305.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/chacha20/stream_chacha20.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/chacha20/ref/chacha20_ref.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/crypto_stream.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_core/hchacha20/core_hchacha20.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/crypto_onetimeauth.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/poly1305/onetimeauth_poly1305.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/poly1305/donna/poly1305_donna.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_generichash/crypto_generichash.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_generichash/blake2b/generichash_blake2.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_generichash/blake2b/ref/blake2b-ref.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_generichash/blake2b/ref/blake2b-compress-ref.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_generichash/blake2b/ref/generichash_blake2b.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_pwhash/crypto_pwhash.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_pwhash/argon2/argon2.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_pwhash/argon2/argon2-core.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_pwhash/argon2/argon2-encoding.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_pwhash/argon2/argon2-fill-block-ref.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_pwhash/argon2/blake2b-long.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_pwhash/argon2/pwhash_argon2id.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_pwhash/argon2/pwhash_argon2i.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis128l/aead_aegis128l.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis128l/aegis128l_soft.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis256/aead_aegis256.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis256/aegis256_soft.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_ipcrypt/crypto_ipcrypt.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_ipcrypt/ipcrypt_soft.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_scalarmult/crypto_scalarmult.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_scalarmult/curve25519/scalarmult_curve25519.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_scalarmult/curve25519/ref10/x25519_ref10.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/salsa20/stream_salsa20.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/salsa20/ref/salsa20_ref.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/xsalsa20/stream_xsalsa20.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_core/hsalsa20/core_hsalsa20.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_core/hsalsa20/ref2/core_hsalsa20_ref2.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_core/salsa/ref/core_salsa_ref.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_core/softaes/softaes.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_core/ed25519/ref10/ed25519_ref10.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha256/cp/hash_sha256_cp.c
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha256/hash_sha256.c
+include	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/cjson
+source	/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/cjson/cJSON.c
+--- sources/crypto, sources/json, sources/test:
+/tmp/k3-helper-lm3-218-20261225-218/case-trial3/sources/crypto:
+crypto.lm2
+
+/tmp/k3-helper-lm3-218-20261225-218/case-trial3/sources/json:
+values.lm2
+
+/tmp/k3-helper-lm3-218-20261225-218/case-trial3/sources/test:
+lm3.lm2
+== tool, four arguments
+tool exit 0
+--- tool.out (first 20 lines):
+tool: text: 0 bytes taken as stored, 5010226 written
+--- tool.err (first 40 lines):
+== flags (target_row.sh, packages.sh) and TinyCC
+CFLAGS=-pthread -D_GNU_SOURCE -Wimplicit-function-declaration -Werror -DSLJIT_CONFIG_AUTO=1 -DSLJIT_SINGLE_THREADED=1 -DCONFIGURED=1 -DHAVE_MMAP=1 -DHAVE_MPROTECT=1 -DHAVE_MLOCK=1 -DHAVE_SYS_MMAN_H=1 -DHAVE_POSIX_MEMALIGN=1 -DHAVE_SYSCONF=1 -DHAVE_PTHREAD=1 -DHAVE_MADVISE=1 -I/tmp/k3-helper-lm3-218-20261225-218/pkgs-case-trial3/crypto/include -I/tmp/k3-helper-lm3-218-20261225-218/pkgs-case-trial3/crypto/include/sodium -I/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include -I/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium -I/mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/cjson
+LIBS= /usr/lib/x86_64-linux-gnu/libatomic.so.1.2.0 -lm
+LMX_CSOURCES= /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/sodium/core.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/sodium/runtime.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/sodium/utils.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/sodium/version.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/sodium/codecs.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/randombytes/randombytes.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/randombytes/sysrandom/randombytes_sysrandom.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_verify/verify.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/xchacha20poly1305/aead_xchacha20poly1305.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/chacha20/stream_chacha20.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/chacha20/ref/chacha20_ref.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/crypto_stream.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_core/hchacha20/core_hchacha20.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/crypto_onetimeauth.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/poly1305/onetimeauth_poly1305.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_onetimeauth/poly1305/donna/poly1305_donna.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_generichash/crypto_generichash.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_generichash/blake2b/generichash_blake2.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_generichash/blake2b/ref/blake2b-ref.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_generichash/blake2b/ref/blake2b-compress-ref.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_generichash/blake2b/ref/generichash_blake2b.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_pwhash/crypto_pwhash.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_pwhash/argon2/argon2.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_pwhash/argon2/argon2-core.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_pwhash/argon2/argon2-encoding.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_pwhash/argon2/argon2-fill-block-ref.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_pwhash/argon2/blake2b-long.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_pwhash/argon2/pwhash_argon2id.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_pwhash/argon2/pwhash_argon2i.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis128l/aead_aegis128l.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis128l/aegis128l_soft.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis256/aead_aegis256.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_aead/aegis256/aegis256_soft.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_ipcrypt/crypto_ipcrypt.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_ipcrypt/ipcrypt_soft.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_scalarmult/crypto_scalarmult.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_scalarmult/curve25519/scalarmult_curve25519.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_scalarmult/curve25519/ref10/x25519_ref10.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/salsa20/stream_salsa20.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/salsa20/ref/salsa20_ref.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_stream/xsalsa20/stream_xsalsa20.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_core/hsalsa20/core_hsalsa20.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_core/hsalsa20/ref2/core_hsalsa20_ref2.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_core/salsa/ref/core_salsa_ref.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_core/softaes/softaes.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_core/ed25519/ref10/ed25519_ref10.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha256/cp/hash_sha256_cp.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/crypto_hash/sha256/hash_sha256.c /mnt/c/Nyasha_Planet/LMX/third_party/lmx_c99_compact/vendor/cjson/cJSON.c
+tcc exit 0
+BUILT: /tmp/k3-helper-lm3-218-20261225-218/case-trial3/product/lmx

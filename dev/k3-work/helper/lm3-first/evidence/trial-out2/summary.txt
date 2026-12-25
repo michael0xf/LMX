@@ -1,0 +1,11 @@
+== check, clean tree
+python: spec manifest stale: 0 [] (exit 0, 2.090 s)
+lm3:    spec manifest stale: 0 []| (last line: 0, exit 0, 52.374 s)
+== check, stale tree
+python: spec manifest stale: 1 ['ARRAY_EXPRESSIONS.en.md'] (exit 1, 4.550 s)
+lm3:    spec manifest stale: 1 ['ARRAY_EXPRESSIONS.en.md']| (last line: 1, exit 0, 36.821 s)
+== fix, stale tree (manifest bytes)
+python: spec manifest stale: 1 ['ARRAY_EXPRESSIONS.en.md'] (exit 0, 4.272 s)
+lm3:    spec manifest stale: 1 ['ARRAY_EXPRESSIONS.en.md']| (last line: 0, exit 0, 72.296 s)
+manifest after fix: DIFFERENT
+/tmp/k3-trial/fixpy/docs/spec/ARCHIVE_MANIFEST.json /tmp/k3-trial/fixlm3/docs/spec/ARCHIVE_MANIFEST.json differ: byte 1651, line 36

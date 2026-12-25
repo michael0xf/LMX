@@ -4923,6 +4923,18 @@ immutable:
                         callee := (cast: (@KernelLmx) aimed_method)
                 # `linear(x)` is x where the program has no method of that name visible: the Reader has grouped the operators of its level left to right
                 # (LMX_semantics :646, LMX_grammar :768), and a method of the program's own is stronger than the word
+                # `sys.name(identifier)`: the bytes of the written word, which is not looked up (LMX_semantics 13.8)
+                if: (callee = 0 || callee\parent = 0) && Printer\arena_name_word\equals(arena word "sys.name") != 0 && length(holder) = 1U && Printer\arena_place\field(arena (cast: (@@) holder\storage)) = Printer\field\atom
+                    said :@KernelLmx Names\arena_slot\lookup(arena (cast: (@@) holder\storage))
+                    of_one :@KernelLmx Builder\arena_type_count\pointers(arena Literal\arena_spelled\system(arena "char") 1U 0)
+                    if: said = 0 || of_one = 0
+                        return: Interpreter\flows\memory
+                    state\answer\state := Static\states\known
+                    state\answer\negative := 0
+                    state\answer\floating := 0
+                    state\answer\type := of_one
+                    state\answer\magnitude := (cast: (ulonglong) (cast: (uintptr_t) said\storage))
+                    return: Interpreter\flows\next
                 if: (callee = 0 || callee\parent = 0) && Printer\arena_name_word\equals(arena word "linear") != 0 && length(holder) = 1U
                     return: Interpreter\state_slot_to_int\computed(state (cast: (@@) holder\storage))
                 # a call of C whose value is taken (kernel/native_rows.lm2)
@@ -6946,6 +6958,19 @@ immutable:
                     marker :int 0
                     if: what = Builder\cells\declaration
                         marker := Interpreter\state_group_label_marker_to_int\is_type(state group Names\arena_slot\lookup(arena cells + at))
+                    if: what = Builder\cells\declaration && marker != 0
+                        of_call :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                        joined :@KernelLmx Interpreter\state_group_label_from_count_present_to_ref_lmx\common(state group of_call from count present)
+                        if: joined != 0
+                            lmx_type :@KernelLmx Interpreter\state_word_to_ref_lmx\typed(state Names\arena_bytes_count\intern(arena "lmx" 3U))
+                            joined_record :@byte Records\arena_description_source\write(arena lmx_type (cast: (@) @joined))
+                            if: joined_record != 0
+                                declared_flow :int Interpreter\state_slot_name_record_to_int\declare(state cells + at of_call joined_record)
+                                if: declared_flow != Interpreter\flows\next
+                                    return: declared_flow
+                                ---
+                            ---
+                        ---
                     if: what = Builder\cells\declaration && marker = 0
                         offered :size_t count
                         if: present != 0 && taken@ < count
@@ -6980,6 +7005,10 @@ immutable:
                                     return: Interpreter\state_rule_to_int\refuse(state "a written number with a fraction is decimal, which the interpreter does not hold yet")
                                 of_block := Static\arena_negative_magnitude_to_ref_lmx\holding(arena brought\negative brought\magnitude)
                             marker_word :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                            told_block :@@ Interpreter\frame_name_to_ref_ref\place(arena state\frame marker_word)
+                            if: told_block != 0
+                                of_block := (cast: (@@KernelLmx) told_block@)@
+                            ---
                             of_type :@KernelLmx Interpreter\state_word_to_ref_lmx\typed(state Names\arena_bytes_count\intern(arena "lmx" 3U))
                             marked :@byte Records\arena_description_source\write(arena of_type (cast: (@) @of_block))
                             of_group :@@ (cast: (@@) state\frame\group\storage)
@@ -7011,6 +7040,71 @@ immutable:
                             state\frame\type := Interpreter\state_slot_to_ref_lmx\spelled(state (cast: (@@) answers\storage))
                     at := at + 1U
                 return: Interpreter\flows\next
+        ---
+        # the TYPE that the arguments at the group's inputs of the TYPE label give together: the typed ones', else the written numbers'; 0 where none stands at such an input,
+        # or they have no common TYPE
+        state_group_label_from_count_present_to_ref_lmx:
+            state :@InterpreterState
+            group :@KernelLmx
+            label :@KernelLmx
+            from :size_t
+            count :size_t
+            present :@byte
+            return: @KernelLmx
+            common:
+                arena :@KernelArena state\arena
+                joining :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
+                if: joining = 0 || label = 0
+                    return: 0
+                cells :@@ (cast: (@@) group\storage)
+                typed :@KernelLmx 0
+                bare :@KernelLmx 0
+                over :size_t 0U
+                while: over < length(group)
+                    names_of :@KernelLmx 0
+                    alone :@KernelLmx 0
+                    if: Builder\list_place_to_int\cell(state\list cells + over) = Builder\cells\declaration
+                        declared :@KernelLmx 0
+                        head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena cells + over @declared)
+                        if: head = label
+                            alone := declared
+                        ---
+                    else:
+                        if: Printer\arena_place\field(arena cells + over) = Printer\field\frame && Names\arena_slot\lookup(arena cells + over) = label
+                            names_of := (cast: (@KernelLmx) (cells + over)@)
+                        ---
+                    one :size_t 0U
+                    of_one :size_t 0U
+                    if: alone != 0
+                        of_one := 1U
+                    else:
+                        if: names_of != 0
+                            of_one := length(names_of)
+                        ---
+                    while: one < of_one
+                        name :@KernelLmx alone
+                        if: names_of != 0
+                            name := Interpreter\state_block_to_ref_lmx\named(state (cast: (@@) names_of\storage) + one)
+                        if: name != 0
+                            position :size_t Interpreter\state_group_label_to_size_t\position(state group name)
+                            if: position < count && (present = 0 || present[position] != 0)
+                                value :@StaticValue state\values + from + position
+                                if: value\type != 0
+                                    typed := Walk\state_auto_common_to_ref_lmx\merged(joining typed value\type)
+                                    if: typed = 0
+                                        return: 0
+                                    ---
+                                else:
+                                    if: value\floating = 0
+                                        bare := Walk\state_auto_common_to_ref_lmx\merged(joining bare Static\arena_negative_magnitude_to_ref_lmx\holding(arena value\negative value\magnitude))
+                                    ---
+                                ---
+                            ---
+                        one := one + 1U
+                    over := over + 1U
+                if: typed != 0
+                    return: typed
+                return: bare
         ---
         # the names of a block whose head is an Array TYPE, each with its written list, with another Array, or with nothing
         state_holder_type_to_int:
@@ -7222,6 +7316,11 @@ immutable:
                             return: Interpreter\state_rule_to_int\refuse(state "a written number with a fraction is decimal, which the interpreter does not hold yet")
                         given\type := Static\arena_negative_magnitude_to_ref_lmx\holding(state\arena given\negative given\magnitude)
                     kind := given\type
+                    # the TYPE of the call, where its arguments gave one together
+                    told_alone :@@ Interpreter\frame_name_to_ref_ref\place(state\arena state\frame head)
+                    if: told_alone != 0
+                        kind := (cast: (@@KernelLmx) told_alone@)@
+                    ---
                     # the marker itself, `T`, holds the TYPE that came
                     of_type :@KernelLmx Interpreter\state_word_to_ref_lmx\typed(state Names\arena_bytes_count\intern(state\arena "lmx" 3U))
                     marked :@byte Records\arena_description_source\write(state\arena of_type (cast: (@) @kind))

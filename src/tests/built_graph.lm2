@@ -1,0 +1,19 @@
+# a graph is built from a document by the kernel's Builder and used: the method named graph builds, it reads no running root (own)
+include: "<stddef.h>"
+
+BuiltGraph:
+    import: @layout
+    return: int
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        document :@P0Document Reader\arena_source_count\read(arena "x: 1\n" 5U)
+        if: document = 0 || document\root = 0
+            return: 1
+        if: Builder\arena_root\graph(arena document\root) != 0
+            return: 2
+        n :size_t length(document\root)
+        Document\document\close(document)
+        if: n = 0U
+            return: 3
+        return: 0
+end: BuiltGraph

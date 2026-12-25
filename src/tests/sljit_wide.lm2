@@ -607,7 +607,11 @@ SljitWide:
         if: group_addressed = 0
             return: 200
         code_addressed :@ SljitEmit\method\compile(group_addressed, SljitEmit\node_word\named(group_addressed "addressed"), @fault)
-        if: code_addressed != 0 || fault != 15
+        # the address of an element is written now (design slice 3): the code gives what the C of the program gives
+        if: code_addressed = 0 || fault != 0
+            return: 201
+        f_addressed :@S_backed code_addressed
+        if: f_addressed(ours + 2, 1) != Probe\g_addressed\addressed(theirs + 2, 1)
             return: 201
         fault := 0
         group_diffed :@KernelLmx SljitEmit\node_word\named(probe "g_diffed")

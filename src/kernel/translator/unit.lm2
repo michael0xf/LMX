@@ -2277,6 +2277,29 @@ immutable:
                 LowerOut\text_to_int\release(made)
                 return: 0
         ---
+        # 1 where the module named by the first `size` bytes of key is a method itself: it holds a `return:` of its own
+        state_text_size_to_int:
+            state :@WalkState
+            key :@char
+            size :size_t
+            return: int
+            method_module:
+                arena :@KernelArena state\arena
+                named :@KernelLmx Names\arena_bytes_count\intern(arena key size)
+                if: named = 0
+                    return: 0
+                module :@KernelLmx Walk\state_name_to_ref_lmx\structure(state named)
+                if: module = 0
+                    return: 0
+                cells :@@ (cast: (@@) module\storage)
+                at :size_t 0U
+                while: at < length(module)
+                    head :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                    if: head != 0 && Printer\arena_name_word\equals(arena head "return") != 0
+                        return: 1
+                    at := at + 1U
+                return: 0
+        ---
         key_to_int:
             state :@WalkState
             key :@char
@@ -2306,8 +2329,9 @@ immutable:
                         return: 0
                     if: width = 3U && Memory\left_right_count\compare(key + at "tls" 3U) = 0
                         return: 0
-                    # the group `run` of a module is the program of a test module (its own top-level code), no code of the unit: its places stand with expressions that are no DATA
-                    if: width = 3U && Memory\left_right_count\compare(key + at "run" 3U) = 0
+                    # `run` of a module that is a method itself (it holds a `return:` beside it) is the body of that method, the program of a test module: no code of the unit, its places
+                    # stand with expressions that are no DATA. `run` of any other module is a method or a group like another (`F.run\status()`)
+                    if: width = 3U && Memory\left_right_count\compare(key + at "run" 3U) = 0 && Unit\state_text_size_to_int\method_module(state key at - 1U) != 0
                         return: 0
                     return: 1
                 first :size_t 0U

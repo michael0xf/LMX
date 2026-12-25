@@ -1,0 +1,41 @@
+# `T :lmx` is the common TYPE of the arguments at the inputs of the TYPE T (LMX_semantics, operator forms: «a common type from the available operands using the usual
+# rules, including literal conversions»): separate inputs and a block, with a written number and a double. An input converted by its own argument alone would divide
+# 7 as an int.
+include: "<stddef.h>"
+
+Half:
+    T :lmx
+    left :T
+    right :T
+    return: T
+    take:
+        return: left / 2 + right
+
+Sum:
+    T :lmx
+    T:
+        a
+        b
+        c
+    return: T
+    of:
+        return: a * b + c
+
+AutomaticCommon:
+    import: @layout
+    return: int
+    run:
+        h :double 0.5
+        r :double Half\take(7, h)
+        if: r != 4.0
+            return: 1
+        q :double Half\take(h, 7)
+        if: q != 7.25
+            return: 2
+        s :double Sum\of(2, h, 4)
+        if: s != 5.0
+            return: 3
+        t :int Sum\of(2, 3, 4)
+        if: t != 10
+            return: 4
+        return: 0

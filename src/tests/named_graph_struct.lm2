@@ -1,0 +1,16 @@
+# a method of the program named graph that returns a Structure of its own: own
+include: "<stddef.h>"
+
+NamedGraphStruct:
+    import: @layout
+    Box:
+        n :int 7
+    owner:
+        return: @KernelLmx
+        graph:
+            return: (cast: (@KernelLmx) @Box)
+    return: int
+    run:
+        b :@KernelLmx owner\graph()
+        return: (cast: (int) (b = 0))
+end: NamedGraphStruct

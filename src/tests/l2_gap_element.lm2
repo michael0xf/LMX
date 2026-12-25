@@ -1,0 +1,19 @@
+include: "<dirent.h>"
+include: "<string.h>"
+
+# The address of the first element of an Array field of a record of C, and an element of it read (L2-GAPS, mac, 25 December 2026)
+GapElement:
+    import: @layout
+    return: int
+    run:
+        entry :c.dirent sys.c\zero(c.dirent)
+        path :@char @entry\d_name[0]
+        if: path = 0
+            return: 1
+        c.strcpy(path "ab")
+        x :int (cast: (int) entry\d_name[1])
+        if: x != 98
+            return: 2
+        if: c.strlen(entry\d_name) != 2U
+            return: 3
+        return: 0

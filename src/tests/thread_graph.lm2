@@ -1,0 +1,12 @@
+# the Thread's own field graph is read: it holds the running root, the product must come out whole
+include: "<stddef.h>"
+
+ThreadGraph:
+    import: @layout
+    return: int
+    run:
+        thread :@KernelLmx Thread\ref_lmx\current()
+        fields :@ThreadFields (cast: (@ThreadFields) thread\storage)
+        root :@@ fields\graph
+        return: (cast: (int) (root = 0))
+end: ThreadGraph

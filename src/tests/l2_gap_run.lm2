@@ -1,0 +1,66 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+# A method named `run` of a module that is no method itself is called like another (L2-GAPS 4, mac, 25 December 2026): `run` is the program's entry only beside a
+# `return:` of its module
+GapFace:
+    run:
+        return: int
+        status:
+            return: 7
+GapRunRun:
+    import: @layout
+    return: int
+    run:
+        if: GapFace\run\status() != 7
+            return: 1
+        return: 0
+GapRunCase:
+    import: @layout
+    own_expected:
+        group_name :@char
+        method_name :@char
+        expected :ulonglong
+        return: int
+        # 1 where the interpreter gives the expected known value of the method of the program's own graph
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            group :@@ Walk\arena_named_to_ref_ref\found(arena graph Names\arena_bytes_count\find(arena group_name Memory\text\measure(group_name)))
+            if: group = 0
+                Platform\text\line("the group of the method is not in the program")
+                return: 0
+            method :@@ Walk\arena_named_to_ref_ref\found(arena (cast: (@KernelLmx) group@) Names\arena_bytes_count\find(arena method_name Memory\text\measure(method_name)))
+            if: method = 0
+                Platform\text\line("the method is not in its group")
+                return: 0
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena (cast: (@KernelLmx) group@) (cast: (@KernelLmx) method@) 0 value @rule 0 0)
+            # a turn of the run that ended (sys.endturn, or a stop of the Thread) is `ended`, never a value
+            if: arena\turn_ended != 0
+                flow := Interpreter\flows\ended
+            right :int (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            # a value with a sign is not the expected one, whatever its magnitude
+            if: right != 0 && value\negative != 0
+                right := 0
+                Platform\text\line("the value is negative")
+            if: right = 0
+                if: flow = Interpreter\flows\ended
+                    Platform\text\line("ended")
+                if: rule != 0
+                    Platform\text\line(rule)
+                if: rule = 0 && flow != Interpreter\flows\ended && value\negative = 0
+                    c.printf("no value of the expected one: flow %d, state %d, magnitude %llu, expected %llu\n" flow value\state value\magnitude expected)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        if: GapRunRun\run() != 0
+            return: 1
+        if: GapRunCase\own_expected\gives("GapRunRun" "run" 0ULL) = 0
+            return: 101
+        return: 0
+end: GapRunCase

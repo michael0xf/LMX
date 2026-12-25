@@ -1,0 +1,13 @@
+# the getter called by a method of the program's own: the closure over the calls carries the doubt up: whole
+include: "<stddef.h>"
+
+GetterThrough:
+    import: @layout
+    helper:
+        return: @KernelLmx
+        mine:
+            return: Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+    return: int
+    run:
+        return: (cast: (int) (helper\mine() = 0))
+end: GetterThrough

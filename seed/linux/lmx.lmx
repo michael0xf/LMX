@@ -7735,6 +7735,40 @@ immutable:
             asked: if(ops\ask_count = ops\ask_room, (wider :size_t 2U * ops\ask_room + 8U, grown :@size_t (cast((@size_t), Arena\arena_count_alignment\allocate(state\scratch, wider * sizeof(size_t), sys.alignof(size_t)))), if(grown = 0, (return(Reader\state_code_at_message\refuse(state, 1, 0U, "out of memory while building the graph")))), if(ops\ask_count != 0U, (Memory\destination_source_count\copy(grown, ops\asks, ops\ask_count * sizeof(size_t)))), ops\asks := grown, ops\ask_room := wider)) ops\asks[ops\ask_count] := at ops\ask_count := ops\ask_count + 1U return(0)
             # its colon came: the question mark waits no more, and the colon is noted
             parted: if(ops\ask_count != 0U, (ops\ask_count := ops\ask_count - 1U)) ops\part := at return(0)
+        state_sign_words_to_ref_char:
+            state :@ReadState
+            ops :@OperationList
+            at :size_t
+            return: @char
+            # the words `X` is no operator of LMX, for the sign X that stands at at in the text, when the table of the operations holds no sign X:
+            # X is the run of the operator characters at at (LMX_semantics.en.md:547: `==` itself is not an LMX operation); 0 where there is none
+            unknown:
+                arena :@KernelArena state\arena
+                signs :@char "=<>!+-*/%&|^~?:@"
+                text :@char state\text
+                backtick :@char "`"
+                tail :@char " is no operator of LMX"
+                run :size_t 0U
+                going :int 1
+                while: going != 0 && at + run < state\end (
+                    member :int 0,
+                    k :size_t 0U,
+                    while: signs[k] != 0 (if(signs[k] = text[at + run], (member := 1)), k := k + 1U),
+                    if: member = 0 (going := 0),
+                    if: member != 0 (run := run + 1U)
+                )
+                if: run = 0U (return(0))
+                name :@KernelLmx Names\arena_bytes_count\intern(arena, (text + at), run)
+                if: ops != 0 && Operations\list_name_to_ref_sign\row(ops, name) != 0 (return(0))
+                size :size_t run + Memory\text\measure(tail) + 3U
+                words :@char (cast((@char), Arena\arena_count_alignment\allocate(state\scratch, size, 1U)))
+                if: words = 0 (return(0))
+                Memory\destination_source_count\copy(words, backtick, 1U)
+                Memory\destination_source_count\copy(words + 1U, text + at, run)
+                Memory\destination_source_count\copy(words + run + 1U, backtick, 1U)
+                Memory\destination_source_count\copy(words + run + 2U, tail, Memory\text\measure(tail))
+                words[run + 2U + Memory\text\measure(tail)] := 0
+                return: words
         state_ops_to_int:
             state :@ReadState
             ops :@OperationList
@@ -7750,6 +7784,8 @@ immutable:
                 if: outcome = 3 (words := "the first branch of a conditional is absent")
                 if: outcome = 4 (words := "the second branch of a conditional is absent", if(ops != 0 && ops\part != 0U, (where := ops\part)))
                 if: outcome = 5 (words := "a colon with no question mark before it")
+                # a sign the table of the operations does not hold: its own words, `X` is no operator of LMX (LMX_semantics.en.md:547)
+                if: outcome != 1 && outcome != 2 && outcome != 3 && outcome != 4 && outcome != 5 (sign_words :@char Reader\state_sign_words_to_ref_char\unknown(state, ops, where), if(sign_words != 0, (words := sign_words)))
                 return: Reader\state_code_at_message\refuse(state, 200 + outcome, where, words)
         state_line_end_to_size_t:
             state :@ReadState
@@ -9601,9 +9637,11 @@ immutable:
                 marks :size_t 0U
                 word :@KernelLmx Builder\arena_slot_depth_to_ref_lmx\pointed(arena, cells + 1U, @marks)
                 # a name of the C door, `c.pthread_attr_t`, is no name of the lexical tree: no Structure bears it, and the declaration waits for none
-                if: word = 0 || marks = 0U || CDoor\arena_name_to_int\door(arena, word) != 0 (return(0))
+                if: word = 0 || marks = 0U (return(0))
                 zero :@KernelLmx Names\arena_slot\lookup(arena, cells + 2U)
                 if: zero = 0 || Printer\arena_name\composite(arena, zero) != 0 || length(zero) != 1U || ((cast((@char), zero\storage)))[0] != '0' (return(0))
+                # a field of DATA whose TYPE is a pointer to a TYPE of C (`x :@c.FILE 0`) holds a bare pointer, a record like `:@ 0`; a local of a method keeps its TYPE of C
+                if: CDoor\arena_name_to_int\door(arena, word) != 0 (above :@KernelLmx structure, while(above != 0 && above\parent != 0, (held_above :@ (cast((@), above)), if(UnitDeclarations\arena_slot_to_int\is_method(arena, @held_above) != 0 && Builder\arena_level_to_int\holds_method(arena, above) = 0, (return(0))), above := above\parent)), bare :@KernelLmx Types\arena_to_ref_lmx\pointer(arena), if(marks > 1U, (bare := Builder\arena_type_count\pointers(arena, bare, marks - 1U, 0))), if(bare = 0, (return(1))), held_bare :@byte Admission\arena_type_literal_negate\record(arena, bare, (cast((@byte), cells[2])), 0), if(held_bare = 0, (return(0))), slot@ := held_bare, if(Names\arena_slot_record\rename(arena, slot, declared) != 0, (return(1))), return(0))
                 target :@KernelLmx 0
                 level :@KernelLmx structure
                 while: level != 0 && target = 0 (
@@ -9727,6 +9765,505 @@ immutable:
                 found :@KernelLmx 0
                 while: here != 0 && found = 0 (found := Builder\arena_level_name_to_ref_lmx\only(arena, here, name), here := here\parent)
                 return: found
+        arena_cell_name_to_int:
+            arena :@KernelArena
+            cell :@KernelLmx
+            name :@KernelLmx
+            return: int
+            # 1 where cell, found under name, is a block that only declares, headed by a system TYPE word: none of its cells is a frame but a `:=` or a `return:` (a method is
+            # one); the twin, without the walk's state, of the walk's Walk state_frame_to_int declaring
+            declaring:
+                if: cell = 0 || name = 0 || length(name) = 0U (return(0))
+                # a head that begins with @ or [ writes a TYPE, a pointer or an Array; else it is a system TYPE word
+                first :char ((cast((@char), name\storage)))[0]
+                if: first != '@' && first != '[' && Types\arena_bytes_description\get(arena, (cast((@char), name\storage)), length(name)) = 0 (return(0))
+                held :@@ (cast((@@), cell\storage))
+                at :size_t 0U
+                while: at < length(cell) (kind :int Printer\arena_place\field(arena, held + at), member :@KernelLmx Names\arena_slot\lookup(arena, held + at), if(kind = Printer\field\frame && member != 0 && Printer\arena_name_word\equals(arena, member, "return") = 0 && Printer\arena_name_word\equals(arena, member, ":=") = 0, (return(0))), at := at + 1U)
+                return: 1
+        arena_include_to_int:
+            arena :@KernelArena
+            slot :@@
+            return: int
+            # 1 where the include line in slot names a C header, `include: "<name>"` (told by the `<` as the unit writer tells it): it supplies names of C alone
+            c_header:
+                if: Records\value\type_of((cast((@byte), slot@))) != Types\arena_to_ref_lmx\structure(arena) (return(0))
+                given :@KernelLmx (cast((@KernelLmx), slot@))
+                if: length(given) = 0U (return(0))
+                operand :@@ (cast((@@), given\storage))
+                if: operand@ = 0 (return(0))
+                kind :@KernelLmx Records\value\type_of((cast((@byte), operand@)))
+                if: kind != Types\arena_to_ref_lmx\characters(arena) && kind != Types\arena_to_ref_lmx\name(arena) && kind != Types\arena_to_ref_lmx\literal_spelling(arena) (return(0))
+                text :@KernelLmx (cast((@KernelLmx), operand@))
+                bytes :@char (cast((@char), text\storage))
+                at :size_t 0U
+                while: at < length(text) (if(bytes[at] = '<', (return(1))), at := at + 1U)
+                return: 0
+        arena_os_name_to_int:
+            arena :@KernelArena
+            slot :@@
+            levels :@BuilderLevels
+            name :@KernelLmx
+            return: int
+            # whether the `os:` in slot may supply name: a cell of one of its branches declares it, or a branch brings names (an import, a copy, a merge, an include of LMX
+            # text, a nested `os` that may); every branch is asked, whatever platform this runs on: the graph lies as written
+            supplies:
+                if: Records\value\type_of((cast((@byte), slot@))) != Types\arena_to_ref_lmx\structure(arena) (return(0))
+                branches :@KernelLmx (cast((@KernelLmx), slot@))
+                held :@@ (cast((@@), branches\storage))
+                at :size_t 0U
+                while: at < length(branches) (
+                    kind :int Printer\arena_place\field(arena, held + at),
+                    if: kind = Printer\field\comment || kind = Printer\field\skip (at := at + 1U, continue),
+                    if: Records\value\type_of((cast((@byte), held[at]))) != Types\arena_to_ref_lmx\structure(arena) (return(1)),
+                    branch :@KernelLmx (cast((@KernelLmx), held[at])),
+                    row :@BuilderLevel 0,
+                    if: levels != 0 (row := Builder\arena_levels_to_ref_row\get(arena, levels, branch)),
+                    if: row != 0 (
+                        spot :size_t Builder\row_name_to_size_t\place(row, name),
+                        if: row\names[spot] != 0 || row\composed != 0 || row\import_count != 0U || row\included != 0 (return(1)),
+                        n :size_t 0U,
+                        while: n < row\os_count (if(Builder\arena_os_name_to_int\supplies(arena, (cast((@@), row\os_slots[n])), levels, name) != 0, (return(1))), n := n + 1U),
+                        at := at + 1U,
+                        continue
+                    ),
+                    # the branch as a level: a name under one of its modifier groups, a copy, a merge, a nested `os` that may supply it
+                    inner_found :@KernelLmx 0,
+                    inner_matches :size_t 0U,
+                    inner_reason :int 0,
+                    Builder\arena_scope_cells_to_int\scanned(arena, branch, name, @inner_found, @inner_matches, @inner_reason),
+                    if: inner_matches != 0U || inner_reason != 0 (return(1)),
+                    cells :@@ (cast((@@), branch\storage)),
+                    i :size_t 0U,
+                    while: i < length(branch) (label :@KernelLmx Names\arena_slot\lookup(arena, cells + i), if(label != 0, (if(label = name || Walk\lmx_text_to_int\among(label, "import") != 0, (return(1))), if(Walk\lmx_text_to_int\among(label, "include") != 0 && Builder\arena_include_to_int\c_header(arena, cells + i) = 0, (return(1))))), i := i + 1U),
+                    at := at + 1U
+                )
+                return: 0
+        arena_scope_cells_to_int:
+            arena :@KernelArena
+            body :@KernelLmx
+            name :@KernelLmx
+            found :@@KernelLmx
+            matches :@size_t
+            reason :@int
+            return: int
+            # the cells of one level, or of a modifier group standing in it: the Structures that bear name are counted into matches, a composition that may supply it into reason.
+            # A modifier group (`immutable:`, `const:`) holds declarations of the level, as the translator's level takes them
+            scanned:
+                cells :@@ (cast((@@), body\storage))
+                at :size_t 0U
+                while: at < length(body) (label :@KernelLmx Names\arena_slot\lookup(arena, cells + at), if(label != 0, (if(reason@ = 0 && Walk\lmx_text_to_int\among(label, "copy merge") != 0, (reason@ := 2)), if(reason@ = 0 && Walk\lmx_text_to_int\among(label, "os") != 0 && Builder\arena_os_name_to_int\supplies(arena, cells + at, 0, name) != 0, (reason@ := 3)), kind :int Printer\arena_place\field(arena, cells + at), if((kind = Printer\field\frame || kind = Printer\field\group) && Records\value\type_of((cast((@byte), cells[at]))) = Types\arena_to_ref_lmx\structure(arena), (inner :@KernelLmx (cast((@KernelLmx), cells[at])), if(label = name && Builder\arena_cell_name_to_int\declaring(arena, inner, name) = 0, (found@ := inner, matches@ := matches@ + 1U)), if(label != name && Modifiers\arena_name_to_int\modifier(arena, label) != 0, (Builder\arena_scope_cells_to_int\scanned(arena, inner, name, found, matches, reason))))))), at := at + 1U)
+                return: 0
+        arena_root_cells_to_int:
+            arena :@KernelArena
+            root :@KernelLmx
+            name :@KernelLmx
+            found :@@KernelLmx
+            matches :@size_t
+            return: int
+            # THE AUTHOR'S DOT RULE (LMX_blog/2026-12-25-package-with-the-dot-is-never-hidden.md): a name without the dot is looked up among the text's own declarations and what
+            # `import` exposes, a name with the dot among what is connected, and nothing hides it. For a PROGRAM's text the kernel's cells are connected things: it does not see
+            # their names without the dot (the words of the language and the modifiers apart); so of two of one name at the root its own is the one candidate
+            seen_by_program:
+                cells :@@ (cast((@@), root\storage))
+                at :size_t arena\system_end
+                if: matches@ > 1U (
+                    own :@KernelLmx 0,
+                    count :size_t 0U,
+                    while: at < length(root) (if(Names\arena_slot\lookup(arena, cells + at) = name && cells[at] != 0 && Records\value\type_of((cast((@byte), cells[at]))) = Types\arena_to_ref_lmx\structure(arena), (own := (cast((@KernelLmx), cells[at])), count := count + 1U)), at := at + 1U),
+                    if: count = 1U (found@ := own, matches@ := 1U)
+                )
+                if: matches@ != 1U || Walk\lmx_text_to_int\among(name, "layout sys tls prototype include import end os external Thread Message") != 0 || Modifiers\arena_name_to_int\modifier(arena, name) != 0 (return(0))
+                top :@KernelLmx found@
+                while: top\parent != 0 && top\parent != root (top := top\parent)
+                k :size_t 0U
+                while: k < arena\system_end && k < length(root) (if((cast((@byte), cells[k])) = (cast((@byte), top)), (found@ := 0, matches@ := 0U, return(0))), k := k + 1U)
+                return: 0
+        arena_asker_to_int:
+            arena :@KernelArena
+            level :@KernelLmx
+            at :size_t
+            return: int
+            # 1 where the place, the cell number at of level, is of the kernel's text: it stands in the root before the kernel's end (system_end), or under a cell that does;
+            # and where no end is told. at counts only where level is the root itself
+            systems:
+                if: arena\system_end = 0U (return(1))
+                if: level = 0 (return(0))
+                if: level\parent = 0 (return((cast((int), (at < arena\system_end)))))
+                top_of :@KernelLmx level
+                while: top_of\parent\parent != 0 (top_of := top_of\parent)
+                around :@KernelLmx top_of\parent
+                held :@@ (cast((@@), around\storage))
+                i :size_t 0U
+                while: i < arena\system_end && i < length(around) (if((cast((@byte), held[i])) = (cast((@byte), top_of)), (return(1))), i := i + 1U)
+                return: 0
+        arena_import_name_to_int:
+            arena :@KernelArena
+            level :@KernelLmx
+            levels :@BuilderLevels
+            name :@KernelLmx
+            found :@@KernelLmx
+            matches :@size_t
+            reason :@int
+            return: int
+            # what the `import:` cells of level expose under name, taken one operand at a time, in the order written
+            brings:
+                cells :@@ (cast((@@), level\storage))
+                at :size_t 0U
+                while: at < length(level) (label :@KernelLmx Names\arena_slot\lookup(arena, cells + at), if(label != 0 && length(label) = 6U && Records\value\type_of((cast((@byte), cells[at]))) = Types\arena_to_ref_lmx\structure(arena) && Printer\arena_name_word\equals(arena, label, "import") != 0, (
+                    given :@KernelLmx (cast((@KernelLmx), cells[at])),
+                    operands :@@ (cast((@@), given\storage)),
+                    k :size_t 0U,
+                    while: k < length(given) (Builder\arena_operand_name_to_int\taken(arena, level, operands + k, levels, name, found, matches, reason), k := k + 1U)
+                )), at := at + 1U)
+                return: 0
+        arena_operand_owner_to_ref_lmx:
+            arena :@KernelArena
+            level :@KernelLmx
+            slot :@@
+            levels :@BuilderLevels
+            told :@int
+            return: @KernelLmx
+            # THE SOURCE of one operand of an `import` written at level: today the word of the operand, found at the root of the tree, as the translator's exposure finds it
+            # (when a source becomes a path written at that place, this function alone answers it). told: 0, or 1 for a package's `K.*`, or 4 where no source is told here
+            source:
+                told@ := 0
+                word :@KernelLmx Names\arena_slot\lookup(arena, slot)
+                if: word = 0 (return(0))
+                if: Printer\arena_name_word\equals(arena, word, "@") != 0 && Records\value\type_of((cast((@byte), slot@))) = Types\arena_to_ref_lmx\structure(arena) (prefixed :@KernelLmx (cast((@KernelLmx), slot@)), if(length(prefixed) != 1U, (return(0))), word := Names\arena_slot\lookup(arena, (cast((@@), prefixed\storage))))
+                else:
+                    ats :size_t Builder\word\ats(word)
+                    kept :size_t length(word)
+                    if: kept > 2U && ((cast((@char), word\storage)))[kept - 1U] = '*' && ((cast((@char), word\storage)))[kept - 2U] = '.' (kept := kept - 2U, told@ := 1)
+                    else: if(ats = 0U, (return(0)))
+                    if: ats >= kept (return(0))
+                    word := Names\arena_bytes_count\intern(arena, (cast((@char), word\storage)) + ats, kept - ats)
+                if: word = 0 (return(0))
+                top :@KernelLmx level
+                while: top\parent != 0 (top := top\parent)
+                row :@BuilderLevel 0
+                if: levels != 0 (row := Builder\arena_levels_to_ref_row\get(arena, levels, top))
+                at :size_t 0U
+                if: row != 0 (
+                    at := Builder\row_name_to_size_t\place(row, word),
+                    if: row\names[at] != 0 (
+                        if: row\matches[at] = 1U (return((cast((@KernelLmx), row\held[at])))),
+                        if: row\resolved[at] != 0 (
+                            # the list itself, kept beside a word, says that the walk found no source of it. Right for a pass over a tree that is read whole, as the translator's is. A BUILDER's
+                            # pass grows the tree under its modifier blocks without changing the root's length or storage, so before it asks here it keeps no failure, or drops the
+                            # lists at any growth of the tree; a source that was found may be kept always
+                            if: (cast((@), row\resolved[at])) = (cast((@), row)) (told@ := 4, return(0)),
+                            return: (cast((@KernelLmx), row\resolved[at]))
+                        )
+                    )
+                )
+                root_slot :@@ Walk\arena_named_to_ref_ref\found(arena, top, word)
+                if: root_slot = 0 || Records\value\type_of((cast((@byte), root_slot@))) != Types\arena_to_ref_lmx\structure(arena) (told@ := 4, if(row != 0, (Builder\row_name_cell_to_int\kept(row, word, (cast((@KernelLmx), row))))), return(0))
+                owner :@KernelLmx (cast((@KernelLmx), root_slot@))
+                if: row != 0 (Builder\row_name_cell_to_int\kept(row, word, owner))
+                return: owner
+        arena_operand_name_to_int:
+            arena :@KernelArena
+            level :@KernelLmx
+            slot :@@
+            levels :@BuilderLevels
+            name :@KernelLmx
+            found :@@KernelLmx
+            matches :@size_t
+            reason :@int
+            return: int
+            # one operand of an import: the Structures of name that its source holds, under its modifiers too. A source that is not told here, and a package's `K.*`
+            # that holds the name, make the answer «not static» (4)
+            taken:
+                told :int 0
+                owner :@KernelLmx Builder\arena_operand_owner_to_ref_lmx\source(arena, level, slot, levels, @told)
+                if: owner = 0 (if(told = 4, (reason@ := 4)), return(0))
+                held :@KernelLmx 0
+                count :size_t 0U
+                inner :@BuilderLevel 0
+                if: levels != 0 (inner := Builder\arena_levels_to_ref_row\get(arena, levels, owner))
+                if: inner != 0 (spot :size_t Builder\row_name_to_size_t\place(inner, name), if(inner\names[spot] != 0, (held := (cast((@KernelLmx), inner\held[spot])), count := inner\matches[spot])))
+                else:
+                    ignored :int 0
+                    Builder\arena_scope_cells_to_int\scanned(arena, owner, name, @held, @count, @ignored)
+                if: count = 0U (return(0))
+                if: told = 1 (reason@ := 4, return(0))
+                if: found@ = 0 (found@ := held, matches@ := count)
+                else: if((found@) != held, (matches@ := matches@ + count))
+                return: 0
+        arena_to_ref_levels:
+            arena :@KernelArena
+            return: @BuilderLevels
+            # the lists of the levels for F, of one pass: 0 where memory is short (F scans then)
+            open:
+                made :@BuilderLevels (cast((@BuilderLevels), Memory\count_size\allocate(1U, sizeof(BuilderLevels))))
+                if: made != 0 (Memory\destination_value_count\fill(made, 0, sizeof(BuilderLevels)))
+                return: made
+        levels_to_int:
+            levels :@BuilderLevels
+            return: int
+            close:
+                if: levels = 0 (return(0))
+                at :size_t 0U
+                while: at < levels\slots (Builder\row_to_int\release((cast((@BuilderLevel), levels\rows[at]))), at := at + 1U)
+                Memory\address\free(levels\rows)
+                Memory\address\free(levels)
+                return: 0
+        row_to_int:
+            row :@BuilderLevel
+            return: int
+            release: if(row = 0, (return(0))) Memory\address\free(row\names) Memory\address\free(row\held) Memory\address\free(row\matches) Memory\address\free(row\resolved) Memory\address\free(row\places) Memory\address\free(row\os_slots) Memory\address\free(row\import_slots) Memory\address\free(row) return(0)
+        row_name_to_size_t:
+            row :@BuilderLevel
+            name :@KernelLmx
+            return: size_t
+            # the place of name in the table of the level: its entry, or the empty one where it would stand
+            place:
+                at :size_t Names\address_to_size_t\hash((cast((@), name))) & (row\buckets - 1U)
+                while: row\names[at] != 0 && (cast((@KernelLmx), row\names[at])) != name (at := (at + 1U) & (row\buckets - 1U))
+                return: at
+        row_name_to_int:
+            row :@BuilderLevel
+            name :@KernelLmx
+            return: int
+            # a name that the level declares as a place. 1 where memory is short
+            placed:
+                if: (row\used + 1U) * 2U >= row\buckets (if(Builder\row_to_int_wide\grow(row) != 0, (return(1))))
+                mark :size_t Builder\row_name_to_size_t\place(row, name)
+                if: row\names[mark] = 0 (row\names[mark] := (cast((@), name)), row\used := row\used + 1U)
+                row\places[mark] := 1U
+                return: 0
+            # a name that a cell of the level itself bears, of whatever kind: an entry of the table. 1 where memory is short
+            labelled:
+                if: (row\used + 1U) * 2U >= row\buckets (if(Builder\row_to_int_wide\grow(row) != 0, (return(1))))
+                spot :size_t Builder\row_name_to_size_t\place(row, name)
+                if: row\names[spot] = 0 (row\names[spot] := (cast((@), name)), row\used := row\used + 1U)
+                return: 0
+        row_name_cell_to_int:
+            row :@BuilderLevel
+            name :@KernelLmx
+            cell :@KernelLmx
+            return: int
+            # the source of an import that the root's walk found, kept beside its word; the entry counts no Structure of the level. Where memory is short nothing is kept
+            kept:
+                if: (row\used + 1U) * 2U >= row\buckets (if(Builder\row_to_int_wide\grow(row) != 0, (return(1))))
+                spot :size_t Builder\row_name_to_size_t\place(row, name)
+                if: row\names[spot] = 0 (row\names[spot] := (cast((@), name)), row\used := row\used + 1U)
+                row\resolved[spot] := (cast((@), cell))
+                return: 0
+            # one Structure of the name more: the cell kept is the last one met, as the scan keeps it. 1 where memory is short
+            put:
+                if: (row\used + 1U) * 2U >= row\buckets (if(Builder\row_to_int_wide\grow(row) != 0, (return(1))))
+                at :size_t Builder\row_name_to_size_t\place(row, name)
+                if: row\names[at] = 0 (row\names[at] := (cast((@), name)), row\used := row\used + 1U)
+                row\held[at] := (cast((@), cell))
+                row\matches[at] := row\matches[at] + 1U
+                return: 0
+        row_to_int_wide:
+            row :@BuilderLevel
+            return: int
+            grow:
+                wide :size_t 16U
+                if: row\buckets != 0U (wide := row\buckets * 2U)
+                names :@@ (cast((@@), Memory\count_size\allocate(wide, sizeof(@))))
+                held :@@ (cast((@@), Memory\count_size\allocate(wide, sizeof(@))))
+                matches :@size_t (cast((@size_t), Memory\count_size\allocate(wide, sizeof(size_t))))
+                resolved :@@ (cast((@@), Memory\count_size\allocate(wide, sizeof(@))))
+                places :@size_t (cast((@size_t), Memory\count_size\allocate(wide, sizeof(size_t))))
+                if: names = 0 || held = 0 || matches = 0 || resolved = 0 || places = 0 (Memory\address\free(resolved), Memory\address\free(places), Memory\address\free(names), Memory\address\free(held), Memory\address\free(matches), return(1))
+                Memory\destination_value_count\fill(names, 0, wide * sizeof(@))
+                Memory\destination_value_count\fill(held, 0, wide * sizeof(@))
+                Memory\destination_value_count\fill(matches, 0, wide * sizeof(size_t))
+                old_names :@@ row\names
+                old_held :@@ row\held
+                old_matches :@size_t row\matches
+                old_resolved :@@ row\resolved
+                old_places :@size_t row\places
+                old_wide :size_t row\buckets
+                row\names := names
+                row\held := held
+                row\matches := matches
+                row\resolved := resolved
+                row\places := places
+                row\buckets := wide
+                at :size_t 0U
+                while: at < old_wide (if(old_names[at] != 0, (to :size_t Builder\row_name_to_size_t\place(row, (cast((@KernelLmx), old_names[at]))), row\names[to] := old_names[at], row\held[to] := old_held[at], row\matches[to] := old_matches[at], row\resolved[to] := old_resolved[at], row\places[to] := old_places[at])), at := at + 1U)
+                Memory\address\free(old_names)
+                Memory\address\free(old_held)
+                Memory\address\free(old_matches)
+                Memory\address\free(old_resolved)
+                Memory\address\free(old_places)
+                return: 0
+        row_slot_to_int:
+            row :@BuilderLevel
+            slot :@@
+            return: int
+            # one more of the cells that are asked again by the name. 1 where memory is short
+            keep_os:
+                if: row\os_count = row\os_room (wide :size_t row\os_room * 2U + 4U, made :@@ (cast((@@), Memory\count_size\allocate(wide, sizeof(@)))), if(made = 0, (return(1))), old :@@ row\os_slots, if(row\os_count != 0U, (Memory\destination_source_count\copy(made, old, row\os_count * sizeof(@)))), Memory\address\free(old), row\os_slots := made, row\os_room := wide)
+                held :@@ row\os_slots
+                held[row\os_count] := (cast((@), slot))
+                row\os_count := row\os_count + 1U
+                return: 0
+            keep_imported:
+                if: row\import_count = row\import_room (wide :size_t row\import_room * 2U + 4U, made :@@ (cast((@@), Memory\count_size\allocate(wide, sizeof(@)))), if(made = 0, (return(1))), old :@@ row\import_slots, if(row\import_count != 0U, (Memory\destination_source_count\copy(made, old, row\import_count * sizeof(@)))), Memory\address\free(old), row\import_slots := made, row\import_room := wide)
+                held :@@ row\import_slots
+                held[row\import_count] := (cast((@), slot))
+                row\import_count := row\import_count + 1U
+                return: 0
+        arena_row_to_int:
+            arena :@KernelArena
+            row :@BuilderLevel
+            body :@KernelLmx
+            return: int
+            # the cells of the level, or of a modifier group in it, into its list: what the scan (arena_scope_cells_to_int) reads of them, and the `import:` cells of the level itself
+            fill:
+                cells :@@ (cast((@@), body\storage))
+                at :size_t 0U
+                while: at < length(body) (label :@KernelLmx Names\arena_slot\lookup(arena, cells + at), if(label != 0, (if(Walk\lmx_text_to_int\among(label, "copy merge") != 0, (row\composed := 1)), if(Walk\lmx_text_to_int\among(label, "os") != 0, (if(Builder\row_slot_to_int\keep_os(row, cells + at) != 0, (return(1))))), if(body = row\level && length(label) = 6U && Printer\arena_name_word\equals(arena, label, "import") != 0 && Records\value\type_of((cast((@byte), cells[at]))) = Types\arena_to_ref_lmx\structure(arena), (if(Builder\row_slot_to_int\keep_imported(row, cells + at) != 0, (return(1))))), if(body = row\level, (if(Builder\row_name_to_int\labelled(row, label) != 0, (return(1))), if(Walk\lmx_text_to_int\among(label, "include") != 0 && Builder\arena_include_to_int\c_header(arena, cells + at) = 0, (row\included := 1)))), kind :int Printer\arena_place\field(arena, cells + at), if(kind = Printer\field\declaration || kind = Printer\field\record, (if(Builder\row_name_to_int\placed(row, label) != 0, (return(1))))), if((kind = Printer\field\frame || kind = Printer\field\group) && Records\value\type_of((cast((@byte), cells[at]))) = Types\arena_to_ref_lmx\structure(arena), (inner :@KernelLmx (cast((@KernelLmx), cells[at])), if(Builder\arena_cell_name_to_int\declaring(arena, inner, label) = 0, (if(Builder\row_name_cell_to_int\put(row, label, inner) != 0, (return(1))))), if(Modifiers\arena_name_to_int\modifier(arena, label) != 0, (if(Builder\arena_row_to_int\fill(arena, row, inner) != 0, (return(1))))))))), at := at + 1U)
+                return: 0
+        arena_levels_to_ref_row:
+            arena :@KernelArena
+            levels :@BuilderLevels
+            level :@KernelLmx
+            return: @BuilderLevel
+            # the list of level: the one that stands, while the level has the length and the storage it was made for; else made anew. 0 where memory is short
+            get:
+                if: (levels\used + 1U) * 2U >= levels\slots (
+                    wide :size_t 32U,
+                    if: levels\slots != 0U (wide := levels\slots * 2U),
+                    rows :@@ (cast((@@), Memory\count_size\allocate(wide, sizeof(@)))),
+                    if: rows = 0 (return(0)),
+                    Memory\destination_value_count\fill(rows, 0, wide * sizeof(@)),
+                    k :size_t 0U,
+                    while: k < levels\slots (moved :@BuilderLevel (cast((@BuilderLevel), levels\rows[k])), if(moved != 0, (to :size_t Names\address_to_size_t\hash((cast((@), moved\level))) & (wide - 1U), while(rows[to] != 0, (to := (to + 1U) & (wide - 1U))), rows[to] := (cast((@), moved)))), k := k + 1U),
+                    Memory\address\free(levels\rows),
+                    levels\rows := rows,
+                    levels\slots := wide
+                )
+                at :size_t Names\address_to_size_t\hash((cast((@), level))) & (levels\slots - 1U)
+                row :@BuilderLevel (cast((@BuilderLevel), levels\rows[at]))
+                while: row != 0 && row\level != level (at := (at + 1U) & (levels\slots - 1U), row := (cast((@BuilderLevel), levels\rows[at])))
+                if: row != 0 && row\made_length = length(level) && row\storage = (cast((@), level\storage)) (return(row))
+                if: row = 0 (levels\used := levels\used + 1U)
+                else: Builder\row_to_int\release(row) levels\rows[at] := 0
+                row := (cast((@BuilderLevel), Memory\count_size\allocate(1U, sizeof(BuilderLevel))))
+                if: row = 0 (return(0))
+                Memory\destination_value_count\fill(row, 0, sizeof(BuilderLevel))
+                row\level := level
+                row\storage := (cast((@), level\storage))
+                row\made_length := length(level)
+                levels\rows[at] := (cast((@), row))
+                if: Builder\row_to_int_wide\grow(row) != 0 || Builder\arena_row_to_int\fill(arena, row, level) != 0 (row\made_length := (cast((size_t), -1)), return(0))
+                return: row
+        arena_level_row_to_int:
+            arena :@KernelArena
+            levels :@BuilderLevels
+            row :@BuilderLevel
+            name :@KernelLmx
+            found :@@KernelLmx
+            matches :@size_t
+            reason :@int
+            placed :@int
+            return: int
+            # what the scan says of the level, read from its list (its imports are asked apart: arena_row_import_to_int)
+            asked:
+                at :size_t Builder\row_name_to_size_t\place(row, name)
+                if: row\names[at] != 0 (found@ := (cast((@KernelLmx), row\held[at])), matches@ := row\matches[at], if(row\places[at] != 0U, (placed@ := 1)))
+                if: reason@ = 0 && row\composed != 0 (reason@ := 2)
+                k :size_t 0U
+                while: reason@ = 0 && k < row\os_count (if(Builder\arena_os_name_to_int\supplies(arena, (cast((@@), row\os_slots[k])), levels, name) != 0, (reason@ := 3)), k := k + 1U)
+                return: 0
+        arena_row_import_to_int:
+            arena :@KernelArena
+            levels :@BuilderLevels
+            row :@BuilderLevel
+            name :@KernelLmx
+            found :@@KernelLmx
+            matches :@size_t
+            reason :@int
+            return: int
+            # what the `import:` cells of the level expose under name, read through its list
+            brought:
+                i :size_t 0U
+                while: i < row\import_count (
+                    given :@KernelLmx (cast((@KernelLmx), (cast((@@), row\import_slots[i]))@)),
+                    operands :@@ (cast((@@), given\storage)),
+                    o :size_t 0U,
+                    while: o < length(given) (Builder\arena_operand_name_to_int\taken(arena, row\level, operands + o, levels, name, found, matches, reason), o := o + 1U),
+                    i := i + 1U
+                )
+                return: 0
+        arena_scope_places_to_int:
+            arena :@KernelArena
+            body :@KernelLmx
+            name :@KernelLmx
+            return: int
+            # 1 where body, or a modifier group in it, declares name as a place (the scan's answer of what a list marks)
+            held:
+                cells :@@ (cast((@@), body\storage))
+                at :size_t 0U
+                while: at < length(body) (label :@KernelLmx Names\arena_slot\lookup(arena, cells + at), kind :int Printer\arena_place\field(arena, cells + at), if(label = name && (kind = Printer\field\declaration || kind = Printer\field\record), (return(1))), if(label != 0 && kind = Printer\field\frame && Modifiers\arena_name_to_int\modifier(arena, label) != 0 && Records\value\type_of((cast((@byte), cells[at]))) = Types\arena_to_ref_lmx\structure(arena), (if(Builder\arena_scope_places_to_int\held(arena, (cast((@KernelLmx), cells[at])), name) != 0, (return(1))))), at := at + 1U)
+                return: 0
+        name_to_int_dot:
+            name :@KernelLmx
+            return: int
+            # 1 where the name is written with the dot: a package's, which nothing hides
+            dotted:
+                k :size_t 0U
+                while: k < length(name) (if(((cast((@char), name\storage)))[k] = '.', (return(1))), k := k + 1U)
+                return: 0
+        arena_level_place_to_int:
+            arena :@KernelArena
+            levels :@BuilderLevels
+            level :@KernelLmx
+            name :@KernelLmx
+            return: int
+            # 1 where level declares name, written without the dot, as a place (its modifier groups too): the name means that place there. Asked by F and by the translator's search
+            declares:
+                if: Builder\name_to_int_dot\dotted(name) != 0 (return(0))
+                row :@BuilderLevel 0
+                if: levels != 0 (row := Builder\arena_levels_to_ref_row\get(arena, levels, level))
+                if: row != 0 (mark :size_t Builder\row_name_to_size_t\place(row, name), return((cast((int), (row\names[mark] != 0 && row\places[mark] != 0U)))))
+                return: Builder\arena_scope_places_to_int\held(arena, level, name)
+        arena_level_name_told_to_ref_lmx:
+            arena :@KernelArena
+            level :@KernelLmx
+            position :size_t
+            levels :@BuilderLevels
+            name :@KernelLmx
+            told :@int
+            return: @KernelLmx
+            # ONE resolution of a declared name (the author, 25 December: the builder and the translator ask one method): the lexical levels back and up, the first that holds it.
+            # THE QUESTION IS «name → Structure» alone, answered by a frame or a group: a declared field is a place, not a Structure, and the last step of a static path to a
+            # PLACE of any TYPE is another question (keep the two apart). told: 0 no level holds it; 1 the cell; else «not static», with the reason and, where there is one, the
+            # cell that would be given without it: 2 a copy or merge on the way, 3 an os, 4 an import that brings the name, 5 two of one level
+            lexical:
+                told@ := 0
+                if: level = 0 || name = 0 (return(0))
+                reason :int 0
+                system :int Builder\arena_asker_to_int\systems(arena, level, position)
+                here :@KernelLmx level
+                while: here != 0 (
+                    found :@KernelLmx 0,
+                    matches :size_t 0U,
+                    placed :int 0,
+                    row :@BuilderLevel 0,
+                    if: levels != 0 (row := Builder\arena_levels_to_ref_row\get(arena, levels, here)),
+                    if: row != 0 (Builder\arena_level_row_to_int\asked(arena, levels, row, name, @found, @matches, @reason, @placed), if(reason = 0 && matches = 0U, (Builder\arena_row_import_to_int\brought(arena, levels, row, name, @found, @matches, @reason)))),
+                    else: Builder\arena_scope_cells_to_int\scanned(arena, here, name, @found, @matches, @reason) if(reason = 0 && matches = 0U, (Builder\arena_import_name_to_int\brings(arena, here, 0, name, @found, @matches, @reason))),
+                    # at the root a name that heads a statement of its code (a sign, the one of a call by a path too; a word of the language) is no Structure
+                    if: here\parent = 0 && matches != 0U && Walk\arena_name_to_int\heads_statement(arena, name) != 0 (found := 0, matches := 0U),
+                    if: here\parent = 0 && arena\system_end != 0U && system = 0 && matches != 0U (Builder\arena_root_cells_to_int\seen_by_program(arena, here, name, @found, @matches)),
+                    if: matches > 1U && reason = 0 (reason := 5),
+                    if: matches != 0U (told@ := 1, if(reason != 0, (told@ := reason)), return(found)),
+                    # the nearest declaration of the name is a place (LMX_semantics 17.2, 17.3.1): no Structure further up is its meaning, as the translator's search stops
+                    if: row = 0 (placed := Builder\arena_scope_places_to_int\held(arena, here, name)),
+                    if: placed != 0 && Builder\name_to_int_dot\dotted(name) = 0 (told@ := 6, if(reason != 0, (told@ := reason)), return(0)),
+                    here := here\parent
+                )
+                told@ := reason
+                return: 0
         arena_level_name_to_int:
             arena :@KernelArena
             level :@KernelLmx
@@ -14265,8 +14802,11 @@ immutable:
             return: int
             equals:
                 if: name = 0 || Records\value\type_of((cast((@byte), name))) != Types\arena_to_ref_lmx\characters(arena) (return(0))
-                count :size_t Memory\text\measure(word)
-                return: length(name) = count && Memory\left_right_count\compare(name\storage, word, count) = 0
+                # one pass over the letters of the name: equal where the word ends where the name does and no letter differs
+                letters :@char (cast((@char), name\storage))
+                i :size_t 0U
+                while: i < length(name) (if(word[i] = '\000' || letters[i] != word[i], (return(0))), i := i + 1U)
+                return: (cast((int), (word[i] = '\000')))
 include: "<stddef.h>"
 include: "<stdio.h>"
 # sys\toLmx: the text of a graph in the base grammar, which sys\fromLmx reads into the same graph. The walk (kernel/graph_walk.lm2) says which cell comes next and
@@ -20397,6 +20937,22 @@ immutable:
                 LowerOut\text_to_int\release(line)
                 LowerOut\text_to_int\release(made)
                 return: 0
+        # 1 where the module named by the first `size` bytes of key is a method itself: it holds a `return:` of its own
+        state_text_size_to_int:
+            state :@WalkState
+            key :@char
+            size :size_t
+            return: int
+            method_module:
+                arena :@KernelArena state\arena
+                named :@KernelLmx Names\arena_bytes_count\intern(arena, key, size)
+                if: named = 0 (return(0))
+                module :@KernelLmx Walk\state_name_to_ref_lmx\structure(state, named)
+                if: module = 0 (return(0))
+                cells :@@ (cast((@@), module\storage))
+                at :size_t 0U
+                while: at < length(module) (head :@KernelLmx Names\arena_slot\lookup(arena, cells + at), if(head != 0 && Printer\arena_name_word\equals(arena, head, "return") != 0, (return(1))), at := at + 1U)
+                return: 0
         key_to_int:
             state :@WalkState
             key :@char
@@ -20419,8 +20975,9 @@ immutable:
                     # the registry `layout:` of the C interface (`sys.c\layout:`) is meant, not any group that is named so: a module may hold a group `layout` of its own (Scan has one: its methods are code)
                     if: width = 6U && at = 6U && Memory\left_right_count\compare(key, "sys.c", 5U) = 0 && Memory\left_right_count\compare(key + at, "layout", 6U) = 0 (return(0)),
                     if: width = 3U && Memory\left_right_count\compare(key + at, "tls", 3U) = 0 (return(0)),
-                    # the group `run` of a module is the program of a test module (its own top-level code), no code of the unit: its places stand with expressions that are no DATA
-                    if: width = 3U && Memory\left_right_count\compare(key + at, "run", 3U) = 0 (return(0)),
+                    # `run` of a module that is a method itself (it holds a `return:` beside it) is the body of that method, the program of a test module: no code of the unit, its places
+                    # stand with expressions that are no DATA. `run` of any other module is a method or a group like another (`F.run\status()`)
+                    if: width = 3U && Memory\left_right_count\compare(key + at, "run", 3U) = 0 && Unit\state_text_size_to_int\method_module(state, key, at - 1U) != 0 (return(0)),
                     return: 1
                 )
                 first :size_t 0U
@@ -20990,6 +21547,7 @@ immutable:
                 Memory\address\free(state\unset_count)
                 Operations\list_to_int\release(state\ops)
                 Walk\state_to_int\forget_scopes(state)
+                Builder\levels_to_int\close(state\levels)
                 Walk\state_places_forget\run(state)
                 Walk\state_to_int\forget_needs(state)
                 Memory\address\free(state\reads_graph)
@@ -20997,6 +21555,7 @@ immutable:
                 Memory\address\free(state\call_from)
                 Memory\address\free(state\call_to)
                 Memory\address\free(state\asks)
+                Memory\address\free((cast((@), state\read_apart)))
                 Memory\address\free(state\root_called)
                 Memory\address\free(state\tests)
                 LowerOut\text_to_int\release(state\c_keys)
@@ -21333,6 +21892,7 @@ immutable:
                 if: seen = 3 (return(3))
                 if: seen != 1 (return(2))
                 if: into\place = 2 && into\owner = state\group (return(4))
+                if: into\place = 2 && into\owner != 0 && into\owner\parent != 0 (return(5))
                 if: into\place != 1 (return(2))
                 return: 1
         state_slot_number_to_int:
@@ -21375,6 +21935,20 @@ immutable:
                 state\wanted := kept_wanted
                 state\found := kept_found
                 return: (cast((size_t), met\hits))
+        state_places_name_size_to_size_t:
+            state :@WalkState
+            holder :@KernelLmx
+            limit :size_t
+            name :@KernelLmx
+            return: size_t
+            # how many of the places of holder before place number limit bear name: the number of that place among those of its name
+            again:
+                list :@PlaceList Walk\state_places_ensure\ensure(state, holder)
+                if: list = 0 (return(0U))
+                count :size_t 0U
+                at :size_t 0U
+                while: at < limit && at < list\count (entry :@PlaceEntry (list\entries + at), if(entry\name = name, (count := count + 1U)), at := at + 1U)
+                return: count
         state_size_text_to_int:
             state :@WalkState
             number :size_t
@@ -22052,6 +22626,23 @@ immutable:
                 if: unknown = 0U (if(gaps = 0U && group != product, (return(1))), if(gaps != 0U && ((product != 0U && group % product != 0U) || (product = 0U && group != 0U)), (return(1))))
                 if: open != 0U && written != 0U (return(2))
                 return: 0
+            # `b := u` where b's extents are all written and u's length is known only when the program runs: allowed and compared then, so the translator only warns
+            # (semantics :2106: «Compilation of all three emits only a `warning`»), once: the second walk of an own product says nothing. 0, or 1 where memory is short
+            warned:
+                arena :@KernelArena state\arena
+                if: arena\own_product != 0 || receiver = 0 || source = 0 || Walk\arena_type_to_int\array(arena, receiver) = 0 || Walk\arena_type_to_int\array(arena, source) = 0 (return(0))
+                size_t: product := 0U unknown := 0U
+                if: Arrays\arena_description_product_unknown\read(arena, receiver, @product, @unknown) != 0 || unknown != 0U (return(0))
+                size_t: given := 0U open := 0U
+                if: Arrays\arena_description_product_unknown\read(arena, source, @given, @open) != 0 || open = 0U (return(0))
+                said :@LowerText LowerOut\to_ref_text\new()
+                if: said = 0 (return(1))
+                failed :int 0
+                if: LowerOut\text_word_to_int\add(said, "warning: an Array whose length is known only when the program runs goes into a place of ") != 0 || LowerOut\text_number_to_int\write(said, product) != 0 || LowerOut\text_word_to_int\add(said, " elements: the lengths are compared when it runs") != 0 (failed := 1)
+                if: failed = 0 && state\method != 0 && state\method != state\code_root (if(LowerOut\text_word_to_int\add(said, ", in ") != 0 || Walk\state_node_text_to_int\written(state, state\method, said) != 0, (failed := 1)))
+                if: failed = 0 (Platform\text_count\line(said\bytes, said\used))
+                LowerOut\text_to_int\release(said)
+                return: failed
         state_array_convert_to_int:
             state :@WalkState
             into :@KernelLmx
@@ -22405,6 +22996,7 @@ immutable:
                 instances :int 0
                 if: held_one != 0 && Walk\arena_type_to_int\structure(arena, held_one) != 0 && Walk\arena_type_to_int\pointer(arena, held_one) = 0 (instances := 1)
                 admitted :int Walk\state_array_lengths_to_int\admits(state, into, from)
+                if: admitted != 1 && Walk\state_array_lengths_to_int\warned(state, into, from) != 0 (return(2))
                 if: admitted = 1 (
                     # the name of the place as the source writes it, given here and not left in state\wanted
                     state\wanted := Walk\state_place_name_to_ref_lmx\of(state, cell),
@@ -22818,6 +23410,7 @@ immutable:
                         state\wanted := wanted,
                         state\found := kept_found,
                         admitted :int Walk\state_array_lengths_to_int\admits(state, taking, giving),
+                        if: admitted != 1 && Walk\state_array_lengths_to_int\warned(state, taking, giving) != 0 (return(2)),
                         if: admitted = 2 (asked := 1),
                         if: admitted = 1 (
                             # the name of the place as the source writes it, given here and not left in state\wanted
@@ -24067,6 +24660,8 @@ immutable:
                 spelled_as :@LowerText LowerOut\to_ref_text\new()
                 if: spelled_as = 0 (return(-1))
                 made :int 0
+                # a pointer to a Structure of the program, a signature among them (`f :@S c.dlsym(…)`): the thunk knows no such TYPE, it takes the call's value as a bare pointer
+                if: Walk\state_type_text_to_int_structure\pointed(state, into) != 0 (if(LowerOut\text_word_to_int\add(spelled_as, "@") != 0 || LowerOut\text_char_to_int\put(spelled_as, '\000') != 0, (made := -1)), else(if(Walk\state_slot_char_char_to_int\c_call(state, value, spelled_as\bytes, 0) != 0, (made := -1))), LowerOut\text_to_int\release(spelled_as), return(made))
                 if: Walk\state_model_text_to_int\spelled(state, into, spelled_as) = 0 && spelled_as\used != 0U (
                     spaced :int 0,
                     i :size_t 0U,
@@ -25447,9 +26042,9 @@ immutable:
                     given_last :@@ 0,
                     given_at :size_t 0U,
                     while: given_at < length(given_holder) (if(Printer\arena_place\field(arena, given_cells + given_at) != Printer\field\string_mark, (given_parts := given_parts + 1U, given_last := given_cells + given_at)), given_at := given_at + 1U),
-                    if: given_parts = 3U && given_last != 0 && (Printer\arena_place\field(arena, given_last) = Printer\field\atom || Printer\arena_place\field(arena, given_last) = Printer\field\frame) (given_array :@KernelLmx Walk\state_array_of_to_ref_lmx\of(state, given_last), if(given_array != 0, (source_cell := given_last, admitted_here :int Walk\state_array_lengths_to_int\admits(state, kind, given_array), if(admitted_here = 1 || admitted_here = 3, (LowerOut\text_to_int\release(element_text), state\wanted := name, if(admitted_here = 1, (return(Walk\state_rule_to_int\refuse(state, "an Array of a written shape takes exactly the count of its extents")))), return(Walk\state_form_to_int\note(state, "an Array source of other written axes or of another element TYPE", 0))))))),
+                    if: given_parts = 3U && given_last != 0 && (Printer\arena_place\field(arena, given_last) = Printer\field\atom || Printer\arena_place\field(arena, given_last) = Printer\field\frame) (given_array :@KernelLmx Walk\state_array_of_to_ref_lmx\of(state, given_last), named_text :int (cast((int), (Printer\arena_place\field(arena, given_last) = Printer\field\frame && Names\arena_slot\lookup(arena, given_last) != 0 && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena, given_last), "sys.name") != 0 && Walk\state_identifier_to_ref_lmx\written(state, given_last) != 0))), if(given_array != 0 && named_text = 0, (source_cell := given_last, admitted_here :int Walk\state_array_lengths_to_int\admits(state, kind, given_array), if(admitted_here != 1 && admitted_here != 3 && Walk\state_array_lengths_to_int\warned(state, kind, given_array) != 0, (LowerOut\text_to_int\release(element_text), return(2))), if(admitted_here = 1 || admitted_here = 3, (LowerOut\text_to_int\release(element_text), state\wanted := name, if(admitted_here = 1, (return(Walk\state_rule_to_int\refuse(state, "an Array of a written shape takes exactly the count of its extents")))), return(Walk\state_form_to_int\note(state, "an Array source of other written axes or of another element TYPE", 0))))))),
                     # a value that is a call or another name is not read above: said, never the zeros in its place
-                    if: source_cell = 0 && given_parts = 3U && given_last != 0 && (Printer\arena_place\field(arena, given_last) = Printer\field\frame || Printer\arena_place\field(arena, given_last) = Printer\field\atom) (LowerOut\text_to_int\release(element_text), return(Walk\state_form_to_int\note(state, "an Array declared from a value that is no written list and no Array name", 0)))
+                    if: source_cell = 0 && chars_text = 0 && given_parts = 3U && given_last != 0 && (Printer\arena_place\field(arena, given_last) = Printer\field\frame || Printer\arena_place\field(arena, given_last) = Printer\field\atom) (LowerOut\text_to_int\release(element_text), return(Walk\state_form_to_int\note(state, "an Array declared from a value that is no written list and no Array name", 0)))
                 )
                 if: source_cell != 0 (given_value := 0)
                 # a written value of a char Array that is not the literal read above must never pass silently
@@ -27027,7 +27622,7 @@ immutable:
                         )
                     ),
                     field :int Printer\arena_place\field(arena, here),
-                    if: field = Printer\field\frame || field = Printer\field\group || field = Printer\field\square || field = Printer\field\declaration || field = Printer\field\disabled_group || field = Printer\field\disabled_square (if(depth >= room, (deeper :@ Walk\address_size_to_ref\wider((cast((@), stack)), depth * sizeof(size_t), room * 2U * sizeof(size_t)), if(deeper = 0, (failed := 1)), else(stack := (cast((@@), deeper)), further :@ Walk\address_size_to_ref\wider((cast((@), positions)), depth * sizeof(size_t), room * 2U * sizeof(size_t)), if(further = 0, (failed := 1)), else(positions := (cast((@size_t), further)), room := room * 2U)))), if(failed = 0, (stack[depth] := (cast((@), here@)), positions[depth] := 0U, depth := depth + 1U)))
+                    if: field = Printer\field\composite || field = Printer\field\frame || field = Printer\field\group || field = Printer\field\square || field = Printer\field\declaration || field = Printer\field\disabled_group || field = Printer\field\disabled_square (if(depth >= room, (deeper :@ Walk\address_size_to_ref\wider((cast((@), stack)), depth * sizeof(size_t), room * 2U * sizeof(size_t)), if(deeper = 0, (failed := 1)), else(stack := (cast((@@), deeper)), further :@ Walk\address_size_to_ref\wider((cast((@), positions)), depth * sizeof(size_t), room * 2U * sizeof(size_t)), if(further = 0, (failed := 1)), else(positions := (cast((@size_t), further)), room := room * 2U)))), if(failed = 0, (stack[depth] := (cast((@), here@)), positions[depth] := 0U, depth := depth + 1U)))
                 )
                 state\named := kept_named
                 Memory\address\free(stack)
@@ -27886,7 +28481,7 @@ immutable:
                     if: state\want_name = 0 (break),
                     if: Walk\state_shadow_to_int\between(state, holder, up, state\want_name) = 0 && Walk\state_owner_to_int\needed(state, up, holder, state\want_name) != 0 (
                         LowerOut\text_count_to_int\spaces(text, indent),
-                        if: LowerOut\text_word_to_int\add(text, "lm_") != 0 || LowerOut\text_lmx_to_int\add(text, state\want_name) != 0 || LowerOut\text_word_to_int\add(text, " :@") != 0 (return(2)),
+                        if: LowerOut\text_word_to_int\add(text, "lm_") != 0 || Walk\state_size_text_to_int\mark(state, Walk\state_places_name_size_to_size_t\again(state, up, index, state\want_name), text) != 0 || LowerOut\text_lmx_to_int\add(text, state\want_name) != 0 || LowerOut\text_word_to_int\add(text, " :@") != 0 (return(2)),
                         # the TYPE's name is looked up from the place that declares the input (an alias of a signature is the typedef of its module)
                         state\origin := up,
                         typed_answer :int Walk\state_text_to_int\wanted_type(state, text),
@@ -28637,7 +29232,7 @@ immutable:
                 asked :int Walk\state_slot_into_to_int\occurrence(state, slot, @met)
                 if: asked = 0 (return(Walk\state_form_to_int\note(state, "operand_field", "A field named as an operand is not written yet in this position.")))
                 if: asked = 3 (return(Walk\state_rule_to_int\refuse(state, "the occurrence selects no field of that name")))
-                if: asked != 1 && asked != 4 (return(Walk\state_form_to_int\note(state, "occurrence_place", "An occurrence `(i)name` of a name that no local declares is not written yet in a method.")))
+                if: asked != 1 && asked != 4 && asked != 5 (return(Walk\state_form_to_int\note(state, "occurrence_place", "An occurrence `(i)name` of a name that no local declares is not written yet in a method.")))
                 out\type := state\found
                 out\sort := Operations\sorts\value
                 state\rule := "a word is of the TYPE it was declared with"
@@ -28861,6 +29456,8 @@ immutable:
                 if: label != 0 && Walk\lmx_text_to_int\among(label, "linear") != 0 && length((cast((@KernelLmx), slot@))) = 1U && Walk\state_name_to_ref_lmx\structure(state, label) = 0 (return(Walk\state_slot_out_to_int\type(state, (cast((@@), (cast((@KernelLmx), slot@))\storage)), out)))
                 # moveField(S, P, i) (LMX_semantics 13.6): the bare word the program does not declare: its TYPE is that of a C function's adapter, as sys.changeParent has it
                 if: label != 0 && Walk\state_name_to_int_move\kernels(state, label) != 0 (if(length((cast((@KernelLmx), slot@))) != 3U, (return(Walk\state_rule_to_int\refuse(state, "moveField takes three arguments: the Structure, its new Parent and the index")))), return(foreign()))
+                # `sys.name(identifier)` reads no variable and calls nothing: the bytes of the word as it is written (LMX_semantics 13.8)
+                if: label != 0 && Walk\lmx_text_to_int\among(label, "sys.name") != 0 && Walk\state_identifier_to_ref_lmx\written(state, slot) != 0 (out\type := Types\arena_to_ref_lmx\characters(arena), out\sort := Operations\sorts\value, state\rule := "sys.name gives the bytes of a written identifier (LMX_semantics 13.8)", return(0))
                 sys_method :@KernelLmx 0
                 if: label != 0 && Walk\lmx_system_to_int\is(label) != 0 (sys_method := Walk\state_sys_to_ref_lmx\method(state, label))
                 if: sys_method = 0 && label != 0 && (CDoor\arena_name_to_int\door(arena, label) != 0 || Walk\lmx_system_to_int\is(label) != 0) (return(foreign()))
@@ -28910,6 +29507,8 @@ immutable:
                 if: outcome != 0 (return(outcome))
                 out\sort := Operations\sorts\value
                 out\type := 0
+                # a name of C as the index (`cc[c.VMIN]`): a number is needed here, so it is one, and it gets the row of its value for the interpreter
+                if: at\type = 0 (index_word :@KernelLmx Names\arena_slot\lookup(arena, (cast((@@), holder\storage))), if(Printer\arena_place\field(arena, (cast((@@), holder\storage))) = Printer\field\atom && index_word != 0 && length(index_word) > 2U && Memory\left_right_count\compare((cast((@char), index_word\storage)), "c.", 2U) = 0, (if(Walk\state_cell_needed_to_int\c_needed(state, (cast((@@), holder\storage))) = 2, (return(2))), at\type := Types\arena_spelling\system(arena, Names\arena_bytes_count\intern(arena, "int", 3U)))))
                 if: at\type = 0 || Walk\arena_type_to_int\integral(arena, at\type) = 0 (state\rule := "the index of a square has an integer TYPE (C99 6.5.2.1)", return(0))
                 if: celled != 0 (out\type := Types\arena_to_ref_lmx\pointer(arena), state\rule := "a cell of a Structure by its number is the address that the slot holds (LMX_semantics 13.7)", return(0))
                 if: Walk\arena_type_to_int\pointer(arena, held) != 0 (
@@ -29167,16 +29766,28 @@ immutable:
                     outcome := Walk\state_step_out_to_int\advance(state, operands, out)
                 )
                 else: outcome := Walk\state_slot_out_to_int\start(state, operands, base) out\container := base\container
+                # the steps `graph` of this path, and whether one of them is read in a record that holds the running root, or in one not known (state_read_to_int)
+                graph_steps :int 0
+                graph_held :int 0
                 while: outcome = 0 && at < length(holder) (
                     # «An explicit path … follows physical graph fields» (the guide :1287; LMX_semantics :945-951: `D\Inner` fails where Inner stands under `const`, `D\const\Inner` finds it)
                     if: out\container != 0 && Walk\state_step_modified_to_int\passed_over(state, out\container, operands + at) != 0 (state\wanted := Names\arena_slot\lookup(arena, operands + at), return(Walk\state_rule_to_int\refuse(state, "a step of a path takes a physical field: the field stands under a modifier, which the path has to name"))),
+                    if: Printer\arena_name_word\equals(arena, Names\arena_slot\lookup(arena, operands + at), "graph") != 0 (
+                        graph_steps := graph_steps + 1,
+                        # a record of C is no Structure of the graph: it is known by the TYPE of the pointer before the step
+                        other :int 0,
+                        if: out\container != 0 && Walk\state_read_to_int\holds_root(state, out\container) = 0 (other := 1),
+                        if: out\container = 0 && state\pathtype != 0 && Walk\state_read_to_int\letter(state, state\pathtype) != 0 (other := 1),
+                        if: other = 0 (graph_held := 1)
+                    ),
                     outcome := Walk\state_step_out_to_int\advance(state, operands + at, out),
                     # a call in the middle of a path, `characters(arena)\storage`: the steps after it clear the method that was called; the last one that a step named is the callee of the path
                     if: state\callee != 0 (kept_callee := state\callee),
                     at := at + 1U
                 )
+                if: outcome = 0 && graph_steps != 0 && graph_held = 0 && Walk\state_read_to_int\apart(state, holder) != 0 (return(2))
                 # a head names no value by itself: a path does not end on it
-                if: outcome = 0 && state\headed != 0 (state\wanted := state\headed, state\headed := 0, return(Walk\state_form_to_int\note(state, "path_level", "A path that climbs named levels (a name counted up to a level) is not written yet.")))
+                if: outcome = 0 && state\headed != 0 (state\wanted := state\headed, state\headed := 0, return(Walk\state_form_to_int\note(state, "path_level", "A path that ends on a head word names no value: the path is not written yet.")))
                 if: outcome = 0 && state\callee = 0 (state\callee := kept_callee)
                 if: value_due != 0 && outcome = 0 && out\container != 0 (ended_block :@KernelLmx Walk\state_path_to_ref_lmx_block\ended(state, holder, out\container), if(ended_block != 0, (state\structures := 0, state\callee := 0, state\top := state\top - 1U, block_told :int Walk\state_block_out_text_to_int\through(state, ended_block, out, 0), out\path_block := ended_block, return(block_told))))
                 current :@KernelLmx state\pathtype
@@ -31222,6 +31833,13 @@ immutable:
                 while: above != 0 (found :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state, above, name), if(found != 0 && Walk\state_holder_name_body_to_int\declares(state, above, name, found) != 0, (state\named := saved, return(0))), above := above\parent)
                 state\named := saved
                 return: 1
+        state_place_to_int:
+            state :@WalkState
+            holder :@KernelLmx
+            name :@KernelLmx
+            return: int
+            # 1 where holder declares name as a place: the search of a Structure of the name stops there (Builder arena_level_place_to_int declares, which F asks too)
+            stops: if(state\levels = 0, (state\levels := Builder\arena_to_ref_levels\open(state\arena))) return(Builder\arena_level_place_to_int\declares(state\arena, state\levels, holder, name))
         state_name_to_ref_lmx:
             state :@WalkState
             name :@KernelLmx
@@ -31301,12 +31919,24 @@ immutable:
                 if: name != 0 && length(name) > 2U && state\method != 0 (dotted :@KernelLmx Walk\state_name_to_ref_lmx\connected(state, name), if(dotted != 0, (state\named := 1, return(dotted))))
                 holder :@KernelLmx state\method
                 if: state\origin != 0 (holder := state\origin)
+                # what the text DECLARES is answered by the one resolution the builder asks too (Builder arena_level_name_told_to_ref_lmx): where its answer is static, one cell, it is
+                # the answer here; an alias, a composition and what else may supply the name are the way below
+                if: holder != 0 (
+                    if: state\levels = 0 (state\levels := Builder\arena_to_ref_levels\open(state\arena)),
+                    told :int 0,
+                    declared :@KernelLmx Builder\arena_level_name_told_to_ref_lmx\lexical(state\arena, holder, state\index, state\levels, name, @told),
+                    if: told = 1 && declared != 0 (state\named := 1, return(declared)),
+                    # the nearest declaration of the name is a place: no Structure is its meaning
+                    if: told = 6 (state\named := 0, return(0))
+                )
                 while: holder != 0 (
                     found :@KernelLmx Walk\state_holder_name_to_ref_lmx\level(state, holder, name),
                     # a second Structure of the name at the level makes it ambiguous without (i) (LMX_semantics :2118); the registries of C and a modifier's word are no names that are selected
                     if: state\named = 1 && state\twice != 0 && Walk\lmx_text_to_int\among(name, "layout tls prototype") = 0 && Modifiers\arena_name_to_int\modifier(state\arena, name) = 0 && Walk\state_holder_name_to_size_t\occurrence(state, holder, name, (cast((size_t), -1)), 0, 1, 0, 0) > 1U (state\named := 2),
                     if: state\named = 1 (return(found)),
                     if: state\named > 1 (state\rule := "a name that two Structures of one level hold is ambiguous without an occurrence (B5)", return(0)),
+                    # the nearest declaration of the name is a place (LMX_semantics 17.2, 17.3.1): no Structure further up is the name's meaning
+                    if: Walk\state_place_to_int\stops(state, holder, name) != 0 (return(0)),
                     holder := holder\parent
                 )
                 return: 0
@@ -31522,6 +32152,16 @@ immutable:
                 )
                 if: head = 0 || Builder\word\ats(head) != 0U (return(0))
                 return: (cast((int), (CDoor\arena_name_to_int\door(arena, head) != 0)))
+        state_identifier_to_ref_lmx:
+            state :@WalkState
+            slot :@@
+            return: @KernelLmx
+            # the written identifier that the call at slot, `sys.name(identifier)`, is given: its one actual where that is a word; 0 where it is none
+            written:
+                arena :@KernelArena state\arena
+                holder :@KernelLmx (cast((@KernelLmx), slot@))
+                if: length(holder) != 1U || Printer\arena_place\field(arena, (cast((@@), holder\storage))) != Printer\field\atom (return(0))
+                return: Names\arena_slot\lookup(arena, (cast((@@), holder\storage)))
         state_sys_to_ref_lmx:
             state :@WalkState
             label :@KernelLmx
@@ -32154,7 +32794,9 @@ immutable:
                 met :c.NameHit sys.c\zero(c.NameHit)
                 met\level := 2
                 Walk\state_container_cell_into_to_int\visit(state, out\container, (cast((size_t), at)), @met)
-                if: met\hits != 1 || met\unknown != 0 || met\type = 0 (return(Walk\state_form_to_int\note(state, "path_level", "A path that climbs named levels (a name counted up to a level) is not written yet.")))
+                if: met\hits = 0 (return(Walk\state_form_to_int\note(state, "path_level", "A name after a head word names no place of that head here: the path is not written yet.")))
+                if: met\hits > 1 (return(Walk\state_form_to_int\note(state, "path_level", "A name after a head word names several places of that head here: the path is not written yet.")))
+                if: met\unknown != 0 || met\type = 0 (return(Walk\state_form_to_int\note(state, "path_level", "A name after a head word names a place whose TYPE is not known here: the path is not written yet.")))
                 state\pathtype := met\type
                 state\steptype := met\type
                 out\path_cell := met\cell
@@ -32200,8 +32842,8 @@ immutable:
                 if: holder = 0 (return(Walk\state_rule_to_int\refuse(state, "the occurrence selects no field of that name")))
                 cell :@@ (cast((@@), holder\storage)) + holder_at
                 kind :int Printer\arena_place\field(arena, cell)
-                if: kind = Printer\field\record || kind = Printer\field\declaration (state\found := 0, met :c.NameHit sys.c\zero(c.NameHit), met\level := 2, Walk\state_container_cell_into_to_int\visit(state, holder, holder_at, @met), if(met\hits != 1 || met\unknown != 0 || met\type = 0, (return(Walk\state_form_to_int\note(state, "path_level", "A path that climbs named levels (a name counted up to a level) is not written yet.")))), state\pathtype := met\type, state\steptype := met\type, out\path_cell := met\cell, out\path_owner := met\owner, out\container := 0, return(0))
-                if: Records\value\type_of((cast((@byte), cell@))) != Types\arena_to_ref_lmx\structure(arena) (return(Walk\state_form_to_int\note(state, "path_level", "A path that climbs named levels (a name counted up to a level) is not written yet.")))
+                if: kind = Printer\field\record || kind = Printer\field\declaration (state\found := 0, met :c.NameHit sys.c\zero(c.NameHit), met\level := 2, Walk\state_container_cell_into_to_int\visit(state, holder, holder_at, @met), if(met\hits = 0, (return(Walk\state_form_to_int\note(state, "path_level", "A name met on a path through a record or a declaration names no place of that container here: the path is not written yet.")))), if(met\hits > 1, (return(Walk\state_form_to_int\note(state, "path_level", "A name met on a path through a record or a declaration names several places of that container here: the path is not written yet.")))), if(met\unknown != 0 || met\type = 0, (return(Walk\state_form_to_int\note(state, "path_level", "A name met on a path through a record or a declaration names a place whose TYPE is not known here: the path is not written yet.")))), state\pathtype := met\type, state\steptype := met\type, out\path_cell := met\cell, out\path_owner := met\owner, out\container := 0, return(0))
+                if: Records\value\type_of((cast((@byte), cell@))) != Types\arena_to_ref_lmx\structure(arena) (return(Walk\state_form_to_int\note(state, "path_level", "A path steps into a value that is not a Structure here: the path is not written yet.")))
                 out\container := (cast((@KernelLmx), cell@))
                 return: 0
             # a computed step, `light\(choose(type(pixel)))\white()`: «A computed slot receives the current path Structure as its selection context. The operation name `choose` and names inside its arguments resolve
@@ -32309,7 +32951,13 @@ immutable:
                         met\level := 2,
                         if: level_named != 1 (
                             # no Structure of that name in the one the path has reached: the step may be a record declared in it, a member that the path selects with the TYPE of its declaration
-                            if: level_named = 0 (state\found := 0, Walk\state_container_limit_into_to_int\scan(state, out\container, (cast((size_t), -1)), @met), if(met\hits = 1 && met\unknown = 0 && met\type != 0, (state\pathtype := met\type, state\steptype := met\type, out\path_cell := met\cell, out\path_owner := met\owner, out\container := 0, Walk\state_name_place_to_int\row(state, name, 5), return(0)))),
+                            if: level_named = 0 (
+                                state\found := 0,
+                                Walk\state_container_limit_into_to_int\scan(state, out\container, (cast((size_t), -1)), @met),
+                                if: met\hits = 1 && met\unknown = 0 && met\type != 0 (state\pathtype := met\type, state\steptype := met\type, out\path_cell := met\cell, out\path_owner := met\owner, out\container := 0, Walk\state_name_place_to_int\row(state, name, 5), return(0)),
+                                # a field whose TYPE is a pointer to a TYPE of C (`x :@c.FILE`): the walk holds no TYPE of C, but the field is a pointer, as a local of that TYPE is
+                                if: met\hits = 1 && met\cell != 0 && Walk\state_cell_text_to_int\c_pointer(state, met\cell) != 0 (pointed :@KernelLmx Types\arena_to_ref_lmx\pointer(arena), state\pathtype := pointed, state\steptype := pointed, out\path_cell := met\cell, out\path_owner := met\owner, out\container := 0, Walk\state_name_place_to_int\row(state, name, 5), return(0))
+                            ),
                             if: level_named > 1 || met\hits > 1 (return(Walk\state_rule_to_int\refuse(state, "the name is declared more than once at this level; write (i)name"))),
                             # `S\int\a`: a step that is the TYPE word of a declaring block of S names that block, whose names S holds as its own fields
                             if: Types\arena_bytes_description\get(arena, (cast((@char), name\storage)), length(name)) != 0 (
@@ -32321,7 +32969,8 @@ immutable:
                                 state\headed_number := -1,
                                 return: 0
                             ),
-                            return: Walk\state_form_to_int\note(state, "path_level", "A path that climbs named levels (a name counted up to a level) is not written yet.")
+                            if: met\hits = 0 (return(Walk\state_form_to_int\note(state, "path_level", "A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet."))),
+                            return: Walk\state_form_to_int\note(state, "path_level", "A step names one declared place whose TYPE is not known here, and no TYPE word of a declaring block: the path is not written yet.")
                         ),
                         if: Walk\state_holder_name_to_size_t\occurrence(state, out\container, name, (cast((size_t), -1)), 0, 1, 0, 0) > 1U (return(Walk\state_rule_to_int\refuse(state, "the name is declared more than once at this level; write (i)name"))),
                         out\container := inner,
@@ -32495,6 +33144,9 @@ immutable:
                 member :@KernelLmx Names\arena_bytes_count\intern(arena, (cast((@char), name\storage)), length(name) - 1U)
                 if: member = 0 (return(Walk\state_form_to_int\note(state, "path_index_name", "An index named by a name in a path is not written yet.")))
                 held :@KernelLmx Walk\state_type_name_to_ref_lmx\member(state, state\pathtype, member)
+                # a field of a record of C (`entry\d_name[0]`): its TYPE is the header's and the walk holds none; the index is typed, the step is written as it stands, and
+                # C judges the field
+                if: held = 0 && state\pathtype = 0 (if(Walk\state_size_to_int\grown(state, 1U) != 0, (return(Walk\state_form_to_int\note(state, "depth", "Internal limit: the translator's table for depth has no room here (not a form of the language).")))), of_c :@WalkType Walk\state_to_ref_type\cell(state), kept_of_c :@KernelLmx state\callee, indexed_of_c :int Walk\state_slot_out_to_int\type(state, (cast((@@), holder\storage)), of_c), state\top := state\top - 1U, state\callee := kept_of_c, state\byvalue := 0, return(indexed_of_c))
                 if: held = 0 (return(Walk\state_form_to_int\note(state, "path_index_member", "An index of a member of a path is not written yet.")))
                 if: Walk\state_size_to_int\grown(state, 1U) != 0 (return(Walk\state_form_to_int\note(state, "depth", "Internal limit: the translator's table for depth has no room here (not a form of the language).")))
                 at :@WalkType Walk\state_to_ref_type\cell(state)
@@ -33034,6 +33686,33 @@ immutable:
                 if: by_place != 0 && LowerOut\text_char_to_int\put(text, ')') != 0 (return(2))
                 if: LowerOut\text_char_to_int\put(text, ')') != 0 (return(2))
                 return: 0
+        # 1 where the declaration at cell has a TYPE that is a pointer to a TYPE of C: [`:` `@`…`c.T` …]
+        state_cell_text_to_int:
+            state :@WalkState
+            cell :@@
+            return: int
+            c_pointer:
+                arena :@KernelArena state\arena
+                declared :@KernelLmx (cast((@KernelLmx), cell@))
+                if: declared = 0 || Records\value\type_of((cast((@byte), declared))) != Types\arena_to_ref_lmx\structure(arena) || length(declared) < 2U (return(0))
+                typed_at :@@ (cast((@@), declared\storage)) + 1U
+                stars :size_t 0U
+                while: Printer\arena_place\field(arena, typed_at) = Printer\field\frame && Names\arena_slot\lookup(arena, typed_at) != 0 && Printer\arena_name_word\equals(arena, Names\arena_slot\lookup(arena, typed_at), "@") != 0 && length((cast((@KernelLmx), typed_at@))) = 1U (stars := stars + 1U, typed_at := (cast((@@), (cast((@KernelLmx), typed_at@))\storage)))
+                base :@KernelLmx Names\arena_slot\lookup(arena, typed_at)
+                return: (cast((int), (stars != 0U && Printer\arena_place\field(arena, typed_at) = Printer\field\atom && base != 0 && length(base) > 2U && Memory\left_right_count\compare((cast((@char), base\storage)), "c.", 2U) = 0)))
+        # 1 where the TYPE is a pointer to a Structure of the program, a signature among them
+        state_type_text_to_int_structure:
+            state :@WalkState
+            type :@KernelLmx
+            return: int
+            pointed:
+                arena :@KernelArena state\arena
+                if: type = 0 || Walk\arena_type_to_int\pointer(arena, type) = 0 (return(0))
+                target :@KernelLmx type
+                while: target != 0 && Walk\arena_type_to_int\pointer(arena, target) != 0 (target := Walk\arena_type_to_ref_lmx\target(arena, target))
+                if: target = 0 (return(0))
+                fields :@KernelTypeFields (cast((@KernelTypeFields), target\storage))
+                return: (cast((int), (fields\family = Types\arena_to_ref_lmx\structure(arena))))
         state_slot_text_to_int:
             state :@WalkState
             slot :@@
@@ -33175,7 +33854,8 @@ immutable:
                 asked :int Walk\state_slot_into_to_int\occurrence(state, slot, @met)
                 if: asked = 0 (return(Walk\state_form_to_int\note(state, "operand_field", "A field named as an operand is not written yet in this position.")))
                 if: asked = 3 (return(Walk\state_rule_to_int\refuse(state, "the occurrence selects no field of that name")))
-                if: asked != 1 && asked != 4 (return(Walk\state_form_to_int\note(state, "occurrence_place", "An occurrence `(i)name` of a name that no local declares is not written yet in a method.")))
+                if: asked != 1 && asked != 4 && asked != 5 (return(Walk\state_form_to_int\note(state, "occurrence_place", "An occurrence `(i)name` of a name that no local declares is not written yet in a method.")))
+                if: asked = 5 (owner :@KernelLmx met\owner, while(owner != 0 && owner != state\group && owner\parent != 0 && Modifiers\arena_name_to_int\modifier(state\arena, Names\arena_address\lookup(state\arena, (cast((@), owner)))) != 0, (owner := owner\parent)), above :@KernelLmx state\group, while(above != 0 && above != owner, (above := above\parent)), if(above = 0 || owner = state\group || state\flat = 0, (return(Walk\state_form_to_int\note(state, "occurrence_place", "An occurrence `(i)name` of a name that no local declares is not written yet in a method.")))), if(LowerOut\text_word_to_int\add(text, "lm_") != 0 || Walk\state_size_text_to_int\mark(state, (cast((size_t), (met\asked - 1))), text) != 0 || LowerOut\text_lmx_to_int\add(text, state\wanted) != 0 || LowerOut\text_word_to_int\add(text, "[0]") != 0, (return(2))), return(0))
                 if: Walk\state_size_text_to_int\mark(state, (cast((size_t), (met\asked - 1))), text) != 0 (return(2))
                 if: LowerOut\text_name_to_int\add(text, state\wanted) != 0 (return(2))
                 return: 0
@@ -33336,6 +34016,19 @@ immutable:
                 )
                 # `sizeof` of an Array is the size of its elements (LMX_semantics :105: an Array stores elements of its declared type directly), not of the C name that holds it
                 if: Walk\lmx_text_to_int\among(name, "sizeof") != 0 && length(holder) = 1U && Printer\arena_place\field(arena, operands) = Printer\field\atom && Walk\state_sized_to_int\c_sized(state, Names\arena_slot\lookup(arena, operands)) != 0 (return(2))
+                # `sizeof(@char)`: a pointer to a system TYPE is written as it stands, for the name under it is no name of the program (`char` is also a method of the kernel's Types).
+                # `@char` is a Frame `@` of `char`, `@@char` one more, or one word with its marks
+                if: Walk\lmx_text_to_int\among(name, "sizeof") != 0 && length(holder) = 1U (
+                    under :@@ operands,
+                    stars :size_t 0U,
+                    while: Printer\arena_place\field(arena, under) = Printer\field\frame && Names\arena_slot\lookup(arena, under) != 0 && Printer\arena_name_word\equals(arena, Names\arena_slot\lookup(arena, under), "@") != 0 && length((cast((@KernelLmx), under@))) = 1U (stars := stars + 1U, under := (cast((@@), (cast((@KernelLmx), under@))\storage))),
+                    pointed_word :@KernelLmx Names\arena_slot\lookup(arena, under),
+                    if: Printer\arena_place\field(arena, under) = Printer\field\atom && pointed_word != 0 && length(pointed_word) > 0U (
+                        marks :size_t 0U,
+                        while: marks < length(pointed_word) && ((cast((@char), pointed_word\storage)))[marks] = '@' (marks := marks + 1U),
+                        if: stars + marks > 0U && marks < length(pointed_word) && Types\arena_spelling\system(arena, Names\arena_bytes_count\intern(arena, (cast((@char), pointed_word\storage)) + marks, length(pointed_word) - marks)) != 0 (if(LowerOut\text_word_to_int\add(text, "sizeof(") != 0, (return(2))), while(stars > 0U, (if(LowerOut\text_char_to_int\put(text, '@') != 0, (return(2))), stars := stars - 1U)), if(LowerOut\text_lmx_to_int\add(text, pointed_word) != 0 || LowerOut\text_char_to_int\put(text, ')') != 0, (return(2))), return(0))
+                    )
+                )
                 if: Walk\lmx_text_to_int\among(name, "sizeof") != 0 && length(holder) = 1U (of_array :int Walk\state_slot_text_to_int\array_size(state, operands, text), if(of_array >= 0, (return(of_array))))
                 # the operator of the language `sys.alignof(T)` is written as L1 spells it, `sys\alignof(T)` (L1 section 17, the table of the operators of the machine);
                 # `sys.changeParent(S, P)` is written as the call of the kernel's method Records\change_parent (records.lm2), which walks up from P and stops by words where it would make a ring
@@ -33418,6 +34111,15 @@ immutable:
                 holder :@KernelLmx (cast((@KernelLmx), slot@))
                 name :@KernelLmx Names\arena_slot\lookup(arena, slot)
                 if: name != 0 && Walk\lmx_text_to_int\among(name, "var[]") != 0 (return(indexed_text()))
+                if: name != 0 && Walk\lmx_text_to_int\among(name, "sys.name") != 0 && Walk\state_identifier_to_ref_lmx\written(state, slot) != 0 (
+                    said :@KernelLmx Walk\state_identifier_to_ref_lmx\written(state, slot),
+                    said_bytes :@char (cast((@char), said\storage)),
+                    if: LowerOut\text_char_to_int\put(text, '"') != 0 (return(2)),
+                    said_at :size_t 0U,
+                    while: said_at < length(said) (said_byte :char said_bytes[said_at], if((said_byte = '"' || said_byte = '\\') && LowerOut\text_char_to_int\put(text, '\\') != 0, (return(2))), if(LowerOut\text_char_to_int\put(text, said_byte) != 0, (return(2))), said_at := said_at + 1U),
+                    if: LowerOut\text_char_to_int\put(text, '"') != 0 (return(2)),
+                    return: 0
+                )
                 if: name != 0 && Operations\list_name_to_ref_sign\row(state\ops, name) = 0 (
                     # a Frame that is no call of a method: a cast, sizeof, the length or the parent of a Structure, a door of C; any other head is a call of a method, which is not written yet
                     if: state\flat != 0 && Walk\lmx_system_to_int\is(name) != 0 && Walk\state_sys_to_ref_lmx\method(state, name) != 0 (state\sys_name := 0, state\wanted := name, return(called())),
@@ -33830,7 +34532,7 @@ immutable:
                         )
                     ),
                     kind :int Printer\arena_place\field(arena, here),
-                    if: named = 0 && (kind = Printer\field\frame || kind = Printer\field\group || kind = Printer\field\square || kind = Printer\field\declaration || kind = Printer\field\disabled_group || kind = Printer\field\disabled_square) (
+                    if: named = 0 && (kind = Printer\field\composite || kind = Printer\field\frame || kind = Printer\field\group || kind = Printer\field\square || kind = Printer\field\declaration || kind = Printer\field\disabled_group || kind = Printer\field\disabled_square) (
                         if: depth >= room (deeper :@ Walk\address_size_to_ref\wider((cast((@), nodes)), depth * sizeof(size_t), room * 2U * sizeof(size_t)), if(deeper != 0, (nodes := (cast((@@), deeper)), further :@ Walk\address_size_to_ref\wider((cast((@), positions)), depth * sizeof(size_t), room * 2U * sizeof(size_t)), if(further != 0, (positions := (cast((@size_t), further)), room := room * 2U))))),
                         # memory short: the input counts as named, as before the stack was made
                         if: depth >= room (named := 1),
@@ -34117,6 +34819,7 @@ immutable:
                         ),
                         if: hops = 0U && LowerOut\text_char_to_int\put(text, '@') != 0 (return(2)),
                         if: hops != 0U && LowerOut\text_word_to_int\add(text, "lm_") != 0 (return(2)),
+                        if: Walk\state_size_text_to_int\mark(state, Walk\state_places_name_size_to_size_t\again(state, above, index, state\want_name), text) != 0 (return(2)),
                         if: LowerOut\text_lmx_to_int\add(text, state\want_name) != 0 (return(2)),
                         if: forwarded != 0 (picked :int Walk\state_node_size_text_to_int_context\pick(state, above, index, mark, text), if(picked != 0, (return(picked)))),
                         passed := passed + 1U,
@@ -34295,6 +34998,9 @@ immutable:
                 wrap_head :int 0
                 head_name :@KernelLmx Names\arena_slot\lookup(arena, operands)
                 if: element_value != 0 && element_name != 0 && wrap_to = 0U && head_name != 0 && Printer\arena_name\composite(arena, head_name) = 0 && length(head_name) > 1U && ((cast((@char), head_name\storage)))[length(head_name) - 1U] = '[' (if(Names\arena_bytes_count\intern(arena, (cast((@char), head_name\storage)), length(head_name) - 1U) = element_name, (wrap_head := 1)))
+                # `@x\field` where x is a record of C held by value: the address of the field, written `@((@x)\field)`; as it stands C would read `x->field`
+                addressed_field :int 0
+                if: Printer\arena_place\field(arena, operands) = Printer\field\frame && head_name != 0 && Printer\arena_name_word\equals(arena, head_name, "@") != 0 && length((cast((@KernelLmx), operands@))) = 1U && Printer\arena_place\field(arena, (cast((@@), (cast((@KernelLmx), operands@))\storage))) = Printer\field\atom (inner_name :@KernelLmx Names\arena_slot\lookup(arena, (cast((@@), (cast((@KernelLmx), operands@))\storage))), kept_wanted :@KernelLmx state\wanted, state\wanted := inner_name, met :c.NameHit sys.c\zero(c.NameHit), met\level := 2, seen :int Walk\state_into_to_int\find(state, @met), state\wanted := kept_wanted, if(seen = 2 && Walk\state_met_to_int\aggregate(state, @met) != 0, (addressed_field := 1, if(LowerOut\text_word_to_int\add(text, "@((@") != 0 || LowerOut\text_name_to_int\add(text, inner_name) != 0 || LowerOut\text_char_to_int\put(text, ')') != 0, (return(2))))))
                 if: wrap_head != 0 && LowerOut\text_word_to_int\add(text, "(@(") != 0 (return(2))
                 if: wrap_to != 0U && LowerOut\text_word_to_int\add(text, "(@(") != 0 (return(2))
                 wrap :int (cast((int), (Walk\state_slot_to_int\strength(state, operands) < Walk\state_slot_to_int\strength(state, slot))))
@@ -34302,7 +35008,8 @@ immutable:
                 # the first operand of a path is written with the Structures known, as the TYPE walk walked it (a pointer to a Structure is a TYPE of a word only there)
                 state\structures := Walk\state_slot_to_int\base(state, operands)
                 if: Printer\arena_place\field(arena, operands) = Printer\field\atom (state\path_head := 1)
-                outcome :int Walk\state_slot_text_to_int\node(state, operands, text)
+                outcome :int 0
+                if: addressed_field = 0 (outcome := Walk\state_slot_text_to_int\node(state, operands, text))
                 state\path_head := 0
                 state\structures := 0
                 if: outcome != 0 (return(outcome))
@@ -34317,6 +35024,7 @@ immutable:
                     if: LowerOut\text_char_to_int\put(text, '\\') != 0 || LowerOut\text_name_to_int\add(text, Names\arena_slot\lookup(arena, operands + at)) != 0 (return(2)),
                     at := at + 1U
                 )
+                if: addressed_field != 0 && LowerOut\text_char_to_int\put(text, ')') != 0 (return(2))
                 return: 0
             # whether the node can be written at all: the TYPE walk must give it a TYPE, which an operation whose operands C does not allow has not, nor has an operation over an operand that has none (its
             # text is not written, and why is told below); 0 where it has one; 1 where it has none or holds a form that is not written yet, which state form says
@@ -34685,14 +35393,6 @@ immutable:
                     if: positionless = 0 || (cast((@KernelLmx), names[target])) != positionless (next := target + 1U),
                     k := k + 1U
                 )
-                # an input whose name another one bears is not looked for under that name: left to its default, it is not written yet
-                left :size_t 0U
-                while: left < counted (if(values[left] = 0, (
-                    sames :size_t 0U,
-                    other :size_t 0U,
-                    while: other < counted (if(names[other] = names[left], (sames := sames + 1U)), other := other + 1U),
-                    if: sames > 1U (state\wanted := (cast((@KernelLmx), names[left])), return(Walk\state_form_to_int\note(state, "repeated_input_default", "An input of a repeated name that is left to its default is not written yet.")))
-                )), left := left + 1U)
                 # THE CHECKS OF THIS CALL: those of the DATA of the group and those among the statements of the method called, with the actuals this call gives
                 if: state\tests_wanted != 0 (
                     state\check_names := names,
@@ -34765,7 +35465,7 @@ immutable:
                         wanted_array :@KernelLmx Walk\state_formal_to_ref_lmx\declared(state, formal_cell),
                         state\auto_name := array_auto_name,
                         state\auto_type := array_auto_type,
-                        if: wanted_array != 0 && Walk\arena_type_to_int\array(arena, wanted_array) != 0 && Walk\arena_type_to_int\pointer(arena, wanted_array) = 0 (given_slot :@@ (cast((@@), values[at])), had_array :@KernelLmx 0, if(Printer\arena_place\field(arena, given_slot) = Printer\field\atom || Printer\arena_place\field(arena, given_slot) = Printer\field\frame, (had_array := Walk\state_array_of_to_ref_lmx\of(state, given_slot))), if(had_array = 0, (made_literal :int Walk\state_slot_literal_to_int\actual(state, given_slot, wanted_array), if(made_literal > 0, (return(made_literal))), if(made_literal < 0, (state\wanted := formal_name, return(Walk\state_form_to_int\note(state, "an Array actual that is no named Array", 0)))))), admitted_given :int Walk\state_array_lengths_to_int\admits(state, wanted_array, had_array), if(admitted_given = 1, (state\wanted := formal_name, return(Walk\state_rule_to_int\refuse(state, "an Array of a written shape takes exactly the count of its extents")))), if(admitted_given = 3, (state\wanted := formal_name, return(Walk\state_form_to_int\note(state, "an Array source of other written axes or of another element TYPE", 0))))),
+                        if: wanted_array != 0 && Walk\arena_type_to_int\array(arena, wanted_array) != 0 && Walk\arena_type_to_int\pointer(arena, wanted_array) = 0 (given_slot :@@ (cast((@@), values[at])), had_array :@KernelLmx 0, if(Printer\arena_place\field(arena, given_slot) = Printer\field\atom || Printer\arena_place\field(arena, given_slot) = Printer\field\frame, (had_array := Walk\state_array_of_to_ref_lmx\of(state, given_slot))), if(had_array = 0, (made_literal :int Walk\state_slot_literal_to_int\actual(state, given_slot, wanted_array), if(made_literal > 0, (return(made_literal))), if(made_literal < 0, (state\wanted := formal_name, return(Walk\state_form_to_int\note(state, "an Array actual that is no named Array", 0)))))), admitted_given :int Walk\state_array_lengths_to_int\admits(state, wanted_array, had_array), if(admitted_given != 1 && admitted_given != 3 && Walk\state_array_lengths_to_int\warned(state, wanted_array, had_array) != 0, (return(2))), if(admitted_given = 1, (state\wanted := formal_name, return(Walk\state_rule_to_int\refuse(state, "an Array of a written shape takes exactly the count of its extents")))), if(admitted_given = 3, (state\wanted := formal_name, return(Walk\state_form_to_int\note(state, "an Array source of other written axes or of another element TYPE", 0))))),
                         kept_auto_name :@KernelLmx state\auto_name,
                         kept_auto_type :@KernelLmx state\auto_type,
                         if: call_auto != 0 (state\auto_name := call_auto, state\auto_type := call_type),
@@ -34790,6 +35490,12 @@ immutable:
                         state\wanted := formal_name
                         active :int 0
                         met :c.NameHit sys.c\zero(c.NameHit)
+                        # two inputs of one name: this one is the number again, from 0, and the frame is asked for that occurrence
+                        again :size_t 0U
+                        sames :size_t 0U
+                        other :size_t 0U
+                        while: other < counted (if(names[other] = names[at], (sames := sames + 1U, if(other < at, (again := again + 1U)))), other := other + 1U)
+                        if: sames > 1U (met\asked := (cast((int), (again))) + 1)
                         if: Walk\state_into_to_int\find(state, @met) = 1 (declared_in :@KernelLmx met\owner, while(declared_in != 0 && declared_in != group && declared_in\parent != 0 && Modifiers\arena_name_to_int\modifier(arena, Names\arena_address\lookup(arena, (cast((@), declared_in)))) != 0, (declared_in := declared_in\parent)), active := (cast((int), (declared_in = group))))
                         # the nearest declaration of the name may be a local of a nested block that hides the input of this very group: the frame that is active for the input is this one, and the local
                         # holds another value. The input is read through a place taken at the head of the method (Walk state_own_inputs_text_to_int)
@@ -34807,7 +35513,8 @@ immutable:
                         )
                         # inside a piece the caller's place is reached through the context: it is one of the piece's places
                         if: active != 0 && state\piece_catches != 0 && state\found != 0 (taken :int Walk\state_name_to_int_piece\add(state, formal_name, state\found), if(taken != 0, (return(taken))))
-                        if: active != 0 (filled :int Walk\state_slot_text_to_int\named(state, slot, text), if(filled != 0, (return(filled))))
+                        if: active != 0 && sames > 1U (if(Walk\state_size_text_to_int\mark(state, again, text) != 0 || LowerOut\text_name_to_int\add(text, formal_name) != 0, (return(2))))
+                        if: active != 0 && sames <= 1U (filled :int Walk\state_slot_text_to_int\named(state, slot, text), if(filled != 0, (return(filled))))
                         if: active = 0 && hidden = 0 && from_context != 0 (context_auto_name :@KernelLmx state\auto_name, context_auto_type :@KernelLmx state\auto_type, if(call_auto != 0, (state\auto_name := call_auto, state\auto_type := call_type)), looked :int Walk\state_cell_size_name_to_int\context_source(state, group, at, formal_name, text), state\auto_name := context_auto_name, state\auto_type := context_auto_type, if(looked != 0, (return(looked))))
                         if: active = 0 && hidden = 0 && from_context = 0 (
                             # an input left out that the method READS and that has no value, no source: refused by its name, never 0 (LMX_semantics :3522, :3644)
@@ -34913,13 +35620,52 @@ immutable:
                 while: at < length(node) (
                     if: Records\value\type_of((cast((@byte), cells[at]))) = Types\arena_to_ref_lmx\structure(arena) (
                         child :@KernelLmx (cast((@KernelLmx), cells[at])),
-                        if: Printer\arena_name_word\equals(arena, Names\arena_slot\lookup(arena, cells + at), "\\") != 0 (if(length(child) > 1U, (last :@KernelLmx Names\arena_slot\lookup(arena, (cast((@@), child\storage)) + (length(child) - 1U)), if(last != 0 && (Printer\arena_name_word\equals(arena, last, "graph") != 0 || (program != 0 && Printer\arena_name_word\equals(arena, last, "parent") != 0)), (return(1)))))),
+                        if: Printer\arena_name_word\equals(arena, Names\arena_slot\lookup(arena, cells + at), "\\") != 0 (
+                            # THE DOUBT BY A READ (own or whole; fable_pc, 25 December): a read of a field that holds the running root — `graph` of a record that
+                            # holds it (a record the walk does not know stays doubt), `program_graph`, `own_top`, and in a program a `parent`. A part that is a
+                            # Frame is a call (`…\graph(x)`): the head of a call reads no field
+                            parts :@@ (cast((@@), child\storage)),
+                            part :size_t 1U,
+                            while: part < length(child) (if(Printer\arena_place\field(arena, parts + part) != Printer\field\frame, (read :@KernelLmx Names\arena_slot\lookup(arena, parts + part), if(read != 0 && ((Printer\arena_name_word\equals(arena, read, "graph") != 0 && Walk\state_read_to_int\known_apart(state, child) = 0) || Printer\arena_name_word\equals(arena, read, "program_graph") != 0 || Printer\arena_name_word\equals(arena, read, "own_top") != 0 || (program != 0 && Printer\arena_name_word\equals(arena, read, "parent") != 0)), (return(1))))), part := part + 1U)
+                        ),
                         # `parent(x)`, the word that reads a parent, is the same climb
                         if: program != 0 && length(child) = 1U && Printer\arena_name_word\equals(arena, Names\arena_slot\lookup(arena, cells + at), "parent") != 0 (return(1)),
                         if: child\parent = node && Walk\state_node_member_to_int\reads_graph(state, child, 0U, program) != 0 (return(1))
                     ),
                     at := at + 1U
                 )
+                return: 0
+        # THE RECORDS OF THE RUNNING ROOT, for the doubt by a read: the field `graph` of ThreadFields holds the Thread's graph and that of KernelContext the graph of the
+        # row being run; a message that is no Thread holds a letter's graph (finder, ROOT-FIELDS-20261225). holds_root: whether node is such a record; letter:
+        # whether the pointer TYPE node is that of a message; apart: the
+        # path node is a read of another (0, or 1 where memory is short); known_apart: whether it was told so
+        state_read_to_int:
+            state :@WalkState
+            node :@KernelLmx
+            return: int
+            holds_root:
+                arena :@KernelArena state\arena
+                name :@KernelLmx WalkText\arena_structure_to_lmx\named(arena, node)
+                if: name = 0 (return(1))
+                return: (cast((int), (Printer\arena_name_word\equals(arena, name, "ThreadFields") != 0 || Printer\arena_name_word\equals(arena, name, "KernelContext") != 0)))
+            # the one record of C with a field graph that holds no running root: a message's (a letter's graph)
+            letter:
+                spelled :@LowerText LowerOut\to_ref_text\new()
+                if: spelled = 0 (return(0))
+                found :int 0
+                # the walk writes TYPEs in L1: a pointer is its `@` before the record's name
+                if: Walk\state_model_text_to_int\spelled(state, node, spelled) = 0 (
+                    bytes :@char spelled\bytes,
+                    stars :size_t 0U,
+                    while: stars < spelled\used && bytes[stars] = '@' (stars := stars + 1U),
+                    if: spelled\used - stars = 13U && Memory\left_right_count\compare(bytes + stars, "MessageFields", 13U) = 0 (found := 1)
+                )
+                LowerOut\text_to_int\release(spelled)
+                return: found
+            apart: if(state\apart_count >= state\apart_room, (wide :size_t state\apart_room * 2U + 64U, made :@ Walk\address_size_to_ref\wider((cast((@), state\read_apart)), state\apart_count * sizeof(@), wide * sizeof(@)), if(made = 0, (state\places_short := 1, return(1))), state\read_apart := (cast((@@), made)), state\apart_room := wide)) state\read_apart[state\apart_count] := (cast((@), node)) state\apart_count := state\apart_count + 1U return(0)
+            known_apart:
+                at :size_t 0U
+                while: at < state\apart_count (if(state\read_apart[at] = (cast((@), node)), (return(1))), at := at + 1U)
                 return: 0
         # the C name of the method node of the program or the kernel, as a call of it is written; 0 where memory is short or it has none
         state_node_to_ref_char:
@@ -35011,6 +35757,8 @@ immutable:
                 if: Printer\arena_place\field(arena, met\cell) = Printer\field\declaration (return(Walk\state_form_to_int\note(state, "the field is a declaration that is not one record", 0)))
                 number :size_t Records\arena_list_slot_to_size_t\index(arena, model, met\cell)
                 field_type :@KernelLmx met\type
+                # `message\graph` of a record that holds no running root is no read of it (state_read_to_int)
+                if: Printer\arena_name_word\equals(arena, member, "graph") != 0 && Walk\state_read_to_int\holds_root(state, model) = 0 && Walk\state_read_to_int\apart(state, holder) != 0 (return(2))
                 read_call :@KernelLmx Walk\state_text_text_to_ref_lmx\library(state, "Records", "owner_index_method_input_to_ref")
                 if: read_call = 0 (return(Walk\state_form_to_int\note(state, "graph_place_read", "Reading this place of the graph through a path is not written yet.")))
                 if: LowerOut\text_word_to_int\add(text, "((cast: (@") != 0 (return(2))
@@ -40218,6 +40966,8 @@ immutable:
                 )
                 # `linear(x)` is x where the program has no method of that name visible: the Reader has grouped the operators of its level left to right
                 # (LMX_semantics :646, LMX_grammar :768), and a method of the program's own is stronger than the word
+                # `sys.name(identifier)`: the bytes of the written word, which is not looked up (LMX_semantics 13.8)
+                if: (callee = 0 || callee\parent = 0) && Printer\arena_name_word\equals(arena, word, "sys.name") != 0 && length(holder) = 1U && Printer\arena_place\field(arena, (cast((@@), holder\storage))) = Printer\field\atom (said :@KernelLmx Names\arena_slot\lookup(arena, (cast((@@), holder\storage))), of_one :@KernelLmx Builder\arena_type_count\pointers(arena, Literal\arena_spelled\system(arena, "char"), 1U, 0), if(said = 0 || of_one = 0, (return(Interpreter\flows\memory))), state\answer\state := Static\states\known, state\answer\negative := 0, state\answer\floating := 0, state\answer\type := of_one, state\answer\magnitude := (cast((ulonglong), (cast((uintptr_t), said\storage)))), return(Interpreter\flows\next))
                 if: (callee = 0 || callee\parent = 0) && Printer\arena_name_word\equals(arena, word, "linear") != 0 && length(holder) = 1U (return(Interpreter\state_slot_to_int\computed(state, (cast((@@), holder\storage)))))
                 # a call of C whose value is taken (kernel/native_rows.lm2)
                 if: callee = 0 && NativeRows\state_slot_to_int\c_door(state, slot) != 0 (return(NativeRows\state_slot_char_char_to_int\c_made(state, slot, "*", 0)))
@@ -41423,6 +42173,7 @@ immutable:
                     what :int Builder\list_place_to_int\cell(state\list, cells + at),
                     marker :int 0,
                     if: what = Builder\cells\declaration (marker := Interpreter\state_group_label_marker_to_int\is_type(state, group, Names\arena_slot\lookup(arena, cells + at))),
+                    if: what = Builder\cells\declaration && marker != 0 (of_call :@KernelLmx Names\arena_slot\lookup(arena, cells + at), joined :@KernelLmx Interpreter\state_group_label_from_count_present_to_ref_lmx\common(state, group, of_call, from, count, present), if(joined != 0, (lmx_type :@KernelLmx Interpreter\state_word_to_ref_lmx\typed(state, Names\arena_bytes_count\intern(arena, "lmx", 3U)), joined_record :@byte Records\arena_description_source\write(arena, lmx_type, (cast((@), @joined))), if(joined_record != 0, (declared_flow :int Interpreter\state_slot_name_record_to_int\declare(state, cells + at, of_call, joined_record), if(declared_flow != Interpreter\flows\next, (return(declared_flow)))))))),
                     if: what = Builder\cells\declaration && marker = 0 (offered :size_t count, if(present != 0 && taken@ < count, (if(present[taken@] = 0, (offered := 0U)))), flow :int Interpreter\state_slot_same_position_from_count_to_int\filled(state, cells + at, same, taken@, from, offered), if(flow != Interpreter\flows\next, (return(flow))), taken@ := taken@ + 1U),
                     body :@KernelLmx 0,
                     if: what != Builder\cells\declaration (body := Interpreter\state_block_to_ref_lmx\body(state, cells + at)),
@@ -41440,6 +42191,8 @@ immutable:
                             of_block := brought\type,
                             if: of_block = 0 (if(brought\floating != 0, (return(Interpreter\state_rule_to_int\refuse(state, "a written number with a fraction is decimal, which the interpreter does not hold yet")))), of_block := Static\arena_negative_magnitude_to_ref_lmx\holding(arena, brought\negative, brought\magnitude)),
                             marker_word :@KernelLmx Names\arena_slot\lookup(arena, cells + at),
+                            told_block :@@ Interpreter\frame_name_to_ref_ref\place(arena, state\frame, marker_word),
+                            if: told_block != 0 (of_block := (cast((@@KernelLmx), told_block@))@),
                             of_type :@KernelLmx Interpreter\state_word_to_ref_lmx\typed(state, Names\arena_bytes_count\intern(arena, "lmx", 3U)),
                             marked :@byte Records\arena_description_source\write(arena, of_type, (cast((@), @of_block))),
                             of_group :@@ (cast((@@), state\frame\group\storage)),
@@ -41452,6 +42205,38 @@ immutable:
                     at := at + 1U
                 )
                 return: Interpreter\flows\next
+        # the TYPE that the arguments at the group's inputs of the TYPE label give together: the typed ones', else the written numbers'; 0 where none stands at such an input,
+        # or they have no common TYPE
+        state_group_label_from_count_present_to_ref_lmx:
+            state :@InterpreterState
+            group :@KernelLmx
+            label :@KernelLmx
+            from :size_t
+            count :size_t
+            present :@uchar
+            return: @KernelLmx
+            common:
+                arena :@KernelArena state\arena
+                joining :@WalkState Interpreter\state_to_ref_WalkState\asked(state)
+                if: joining = 0 || label = 0 (return(0))
+                cells :@@ (cast((@@), group\storage))
+                typed :@KernelLmx 0
+                bare :@KernelLmx 0
+                over :size_t 0U
+                while: over < length(group) (
+                    names_of :@KernelLmx 0,
+                    alone :@KernelLmx 0,
+                    if: Builder\list_place_to_int\cell(state\list, cells + over) = Builder\cells\declaration (declared :@KernelLmx 0, head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena, cells + over, @declared), if(head = label, (alone := declared))),
+                    else: if(Printer\arena_place\field(arena, cells + over) = Printer\field\frame && Names\arena_slot\lookup(arena, cells + over) = label, (names_of := (cast((@KernelLmx), (cells + over)@)))),
+                    one :size_t 0U,
+                    of_one :size_t 0U,
+                    if: alone != 0 (of_one := 1U),
+                    else: if(names_of != 0, (of_one := length(names_of))),
+                    while: one < of_one (name :@KernelLmx alone, if(names_of != 0, (name := Interpreter\state_block_to_ref_lmx\named(state, (cast((@@), names_of\storage)) + one))), if(name != 0, (position :size_t Interpreter\state_group_label_to_size_t\position(state, group, name), if(position < count && (present = 0 || present[position] != 0), (value :@StaticValue state\values + from + position, if(value\type != 0, (typed := Walk\state_auto_common_to_ref_lmx\merged(joining, typed, value\type), if(typed = 0, (return(0))))), else(if(value\floating = 0, (bare := Walk\state_auto_common_to_ref_lmx\merged(joining, bare, Static\arena_negative_magnitude_to_ref_lmx\holding(arena, value\negative, value\magnitude))))))))), one := one + 1U),
+                    over := over + 1U
+                )
+                if: typed != 0 (return(typed))
+                return: bare
         # the names of a block whose head is an Array TYPE, each with its written list, with another Array, or with nothing
         state_holder_type_to_int:
             state :@InterpreterState
@@ -41574,6 +42359,9 @@ immutable:
                     # LMX_semantics :181), which the interpreter does not hold yet
                     if: given\type = 0 (if(given\floating != 0, (return(Interpreter\state_rule_to_int\refuse(state, "a written number with a fraction is decimal, which the interpreter does not hold yet")))), given\type := Static\arena_negative_magnitude_to_ref_lmx\holding(state\arena, given\negative, given\magnitude)),
                     kind := given\type,
+                    # the TYPE of the call, where its arguments gave one together
+                    told_alone :@@ Interpreter\frame_name_to_ref_ref\place(state\arena, state\frame, head),
+                    if: told_alone != 0 (kind := (cast((@@KernelLmx), told_alone@))@),
                     # the marker itself, `T`, holds the TYPE that came
                     of_type :@KernelLmx Interpreter\state_word_to_ref_lmx\typed(state, Names\arena_bytes_count\intern(state\arena, "lmx", 3U)),
                     marked :@byte Records\arena_description_source\write(state\arena, of_type, (cast((@), @kind))),
@@ -49937,6 +50725,34 @@ immutable:
         # a declaration under that name, or a block that declares it among its members (a modifier holds declarations of its own, read as cells of the list that holds it). A query asks for the first of them before the cell
         # where the name is used; so that a list of a thousand statements is read once, and not once for every name that a statement uses. entries: key (the name), cell (its number in the list), next (the entry that stands
         # after it in the bucket, in the order of the cells); heads: the first entry of each bucket
+        # the list of one level for the resolution of a declared name (kernel/builder.lm2, arena_level_name_told_to_ref_lmx): the names of the Structures it declares, its modifier groups' too,
+        # each with its cell and how many bear it; the cells of its `os` and `import`, asked again by the name. made_length and storage: what it was made for
+        BuilderLevel:
+            level :@KernelLmx
+            storage :@
+            made_length :size_t
+            names :@@
+            held :@@
+            matches :@size_t
+            # beside a name, the source of an import that the root holds more than once, once found (kernel/builder.lm2 arena_operand_owner_to_ref_lmx)
+            resolved :@@
+            # not 0 where the level declares the name as a place: a search of a Structure of the name stops at the level
+            places :@size_t
+            included :int
+            buckets :size_t
+            used :size_t
+            composed :int
+            os_slots :@@
+            os_count :size_t
+            os_room :size_t
+            import_slots :@@
+            import_count :size_t
+            import_room :size_t
+        # the lists of one pass, found by the address of the level (open addressing). The pass that asks makes it and closes it; never kept between two translations, never shared by two Threads
+        BuilderLevels:
+            rows :@@
+            slots :size_t
+            used :size_t
         ScopeIndex:
             container :@KernelLmx
             keys :@@
@@ -50401,6 +51217,10 @@ immutable:
             starting :int
             # the number of the method whose declarations are visited, whose values are its own (state_to_int asking); 0 elsewhere
             declarations_of :size_t
+            # the path Frames the walk typed as reads of a record that holds no running root (Walk state_read_to_int): the doubt by a read passes them
+            read_apart :@@
+            apart_count :size_t
+            apart_room :size_t
             # 1 while the caller of graph_place asks for the ADDRESS of the value and not the value (the copy of a callee's place made at the call); graph_place says in
             # address_given that what it wrote is that address
             address_wanted :int
@@ -50541,6 +51361,8 @@ immutable:
             # 1 while the first operand of a path is walked: a pointer to a Structure of the source is a TYPE of a word only there (Walk state_head_to_ref_lmx)
             structures :int
             # 1 (the default of Walk arena_to_ref_state open) where a pointer to a Structure of the source is a TYPE everywhere; 0 where it is a TYPE only in a path (the shadow sets it with LMX_WALK_FLOW=0 or 1)
+            # the lists of the levels of this translation (kernel/builder.lm2, F): made at the first ask, closed with the state
+            levels :@BuilderLevels
             flow :int
             # the place a path has reached (a Structure that it named, or the TYPE of a value), the TYPE of its last step, and whether the result description of a call told a TYPE this walk does not know
             pathtype :@KernelLmx

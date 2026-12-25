@@ -1,0 +1,18 @@
+# fifth: kernel code reads and writes through a pointer field of the graph (mac-opus's find)
+include: "<stddef.h>"
+
+Model:
+    v :int 3
+    w :int 8
+
+Shared:
+    link :@Model @Model
+
+ThroughProgram:
+    return: int
+    run:
+        if: Shared\link\v != 3
+            return: 1
+        Shared\link\w := 9
+        return: (cast: (int) (Model\w != 9))
+end: ThroughProgram

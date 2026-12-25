@@ -1,21 +1,21 @@
 # A METHOD REPLACED UNDER ITS NAME BY A MACHINE-CODE METHOD, AND CALLED AGAIN BY THE INTERPRETER IN THE SAME TURN: THE NEW ONE RUNS (speed, 25 December
-# 2026; the conditions of fable_pc on the method lists; LMX_semantics :3005, :3037). Target has the method calc, which gives 3 in its graph and in its machine
-# code. Replacement has calc, which gives 9 in its machine code. Caller is a method that the interpreter runs; it calls Target\calc. The interpreter gives 3;
-# then the name calc of Target is replaced by Replacement\calc (its address is stored in the slot of the name, as view_slots does); in the same turn the
-# interpreter calls Target\calc again and gives 9, while the machine code of Target\calc made before still gives 3. The number of the case that failed,
+# 2026; the conditions of fable_pc on the method lists; LMX_semantics :3005, :3037). MethodTarget has the method calc, which gives 3 in its graph and in its machine
+# code. MethodNew has calc, which gives 9 in its machine code. MethodCaller is a method that the interpreter runs; it calls MethodTarget\calc. The interpreter gives 3;
+# then the name calc of MethodTarget is replaced by MethodNew\calc (its address is stored in the slot of the name, as view_slots does); in the same turn the
+# interpreter calls MethodTarget\calc again and gives 9, while the machine code of MethodTarget\calc made before still gives 3. The number of the case that failed,
 # 0 where all are right
-Target:
+MethodTarget:
     return: int
     calc:
         return: 3
-Replacement:
+MethodNew:
     return: int
     calc:
         return: 9
-Caller:
+MethodCaller:
     return: int
     run:
-        return: Target\calc()
+        return: MethodTarget\calc()
 InterpreterMethodReplaced:
     import: @layout
     holder_slot:
@@ -80,26 +80,26 @@ InterpreterMethodReplaced:
     return: int
     run:
         graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
-        caller :@KernelLmx InterpreterMethodReplaced\graph_first_second_third\node(graph "Caller" "run" 0)
-        target :@KernelLmx InterpreterMethodReplaced\graph_first_second_third\node(graph "Target" 0 0)
-        newcalc :@KernelLmx InterpreterMethodReplaced\graph_first_second_third\node(graph "Replacement" "calc" 0)
+        caller :@KernelLmx InterpreterMethodReplaced\graph_first_second_third\node(graph "MethodCaller" "run" 0)
+        target :@KernelLmx InterpreterMethodReplaced\graph_first_second_third\node(graph "MethodTarget" 0 0)
+        newcalc :@KernelLmx InterpreterMethodReplaced\graph_first_second_third\node(graph "MethodNew" "calc" 0)
         if: caller = 0 || target = 0 || newcalc = 0
             return: 2
         # before the replacement: the interpreter and the machine code agree: 3
-        if: InterpreterMethodReplaced\method_number\interpreted(caller) != 3 || Target\calc() != 3
+        if: InterpreterMethodReplaced\method_number\interpreted(caller) != 3 || MethodTarget\calc() != 3
             return: 1
-        # the name calc of Target now takes Replacement\calc
+        # the name calc of MethodTarget now takes MethodNew\calc
         at :size_t InterpreterMethodReplaced\holder_slot\index(target "calc")
         if: at >= length(target)
             return: 3
         cells :@@ (cast: (@@) target\storage)
         cells[at] := (cast: (@@) newcalc)
-        # the same turn: the call by name runs the new one (9); the machine code of Target\calc made before keeps 3; the new machine code gives 9
+        # the same turn: the call by name runs the new one (9); the machine code of MethodTarget\calc made before keeps 3; the new machine code gives 9
         if: InterpreterMethodReplaced\method_number\interpreted(caller) != 9
             return: 4
-        if: Target\calc() != 3
+        if: MethodTarget\calc() != 3
             return: 5
-        if: Replacement\calc() != 9
+        if: MethodNew\calc() != 9
             return: 6
         return: 0
 end: InterpreterMethodReplaced

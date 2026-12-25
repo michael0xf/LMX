@@ -404,17 +404,17 @@ immutable:
             written:
                 if: count = 0U
                     return: 0
-                real :int Numbers\text_count_to_int\floating(text count)
+                as_floating :int Numbers\text_count_to_int\floating(text count)
                 suffix :char text[count - 1U]
-                if: real != 0 && Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\floating_class(arena) && suffix != 'f' && suffix != 'F' && suffix != 'l' && suffix != 'L'
+                if: as_floating != 0 && Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\floating_class(arena) && suffix != 'f' && suffix != 'F' && suffix != 'l' && suffix != 'L'
                     return: place()
                 literal :@byte 0
-                if: real != 0 && suffix != 'f' && suffix != 'F' && suffix != 'l' && suffix != 'L'
+                if: as_floating != 0 && suffix != 'f' && suffix != 'F' && suffix != 'l' && suffix != 'L'
                     # a floating number that writes no suffix goes to a place that is no floating TYPE (an integer, a pointer) as the widest, ldouble, whose mantissa holds every digit that the exact admission
                     # of an integer must see: a double would round them first (`x :longlong 9007199254740993.0` is 9007199254740993, not 9007199254740992)
                     literal := Literal\arena_literal_text_count\widest(arena 0 text count)
                 else:
-                    if: real != 0
+                    if: as_floating != 0
                         literal := Literal\arena_literal_text_count\floating(arena 0 text count)
                     else:
                         literal := Literal\arena_literal_text_count\integer(arena 0 text count)

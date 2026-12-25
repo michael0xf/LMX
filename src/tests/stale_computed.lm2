@@ -1,4 +1,4 @@
-# NOT RIGHT IF IT FAILS: a declared value computed from a place that a store changes must be run when needed, not at the caller's head (LMX_semantics 7.6.2)
+# NOT WRITTEN YET, and refused in these words: a declared value computed from a place that a store changes is to be computed when it is needed, not at the caller's head (LMX_semantics 7.6.2): n is base + 1 after base := 10, so the answer is 11
 include: "<stddef.h>"
 
 Shared:

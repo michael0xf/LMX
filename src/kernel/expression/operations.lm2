@@ -123,6 +123,20 @@ immutable:
             table:
                 # the rows are counted first (with no table), then written into a table of exactly that number
                 count@ := 0U
+                # the rows made before in this arena, copied: the caller owns what it gets and frees it
+                cache :@@ 0
+                if: arena != 0 && arena\root != 0
+                    roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                    cache := roots\signs_cache
+                if: cache != 0 && cache@ != 0
+                    held :@byte (cast: (@byte) cache@)
+                    rows :size_t ((cast: (@size_t) held)@)
+                    copy :@ExpressionSign (cast: (@ExpressionSign) Memory\count_size\allocate(rows sizeof(ExpressionSign)))
+                    if: copy = 0
+                        return: 0
+                    Memory\destination_source_count\copy((cast: (@byte) copy) held + sizeof(@) rows * sizeof(ExpressionSign))
+                    count@ := rows
+                    return: copy
                 if: Operations\arena_signs_count_to_int\all(arena 0 count) != 0
                     return: 0
                 signs :@ExpressionSign (cast: (@ExpressionSign) Memory\count_size\allocate(count@ sizeof(ExpressionSign)))
@@ -132,6 +146,13 @@ immutable:
                 if: Operations\arena_signs_count_to_int\all(arena signs count) != 0
                     Memory\address\free(signs)
                     return: 0
+                # keeping them is only a saving: where there is no room the next ask makes them again
+                if: cache != 0
+                    made :@byte Arena\arena_count_alignment\allocate(arena sizeof(@) + count@ * sizeof(ExpressionSign) sys.alignof(@))
+                    if: made != 0
+                        (cast: (@size_t) made)@ := count@
+                        Memory\destination_source_count\copy(made + sizeof(@) (cast: (@byte) signs) count@ * sizeof(ExpressionSign))
+                        cache@ := (cast: (@) made)
                 return: signs
         ---
         arena_signs_count_to_int:

@@ -315,13 +315,13 @@ immutable:
                 # THE ROOT IS AN ORDINARY THREAD (THREAD-OF-A-PROGRAM-20261223.md, slice 2): made by the method that makes every Thread, with its box, its schedule and
                 # its Thread.children, so a turn of it may be lent, letters may come to it and finish settles what it started
                 thread :@KernelLmx Thread\arena_graph_limit\create(arena root 3600000U)
-                # THE LAUNCH TEXT: what a start is given is LMX (the author, 18 December: «аргументы запуска -- тоже LMX»). Read in general it is not yet: one text is known, the line by which a program itself opens its door to an agent
-                # (kernel/door.lm2); it is the first word after the name of the program, and the program does not see it
+                # THE LAUNCH TEXT: what a start is given is LMX (the author, 18 December: «аргументы запуска -- тоже LMX»). The exact first word door.answered() opts into the text API. Older launchers pass Door.answered().
+                # The program does not see the opt-in word. Other arguments, including ordinary command-line flags, still go to the program.
                 doored :int 0
                 if: argc > 1
                     word :@char argv[1]
                     if: Memory\text\measure(word) = 15U
-                        doored := (cast: (int) (Memory\left_right_count\compare(word "Door.answered()" 15U) = 0))
+                        doored := (cast: (int) (Memory\left_right_count\compare(word "door.answered()" 15U) = 0 || Memory\left_right_count\compare(word "Door.answered()" 15U) = 0))
                 # the launch record: the arguments of the program and its environment
                 record :@KernelLmx RuntimeRecords\arena_parent_count\create_shape(arena 0 sizeof(ExecutorSettingsFields) / sizeof(@))
                 @KernelLmx:
@@ -380,7 +380,7 @@ immutable:
                 NativeRows\arena_root_from_to_to_int\bound(arena root bound_already length(root) system_items)
                 if: doored != 0
                     if: Door\arena_to_int\opened(arena) != 0
-                        Platform\text\warn("the door is not opened: memory is short, or no lane can be made")
+                        Platform\text\warn("the text input is not open: memory is short, or no lane can be made")
                 return: thread
             ---
     end: Stub

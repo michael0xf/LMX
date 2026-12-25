@@ -1,0 +1,271 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<limits.h>"
+include: "<float.h>"
+include: "<errno.h>"
+include: "<unistd.h>"
+include: "<stddef.h>"
+
+# The value of a C name in the interpreter (mac-haiku, 25 December 2026; the test of mac's interp211, the kernel edits come from mac).
+# The names are those of the C headers, given by macros (c.INT_MAX, c.LONG_MAX, c.UINT_MAX, c.DBL_EPSILON, c.CHAR_BIT) and by a variable (c.errno).
+# Each value group gives its value two ways: compiled C, and the interpreter's own method (own_expected\gives), which must give the same value.
+# The guards (a comparison of c.stdout with 0, a C pointer plus 1) are compiled and must be refused by the interpreter with words (own_refused\gives).
+# Return codes of run: 1..16 the compiled value of a group is not the one; 101..113 the interpreter gives a value that is not the compiled one;
+# 201 the value passed on differs; 202, 203 the interpreter does not refuse a guard.
+
+CNameLocal:
+    import: @layout
+    return: int
+    run:
+        x :int c.INT_MAX
+        return: x
+CNameAssign:
+    import: @layout
+    return: int
+    run:
+        x :int 0
+        x := c.INT_MAX
+        return: x
+CNameReturn:
+    import: @layout
+    give:
+        return: int
+        change:
+            return: c.INT_MAX
+    return: int
+    run:
+        return: give\change()
+CNameInput:
+    import: @layout
+    take:
+        n :int
+        return: int
+        change:
+            return: n
+    return: int
+    run:
+        return: take\change(c.INT_MAX)
+CNameMul:
+    import: @layout
+    return: int
+    run:
+        return: c.CHAR_BIT * 2
+CNameAnd:
+    import: @layout
+    return: int
+    run:
+        return: c.CHAR_BIT & 12
+CNameSub:
+    import: @layout
+    return: int
+    run:
+        return: 20 - c.CHAR_BIT
+CNameCompare:
+    import: @layout
+    return: int
+    run:
+        return: (cast: (int) (c.CHAR_BIT != 7))
+CNameAdd:
+    import: @layout
+    return: int
+    run:
+        x :int c.CHAR_BIT + 1
+        return: x
+CNameLong:
+    import: @layout
+    return: int
+    run:
+        x :long c.LONG_MAX
+        return: (cast: (int) (x = c.LONG_MAX))
+CNameUnsigned:
+    import: @layout
+    return: int
+    run:
+        y :uint c.UINT_MAX
+        return: (cast: (int) (y % 1000U))
+CNameReal:
+    import: @layout
+    return: int
+    run:
+        d :double c.DBL_EPSILON
+        return: (cast: (int) (d * 10000000000000000.0))
+# a C variable that C itself changes between two reads of it (a write to a name of C is not interpreted)
+CNameErrno:
+    import: @layout
+    return: int
+    run:
+        c.close(-1)
+        first :int c.errno
+        c.chdir("/no-such-folder-of-lmx")
+        second :int c.errno
+        e :int c.errno
+        e := 0
+        if: first != c.EBADF || second != c.ENOENT
+            return: 1
+        return: e
+CNameStdout:
+    import: @layout
+    return: int
+    run:
+        if: c.fflush(c.stdout) != 0
+            return: 1
+        return: 0
+CNameGuardNull:
+    import: @layout
+    return: int
+    run:
+        return: (cast: (int) (c.stdout = 0))
+CNameGuardPointer:
+    import: @layout
+    return: int
+    run:
+        p :@char (cast: (@char) c.getenv("PATH"))
+        q :@char p + 1
+        return: (cast: (int) (q != 0))
+# a name of C that is the operand of a cast has no row: a cast of a pointer of C into a number builds as the program itself does, and the interpreter refuses it
+CNameGuardCast:
+    import: @layout
+    return: int
+    run:
+        x :size_t (cast: (size_t) c.stdout)
+        return: (cast: (int) (x != 0U))
+CNameValue:
+    import: @layout
+    own_expected:
+        group_name :@char
+        method_name :@char
+        expected :ulonglong
+        return: int
+        # 1 where the interpreter gives the expected known value of the method of the program's own graph
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            group :@@ Walk\arena_named_to_ref_ref\found(arena graph Names\arena_bytes_count\find(arena group_name Memory\text\measure(group_name)))
+            if: group = 0
+                Platform\text\line("the group of the method is not in the program")
+                return: 0
+            method :@@ Walk\arena_named_to_ref_ref\found(arena (cast: (@KernelLmx) group@) Names\arena_bytes_count\find(arena method_name Memory\text\measure(method_name)))
+            if: method = 0
+                Platform\text\line("the method is not in its group")
+                return: 0
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena (cast: (@KernelLmx) group@) (cast: (@KernelLmx) method@) 0 value @rule 0 0)
+            # a turn of the run that ended (sys.endturn, or a stop of the Thread) is `ended`, never a value
+            if: arena\turn_ended != 0
+                flow := Interpreter\flows\ended
+            right :int (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            # a value with a sign is not the expected one, whatever its magnitude
+            if: right != 0 && value\negative != 0
+                right := 0
+                Platform\text\line("the value is negative")
+            if: right = 0
+                if: flow = Interpreter\flows\ended
+                    Platform\text\line("ended")
+                if: rule != 0
+                    Platform\text\line(rule)
+                if: rule = 0 && flow != Interpreter\flows\ended && value\negative = 0
+                    c.printf("no value of the expected one: flow %d, state %d, magnitude %llu, expected %llu\n" flow value\state value\magnitude expected)
+            Memory\address\free(value)
+            return: right
+    own_refused:
+        group_name :@char
+        method_name :@char
+        return: int
+        # 1 where the interpreter refuses the method of the program's own graph with words (a C value it cannot give); 0 where it gives a value
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            graph :@KernelLmx Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            group :@@ Walk\arena_named_to_ref_ref\found(arena graph Names\arena_bytes_count\find(arena group_name Memory\text\measure(group_name)))
+            if: group = 0
+                Platform\text\line("the group of the method is not in the program")
+                return: 0
+            method :@@ Walk\arena_named_to_ref_ref\found(arena (cast: (@KernelLmx) group@) Names\arena_bytes_count\find(arena method_name Memory\text\measure(method_name)))
+            if: method = 0
+                Platform\text\line("the method is not in its group")
+                return: 0
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena (cast: (@KernelLmx) group@) (cast: (@KernelLmx) method@) 0 value @rule 0 0)
+            refused :int (cast: (int) (rule != 0))
+            if: refused = 0
+                c.printf("the interpreter gave a value, not a refusal: flow %d, state %d, magnitude %llu\n" flow value\state value\magnitude)
+            Memory\address\free(value)
+            return: refused
+    return: int
+    run:
+        if: CNameLocal\run() != 2147483647
+            return: 1
+        if: CNameAssign\run() != 2147483647
+            return: 2
+        if: CNameReturn\run() != 2147483647
+            return: 3
+        if: CNameInput\run() != 2147483647
+            return: 4
+        if: CNameMul\run() != 16
+            return: 5
+        if: CNameAnd\run() != 8
+            return: 6
+        if: CNameSub\run() != 12
+            return: 7
+        if: CNameCompare\run() != 1
+            return: 8
+        if: CNameAdd\run() != 9
+            return: 9
+        if: CNameLong\run() != 1
+            return: 10
+        if: CNameUnsigned\run() != 295
+            return: 11
+        if: CNameReal\run() != 2
+            return: 12
+        if: CNameErrno\run() != 0
+            return: 13
+        if: CNameStdout\run() != 0
+            return: 14
+        if: CNameGuardNull\run() != 0
+            return: 15
+        if: CNameGuardPointer\run() != 1
+            return: 16
+        if: CNameGuardCast\run() != 1
+            return: 17
+        if: CNameValue\own_expected\gives("CNameLocal" "run" 2147483647ULL) = 0
+            return: 101
+        if: CNameValue\own_expected\gives("CNameAssign" "run" 2147483647ULL) = 0
+            return: 102
+        if: CNameValue\own_expected\gives("CNameReturn" "run" 2147483647ULL) = 0
+            return: 103
+        if: CNameValue\own_expected\gives("CNameInput" "run" 2147483647ULL) = 0
+            return: 104
+        if: CNameValue\own_expected\gives("CNameMul" "run" 16ULL) = 0
+            return: 105
+        if: CNameValue\own_expected\gives("CNameAnd" "run" 8ULL) = 0
+            return: 106
+        if: CNameValue\own_expected\gives("CNameSub" "run" 12ULL) = 0
+            return: 107
+        if: CNameValue\own_expected\gives("CNameCompare" "run" 1ULL) = 0
+            return: 108
+        if: CNameValue\own_expected\gives("CNameAdd" "run" 9ULL) = 0
+            return: 109
+        if: CNameValue\own_expected\gives("CNameLong" "run" 1ULL) = 0
+            return: 110
+        if: CNameValue\own_expected\gives("CNameUnsigned" "run" 295ULL) = 0
+            return: 111
+        if: CNameValue\own_expected\gives("CNameReal" "run" 2ULL) = 0
+            return: 112
+        if: CNameValue\own_expected\gives("CNameErrno" "run" 0ULL) = 0
+            return: 113
+        # a name of C that is only passed to a call of C needs no row: the call writes the name itself
+        if: CNameValue\own_expected\gives("CNameStdout" "run" 0ULL) = 0
+            return: 201
+        if: CNameValue\own_refused\gives("CNameGuardNull" "run") = 0
+            return: 202
+        if: CNameValue\own_refused\gives("CNameGuardPointer" "run") = 0
+            return: 203
+        if: CNameValue\own_refused\gives("CNameGuardCast" "run") = 0
+            return: 204
+        return: 0
+end: CNameValue

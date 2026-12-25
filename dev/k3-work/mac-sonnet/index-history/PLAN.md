@@ -16,10 +16,20 @@
 - **Проверить до удаления:** кто ещё читает `html/search-index` из рабочей копии (`--check-search-index`, инструменты lmx-dev) — не выяснял.
 
 **2. `docs/core_catalog/**/*.json.gz` (7 файлов, 68 МиБ): из коммитов пока не уходят.** opus, 25 декабря: `.gz`, который никто не может
-пересобрать, — это исходник и остаётся в git, как бы он ни назывался. `bindings/index.json.gz` в 3be54a8dc1 (новый SHA) пришёл готовым куском
-патча Astra; менялись `docs/core_catalog/tools/apply_package_notation_docs.py --file-roots` и соседи. Нужна таблица по каждому файлу: писатель
-(скрипт, строка), входы, все ли в git, те же ли байты даёт пересборка (mtime и уровень gzip). Заказана у mac-finder
-(`../../mac-finder/catalogue-gz.md`). **Вариант сейчас касается только `html/search-index`.**
+пересобрать, — это исходник и остаётся в git, как бы он ни назывался. Таблица писателей — `../../mac-finder/catalogue-gz.md` (две строки в
+ней я поправил, отправлены mac-finder). По чтению кода, ничего не пересобиралось:
+
+| файл | писатель | пока считать |
+| --- | --- | --- |
+| `catalog_index.json.gz` | `build_c_catalog.py:735`, `mtime=0` | кандидат |
+| `reading/reference_context.json.gz` | `build_reading_pages.py:616`, `mtime=0` | кандидат |
+| `bindings/help/index.json.gz` | `method_help.py:1474` | неясно: записи берутся из исходников или из прежнего индекса — не проверено |
+| `bindings/help/implementations.json.gz` | `method_help.py:1470`, `build_method_help.py:176` | неясно, зависит от предыдущего |
+| `bindings/index.json.gz` | не меньше четырёх писателей, дописывают поверх прежнего | исходник |
+| `bindings/argument_help_sources.json.gz` | `build_argument_help.py:156` из файлов `--proposal` | исходник: файлов предложений в git по имени не видно |
+| `bindings/external_reference_indexes.json.gz` | в репозитории не найден | исходник |
+
+Два кандидата пересобирает на копии и сравнивает по байтам mac-haiku. **Вариант сейчас касается только `html/search-index`.**
 
 **3. Правило.** `AGENTS.md#site-index-history` велит публиковать `.gz` обычными коммитами; новые слова автора это отменяют, переписать при
 принятии варианта.

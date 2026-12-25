@@ -1,6 +1,6 @@
 Left         Files         Commands      Terminals    Tools         Options       Right
 >
-Tools                                                      /demo/Right
+Tools                                           /demo/Right
   1  Приложения                                   1 /..
   2  Калькулятор                                  2  reply.lmx
   3  MP3-плеер

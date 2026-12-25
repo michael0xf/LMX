@@ -1,6 +1,7 @@
 #ifndef NC_DIRECTORY_H
 #define NC_DIRECTORY_H
 #include <dirent.h>
+#include <wchar.h>
 #include <errno.h>
 #include <sys/stat.h>
 #include <stdlib.h>
@@ -60,5 +61,16 @@ static int nc_folder(void *h,int i) {
 static char *nc_initial(int side) {
     char *v=getenv(side?"LMX_RIGHT":"LMX_LEFT");
     return v && *v?v:".";
+}
+/* No ambiguous control characters in a confirmation prompt. */
+static int nc_safe_path(const char *path) {
+    mbstate_t state={0};
+    while (*path) {
+        wchar_t ch;
+        size_t n=mbrtowc(&ch,path,MB_CUR_MAX,&state);
+        if(n==(size_t)-1 || n==(size_t)-2 || !n || wcwidth(ch)<=0) return 0;
+        path+=n;
+    }
+    return 1;
 }
 #endif

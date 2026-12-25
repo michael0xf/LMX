@@ -15,7 +15,8 @@ mkdir -p "$dir/src/modules" "$dir/bin"
 for name in document tools list shell terminal viewer; do
     cp "$docs/$name.lm2" "$dir/src/modules/"
 done
-for name in window; do
+cp "$docs/ports/vterm.lm2" "$dir/src/modules/"
+for name in window sessions operations api; do
     cp "$here/$name.lm2" "$dir/src/modules/"
 done
 # Keep the original UTF-8 bytes. The LMX Reader interprets these on startup.
@@ -31,7 +32,8 @@ if [ -z "${ATOMIC:-}" ] && [ -f /usr/lib/x86_64-linux-gnu/libatomic.so.1 ]; then
     ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1
 fi
 lmx_target "$(dirname "$tool")/lmx.build" "${ATOMIC:-}"
-${CC:-tcc} $CFLAGS -std=c99 -I"$dir" -I"$here" -o "$dir/lmx_commander" "$dir/bin/lmx.c" $LIBS
+vt=$root/third_party/lmx_c99_compact/vendor/libvterm
+${CC:-tcc} $CFLAGS -I"$vt/include" -std=c99 -I"$dir" -I"$here" -o "$dir/lmx_commander" "$dir/bin/lmx.c" "$vt/src/"*.c $LIBS
 mv -f "$dir/bin/lmx.lmx" "$out/lmx_commander.lmx"
 mv -f "$dir/lmx_commander" "$out/lmx_commander"
 echo "built $out/lmx_commander"

@@ -37,7 +37,8 @@ class Terminal:
         text = self.raw.rsplit(b'\x1b[2J', 1)[-1].decode('utf8', 'replace')
         screen = [[' '] * self.w for _ in range(self.h)]
         row, col, prev = 0, 0, 0
-        for hit in CSI.finditer(text):
+        # A final synthetic CSI flushes text after the last real sequence.
+        for hit in CSI.finditer(text + '\033[m'):
             for ch in text[prev:hit.start()]:
                 if row < self.h and col < self.w:
                     screen[row][col] = ch
@@ -45,7 +46,13 @@ class Terminal:
             if hit[2] == 'H':
                 row, col = (int(i) - 1 for i in hit[1].split(';')) if hit[1] else (0, 0)
             prev = hit.end()
-        return '\n'.join(re.sub(r' +(?=/demo/Right)', lambda m: m[0] + ' ' * (len(str(self.tmp))-5), ''.join(row).rstrip().replace(str(self.tmp), '/demo')) for row in screen)
+        def normalize(row):
+            line = ''.join(row).rstrip()
+            # Preserve the second column only when both panel titles share a row.
+            if line.startswith(str(self.tmp)) and line.count(str(self.tmp)) > 1:
+                line = line.replace(str(self.tmp) + '/Right', ' ' * (len(str(self.tmp)) - 5) + '/demo/Right')
+            return line.replace(str(self.tmp), '/demo')
+        return '\n'.join(normalize(row) for row in screen)
 
     def send(self, keys):
         os.write(self.master, keys.encode('utf8'))

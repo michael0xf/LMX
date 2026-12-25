@@ -1,0 +1,60 @@
+diff --git a/kernel-3/kernel/layout.lm2 b/kernel-3/kernel/layout.lm2
+index 4c200c0..34314eb 100644
+--- a/kernel-3/kernel/layout.lm2
++++ b/kernel-3/kernel/layout.lm2
+@@ -111,6 +111,9 @@ immutable:
+             real_written :@KernelLmx
+             # the cell of the newest row of the table of common TYPEs, 0 while there is none
+             common_rows :@@
++            # the spellings of the names of the system TYPEs, one for each cell of types in its order (Types arena open): a TYPE is found by the address of
++            # its word's spelling, not by the letters of each name
++            type_words :@KernelLmx
+         KernelLinkFields:
+             value :@KernelLmx
+             next :@@
+diff --git a/kernel-3/kernel/types.lm2 b/kernel-3/kernel/types.lm2
+index 9a11e1b..407bac3 100644
+--- a/kernel-3/kernel/types.lm2
++++ b/kernel-3/kernel/types.lm2
+@@ -368,6 +368,14 @@ immutable:
+                     if: slots[i] = 0 || Names\arena_slot_bytes_count\bind(arena @slots[i] spelled Memory\text\measure(spelled)) != 0
+                         return: 1
+                     i := i + 1U
++                roots\type_words := RuntimeRecords\arena_parent_count\create_array(arena arena\root 36U)
++                if: roots\type_words = 0
++                    return: 1
++                words :@@ (cast: (@@) roots\type_words\storage)
++                i := 0U
++                while: i < 36U
++                    words[i] := (cast: (@) Names\arena_slot\lookup(arena @slots[i]))
++                    i := i + 1U
+                 spelled_bytes_alignment\own("void" 0U 1U)
+                 spelled_bytes_alignment\own("bool" sizeof(bool) sys.alignof(bool))
+                 spelled_description\put("char" roots\character)
+@@ -717,12 +725,24 @@ immutable:
+                 # not searched for it. Where the arena has no table of spellings yet, the search below decides: no table and no such text
+                 # are two different answers
+                 spellings :@KernelNameIndex Names\arena_spellings\held(canonical)
+-                if: spellings != 0 && Names\name_index_text\find(spellings spelled count) = 0
+-                    return: 0
++                found :@KernelLmx 0
++                if: spellings != 0
++                    found := Names\name_index_text\find(spellings spelled count)
++                    if: found = 0
++                        return: 0
+                 roots :@KernelRootFields (cast: (@KernelRootFields) canonical\root\storage)
+                 types :@KernelLmx roots\types
+                 if: types = 0
+                     return: 0
++                # the table holds one spelling of a text: the TYPE that it names is the cell whose word it is
++                if: found != 0 && roots\type_words != 0
++                    words :@@ (cast: (@@) roots\type_words\storage)
++                    w :size_t 0U
++                    while: w < length(types) && w < length(roots\type_words)
++                        if: words[w] = (cast: (@) found)
++                            return: Types\system_types_offset\description(types w)
++                        w := w + 1U
++                    return: 0
+                 slots :@@ (cast: (@@) types\storage)
+                 i :size_t 0U
+                 while: i < length(types)

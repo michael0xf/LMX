@@ -2,7 +2,7 @@
 import bisect, collections, os, re, subprocess, sys, threading
 here = os.path.dirname(os.path.abspath(__file__))
 source = open(here + "/../sample.py").read().split("table = []")[0]
-source = source.replace("child = subprocess.Popen([binary], stdout=subprocess.DEVNULL)", "binary = sys.argv[2]\nchild = subprocess.Popen([binary], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\nthreading.Timer(float(sys.argv[1]), child.kill).start()")
+source = source.replace("time.sleep(0.004)", "time.sleep(0.05)").replace("child = subprocess.Popen([binary], stdout=subprocess.DEVNULL)", "binary = sys.argv[2]\nchild = subprocess.Popen([binary], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)\nthreading.Timer(float(sys.argv[1]), child.kill).start()")
 exec(source)
 table = [(int(p[0], 16), re.sub(r"_[0-9a-f]{16}$", "", p[2])) for p in (l.split() for l in subprocess.run(["nm", "-n", binary], capture_output=True, text=True).stdout.splitlines()) if len(p) == 3 and p[1] in "tTwW"]
 starts = [a for a, _ in table]

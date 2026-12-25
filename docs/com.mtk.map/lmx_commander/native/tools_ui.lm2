@@ -4,6 +4,12 @@ include: "<stdlib.h>"
 include: "<string.h>"
 include: "<decNumber.h>"
 include: "<decContext.h>"
+include: "<dirent.h>"
+include: "<fcntl.h>"
+include: "<unistd.h>"
+include: "<strings.h>"
+include: "<errno.h>"
+include: "<port_operations.h>"
 include: "<port_apps.h>"
 
 # The November calculator follows ClearShell: * / ^ share precedence, unary
@@ -21,6 +27,8 @@ CommanderTools:
         folder :@ 0
         music :int 0
         audio :@ 0
+        engine :@ 0
+        descriptor :int -1
         selected :int 0
         stopped :int 0
     ---
@@ -220,6 +228,174 @@ CommanderTools:
                     code := CommanderTools\token\add(tokens capacity count error kind at 0)
             return: code
     ---
+    # Inspect and then pin one named entry in the selected directory.
+    # A changed inode, symbolic link or FIFO must not redirect playback.
+    launcher:
+        parent :int
+        name :@char
+        return: int
+        regular:
+            info :c.CmdFsStat
+            return: c.fstatat(parent name @info c.AT_SYMLINK_NOFOLLOW) = 0 && c.S_ISREG(info\st_mode)
+        open:
+            info :c.CmdFsStat
+            if: c.fstatat(parent name @info c.AT_SYMLINK_NOFOLLOW) != 0 || c.S_ISREG(info\st_mode) = 0
+                return: -1
+            fd :int c.openat(parent name (c.O_RDONLY | c.O_NOFOLLOW | c.O_NONBLOCK | c.O_CLOEXEC))
+            if: fd < 0
+                return: -1
+            now :c.CmdFsStat
+            if: c.fstat(fd @now) != 0 || c.S_ISREG(now\st_mode) = 0 || info\st_dev != now\st_dev || info\st_ino != now\st_ino
+                c.close(fd)
+                return: -1
+            return: fd
+    bytes:
+        parent :int
+        name :@char
+        limit :size_t
+        count :@size_t
+        return: @char
+        # The extra byte detects oversized files. With no count the caller
+        # expects text, so reject an embedded zero rather than truncating it.
+        load:
+            fd :int launcher\open(parent name)
+            if: fd < 0
+                return: 0
+            file :@c.FILE c.fdopen(fd "rb")
+            if: file = 0
+                c.close(fd)
+                return: 0
+            data :@char (cast: (@char) c.malloc(limit + 1U))
+            if: data != 0
+                n :size_t c.fread(data 1U (limit + 1U) file)
+                if: n > limit || c.ferror(file) || (count = 0 && c.memchr(data 0 n) != 0)
+                    c.free(data)
+                    data := 0
+                else:
+                    data[n] := 0
+                    if: count != 0
+                        count[0] := n
+            c.fclose(file)
+            return: data
+    # Pin the checked file until the streaming decoder and device have both
+    # stopped. The L2 shelf owns all three resources as one playback session.
+    device:
+        shelf :@Shelf
+        name :@char
+        return: int
+        start:
+            fd :int launcher\open(c.dirfd(shelf\folder) name)
+            if: fd < 0
+                return: -1
+            path :[64]char
+            c.snprintf(@path[0] 64U "/proc/self/fd/%d" fd)
+            engine :@c.ma_engine (cast: (@c.ma_engine) c.calloc(1U sizeof(c.ma_engine)))
+            sound :@c.ma_sound (cast: (@c.ma_sound) c.calloc(1U sizeof(c.ma_sound)))
+            if: engine != 0 && sound != 0 && c.ma_engine_init(0 engine) = c.MA_SUCCESS
+                flags :int c.MA_SOUND_FLAG_STREAM | c.MA_SOUND_FLAG_NO_SPATIALIZATION
+                if: c.ma_sound_init_from_file(engine @path[0] flags 0 0 sound) = c.MA_SUCCESS
+                    if: c.ma_sound_start(sound) = c.MA_SUCCESS
+                        shelf\descriptor := fd
+                        shelf\engine := engine
+                        shelf\audio := sound
+                        return: 0
+                    c.ma_sound_uninit(sound)
+                c.ma_engine_uninit(engine)
+            c.free(sound)
+            c.free(engine)
+            c.close(fd)
+            return: -1
+    playback:
+        shelf :@Shelf
+        return: int
+        stop:
+            if: shelf\audio != 0
+                c.ma_sound_uninit(shelf\audio)
+                c.ma_engine_uninit(shelf\engine)
+                c.close(shelf\descriptor)
+                c.free(shelf\audio)
+                c.free(shelf\engine)
+                shelf\audio := 0
+                shelf\engine := 0
+                shelf\descriptor := -1
+            return: 0
+    clock:
+        sound :@
+        duration :int
+        return: int
+        milliseconds:
+            t :float 0.0f
+            rc :int 0
+            if: duration != 0
+                rc := c.ma_sound_get_length_in_seconds(sound @t)
+            else:
+                rc := c.ma_sound_get_cursor_in_seconds(sound @t)
+            if: rc = c.MA_SUCCESS && t >= 0.0f && t < 2147483.0f
+                return: (cast: (int) (t * 1000.0f + 0.5f))
+            return: 0
+    # The terminal shows a theme name. A graphical consumer can request
+    # the original bounded PNG once, without loading the whole theme.
+    header:
+        data :@char
+        size :size_t
+        return: int
+        small:
+            if: data = 0 || size < 33U || (data[0] & 255) != 137 || c.memcmp(data + 1 "PNG" 3U) != 0
+                return: 0
+            if: data[4] != 13 || data[5] != 10 || data[6] != 26 || data[7] != 10 || c.memcmp(data + 12 "IHDR" 4U) != 0
+                return: 0
+            # Both big-endian dimensions must be in 1..128.
+            i :int 16
+            while: i <= 20
+                if: data[i] != 0 || data[i + 1] != 0 || data[i + 2] != 0 || data[i + 3] = 0 || (data[i + 3] & 255) > 128
+                    return: 0
+                i += 4
+            return: 1
+    thumbnail:
+        handle :@
+        index :int
+        theme :@char
+        count :@size_t
+        return: @char
+        # Caller owns the returned bytes (c.free). Never try absolute paths,
+        # executable directives, symbolic links or arbitrary theme folders.
+        png:
+            if: count = 0
+                return: 0
+            count[0] := 0U
+            key :@char entry\icon(handle index)
+            if: theme = 0 || strings\icon(key) = 0
+                return: 0
+            flags :int c.O_RDONLY | c.O_DIRECTORY | c.O_CLOEXEC | c.O_NOFOLLOW
+            root :int c.open(theme flags)
+            if: root < 0
+                return: 0
+            name :[134]char
+            c.strcpy(@name[0] key)
+            suffix :@char c.strrchr(key '.')
+            if: suffix = 0 || c.strcmp(suffix ".png") != 0
+                c.strcat(@name[0] ".png")
+            sizes :[]@char ["32x32" "48x48" "24x24" "22x22" "16x16" "64x64" "96x96" "128x128"]
+            i :int 0
+            while: i < 8
+                parent :int c.openat(root sizes[i] flags)
+                i += 1
+                if: parent < 0
+                    continue
+                apps :int c.openat(parent "apps" flags)
+                c.close(parent)
+                if: apps < 0
+                    continue
+                n :size_t 0U
+                image :@char bytes\load(apps @name[0] 65536U @n)
+                c.close(apps)
+                if: header\small(image n) != 0
+                    c.close(root)
+                    count[0] := n
+                    return: image
+                c.free(image)
+            c.close(root)
+            return: 0
     strings:
         input :@char
         return: int
@@ -252,6 +428,12 @@ CommanderTools:
                         i += 1
                         left -= 1
             return: 1
+        icon:
+            if: input = 0 || input[0] = 0 || c.strlen(input) > 128U
+                return: 0
+            if: c.strchr("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789" input[0]) = 0
+                return: 0
+            return: c.strspn(input "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_+.-") = c.strlen(input)
         enabled:
             return: c.strcasecmp(input "true") = 0 || c.strcmp(input "1") = 0 || c.strcasecmp(input "yes") = 0 || c.strcasecmp(input "on") = 0
     trim:
@@ -333,8 +515,10 @@ CommanderTools:
                     label := value
                 if: c.strcmp(key "Name[ru]") = 0 && value[0] != 0
                     russian := value
-                if: c.strcmp(key "Icon") = 0 && c.strlen(value) <= 128U && CommanderTools\strings\printable(value)
-                    icon := value
+                if: c.strcmp(key "Icon") = 0
+                    icon := ""
+                    if: strings\icon(value)
+                        icon := value
             if: russian != 0
                 label := russian
             if: app = 0 || CommanderTools\strings\printable(label) = 0 || c.strlen(label) > 640U
@@ -397,19 +581,24 @@ CommanderTools:
             if: mode = 2
                 shelf\music := 1
             while: 1
-                filename :@char c.nc_apps_next(shelf\folder)
-                if: filename = 0
+                c.errno := 0
+                item :@c.dirent c.readdir(shelf\folder)
+                if: item = 0
+                    if: c.errno != 0
+                        CommanderTools\rows\close(shelf)
+                        return: 0
                     break
+                filename :@char item\d_name
                 extension :@char c.strrchr(filename '.')
                 if: extension = 0 || CommanderTools\strings\printable(filename) = 0
                     continue
                 result :int 0
                 if: mode = 2
-                    if: c.strcasecmp(extension ".mp3") = 0 && c.nc_apps_regular(shelf\folder filename)
+                    if: c.strcasecmp(extension ".mp3") = 0 && launcher\regular(c.dirfd(shelf\folder) filename)
                         result := CommanderTools\collect\add(shelf filename filename "")
                 else:
                     if: c.strcmp(extension ".desktop") = 0
-                        data :@char c.nc_apps_read(shelf\folder filename 131072U)
+                        data :@char bytes\load(c.dirfd(shelf\folder) filename 131072U 0)
                         if: data != 0
                             result := CommanderTools\desktop\parse(shelf filename data)
                             c.free(data)
@@ -469,7 +658,7 @@ CommanderTools:
             shelf :@Shelf (cast: (@Shelf) handle)
             if: shelf = 0
                 return: 0
-            c.nc_audio_close(shelf\audio)
+            playback\stop(shelf)
             c.closedir(shelf\folder)
             table :@@ shelf\entries
             i :int 0
@@ -482,7 +671,6 @@ CommanderTools:
                 i += 1
             c.free(table)
             shelf\entries := 0
-            shelf\audio := 0
             shelf\folder := 0
             shelf\size := 0
             shelf\capacity := 0
@@ -499,13 +687,13 @@ CommanderTools:
             shelf :@Shelf (cast: (@Shelf) handle)
             if: shelf = 0 || shelf\audio = 0
                 return: 0
-            ms :int c.nc_audio_time(shelf\audio 0)
+            ms :int clock\milliseconds(shelf\audio 0)
             return: ms / 1000
         duration:
             shelf :@Shelf (cast: (@Shelf) handle)
             if: shelf = 0 || shelf\audio = 0
                 return: 0
-            ms :int c.nc_audio_time(shelf\audio 1)
+            ms :int clock\milliseconds(shelf\audio 1)
             return: (ms + 500) / 1000
         paused:
             shelf :@Shelf (cast: (@Shelf) handle)
@@ -525,7 +713,7 @@ CommanderTools:
                 return: -1
             active :@ shelf\audio
             if: action = 0
-                if: active = 0 || shelf\stopped || c.nc_audio_done(active) = 0
+                if: active = 0 || shelf\stopped || c.ma_sound_at_end(active) = 0
                     return: 0
                 action := 6
             if: action = 1 && (value < 0 || value >= shelf\size)
@@ -533,12 +721,17 @@ CommanderTools:
             if: active = 0 && action != 1 && action != 7
                 return: -1
             if: action = 2
-                if: c.nc_audio_pause(active (1 - shelf\stopped)) != 0
+                result :int 0
+                if: shelf\stopped
+                    result := c.ma_sound_start(active)
+                else:
+                    result := c.ma_sound_stop(active)
+                if: result != c.MA_SUCCESS
                     return: -1
                 shelf\stopped := 1 - shelf\stopped
                 return: 0
             if: action = 3 || action = 4 || action = 8
-                lengthMs :int c.nc_audio_time(active 1)
+                lengthMs :int clock\milliseconds(active 1)
                 position :int 0
                 if: action = 8
                     if: value < 0 || value > 2147483
@@ -547,13 +740,13 @@ CommanderTools:
                     if: lengthMs > 0 && position > lengthMs
                         return: -1
                 else:
-                    now :int c.nc_audio_time(active 0)
+                    now :int clock\milliseconds(active 0)
                     jump :int -1
                     if: action = 4
                         jump := 1
                     position := MixaPlaylist\position\step(now lengthMs jump)
                 if: position >= 0
-                    return: c.nc_audio_seek(active position)
+                    return: c.ma_sound_seek_to_second(active ((cast: (float) position) / 1000.0f))
                 if: action = 3
                     action := 5
                 else:
@@ -565,15 +758,13 @@ CommanderTools:
                 value := MixaPlaylist\select\next(shelf\size shelf\selected direction 0 0)
                 if: value < 0
                     action := 7
-            c.nc_audio_close(active)
+            playback\stop(shelf)
             shelf\stopped := 0
             shelf\selected := -1
-            shelf\audio := 0
             if: action = 7
                 return: 0
             name :@char CommanderTools\entry\file(handle value)
-            shelf\audio := c.nc_audio_play(shelf\folder name)
-            if: shelf\audio = 0
+            if: device\start(shelf name) != 0
                 return: -1
             shelf\selected := value
             return: 0

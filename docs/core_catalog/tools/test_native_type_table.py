@@ -235,12 +235,12 @@ class NativeTypeTableTests(unittest.TestCase):
 
     def test_compatibility_projection_is_bounded_by_registered_data(self):
         published = native.readable_record(record(["c.bool"]), table=table())
-        text = ('api:\n    demo:\n        Args:\n            native_bool: arg0\n'
-                '            return: int\n            invoke:\n                return: c.consume(arg0)\n'
-                '        Notes:\n            []char: text := "native_bool: arg0"\n')
+        text = ('demo:\n    Args:\n        native_bool: arg0\n'
+                '        return: int\n        invoke:\n            return: c.consume(arg0)\n'
+                '    Notes:\n        []char: text := "native_bool: arg0"\n')
         projected, count = native.lower_native_type_declarations(text, [published])
         self.assertEqual(count, 1)
-        self.assertIn("            c.bool: arg0\n", projected)
+        self.assertIn("        c.bool: arg0\n", projected)
         self.assertIn('[]char: text := "native_bool: arg0"', projected)
         self.assertIn("return: c.consume(arg0)", projected)
         self.assertEqual(native.lower_native_type_declarations(projected, [published]), (projected, 0))
@@ -251,12 +251,12 @@ class NativeTypeTableTests(unittest.TestCase):
         alias = {"name": "exact_text", "source": "const char *", "role": "any"}
         published = names.readable_record(record(["@@c.exact_text"], aliases=[alias],
                                                  returned="c.exact_text"), table=table())
-        text = ('api:\n    demo:\n        Args:\n            const: @@@char: arg0\n'
-                '            return: const: @char\n            invoke:\n                return: c.consume(arg0)\n')
+        text = ('demo:\n    Args:\n        const: @@@char: arg0\n'
+                '        return: const: @char\n        invoke:\n            return: c.consume(arg0)\n')
         projected, count = names.lower_native_type_declarations(text, [published])
         self.assertEqual(count, 2)
-        self.assertIn("            @@c.exact_text: arg0\n", projected)
-        self.assertIn("            return: c.exact_text\n", projected)
+        self.assertIn("        @@c.exact_text: arg0\n", projected)
+        self.assertIn("        return: c.exact_text\n", projected)
         self.assertIn("return: c.consume(arg0)", projected)
 
     @unittest.skipUnless(shutil.which("cc"), "C compiler unavailable")

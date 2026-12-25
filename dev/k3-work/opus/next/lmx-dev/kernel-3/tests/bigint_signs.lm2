@@ -1,0 +1,87 @@
+# The signs of `bigint` (packages: numbers): each is a method of the library BigInt. Every expected number computed by Python. The exit is the number of the first check that fails.
+BigintSigns:
+    fact:
+        n :int
+        return: bigint
+        run:
+            r :bigint 1
+            i :int 1
+            while: i <= n
+                r := r * i
+                i := i + 1
+            return: r
+    return: int
+    run:
+        a :bigint 12345678901234567890123456789
+        b :bigint -987654321098765432109876543210
+        s :bigint 0
+        s := a + b
+        if: s != -975308642197530864219753086421
+            return: 1
+        if: a - b != 999999999999999999999999999999
+            return: 2
+        p :bigint a
+        p *= b
+        if: p >= 0 || p / b != a || p % b != 0
+            return: 3
+        q :bigint a
+        q += 1
+        ++q
+        if: q != a + 2 || a != 12345678901234567890123456789
+            return: 4
+        n :int 30
+        f :bigint BigintSigns\fact\run(n)
+        if: f != 265252859812191058636308480000000
+            return: 5
+        t :bigint 2
+        u :bigint t ** 100
+        if: u != 1267650600228229401496703205376
+            return: 6
+        if: -u > u || !(-u < 0) || -u != 0 - u
+            return: 7
+        m :bigint -7
+        if: m / 2 != -3 || m % 2 != -1 || n * m != -210
+            return: 8
+        h :bigint 0x100000000000000000000000000000000
+        if: h != 340282366920938463463374607431768211456
+            return: 9
+        w :bigint 100000000000000000000
+        x :bigint w--
+        if: x != 100000000000000000000 || w != 99999999999999999999
+            return: 10
+        w -= 9
+        w /= 10
+        w %= 1000000
+        if: w != 999999
+            return: 11
+        y :bigint w++
+        --w
+        if: y != 999999 || w != 999999 || !(w <= y) || !(w >= y) || w > y || w < y
+            return: 12
+        if: w + n != 1000029 || n - w != -999969 || w < n || n = w
+            return: 13
+        z :bigint n
+        z := n
+        z **= 20
+        if: z != 348678440100000000000000000000
+            return: 14
+        t **= 3
+        if: t != 8 || t ** 0 != 1 || (-t) ** 3 != -512
+            return: 15
+        if: t - t != 0 || t * 0 != 0 || -(t - t) != 0
+            return: 16
+        # a machine integer of any TYPE goes into bigint exactly: into a place, beside a sign, in a comparison, by op=
+        deep :long -9000000000000000000
+        wide :ulonglong 18446744073709551615
+        y1 :bigint deep
+        y2 :bigint wide
+        if: y1 != -9000000000000000000 || y2 != 18446744073709551615 || y1 != deep || wide != y2
+            return: 17
+        y3 :bigint y2 * wide + deep
+        if: y3 != 340282366920938463417481119284349108225
+            return: 18
+        y3 -= wide
+        small :char 7
+        if: y3 + small != 340282366920938463399034375210639556617
+            return: 19
+        return: 0

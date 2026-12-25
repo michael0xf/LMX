@@ -1,0 +1,7 @@
+include: "<stddef.h>"
+include: "math.lm2"
+IncFile:
+    import: @layout
+    return: int
+    run:
+        return: 0

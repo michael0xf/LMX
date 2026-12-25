@@ -9,6 +9,7 @@
 
 Записи журнала:
 
+- 25 декабря — [подключённый файл сам и есть Structure, её имя — имя файла](2026-12-25-included-file-is-the-root.md)
 - 25 декабря — [элемент Structure по индексу — это адрес](2026-12-25-element-by-index-is-an-address.md)
 - 25 декабря — [пакет пишется с точкой, и закрыть его нельзя](2026-12-25-package-with-the-dot-is-never-hidden.md)
 - 24 декабря — [актор ядра и актор программы](2026-12-24-actor-of-kernel-and-of-program.md)

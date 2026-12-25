@@ -976,3 +976,61 @@ takes the per-call copy only where there is none; it lifts `method_ref_hidden` f
 («reads the published value of the owner's place»). With the record the entry would hand the active method's own
 place (5). Is such an invoke a call of the method (17.2) or a turn of the body's graph? If no sentence decides, to
 the author with the two programs.
+
+**CORRECTION of «the ten are the translator's fault» (coder, 25 Dec, after reading the method).** The translator
+ALREADY leaves declaring blocks out in its level search (`state_holder_at_to_int\cell` takes a cell only where
+`declaring = 0`; the same in `under`); what it handed out for `size_t`, `uint64_t`, `ulong` were real Structures
+with methods (path steps to groups named by their result). The fault was F's, which had thrown the system words
+out whole. I had ruled from coder's sentence without opening the method. Nothing of the size_t mend of the walk
+lands, wide or narrow.
+
+**F on the kernel's translation, with modifiers and the narrowed `os`:** matches 316 359, matched refusals 5 786,
+mismatches 1; deferrals import 902 681 (0, by construction), os 6, copy/merge 5 478 (1 071), two of one name 0;
+no `owed`/`aimed` record in the kernel's graph either way.
+
+**The one mismatch and the choice of the check.** `uint` asked from `binary` (platform.lm2 :534, `room :uint
+(cast: (uint) size)`): F finds `Platform\uint` (:75-77: `uint:` / `return: uint` / `---`), the walk does not —
+its `state_frame_to_int\declaring` allows `return:` lines. Chosen: the WALK's check. A `return:` in DATA is a
+result description, not a field and not a method; a TYPE-headed block is a Structure of that name only where it
+holds a method (`Clock\size_t` has `now`, `half`). F gets a stateless twin, proved equal at the two places where
+the translator asks, then the walk calls the twin with the kernel's C byte-equal. The block itself is dead.
+
+**A nearer place hides a Structure of the same name (17.2, 17.3.1).** Both the plain search and F climb past a
+nearer declaration of the name that is a place and take a Structure above (mac-opus met it: a group with the input
+`lexical` beside a group called so). By the book the name means the place there. A change of the translator's
+resolution: the count first (asks with a nearer place below the Structure taken, by kind), then one test shared by
+F, the walk and mac-opus's needs. For the builder «a place» is «not static».
+
+## The place of a free name when no method of the owner itself is active (25 Dec; mac-opus's plain_inside; D)
+
+`PlainBox: base :int 40`; `inner: raise: base := base + x, return: base`; `outer: raised: base := 1, return:
+inner\raise(by) + base`; `run`, elsewhere, calls `PlainBox\outer\raised(5)`. Compiled: 12 (`raise` works on the
+place `raised` has). Interpreted: 46 (`raise` makes a place of its own from the graph). A third reading of 17.3.2
+alone would give 7.
+
+Ruled: 12. 17.2 ex. 2 «The active frame of `outer` supplies the place» — the caller's frame holds the place of the
+same lexical declaration and the callee has the name free; 17.3 «A transparent caller binding refers to an existing
+place in the caller's context»; 7.2.2 «the preceding Step DATA activation has ended» — a call from outside
+activates the owner's DATA for as long as it lasts; 17.3.2's «a value from an active frame» fills an OWN place.
+The rule: (1) the place of a free name is the place an active frame of this Thread holds for the same lexical
+declaration; (2) where none holds one, the call that ENTERS the owner's text from outside activates it for that
+call, filled by the usual sources at the call (percall); (3) everything called below shares it. My morning's «a
+place of the call's own» meant the entering call and did not say so. The interpreter changes; percall does not.
+Cases asked: two calls below one outside call share; two outside calls do not; an explicit path write inside the
+call does not move the bare name's value; a recursion. Not mended by this: a chain that passes through a method
+outside the owner — the same hole as the entries, owed by the record of the owner's active frame.
+
+**F over the whole table (coder, tool 212, 25 Dec).** 185 mismatches of 1.81 M, all explained: 171 (`Calls`,
+`Exchange`, `Platform`) — the translator has two rules at the root that F lacked: of two of one name the program
+takes its own, and a program does not see a name of the kernel without the dot; 8 (`dot_import`) — `import: K.*`,
+which the builder's `imported` does not know (it knows only `@X`), so F has its own check now (`@X`, `K.*`, under
+modifiers; an unknown source → «not static»); 6 (`uint`) — the walk's twin taken. Deferrals: copy/merge 55 437
+(13 514 would have matched), os 2 352 (2 245), import 3 644 143 (0), two on a level 12 022 (63). Records: `owed`
+32, `aimed` 8, the language's 5 kept; lost 0; extra 2 (the root rule, they go).
+
+Ruled: the two root rules are the author's rule of 25 Dec (a name without the dot — among the text's own
+declarations and what `import` exposes; with the dot — among what is connected), so F has them by right. «Who
+asks» is to be taken by F from the place (a fact of the graph), not told by the caller. Today's `imported` not
+knowing `K.*` may make a wrong record in silence: one case with the book's answer (no record), to enter the table
+with F. Owed in the run on 214: mismatches 0; records lost 0 and extra 0; the twin at the walk's three places;
+the count of «the nearest declaration is a place» without the dotted names.

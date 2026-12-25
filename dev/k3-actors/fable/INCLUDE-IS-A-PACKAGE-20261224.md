@@ -113,3 +113,56 @@ no names of the program: the book's road is a model and a view by `satisfies` (9
 `sys.toLmx(@S)` takes the reference (:3006). After the store the field prints in its new form (15.3.3): the link as
 the bare name where it resolves from that place, else an explicit path; a target outside the printed Structure is
 refused by words.
+
+## 25 December: what `include` brings is written with the dot (the author's proposal; my wording for him; nothing run)
+
+His words, through Opus, word for word:
+- «пакет пишется всегда с точкой и следовательно ничего затенять не может!»
+  (LMX_blog/2026-12-25-package-with-the-dot-is-never-hidden.md);
+- «Возможно теперь когда мы больше не присоединяем сорцы к графу через "include" (он только в кадре открывет
+  доступ) стоит убрать правило что include открывает косую черту (скажи fable) чтобы не было путаницы»;
+- «Передай fable моё предложение: вообще все что подключается через include пишется через точку -либы ядра или не
+  ядра -- не важно»;
+- «то есть первый переход -- точка а дальше косые черты».
+It replaces his rule of 16 December (LMX_blog/2026-12-16-dot-only-without-include.md: after an include `math\sqrt`,
+without it `math.sqrt`) and point 2 of «The decision» above («its root Structures are reached structurally at that
+level»). The reason of the old rule is gone: an include no longer puts a source into the including graph.
+
+**The rule.** What `include` brings is written like a package: one dot at the first step, `\` at every further
+step, whether the source is a library of the kernel or the program's own file.
+
+**What stands in the books against it:** nothing but the sentences it replaces, his own of 16 December, in
+LMX_grammar #field-paths-and-updates (line 1093 of both editions). LMX_semantics :3947 only points there.
+
+**The two paragraphs as proposed (English; the Russian pair is in my letter to him):**
+1. «Every package and every source brought by `include` separates its first field with one dot and later steps
+   with `\`: `math.cephes\sqrt`, `sys.c\layout`, `crypto.monocypher\crypto_aead_lock`, `Parser.read\line`. Import a
+   package with `import: math.*`. Use `math.*`, `sys.*`, and likewise for other packages without a continuation.»
+2. «`include` opens access to the Structures of the named file from the namespace where it is written; the graph
+   keeps the written `include`, so a library is not copied into every actor that uses it. What `include` brings is
+   written like a package, with the dot at the first step, whether the file is a library of the kernel or the
+   program's own: after `include: "../math.lm2"` one writes `math.transform\pffft\pffft_transform_t`, and after
+   `include: "parts.lm2"`, a file that declares `Parser`, one writes `Parser.read\line`. A kernel package is written
+   the same way with no `include`, as in `math.sdl\case\double\x\sqrt`. A name written with the dot is never hidden
+   by an input, a field or a local of the same name.»
+
+**Consequences I draw, shown to him for a yes (D):**
+1. The name before the dot is the Structure the included file DECLARES at its root (`math`, `Parser`), not the
+   file's name; a file with several root Structures gives several such names. (The book has it so today: «When
+   that file declares a kernel package, its name is then an ordinary Structure».)
+2. Without the dot such a name is not found: `math\sqrt` after an include is an unknown name by the general rule,
+   with no word of its own. Two looks that do not mix: a name without the dot is looked up among the text's own
+   declarations (and what `import`, `copy`, `merge` expose in the frame); a name with the dot among what is
+   connected. Who wants bare names writes `import: math.*`, as before.
+3. `include: "<x.h>"` is unchanged and is already of this form: the names of C are `c.name`.
+4. The whole of an included root, with no member, is the package form «without a continuation»: `Parser.*`.
+
+**Work it means:** the kernel — the LMX `include` is not written yet (it answers 15), so it is written by this
+rule at once, on the resolver the dotted packages use; 214 already has «never hidden» compiled. The texts — the
+places finder counts (the grammar's paragraph, examples). The journal's entry of 16 December goes by his order of
+25 December on replaced remarks, after his yes.
+
+**CONFIRMED by the author (25 Dec, my chat, word for word): «да»** — to the rule, the two paragraphs (Russian as
+shown to him) and the three consequences (the name before the dot is the root Structure the file declares, not the
+file's name; without the dot a connected name is not found; `include: "<x.h>"` unchanged, `c.name`). Relayed to
+Opus, who orders the work. Point 2 of «The decision» of 24 December is replaced by this section.

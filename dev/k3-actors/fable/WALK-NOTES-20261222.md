@@ -1698,3 +1698,75 @@ not … made again after a revert, a collection or a join dropped them»). No st
 Asked with it: the cell's comment in the neighbours' words; every maker of an arena leaves it 0 (fields set one by
 one anywhere?); the old making kept beside for one translation and both tables compared at each of the 92 thousand
 asks, 0 mismatches; the rows that do a revert, a collection and a join and then read text again, named.
+
+## 47. What the interpreter's print of a method owes, and when (25 Dec; speed's question; D; nothing run)
+
+speed: on parser_random the interpreter spends 27 % in the print of a method (`Interpreter
+arena_group_method_named_to_ulonglong printed`): every return from machine code ages the heads, and the next call
+of each method reads its whole code (deep), its levels and its names again; 20 % is `Names arena_slot lookup`
+there, since the native parser binds names all the time and `arena binds` has moved. He asked for a write witness.
+
+The book: :1542 «Native L2 tracks neither reads nor writes» — no counter bumped by machine code at a cell store.
+:3343 «Editing the graph leaves native entries in place. To guarantee an update at the next entry, complete a
+successful explicit compilation followed by `endturn`. Before that boundary the time at which an executable edit
+takes effect is unspecified.» :4012 «`endturn` by itself neither detects edits nor starts checks or compilation.»
+
+Ruled, a split of what the print guards:
+(a) the method's executable code, deep: kept for the turn; aged at the end of a turn and where the arena drops
+    what it derived (collection, revert, join);
+(b) which record a name means (the levels): exact, as data is read as it stands, but shallow — the levels' slot
+    arrays and lengths compared as addresses; a method replaced under its name is seen at once;
+(c) names: a counter in Names of rebinds and forgets of an already named address, apart from first binds;
+and a structural store the interpreter itself executes may age at once. Only an edit by machine code inside a
+method's cells within a turn moves to the next turn. Asked: old and new checks side by side over the interpreted
+cases, disagreements named (0 expected); no reuse of arena memory inside a turn but by the three doors; three
+cases; parser_random before and after.
+
+## 48. A cell of a Structure by its number (25 Dec; mac-opus's question; D for the consequences; nothing run)
+
+`box[1]` with `box :lmx @Box`, and `Box[1]` by name: the compiled path writes C that does not build for the first
+and refuses the second; the interpreter since 211 reads «the i-th field of the Structure it holds» (the value) and
+its `box[1] := @Item` does not change the slot. Two readings: A the address in the slot; B the value of the field
+(root_group_twice / root_group_next: `g :lmx ProduceD\f()`, `if: g[1] != 8`).
+
+Decided by the author's words, no question to him: A everywhere.
+- 25 Dec, my chat: «если бы ты написал destinationSlots\x := sourceSlots\y то было бы копирование значения, а так
+  ты написал копирование слота» — the form of the step decides: by NAME the record (value), by INDEX the slot
+  (address).
+- 1 Dec (LMX_blog/2026-12-01-lmx-revision.md): «массивы у нас это массивы именно объявленных типов … []void
+  разумеется хранит хранимый адрес. Просто на практике LMX структура удовлетворяет этим требованиям -- там в
+  storage адреса указателей на value!»; lmx «взаимозаменяемые с массивами void … Перегружать смысл присваивания не
+  будем»; «Делать ровно то, что делает "[]@: ptr" присваивая ptr[i] := ptr2[i] … копирует адрес их слота».
+- the book: 15.1.1 «A Structure serves as a sequence of `@` entries through ordinary length and indexing»; 13.6.
+:217 («selected by `Numbers[0]`») selects the occurrence and says nothing of a value.
+Consequences: the store is an admission into a place of TYPE `@` (11.3), touching neither the name relation nor a
+parent; a value is read through a typed place (`second :@int (cast: (@int) g[1])`, `second@`); the two rows change
+their text and comment; the interpreter changes with the translator after a count of the interpreted cases that
+read `x[i]` as a value today. Not decided: whether `g[1]@` alone has the record's own TYPE.
+
+**Section 48 CONFIRMED by the author (25 Dec, my chat, word for word):** to my «Итог: элемент Structure по индексу
+— это адрес» he answered «да». And on the spelling I had repeated from his text of 1 December: «"[]void хранит
+адрес" -- а разве не "[]@" ?» — it is `[]@`: the array of untyped addresses is written `[]@` today; `[]` with no
+base is an array of bytes (:119; docs/spec/ARRAY_STORAGE.ru.md :31 calls that one «массив void»). In my own text
+write `[]@`; the journal's entry of 1 December keeps `[]void` in six lines — asked of Opus to mark it.
+
+## 49. An operator form with an empty side: what the Reader takes (25 Dec; examples' three questions; D; nothing run)
+
+Today (214): `sys.operators` is not in the kernel; the Reader refuses `` `of`8 `` with «missing separator».
+The book: grammar 3.2 «A unary operation always adjoins its operand»; 3.6 «A backtick exact name permits an
+attached unary spelling»; :725 «The grouper determines operation boundaries from adjacency, spacing and registered
+forms»; semantics 6.2 «In an admitted registered form, an omitted side receives `nil` and remains unsupplied for
+`required`; an old value does not replace the missing side. A written numeric `0` is a supplied value … No separate
+`isArgument` is introduced»; 7.6.2 «Zero and explicit nil count as supplied values». The author, 24 Dec: the
+parser knows no operators.
+
+Ruled: (2) the Reader needs no registration and takes the form by adjacency alone; a name that adjoins an operand
+and has no registered form is refused by the walk, by words. (1) It gives the node it gives for a built-in sign
+adjoined on that side (`-x`, `p@`) with the exact name in the sign's place and one operand; no cell for the empty
+side. (3) Two facts: «unsupplied» (the mask bit `required` asks) and «has no value» (`x = nil`), true for an
+omitted side and for an explicit `nil`; a written 0 is neither; an omitted side takes no default and no value of
+an active frame. Cases: `` `acceleration`8 `` 4; `` 8`acceleration` `` 16; `` 8 `acceleration` 3 `` 16;
+`acceleration(0, 8)` 0; `acceleration(nil, 8)` 4; `acceleration()` the failure of `required: right`.
+Open before the two-sided form: a user operation has the highest precedence (`200 Percent\addPercent 5 * 2` is
+420), so the grouping by the table must know the registered forms first; where that grouping is done today is
+asked of examples.

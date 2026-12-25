@@ -113,63 +113,63 @@ ControlCalls:
         failed :int 0
         value := ControlCalls\c01()
         if: value != 2
-            Platform.text_code\line("differs control_calls_if_else", value)
+            sys.platform\text_code\line("differs control_calls_if_else", value)
             failed := failed + 1
         value := ControlCalls\c02()
         if: value != 8
-            Platform.text_code\line("differs control_calls_conditional_nested", value)
+            sys.platform\text_code\line("differs control_calls_conditional_nested", value)
             failed := failed + 1
         value := ControlCalls\c03()
         if: value != 0
-            Platform.text_code\line("differs control_calls_while_zero", value)
+            sys.platform\text_code\line("differs control_calls_while_zero", value)
             failed := failed + 1
         value := ControlCalls\c05()
         if: value != 6
-            Platform.text_code\line("differs control_calls_break_nearest", value)
+            sys.platform\text_code\line("differs control_calls_break_nearest", value)
             failed := failed + 1
         value := ControlCalls\c06()
         if: value != 12
-            Platform.text_code\line("differs control_calls_continue_skip", value)
+            sys.platform\text_code\line("differs control_calls_continue_skip", value)
             failed := failed + 1
         value := ControlCalls\c07()
         if: value != 40
-            Platform.text_code\line("differs control_calls_return_middle", value)
+            sys.platform\text_code\line("differs control_calls_return_middle", value)
             failed := failed + 1
         value := ControlCalls\c08()
         if: value != 6
-            Platform.text_code\line("differs control_calls_recursion", value)
+            sys.platform\text_code\line("differs control_calls_recursion", value)
             failed := failed + 1
         value := ControlCalls\c10()
         if: value != 123
-            Platform.text_code\line("differs control_calls_named_positional_mixed", value)
+            sys.platform\text_code\line("differs control_calls_named_positional_mixed", value)
             failed := failed + 1
         value := ControlCalls\c11()
         if: value != 6
-            Platform.text_code\line("differs control_calls_left_out_literal", value)
+            sys.platform\text_code\line("differs control_calls_left_out_literal", value)
             failed := failed + 1
         value := ControlCalls\c12()
         if: value != 9
-            Platform.text_code\line("differs control_calls_supplied_skips_initializer", value)
+            sys.platform\text_code\line("differs control_calls_supplied_skips_initializer", value)
             failed := failed + 1
         value := ControlCalls\c13()
         if: value != 5
-            Platform.text_code\line("differs control_calls_graph_value", value)
+            sys.platform\text_code\line("differs control_calls_graph_value", value)
             failed := failed + 1
         value := ControlCalls\c14()
         if: value != 4
-            Platform.text_code\line("differs control_calls_computed_declared_left_out", value)
+            sys.platform\text_code\line("differs control_calls_computed_declared_left_out", value)
             failed := failed + 1
         value := ControlCalls\c15()
         if: value != 9
-            Platform.text_code\line("differs control_calls_computed_declared_supplied", value)
+            sys.platform\text_code\line("differs control_calls_computed_declared_supplied", value)
             failed := failed + 1
         value := ControlCalls\c16()
         if: value != 3
-            Platform.text_code\line("differs control_calls_i_name_one", value)
+            sys.platform\text_code\line("differs control_calls_i_name_one", value)
             failed := failed + 1
         value := ControlCalls\c17()
         if: value != 2
-            Platform.text_code\line("differs control_calls_i_name_zero", value)
+            sys.platform\text_code\line("differs control_calls_i_name_zero", value)
             failed := failed + 1
         if: failed > 0
             return: 1

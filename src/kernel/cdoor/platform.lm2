@@ -72,11 +72,9 @@ immutable:
             environment:
                 return: c.getenv(name)
             ---
-        uint:
-            return: uint
-            ---
         path_mode:
-            @char: path mode
+            path :@char
+            mode :@char
             return: @
             open:
                 return: c.fopen(path mode)
@@ -89,7 +87,8 @@ immutable:
                 c.rewind(stream)
             ---
         stream_bytes_count:
-            @: stream bytes
+            stream :@
+            bytes :@
             count :size_t
             return: size_t
             read:
@@ -107,14 +106,15 @@ immutable:
         # the whole file of a path read into an allocation of exactly its size (a read past the end stays visible);
         # its byte count in out_count@, and 0 where it cannot be opened or read or the memory is short. The caller frees.
         path_out_count:
-            @char: path
+            path :@char
             out_count :@size_t
             return: @char
             read:
                 stream :@ Platform\path_mode\open(path "rb")
                 if: stream = 0
                     return: 0
-                size_t: capacity := 4096U, bytes := 0U
+                capacity :size_t 4096U
+                bytes :size_t 0U
                 buffer :@char (cast: (@char) Memory\count_size\allocate(capacity 1U))
                 if: buffer = 0
                     Platform\stream\close(stream)
@@ -178,7 +178,7 @@ immutable:
             ---
         ---
         folder_name_bytes_count:
-            @char: folder
+            folder :@char
             name :@KernelLmx
             bytes :@char
             count :size_t
@@ -249,7 +249,8 @@ immutable:
         path_line_text_detail:
             path :@char
             line :size_t
-            @char: text detail
+            text :@char
+            detail :@char
             report:
                 c.printf("%s:%lu: %s%s\n", path, (cast: (ulong) line), text, detail)
             ---

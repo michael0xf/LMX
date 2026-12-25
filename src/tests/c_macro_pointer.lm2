@@ -1,0 +1,28 @@
+include: "<sys/select.h>"
+include: "<signal.h>"
+
+# A POINTER TO A TYPE OF C GOES TO A CALL OF C BY THAT TYPE (mac, 25 December 2026, for opus). The program keeps a row and a thunk of every call of C it writes,
+# whether or not anybody interprets them, so the thunk has to build. Some calls of C are macros that write through the pointer, and no bare address goes to them:
+# FD_SET and FD_ISSET in glibc, sigemptyset and sigaddset in the headers of macOS. Each platform has one of the two
+CMacroPointer:
+    import: @layout
+    return: int
+    run:
+        group :c.fd_set
+        c.FD_ZERO(@group)
+        c.FD_SET(3 @group)
+        if: c.FD_ISSET(3 @group) = 0
+            return: 1
+        if: c.FD_ISSET(4 @group) != 0
+            return: 2
+        held :@c.fd_set @group
+        c.FD_CLR(3 held)
+        if: c.FD_ISSET(3 held) != 0
+            return: 3
+        signals :c.sigset_t
+        c.sigemptyset(@signals)
+        c.sigaddset(@signals 2)
+        if: c.sigismember(@signals 2) = 0
+            return: 4
+        return: 0
+end: CMacroPointer

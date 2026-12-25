@@ -1,0 +1,17 @@
+# a door set by a road the walk does not see, through the address of the member: an own product stops by words at the turn's end
+include: "<stddef.h>"
+
+DoorRoad:
+    import: @layout
+    return: int
+    turns :int 0
+    mark :int 1
+    run:
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+        \turns := \turns + 1
+        if: \turns < 2
+            slot :@@ @(arena\door)
+            slot@ := (cast: (@) @(\mark))
+            sys.endturn()
+        return: 0
+end: DoorRoad

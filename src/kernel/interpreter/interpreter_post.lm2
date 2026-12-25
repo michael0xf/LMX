@@ -140,10 +140,7 @@ immutable:
                 word :@KernelLmx Names\arena_slot\lookup(arena slot)
                 if: word = 0
                     return: 0
-                if: Printer\arena_name_word\equals(arena word "door.tell")
-                    return: 1
-                # Documents sent by an earlier client.
-                return: Printer\arena_name_word\equals(arena word "Door.tell")
+                return: Printer\arena_name_word\equals(arena word "door.tell")
         ---
         state_actuals_to_int:
             state :@InterpreterState

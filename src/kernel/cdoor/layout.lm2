@@ -363,6 +363,10 @@ immutable:
             # while L1Unit writes a unit: the names of the functions whose prototypes stand in it (KernelSet of the interned words), noted where each is written
             # (kernel/l1_emit_fn.lm2) and asked by the constant tables; 0 at every other time
             prototyped :@
+            # the C names of the kernel's methods that ask nothing of the kernel's graph (KernelSet), for the mark of each (l1_emit_fn.lm2); 0 where none is told
+            free_names :@
+            # 1 while the product written starts by its own text; own_candidate where the walk found that it may
+            own_product :int, own_candidate :int
             # the answers Printer arena_place field remembers (KernelCellMemo, a fixed table); no other code reads it, and dropping it changes no answer; 0: none
             memo :@
             # the values that the walk of a Thread's graph has put on its lists (kernel/reparent.lm2), in the walk's own scratch arena (KernelSeen); 0: none
@@ -588,6 +592,8 @@ immutable:
             l1 :@KernelLmx, errors :@KernelLmx, c :@KernelLmx, unwritten :@KernelLmx, tests :@KernelLmx
             # the text of the graph that was compiled, as sys.toLmx writes it, where the compilation wrote it to compare the kernel (kernel/splice.lm2); 0 elsewhere
             compared_text :@KernelLmx
+            # not 0 where the product written starts by its own text: the tool keeps none of the kernel's items in the text beside it
+            own :@KernelLmx
         ExecutorSettingsFields:
             mainArgs :@KernelLmx, environment :@KernelLmx
         ExecutorEnvironmentFields:
@@ -1379,6 +1385,11 @@ immutable:
             # program's own cells. 0 by default: the whole start (THE-START, share 3; nothing sets it yet). The sum of the kernel's cells and that count lives until every
             # program has its own root
             own_start :int
+            # ASKS THE KERNEL'S GRAPH (share 3, slice 2; fable_pc's rule): a byte for each method number, the root's own methods called, the root's own asking, and 1
+            # while the written main is written, which is the start's own and asks nothing of the program
+            asks :@char, asks_room :size_t
+            root_called :@char, root_room :size_t
+            root_asks :int, starting :int
             # 1 while the caller of graph_place asks for the ADDRESS of the value and not the value (the copy of a callee's place made at the call); graph_place says in
             # address_given that what it wrote is that address
             address_wanted :int

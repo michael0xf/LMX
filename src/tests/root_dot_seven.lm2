@@ -1,2 +1,2 @@
 # a root line that calls by the dot runs: the value of the program is what the call returns, 7, the bytes of the text
-Memory.text\measure("dotted!")
+sys.memory\text\measure("dotted!")

@@ -793,423 +793,423 @@ DoubleFamily:
         failed :int 0
         value := DoubleFamily\d001()
         if: value != 6
-            Platform.text_code\line("differs d_dvalue_L", value)
+            sys.platform\text_code\line("differs d_dvalue_L", value)
             failed := failed + 1
         value := DoubleFamily\d002()
         if: value != 6
-            Platform.text_code\line("differs d_dvalue_V", value)
+            sys.platform\text_code\line("differs d_dvalue_V", value)
             failed := failed + 1
         value := DoubleFamily\d003\form(6.5, 2.0)
         if: value != 6
-            Platform.text_code\line("differs d_dvalue_I", value)
+            sys.platform\text_code\line("differs d_dvalue_I", value)
             failed := failed + 1
         value := DoubleFamily\d004()
         if: value != 6
-            Platform.text_code\line("differs d_dvalue_F", value)
+            sys.platform\text_code\line("differs d_dvalue_F", value)
             failed := failed + 1
         value := DoubleFamily\d005()
         if: value != 6
-            Platform.text_code\line("differs d_dvalue_C", value)
+            sys.platform\text_code\line("differs d_dvalue_C", value)
             failed := failed + 1
         value := DoubleFamily\d006()
         if: value != 6
-            Platform.text_code\line("differs d_ddecl_L", value)
+            sys.platform\text_code\line("differs d_ddecl_L", value)
             failed := failed + 1
         value := DoubleFamily\d007()
         if: value != 6
-            Platform.text_code\line("differs d_ddecl_V", value)
+            sys.platform\text_code\line("differs d_ddecl_V", value)
             failed := failed + 1
         value := DoubleFamily\d008\form(6.5, 2.0)
         if: value != 6
-            Platform.text_code\line("differs d_ddecl_I", value)
+            sys.platform\text_code\line("differs d_ddecl_I", value)
             failed := failed + 1
         value := DoubleFamily\d009()
         if: value != 6
-            Platform.text_code\line("differs d_ddecl_F", value)
+            sys.platform\text_code\line("differs d_ddecl_F", value)
             failed := failed + 1
         value := DoubleFamily\d010()
         if: value != 6
-            Platform.text_code\line("differs d_ddecl_C", value)
+            sys.platform\text_code\line("differs d_ddecl_C", value)
             failed := failed + 1
         value := DoubleFamily\d011()
         if: value != 6
-            Platform.text_code\line("differs d_dassign_L", value)
+            sys.platform\text_code\line("differs d_dassign_L", value)
             failed := failed + 1
         value := DoubleFamily\d012()
         if: value != 6
-            Platform.text_code\line("differs d_dassign_V", value)
+            sys.platform\text_code\line("differs d_dassign_V", value)
             failed := failed + 1
         value := DoubleFamily\d013\form(6.5, 2.0)
         if: value != 6
-            Platform.text_code\line("differs d_dassign_I", value)
+            sys.platform\text_code\line("differs d_dassign_I", value)
             failed := failed + 1
         value := DoubleFamily\d014()
         if: value != 6
-            Platform.text_code\line("differs d_dassign_F", value)
+            sys.platform\text_code\line("differs d_dassign_F", value)
             failed := failed + 1
         value := DoubleFamily\d015()
         if: value != 6
-            Platform.text_code\line("differs d_dassign_C", value)
+            sys.platform\text_code\line("differs d_dassign_C", value)
             failed := failed + 1
         value := DoubleFamily\d016()
         if: value != 6
-            Platform.text_code\line("differs d_dif_L", value)
+            sys.platform\text_code\line("differs d_dif_L", value)
             failed := failed + 1
         value := DoubleFamily\d017()
         if: value != 6
-            Platform.text_code\line("differs d_dif_V", value)
+            sys.platform\text_code\line("differs d_dif_V", value)
             failed := failed + 1
         value := DoubleFamily\d018\form(6.5, 2.0)
         if: value != 6
-            Platform.text_code\line("differs d_dif_I", value)
+            sys.platform\text_code\line("differs d_dif_I", value)
             failed := failed + 1
         value := DoubleFamily\d019()
         if: value != 6
-            Platform.text_code\line("differs d_dif_F", value)
+            sys.platform\text_code\line("differs d_dif_F", value)
             failed := failed + 1
         value := DoubleFamily\d020()
         if: value != 6
-            Platform.text_code\line("differs d_dif_C", value)
+            sys.platform\text_code\line("differs d_dif_C", value)
             failed := failed + 1
         value := DoubleFamily\d021()
         if: value != 6
-            Platform.text_code\line("differs d_dwhile_L", value)
+            sys.platform\text_code\line("differs d_dwhile_L", value)
             failed := failed + 1
         value := DoubleFamily\d022()
         if: value != 6
-            Platform.text_code\line("differs d_dwhile_V", value)
+            sys.platform\text_code\line("differs d_dwhile_V", value)
             failed := failed + 1
         value := DoubleFamily\d023\form(6.5, 2.0)
         if: value != 6
-            Platform.text_code\line("differs d_dwhile_I", value)
+            sys.platform\text_code\line("differs d_dwhile_I", value)
             failed := failed + 1
         value := DoubleFamily\d024()
         if: value != 6
-            Platform.text_code\line("differs d_dwhile_F", value)
+            sys.platform\text_code\line("differs d_dwhile_F", value)
             failed := failed + 1
         value := DoubleFamily\d025()
         if: value != 6
-            Platform.text_code\line("differs d_dwhile_C", value)
+            sys.platform\text_code\line("differs d_dwhile_C", value)
             failed := failed + 1
         value := DoubleFamily\d026()
         if: value != 6
-            Platform.text_code\line("differs d_dneg_L", value)
+            sys.platform\text_code\line("differs d_dneg_L", value)
             failed := failed + 1
         value := DoubleFamily\d027()
         if: value != 6
-            Platform.text_code\line("differs d_dneg_V", value)
+            sys.platform\text_code\line("differs d_dneg_V", value)
             failed := failed + 1
         value := DoubleFamily\d028\form(6.5, 2.0)
         if: value != 6
-            Platform.text_code\line("differs d_dneg_I", value)
+            sys.platform\text_code\line("differs d_dneg_I", value)
             failed := failed + 1
         value := DoubleFamily\d029()
         if: value != 6
-            Platform.text_code\line("differs d_dneg_F", value)
+            sys.platform\text_code\line("differs d_dneg_F", value)
             failed := failed + 1
         value := DoubleFamily\d030()
         if: value != 6
-            Platform.text_code\line("differs d_dneg_C", value)
+            sys.platform\text_code\line("differs d_dneg_C", value)
             failed := failed + 1
         value := DoubleFamily\d031()
         if: value != 6
-            Platform.text_code\line("differs d_dpos_L", value)
+            sys.platform\text_code\line("differs d_dpos_L", value)
             failed := failed + 1
         value := DoubleFamily\d032()
         if: value != 6
-            Platform.text_code\line("differs d_dpos_V", value)
+            sys.platform\text_code\line("differs d_dpos_V", value)
             failed := failed + 1
         value := DoubleFamily\d033\form(6.5, 2.0)
         if: value != 6
-            Platform.text_code\line("differs d_dpos_I", value)
+            sys.platform\text_code\line("differs d_dpos_I", value)
             failed := failed + 1
         value := DoubleFamily\d034()
         if: value != 6
-            Platform.text_code\line("differs d_dpos_F", value)
+            sys.platform\text_code\line("differs d_dpos_F", value)
             failed := failed + 1
         value := DoubleFamily\d035()
         if: value != 6
-            Platform.text_code\line("differs d_dpos_C", value)
+            sys.platform\text_code\line("differs d_dpos_C", value)
             failed := failed + 1
         value := DoubleFamily\d036()
         if: value != 6
-            Platform.text_code\line("differs d_dadd_L", value)
+            sys.platform\text_code\line("differs d_dadd_L", value)
             failed := failed + 1
         value := DoubleFamily\d037()
         if: value != 6
-            Platform.text_code\line("differs d_dadd_V", value)
+            sys.platform\text_code\line("differs d_dadd_V", value)
             failed := failed + 1
         value := DoubleFamily\d038\form(6.5, 2.0)
         if: value != 6
-            Platform.text_code\line("differs d_dadd_I", value)
+            sys.platform\text_code\line("differs d_dadd_I", value)
             failed := failed + 1
         value := DoubleFamily\d039()
         if: value != 6
-            Platform.text_code\line("differs d_dadd_F", value)
+            sys.platform\text_code\line("differs d_dadd_F", value)
             failed := failed + 1
         value := DoubleFamily\d040()
         if: value != 6
-            Platform.text_code\line("differs d_dadd_C", value)
+            sys.platform\text_code\line("differs d_dadd_C", value)
             failed := failed + 1
         value := DoubleFamily\d041()
         if: value != 6
-            Platform.text_code\line("differs d_dsub_L", value)
+            sys.platform\text_code\line("differs d_dsub_L", value)
             failed := failed + 1
         value := DoubleFamily\d042()
         if: value != 6
-            Platform.text_code\line("differs d_dsub_V", value)
+            sys.platform\text_code\line("differs d_dsub_V", value)
             failed := failed + 1
         value := DoubleFamily\d043\form(6.5, 2.0)
         if: value != 6
-            Platform.text_code\line("differs d_dsub_I", value)
+            sys.platform\text_code\line("differs d_dsub_I", value)
             failed := failed + 1
         value := DoubleFamily\d044()
         if: value != 6
-            Platform.text_code\line("differs d_dsub_F", value)
+            sys.platform\text_code\line("differs d_dsub_F", value)
             failed := failed + 1
         value := DoubleFamily\d045()
         if: value != 6
-            Platform.text_code\line("differs d_dsub_C", value)
+            sys.platform\text_code\line("differs d_dsub_C", value)
             failed := failed + 1
         value := DoubleFamily\d046()
         if: value != 6
-            Platform.text_code\line("differs d_dmul_L", value)
+            sys.platform\text_code\line("differs d_dmul_L", value)
             failed := failed + 1
         value := DoubleFamily\d047()
         if: value != 6
-            Platform.text_code\line("differs d_dmul_V", value)
+            sys.platform\text_code\line("differs d_dmul_V", value)
             failed := failed + 1
         value := DoubleFamily\d048\form(6.5, 2.0)
         if: value != 6
-            Platform.text_code\line("differs d_dmul_I", value)
+            sys.platform\text_code\line("differs d_dmul_I", value)
             failed := failed + 1
         value := DoubleFamily\d049()
         if: value != 6
-            Platform.text_code\line("differs d_dmul_F", value)
+            sys.platform\text_code\line("differs d_dmul_F", value)
             failed := failed + 1
         value := DoubleFamily\d050()
         if: value != 6
-            Platform.text_code\line("differs d_dmul_C", value)
+            sys.platform\text_code\line("differs d_dmul_C", value)
             failed := failed + 1
         value := DoubleFamily\d051()
         if: value != 6
-            Platform.text_code\line("differs d_ddiv_L", value)
+            sys.platform\text_code\line("differs d_ddiv_L", value)
             failed := failed + 1
         value := DoubleFamily\d052()
         if: value != 6
-            Platform.text_code\line("differs d_ddiv_V", value)
+            sys.platform\text_code\line("differs d_ddiv_V", value)
             failed := failed + 1
         value := DoubleFamily\d053\form(6.5, 2.0)
         if: value != 6
-            Platform.text_code\line("differs d_ddiv_I", value)
+            sys.platform\text_code\line("differs d_ddiv_I", value)
             failed := failed + 1
         value := DoubleFamily\d054()
         if: value != 6
-            Platform.text_code\line("differs d_ddiv_F", value)
+            sys.platform\text_code\line("differs d_ddiv_F", value)
             failed := failed + 1
         value := DoubleFamily\d055()
         if: value != 6
-            Platform.text_code\line("differs d_ddiv_C", value)
+            sys.platform\text_code\line("differs d_ddiv_C", value)
             failed := failed + 1
         value := DoubleFamily\d056()
         if: value != 6
-            Platform.text_code\line("differs d_deq_L", value)
+            sys.platform\text_code\line("differs d_deq_L", value)
             failed := failed + 1
         value := DoubleFamily\d057()
         if: value != 6
-            Platform.text_code\line("differs d_deq_V", value)
+            sys.platform\text_code\line("differs d_deq_V", value)
             failed := failed + 1
         value := DoubleFamily\d058\form(6.5, 2.0)
         if: value != 6
-            Platform.text_code\line("differs d_deq_I", value)
+            sys.platform\text_code\line("differs d_deq_I", value)
             failed := failed + 1
         value := DoubleFamily\d059()
         if: value != 6
-            Platform.text_code\line("differs d_deq_F", value)
+            sys.platform\text_code\line("differs d_deq_F", value)
             failed := failed + 1
         value := DoubleFamily\d060()
         if: value != 6
-            Platform.text_code\line("differs d_deq_C", value)
+            sys.platform\text_code\line("differs d_deq_C", value)
             failed := failed + 1
         value := DoubleFamily\d061()
         if: value != 6
-            Platform.text_code\line("differs d_dne_L", value)
+            sys.platform\text_code\line("differs d_dne_L", value)
             failed := failed + 1
         value := DoubleFamily\d062()
         if: value != 6
-            Platform.text_code\line("differs d_dne_V", value)
+            sys.platform\text_code\line("differs d_dne_V", value)
             failed := failed + 1
         value := DoubleFamily\d063\form(6.5, 2.0)
         if: value != 6
-            Platform.text_code\line("differs d_dne_I", value)
+            sys.platform\text_code\line("differs d_dne_I", value)
             failed := failed + 1
         value := DoubleFamily\d064()
         if: value != 6
-            Platform.text_code\line("differs d_dne_F", value)
+            sys.platform\text_code\line("differs d_dne_F", value)
             failed := failed + 1
         value := DoubleFamily\d065()
         if: value != 6
-            Platform.text_code\line("differs d_dne_C", value)
+            sys.platform\text_code\line("differs d_dne_C", value)
             failed := failed + 1
         value := DoubleFamily\d066()
         if: value != 6
-            Platform.text_code\line("differs d_dlt_L", value)
+            sys.platform\text_code\line("differs d_dlt_L", value)
             failed := failed + 1
         value := DoubleFamily\d067()
         if: value != 6
-            Platform.text_code\line("differs d_dlt_V", value)
+            sys.platform\text_code\line("differs d_dlt_V", value)
             failed := failed + 1
         value := DoubleFamily\d068\form(6.5, 2.0)
         if: value != 6
-            Platform.text_code\line("differs d_dlt_I", value)
+            sys.platform\text_code\line("differs d_dlt_I", value)
             failed := failed + 1
         value := DoubleFamily\d069()
         if: value != 6
-            Platform.text_code\line("differs d_dlt_F", value)
+            sys.platform\text_code\line("differs d_dlt_F", value)
             failed := failed + 1
         value := DoubleFamily\d070()
         if: value != 6
-            Platform.text_code\line("differs d_dlt_C", value)
+            sys.platform\text_code\line("differs d_dlt_C", value)
             failed := failed + 1
         value := DoubleFamily\d071()
         if: value != 6
-            Platform.text_code\line("differs d_dle_L", value)
+            sys.platform\text_code\line("differs d_dle_L", value)
             failed := failed + 1
         value := DoubleFamily\d072()
         if: value != 6
-            Platform.text_code\line("differs d_dle_V", value)
+            sys.platform\text_code\line("differs d_dle_V", value)
             failed := failed + 1
         value := DoubleFamily\d073\form(6.5, 2.0)
         if: value != 6
-            Platform.text_code\line("differs d_dle_I", value)
+            sys.platform\text_code\line("differs d_dle_I", value)
             failed := failed + 1
         value := DoubleFamily\d074()
         if: value != 6
-            Platform.text_code\line("differs d_dle_F", value)
+            sys.platform\text_code\line("differs d_dle_F", value)
             failed := failed + 1
         value := DoubleFamily\d075()
         if: value != 6
-            Platform.text_code\line("differs d_dle_C", value)
+            sys.platform\text_code\line("differs d_dle_C", value)
             failed := failed + 1
         value := DoubleFamily\d076()
         if: value != 6
-            Platform.text_code\line("differs d_dgt_L", value)
+            sys.platform\text_code\line("differs d_dgt_L", value)
             failed := failed + 1
         value := DoubleFamily\d077()
         if: value != 6
-            Platform.text_code\line("differs d_dgt_V", value)
+            sys.platform\text_code\line("differs d_dgt_V", value)
             failed := failed + 1
         value := DoubleFamily\d078\form(6.5, 2.0)
         if: value != 6
-            Platform.text_code\line("differs d_dgt_I", value)
+            sys.platform\text_code\line("differs d_dgt_I", value)
             failed := failed + 1
         value := DoubleFamily\d079()
         if: value != 6
-            Platform.text_code\line("differs d_dgt_F", value)
+            sys.platform\text_code\line("differs d_dgt_F", value)
             failed := failed + 1
         value := DoubleFamily\d080()
         if: value != 6
-            Platform.text_code\line("differs d_dgt_C", value)
+            sys.platform\text_code\line("differs d_dgt_C", value)
             failed := failed + 1
         value := DoubleFamily\d081()
         if: value != 6
-            Platform.text_code\line("differs d_dge_L", value)
+            sys.platform\text_code\line("differs d_dge_L", value)
             failed := failed + 1
         value := DoubleFamily\d082()
         if: value != 6
-            Platform.text_code\line("differs d_dge_V", value)
+            sys.platform\text_code\line("differs d_dge_V", value)
             failed := failed + 1
         value := DoubleFamily\d083\form(6.5, 2.0)
         if: value != 6
-            Platform.text_code\line("differs d_dge_I", value)
+            sys.platform\text_code\line("differs d_dge_I", value)
             failed := failed + 1
         value := DoubleFamily\d084()
         if: value != 6
-            Platform.text_code\line("differs d_dge_F", value)
+            sys.platform\text_code\line("differs d_dge_F", value)
             failed := failed + 1
         value := DoubleFamily\d085()
         if: value != 6
-            Platform.text_code\line("differs d_dge_C", value)
+            sys.platform\text_code\line("differs d_dge_C", value)
             failed := failed + 1
         value := DoubleFamily\d086()
         if: value != 6
-            Platform.text_code\line("differs d_dcond_L", value)
+            sys.platform\text_code\line("differs d_dcond_L", value)
             failed := failed + 1
         value := DoubleFamily\d087()
         if: value != 6
-            Platform.text_code\line("differs d_dcond_V", value)
+            sys.platform\text_code\line("differs d_dcond_V", value)
             failed := failed + 1
         value := DoubleFamily\d088\form(6.5, 2.0)
         if: value != 6
-            Platform.text_code\line("differs d_dcond_I", value)
+            sys.platform\text_code\line("differs d_dcond_I", value)
             failed := failed + 1
         value := DoubleFamily\d089()
         if: value != 6
-            Platform.text_code\line("differs d_dcond_F", value)
+            sys.platform\text_code\line("differs d_dcond_F", value)
             failed := failed + 1
         value := DoubleFamily\d090()
         if: value != 6
-            Platform.text_code\line("differs d_dcond_C", value)
+            sys.platform\text_code\line("differs d_dcond_C", value)
             failed := failed + 1
         value := DoubleFamily\d091()
         if: value != 6
-            Platform.text_code\line("differs d_dnot_L", value)
+            sys.platform\text_code\line("differs d_dnot_L", value)
             failed := failed + 1
         value := DoubleFamily\d092()
         if: value != 6
-            Platform.text_code\line("differs d_dnot_V", value)
+            sys.platform\text_code\line("differs d_dnot_V", value)
             failed := failed + 1
         value := DoubleFamily\d093\form(6.5, 2.0)
         if: value != 6
-            Platform.text_code\line("differs d_dnot_I", value)
+            sys.platform\text_code\line("differs d_dnot_I", value)
             failed := failed + 1
         value := DoubleFamily\d094()
         if: value != 6
-            Platform.text_code\line("differs d_dnot_F", value)
+            sys.platform\text_code\line("differs d_dnot_F", value)
             failed := failed + 1
         value := DoubleFamily\d095()
         if: value != 6
-            Platform.text_code\line("differs d_dnot_C", value)
+            sys.platform\text_code\line("differs d_dnot_C", value)
             failed := failed + 1
         value := DoubleFamily\d096()
         if: value != 6
-            Platform.text_code\line("differs d_dland_L", value)
+            sys.platform\text_code\line("differs d_dland_L", value)
             failed := failed + 1
         value := DoubleFamily\d097()
         if: value != 6
-            Platform.text_code\line("differs d_dland_V", value)
+            sys.platform\text_code\line("differs d_dland_V", value)
             failed := failed + 1
         value := DoubleFamily\d098\form(6.5, 2.0)
         if: value != 6
-            Platform.text_code\line("differs d_dland_I", value)
+            sys.platform\text_code\line("differs d_dland_I", value)
             failed := failed + 1
         value := DoubleFamily\d099()
         if: value != 6
-            Platform.text_code\line("differs d_dland_F", value)
+            sys.platform\text_code\line("differs d_dland_F", value)
             failed := failed + 1
         value := DoubleFamily\d100()
         if: value != 6
-            Platform.text_code\line("differs d_dland_C", value)
+            sys.platform\text_code\line("differs d_dland_C", value)
             failed := failed + 1
         value := DoubleFamily\d101()
         if: value != 6
-            Platform.text_code\line("differs d_dlor_L", value)
+            sys.platform\text_code\line("differs d_dlor_L", value)
             failed := failed + 1
         value := DoubleFamily\d102()
         if: value != 6
-            Platform.text_code\line("differs d_dlor_V", value)
+            sys.platform\text_code\line("differs d_dlor_V", value)
             failed := failed + 1
         value := DoubleFamily\d103\form(6.5, 2.0)
         if: value != 6
-            Platform.text_code\line("differs d_dlor_I", value)
+            sys.platform\text_code\line("differs d_dlor_I", value)
             failed := failed + 1
         value := DoubleFamily\d104()
         if: value != 6
-            Platform.text_code\line("differs d_dlor_F", value)
+            sys.platform\text_code\line("differs d_dlor_F", value)
             failed := failed + 1
         value := DoubleFamily\d105()
         if: value != 6
-            Platform.text_code\line("differs d_dlor_C", value)
+            sys.platform\text_code\line("differs d_dlor_C", value)
             failed := failed + 1
         if: failed > 0
             return: 1

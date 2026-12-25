@@ -1,0 +1,1 @@
+0e2ced3a1 (211). Signs of `real` (slice 2): take from this folder kernel-3/kernel/{walk,interpreter,interpreter_numbers,printer,layout,common_table,graph_tool,literal,types}.lm2, kernel-3/tests/{real_signs,real_decimal_refused,physical}.lm2, libraries/number/number.lm2 (main's plus the groups of real), third_party/.../libbf/lmx_real.c, and the two rows of ACCEPTANCE-ROWS.tsv.

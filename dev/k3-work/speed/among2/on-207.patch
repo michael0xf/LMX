@@ -1,0 +1,32 @@
+diff --git a/kernel-3/kernel/walk.lm2 b/kernel-3/kernel/walk.lm2
+index 3639cd7..03ffe01 100644
+--- a/kernel-3/kernel/walk.lm2
++++ b/kernel-3/kernel/walk.lm2
+@@ -4868,16 +4868,18 @@ immutable:
+                 if: name = 0
+                     return: 0
+                 bytes :@char (cast: (@char) name\storage)
+-                at :size_t 0U
+-                while: text[at] != 0
+-                    stop :size_t at
+-                    while: text[stop] != 0 && text[stop] != ' '
+-                        stop := stop + 1U
+-                    if: stop - at = length(name) && Memory\left_right_count\compare(bytes text + at stop - at) = 0
++                count :size_t length(name)
++                if: count = 0U
++                    return: 0
++                # asked at every head of a slot: a word of the list is measured and compared only where its first byte is the name's, and the next word is
++                # reached by the library's search of the space, not byte by byte
++                word :@char text
++                while: word != 0 && word[0] != 0
++                    if: word[0] = bytes[0] && c.strncmp(word bytes count) = 0 && (word[count] = 0 || word[count] = ' ')
+                         return: 1
+-                    at := stop
+-                    if: text[at] = ' '
+-                        at := at + 1U
++                    word := c.strchr(word ' ')
++                    if: word != 0
++                        word := word + 1U
+                 return: 0
+         ---
+         lmx_word_to_int:

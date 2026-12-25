@@ -1,0 +1,86 @@
+samples 15620 status 0
+ 14.1% l_Names_name_index_address_find
+         13.3% < l_Names_arena_address_row_find < l_Names_arena_address_lookup
+          0.7% < l_Names_arena_address_row_held < l_Names_arena_address_held
+          0.1% < l_Names_arena_address_lookup < l_Names_arena_slot_lookup
+  8.0% (library)
+          1.0% < (library)
+          0.6% < l_Records_arena_association_row < l_Names_arena_address_record_bind
+          0.6% < l_L1Text_words_equals_text < l_L1Text_ctype_of
+  5.7% l_Names_arena_address_lookup
+          1.0% < l_Names_arena_slot_lookup < l_Graph_cell_asked_fill
+          0.7% < l_Names_arena_slot_lookup < l_Walk_state_name_to_ref_lmx_aliased
+          0.5% < l_Names_arena_slot_lookup < l_L1Graph_cell_name_lookup
+  5.5% l_Walk_lmx_text_to_int_among
+          2.7% < l_Walk_lmx_word_to_int_type_word < l_Walk_state_slot_limit_into_to_int_headed
+          0.7% < l_Walk_state_slot_limit_into_to_int_headed < l_Walk_state_into_to_int_find
+          0.4% < l_Walk_lmx_word_to_int_type_word < l_Walk_state_slot_kind_to_int_declaring
+  5.1% l_Records_value_type_of
+          1.1% < l_Walk_state_name_to_ref_lmx_inline < l_Walk_state_name_to_ref_lmx_signature
+          0.5% < l_Builder_arena_place_named_declared_to_re < l_Graph_cell_asked_fill
+          0.3% < l_Admission_arena_value_number < l_L1Graph_cell_name_lookup
+  4.1% l_Printer_arena_place_field
+          0.4% < l_Walk_state_node_slot_size_to_int_piece_s < l_Walk_state_node_slot_size_to_int_piece_s
+          0.3% < l_Walk_state_group_to_int_declares_result < l_Walk_state_type_to_int_bare
+          0.2% < l_Walk_state_group_name_to_int_piece_liste < l_Walk_state_group_name_to_int_piece_hande
+  2.4% l_Names_name_index_text_find
+          1.7% < l_Names_arena_bytes_count_find < l_Names_arena_bytes_count_intern
+          0.4% < l_Types_arena_bytes_description_get < l_Types_arena_spelling_system
+          0.3% < l_Types_arena_bytes_description_get < l_Types_arena_spelled_description_get
+  1.8% l_NativeThunks_text_bytes_count_to_int_fnp
+          1.8% < l_NativeThunks_text_to_int_shaped < l_NativeThunks_arena_module_to_int_listed
+  1.6% l_Names_arena_address_row_find
+          1.2% < l_Names_arena_address_lookup < l_Names_arena_slot_lookup
+          0.0% < l_Names_arena_address_lookup < l_Operations_list_node_to_int_usage
+          0.0% < l_Names_arena_address_lookup < l_Walk_state_node_text_to_int_written
+  1.5% l_Types_arena_to_ref_lmx_structure
+          0.1% < l_Printer_arena_place_field < l_Walk_state_node_slot_size_to_int_piece_s
+          0.1% < l_Printer_arena_name_composite < l_CDoor_arena_name_to_int_door
+          0.1% < l_Graph_cell_asked_fill < l_Printer_arena_place_field
+  1.5% l_Walk_state_container_to_ref_index_get
+          0.7% < l_Walk_state_container_limit_into_to_int_s < l_Walk_state_into_to_int_find
+          0.4% < l_Walk_state_holder_name_to_ref_lmx_level < l_Walk_state_name_to_ref_lmx_structure
+          0.2% < l_Walk_state_container_name_to_int_absent < l_Walk_state_copy_source_to_int_gives
+  1.5% l_Walk_state_to_int_system_method
+          0.8% < l_Walk_state_into_to_int_find < l_Walk_state_to_int_find
+          0.4% < l_Walk_state_holder_name_to_ref_lmx_level < l_Walk_state_name_to_ref_lmx_structure
+          0.2% < l_Walk_state_held_field_text_to_int_writte < l_Walk_state_slot_text_to_int_path
+  1.5% l_NativeThunks_text_bytes_count_to_count_l
+          1.5% < l_NativeThunks_text_text_to_int_ordered < l_NativeThunks_NativeThunks_write
+  1.4% l_Operations_list_name_to_ref_sign_row
+          0.3% < l_Walk_state_slot_out_to_int_framed < l_Walk_state_slot_out_to_int_type
+          0.1% < l_Unit_state_name_to_int_declares < l_Unit_state_slot_to_int_member
+          0.1% < l_Walk_state_node_slot_size_to_int_piece_s < l_Walk_state_node_slot_size_to_int_piece_s
+  1.4% l_Text_words_among
+          1.0% < l_L1Text_words_platform_name < l_L1Text_words_spelled_prefix_of
+          0.3% < l_L1Text_words_reserved_name < l_L1Text_words_spelled_prefix_of
+          0.1% < l_L1Text_words_reserved_name < l_L1EmitDecl_ident_put_write
+  1.4% l_Builder_arena_place_named_declared_to_re
+          0.5% < l_Graph_cell_asked_fill < l_Printer_arena_place_field
+          0.3% < l_Graph_cell_asked_fill < l_Walk_state_through_to_int_pointer
+          0.3% < l_Builder_arena_place_named_declared_to_re < l_Builder_arena_place_declared_to_ref_lmx_
+  1.4% l_Names_arena_to_ref_name_index_addresses
+          1.3% < l_Names_arena_address_row_find < l_Names_arena_address_lookup
+          0.0% < l_Names_arena_address_record_bind < l_Reader_state_list_to_int_close
+          0.0% < l_Names_arena_address_lookup < l_Names_arena_slot_lookup
+  1.1% l_Names_arena_address_record_bind
+          0.4% < l_Reader_state_at_past_to_ref_byte_atom < l_Reader_state_at_past_to_ref_byte_value
+          0.2% < l_Operations_list_name_count_to_ref_lmx_ma < l_Operations_list_name_to_int_infix
+          0.1% < l_Reader_state_list_to_int_close < l_Reader_state_at_stop_to_int_shut
+  1.1% l_Types_arena_family_bytes_alignment_targe
+          0.9% < l_Types_arena_family_bytes_alignment_targe < l_Types_arena_family_bytes_alignment_targe
+          0.1% < l_Types_arena_family_bytes_alignment_targe < l_Builder_arena_type_count_pointers
+          0.1% < l_Types_arena_family_bytes_alignment_targe < l_Walk_state_owner_to_ref_lmx_described
+  0.9% l_Types_arena_to_ref_lmx_characters
+          0.2% < l_Printer_arena_name_word_equals < l_Operand_arena_name_to_int_suffix
+          0.1% < l_Builder_arena_place_named_declared_to_re < l_Graph_cell_asked_fill
+          0.1% < l_Printer_arena_name_word_equals < l_Static_arena_name_to_int_operator
+callers of value_type_of (share of all):
+   1.1% l_Printer_arena_place_field
+   1.1% l_Walk_state_name_to_ref_lmx_inline
+   0.6% l_Builder_arena_place_named_declared_to_re
+   0.3% l_Admission_arena_value_number
+   0.3% l_Printer_arena_name_word_equals
+   0.2% l_Builder_arena_root_from_graph
+   0.1% l_Printer_arena_name_composite
+   0.1% l_L1Graph_disabled_named

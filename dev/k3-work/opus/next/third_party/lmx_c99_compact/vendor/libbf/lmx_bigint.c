@@ -1,44 +1,10 @@
-/* Lingvamyxa (LMX), not a file of LibBF: one translation unit of the two files of the library that bigint needs, as lmx_decquad.c is for decNumber, so that the
- * module BigInt names it once by include:, and the few functions between the two forms. The library's own files are untouched.
+/* Lingvamyxa (LMX), not a file of LibBF: what bigint needs of the library (lmx_libbf.c), so that the module BigInt names it once by
+ * include:, as lmx_decquad.c is for decNumber, and the few functions between the two forms.
  *
  * A value of LMX is `count` words of uint32_t: word 0 the sign (0 or 1), then the magnitude, least significant first, with no leading zero word; zero is {0}.
  * Every operation makes its result in a block of malloc (the caller copies it into an Array of the arena and frees it); nothing of LibBF outlives the call. */
 
-/* TinyCC on Linux and Windows has no GCC bit counts (haiku, dev/k3-work/haiku/libbf/RESULT.md): the three under names of this file */
-#ifdef __TINYC__
-static inline int lmx_bigint_clz(unsigned int x) { int n = 0; if (!x) return 32; while (!(x & 0x80000000u)) { x <<= 1; n++; } return n; }
-static inline int lmx_bigint_clzll(unsigned long long x) { int n = 0; if (!x) return 64; while (!(x & 0x8000000000000000ull)) { x <<= 1; n++; } return n; }
-static inline int lmx_bigint_ctz(unsigned int x) { int n = 0; if (!x) return 32; while (!(x & 1u)) { x >>= 1; n++; } return n; }
-#undef __builtin_clz
-#undef __builtin_clzll
-#undef __builtin_ctz
-#define __builtin_clz lmx_bigint_clz
-#define __builtin_clzll lmx_bigint_clzll
-#define __builtin_ctz lmx_bigint_ctz
-#endif
-
-/* cutils.h declares FALSE and TRUE as an enum where no macro of the names stands; a header of the system may have declared them already */
-#undef FALSE
-#undef TRUE
-#define FALSE 0
-#define TRUE 1
-/* a program may hold sljitLir.c before this file, whose backends leave macros of short names that LibBF uses for its own: `B` (ARM, MIPS, LoongArch), `T`
- * (MIPS), `flags` (RISC-V). They are set aside here and given back below */
-#pragma push_macro("B")
-#pragma push_macro("T")
-#pragma push_macro("flags")
-#undef B
-#undef T
-#undef flags
-#include "cutils.c"
-#include "libbf.c"
-#pragma pop_macro("B")
-#pragma pop_macro("T")
-#pragma pop_macro("flags")
-/* libbf.c forbids the three by macros, so that all of its memory goes through the context's callback; the callback and the results below are those three */
-#undef malloc
-#undef free
-#undef realloc
+#include "lmx_libbf.c"
 
 static void *lmx_bigint_alloc(void *opaque, void *ptr, size_t size)
 {

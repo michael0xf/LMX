@@ -1,0 +1,765 @@
+include: "<string.h>"
+
+# One primary address -> name relation per arena. The key is the value
+# address stored in LMX storage, never the address or index of a storage slot.
+# The rows are the relation. Two derived tables over the same rows find a row
+# by its address and a spelling by its text without a walk of the chain: they
+# are made from the rows when first used, made again after a revert, a
+# collection or a join (arena_to_int forget), and never answer what a walk of
+# the rows from the newest would not (arena_stride_to_int verify checks it).
+# Native L2 bodies never call Names as implicit variable-access machinery.
+immutable:
+    Names:
+        import: @layout
+        arena_address:
+            arena :@KernelArena
+            address :@
+            return: @KernelLmx
+            lookup:
+                if: arena = 0 || arena\root = 0 || address = 0
+                    return: 0
+                row :@KernelLmx Names\arena_address_row\find(arena address)
+                if: row = 0
+                    return: 0
+                fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                return: (cast: (@KernelLmx) fields\value)
+            # the same read for an arena that other arenas read, the canonical one: it answers by the table that is made, or by a walk of the rows, and never makes a table (CORE 7 #post-between-threads:
+            # «An `independent: immutable` operator cannot change its graph, and every L3 Thread may use it at the same time»), so that it writes nothing
+            held:
+                if: arena = 0 || arena\root = 0 || address = 0
+                    return: 0
+                row :@KernelLmx Names\arena_address_row\held(arena address)
+                if: row = 0
+                    return: 0
+                fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                return: (cast: (@KernelLmx) fields\value)
+        ---
+        arena_address_row:
+            arena :@KernelArena
+            address :@
+            return: @KernelLmx
+            # the row of the relation keyed by address, the newest of them: by the address table, or, where there is no memory for it, by a walk of the rows
+            find:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                table :@KernelNameIndex Names\arena_to_ref_name_index\addresses(arena)
+                if: table = 0
+                    return: Tables\head_key\find(roots\names address)
+                return: Names\name_index_address\find(table address)
+            # the row of the relation keyed by address that the arena has now, with no table made: by the table that is there, or by the rows
+            held:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                table :@KernelNameIndex (cast: (@KernelNameIndex) (roots\names_index)@)
+                if: table = 0
+                    return: Tables\head_key\find(roots\names address)
+                return: Names\name_index_address\find(table address)
+        ---
+        arena_address_record:
+            arena :@KernelArena
+            address :@
+            record :@KernelLmx
+            return: int
+            bind:
+                if: arena = 0 || arena\root = 0 || address = 0 || record = 0
+                    return: 1
+                arena\binds := arena\binds + 1U
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                # one walk of the address table does the look and the put: the probe that finds the row of the address, or the free place where its row stands; the room is made
+                # first, so that no growth comes between the walk and the put. A table that is not there, or full, takes the old way below
+                table :@KernelNameIndex Names\arena_to_ref_name_index\addresses(arena)
+                if: table != 0 && (table\count + 1U) * 4U > (table\mask + 1U) * 3U && Names\arena_name_index\widen_addresses(arena table) != 0
+                    (roots\names_index)@ := 0
+                    table := 0
+                if: table != 0
+                    at :size_t (Names\address_to_size_t\hash(address) & table\mask)
+                    tries :size_t 0U
+                    found :@KernelLmx 0
+                    free :int 0
+                    while: tries <= table\mask
+                        held :@KernelLmx (cast: (@KernelLmx) table\slots[2U * at + 1U])
+                        if: held = 0
+                            free := 1
+                            break
+                        if: table\slots[2U * at] = address
+                            found := held
+                            break
+                        at := (at + 1U) & table\mask
+                        tries := tries + 1U
+                    if: found != 0
+                        found_fields :@KernelAssociationFields (cast: (@KernelAssociationFields) found\storage)
+                        found_fields\value := record
+                        Names\arena_row_to_int\spelling(arena found)
+                        return: 0
+                    if: free != 0
+                        made :@KernelLmx Records\arena_association\row(arena arena\root address (roots\names)@)
+                        if: made = 0
+                            return: 1
+                        made_fields :@KernelAssociationFields (cast: (@KernelAssociationFields) made\storage)
+                        made_fields\value := record
+                        (roots\names)@ := made
+                        table\slots[2U * at] := address
+                        table\slots[2U * at + 1U] := made
+                        table\count := table\count + 1U
+                        Names\arena_row_to_int\spelling(arena made)
+                        return: 0
+                    (roots\names_index)@ := 0
+                row :@KernelLmx Names\arena_address_row\find(arena address)
+                if: row != 0
+                    fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                    fields\value := record
+                    # a row that now holds a spelling is found by its text as well (a table already made keeps the row it has)
+                    Names\arena_row_to_int\put(arena row)
+                    return: 0
+                row := Records\arena_association\row(arena arena\root address (roots\names)@)
+                if: row = 0
+                    return: 1
+                fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                fields\value := record
+                (roots\names)@ := row
+                Names\arena_row_to_int\put(arena row)
+                return: 0
+        ---
+        # the address table made once, before the first name of a text is bound, for the rows that the text will hold: a table made later is made small and widened
+        # again and again, and each widening puts every row again (about one row for every 8 bytes of the text)
+        arena_names_reserve:
+            arena :@KernelArena
+            rows :size_t
+            return: int
+            address_table:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                if: (roots\names_index)@ != 0
+                    return: 0
+                table :@KernelNameIndex Names\arena_slots_to_ref_name_index\create_pairs(arena Names\size_t_to_size_t\room(rows))
+                if: table = 0
+                    return: 1
+                table\kernel_table := arena\kernel_names
+                (roots\names_index)@ := (cast: (@) table)
+                return: 0
+        ---
+        arena_bytes_count:
+            arena :@KernelArena
+            bytes :@char
+            count :size_t
+            return: @KernelLmx
+            # the spelling of the text that the newest row holding one has: by the spelling table, or, where there is no memory for it, by a walk of the rows
+            find:
+                if: arena = 0 || arena\root = 0 || (bytes = 0 && count != 0U)
+                    return: 0
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                table :@KernelNameIndex Names\arena_to_ref_name_index\spellings(arena)
+                if: table = 0
+                    return: Names\chain_spelling\find(arena roots\names bytes count)
+                return: Names\name_index_text\find(table bytes count)
+            intern:
+                if: arena = 0 || arena\root = 0 || (bytes = 0 && count != 0U)
+                    return: 0
+                # the word of the system TYPE `decimal`, met: the roots remember it (layout.lm2, decimal_written)
+                if: count = 7U && bytes[0] = 'd' && bytes[1] = 'e' && bytes[2] = 'c' && bytes[3] = 'i' && bytes[4] = 'm' && bytes[5] = 'a' && bytes[6] = 'l'
+                    met :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                    met\decimal_written := met\decimal_class
+                if: count = 4U && bytes[0] = 'r' && bytes[1] = 'e' && bytes[2] = 'a' && bytes[3] = 'l'
+                    found_real :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                    found_real\real_written := found_real\real_class
+                if: count = 6U && bytes[0] = 'b' && bytes[1] = 'i' && bytes[2] = 'g' && bytes[3] = 'i' && bytes[4] = 'n' && bytes[5] = 't'
+                    seen :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                    seen\bigint_written := seen\bigint_class
+                found :@KernelLmx find()
+                if: found != 0
+                    return: found
+                spelling :@KernelLmx Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\characters(arena) arena\root count)
+                if: spelling = 0
+                    return: 0
+                if: count != 0U
+                    Memory\destination_source_count\copy(spelling\storage bytes count)
+                # A spelling names itself in the same primary relation.
+                if: Names\arena_address_record\bind(arena spelling spelling) != 0
+                    return: 0
+                return: spelling
+        ---
+        # the spelling table of an arena, read by the arenas that other arenas read: the table that is there, or 0 where none is made yet;
+        # it is never made here, so a caller that gets 0 searches the rows as before
+        arena_spellings:
+            arena :@KernelArena
+            return: @KernelNameIndex
+            held:
+                if: arena = 0 || arena\root = 0
+                    return: 0
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                table :@KernelNameIndex (cast: (@KernelNameIndex) (roots\spellings_index)@)
+                return: table
+        ---
+        # The names chain of an arena: its rows, one self-row for each spelling it names. chain_spelling finds the spelling of a text
+        # in a chain without changing it; chain_attach keeps one spelling record per text when a chain joins another one.
+        chain_spelling:
+            arena :@KernelArena
+            head :@@
+            bytes :@char
+            count :size_t
+            return: @KernelLmx
+            find:
+                if: arena = 0 || head = 0 || (bytes = 0 && count != 0U)
+                    return: 0
+                row :@KernelLmx (cast: (@KernelLmx) head@)
+                while: row != 0
+                    fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                    existing :@KernelLmx (cast: (@KernelLmx) fields\value)
+                    if: existing != 0 && Records\value\type_of((cast: (@byte) existing)) = Types\arena_to_ref_lmx\characters(arena)
+                        if: length(existing) = count && (count = 0U || Memory\left_right_count\compare(existing\storage bytes count) = 0)
+                            return: existing
+                        ---
+                    row := (cast: (@KernelLmx) (fields\next)@)
+                return: 0
+        ---
+        # Attach keeps one spelling record per text. An incoming spelling whose text the accepting chain already holds is replaced by
+        # that record in every incoming row that names it as a value, and its self-row is released. The accepting chain is only read, so
+        # nothing here can fail part way. One pass over the incoming rows: iterative, the cost is the rows that are attached.
+        chain_attach:
+            arena :@KernelArena
+            target :@@
+            source :@@
+            return: int
+            rewrite:
+                if: arena = 0 || target = 0 || source = 0
+                    return: 1
+                arena\binds := arena\binds + 1U
+                previous :@@ source
+                row :@KernelLmx (cast: (@KernelLmx) source@)
+                while: row != 0
+                    fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                    next :@KernelLmx (cast: (@KernelLmx) (fields\next)@)
+                    value :@KernelLmx (cast: (@KernelLmx) fields\value)
+                    existing :@KernelLmx 0
+                    if: value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\characters(arena)
+                        existing := Names\arena_bytes_count\find(arena (cast: (@char) value\storage) length(value))
+                    if: existing != 0 && existing != value && (fields\key)@ = (cast: (@) value)
+                        previous@ := next
+                    else:
+                        if: existing != 0 && existing != value
+                            fields\value := existing
+                        previous := fields\next
+                    row := next
+                return: 0
+        ---
+        arena:
+            arena :@KernelArena
+            return: int
+            # Every child already owns its one address/name relation.
+            own_spellings:
+                return: arena = 0 || arena\root = 0
+        ---
+        arena_slot:
+            arena :@KernelArena
+            slot :@@
+            return: @KernelLmx
+            # Compatibility at the caller boundary only; no slot-keyed storage.
+            lookup:
+                if: slot = 0
+                    return: 0
+                return: Names\arena_address\lookup(arena slot@)
+            # the name at slot read in an arena that other arenas read: it makes no table
+            held:
+                if: slot = 0
+                    return: 0
+                return: Names\arena_address\held(arena slot@)
+        ---
+        arena_structure_name_index:
+            arena :@KernelArena
+            @KernelLmx: structure name
+            index :size_t
+            return: @@
+            field:
+                if: arena = 0 || structure = 0 || name = 0
+                    return: 0
+                slots :@@ (cast: (@@) structure\storage)
+                size_t: passed := 0U, i := 0U
+                while: i < length(structure)
+                    if: Names\arena_address\lookup(arena slots[i]) = name
+                        if: passed = index
+                            return: @slots[i]
+                        passed += 1U
+                    i += 1U
+                return: 0
+        ---
+        arena_structure_name_occurrence:
+            arena :@KernelArena
+            @KernelLmx: structure name
+            occurrence :size_t
+            return: @
+            # Address selection also supports dense primitive arrays. No temporary
+            # pointer slot is created for an inline element of [n]T.
+            address:
+                if: arena = 0 || structure = 0 || name = 0
+                    return: 0
+                description :@KernelLmx Records\value\type_of((cast: (@byte) structure))
+                fields :@KernelTypeFields (cast: (@KernelTypeFields) description\storage)
+                dense :int (fields\family = Types\arena_to_ref_lmx\characters(arena))
+                width :size_t sizeof(@)
+                if: dense != 0
+                    element :@KernelLmx (cast: (@KernelLmx) (fields\target)@)
+                    width := Types\item\bytes(element)
+                bytes :@byte (cast: (@byte) structure\storage)
+                slots :@@ (cast: (@@) structure\storage)
+                size_t: seen := 0U, i := 0U
+                while: i < length(structure)
+                    value :@ (bytes + i * width)
+                    if: dense = 0
+                        value := slots[i]
+                    if: Names\arena_address\lookup(arena value) = name
+                        if: seen = occurrence
+                            return: value
+                        seen += 1U
+                    i += 1U
+                return: 0
+        ---
+        arena_slot_bytes_count:
+            arena :@KernelArena
+            slot :@@
+            bytes :@char
+            count :size_t
+            return: int
+            bind:
+                if: slot = 0
+                    return: 1
+                spelling :@KernelLmx Names\arena_bytes_count\intern(arena bytes count)
+                return: Names\arena_slot_record\bind(arena slot spelling)
+        ---
+        arena_slot_record:
+            arena :@KernelArena
+            slot :@@
+            record :@KernelLmx
+            return: int
+            bind:
+                if: slot = 0
+                    return: 1
+                existing :@KernelLmx Names\arena_address\lookup(arena slot@)
+                if: existing != 0 && existing != record
+                    return: 1
+                return: Names\arena_address_record\bind(arena slot@ record)
+            rename:
+                if: slot = 0
+                    return: 1
+                return: Names\arena_address_record\bind(arena slot@ record)
+        ---
+        # A bare Structure address identifies a slot only for a unique direct
+        # occurrence in its parent. If two slots share it, callers must use the
+        # occurrence they already have. A detached branch has no reverse entry.
+        arena_structure:
+            arena :@KernelArena
+            structure :@KernelLmx
+            return: @@
+            find:
+                if: arena = 0 || arena\root = 0 || structure = 0
+                    return: 0
+                kind :@KernelLmx Types\arena_to_ref_lmx\structure(arena)
+                if: Records\value\type_of((cast: (@byte) structure)) != kind
+                    return: 0
+                owner :@KernelLmx parent(structure)
+                if: owner = 0 || Records\value\type_of((cast: (@byte) owner)) != kind
+                    return: 0
+                @@: slots := (cast: (@@) owner\storage), result := 0
+                i :size_t 0U
+                while: i < length(owner)
+                    if: slots[i] = structure
+                        if: result != 0
+                            return: 0
+                        result := @slots[i]
+                    ---
+                    i += 1U
+                if: result = 0 || Names\arena_slot\lookup(arena result) = 0
+                    return: 0
+                return: result
+        ---
+        # The derived tables of the relation. A table is a KernelNameIndex made in the arena: open addressing, a power of two of slots and at most half of them held.
+        # The address table holds the rows by their key (the newest row of a key), the spelling table the spellings by their text (the first one the rows, newest first,
+        # hold). arena_to_ref_name_index makes a table from the rows of the chain when its cell in the roots is 0.
+        address_to_size_t:
+            address :@
+            return: size_t
+            # the hash of an address: the word it is, mixed
+            hash:
+                word :size_t ((cast: (size_t) (cast: (uintptr_t) address)) / sizeof(@))
+                mixed :size_t (word * 2654435761U)
+                return: mixed ^ (mixed >> 15U) ^ (mixed >> 31U)
+        ---
+        text_count_to_size_t:
+            bytes :@char
+            count :size_t
+            return: size_t
+            # the hash of a text: FNV-1a, mixed
+            hash:
+                size_t: found := 2166136261U, i := 0U
+                while: i < count
+                    found := (found ^ (cast: (size_t) (cast: (uchar) bytes[i]))) * 16777619U
+                    i := i + 1U
+                return: found ^ (found >> 15U)
+        ---
+        # the rows of the relation that are not the kernel's sealed segment: what a table made now is to hold
+        program_to_size_t:
+            arena :@KernelArena
+            return: size_t
+            rows:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                total :size_t 0U
+                row :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+                while: row != 0
+                    if: (cast: (@) row) = arena\rows_sealed
+                        row := (cast: (@KernelLmx) arena\rows_older)
+                        continue
+                    total := total + 1U
+                    fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                    row := (cast: (@KernelLmx) (fields\next)@)
+                return: total
+        ---
+        head_to_size_t:
+            head :@@
+            return: size_t
+            # the rows of the chain that starts at head: the walk the tables replace, made once to size a table
+            rows:
+                total :size_t 0U
+                row :@KernelLmx (cast: (@KernelLmx) head@)
+                while: row != 0
+                    total := total + 1U
+                    fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                    row := (cast: (@KernelLmx) (fields\next)@)
+                return: total
+        ---
+        arena_to_size_t:
+            arena :@KernelArena
+            return: size_t
+            # the rows of the names relation of the arena
+            rows:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                return: Names\head_to_size_t\rows(roots\names)
+        ---
+        size_t_to_size_t:
+            rows :size_t
+            return: size_t
+            # the slots of a table for that many rows: a power of two from 1024, more than twice the rows
+            room:
+                slots :size_t 1024U
+                while: slots < 2U * (rows + 1U)
+                    slots := slots * 2U
+                return: slots
+        ---
+        arena_slots_to_ref_name_index:
+            arena :@KernelArena
+            slots :size_t
+            return: @KernelNameIndex
+            # a table of slots slots, a power of two, all empty (an arena's bytes are not zeroed); 0 where there is no memory
+            create:
+                index :@KernelNameIndex (cast: (@KernelNameIndex) Arena\arena_count_alignment\allocate(arena sizeof(KernelNameIndex) sys.alignof(KernelNameIndex)))
+                if: index = 0
+                    return: 0
+                index\slots := (cast: (@@) Arena\arena_count_alignment\allocate(arena, slots * sizeof(@), sys.alignof(@)))
+                if: index\slots = 0
+                    return: 0
+                Memory\destination_value_count\fill(index\slots, 0, slots * sizeof(@))
+                index\count := 0U
+                index\mask := slots - 1U
+                index\kernel_table := 0
+                return: index
+            # a table of slot pairs for the address table: the key and the row of a slot one after the other in one array (two words a slot), all empty; 0 where there is no memory
+            create_pairs:
+                index :@KernelNameIndex (cast: (@KernelNameIndex) Arena\arena_count_alignment\allocate(arena sizeof(KernelNameIndex) sys.alignof(KernelNameIndex)))
+                if: index = 0
+                    return: 0
+                index\slots := (cast: (@@) Arena\arena_count_alignment\allocate(arena, 2U * slots * sizeof(@), sys.alignof(@)))
+                if: index\slots = 0
+                    return: 0
+                Memory\destination_value_count\fill(index\slots, 0, 2U * slots * sizeof(@))
+                index\count := 0U
+                index\mask := slots - 1U
+                index\kernel_table := 0
+                return: index
+        ---
+        name_index_row:
+            arena :@KernelArena
+            index :@KernelNameIndex
+            row :@KernelLmx
+            return: int
+            # the row into the address table by its key; a row of that key that is in already is newer (the rows are put newest first) and stays: 0, or 1 where the table is full
+            put_address:
+                fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                # the key and the row are the two words of one slot, in one array: a probe compares the key beside the row, and reads the row only where it is set
+                key :@ (fields\key)@
+                at :size_t (Names\address_to_size_t\hash(key) & index\mask)
+                tries :size_t 0U
+                while: tries <= index\mask
+                    held :@KernelLmx (cast: (@KernelLmx) index\slots[2U * at + 1U])
+                    if: held = 0
+                        index\slots[2U * at] := key
+                        index\slots[2U * at + 1U] := row
+                        index\count := index\count + 1U
+                        return: 0
+                    if: index\slots[2U * at] = key
+                        return: 0
+                    at := (at + 1U) & index\mask
+                    tries := tries + 1U
+                return: 1
+            # the spelling that a row holds, if its value is one, into the spelling table by its text, unless a spelling of that text is in already: 0, or 1 where the table is full
+            put_spelling:
+                fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                spelling :@KernelLmx (cast: (@KernelLmx) fields\value)
+                if: spelling = 0 || Records\value\type_of((cast: (@byte) spelling)) != Types\arena_to_ref_lmx\characters(arena)
+                    return: 0
+                return: Names\name_index_spelling\put(index spelling)
+        ---
+        name_index_spelling:
+            index :@KernelNameIndex
+            spelling :@KernelLmx
+            return: int
+            # the spelling into the table by its text, unless a spelling of that text is in already: 0, or 1 where the table is full
+            put:
+                at :size_t (Names\text_count_to_size_t\hash((cast: (@char) spelling\storage) length(spelling)) & index\mask)
+                tries :size_t 0U
+                while: tries <= index\mask
+                    held :@KernelLmx (cast: (@KernelLmx) index\slots[at])
+                    if: held = 0
+                        index\slots[at] := spelling
+                        index\count := index\count + 1U
+                        return: 0
+                    if: length(held) = length(spelling) && (length(spelling) = 0U || Memory\left_right_count\compare(held\storage spelling\storage length(spelling)) = 0)
+                        return: 0
+                    at := (at + 1U) & index\mask
+                    tries := tries + 1U
+                return: 1
+        ---
+        name_index_address:
+            index :@KernelNameIndex
+            address :@
+            return: @KernelLmx
+            # the row of that key in the table, 0 where there is none
+            find:
+                table :@KernelNameIndex index
+                hashed :size_t Names\address_to_size_t\hash(address)
+                while: table != 0
+                    at :size_t (hashed & table\mask)
+                    tries :size_t 0U
+                    while: tries <= table\mask
+                        held :@KernelLmx (cast: (@KernelLmx) table\slots[2U * at + 1U])
+                        if: held = 0
+                            tries := table\mask
+                        else:
+                            if: table\slots[2U * at] = address
+                                return: held
+                            at := (at + 1U) & table\mask
+                        tries := tries + 1U
+                    table := (cast: (@KernelNameIndex) table\kernel_table)
+                return: 0
+        ---
+        name_index_text:
+            index :@KernelNameIndex
+            bytes :@char
+            count :size_t
+            return: @KernelLmx
+            # the spelling of that text in the table, 0 where there is none
+            find:
+                table :@KernelNameIndex index
+                hashed :size_t Names\text_count_to_size_t\hash(bytes count)
+                while: table != 0
+                    at :size_t (hashed & table\mask)
+                    tries :size_t 0U
+                    while: tries <= table\mask
+                        held :@KernelLmx (cast: (@KernelLmx) table\slots[at])
+                        if: held = 0
+                            tries := table\mask
+                        else:
+                            if: length(held) = count && (count = 0U || Memory\left_right_count\compare(held\storage bytes count) = 0)
+                                return: held
+                            at := (at + 1U) & table\mask
+                        tries := tries + 1U
+                    table := (cast: (@KernelNameIndex) table\kernel_table)
+                return: 0
+        ---
+        arena_to_ref_name_index:
+            arena :@KernelArena
+            return: @KernelNameIndex
+            # the address table: the one in the cell of the roots, or one made from the rows of the chain, the newest first, when the cell is 0 (the first use of the arena, and the
+            # first after a revert, a collection or a join dropped it); 0 where there is no memory for it, and the callers then walk the rows
+            addresses:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                table :@KernelNameIndex (cast: (@KernelNameIndex) (roots\names_index)@)
+                if: table != 0
+                    return: table
+                table := Names\arena_slots_to_ref_name_index\create_pairs(arena Names\size_t_to_size_t\room(Names\program_to_size_t\rows(arena)))
+                if: table = 0
+                    return: 0
+                table\kernel_table := arena\kernel_names
+                row :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+                while: row != 0
+                    # the kernel's rows are one segment of the chain, and their table is under this one
+                    if: (cast: (@) row) = arena\rows_sealed
+                        row := (cast: (@KernelLmx) arena\rows_older)
+                        continue
+                    if: Names\name_index_row\put_address(arena table row) != 0
+                        return: 0
+                    fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                    row := (cast: (@KernelLmx) (fields\next)@)
+                (roots\names_index)@ := (cast: (@) table)
+                return: table
+            # the spelling table, made the same way from the rows whose value is a spelling
+            spellings:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                table :@KernelNameIndex (cast: (@KernelNameIndex) (roots\spellings_index)@)
+                if: table != 0
+                    return: table
+                table := Names\arena_slots_to_ref_name_index\create(arena Names\size_t_to_size_t\room(Names\program_to_size_t\rows(arena)))
+                if: table = 0
+                    return: 0
+                table\kernel_table := arena\kernel_spellings
+                row :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+                while: row != 0
+                    # the kernel's rows are one segment of the chain, and their table is under this one
+                    if: (cast: (@) row) = arena\rows_sealed
+                        row := (cast: (@KernelLmx) arena\rows_older)
+                        continue
+                    if: Names\name_index_row\put_spelling(arena table row) != 0
+                        return: 0
+                    fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                    row := (cast: (@KernelLmx) (fields\next)@)
+                (roots\spellings_index)@ := (cast: (@) table)
+                return: table
+        ---
+        arena_name_index:
+            arena :@KernelArena
+            index :@KernelNameIndex
+            return: int
+            # the address table twice as large, its rows put again; 0, or 1 where there is no memory (the table stays as it was)
+            widen_addresses:
+                size :size_t ((index\mask + 1U) * 2U)
+                grown :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena, size * 2U * sizeof(@), sys.alignof(@)))
+                if: grown = 0
+                    return: 1
+                Memory\destination_value_count\fill(grown, 0, size * 2U * sizeof(@))
+                old :@@ index\slots
+                room :size_t (index\mask + 1U)
+                index\slots := grown
+                index\mask := size - 1U
+                index\count := 0U
+                at :size_t 0U
+                while: at < room
+                    held :@KernelLmx (cast: (@KernelLmx) old[2U * at + 1U])
+                    if: held != 0 && Names\name_index_row\put_address(arena index held) != 0
+                        return: 1
+                    at := at + 1U
+                return: 0
+            # the spelling table twice as large, its spellings put again
+            widen_spellings:
+                size :size_t ((index\mask + 1U) * 2U)
+                grown :@@ (cast: (@@) Arena\arena_count_alignment\allocate(arena, size * sizeof(@), sys.alignof(@)))
+                if: grown = 0
+                    return: 1
+                Memory\destination_value_count\fill(grown, 0, size * sizeof(@))
+                old :@@ index\slots
+                room :size_t (index\mask + 1U)
+                index\slots := grown
+                index\mask := size - 1U
+                index\count := 0U
+                at :size_t 0U
+                while: at < room
+                    held :@KernelLmx (cast: (@KernelLmx) old[at])
+                    if: held != 0 && Names\name_index_spelling\put(index held) != 0
+                        return: 1
+                    at := at + 1U
+                return: 0
+        ---
+        arena_row_to_int:
+            arena :@KernelArena
+            row :@KernelLmx
+            return: int
+            # a row that is new, or whose value changed, into the tables that are made (a cell that is 0 is made from the rows when its table is first used); a table that cannot
+            # be widened or filled is dropped, and the rows are walked until it can be made again
+            put:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                table :@KernelNameIndex (cast: (@KernelNameIndex) (roots\names_index)@)
+                if: table != 0
+                    if: (table\count + 1U) * 4U > (table\mask + 1U) * 3U && Names\arena_name_index\widen_addresses(arena table) != 0
+                        (roots\names_index)@ := 0
+                    else:
+                        if: Names\name_index_row\put_address(arena table row) != 0
+                            (roots\names_index)@ := 0
+                spellings :@KernelNameIndex (cast: (@KernelNameIndex) (roots\spellings_index)@)
+                if: spellings != 0
+                    if: (spellings\count + 1U) * 2U > spellings\mask + 1U && Names\arena_name_index\widen_spellings(arena spellings) != 0
+                        (roots\spellings_index)@ := 0
+                    else:
+                        if: Names\name_index_row\put_spelling(arena spellings row) != 0
+                            (roots\spellings_index)@ := 0
+                return: 0
+            # the spelling part of put alone, for a row whose address is placed already (the one walk of bind): the spelling that its value is, into the spelling table, as put makes it
+            spelling:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                spellings :@KernelNameIndex (cast: (@KernelNameIndex) (roots\spellings_index)@)
+                if: spellings != 0
+                    if: (spellings\count + 1U) * 2U > spellings\mask + 1U && Names\arena_name_index\widen_spellings(arena spellings) != 0
+                        (roots\spellings_index)@ := 0
+                    else:
+                        if: Names\name_index_row\put_spelling(arena spellings row) != 0
+                            (roots\spellings_index)@ := 0
+                return: 0
+            # the rows of another arena that joined this relation at its tail, from row on: each into the tables that are made, behind what they hold, so an address or a
+            # spelling already there stays, as a walk from the newest would answer
+            joined:
+                each :@KernelLmx row
+                while: each != 0
+                    Names\arena_row_to_int\put(arena each)
+                    joined_fields :@KernelAssociationFields (cast: (@KernelAssociationFields) each\storage)
+                    each := (cast: (@KernelLmx) (joined_fields\next)@)
+                return: 0
+        ---
+        arena_to_int:
+            arena :@KernelArena
+            return: int
+            # drops both tables: they are made again from the rows when next used. A revert, a collection and a join change the rows behind the tables. The marks of the prepared roots
+            # (OperatorRegistry) go with them: what a preparation held may have left, and the next preparation makes the mark again
+            forget:
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                (roots\names_index)@ := 0
+                (roots\spellings_index)@ := 0
+                (roots\native_index)@ := 0
+                (roots\root_marks)@ := 0
+                arena\binds := arena\binds + 1U
+                # the remembered answers (kernel/printer.lm2 field) are emptied too: after this an address can be given out again
+                if: arena\memo != 0
+                    Memory\destination_value_count\fill(arena\memo 0 1024U * sizeof(KernelCellMemo))
+                return: 0
+        ---
+        arena_stride_to_int:
+            arena :@KernelArena
+            stride :size_t
+            return: int
+            # a check for the tests: every stride-th row of the chain, the first among them, gets from the tables the answer that a walk of the rows gives, by its key and,
+            # where its value is a spelling, by its text. The number of answers that differ, 0 where the tables never differ, and 0 where no table could be made
+            verify:
+                if: arena = 0 || arena\root = 0 || stride = 0U
+                    return: 0
+                roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
+                addresses :@KernelNameIndex Names\arena_to_ref_name_index\addresses(arena)
+                spellings :@KernelNameIndex Names\arena_to_ref_name_index\spellings(arena)
+                if: addresses = 0 || spellings = 0
+                    return: 0
+                wrong :int 0
+                at :size_t 0U
+                row :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+                while: row != 0
+                    fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                    if: at % stride = 0U
+                        key :@ (fields\key)@
+                        if: Tables\head_key\find(roots\names key) != Names\name_index_address\find(addresses key)
+                            wrong := wrong + 1
+                        value :@KernelLmx (cast: (@KernelLmx) fields\value)
+                        if: value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\characters(arena)
+                            if: Names\chain_spelling\find(arena roots\names (cast: (@char) value\storage) length(value)) != Names\name_index_text\find(spellings (cast: (@char) value\storage) length(value))
+                                wrong := wrong + 1
+                    row := (cast: (@KernelLmx) (fields\next)@)
+                    at := at + 1U
+                # every slot of the address table keeps the key of its row beside the row: a key word that is not the key of its row is wrong
+                position :size_t 0U
+                while: position <= addresses\mask
+                    held_row :@KernelLmx (cast: (@KernelLmx) addresses\slots[2U * position + 1U])
+                    if: held_row != 0
+                        row_fields :@KernelAssociationFields (cast: (@KernelAssociationFields) held_row\storage)
+                        if: addresses\slots[2U * position] != (row_fields\key)@
+                            wrong := wrong + 1
+                    position := position + 1U
+                return: wrong
+        ---

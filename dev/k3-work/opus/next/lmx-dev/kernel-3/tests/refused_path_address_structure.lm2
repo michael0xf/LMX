@@ -1,0 +1,13 @@
+# `@p\field` is `(@p)\field`: a prefix `@` binds before a path (LMX_grammar :745). p is a pointer, so `@p` is the address of its place, and no field is reached from there; the address of the field is `@(p\field)`.
+# p points to a Structure of the program
+RefusedPathAddressStructure:
+    import: @layout
+    Rec:
+        x :int 3
+    ---
+    return: int
+    run:
+        p :@Rec @Rec
+        v :int @p\x
+        return: v
+end: RefusedPathAddressStructure

@@ -1,0 +1,16 @@
+# `@M` handed to an input that keeps a body and is called: an address is no body; the translator says so and does not fall (it did, 24 December)
+Done:
+    return: int
+    take:
+        return: 7
+
+Work:
+    @: piece
+    return: int
+    call:
+        return: piece()
+
+RefusedCodeAddress:
+    return: int
+    run:
+        return: Work\call(@Done\take)

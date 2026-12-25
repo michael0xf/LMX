@@ -1,0 +1,17 @@
+# sys.priority (LMX_semantics :739-743; fifth, 24 December): a literal name, a name in a place, two equal strings at two places
+include: "<stddef.h>"
+
+SysPriority:
+    import: @layout
+    return: int
+    run:
+        if: sys.priority("+") != 100 || sys.priority("*") != 110 || sys.priority("**") != 131
+            return: 1
+        name :[]char "<="
+        if: sys.priority(name) != 80
+            return: 2
+        other :[]char "<="
+        if: sys.priority(other) != sys.priority(name)
+            return: 3
+        return: 0
+end: SysPriority

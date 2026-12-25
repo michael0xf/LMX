@@ -26,6 +26,9 @@ immutable:
         # that computes with them (LMX_semantics :826 «A backend library is an implementation choice»; the author, 6 December: the system TYPEs are the arena's)
         LmxDecimal:
             first :ulonglong, second :ulonglong
+        # the cell of the system TYPE `real`: 16 bytes at alignment 8, IEEE binary128, the low half first; opaque to the kernel
+        LmxReal:
+            low :ulonglong, high :ulonglong
         KernelTypeFields:
             family :@KernelLmx
             bytes :@size_t, alignment :@size_t
@@ -103,6 +106,9 @@ immutable:
             bigint_type :@KernelLmx
             bigint_limbs :@KernelLmx
             bigint_class :@KernelLmx
+            # the system TYPE `real`: its numeric class, and 0 until the word is met (as decimal_written)
+            real_class :@KernelLmx
+            real_written :@KernelLmx
             # the cell of the newest row of the table of common TYPEs, 0 while there is none
             common_rows :@@
         KernelLinkFields:
@@ -792,6 +798,8 @@ immutable:
             # for each name the cell that declares it under a `context:` of the nearest level that declares it, else 0; and how many names have one
             opens :@@
             open_count :size_t
+            # for each name how a `copy` or `merge` of an outer level gives it: 0 not by one, 1 the source's record, 2 a copy of it for the activation, 3 given twice, 4 not interpreted
+            kinds :@int
             count :size_t, room :size_t
             # what the list was read from: the print of the cells, and that of their names, with the count of the names bound in the arena when it was taken; and the age of the run at which
             # both were last found to stand
@@ -807,6 +815,8 @@ immutable:
             age :size_t
             # the top of the graph of the Thread that began this run: a program may make another Thread current, and its text stays its own (Interpreter owned)
             own_top :@KernelLmx
+            # where the system ends in the graph's root (KernelArena system_end), taken by the outer run: what an inner run reads is no system
+            system_end :size_t
             # that Thread itself: whether it still runs is asked between the statements
             began :@KernelLmx
             # 1 where this run was begun by machine code that another run called: the caller of its first activation is not known to it
@@ -1087,6 +1097,10 @@ immutable:
             root_cell :int
             # the places that the method being written fills at its head (walk.lm2 state_head_place_to_int); 0 where none are gathered
             head_places :@HeadPlaces
+            # the Structure whose field a name of a `copy(@A)` body names, the last found; 0 none
+            copy_owner :@KernelLmx
+            # 1 where that name comes from a `merge(…)`: the activation has its own copy, filled at the head
+            copy_merge :int
             ops :@OperationList
             # the room the walk's questions about an operation are answered into
             answer :@OperationAnswer

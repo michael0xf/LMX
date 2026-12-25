@@ -31,3 +31,15 @@ store a pointer at run → `sys.toLmx` → `sys.fromLmx` → the read aims at th
 - Slice 4: a case first; if `parent(A)\B` is not read and evaluated today, tell fable_pc what the Reader answers.
 - Proof: add copy_path_stored stays green, and one merge of a Structure that holds such a pointer.
 - Cost: slices 2 and 3 add work to every product's start: give speed's call count of a start before and after with each.
+
+## Slice 4, settled by fable_pc (25 December): no writing «one level up»; the limit said exactly
+`@(parent(A)\B)` is dropped (a call is a run-time step, condition 1: the restored cell would be a declaration). No static writing exists. REFUSED, by words naming the cell and the target: a pointer RECORD in a cell of a Structure nested in the printed one whose target is declared LATER and is reached by no named ancestor inside the printed text; the words say that `sys.toLmx` of the enclosing NAMED Structure prints it. PRINTS: a target declared earlier (bare name); a target under a named ancestor inside the printed Structure (`@(Name\B)`); a later field of the printed Structure from a direct cell (`@(\B)`). Cases: the three that print, each through the whole proof; the refused one by its words. A program that the limit bites (a Thread's graph saved whole): tell fable_pc with the program.
+
+## Slice 1, settled by fable_pc (25 December): variant (b), with conditions; (a) rejected
+Not the whole resolution (53 methods, 24 fields: aliases, inline, composition are the FRAME, the author 24 December; the builder must not resolve through them).
+1. One function, no state: `F(place, name)` → a cell | none | «not static». Domain: a name DECLARED in the graph as written, found by the lexical levels back and up, then the steps of a static path (a field by name in the Structure reached, the scope sign, a literal index), and a later field of an available Structure (condition 3).
+2. «Not static» (the builder leaves the reference as written) wherever a composition stands on the way: a level climbed, up to the one where the name is found, that holds a `copy`, `merge`, `import` or `include` which could supply the name. (speed's index «a level with no copy or merge» is the same notion: look at it first.)
+3. The translator CALLS F for that part (literally the same code) and runs aliases, inline and composition only where F says none or «not static». Its caches may remember F's answers. If today the walk asks the aliases first: say which order stands after the change and why no name changes its cell.
+4. Proof before `upward`/`only` go: a counted run — over the whole table and one translation of the kernel, at every name the walk resolves compare F's answer with the walk's final answer wherever F claims a cell. Mismatches 0, with the count of comparisons. One mismatch is a finding: send fable_pc the name, the place and both cells before changing either side.
+5. F lives where a product's builder links it at its start and the walk links it in the tool; give the start's call count before and after.
+The self-entry (structure → path → structure) stays inside F for static paths and in the walk for the rest.

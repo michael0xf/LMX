@@ -15,3 +15,4 @@ Entry: walk.lm2 `state_name_to_ref_lmx` (structure_typed, structure: inline, ali
 Slice 4 probe: `@(parent(A)\B)` answers 15 «path_level next» (sent to fable_pc).
 Cases: mac-haiku writes five (asked).
 1a STOPPED (04:55), as Opus said: the resolution asks state in the middle of itself. From `Walk\state_name_to_ref_lmx\structure`, `inline`, `aliased` 53 methods are reached; they write 24 fields of the walk's state (caches scope_table/scopes/places/level_cells, registries, rule, wanted, named, twice, ambiguous) and it re-enters: structure → path → structure; structure → holder_name\occurrence → frame\declaring → head\base → head\structure → structure. Written to fable_pc and Opus; waiting.
+Slice 1 resumed (fable_pc: variant b, see DESIGN-STATIC-POINTERS.md, end): write F (place, name) → cell | none | not static; walk calls it; counted comparison (0 mismatches) before builder's upward/only go. Start by reading speed's index of levels with no copy or merge.

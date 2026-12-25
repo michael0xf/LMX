@@ -1,0 +1,56 @@
+include: "<stddef.h>"
+
+# THE ADDRESS OF A PLACE THAT HOLDS NOTHING, IN THE INTERPRETER (24 December 2026): it may be taken, and what is written by it is read afterwards; a place whose address nobody took is refused as it was.
+# Each case is a text of its own. The number of the case that failed, 0 where all are right
+InterpreterLent:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        # written by a method of the text through the address
+        if: InterpreterLent\text_expected\gives("give:\n    p :@int\n    v :int\n    return: int\n    it:\n        p@ := 7\n        return: v\n---\nmain:\n    return: int\n    run:\n        b :int\n        got :int give\\it(p := @b, v := 2)\n        return: b * 10 + got\n" 72ULL) = 0
+            return: 1
+        # written by machine code
+        if: InterpreterLent\text_expected\gives("main:\n    import: @layout\n    return: int\n    run:\n        b :int\n        a :int 6\n        Memory\\destination_source_count\\copy((cast: (@byte) @b) (cast: (@byte) @a) sizeof(int))\n        return: b\n" 6ULL) = 0
+            return: 2
+        # a place whose address nobody took is refused as before
+        if: InterpreterLent\text_expected\gives("main:\n    return: int\n    run:\n        b :int\n        return: b\n" 0ULL "a read of a place that holds no value") = 0
+            return: 3
+        # the address of one place says nothing of another
+        if: InterpreterLent\text_expected\gives("main:\n    return: int\n    run:\n        a :int\n        b :int\n        p :@int @a\n        p@ := 1\n        return: a + b\n" 0ULL "a read of a place that holds no value") = 0
+            return: 4
+        # in a loop the line makes the place empty again
+        if: InterpreterLent\text_expected\gives("main:\n    return: int\n    run:\n        n :int 0\n        while: n < 2\n            b :int\n            if: n = 1\n                return: b\n            p :@int @b\n            p@ := 4\n            n := n + 1\n        return: 9\n" 0ULL "a read of a place that holds no value") = 0
+            return: 5
+        return: 0
+end: InterpreterLent

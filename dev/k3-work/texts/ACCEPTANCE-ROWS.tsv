@@ -25,3 +25,4 @@ interpreter_standing	interpreter_standing.lm2	InterpreterStanding\run	0	the aren
 interpreter_turns_hold	interpreter_turns_hold.lm2	TurnsHold\run	0	a Thread whose interpreted algorithm ends each turn by sys.endturn() holds after 40 turns what it held after 2
 interpreter_number	interpreter_number.lm2	InterpreterNumber\run	0	the address of a method as a number and beside a bare @, in the interpreter: its machine code, or a refusal
 interpreter_context	interpreter_context.lm2	InterpreterContext\run	0	context: in the interpreter: the caller's place read, taken over, written, and refused where its declaration does not permit it
+interpreter_lent	interpreter_lent.lm2	InterpreterLent\run	0	the address of a place that holds nothing may be taken, in the interpreter, and what is written by it is read

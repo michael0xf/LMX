@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_lent	interpreter_lent.lm2	InterpreterLent\run	0	the address of a place that holds nothing may be taken, in the interpreter, and what is written by it is read

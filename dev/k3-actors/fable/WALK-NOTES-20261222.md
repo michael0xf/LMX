@@ -1510,3 +1510,40 @@ the store, 22 compiled, a refusal interpreted) and my wrong sentence to him. The
 one owner of the resolution of a reference atom, the grouper, at the build. Asked of finder: how a path's steps
 lie in the graph today and who resolves them (dev/k3-work/finder/path-steps). Owed by me: a page for Opus. Held:
 mac-opus's binding (both forms), view_slots. The guide patch may land.
+
+**Section 38, the conditions of the page on path steps (Opus, 25 Dec; agreed).** The place has turned three times
+tonight, so the page turns no agent before the author says yes to a printed example. It must: (1) keep his words
+of 24 Dec beside tonight's («Путь не должен никуда уходить. Путь остается как есть», «группировщик владеет этими
+ссылками атомами», «граф ты даже не знаешь какой будет runtime»): a step bound at the build is only the grouper's
+static reference back and up, nothing computed by the builder; and say what a step holds where it goes through a
+Structure known only at run; (2) give the price from finder's STEPS.md and what the change does to the text of the
+kernel's own graph and to the seed; (3) show him the program, the slot copy and the text `sys.toLmx` prints after
+it. Held until then: code on steps, view_slots, mac-opus's binding. fifth's reader of `link :@Model @Model` was
+sent back by Opus to read the graph's cell at run; if the page says otherwise for a static reference, fifth is
+told first. Also in the journal: LMX_blog/2026-12-25-frame-and-graph-only.md.
+
+**The row «address → int», the full run (coder, join207, his run):** beside the two cases that assert the row, one
+red — root_block_length: 11 «no route … in RootBlockLength\H» before the expected 15. My reading, to be checked by
+his probe: the walk asks the table for H's DATA line `return: int` as a return action («`return` … result
+description in DATA, return action in CODE», the author, 6 Dec). The case keeps 15. Order for the row: the
+explicit `cast:` mended; a `return:` line in DATA never walked as an action; then the row.
+
+**root_block_length, the guess confirmed (coder's probe, the row off).** Without the line `return: int` in `H` the
+11 goes, the 15 «a block of a TYPE as a value» in `\run` remains and the case passes. In the same run the walk
+also prints for `\H` «a form is not written yet: call_method n»: it reads H's DATA as the body of a method. One
+fault, point (2) of the order for the row; passed to Opus by coder.
+
+**Facts for the page on path steps: what the compiled program of 206 does (mac-opus's runs, 25 Dec).** S has
+`a = 1`, `b = 2`; D has `x = 5`, `y = 8` and `In` with `z = 4`; each after `slots :@[]@ @S`:
+- `slots[0] := @(S\b)`; `S\a`, `S\b` give 2, 2 — the same where `S\a` is first met before the store;
+- the same store, then a method CALLED after it reads `S\a`, `S\b`: 2, 2 (the interpreter by the graph alone
+  would refuse: two `b`, no `a`);
+- the same store, then `S\a := 9`: `S\b` is 9 too;
+- `slots[0] := @(D\y)`; `S\a := 3`: `D\y` is 3, `D\x` stays 5;
+- `slots[0] := @(S\b)`, `slots[1] := @(D\x)`: `S\a`, `S\b` give 2, 5;
+- a step in the middle: `others :@[]@ @D`, `others[2] := @Other` (Other has `z = 6`): `D\In\z` is 6, in the
+  running method and in one called after.
+So compiled code binds every step, the middle ones too, for good, whoever is called later: a bound step in the
+graph would give exactly these. **To settle on the page (his point):** a BARE name read from the graph (`a` in a
+method of S) is looked up by its name as well; it stands in the same question as `S\a`. His half-written note
+beside the frames is put away; nothing of it is laid.

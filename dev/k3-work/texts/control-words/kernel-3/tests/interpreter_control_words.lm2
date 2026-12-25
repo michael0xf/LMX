@@ -1,0 +1,98 @@
+include: "<stddef.h>"
+
+# `for:`, `required:` IN THE CODE, `until:` AFTER A BLOCK WITH A NAME, `choose(T)`, A WORD OF A TYPE AS A VALUE, `type(x)` OF A PLACE WITH NO VALUE, IN THE INTERPRETER (25 December 2026). The number of the case
+# that failed, 0 where all are right
+InterpreterControlWords:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        # s :int 0; for: ((i :int 0)) ((i < 6)) (i++);     if: i = 2;         continue;     if: i = 5;         break;     s += i; return: s
+        if: InterpreterControlWords\text_expected\gives("C:\n    kinds:\n        case:\n            int:\n                return: int\n                of:\n                    return: 1\n            ---\n            long:\n                return: int\n                of:\n                    return: 3\n            ---\n        ---\n    ---\nG:\n    a :int 5\n    n :int 0\n    return: int\n    g:\n        required: a\n        return: a\n    h:\n        if: n = 1\n            required: a\n        return: a\nmain:\n    return: int\n    run:\n        s :int 0\n        for: ((i :int 0)) ((i < 6)) (i++)\n            if: i = 2\n                continue\n            if: i = 5\n                break\n            s += i\n        return: s\n" 8ULL) = 0
+            return: 1
+        # s :int 0; for: (k :int 9) (k < 9) k++;     s += 1; return: s
+        if: InterpreterControlWords\text_expected\gives("C:\n    kinds:\n        case:\n            int:\n                return: int\n                of:\n                    return: 1\n            ---\n            long:\n                return: int\n                of:\n                    return: 3\n            ---\n        ---\n    ---\nG:\n    a :int 5\n    n :int 0\n    return: int\n    g:\n        required: a\n        return: a\n    h:\n        if: n = 1\n            required: a\n        return: a\nmain:\n    return: int\n    run:\n        s :int 0\n        for: (k :int 9) (k < 9) k++\n            s += 1\n        return: s\n" 0ULL) = 0
+            return: 2
+        # s :int 0; for: (a :int 0) (a < 2) a++;     for: (b :int 0) (b < 3) b++;         s += 1; return: s
+        if: InterpreterControlWords\text_expected\gives("C:\n    kinds:\n        case:\n            int:\n                return: int\n                of:\n                    return: 1\n            ---\n            long:\n                return: int\n                of:\n                    return: 3\n            ---\n        ---\n    ---\nG:\n    a :int 5\n    n :int 0\n    return: int\n    g:\n        required: a\n        return: a\n    h:\n        if: n = 1\n            required: a\n        return: a\nmain:\n    return: int\n    run:\n        s :int 0\n        for: (a :int 0) (a < 2) a++\n            for: (b :int 0) (b < 3) b++\n                s += 1\n        return: s\n" 6ULL) = 0
+            return: 3
+        # s :int 0; i :int 7; for: (i :int 0) (i < 2) i++;     s += 1; return: s * 10 + i
+        if: InterpreterControlWords\text_expected\gives("C:\n    kinds:\n        case:\n            int:\n                return: int\n                of:\n                    return: 1\n            ---\n            long:\n                return: int\n                of:\n                    return: 3\n            ---\n        ---\n    ---\nG:\n    a :int 5\n    n :int 0\n    return: int\n    g:\n        required: a\n        return: a\n    h:\n        if: n = 1\n            required: a\n        return: a\nmain:\n    return: int\n    run:\n        s :int 0\n        i :int 7\n        for: (i :int 0) (i < 2) i++\n            s += 1\n        return: s * 10 + i\n" 27ULL) = 0
+            return: 4
+        # b :long 2; T :lmx type(b); return: C\kinds\(choose(T))\of()
+        if: InterpreterControlWords\text_expected\gives("C:\n    kinds:\n        case:\n            int:\n                return: int\n                of:\n                    return: 1\n            ---\n            long:\n                return: int\n                of:\n                    return: 3\n            ---\n        ---\n    ---\nG:\n    a :int 5\n    n :int 0\n    return: int\n    g:\n        required: a\n        return: a\n    h:\n        if: n = 1\n            required: a\n        return: a\nmain:\n    return: int\n    run:\n        b :long 2\n        T :lmx type(b)\n        return: C\\kinds\\(choose(T))\\of()\n" 3ULL) = 0
+            return: 5
+        # return: G\g(7)
+        if: InterpreterControlWords\text_expected\gives("C:\n    kinds:\n        case:\n            int:\n                return: int\n                of:\n                    return: 1\n            ---\n            long:\n                return: int\n                of:\n                    return: 3\n            ---\n        ---\n    ---\nG:\n    a :int 5\n    n :int 0\n    return: int\n    g:\n        required: a\n        return: a\n    h:\n        if: n = 1\n            required: a\n        return: a\nmain:\n    return: int\n    run:\n        return: G\\g(7)\n" 7ULL) = 0
+            return: 6
+        # return: G\g(0)
+        if: InterpreterControlWords\text_expected\gives("C:\n    kinds:\n        case:\n            int:\n                return: int\n                of:\n                    return: 1\n            ---\n            long:\n                return: int\n                of:\n                    return: 3\n            ---\n        ---\n    ---\nG:\n    a :int 5\n    n :int 0\n    return: int\n    g:\n        required: a\n        return: a\n    h:\n        if: n = 1\n            required: a\n        return: a\nmain:\n    return: int\n    run:\n        return: G\\g(0)\n" 0ULL) = 0
+            return: 7
+        # return: G\g(a := 7)
+        if: InterpreterControlWords\text_expected\gives("C:\n    kinds:\n        case:\n            int:\n                return: int\n                of:\n                    return: 1\n            ---\n            long:\n                return: int\n                of:\n                    return: 3\n            ---\n        ---\n    ---\nG:\n    a :int 5\n    n :int 0\n    return: int\n    g:\n        required: a\n        return: a\n    h:\n        if: n = 1\n            required: a\n        return: a\nmain:\n    return: int\n    run:\n        return: G\\g(a := 7)\n" 7ULL) = 0
+            return: 8
+        # return: G\g()
+        if: InterpreterControlWords\text_expected\gives("C:\n    kinds:\n        case:\n            int:\n                return: int\n                of:\n                    return: 1\n            ---\n            long:\n                return: int\n                of:\n                    return: 3\n            ---\n        ---\n    ---\nG:\n    a :int 5\n    n :int 0\n    return: int\n    g:\n        required: a\n        return: a\n    h:\n        if: n = 1\n            required: a\n        return: a\nmain:\n    return: int\n    run:\n        return: G\\g()\n" 0ULL "required: no actual of this call supplied the input") = 0
+            return: 9
+        # return: G\h()
+        if: InterpreterControlWords\text_expected\gives("C:\n    kinds:\n        case:\n            int:\n                return: int\n                of:\n                    return: 1\n            ---\n            long:\n                return: int\n                of:\n                    return: 3\n            ---\n        ---\n    ---\nG:\n    a :int 5\n    n :int 0\n    return: int\n    g:\n        required: a\n        return: a\n    h:\n        if: n = 1\n            required: a\n        return: a\nmain:\n    return: int\n    run:\n        return: G\\h()\n" 5ULL) = 0
+            return: 10
+        # return: G\h(n := 1)
+        if: InterpreterControlWords\text_expected\gives("C:\n    kinds:\n        case:\n            int:\n                return: int\n                of:\n                    return: 1\n            ---\n            long:\n                return: int\n                of:\n                    return: 3\n            ---\n        ---\n    ---\nG:\n    a :int 5\n    n :int 0\n    return: int\n    g:\n        required: a\n        return: a\n    h:\n        if: n = 1\n            required: a\n        return: a\nmain:\n    return: int\n    run:\n        return: G\\h(n := 1)\n" 0ULL "required: no actual of this call supplied the input") = 0
+            return: 11
+        # n :int 0; first:;     n += 1; until: n >= 4; return: n
+        if: InterpreterControlWords\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        n :int 0\n        first:\n            n += 1\n        until: n >= 4\n        return: n\n" 4ULL) = 0
+            return: 12
+        # n :int 0; count:;     n += 1;     if: n = 2;         continue; until: n >= 4; return: n
+        if: InterpreterControlWords\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        n :int 0\n        count:\n            n += 1\n            if: n = 2\n                continue\n        until: n >= 4\n        return: n\n" 4ULL) = 0
+            return: 13
+        # n :int 0; cols:;     n += 1; until: n = 3; return: n
+        if: InterpreterControlWords\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        n :int 0\n        cols:\n            n += 1\n        until: n = 3\n        return: n\n" 3ULL) = 0
+            return: 14
+        # a :int 3; T :lmx int; return: T = type(a)
+        if: InterpreterControlWords\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        a :int 3\n        T :lmx int\n        return: T = type(a)\n" 1ULL) = 0
+            return: 15
+        # a :double 3.0; T :lmx int; return: T = type(a)
+        if: InterpreterControlWords\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        a :double 3.0\n        T :lmx int\n        return: T = type(a)\n" 0ULL) = 0
+            return: 16
+        # T :lmx double; D :lmx int; D := double; return: T = D
+        if: InterpreterControlWords\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        T :lmx double\n        D :lmx int\n        D := double\n        return: T = D\n" 1ULL) = 0
+            return: 17
+        # b :double; a :double 1.0; return: type(a) = type(b)
+        if: InterpreterControlWords\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        b :double\n        a :double 1.0\n        return: type(a) = type(b)\n" 1ULL) = 0
+            return: 18
+        # b :double; return: (cast: (int) b)
+        if: InterpreterControlWords\text_expected\gives("Z:\n    z :int 0\nmain:\n    return: int\n    run:\n        b :double\n        return: (cast: (int) b)\n" 0ULL "a read of a place that holds no value") = 0
+            return: 19
+        return: 0
+end: InterpreterControlWords

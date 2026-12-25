@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_control_words	interpreter_control_words.lm2	InterpreterControlWords\run	0	for:, required:, until: after a named block, choose(T), a TYPE as a value, type(x) of a place with no value

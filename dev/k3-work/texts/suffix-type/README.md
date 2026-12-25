@@ -6,4 +6,4 @@ A number that is the whole value of its place is a finished record of the decima
 
 Test interpreter_suffix_type, ten cases. fold_random by the second count: 0 (was 1).
 
-PROOF (RP15): running, not ended.
+PROOF (RP15, macOS, 25 December, over 167b64bda by the short way, with the parts of 209 laid): generations equal; the C of main by the two tools the same byte for byte; 125 cases asked, 124 passed. The one that did not, interpreter_number_steps, was not run: its package, `numbers`, was taken away by the publication of 211 while the proof was going. It is asked again, with the whole, over 211 (RP16, ../control-words): running, not ended.

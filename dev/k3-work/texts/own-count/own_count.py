@@ -122,6 +122,11 @@ for case in sys.argv[2:]:
         flow :int Interpreter\\arena_group_method_arguments_result_rule_to_int\\run(arena group at 0 value @rule 0 0)
         if: arena\\turn_ended != 0
             flow := Interpreter\\flows\\ended
+        # a turn of the program ends the turn of this one: the letters go, and the next turn begins at the entry, as in a program that is not wrapped
+        if: flow = Interpreter\\flows\\ended
+            arena\\turn_ended := 0
+            Memory\\address\\free(value)
+            sys.endturn()
         if: flow = Interpreter\\flows\\returned
             c.printf("RESULT %s value state=%%d negative=%%d magnitude=%%llu (methods left to the interpreter: %%d)\\n" value\\state value\\negative value\\magnitude left)
         else:

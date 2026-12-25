@@ -1,0 +1,13 @@
+# a method of the program that is NAMED graph is called: the head of a call reads no field (own)
+include: "<stddef.h>"
+
+NamedGraph:
+    import: @layout
+    owner:
+        return: int
+        graph:
+            return: 5
+    return: int
+    run:
+        return: owner\graph() - 5
+end: NamedGraph

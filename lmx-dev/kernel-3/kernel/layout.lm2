@@ -998,6 +998,26 @@ immutable:
         # a declaration under that name, or a block that declares it among its members (a modifier holds declarations of its own, read as cells of the list that holds it). A query asks for the first of them before the cell
         # where the name is used; so that a list of a thousand statements is read once, and not once for every name that a statement uses. entries: key (the name), cell (its number in the list), next (the entry that stands
         # after it in the bucket, in the order of the cells); heads: the first entry of each bucket
+        # the list of one level for the resolution of a declared name (kernel/builder.lm2, arena_level_name_told_to_ref_lmx): the names of the Structures it declares, its modifier groups' too,
+        # each with its cell and how many bear it; the cells of its `os` and `import`, asked again by the name. made_length and storage: what it was made for
+        BuilderLevel:
+            level :@KernelLmx
+            storage :@
+            made_length :size_t
+            names :@@, held :@@, matches :@size_t
+            # beside a name, the source of an import that the root holds more than once, once found (kernel/builder.lm2 arena_operand_owner_to_ref_lmx)
+            resolved :@@
+            # not 0 where the level declares the name as a place: a search of a Structure of the name stops at the level
+            places :@size_t
+            included :int
+            buckets :size_t, used :size_t
+            composed :int
+            os_slots :@@, os_count :size_t, os_room :size_t
+            import_slots :@@, import_count :size_t, import_room :size_t
+        # the lists of one pass, found by the address of the level (open addressing). The pass that asks makes it and closes it; never kept between two translations, never shared by two Threads
+        BuilderLevels:
+            rows :@@
+            slots :size_t, used :size_t
         ScopeIndex:
             container :@KernelLmx
             keys :@@, cells :@size_t, next :@size_t, heads :@size_t
@@ -1394,6 +1414,8 @@ immutable:
             root_asks :int, starting :int
             # the number of the method whose declarations are visited, whose values are its own (state_to_int asking); 0 elsewhere
             declarations_of :size_t
+            # the path Frames the walk typed as reads of a record that holds no running root (Walk state_read_to_int): the doubt by a read passes them
+            read_apart :@@, apart_count :size_t, apart_room :size_t
             # 1 while the caller of graph_place asks for the ADDRESS of the value and not the value (the copy of a callee's place made at the call); graph_place says in
             # address_given that what it wrote is that address
             address_wanted :int
@@ -1513,6 +1535,8 @@ immutable:
             # 1 while the first operand of a path is walked: a pointer to a Structure of the source is a TYPE of a word only there (Walk state_head_to_ref_lmx)
             structures :int
             # 1 (the default of Walk arena_to_ref_state open) where a pointer to a Structure of the source is a TYPE everywhere; 0 where it is a TYPE only in a path (the shadow sets it with LMX_WALK_FLOW=0 or 1)
+            # the lists of the levels of this translation (kernel/builder.lm2, F): made at the first ask, closed with the state
+            levels :@BuilderLevels
             flow :int
             # the place a path has reached (a Structure that it named, or the TYPE of a value), the TYPE of its last step, and whether the result description of a call told a TYPE this walk does not know
             pathtype :@KernelLmx, steptype :@KernelLmx

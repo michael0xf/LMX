@@ -1,0 +1,22 @@
+include: "<stddef.h>"
+
+# repeated_owner_deep: a method below the owner reads and writes the owner's two places `x` as `(i)x`; two levels below
+Model:
+    x :int 5
+    x :int 8
+    return: int
+    mid:
+        return: int
+        deep:
+            return: int
+            run:
+                return: (1)x * 10 + (0)x
+        run:
+            return: deep\run()
+    read:
+        return: mid\run()
+REPEATED_OWNER_DEEP:
+    import: @layout
+    return: int
+    run:
+        return: Model\read()

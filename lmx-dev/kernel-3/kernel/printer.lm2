@@ -1035,5 +1035,11 @@ immutable:
             equals:
                 if: name = 0 || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
                     return: 0
-                count :size_t Memory\text\measure(word)
-                return: length(name) = count && Memory\left_right_count\compare(name\storage word count) = 0
+                # one pass over the letters of the name: equal where the word ends where the name does and no letter differs
+                letters :@char (cast: (@char) name\storage)
+                i :size_t 0U
+                while: i < length(name)
+                    if: word[i] = '\0' || letters[i] != word[i]
+                        return: 0
+                    i := i + 1U
+                return: (cast: (int) (word[i] = '\0'))

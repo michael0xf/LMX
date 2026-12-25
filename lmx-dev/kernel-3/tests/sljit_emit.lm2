@@ -107,6 +107,12 @@ SljitEmit:
         return: int
         load:
             moved :int SljitEmit\move\of(SljitEmit\kind\held((cast: (@KernelLmx) s[135U + (cast: (size_t) place)])))
+            if: n[4] != 1U && n[9] = 1U && (cast: (size_t) place) < n[1]
+                held_at :long 768 + 8 * (cast: (long) place)
+                if: s[203] != 0
+                    held_at := 1792 + 8 * (cast: (long) place)
+                c.sljit_emit_op1(s[0], moved, reg, 0, c.SLJIT_MEM1(c.SLJIT_SP), held_at)
+                return: 0
             if: (cast: (size_t) place) < n[1]
                 c.sljit_emit_op1(s[0], moved, reg, 0, c.SLJIT_S(place), 0)
                 return: 0
@@ -115,6 +121,12 @@ SljitEmit:
             return: 0
         store:
             moved :int SljitEmit\move\of(SljitEmit\kind\held((cast: (@KernelLmx) s[135U + (cast: (size_t) place)])))
+            if: n[4] != 1U && n[9] = 1U && (cast: (size_t) place) < n[1]
+                held_at :long 768 + 8 * (cast: (long) place)
+                if: s[203] != 0
+                    held_at := 1792 + 8 * (cast: (long) place)
+                c.sljit_emit_op1(s[0], moved, c.SLJIT_MEM1(c.SLJIT_SP), held_at, reg, 0)
+                return: 0
             if: (cast: (size_t) place) < n[1]
                 c.sljit_emit_op1(s[0], moved, c.SLJIT_S(place), 0, reg, 0)
                 return: 0
@@ -1067,7 +1079,31 @@ SljitEmit:
                         return: 0
                 # Only an existing indirect place can escape, never a spill.
                 if: n[4] != 1U
-                    return: 15
+                    stood_at :@KernelLmx 0
+                    if: Printer\arena_place\field(arena pointed_at) = Printer\field\atom
+                        index :int SljitEmit\scope\found(s n Names\arena_slot\lookup(arena pointed_at))
+                        if: index < 0
+                            return: 15
+                        stood_at := (cast: (@KernelLmx) s[135U + (cast: (size_t) index)])
+                        sort :int SljitEmit\kind\held(stood_at)
+                        if: sort = 0 || (sort >= 6 && sort <= 8)
+                            return: 15
+                        at_offset :long 256 + 8 * (cast: (long) ((cast: (size_t) index) - n[1]))
+                        if: (cast: (size_t) index) < n[1]
+                            if: n[9] != 1U
+                                return: 15
+                            at_offset := 768 + 8 * (cast: (long) index)
+                            if: s[203] != 0
+                                at_offset := 1792 + 8 * (cast: (long) index)
+                        c.sljit_get_local_base(s[0], c.SLJIT_R0, 0, at_offset)
+                    else:
+                        indexed_at :int SljitEmit\address\found(s n pointed_at (depth + 1) @stood_at)
+                        if: indexed_at != 0
+                            return: indexed_at
+                    typed@ := Types\arena_item\pointer(arena stood_at)
+                    if: typed@ = 0
+                        return: 15
+                    return: 0
                 if: Printer\arena_place\field(arena left) = Printer\field\atom
                     return: SljitStructures\named\address(s n node left typed)
                 under :@KernelLmx 0
@@ -1925,8 +1961,15 @@ SljitEmit:
                 scratches := 4
                 # and 128 words for the actuals of the calls that leave the unit
                 room := 1792
-            if: c.sljit_emit_enter(compiler, 0, types, scratches, inputs, room) != 0
+            if: c.sljit_emit_enter(compiler, 0, types, scratches, inputs, room + 32) != 0
                 return: 16
+            n[9] := 0U
+            if: n[4] != 1U && SljitEscapes\address\taken(body 0) != 0
+                n[9] := 1U
+                k :int 0
+                while: k < inputs
+                    c.sljit_emit_op1(compiler, SljitEmit\move\of(SljitEmit\kind\held((cast: (@KernelLmx) s[135U + (cast: (size_t) k)]))), c.SLJIT_MEM1(c.SLJIT_SP), (cast: (long) (room + 8 * k)), c.SLJIT_S(k), 0)
+                    k := k + 1
             written :int SljitEmit\block\written(s n body 0U)
             if: written != 0
                 return: written
@@ -3903,3 +3946,31 @@ SljitRecords:
             return: 0
     ---
 end: SljitRecords
+
+# whether a body takes the address of anything (a TYPE written with @ counts too: the formals then stand in the frame, which changes no result)
+SljitEscapes:
+    import: @layout
+    address:
+        node :@KernelLmx
+        depth :int
+        return: int
+        taken:
+            if: node = 0 || depth >= 64
+                return: 0
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            cells :@@ (cast: (@@) node\storage)
+            at :size_t 0U
+            while: at < length(node)
+                slot :@@ (cells + at)
+                at := at + 1U
+                field :int Printer\arena_place\field(arena slot)
+                if: slot@ = 0 || (field != Printer\field\frame && field != Printer\field\group && field != Printer\field\square && field != Printer\field\declaration)
+                    continue
+                name :@KernelLmx Names\arena_slot\lookup(arena slot)
+                if: name != 0 && field = Printer\field\frame && Printer\arena_name_word\equals(arena name "@") != 0
+                    return: 1
+                if: SljitEscapes\address\taken((cast: (@KernelLmx) slot@) (depth + 1)) != 0
+                    return: 1
+            return: 0
+    ---
+end: SljitEscapes

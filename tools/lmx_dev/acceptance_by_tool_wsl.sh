@@ -20,6 +20,9 @@
 # Output: one line for each case — `case | PASS`, `case | FAIL exit N, expected M`, `case | TCC <first line>`, `case | REFUSED <first line the tool said>`,
 #        `case | N/A <why>` — then the refusals counted by their first line, then one summary. Files: OUT/results.tsv (the lines), OUT/<case>/ (every
 #        output of the case).
+#        LMX_KEEP=0 in the environment: a green case keeps its verdict, its outputs and one line of its class (product/lmx.c holds only the line that says
+#        kernel_end — a whole start — or nothing, a start by its own text); its product, sources and built files go as soon as it is judged. A red case
+#        keeps everything. For a table whose folder is only read for its sum (a whole table kept in full is some 8 GB).
 # Exit: 0 where every case that can run PASSED (N/A cases are counted apart); 1 otherwise; 2 a wrong call.
 # the count of the jobs below (jobs -rp) is bash's: under sh it is always 0, and every case of the table would start at once (23 December: it took the whole machine down)
 [ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
@@ -108,6 +111,21 @@ export LMX_CASE_PACKAGES
 folder="$OUT/$name"
 mkdir -p "$folder/sources" "$folder/product" || exit 2
 result() { printf '%s\t%s\n' "$name" "$1" > "$folder/result.tsv"; }
+# LMX_KEEP=0 (the usage above): what a green case does not keep goes when the case ends, however it ends
+drop_green() {
+    [ "${LMX_KEEP:-1}" = 0 ] || return 0
+    # the C of these is read once more after the table, by win32_check.sh below
+    case "$name" in callback|executor_mail|held_bytes|deadline_expiry) return 0 ;; esac
+    case "$(cut -f2 "$folder/result.tsv" 2> /dev/null)" in PASS*) ;; *) return 0 ;; esac
+    if [ -f "$folder/product/lmx.c" ]; then
+        grep -a -o -m1 '(arena->kernel_end) = [1-9][0-9]*U' "$folder/product/lmx.c" > "$folder/class.tmp"
+        rm -rf "$folder/product"; mkdir -p "$folder/product"; mv "$folder/class.tmp" "$folder/product/lmx.c"
+    else
+        rm -rf "$folder/product"
+    fi
+    rm -rf "$folder/sources" "$folder/built" "$folder/second" "$folder/elsewhere"
+}
+trap drop_green EXIT
 # a case whose own recipe names C files of libraries (`sources:`) takes the row of its product; the others keep the row of the tool
 own_row() {
     grep -q '\.sources=' "$1/lmx.build" 2> /dev/null || return 0

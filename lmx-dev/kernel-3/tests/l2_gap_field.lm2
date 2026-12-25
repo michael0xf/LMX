@@ -1,0 +1,16 @@
+include: "<stdlib.h>"
+
+# `@` of a field of a record of C held by value is `&x.field` (L2-GAPS 3, mac, 25 December 2026)
+GapField:
+    import: @layout
+    return: int
+    run:
+        parts :c.div_t sys.c\zero(c.div_t)
+        parts := c.div(17 5)
+        low :@int @parts\quot
+        rest :@int @parts\rem
+        if: low@ != 3
+            return: 1
+        if: rest@ != 2
+            return: 2
+        return: 0

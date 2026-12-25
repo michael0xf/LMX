@@ -1,0 +1,5 @@
+main:
+    return: int
+    run:
+        c.printf("%d\n" 5)
+        return: 1

@@ -1,0 +1,20 @@
+# `required:` not supplied in a method below the `catch: interpreter`: the caller's catch takes it
+G:
+    a :int 5
+    return: int
+    g:
+        required: a
+        return: a
+H:
+    return: int
+    h:
+        return: G\g()
+LeapRequired:
+    import: @layout
+    return: int
+    run:
+        got :int H\h()
+        catch:
+            interpreter:
+                return: 42
+        return: got

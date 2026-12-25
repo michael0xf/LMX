@@ -1,0 +1,3 @@
+compare_only	compare_only.lm2	CompareOnly\run	0	own: a holder read used in comparisons alone
+compare_returned	compare_returned.lm2	CompareReturned\run	0	whole: the value of the holder read is handed back
+compare_stepped	compare_stepped.lm2	CompareStepped\run	0	whole: the root read is kept and stepped through

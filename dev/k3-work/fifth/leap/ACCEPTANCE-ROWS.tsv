@@ -1,0 +1,8 @@
+array_callee_refused	array_callee_refused.lm2	ArrayCalleeRefused\run	0	below a caller's catch: it takes `interpreter` by a leap
+leap_two_frames	leap_two_frames.lm2	LeapTwoFrames\run	90	two calls below; a local changed before is read in the handler
+leap_nested	leap_nested.lm2	LeapNested\run	22	the nearer catcher takes it
+leap_expression	leap_expression.lm2	LeapExpression\run	17	covered calls inside expressions are taken out first
+leap_required	leap_required.lm2	LeapRequired\run	42	`required:` two calls below the catch
+leap_outward	leap_outward.lm2	LeapOutward\run	43	the handler's own failure goes outward
+leap_uncaught	leap_uncaught.lm2	LeapUncaught\run	abort	no catch: as before
+leap_loop_refused	leap_loop_refused.lm2	LeapLoopRefused\run	refused:11 a call that can fail in the condition of a loop	not written yet

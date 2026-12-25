@@ -1,0 +1,11 @@
+Point:
+    x :int 1
+    y :int 2
+Text:
+    code :int 65
+Probe:
+    return: int
+    run:
+        ptr :lmx @Point
+        ptr := @Text
+        return: length(ptr)

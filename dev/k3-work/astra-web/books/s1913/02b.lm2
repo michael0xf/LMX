@@ -1,0 +1,10 @@
+Probe:
+    return: int
+    run:
+        left :int 2
+        right :int 7
+        ptr :@int @left
+        slot :@@int @ptr
+        original :@int @ptr@
+        slot@ := @right
+        return: ptr@

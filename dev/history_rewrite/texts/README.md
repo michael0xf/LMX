@@ -37,6 +37,8 @@ The Bitbucket repository holds more than LMX: the author's own pages, books and 
 
 **refs/pull/1 to 3 stay on GitHub** and keep October to December reachable there: they cannot be pushed away.
 
+**The chain after the cut, tried with writing in a separate tree of the candidate (14:35-14:50):** relink.py 183 files, 15 877 links and pins (11 min; mac-haiku makes it quicker); redata.py: 16 296 names in html/source-files.json and 45 392 in implementations.json.gz, none left outside the new history (18 s); resum.py: five holders of sums, at rest after one turn (160 s). 190 files in all. Then --check-method-help and --check-examples pass, verify_documentation.py passes, and the list of sources, made anew, keeps every pin. The 40-digit names that stay in the pages belong to other people's repositories.
+
 ## The order of the evening
 
 1. Opus's letter: all share and stop; the mirrors' pass has ended. `public_check.sh`.

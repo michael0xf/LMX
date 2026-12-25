@@ -1,0 +1,424 @@
+line	key	second_argument	origin	printed
+1454	array_library_array	"Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3)."	list	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+1501	a copy into an element of an Array of Structures held by value takes a declared Structure or another element	0	sentence key	a copy into an element of an Array of Structures held by value takes a declared Structure or another element
+1504	a copy into an element of an Array of Structures held by value from another Model	0	sentence key	a copy into an element of an Array of Structures held by value from another Model
+1529	array_library_array	"Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3)."	list	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+1536	a pointer place takes a target of its Model's own layout: this one is not told to be one	0	sentence key	a pointer place takes a target of its Model's own layout: this one is not told to be one
+1720	array_library_array	"Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3)."	list	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+1791	a Structure assigned whole by a path	0	sentence key	a Structure assigned whole by a path
+1795	array_library_array	"Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3)."	list	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+1837	array_library_array	"Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3)."	list	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+1875	array_element_type	"An Array whose element TYPE is not a Structure or a pointer is not written yet in this declaration."	list	An Array whose element TYPE is not a Structure or a pointer is not written yet in this declaration.
+1885	array_element	"An element of an Array written in a list is not written yet in this position."	list	An element of an Array written in a list is not written yet in this position.
+1906	array_library_array	"Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3)."	list	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+1954	a value at the right of an Array fills it	0	sentence key	a value at the right of an Array fills it
+2081	an Array field takes an Array of its own TYPE only	0	sentence key	an Array field takes an Array of its own TYPE only
+2087	graph_place_read	"Reading this place of the graph through a path is not written yet."	list	Reading this place of the graph through a path is not written yet.
+2221	array_library_array	"Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3)."	list	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+2350	depth	"A depth or index path that names no place of the graph is not written yet."	list	A depth or index path that names no place of the graph is not written yet.
+2557	a returned group in a program without the Thread library	0	sentence key	a returned group in a program without the Thread library
+2577	a returned group with a value of this TYPE	0	sentence key	a returned group with a value of this TYPE
+2580	a returned group in a program without the Thread library	0	sentence key	a returned group in a program without the Thread library
+2645	a returned group into a place of another TYPE	0	sentence key	a returned group into a place of another TYPE
+2740	group_place_type	"A group assignment whose place TYPE cannot be read is not written yet."	list	A group assignment whose place TYPE cannot be read is not written yet.
+2817	group_place_type	"A group assignment whose place TYPE cannot be read is not written yet."	list	A group assignment whose place TYPE cannot be read is not written yet.
+2834	group_place_type	"A group assignment whose place TYPE cannot be read is not written yet."	list	A group assignment whose place TYPE cannot be read is not written yet.
+2886	group_place_type	"A group assignment whose place TYPE cannot be read is not written yet."	list	A group assignment whose place TYPE cannot be read is not written yet.
+2902	group_place_type	"A group assignment whose place TYPE cannot be read is not written yet."	list	A group assignment whose place TYPE cannot be read is not written yet.
+2920	group_place_type	"A group assignment whose place TYPE cannot be read is not written yet."	list	A group assignment whose place TYPE cannot be read is not written yet.
+2944	group_place_type	"A group assignment whose place TYPE cannot be read is not written yet."	list	A group assignment whose place TYPE cannot be read is not written yet.
+3004	group_member	"A member of a group written without a label is not written yet."	list	A member of a group written without a label is not written yet.
+3162	a field of a Structure of the graph that no Model names	0	sentence key	a field of a Structure of the graph that no Model names
+3167	a field of a Structure of the graph that no Model names	0	sentence key	a field of a Structure of the graph that no Model names
+3175	an index on a field that is no Array	0	sentence key	an index on a field that is no Array
+3200	an index of many parts on a field	0	sentence key	an index of many parts on a field
+3243	a number of the run over occurrences of different TYPEs	0	sentence key	a number of the run over occurrences of different TYPEs
+3252	a numbered field inside a block of the Structure	0	sentence key	a numbered field inside a block of the Structure
+3258	a field with no value behind a pointer	0	sentence key	a field with no value behind a pointer
+3266	graph_place_read	"Reading this place of the graph through a path is not written yet."	list	Reading this place of the graph through a path is not written yet.
+3273	graph_place_type	"The TYPE of this place of the graph is not written yet."	list	The TYPE of this place of the graph is not written yet.
+3852	a computed declared value of an input past the sixty-fourth	0	sentence key	a computed declared value of an input past the sixty-fourth
+3991	array_library_array	"Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3)."	list	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+3995	array_form	"This form of Array declaration is not written yet."	list	This form of Array declaration is not written yet.
+4000	array_library_array	"Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3)."	list	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+5067	test of a requirement (a check that the build-test phase would execute)	0	sentence key	test of a requirement (a check that the build-test phase would execute)
+5629	state\rule	0	variable	
+5636	state\rule	0	variable	
+5654	state\rule	0	variable	
+5664	state\rule	0	variable	
+6708	depth	"A depth or index path that names no place of the graph is not written yet."	list	A depth or index path that names no place of the graph is not written yet.
+6761	context_type	"The TYPE of a context name is not written yet here."	list	The TYPE of a context name is not written yet here.
+6845	array_form	"This form of Array declaration is not written yet."	list	This form of Array declaration is not written yet.
+6850	array_form	"This form of Array declaration is not written yet."	list	This form of Array declaration is not written yet.
+6853	array_library	"The canonical type of this Array is not written yet."	list	The canonical type of this Array is not written yet.
+6870	array_element_type	"An Array whose element TYPE is not a Structure or a pointer is not written yet in this declaration."	list	An Array whose element TYPE is not a Structure or a pointer is not written yet in this declaration.
+6880	array_element_type	"An Array whose element TYPE is not a Structure or a pointer is not written yet in this declaration."	list	An Array whose element TYPE is not a Structure or a pointer is not written yet in this declaration.
+6890	array_library_axes	"The axes of this Array are not written yet for this declaration."	list	The axes of this Array are not written yet for this declaration.
+6892	array_library_known	"This Array routine (axes, fill, known extent or opening) is not written yet for this declaration."	list	This Array routine (axes, fill, known extent or opening) is not written yet for this declaration.
+6894	array_library_open	"This Array routine (axes, fill, known extent or opening) is not written yet for this declaration."	list	This Array routine (axes, fill, known extent or opening) is not written yet for this declaration.
+6895	array_library_array	"Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3)."	list (key)	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+6940	array_element	"An element of an Array written in a list is not written yet in this position."	list	An element of an Array written in a list is not written yet in this position.
+6945	a written text of a wchar_t Array	0	sentence key	a written text of a wchar_t Array
+7029	an Array source of other written axes or of another element TYPE	0	sentence key	an Array source of other written axes or of another element TYPE
+7033	an Array declared from a value that is no written list and no Array name	0	sentence key	an Array declared from a value that is no written list and no Array name
+7040	the written value of a char Array is not read	0	sentence key	the written value of a char Array is not read
+7048	a written list of Structures held by value	0	sentence key	a written list of Structures held by value
+7073	an Array field with a written value in a Structure held by value is not filled yet	0	sentence key	an Array field with a written value in a Structure held by value is not filled yet
+7079	array_library_array	"Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3)."	list	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+7203	array_extent	"An axis whose extent is a computed value is not written yet here."	list	An axis whose extent is a computed value is not written yet here.
+7248	array_library_array	"Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3)."	list	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+7267	array_library_fill	"This Array routine (axes, fill, known extent or opening) is not written yet for this declaration."	list	This Array routine (axes, fill, known extent or opening) is not written yet for this declaration.
+7286	array_library_array	"Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3)."	list	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+7297	array_library_array	"Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3)."	list	Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of the elements, LMX_semantics 12.1.3).
+7345	a Structure written as an element of a TYPE that is no link	0	sentence key	a Structure written as an element of a TYPE that is no link
+7378	square	"An Array written as a square block is not written in this form."	list	An Array written as a square block is not written in this form.
+7390	square	"A square region used to construct an Array is not written in this form."	list	A square region used to construct an Array is not written in this form.
+7401	square	"An Array written as a square block is not written in this form."	list	An Array written as a square block is not written in this form.
+7410	square	"A square region used to construct an Array is not written in this form."	list	A square region used to construct an Array is not written in this form.
+7413	square	"A square region used to construct an Array is not written in this form."	list	A square region used to construct an Array is not written in this form.
+7416	square	"An Array written as a square block is not written in this form."	list	An Array written as a square block is not written in this form.
+7434	the check of running: the tree has no Thread\\work_to_int\\again	0	sentence key	the check of running: the tree has no Thread\\work_to_int\\again
+7501	test (a check that the build-test phase would execute)	0	sentence key	test (a check that the build-test phase would execute)
+7584	statement_word	"A statement that is a bare word is not written yet."	list	A statement that is a bare word is not written yet.
+7666	record_text	"A record written as text is not written yet."	list	A record written as text is not written yet.
+7672	a record whose text does not begin with its name	0	sentence key	a record whose text does not begin with its name
+7706	statement_square	"A statement that is a square region is not written yet."	list	A statement that is a square region is not written yet.
+7708	statement_depth	"A statement with a depth is not written yet."	list	A statement with a depth is not written yet.
+7710	statement_disabled	"A disabled statement is not written yet."	list	A disabled statement is not written yet.
+7712	statement_literal	"A statement that is a literal is not written yet."	list	A statement that is a literal is not written yet.
+7713	statement_field	"A statement that is a field is not written yet."	list (key)	A statement that is a field is not written yet.
+7729	required	"A `required` actual is not written yet in this position."	list	A `required` actual is not written yet in this position.
+7814	an Array result from a value that is no Array	0	sentence key	an Array result from a value that is no Array
+7835	return_local_address	"Returning the address of a local is not written yet."	list	Returning the address of a local is not written yet.
+7843	a pointer place takes a target of its Model's own layout: this one is not told to be one	0	sentence key	a pointer place takes a target of its Model's own layout: this one is not told to be one
+7957	a method whose body is a loop and declares a place of its own	0	sentence key	a method whose body is a loop and declares a place of its own
+8000	condition	"An `if:` with no body is not written yet."	list	An `if:` with no body is not written yet.
+8021	no row for this sign and these TYPEs: decimal	0	sentence key	no row for this sign and these TYPEs: decimal
+8023	no row for this sign and these TYPEs: real	0	sentence key	no row for this sign and these TYPEs: real
+8025	no row for this sign and these TYPEs: bigint	0	sentence key	no row for this sign and these TYPEs: bigint
+8086	a value at the right of an Array fills it	0	sentence key	a value at the right of an Array fills it
+8103	a pointer place takes a target of its Model's own layout: this one is not told to be one	0	sentence key	a pointer place takes a target of its Model's own layout: this one is not told to be one
+8112	a pointer place takes a target of its Model's own layout: this one is not told to be one	0	sentence key	a pointer place takes a target of its Model's own layout: this one is not told to be one
+8171	frame_head	"The head of this frame is not written yet."	list	The head of this frame is not written yet.
+8208	block_member	"A block member written without a label is not written yet."	list	A block member written without a label is not written yet.
+8252	a view without the Structure or Array it is of	0	sentence key	a view without the Structure or Array it is of
+8256	a view is taken of a Structure or an Array	0	sentence key	a view is taken of a Structure or an Array
+8259	a view is taken of a Structure or an Array	0	sentence key	a view is taken of a Structure or an Array
+8271	a view is taken of a Structure or an Array	0	sentence key	a view is taken of a Structure or an Array
+8274	a view is taken of a Structure or an Array	0	sentence key	a view is taken of a Structure or an Array
+8281	a view is taken of a Structure or an Array	0	sentence key	a view is taken of a Structure or an Array
+8311	declaration_form	"A declaration written with this few parts is not written yet."	list	A declaration written with this few parts is not written yet.
+8315	declaration_name	"A declaration with no name here is not written yet."	list	A declaration with no name here is not written yet.
+8326	a local that points to a Structure of the source	0	sentence key	a local that points to a Structure of the source
+8329	a pointer place takes a target of its Model's own layout: this one is not told to be one	0	sentence key	a pointer place takes a target of its Model's own layout: this one is not told to be one
+8433	array_of_structure	"An Array of Structures is not written in this declaration form."	list	An Array of Structures is not written in this declaration form.
+8434	declaration_head	"The head of this declaration is not written yet."	list (key)	The head of this declaration is not written yet.
+8756	test (a check that the build-test phase would execute)	0	sentence key	test (a check that the build-test phase would execute)
+8793	two inputs of one name	0	sentence key	two inputs of one name
+8804	a pointer to a Structure of the source in a header	0	sentence key	a pointer to a Structure of the source in a header
+8846	header_type	"The TYPE of this method's header or result is not written yet."	list	The TYPE of this method's header or result is not written yet.
+8856	a header whose name is not the name of its place	0	sentence key	a header whose name is not the name of its place
+8890	header_type	"The TYPE of this method's header or result is not written yet."	list	The TYPE of this method's header or result is not written yet.
+8902	header_type	"The TYPE of this method's header or result is not written yet."	list	The TYPE of this method's header or result is not written yet.
+8925	header_type	"The TYPE of this method's header or result is not written yet."	list	The TYPE of this method's header or result is not written yet.
+8943	header_type	"The TYPE of this method's header or result is not written yet."	list	The TYPE of this method's header or result is not written yet.
+9074	header_type	"The TYPE of this method's header or result is not written yet."	list	The TYPE of this method's header or result is not written yet.
+9112	header_type	"The TYPE of this method's header or result is not written yet."	list	The TYPE of this method's header or result is not written yet.
+9287	context_chain	"A chain of contexts (a name taken from an outer caller through several calls) is not written yet."	list	A chain of contexts (a name taken from an outer caller through several calls) is not written yet.
+9289	context_type	"The TYPE of a context name is not written yet here."	list	The TYPE of a context name is not written yet here.
+9311	context_type	"The TYPE of a context name is not written yet here."	list	The TYPE of a context name is not written yet here.
+9358	need_table_places	"The translator's table of places for this graph is not built yet (not a form of the language)."	list	The translator's table of places for this graph is not built yet (not a form of the language).
+9382	need_table_nodes	"The translator's table of nodes for this graph is not built yet (not a form of the language)."	list	The translator's table of nodes for this graph is not built yet (not a form of the language).
+9388	need_table_closure	"The translator's table closure for this graph is not built yet (not a form of the language)."	list	The translator's table closure for this graph is not built yet (not a form of the language).
+10034	entry_graph	"The running Thread's own graph is not written yet for a signature that is no general one."	own	The running Thread's own graph is not written yet for a signature that is no general one.
+10049	entry_lexical	"The lexical entry of a block call is not written yet."	list	The lexical entry of a block call is not written yet.
+10053	entry_lexical	"The lexical entry of a block call is not written yet."	list	The lexical entry of a block call is not written yet.
+10159	a context place of a generic TYPE is not handed on through a method that does not see the TYPE	0	sentence key	a context place of a generic TYPE is not handed on through a method that does not see the TYPE
+10161	context_spelling	"A context name written in this form is not written yet."	list	A context name written in this form is not written yet.
+10233	context_member	"A member of a context used as a name is not written yet."	list	A member of a context used as a name is not written yet.
+10240	a context place of a generic TYPE is not handed on through a method that does not see the TYPE	0	sentence key	a context place of a generic TYPE is not handed on through a method that does not see the TYPE
+10242	context_spelling	"A context name written in this form is not written yet."	list	A context name written in this form is not written yet.
+10868	context_member	"A member of a context used as a name is not written yet."	list	A member of a context used as a name is not written yet.
+10884	context_spelling	"A context name written in this form is not written yet."	list	A context name written in this form is not written yet.
+10991	header_type	"The TYPE of this method's header or result is not written yet."	list	The TYPE of this method's header or result is not written yet.
+11974	declaration	"This single declaration is not written yet in this position."	list	This single declaration is not written yet in this position.
+11976	declaration	"A declaration written as a value in this position is not written yet."	list	A declaration written as a value in this position is not written yet.
+11983	square	"A square operation (indexing or an axis list) in this position is not written yet."	list	A square operation (indexing or an axis list) in this position is not written yet.
+11986	operand_string_mark	"A string mark operand is not written yet in this position."	list	A string mark operand is not written yet in this position.
+11988	operand_mark	"A mark operand (`@` or a similar mark) is not written yet in this position."	list	A mark operand (`@` or a similar mark) is not written yet in this position.
+11990	operand_skip	"A skipped operand is not written yet in this position."	list	A skipped operand is not written yet in this position.
+11992	operand_disabled	"A disabled operand is not written yet in this position."	list	A disabled operand is not written yet in this position.
+11993	operand_field	"A field named as an operand is not written yet in this position."	list (key)	A field named as an operand is not written yet in this position.
+12009	operand_noname_untyped	"An unnamed operand without a TYPE is not written yet."	list	An unnamed operand without a TYPE is not written yet.
+12012	operand_noname_characters	"An unnamed text operand is not written yet."	list	An unnamed text operand is not written yet.
+12014	operand_noname_spelling	"An unnamed spelled operand is not written yet."	list	An unnamed spelled operand is not written yet.
+12015	operand_noname_record	"An unnamed record operand is not written yet."	list (key)	An unnamed record operand is not written yet.
+12018	declaration	"A declaration written as a value in this position is not written yet."	list	A declaration written as a value in this position is not written yet.
+12021	operand_noname_untyped	"An unnamed operand without a TYPE is not written yet."	list	An unnamed operand without a TYPE is not written yet.
+12068	operand_row	"A numbered row of this operand (outside rows 1 to 6) is not written yet."	list	A numbered row of this operand (outside rows 1 to 6) is not written yet.
+12073	operand_float	"A floating-point operand is not written yet in this position."	list	A floating-point operand is not written yet in this position.
+12100	operand_integer	"An integer operand that is too large for the number table is not written yet."	list	An integer operand that is too large for the number table is not written yet.
+12114	name	"A name that is not declared here is not written yet."	list	A name that is not declared here is not written yet.
+12118	call_result: the automatic TYPE read as a value	0	sentence key	call_result: the automatic TYPE read as a value
+12145	name_type	"A name whose TYPE is not known here is not written yet."	list	A name whose TYPE is not known here is not written yet.
+12220	name	"A name that is not declared here is not written yet."	list	A name that is not declared here is not written yet.
+12263	group_of_many	"A group that holds several values here is not written yet."	list	A group that holds several values here is not written yet.
+12276	frame_unnamed	"A frame with an unnamed operand is not written yet."	list	A frame with an unnamed operand is not written yet.
+12291	path_use	"A path used in this way is not written yet."	list	A path used in this way is not written yet.
+12339	frame_nogroup	"A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet."	list	A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet.
+12358	square	"A square suffix `[..]` on a path step, with this number of steps, is not written yet."	list	A square suffix `[..]` on a path step, with this number of steps, is not written yet.
+12361	square	"A square operation (indexing or an axis list) in this position is not written yet."	list	A square operation (indexing or an axis list) in this position is not written yet.
+12373	name	"A name that is not declared here is not written yet."	list	A name that is not declared here is not written yet.
+12378	depth	"Internal limit: the translator's table for depth has no room here (not a form of the language)."	list	Internal limit: the translator's table for depth has no room here (not a form of the language).
+12408	square	"Indexing an Array whose shape (axes) is not known here is not written yet."	list	Indexing an Array whose shape (axes) is not known here is not written yet.
+12419	square	"A square suffix `[..]` on a path step, with this number of steps, is not written yet."	list	A square suffix `[..]` on a path step, with this number of steps, is not written yet.
+12422	depth	"Internal limit: the translator's table for depth has no room here (not a form of the language)."	list	Internal limit: the translator's table for depth has no room here (not a form of the language).
+12508	square	"Indexing an Array whose shape (axes) is not known here is not written yet."	list	Indexing an Array whose shape (axes) is not known here is not written yet.
+12521	frame_arity	"A frame call with this number of arguments is not written yet."	list	A frame call with this number of arguments is not written yet.
+12540	call_type	"The TYPE of this call's result is not written yet in this position."	list	The TYPE of this call's result is not written yet in this position.
+12546	depth	"Internal limit: the translator's table for depth has no room here (not a form of the language)."	list	Internal limit: the translator's table for depth has no room here (not a form of the language).
+12556	the TYPE of a value that is no Array, as a value	0	sentence key	the TYPE of a value that is no Array, as a value
+12559	call_type	"The TYPE of this call's result is not written yet in this position."	list	The TYPE of this call's result is not written yet in this position.
+12568	call_parent	"A call whose lexical parent is needed here is not written yet."	list	A call whose lexical parent is needed here is not written yet.
+12570	depth	"Internal limit: the translator's table for depth has no room here (not a form of the language)."	list	Internal limit: the translator's table for depth has no room here (not a form of the language).
+12581	call_parent	"A call whose lexical parent is needed here is not written yet."	list	A call whose lexical parent is needed here is not written yet.
+12593	depth	"Internal limit: the translator's table for depth has no room here (not a form of the language)."	list	Internal limit: the translator's table for depth has no room here (not a form of the language).
+12636	cast	"A cast of this form is not written yet."	list	A cast of this form is not written yet.
+12640	cast	"A cast of this form is not written yet."	list	A cast of this form is not written yet.
+12650	cast	"A cast of this form is not written yet."	list	A cast of this form is not written yet.
+12652	depth	"Internal limit: the translator's table for depth has no room here (not a form of the language)."	list	Internal limit: the translator's table for depth has no room here (not a form of the language).
+12659	no row of the conversion table for these TYPEs: decimal	0	sentence key	no row of the conversion table for these TYPEs: decimal
+12697	path_from_address_of_pointer	"A path that starts at the address of a pointer is not written yet."	list	A path that starts at the address of a pointer is not written yet.
+12716	name	"A name that is not declared here is not written yet."	list	A name that is not declared here is not written yet.
+12733	a computed step after a step that runs	0	sentence key	a computed step after a step that runs
+12737	depth	"The depth modifier (depth:) of a path is not written in this position."	list	The depth modifier (depth:) of a path is not written in this position.
+12753	depth	"Internal limit: the translator's table for depth has no room here (not a form of the language)."	list	Internal limit: the translator's table for depth has no room here (not a form of the language).
+12778	a step after a leading backslash that is no name	0	sentence key	a step after a leading backslash that is no name
+12819	path_level	"A path that climbs named levels (a name counted up to a level) is not written yet."	list	A path that climbs named levels (a name counted up to a level) is not written yet.
+12892	context_address	"The address of a place of the caller's context is not written yet."	list	The address of a place of the caller's context is not written yet.
+12894	method_ref_hidden	"A reference to a method that is hidden here is not written yet."	list	A reference to a method that is hidden here is not written yet.
+12897	method_entry	"The entry of a method named by a path is not written yet."	list	The entry of a method named by a path is not written yet.
+12900	the address of a method whose input has a computed declared value: a reference does not pass the mask of the inputs left out yet	0	sentence key	the address of a method whose input has a computed declared value: a reference does not pass the mask of the inputs left out yet
+12909	path_end	"The end of this path is not written yet."	list	The end of this path is not written yet.
+12914	structure	"A step into a Structure in this position is not written yet."	list	A step into a Structure in this position is not written yet.
+12932	sign	"This operator sign in an expression is not written yet."	list	This operator sign in an expression is not written yet.
+12939	depth	"Internal limit: the translator's table for depth has no room here (not a form of the language)."	list	Internal limit: the translator's table for depth has no room here (not a form of the language).
+12947	array	"An operator applied to a whole Array is not written yet."	list	An operator applied to a whole Array is not written yet.
+12957	lmx	"The TYPE `lmx` (a link) in this operation is not written yet."	list	The TYPE `lmx` (a link) in this operation is not written yet.
+13015	sign	"This operator sign in an expression is not written yet."	list	This operator sign in an expression is not written yet.
+13037	sign	"This operator sign in a prefix or suffix position is not written yet."	list	This operator sign in a prefix or suffix position is not written yet.
+13046	depth	"Internal limit: the translator's table for depth has no room here (not a form of the language)."	list	Internal limit: the translator's table for depth has no room here (not a form of the language).
+13059	array	"An operator applied to a whole Array is not written yet."	list	An operator applied to a whole Array is not written yet.
+13061	lmx	"The TYPE `lmx` (a link) in this operation is not written yet."	list	The TYPE `lmx` (a link) in this operation is not written yet.
+13071	depth	"The depth modifier (depth:) of a path is not written in this position."	list	The depth modifier (depth:) of a path is not written in this position.
+13085	sign	"This operator sign in a prefix or suffix position is not written yet."	list	This operator sign in a prefix or suffix position is not written yet.
+13087	depth	"Internal limit: the translator's table for depth has no room here (not a form of the language)."	list	Internal limit: the translator's table for depth has no room here (not a form of the language).
+13091	array	"This Array operation is not written yet."	list	This Array operation is not written yet.
+13106	depth	"Internal limit: the translator's table for depth has no room here (not a form of the language)."	list	Internal limit: the translator's table for depth has no room here (not a form of the language).
+13117	array	"An operator applied to a whole Array is not written yet."	list	An operator applied to a whole Array is not written yet.
+13119	lmx	"The TYPE `lmx` (a link) in this operation is not written yet."	list	The TYPE `lmx` (a link) in this operation is not written yet.
+13135	state\rule	0	variable	
+13139	arms	"A `?:` whose two arms have different scalar types is not written yet."	list	A `?:` whose two arms have different scalar types is not written yet.
+13601	`each` over what is no Array	0	sentence key	`each` over what is no Array
+13606	`each` over an Array of more than one level	0	sentence key	`each` over an Array of more than one level
+13608	`each` over an Array of Structures held by value	0	sentence key	`each` over an Array of Structures held by value
+13625	the element of `each`	0	sentence key	the element of `each`
+13930	a body that leaves, handed to a call under choose: write the call as a statement of its own	0	sentence key	a body that leaves, handed to a call under choose: write the call as a statement of its own
+13933	a call that is handed a body and gives no value, inside a statement	0	sentence key	a call that is handed a body and gives no value, inside a statement
+13998	a body that leaves, handed to a call in the condition of until:	0	sentence key	a body that leaves, handed to a call in the condition of until:
+14118	a call of a piece where no catch takes a failure that the method catches elsewhere (slice 1)	0	sentence key	a call of a piece where no catch takes a failure that the method catches elsewhere (slice 1)
+14180	no memory for the catch names	0	sentence key	no memory for the catch names
+14288	a piece in a method of no module	0	sentence key	a piece in a method of no module
+14302	two declarations handed to one call (slice 1)	0	sentence key	two declarations handed to one call (slice 1)
+14308	a declaration handed to a call with no plain TYPE and one initializer (slice 1)	0	sentence key	a declaration handed to a call with no plain TYPE and one initializer (slice 1)
+14500	a return: in a body inside a body whose outer call hands no place for it	0	sentence key	a return: in a body inside a body whose outer call hands no place for it
+14592	no memory for the places of a piece	0	sentence key	no memory for the places of a piece
+14596	no memory for the places of a piece	0	sentence key	no memory for the places of a piece
+14810	no memory for the transfers of a piece	0	sentence key	no memory for the transfers of a piece
+14846	no memory for the names a piece declares	0	sentence key	no memory for the names a piece declares
+15393	a TYPE as a value without the Thread library	0	sentence key	a TYPE as a value without the Thread library
+15597	square	"A square operation (indexing or an axis list) in this position is not written yet."	list	A square operation (indexing or an axis list) in this position is not written yet.
+15866	a path to a named block that reads a place or calls	0	sentence key	a path to a named block that reads a place or calls
+15925	a named block of several expressions in an operation	0	sentence key	a named block of several expressions in an operation
+15931	a named block with a name that is seen otherwise from the method	0	sentence key	a named block with a name that is seen otherwise from the method
+16569	no_local_memory	"The translator has no working memory left for this local (not a form of the language)."	list	The translator has no working memory left for this local (not a form of the language).
+17135	two signatures name each other	0	sentence key	two signatures name each other
+17460	path_level	"A path that climbs named levels (a name counted up to a level) is not written yet."	list	A path that climbs named levels (a name counted up to a level) is not written yet.
+17503	a counted step of a value	0	sentence key	a counted step of a value
+17507	a counted step with a computed number	0	sentence key	a counted step with a computed number
+17513	a number of the run over occurrences of different TYPEs	0	sentence key	a number of the run over occurrences of different TYPEs
+17534	path_level	"A path that climbs named levels (a name counted up to a level) is not written yet."	list	A path that climbs named levels (a name counted up to a level) is not written yet.
+17542	path_level	"A path that climbs named levels (a name counted up to a level) is not written yet."	list	A path that climbs named levels (a name counted up to a level) is not written yet.
+17552	path_noname	"An unnamed path step is not written yet."	list	An unnamed path step is not written yet.
+17556	path_noname	"An unnamed path step is not written yet."	list	An unnamed path step is not written yet.
+17560	path_computed	"A path into a computed value is not written yet."	list	A path into a computed value is not written yet.
+17563	choose several	0	sentence key	choose several
+17565	choose run	0	sentence key	choose run
+17573	choose run	0	sentence key	choose run
+17576	choose run	0	sentence key	choose run
+17579	choose run	0	sentence key	choose run
+17582	choose several	0	sentence key	choose several
+17584	depth	"Internal limit: the translator's table for depth has no room here (not a form of the language)."	list	Internal limit: the translator's table for depth has no room here (not a form of the language).
+17606	choose run	0	sentence key	choose run
+17609	type number	0	sentence key	type number
+17619	choose structure	0	sentence key	choose structure
+17621	choose pointer	0	sentence key	choose pointer
+17651	a counted step with a computed number	0	sentence key	a counted step with a computed number
+17654	a counted step with a computed number	0	sentence key	a counted step with a computed number
+17668	a counted step that is called	0	sentence key	a counted step that is called
+17708	path_level	"A path that climbs named levels (a name counted up to a level) is not written yet."	list	A path that climbs named levels (a name counted up to a level) is not written yet.
+17731	path_other	"This kind of path step is not written yet."	list	This kind of path step is not written yet.
+17766	a call through a variable of the root	0	sentence key	a call through a variable of the root
+17770	call_method	"A call of a method reached through a path is not written yet."	list	A call of a method reached through a path is not written yet.
+17787	call_callable	"A call of a callable reached by a step is not written yet in this position."	list	A call of a callable reached by a step is not written yet in this position.
+17794	call_result several	0	sentence key	call_result several
+17811	call_result	"Steps taken from the result of a call (a field behind a returned value) are not written yet."	list	Steps taken from the result of a call (a field behind a returned value) are not written yet.
+17815	depth	"Internal limit: the translator's table for depth has no room here (not a form of the language)."	list	Internal limit: the translator's table for depth has no room here (not a form of the language).
+17867	call_result named	0	sentence key	call_result named
+17894	an Array actual that is no named Array	0	sentence key	an Array actual that is no named Array
+17918	call_result run	0	sentence key	call_result run
+17929	call_result common	0	sentence key	call_result common
+17934	call_result common	0	sentence key	call_result common
+17957	call_result structure	0	sentence key	call_result structure
+17960	call_result decimal	0	sentence key	call_result decimal
+17961	call_result of no C TYPE	0	sentence key	call_result of no C TYPE
+17978	call_result	"Steps taken from the result of a call (a field behind a returned value) are not written yet."	list	Steps taken from the result of a call (a field behind a returned value) are not written yet.
+17999	square	"A square suffix `[..]` on a path step, with this number of steps, is not written yet."	list	A square suffix `[..]` on a path step, with this number of steps, is not written yet.
+18002	path_index_name	"An index named by a name in a path is not written yet."	list	An index named by a name in a path is not written yet.
+18005	path_index_member	"An index of a member of a path is not written yet."	list	An index of a member of a path is not written yet.
+18007	depth	"Internal limit: the translator's table for depth has no room here (not a form of the language)."	list	Internal limit: the translator's table for depth has no room here (not a form of the language).
+18024	path_index_held	"An index of a held value in a path is not written yet."	list	An index of a held value in a path is not written yet.
+18028	square	"Indexing an Array whose shape (axes) is not known here is not written yet."	list	Indexing an Array whose shape (axes) is not known here is not written yet.
+18031	path_index_element	"An index of an element of a path is not written yet."	list	An index of an element of a path is not written yet.
+18034	an index of another primitive TYPE, received through a conversion	0	sentence key	an index of another primitive TYPE, received through a conversion
+18380	graph_place_read	"Reading this place of the graph through a path is not written yet."	list	Reading this place of the graph through a path is not written yet.
+18422	flat_name	"A name in a one-line (flat) path is not written yet."	list	A name in a one-line (flat) path is not written yet.
+18850	address	"The address of a place (`@place`) in this position is not written yet."	list	The address of a place (`@place`) in this position is not written yet.
+18893	operand_square	"A square operand (an index or an Array) is not written yet in this position."	list	A square operand (an index or an Array) is not written yet in this position.
+18895	operand_mark	"A mark operand (`@` or a similar mark) is not written yet in this position."	list	A mark operand (`@` or a similar mark) is not written yet in this position.
+18897	operand_depth	"A depth operand in this position is not written yet."	list	A depth operand in this position is not written yet.
+18899	operand_disabled	"A disabled operand is not written yet in this position."	list	A disabled operand is not written yet in this position.
+18901	operand_skip	"A skipped operand is not written yet in this position."	list	A skipped operand is not written yet in this position.
+18903	operand_comment	"A comment written as an operand is not written yet."	list	A comment written as an operand is not written yet.
+18905	operand_literal	"A literal operand is not written yet in this position."	list	A literal operand is not written yet in this position.
+18906	operand_form	"A form operand is not written yet in this position."	list (key)	A form operand is not written yet in this position.
+18914	declaration	"A declaration written as a value in this position is not written yet."	list	A declaration written as a value in this position is not written yet.
+19063	name	"A name that is not declared here is not written yet."	list	A name that is not declared here is not written yet.
+19069	name_type	"A name whose TYPE is not known here is not written yet."	list	A name whose TYPE is not known here is not written yet.
+19095	operand_square	"A square operand (an index or an Array) is not written yet in this position."	list	A square operand (an index or an Array) is not written yet in this position.
+19112	square	"Indexing an Array whose shape (axes) is not known here is not written yet."	list	Indexing an Array whose shape (axes) is not known here is not written yet.
+19116	a whole element of an Array of Structures held by value	0	sentence key	a whole element of an Array of Structures held by value
+19126	an Array whose element TYPE the text route cannot spell	0	sentence key	an Array whose element TYPE the text route cannot spell
+19198	square	"An index with an outside value (not a size) is not written yet."	list	An index with an outside value (not a size) is not written yet.
+19213	operand_square	"A square operand (an index or an Array) is not written yet in this position."	list	A square operand (an index or an Array) is not written yet in this position.
+19232	square	"Indexing a whole Array by several axes at once is not written yet."	list	Indexing a whole Array by several axes at once is not written yet.
+19237	square	"Indexing an Array whose shape (axes) is not known here is not written yet."	list	Indexing an Array whose shape (axes) is not known here is not written yet.
+19269	group_of_many	"A group of several parts used where one operand is expected is not written yet."	list	A group of several parts used where one operand is expected is not written yet.
+19296	frame_arity	"A frame call with this number of arguments is not written yet."	list	A frame call with this number of arguments is not written yet.
+19310	call_type	"The TYPE of this call's result is not written yet in this position."	list	The TYPE of this call's result is not written yet in this position.
+19329	call_type	"The TYPE of this call's result is not written yet in this position."	list	The TYPE of this call's result is not written yet in this position.
+19343	frame_arity	"A frame call with this number of arguments is not written yet."	list	A frame call with this number of arguments is not written yet.
+19351	a block of a TYPE as a value	0	sentence key	a block of a TYPE as a value
+19381	sys.changeParent	"A call of sys.changeParent is not written yet: the Records library method change_parent is missing."	own	A call of sys.changeParent is not written yet: the Records library method change_parent is missing.
+19393	moveField	"A call of moveField is not written yet: the Records library method move_field_to_int is missing."	own	A call of moveField is not written yet: the Records library method move_field_to_int is missing.
+19451	cast_type	"The TYPE named by this cast is not written yet."	list	The TYPE named by this cast is not written yet.
+19469	cast_type_spelling	"A TYPE of this cast has no spelling in the output yet."	list	A TYPE of this cast has no spelling in the output yet.
+19513	a conditional without its two branches	0	sentence key	a conditional without its two branches
+19562	frame_call	"A frame call in a one-line path is not written yet."	list	A frame call in a one-line path is not written yet.
+19564	frame_unnamed_text	"A frame with an unnamed text operand is not written yet."	list	A frame with an unnamed text operand is not written yet.
+19611	path_use	"A path used in this way is not written yet."	list	A path used in this way is not written yet.
+19622	dereference	"A dereference (postfix `@`) of this path is not written yet."	list	A dereference (postfix `@`) of this path is not written yet.
+19625	depth	"A depth or index path that names no place of the graph is not written yet."	list	A depth or index path that names no place of the graph is not written yet.
+19633	a method named after a leading backslash	0	sentence key	a method named after a leading backslash
+19635	a leading backslash to what is no place	0	sentence key	a leading backslash to what is no place
+19654	a named actual through a reference with no signature	0	sentence key	a named actual through a reference with no signature
+19722	an input left out of a call through a reference	0	sentence key	an input left out of a call through a reference
+19766	depth	"A depth or index path that names no place of the graph is not written yet."	list	A depth or index path that names no place of the graph is not written yet.
+19771	call_target	"A call whose target is not set here is not written yet."	list	A call whose target is not set here is not written yet.
+19822	a field behind a returned pointer	0	sentence key	a field behind a returned pointer
+19916	array_form	"This form of Array declaration is not written yet."	list	This form of Array declaration is not written yet.
+19919	sizeof of an Array of Structures	0	sentence key	sizeof of an Array of Structures
+19945	sizeof of an Array: its element TYPE has no spelling	0	sentence key	sizeof of an Array: its element TYPE has no spelling
+20033	call_target	"A call whose target is not set here is not written yet."	list	A call whose target is not set here is not written yet.
+20246	a declared value that names another input, to be computed in the method's frame	0	sentence key	a declared value that names another input, to be computed in the method's frame
+20249	input_source	"The source of this input's initial value is not written yet."	list (key)	The source of this input's initial value is not written yet.
+20268	a declared value that names another input, to be computed in the method's frame	0	sentence key	a declared value that names another input, to be computed in the method's frame
+20275	input_source	"The source of this input's initial value is not written yet."	list	The source of this input's initial value is not written yet.
+20389	a write through a chain to a place declared without context:	0	sentence key	a write through a chain to a place declared without context:
+20410	hidden_foreign_type	"A foreign TYPE that is hidden from the program is not written yet."	list	A foreign TYPE that is hidden from the program is not written yet.
+20463	a reference to a method of another module as the value of a declaration	0	sentence key	a reference to a method of another module as the value of a declaration
+20489	graph_place_read	"Reading this place of the graph through a path is not written yet."	list	Reading this place of the graph through a path is not written yet.
+20627	a computed step after a step that runs	0	sentence key	a computed step after a step that runs
+20660	a path through a pointer field of the graph	0	sentence key	a path through a pointer field of the graph
+20723	depth	"A depth or index path that names no place of the graph is not written yet."	list	A depth or index path that names no place of the graph is not written yet.
+20738	the address of a method that needs a place of an owner above is kept, called or given to C, and not handed to a call of a method:	0	sentence key	the address of a method that needs a place of an owner above is kept, called or given to C, and not handed to a call of a method:
+20817	path_step	"This path step is not written yet."	list	This path step is not written yet.
+20830	path_step	"This path step is not written yet."	list	This path step is not written yet.
+20840	depth	"A depth or index path that names no place of the graph is not written yet."	list	A depth or index path that names no place of the graph is not written yet.
+20868	a sign with no meaning for the TYPE of its operand	0	sentence key	a sign with no meaning for the TYPE of its operand
+20869	an operation whose operands only a conversion joins	0	sentence key	an operation whose operands only a conversion joins
+20932	a power of this TYPE	0	sentence key	a power of this TYPE
+20963	a power of this TYPE with a floating exponent	0	sentence key	a power of this TYPE with a floating exponent
+21047	no row for this sign and these TYPEs: real	0	sentence key	no row for this sign and these TYPEs: real
+21126	no row for this sign and these TYPEs: real	0	sentence key	no row for this sign and these TYPEs: real
+21529	test (a check that the build-test phase would execute)	0	sentence key	test (a check that the build-test phase would execute)
+21545	autofill_formal	"A formal input with no name is not filled yet."	list	A formal input with no name is not filled yet.
+21553	sys.translate without the Thread library	0	sentence key	sys.translate without the Thread library
+21573	the TYPE of this actual as a value	0	sentence key	the TYPE of this actual as a value
+21584	a piece at a call where no statement is written	0	sentence key	a piece at a call where no statement is written
+21635	an Array actual that is no named Array	0	sentence key	an Array actual that is no named Array
+21642	an Array source of other written axes or of another element TYPE	0	sentence key	an Array source of other written axes or of another element TYPE
+21654	a pointer place takes a target of its Model's own layout: this one is not told to be one	0	sentence key	a pointer place takes a target of its Model's own layout: this one is not told to be one
+21779	a computed declared value of an input past the sixty-fourth	0	sentence key	a computed declared value of an input past the sixty-fourth
+21834	graph_place_owner	"The owner of this place of the graph is not found in the graph yet."	list	The owner of this place of the graph is not found in the graph yet.
+21838	graph_place_read	"Reading this place of the graph through a path is not written yet."	list	Reading this place of the graph through a path is not written yet.
+21845	graph_place_owner	"The owner of this place of the graph is not found in the graph yet."	list	The owner of this place of the graph is not found in the graph yet.
+21907	a field with no value behind a pointer	0	sentence key	a field with no value behind a pointer
+21909	the field is a declaration that is not one record	0	sentence key	the field is a declaration that is not one record
+21914	graph_place_read	"Reading this place of the graph through a path is not written yet."	list	Reading this place of the graph through a path is not written yet.
+21921	graph_place_type	"The TYPE of this place of the graph is not written yet."	list	The TYPE of this place of the graph is not written yet.
+22052	graph_place_owner	"The owner of this place of the graph is not found in the graph yet."	list	The owner of this place of the graph is not found in the graph yet.
+22054	graph_place_cell	"A cell of the graph at this place is not written yet."	list	A cell of the graph at this place is not written yet.
+22067	the field is a declaration that is not one record	0	sentence key	the field is a declaration that is not one record
+22069	graph_place_none	"A place of the graph with no value and no TYPE is not written yet."	list	A place of the graph with no value and no TYPE is not written yet.
+22072	graph_place_read	"Reading this place of the graph through a path is not written yet."	list	Reading this place of the graph through a path is not written yet.
+22093	graph_place_type	"The TYPE of this place of the graph is not written yet."	list	The TYPE of this place of the graph is not written yet.
+22124	graph_place_read	"Reading this place of the graph through a path is not written yet."	list	Reading this place of the graph through a path is not written yet.
+22334	throws list (a list that copies itself)	0	sentence key	throws list (a list that copies itself)
+22384	throws list (what is copied is no list and no method of the program)	0	sentence key	throws list (what is copied is no list and no method of the program)
+22400	throws list	0	sentence key	throws list
+22696	throws payload (one failure with values of different TYPEs in one group)	0	sentence key	throws payload (one failure with values of different TYPEs in one group)
+22898	throws payload (a value of another TYPE than its place)	0	sentence key	throws payload (a value of another TYPE than its place)
+22946	throws payload (a place of a catch whose TYPE is not told)	0	sentence key	throws payload (a place of a catch whose TYPE is not told)
+22978	throws payload (a value given by name, or one whose TYPE is not told)	0	sentence key	throws payload (a value given by name, or one whose TYPE is not told)
+22983	throws payload (one failure with values of different TYPEs in one group)	0	sentence key	throws payload (one failure with values of different TYPEs in one group)
+23085	throws expression (a call that can fail where the expression may leave it uncomputed)	0	sentence key	throws expression (a call that can fail where the expression may leave it uncomputed)
+23133	throws expression (a call that can fail in the condition of a loop)	0	sentence key	throws expression (a call that can fail in the condition of a loop)
+23206	graph_place_read	"Reading this place of the graph through a path is not written yet."	list	Reading this place of the graph through a path is not written yet.
+23283	graph_place_read	"Reading this place of the graph through a path is not written yet."	list	Reading this place of the graph through a path is not written yet.
+23564	throws entry (a method that declares failures as an entry of the unit)	0	sentence key	throws entry (a method that declares failures as an entry of the unit)
+23567	throws expression (a call that can fail inside a larger expression)	0	sentence key	throws expression (a call that can fail inside a larger expression)
+23569	throws expression (two calls that can fail in one value)	0	sentence key	throws expression (two calls that can fail in one value)
+23615	throws entry (a call that can fail in the code of the root)	0	sentence key	throws entry (a call that can fail in the code of the root)
+23643	throws expression (a value whose TYPE is not told)	0	sentence key	throws expression (a value whose TYPE is not told)
+23727	throws entry (throw in the code of the root)	0	sentence key	throws entry (throw in the code of the root)
+23729	throw (one failure with its values)	0	sentence key	throw (one failure with its values)
+23733	throw (one failure with its values)	0	sentence key	throw (one failure with its values)
+23739	a throw: that leaves a piece has no flag of its writer	0	sentence key	a throw: that leaves a piece has no flag of its writer
+23744	no memory for the throws of pieces	0	sentence key	no memory for the throws of pieces
+23747	no memory for the throws of pieces	0	sentence key	no memory for the throws of pieces
+23756	throw: with values in a piece (slice 1)	0	sentence key	throw: with values in a piece (slice 1)
+23781	throws entry (catch in the code of the root)	0	sentence key	throws entry (catch in the code of the root)
+23796	throws payload (a place of a catch for the values of a failure)	0	sentence key	throws payload (a place of a catch for the values of a failure)
+23834	throws list (throws in a nested block)	0	sentence key	throws list (throws in a nested block)
+23890	post (a part of it that the book does not name, or one written twice)	0	sentence key	post (a part of it that the book does not name, or one written twice)
+23968	post (a timeout other than `ms: time`)	0	sentence key	post (a timeout other than `ms: time`)
+23978	post (a timeout other than `ms: time`)	0	sentence key	post (a timeout other than `ms: time`)
+23990	post (a timeout with no number)	0	sentence key	post (a timeout with no number)
+24040	post (the kernel of the program has no Exchange)	0	sentence key	post (the kernel of the program has no Exchange)
+24079	post (a row that is no path to a method)	0	sentence key	post (a row that is no path to a method)
+24096	post (a method that stands in no group of the Thread's graph)	0	sentence key	post (a method that stands in no group of the Thread's graph)
+24105	post (a step of the path that is no name)	0	sentence key	post (a step of the path that is no name)
+24112	post (an answer by a path that does not begin at the root)	0	sentence key	post (an answer by a path that does not begin at the root)
+24137	post (a named actual of this form)	0	sentence key	post (a named actual of this form)
+24171	post (an actual of this TYPE)	0	sentence key	post (an actual of this TYPE)

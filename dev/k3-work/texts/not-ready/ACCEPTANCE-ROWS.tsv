@@ -1,0 +1,4 @@
+# case	test file	entry	expected exit	note
+not_ready	not_ready.lm2	NotReady\run	0	right programs that name a place with no value and do not read it
+not_ready_later	not_ready_later.lm2	NotReadyLaterCase\run	16	a declared value that reads a place declared after it, which the call leaves out: the program stops by words
+translate_not_ready	translate_not_ready.lm2	TranslateNotReady\run	0	a place with no value that every run reads is refused by words, through a call by a path too

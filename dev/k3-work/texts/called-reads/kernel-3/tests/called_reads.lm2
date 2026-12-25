@@ -1,5 +1,5 @@
 # A PLACE WHOSE DECLARED VALUE IS A CALL, AND WHO READS IT (25 December 2026): the value is computed at the head of a method where the method, or a method it calls by a path, `P\read()`, reads the place. Before
-# this the calls by a path were not looked into, and a right program read 0 in silence. The number of the case that failed, 0 where all are right; the refusals: translate_called_reads
+# this the calls by a path were not looked into, and a right program read 0 in silence. The number of the case that failed, 0 where all are right
 CalledReadsC:
     r :int P\other()
     P:
@@ -104,6 +104,18 @@ CalledReadsL:
             got :int P\read()
             return: got
         return: 0
+CalledReadsF:
+    k :int 0
+    r :int P\pick()
+    P:
+        return: int
+        pick:
+            if: k = 0
+                return: 4
+            return: r
+    return: int
+    go:
+        return: r
 CalledReads:
     return: int
     run:
@@ -131,5 +143,8 @@ CalledReads:
         # the call stands in a branch
         if: CalledReadsL\go() != 7
             return: 8
+        # the place is named by the method that gives its value, under a condition that does not hold: not read
+        if: CalledReadsF\go() != 4
+            return: 9
         return: 0
 end: CalledReads

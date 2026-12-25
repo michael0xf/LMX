@@ -1,4 +1,4 @@
-# apply.py KERNELFOLDER: what a method reads through the methods it calls by a path, and a declared value that needs its own place. walk.lm2 and layout.lm2, by words; over 207 and own-initial
+# apply.py KERNELFOLDER: what a method reads through the methods it calls by a path. walk.lm2 and layout.lm2, by words; over 207, with own-initial or without it
 import sys,os
 F=sys.argv[1]; T={}; N={}
 def lay(f,o,w):
@@ -6,8 +6,6 @@ def lay(f,o,w):
     assert T[f].count(o)==1,(f,T[f].count(o),o[:100]); T[f]=T[f].replace(o,w); N[f]+=1
 lay('layout.lm2','''            reads_depth :size_t
 ''','''            reads_depth :size_t
-            # 1 where the question is whether a method surely reads the place: a local of the same spelling is no read then
-            reads_sure :int
             # the group whose place is asked for; 0 where the look goes no farther than the methods of the group being written (an input with no value)
             reads_owner :@KernelLmx
 ''')
@@ -126,9 +124,6 @@ lay('walk.lm2','''        state_method_reads_to_int:
                     state\\found := kept_found
                     if: nearer != 0
                         return: 0
-                # a local of the same spelling is no read where the question must be sure
-                if: state\\reads_sure != 0 && Walk\\state_name_node_size_to_int\\declares(state name called called 0U) != 0
-                    return: 0
                 return: 1
         ---
         state_method_reads_to_int:
@@ -144,35 +139,5 @@ lay('walk.lm2','''                state\\reads_ring[0] := (cast: (@) node)
 lay('walk.lm2','''                            later_value :@@ Walk\\state_default_to_ref\\value(state state\\want_cell)
 ''','''                            later_value :@@ Walk\\state_default_to_ref\\value(state state\\want_cell)
                             state\\reads_owner := holder
-''')
-# a declared value that surely needs its own place, or a place computed after it
-lay('walk.lm2','''                    if: computed != 0 && ((wanted_bits >> index) & 1U) != 0U
-''','''                    if: computed != 0 && ((wanted_bits >> index) & 1U) != 0U
-                        needy :size_t index
-                        while: needy < count
-                            state\\want_at := needy
-                            Walk\\state_places_restore\\restore(state places_list needy)
-                            needy_name :@KernelLmx state\\want_name
-                            needy_value :@@ 0
-                            if: state\\want_cell != 0
-                                needy_value := Walk\\state_default_to_ref\\value(state state\\want_cell)
-                            state\\want_on := 0
-                            state\\want_name := 0
-                            state\\reads_depth := 0U
-                            if: Walk\\state_to_int\\reads_place(state) != 0
-                                return: 2
-                            state\\reads_ring[0] := (cast: (@) holder)
-                            state\\reads_owner := holder
-                            state\\reads_depth := 1U
-                            state\\reads_sure := 1
-                            named_there :int 0
-                            if: needy_value != 0 && needy_name != 0
-                                named_there := Walk\\state_reads_to_int\\cell(state computed needy_name 0)
-                            state\\reads_sure := 0
-                            state\\reads_depth := 0U
-                            if: named_there != 0
-                                state\\wanted := needy_name
-                                return: Walk\\state_rule_to_int\\refuse(state "the declared value of a place needs that place before it has a value")
-                            needy := needy + 1U
 ''')
 for f in T: open(os.path.join(F,f),'w',encoding='utf-8').write(T[f]); print(f,N[f])

@@ -1,0 +1,54 @@
+# RIGHT PROGRAMS THAT NAME A PLACE WITH NO VALUE AND DO NOT READ IT (25 December 2026): none is refused. The number of the case that failed, 0 where all are right
+NotReadyLater:
+    q :int P\read()
+    r :int F\seven()
+    F:
+        return: int
+        seven:
+            return: 7
+    P:
+        return: int
+        read:
+            return: r
+    return: int
+    go:
+        return: q * 10 + r
+NotReadyInputs:
+    int: unit holder
+    return: int
+    line:
+        return: int
+        write:
+            return: holder
+    maybe:
+        return: int
+        write:
+            if: unit = 3
+                return: holder
+            return: 6
+    text:
+        return: line\write()
+    other:
+        return: maybe\write()
+    set:
+        holder := 8
+        return: line\write()
+    and:
+        return: unit = 9 && line\write()
+NotReady:
+    return: int
+    run:
+        # a place declared after the one whose value reads it, given by the call
+        if: NotReadyLater\go(r := 3) != 33
+            return: 1
+        # an input with no value named under a condition that does not hold
+        if: NotReadyInputs\other(unit := 2) != 6
+            return: 2
+        # the input is written before the method that reads it is called
+        if: NotReadyInputs\set() != 8
+            return: 3
+        # the right part of && is not computed
+        if: NotReadyInputs\and(unit := 1) != 0
+            return: 4
+        return: 0
+end: NotReady

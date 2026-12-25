@@ -1,3 +1,2 @@
 # case	test file	entry	expected exit	note
 called_reads	called_reads.lm2	CalledReads\run	0	a declared value given by a call is computed where a method called by a path reads the place
-translate_called_reads	translate_called_reads.lm2	TranslateCalledReads\run	0	a declared value that needs its own place, or a later one, is refused by words

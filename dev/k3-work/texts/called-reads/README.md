@@ -16,11 +16,10 @@ gave 0 compiled and 7 interpreted. The declared value of `r` is computed at the 
 
 `apply.py KERNELFOLDER`, walk.lm2 and layout.lm2, by words:
 1. The method called is found by the words of the call, from the method where the call stands, in the group or in any group inside it. A nearer place of the name is another place; an input that the call itself gives, by its label or by its position, is no read of the caller's.
-2. A declared value that surely needs its own place, or a place of the group computed after it, is refused by words, as at the top level: «the declared value of a place needs that place before it has a value». Before: 0 in silence. The interpreter says «a declared value is named before it is computed at the call».
 
-Tests: called_reads, eight right programs; translate_called_reads, four refused texts. Each of the twelve was asked of the interpreter: the same answers but one.
+Test: called_reads, nine right programs; each was asked of the interpreter too, the same answers.
 
-THE ONE THAT DIFFERS: the method called reads the place under a condition that does not hold (`if: k = 0`, `return: 4`, then `return: r`). The interpreter gives 4; the translator refuses, for it does not weigh conditions. Such a program was compiled before, and gave 4.
+NOT HERE: a declared value whose call does read its own place, or a place computed after it, still gives 0 in silence; the interpreter stops, «a declared value is named before it is computed at the call». opus, by the book (17.3.4): the program is to stop where the read is reached and not to be refused before. ../not-ready.
 
 NOT EXAMINED: the same shallow look serves another question, whether a call leaves out an input that has NO value and that the method reads. Looking deeper there refuses two calls of the kernel itself (L1Unit\write, `holder`; L1EmitHeader\parts\includes, `unit`). Whether these are faults of the kernel or of the look I have not read; that question keeps its old look.
 

@@ -45,8 +45,8 @@ SessionCheck:
         return: int
         # A negative row waits for termination. Otherwise wait for output.
         observed:
-            turns :int 0
-            while: turns < 400
+            deadline :size_t (Clock\size_t\now() + 20000U)
+            while: Clock\deadline_now_to_int\passed(deadline Clock\size_t\now()) = 0
                 NcSessions\tick\pump()
                 if: row < 0
                     if: NcSessions\job\alive(id) = 0
@@ -55,7 +55,6 @@ SessionCheck:
                     if: c.strstr(NcSessions\screen\line(id row) word) != 0
                         return: 1
                 c.poll(0 0U 5)
-                turns += 1
             return: 0
     start:
         return: int

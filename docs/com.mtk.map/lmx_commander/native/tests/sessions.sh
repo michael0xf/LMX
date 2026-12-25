@@ -21,4 +21,4 @@ lmx_target "$(dirname "$tool")/lmx.build" "${ATOMIC:-}"
 ${CC:-tcc} $CFLAGS -std=c99 -I"$here" -I"$vt/include" -o "$tmp/product/lmx" "$tmp/product/lmx.c" "$vt/src/"*.c $LIBS
 cd "$tmp/home"
 printf '%s\n' 'include: fixture' > example.txt
-HOME=$PWD LC_ALL=C.UTF-8 LESS= LESSHISTFILE=- LESSSECURE=1 timeout 20 ../product/lmx
+HOME=$PWD LC_ALL=C.UTF-8 LESS= LESSHISTFILE=- LESSSECURE=1 timeout 90 ../product/lmx

@@ -9,6 +9,7 @@
 
 Записи журнала:
 
+- 25 декабря — [тело, запущенное со своим графом, читает этот граф](2026-12-25-body-bound-to-a-graph-reads-the-graph.md)
 - 25 декабря — [подключённый файл сам и есть Structure, её имя — имя файла](2026-12-25-included-file-is-the-root.md)
 - 25 декабря — [элемент Structure по индексу — это адрес](2026-12-25-element-by-index-is-an-address.md)
 - 25 декабря — [пакет пишется с точкой, и закрыть его нельзя](2026-12-25-package-with-the-dot-is-never-hidden.md)

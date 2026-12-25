@@ -1,0 +1,22 @@
+item	file:line	method	fact	recorded for every call	taken addresses included
+1	walk.lm2:255-305	state_to_int > reached	records the callee in state.reach (list), with its bound TYPE, found by a hash table of the callee address; returns 1 where places are short (258); records only when state.flat != 0 and state.callee != 0 (260-261); a repeated callee+bound is not recorded twice (284-290)	no: only in the flat route (state.flat); other calls return before the record	see the callers below
+1	layout.lm2:1169-1178	WalkState.reach, reach_count, reach_room, reach_table, reach_slots	the fields of that record	-	-
+1	walk.lm2:19496	path_name (19452) > ... > reached	a callee written in a flat path is recorded after its marks (19496)	yes, where the path reaches this line in the flat route	no
+1	walk.lm2:20218-20221	path (20106) > method_ref	a call through a method value (graph cell method_ref) is recorded only if state_entry_to_int\kept(callee) != 0 (20218); otherwise the call goes by its name (20224) and is not recorded	no: only kept entries	yes, only the kept ones
+1	walk.lm2:9650-9657	state_made_to_int > all	a method held in a group (not a leaf: holds_method = 0) is recorded as the callee	yes, for each such method	n/a (group members)
+1	unit.lm2:87, 620, 819	unit (entries, segments, os: branches)	the unit records the callee where it names an entry (87), the segments of a path (620), the paired branch of an os: method (819)	per those routes	n/a
+1	interpreter_numbers.lm2:458	state_root_module_pairs_count_to_int > kept	reads the record (Walk.state_to_int.reached(state) != 0)	-	-
+1	walk.lm2:20847 (state_made_to_int.reached at 9629)	bind_write (20808) / state_made_to_int (9625)	a different record: the actuals of the thread letters (made), not state.reach	-	-
+2	walk.lm2:20215-20222	path > method_ref	a call by address: state.callee := graph_cell.method_ref; the call is written by name when the entry is kept (20218) or named by its path (20224)	no: see 1	yes when kept
+2	walk.lm2:12526	state_slot_out_to_int > path	the method reference that is hidden is refused (method_ref_hidden); a value of method_ref is set at 12535	-	-
+2	walk.lm2:17286, 17303	state_step_out_to_int > advance	call_method (else) and call_callable are refused forms of a call through a step	-	-
+3	layout.lm2:1147	WalkState.method, group	the method being written and its group (state.method is the current method; state.callee is the method the last call named, not the one being written)	-	-
+3	unit.lm2:78-84	arena_state_root_to_out region (unit.lm2:395 onward)	R0: state.r0 := 1 and state.code_root := top (78-79); a Structure with no name: state.r0 := 1, code_root := entry (83-84)	-	-
+3	unit.lm2:642	(R0 head)	state.method := state.code_root; state.group := 0 (for R0)	-	-
+3	unit.lm2:870, 1540	unit (method lists)	state.method := node (870) and state.method := code (1540) for a method being written	-	-
+3	walk.lm2:2404, 2410, 9754, 11063, 11098, 11861, 11867, 15522, 15531, 18558, 18564, 19968, 19970	walk (saves and restores of state.method)	the method is saved and restored around nested writing (kept_method) and set to the block or the named block	-	-
+3	walk.lm2:3447, 3465, 10305, 10325	walk	state.r0 is cleared and restored around some walks (r0 := 0 then kept_r0)	-	-
+4	seed/linux/lmx.c:96585	l_R0_R0_R0_7a5ce66f2a3ebaf7 (lmx.c:96553)	the written R0 calls l_Stub_again_turn(graph read, thread) inside the setjmp branch; the graph read is Records.owner_index_to_ref_read(owner_index_to_ref_read(owner_index_to_ref_read(lm0_graph, 653U), 0U), 9U); lm0_graph = Thread.item_to_ref_lmx_graph(thread) (lmx.c:96554)	-	-
+4	unit.lm2:494-497	arena_state_root_to_out (unit.lm2:395)	state.callee := again; the call is written by named_path (495-497); the other turn calls are another (490), landing (480), finish (498)	-	-
+4	lmx-dev/kernel-3/kernel/stub.lm2:69-73	again (69), turn (72), another (73)	the L2 Stub method: again:/turn: with Stub\another\turn(thread) at 73; the L2 does not write the call in R0	-	-
+4	(not found)	build/, build2/, seed/, lmx-dev/kernel-3/	the number 567U of the message is not in the tracked seed (no match for 567U) nor in build/ or build2/; the seed has 653U (line 96585)	-	-

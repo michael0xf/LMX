@@ -12,4 +12,4 @@ sljit_int: 110 before, 0 after, on macOS. sljit_wide: 0. No other refusal stood 
 
 WHAT COUNT.md OF ../handed HAD NOT SEEN: these two rows were «not built» in it, for want of sljitLir.c, and I did not follow them up.
 
-PROOF (RP14): running, not ended.
+PROOF (RP14, macOS, 25 December, over 167b64bda by the short way, with called-reads, not-ready, top-rows, handed, element-type, mac-sonnet's lists-groups laid in this order, then this): generations equal, C 86b19f6a70b12c4d; the C of main by the two tools the same byte for byte; 97 cases asked, 97 passed. sljit_int and sljit_wide are not among them: they were run apart, by the long way, with their package.

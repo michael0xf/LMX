@@ -1,8 +1,14 @@
-# `import: @db.sqlite\code`: a path one step past the package's Structure
+# `import: @K\G`: an address two steps deep; what G holds stands bare. (A method of a PACKAGE called bare after such an import is not written by the translator: «call_method».)
+ImportAtDeepK:
+    return: int
+    G:
+        return: int
+        H:
+            return: int
+            m:
+                return: 7
 ImportAtDeep:
-    import: @db.sqlite\code
+    import: @ImportAtDeepK\G
     return: int
     run:
-        if: ok() != 0 || row() != 100
-            return: 1
-        return: 0
+        return: H\m() - 7

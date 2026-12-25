@@ -87,13 +87,13 @@ edit('docs/com.mtk.map/http/app/check/build.sh', [
     ('for module in ${MODULES:-', 'for module in ${MODULES-'),
     ('''for package in ${EXTRA_PACKAGES:-}; do
     cp "$ROOT/lmx-dev/libraries/$package/"*.lm2 "$OUT/src/modules/" || exit 2
-''', '''# a package of one file, named as its folder, is read as the Structure of that name: it keeps a folder of its own under modules/
+''', '''# a package of one file, named as its folder, is read as the Structure of that name: it keeps a folder of its own under src/
 own=
 for package in ${EXTRA_PACKAGES:-}; do
     from=$ROOT/lmx-dev/libraries/$package
     if [ "$(echo "$from"/*.lm2)" = "$from/$package.lm2" ]; then
-        mkdir -p "$OUT/src/modules/$package" && cp "$from/$package.lm2" "$OUT/src/modules/$package/" || exit 2
-        own="$own modules/$package"
+        mkdir -p "$OUT/src/$package" && cp "$from/$package.lm2" "$OUT/src/$package/" || exit 2
+        own="$own $package"
         continue
     fi
     cp "$from/"*.lm2 "$OUT/src/modules/" || exit 2
@@ -114,16 +114,24 @@ edit('tools/astra_mcp/native/build.sh', [
     ('lmx-dev/libraries/catalogue/catalogue_store.lm2 ', ''), ('EXTRA_PACKAGES="db"', 'EXTRA_PACKAGES="db catalogue"')])
 edit('tools/lmx_dev/target_row.sh', [('"$lmx_module/catalogue_store.lm2"', '"$lmx_module/catalogue.lm2"')])
 edit('lmx-dev/libraries/catalogue/small/publication.sh', [('lmx-dev/libraries/catalogue/catalogue_store.lm2', 'lmx-dev/libraries/catalogue/catalogue.lm2')])
-# THE VIEW OF THE CATALOGUE: a package stands in src/modules/NAME/NAME.lm2 and its methods are shown as a program writes them, the first step the dot (`db.sqlite\open`,
+# THE VIEW OF THE CATALOGUE: a package stands in src/NAME/NAME.lm2 and its methods are shown as a program writes them, the first step the dot (`db.sqlite\open`,
 # `door.answered`); a module of the program keeps its `\`
 FIRST = "substr(path,1,instr(path,char(92))-1)"
-NAMED = "substr(path,13,instr(substr(path,13),'/')-1)"
+NAMED = "substr(path,5,instr(substr(path,5),'/')-1)"
 edit('lmx-dev/libraries/catalogue/catalogue.lm2', [
-    ('if: c.strcmp(@path[0] "src/modules") = 0\n', 'if: c.strcmp(@path[0] "src/modules") = 0 || c.strncmp(@path[0] "src/modules/" 12U) = 0\n'),
+    # every folder of src/ but tests/ is listed; what may stand in it is said by the gate below
+    ('''                if: c.strcmp(@path[0] "src/modules") = 0
+                    bad := catalogue\\listed\\tree(db @path[0] statement)
+                else:
+                    if: c.strcmp(@path[0] "src/tests") != 0
+                        bad := 1
+                continue''', '''                if: c.strcmp(@path[0] "src/tests") != 0
+                    bad := catalogue\\listed\\tree(db @path[0] statement)
+                continue'''),
     ("substr(path,13,length(path)-16) not glob '*[^A-Za-z0-9_]*')",
-     "substr(path,13,length(path)-16) not glob '*[^A-Za-z0-9_]*') or (path glob 'src/modules/[A-Za-z_]*/*.lm2' and " + NAMED + " not glob '*[^A-Za-z0-9_]*' and path='src/modules/'||" + NAMED + "||'/'||" + NAMED + "||'.lm2')"),
+     "substr(path,13,length(path)-16) not glob '*[^A-Za-z0-9_]*') or (path glob 'src/[A-Za-z_]*/*.lm2' and " + NAMED + " not glob '*[^A-Za-z0-9_]*' and path='src/'||" + NAMED + "||'/'||" + NAMED + "||'.lm2')"),
     ("insert into pub.method select number, path from method where",
-     "insert into pub.method select number, case when " + FIRST + " in (select c.name from cell c join stood s on s.number=c.file where s.relative='src/modules/'||c.name||'/'||c.name||'.lm2') then "
+     "insert into pub.method select number, case when " + FIRST + " in (select c.name from cell c join stood s on s.number=c.file where s.relative='src/'||c.name||'/'||c.name||'.lm2') then "
      + FIRST + "||'.'||substr(path,instr(path,char(92))+1) else path end from method where")])
 print('changed: %d' % len(changed))
 for c in changed:

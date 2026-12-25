@@ -1,0 +1,4 @@
+kw_bare	../programs/kw_bare.lm2	KwBare\run	refused:15	not written yet: path_level status (the write under immutable by the backslash path is not reached)
+kw_bare_compound	../programs/kw_bare_compound.lm2	KwBareCompound\run	refused:15	not written yet: path_level status (the compound write under immutable by the backslash path is not reached)
+bare_thread_path	../programs/bare_thread_path.lm2	BareThreadPath\run	refused:15	not written yet: path_level status (the bare path to a kernel group is not reached)
+bigint_into_pointer	bigint_into_pointer.lm2	BigintIntoPointer\run	refused:15	not written yet: a view is taken of a Structure or an Array 0 (the admission through the conversion table is not reached)

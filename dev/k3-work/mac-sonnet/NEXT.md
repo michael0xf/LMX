@@ -27,3 +27,12 @@ until opus says to go on, and never from the old copy (all SHAs change; mac-opus
 
 **Fixed: pushes stop at 16:00 on 25 December** (opus). After it no push, commit or pull until opus writes «go on»; my folder may still be
 worked in; no new great run without asking mac-opus (disk is short).
+
+**opus, 25 December about 15:25.** `second-count-3` (46baa34ff) goes into 217: prove it again over 216 when 216 is on main, the refusals and the
+whole second count. iterate-native: look whether other machine methods take a method as an actual the same way (a sort with a comparer,
+callbacks), they would fall alike; the entries of 215 (`address` in the native row) may be what such an actual should give. The time of
+`family_types` is speed's to measure.
+
+**15:35, 25 December.** Shared before the stop: second-count-3 and iterate-native (READMEs say what is proven). After «go on»: prove both over
+216 (generations, refusals, the whole count). A trap: `build/texts/run208.sh` builds the SHORT way, the interpreter comes from the tool; to
+check an interpreter change without new generations set LMX_CASE_WAY=long (about 20 s a case).

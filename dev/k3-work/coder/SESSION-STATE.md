@@ -82,3 +82,9 @@ THE SWITCH OVER 216 IS IN kernel/ (walk, builder, layout; over main db1799ad2, u
 
 ## 25 December, 17:42 — GREEN: the switch over 216 (kernel/walk, builder, layout of this folder; over db1799ad2)
 Kernel C of plain 216 byte-equal; generations 2 = 3; calls of one translation 2322.7 -> 2357.8 million (+1.5%); 216 table whole 958 rows: 851 translated, 107 refused as told, other 0; F vs translator mismatches 0 of 8.5M asks, list-vs-scan 0 of 135386 (count-f/proof-216.txt; the counter's F lacked the last three place-and-cache edits, which the byte-equal C covers). The builder does not call F yet (fable_pc's mandatory programs first).
+
+## 25 December, 17:46 — 217
+Opus lays b94e0c6bdf into 218 (217 has three walk shares my proof did not see). Seams on join217 (C:/Nyasha_Planet/worktrees/join217, copy in /tmp/k3-coder-t217/plain with tsv217, 981 rows): none. `(i)name` in 217 selects a PLACE by its own search (state_into_to_int find); no new Structure lookups — F untouched. Running: sw217.sh (generations, C, calls), go217.sh (table count; ~19:15). When 217 is on main: share over it at once. After that: the builder calls F (item 26; mac-numbers' import/include stand on it). Open: the source cache never stores (kept 0 calls) — found() 1.07M calls stay.
+
+## 25 December, 18:06
+The source memo mended (a failed search is kept too; fable_pc's caveat in the comment: a BUILDER's pass keeps no failure or drops its lists at any growth). Over 216: kernel C byte-equal, generations equal, calls 2323.3 -> 2312.7 million (-0.45%: cheaper than today's). kernel/builder.lm2 of this folder is it (walk, layout unchanged). Over 217 (join217 copy): C byte-equal, generations equal, +1.1% (without the memo mend); table count running (~19:00). Then: 217 version of the mend proven, share over 217 when it is on main.

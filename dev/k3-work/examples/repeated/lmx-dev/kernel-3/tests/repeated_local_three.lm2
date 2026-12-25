@@ -1,0 +1,13 @@
+include: "<stddef.h>"
+
+# three locals a of two TYPEs, one in a block: the third is chosen by (2)a: 39
+REPEATED_LOCAL_THREE:
+    import: @layout
+    return: int
+    run:
+        a :int 1
+        a :char 'x'
+        int: a := 4
+        (2)a := (2)a + 5
+        (0)a := (0)a + 2
+        return: (0)a * 10 + (2)a

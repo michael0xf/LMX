@@ -1,238 +1,238 @@
 word	list_line	status	detail
-address	18366	held-key	key address at line 18488 / The address of a place (`@place`) in this position is not written yet.
-arms	12746	held-key	key arms at line 12868 / A `?:` whose two arms have different scalar types is not written yet.
-array	12573	held-key	key array at line 12676 / An operator applied to a whole Array is not written yet.
-array	12666	held-key	key array at line 12788 / An operator applied to a whole Array is not written yet.
-array	12698	held-key	key array at line 12820 / This Array operation is not written yet.
-array	12724	held-key	key array at line 12846 / An operator applied to a whole Array is not written yet.
-array_element	1783	held-key	key array_element at line 1784 / An element of an Array written in a list is not written yet in this position.
-array_element	6822	held-key	key array_element at line 6825 / An element of an Array written in a list is not written yet in this position.
-array_element_type	1773	held-key	key array_element_type at line 1774 / An Array whose element TYPE is not a Structure or a pointer is not written yet in this declaration.
-array_element_type	6752	held-key	key array_element_type at line 6755 / An Array whose element TYPE is not a Structure or a pointer is not written yet in this declaration.
-array_element_type	6762	held-key	key array_element_type at line 6765 / An Array whose element TYPE is not a Structure or a pointer is not written yet in this declaration.
-array_extent	7085	held-key	key array_extent at line 7088 / An axis whose extent is a computed value is not written yet here.
-array_form	3879	held-key	key array_form at line 3880 / This form of Array declaration is not written yet.
-array_form	6727	held-key	key array_form at line 6730 / This form of Array declaration is not written yet.
-array_form	6732	held-key	key array_form at line 6735 / This form of Array declaration is not written yet.
-array_form	19406	held-key	key array_form at line 19528 / This form of Array declaration is not written yet.
-array_library	6735	held-key	key array_library at line 6738 / The canonical type of this Array is not written yet.
-array_library_array	1352	held-key	key array_library_array at line 1353 / Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of
-array_library_array	1427	held-key	key array_library_array at line 1428 / Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of
-array_library_array	1618	held-key	key array_library_array at line 1619 / Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of
-array_library_array	1693	held-key	key array_library_array at line 1694 / Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of
-array_library_array	1735	held-key	key array_library_array at line 1736 / Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of
-array_library_array	1804	held-key	key array_library_array at line 1805 / Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of
-array_library_array	2119	held-key	key array_library_array at line 2120 / Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of
-array_library_array	3875	held-key	key array_library_array at line 3876 / Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of
-array_library_array	3884	held-key	key array_library_array at line 3885 / Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of
-array_library_array	6777	held-key	key array_library_open at line 6779 / Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of
-array_library_array	6961	held-key	key array_library_array at line 6964 / Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of
-array_library_array	7130	held-key	key array_library_array at line 7133 / Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of
-array_library_array	7168	held-key	key array_library_array at line 7171 / Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of
-array_library_array	7179	held-key	key array_library_array at line 7182 / Copying or building this Array needs an Array routine that the translator does not yet write for this shape (the copy of
-array_library_axes	6772	ambiguous	array_library_axes / list line 6772 / if: axes_call = 0 x2
-array_library_fill	7149	held-key	key array_library_fill at line 7152 / This Array routine (axes, fill, known extent or opening) is not written yet for this declaration.
-array_library_known	6774	held-key	key array_library_known at line 6777 / This Array routine (axes, fill, known extent or opening) is not written yet for this declaration.
-array_library_open	6776	held-key	key array_library_open at line 6779 / This Array routine (axes, fill, known extent or opening) is not written yet for this declaration.
-array_of_structure	8313	ambiguous	array_of_structure / list line 8313 / if: LowerOut\text_char_to_int\put(text '\n') != 0 x5
-autofill_formal	20940	held-key	key autofill_formal at line 21130 / A formal input with no name is not filled yet.
-block_member	8088	held-key	key block_member at line 8093 / A block member written without a label is not written yet.
-call_callable	17303	held-key	key call_callable at line 17425 / A call of a callable reached by a step is not written yet in this position.
-call_method	17286	ambiguous	call_method / list line 17286 / else: x6
-call_parent	12214	held-key	key call_parent at line 12317 / A call whose lexical parent is needed here is not written yet.
-call_parent	12227	held-key	key call_parent at line 12330 / A call whose lexical parent is needed here is not written yet.
-call_result	17327	held-key	key call_result at line 17449 / Steps taken from the result of a call (a field behind a returned value) are not written yet.
-call_result	17494	held-key	key call_result at line 17616 / Steps taken from the result of a call (a field behind a returned value) are not written yet.
-call_target	19261	held-key	key call_target at line 19383 / A call whose target is not set here is not written yet.
-call_target	19523	held-key	key call_target at line 19645 / A call whose target is not set here is not written yet.
-call_type	12186	held-key	key call_type at line 12289 / The TYPE of this call's result is not written yet in this position.
-call_type	12205	held-key	key call_type at line 12308 / The TYPE of this call's result is not written yet in this position.
-call_type	18820	held-key	key call_type at line 18942 / The TYPE of this call's result is not written yet in this position.
-call_type	18839	held-key	key call_type at line 18961 / The TYPE of this call's result is not written yet in this position.
-cast	12282	held-key	key cast at line 12385 / A cast of this form is not written yet.
-cast	12286	held-key	key cast at line 12389 / A cast of this form is not written yet.
-cast	12296	held-key	key cast at line 12399 / A cast of this form is not written yet.
-cast_type	18949	held-key	key cast_type at line 19071 / The TYPE named by this cast is not written yet.
-cast_type_spelling	18967	held-key	key cast_type_spelling at line 19089 / A TYPE of this cast has no spelling in the output yet.
-condition	7882	ambiguous	condition / list line 7882 / if: length(body) = 0U x2
-context_address	12524	ambiguous	context_address / list line 12524 / if: contextual != 0 x2
-context_chain	9148	held-key	key context_chain at line 9172 / A chain of contexts (a name taken from an outer caller through several calls) is not written yet.
-context_member	9975	held-key	key context_member at line 9999 / A member of a context used as a name is not written yet.
-context_member	10610	held-key	key context_member at line 10634 / A member of a context used as a name is not written yet.
-context_spelling	9903	held-key	key context_spelling at line 9927 / A context name written in this form is not written yet.
-context_spelling	9984	held-key	key context_spelling at line 10008 / A context name written in this form is not written yet.
-context_spelling	10626	held-key	key context_spelling at line 10650 / A context name written in this form is not written yet.
-context_type	6643	held-key	key context_type at line 6646 / The TYPE of a context name is not written yet here.
-context_type	9150	held-key	key context_type at line 9174 / The TYPE of a context name is not written yet here.
-context_type	9172	held-key	key context_type at line 9196 / The TYPE of a context name is not written yet here.
-declaration	11638	placed	line 11736 / old a declaration handed to a call is the piece it calls / new This single declaration is not written yet in this position.
-declaration	11640	ambiguous	declaration / list line 11640 / if: field = Printer\field\declaration x2
-declaration	11682	held-key	key declaration at line 11782 / A declaration written as a value in this position is not written yet.
-declaration	18430	held-key	key declaration at line 18552 / A declaration written as a value in this position is not written yet.
-declaration_form	8191	held-key	key declaration_form at line 8196 / A declaration written with this few parts is not written yet.
-declaration_head	8314	ambiguous	declaration_head / list line 8314 / if: LowerOut\text_char_to_int\put(text '\n') != 0 x5
-declaration_name	8195	held-key	key declaration_name at line 8200 / A declaration with no name here is not written yet.
-depth	2248	held-key	key depth at line 2249 / A depth or index path that names no place of the graph is not written yet.
-depth	6590	held-key	key depth at line 6593 / A depth or index path that names no place of the graph is not written yet.
-depth	12028	held-key	key depth at line 12131 / Internal limit: the translator's table for depth has no room here (not a form of the language).
-depth	12068	held-key	key depth at line 12171 / Internal limit: the translator's table for depth has no room here (not a form of the language).
-depth	12192	held-key	key depth at line 12295 / Internal limit: the translator's table for depth has no room here (not a form of the language).
-depth	12216	held-key	key depth at line 12319 / Internal limit: the translator's table for depth has no room here (not a form of the language).
-depth	12239	held-key	key depth at line 12342 / Internal limit: the translator's table for depth has no room here (not a form of the language).
-depth	12298	held-key	key depth at line 12401 / Internal limit: the translator's table for depth has no room here (not a form of the language).
-depth	12383	held-key	key depth at line 12486 / The depth modifier (depth:) of a path is not written in this position.
-depth	12399	held-key	key depth at line 12502 / Internal limit: the translator's table for depth has no room here (not a form of the language).
-depth	12565	held-key	key depth at line 12668 / Internal limit: the translator's table for depth has no room here (not a form of the language).
-depth	12655	held-key	key depth at line 12775 / Internal limit: the translator's table for depth has no room here (not a form of the language).
-depth	12678	held-key	key depth at line 12800 / The depth modifier (depth:) of a path is not written in this position.
-depth	12694	held-key	key depth at line 12816 / Internal limit: the translator's table for depth has no room here (not a form of the language).
-depth	12713	held-key	key depth at line 12835 / Internal limit: the translator's table for depth has no room here (not a form of the language).
-depth	17100	held-key	key depth at line 17222 / Internal limit: the translator's table for depth has no room here (not a form of the language).
-depth	17331	held-key	key depth at line 17453 / Internal limit: the translator's table for depth has no room here (not a form of the language).
-depth	17523	held-key	key depth at line 17645 / Internal limit: the translator's table for depth has no room here (not a form of the language).
-depth	19115	held-key	key depth at line 19237 / A depth or index path that names no place of the graph is not written yet.
-depth	19256	held-key	key depth at line 19378 / A depth or index path that names no place of the graph is not written yet.
-depth	20210	held-key	key depth at line 20332 / A depth or index path that names no place of the graph is not written yet.
-depth	20303	held-key	key depth at line 20425 / A depth or index path that names no place of the graph is not written yet.
-dereference	19112	held-key	key dereference at line 19234 / A dereference (postfix `@`) of this path is not written yet.
-entry_lexical	9791	held-key	key entry_lexical at line 9815 / The lexical entry of a block call is not written yet.
-entry_lexical	9795	held-key	key entry_lexical at line 9819 / The lexical entry of a block call is not written yet.
-flat_name	17938	held-key	key flat_name at line 18060 / A name in a one-line (flat) path is not written yet.
-frame_arity	12167	held-key	key frame_arity at line 12270 / A frame call with this number of arguments is not written yet.
-frame_arity	18806	ambiguous	frame_arity / list line 18806 / if: length(holder) != 1U x2
-frame_arity	18853	ambiguous	frame_arity / list line 18853 / if: length(holder) != 1U x2
-frame_call	19060	ambiguous	frame_call / list line 19060 / if: state\flat != 0 x3
-frame_head	8051	ambiguous	frame_head / list line 8051 / if: LowerOut\text_char_to_int\put(text '\n') != 0 x7
-frame_nogroup	11994	held-key	key frame_nogroup at line 12097 / A call whose group of arguments is ambiguous (several groups, none named) is refused: the arguments are not grouped yet.
-frame_unnamed	11937	held-key	key frame_unnamed at line 12040 / A frame with an unnamed operand is not written yet.
-frame_unnamed_text	19062	held-key	key frame_unnamed_text at line 19184 / A frame with an unnamed text operand is not written yet.
-graph_place_cell	21447	held-key	key graph_place_cell at line 21639 / A cell of the graph at this place is not written yet.
-graph_place_none	21462	held-key	key graph_place_none at line 21654 / A place of the graph with no value and no TYPE is not written yet.
-graph_place_owner	21227	held-key	key graph_place_owner at line 21419 / The owner of this place of the graph is not found in the graph yet.
-graph_place_owner	21238	held-key	key graph_place_owner at line 21430 / The owner of this place of the graph is not found in the graph yet.
-graph_place_owner	21445	held-key	key graph_place_owner at line 21637 / The owner of this place of the graph is not found in the graph yet.
-graph_place_read	1985	held-key	key graph_place_read at line 1986 / Reading this place of the graph through a path is not written yet.
-graph_place_read	3164	held-key	key graph_place_read at line 3165 / Reading this place of the graph through a path is not written yet.
-graph_place_read	17896	held-key	key graph_place_read at line 18018 / Reading this place of the graph through a path is not written yet.
-graph_place_read	19972	held-key	key graph_place_read at line 20094 / Reading this place of the graph through a path is not written yet.
-graph_place_read	21231	held-key	key graph_place_read at line 21423 / Reading this place of the graph through a path is not written yet.
-graph_place_read	21307	held-key	key graph_place_read at line 21499 / Reading this place of the graph through a path is not written yet.
-graph_place_read	21465	ambiguous	graph_place_read / list line 21465 / if: read_call = 0 x2
-graph_place_read	21517	held-key	key graph_place_read at line 21709 / Reading this place of the graph through a path is not written yet.
-graph_place_read	22599	held-key	key graph_place_read at line 22791 / Reading this place of the graph through a path is not written yet.
-graph_place_read	22676	held-key	key graph_place_read at line 22868 / Reading this place of the graph through a path is not written yet.
-graph_place_type	3171	held-key	key graph_place_type at line 3172 / The TYPE of this place of the graph is not written yet.
-graph_place_type	21314	held-key	key graph_place_type at line 21506 / The TYPE of this place of the graph is not written yet.
-graph_place_type	21486	held-key	key graph_place_type at line 21678 / The TYPE of this place of the graph is not written yet.
-group_member	2902	ambiguous	group_member / list line 2902 / if: label = 0 x2
-group_of_many	11924	placed	line 12025 / old a group of statements handed to a call is the piece it calls / new A group that holds several values here is not written yet.
-group_of_many	18779	held-key	key group_of_many at line 18901 / A group of several parts used where one operand is expected is not written yet.
-group_place_type	2638	held-key	key group_place_type at line 2639 / A group assignment whose place TYPE cannot be read is not written yet.
-group_place_type	2715	held-key	key group_place_type at line 2716 / A group assignment whose place TYPE cannot be read is not written yet.
-group_place_type	2732	held-key	key group_place_type at line 2733 / A group assignment whose place TYPE cannot be read is not written yet.
-group_place_type	2784	held-key	key group_place_type at line 2785 / A group assignment whose place TYPE cannot be read is not written yet.
-group_place_type	2800	held-key	key group_place_type at line 2801 / A group assignment whose place TYPE cannot be read is not written yet.
-group_place_type	2818	held-key	key group_place_type at line 2819 / A group assignment whose place TYPE cannot be read is not written yet.
-group_place_type	2842	held-key	key group_place_type at line 2843 / A group assignment whose place TYPE cannot be read is not written yet.
-header_type	8726	held-key	key header_type at line 8731 / The TYPE of this method's header or result is not written yet.
-header_type	8770	ambiguous	header_type / list line 8770 / else: x7
-header_type	8782	held-key	key header_type at line 8787 / The TYPE of this method's header or result is not written yet.
-header_type	8805	held-key	key header_type at line 8810 / The TYPE of this method's header or result is not written yet.
-header_type	8823	held-key	key header_type at line 8828 / The TYPE of this method's header or result is not written yet.
-header_type	8954	held-key	key header_type at line 8959 / The TYPE of this method's header or result is not written yet.
-header_type	8992	held-key	key header_type at line 8997 / The TYPE of this method's header or result is not written yet.
-header_type	10733	held-key	key header_type at line 10757 / The TYPE of this method's header or result is not written yet.
-hidden_foreign_type	19893	held-key	key hidden_foreign_type at line 20015 / A foreign TYPE that is hidden from the program is not written yet.
-input_source	19736	ambiguous	input_source / list line 19736 / if: names_seen != 0 x2
-input_source	19762	ambiguous	input_source / list line 19762 / if: LowerOut\text_char_to_int\put(text '0') != 0 x3
-lmx	12583	held-key	key lmx at line 12686 / The TYPE `lmx` (a link) in this operation is not written yet.
-lmx	12668	held-key	key lmx at line 12790 / The TYPE `lmx` (a link) in this operation is not written yet.
-lmx	12726	held-key	key lmx at line 12848 / The TYPE `lmx` (a link) in this operation is not written yet.
-method_entry	12529	held-key	key method_entry at line 12632 / The entry of a method named by a path is not written yet.
-method_ref_hidden	12526	ambiguous	method_ref_hidden / list line 12526 / if: contextual = 0 x2
-name	11775	held-key	key name at line 11878 / A name that is not declared here is not written yet.
-name	11881	held-key	key name at line 11984 / A name that is not declared here is not written yet.
-name	12025	held-key	key name at line 12128 / A name that is not declared here is not written yet.
-name	12362	held-key	key name at line 12465 / A name that is not declared here is not written yet.
-name	18579	held-key	key name at line 18701 / A name that is not declared here is not written yet.
-name_type	11806	held-key	key name_type at line 11909 / A name whose TYPE is not known here is not written yet.
-name_type	18585	held-key	key name_type at line 18707 / A name whose TYPE is not known here is not written yet.
-need_table_closure	9249	held-key	key need_table_closure at line 9273 / The translator's table closure for this graph is not built yet (not a form of the language).
-need_table_nodes	9243	held-key	key need_table_nodes at line 9267 / The translator's table of nodes for this graph is not built yet (not a form of the language).
-need_table_places	9219	held-key	key need_table_places at line 9243 / The translator's table of places for this graph is not built yet (not a form of the language).
-no_local_memory	16085	held-key	key no_local_memory at line 16207 / The translator has no working memory left for this local (not a form of the language).
-operand_comment	18419	held-key	key operand_comment at line 18541 / A comment written as an operand is not written yet.
-operand_depth	18413	held-key	key operand_depth at line 18535 / A depth operand in this position is not written yet.
-operand_disabled	11656	held-key	key operand_disabled at line 11756 / A disabled operand is not written yet in this position.
-operand_disabled	18415	held-key	key operand_disabled at line 18537 / A disabled operand is not written yet in this position.
-operand_field	11657	held-key	key operand_disabled at line 11756 / A field named as an operand is not written yet in this position.
-operand_float	11737	held-key	key operand_float at line 11837 / A floating-point operand is not written yet in this position.
-operand_form	18422	ambiguous	operand_form / list line 18422 / if: field = Printer\field\literal x2
-operand_integer	11761	placed	line 11859 / old a whole number past the widest machine TYPE is a bigint / new An integer operand that is too large for the number table is not written yet.
-operand_literal	18421	ambiguous	operand_literal / list line 18421 / if: field = Printer\field\literal x2
-operand_mark	11652	held-key	key operand_mark at line 11752 / A mark operand (`@` or a similar mark) is not written yet in this position.
-operand_mark	18411	held-key	key operand_mark at line 18533 / A mark operand (`@` or a similar mark) is not written yet in this position.
-operand_noname_characters	11676	held-key	key operand_noname_characters at line 11776 / An unnamed text operand is not written yet.
-operand_noname_record	11679	held-key	key operand_noname_spelling at line 11778 / An unnamed record operand is not written yet.
-operand_noname_spelling	11678	held-key	key operand_noname_spelling at line 11778 / An unnamed spelled operand is not written yet.
-operand_noname_untyped	11673	held-key	key operand_noname_untyped at line 11773 / An unnamed operand without a TYPE is not written yet.
-operand_noname_untyped	11685	held-key	key operand_noname_untyped at line 11785 / An unnamed operand without a TYPE is not written yet.
-operand_row	11732	held-key	key operand_row at line 11832 / A numbered row of this operand (outside rows 1 to 6) is not written yet.
-operand_skip	11654	held-key	key operand_skip at line 11754 / A skipped operand is not written yet in this position.
-operand_skip	18417	held-key	key operand_skip at line 18539 / A skipped operand is not written yet in this position.
-operand_square	18409	held-key	key operand_square at line 18531 / A square operand (an index or an Array) is not written yet in this position.
-operand_square	18611	held-key	key operand_square at line 18733 / A square operand (an index or an Array) is not written yet in this position.
-operand_square	18723	held-key	key operand_square at line 18845 / A square operand (an index or an Array) is not written yet in this position.
-operand_string_mark	11650	held-key	key operand_string_mark at line 11750 / A string mark operand is not written yet in this position.
-path_computed	17076	ambiguous	path_computed / list line 17076 / if: state\named != 0 x2
-path_end	12540	ambiguous	path_end / list line 12540 / else: x2
-path_from_address_of_pointer	12343	held-key	key path_from_address_of_pointer at line 12446 / A path that starts at the address of a pointer is not written yet.
-path_index_element	17547	held-key	key path_index_element at line 17669 / An index of an element of a path is not written yet.
-path_index_held	17540	held-key	key path_index_held at line 17662 / An index of a held value in a path is not written yet.
-path_index_member	17521	held-key	key path_index_member at line 17643 / An index of a member of a path is not written yet.
-path_index_name	17518	held-key	key path_index_name at line 17640 / An index named by a name in a path is not written yet.
-path_level	12462	held-key	key path_level at line 12565 / A path that climbs named levels (a name counted up to a level) is not written yet.
-path_level	16976	held-key	key path_level at line 17098 / A path that climbs named levels (a name counted up to a level) is not written yet.
-path_level	17050	held-key	key path_level at line 17172 / A path that climbs named levels (a name counted up to a level) is not written yet.
-path_level	17058	held-key	key path_level at line 17180 / A path that climbs named levels (a name counted up to a level) is not written yet.
-path_level	17224	held-key	key path_level at line 17346 / A path that climbs named levels (a name counted up to a level) is not written yet.
-path_noname	17068	held-key	key path_noname at line 17190 / An unnamed path step is not written yet.
-path_noname	17072	held-key	key path_noname at line 17194 / An unnamed path step is not written yet.
-path_other	17247	held-key	key path_other at line 17369 / This kind of path step is not written yet.
-path_step	20280	held-key	key path_step at line 20402 / This path step is not written yet.
-path_step	20293	held-key	key path_step at line 20415 / This path step is not written yet.
-path_use	11951	held-key	key path_use at line 12054 / A path used in this way is not written yet.
-path_use	19101	held-key	key path_use at line 19223 / A path used in this way is not written yet.
-record_text	7548	held-key	key record_text at line 7551 / A record written as text is not written yet.
-required	7611	held-key	key required at line 7614 / A `required` actual is not written yet in this position.
-return_local_address	7717	held-key	key return_local_address at line 7720 / Returning the address of a local is not written yet.
-sign	12563	held-key	key sign at line 12666 / This operator sign in an expression is not written yet.
-sign	12624	held-key	key sign at line 12744 / This operator sign in an expression is not written yet.
-sign	12646	held-key	key sign at line 12766 / This operator sign in a prefix or suffix position is not written yet.
-sign	12692	held-key	key sign at line 12814 / This operator sign in a prefix or suffix position is not written yet.
-square	7260	held-key	key square at line 7263 / An Array written as a square block is not written in this form.
-square	7272	held-key	key square at line 7275 / A square region used to construct an Array is not written in this form.
-square	7283	held-key	key square at line 7286 / An Array written as a square block is not written in this form.
-square	7292	held-key	key square at line 7295 / A square region used to construct an Array is not written in this form.
-square	7295	held-key	key square at line 7298 / A square region used to construct an Array is not written in this form.
-square	7298	held-key	key square at line 7301 / An Array written as a square block is not written in this form.
-square	11647	held-key	key square at line 11747 / A square operation (indexing or an axis list) in this position is not written yet.
-square	12013	held-key	key square at line 12116 / A square suffix `[..]` on a path step, with this number of steps, is not written yet.
-square	12016	held-key	key square at line 12119 / A square operation (indexing or an axis list) in this position is not written yet.
-square	12054	held-key	key square at line 12157 / Indexing an Array whose shape (axes) is not known here is not written yet.
-square	12065	held-key	key square at line 12168 / A square suffix `[..]` on a path step, with this number of steps, is not written yet.
-square	12154	held-key	key square at line 12257 / Indexing an Array whose shape (axes) is not known here is not written yet.
-square	15204	held-key	key square at line 15326 / A square operation (indexing or an axis list) in this position is not written yet.
-square	17515	held-key	key square at line 17637 / A square suffix `[..]` on a path step, with this number of steps, is not written yet.
-square	17544	held-key	key square at line 17666 / Indexing an Array whose shape (axes) is not known here is not written yet.
-square	18628	held-key	key square at line 18750 / Indexing an Array whose shape (axes) is not known here is not written yet.
-square	18708	held-key	key square at line 18830 / An index with an outside value (not a size) is not written yet.
-square	18742	held-key	key square at line 18864 / Indexing a whole Array by several axes at once is not written yet.
-square	18747	held-key	key square at line 18869 / Indexing an Array whose shape (axes) is not known here is not written yet.
-statement_depth	7590	held-key	key statement_depth at line 7593 / A statement with a depth is not written yet.
-statement_disabled	7592	held-key	key statement_disabled at line 7595 / A disabled statement is not written yet.
-statement_field	7595	held-key	key statement_literal at line 7597 / A statement that is a field is not written yet.
-statement_literal	7594	held-key	key statement_literal at line 7597 / A statement that is a literal is not written yet.
-statement_square	7588	held-key	key statement_square at line 7591 / A statement that is a square region is not written yet.
-statement_word	7466	ambiguous	statement_word / list line 7466 / if: LowerOut\text_char_to_int\put(text '\n') != 0 x7
-structure	12545	held-key	key structure at line 12648 / A step into a Structure in this position is not written yet.
+address	18366	placed	line 18850 / key / old: address / new: The address of a place (`@place`) in this position is not written yet.
+arms	12746	placed	line 13139 / key / old: arms / new: A `?:` whose two arms have different scalar types is not written yet.
+array	12573	placed	line 12947 / key / old: array / new: An operator applied to a whole Array is not written yet.
+array	12666	placed	line 13059 / key / old: array / new: An operator applied to a whole Array is not written yet.
+array	12698	placed	line 13091 / key / old: array / new: This Array operation is not written yet.
+array	12724	placed	line 13117 / key / old: array / new: An operator applied to a whole Array is not written yet.
+array_element	1783	placed	line 1885 / key / old: array_element / new: An element of an Array written in a list is not written yet in this position.
+array_element	6822	placed	line 6940 / key / old: array_element / new: An element of an Array written in a list is not written yet in this position.
+array_element_type	1773	placed	line 1875 / key / old: array_element_type / new: An Array whose element TYPE is not a Structure or a pointer is not written yet i
+array_element_type	6752	placed	line 6870 / key / old: array_element_type / new: An Array whose element TYPE is not a Structure or a pointer is not written yet i
+array_element_type	6762	placed	line 6880 / key / old: array_element_type / new: An Array whose element TYPE is not a Structure or a pointer is not written yet i
+array_extent	7085	placed	line 7203 / key / old: array_extent / new: An axis whose extent is a computed value is not written yet here.
+array_form	3879	placed	line 3995 / key / old: array_form / new: This form of Array declaration is not written yet.
+array_form	6727	placed	line 6845 / key / old: array_form / new: This form of Array declaration is not written yet.
+array_form	6732	placed	line 6850 / key / old: array_form / new: This form of Array declaration is not written yet.
+array_form	19406	placed	line 19916 / key / old: array_form / new: This form of Array declaration is not written yet.
+array_library	6735	placed	line 6853 / key / old: array_library / new: The canonical type of this Array is not written yet.
+array_library_array	1352	placed	line 1454 / key / old: array_library_array / new: Copying or building this Array needs an Array routine that the translator does n
+array_library_array	1427	placed	line 1529 / key / old: array_library_array / new: Copying or building this Array needs an Array routine that the translator does n
+array_library_array	1618	placed	line 1720 / key / old: array_library_array / new: Copying or building this Array needs an Array routine that the translator does n
+array_library_array	1693	placed	line 1795 / key / old: array_library_array / new: Copying or building this Array needs an Array routine that the translator does n
+array_library_array	1735	placed	line 1837 / key / old: array_library_array / new: Copying or building this Array needs an Array routine that the translator does n
+array_library_array	1804	placed	line 1906 / key / old: array_library_array / new: Copying or building this Array needs an Array routine that the translator does n
+array_library_array	2119	placed	line 2221 / key / old: array_library_array / new: Copying or building this Array needs an Array routine that the translator does n
+array_library_array	3875	placed	line 3991 / key / old: array_library_array / new: Copying or building this Array needs an Array routine that the translator does n
+array_library_array	3884	placed	line 4000 / key / old: array_library_array / new: Copying or building this Array needs an Array routine that the translator does n
+array_library_array	6777	missing	array_library_array / list line 6777 / if: open_call = 0 / the place of this condition carries: key array_library_open
+array_library_array	6961	placed	line 7079 / key / old: array_library_array / new: Copying or building this Array needs an Array routine that the translator does n
+array_library_array	7130	placed	line 7248 / key / old: array_library_array / new: Copying or building this Array needs an Array routine that the translator does n
+array_library_array	7168	placed	line 7286 / key / old: array_library_array / new: Copying or building this Array needs an Array routine that the translator does n
+array_library_array	7179	placed	line 7297 / key / old: array_library_array / new: Copying or building this Array needs an Array routine that the translator does n
+array_library_axes	6772	placed	line 6890 / key / old: array_library_axes / new: The axes of this Array are not written yet for this declaration.
+array_library_fill	7149	placed	line 7267 / key / old: array_library_fill / new: This Array routine (axes, fill, known extent or opening) is not written yet for 
+array_library_known	6774	placed	line 6892 / key / old: array_library_known / new: This Array routine (axes, fill, known extent or opening) is not written yet for 
+array_library_open	6776	placed	line 6894 / key / old: array_library_open / new: This Array routine (axes, fill, known extent or opening) is not written yet for 
+array_of_structure	8313	placed	line 8433 / key / old: array_of_structure / new: An Array of Structures is not written in this declaration form.
+autofill_formal	20940	placed	line 21545 / key / old: autofill_formal / new: A formal input with no name is not filled yet.
+block_member	8088	placed	line 8208 / key / old: block_member / new: A block member written without a label is not written yet.
+call_callable	17303	placed	line 17787 / key / old: call_callable / new: A call of a callable reached by a step is not written yet in this position.
+call_method	17286	placed	line 17770 / key / old: call_method / new: A call of a method reached through a path is not written yet.
+call_parent	12214	placed	line 12568 / key / old: call_parent / new: A call whose lexical parent is needed here is not written yet.
+call_parent	12227	placed	line 12581 / key / old: call_parent / new: A call whose lexical parent is needed here is not written yet.
+call_result	17327	placed	line 17811 / key / old: call_result / new: Steps taken from the result of a call (a field behind a returned value) are not 
+call_result	17494	placed	line 17978 / key / old: call_result / new: Steps taken from the result of a call (a field behind a returned value) are not 
+call_target	19261	placed	line 19771 / key / old: call_target / new: A call whose target is not set here is not written yet.
+call_target	19523	placed	line 20033 / key / old: call_target / new: A call whose target is not set here is not written yet.
+call_type	12186	placed	line 12540 / key / old: call_type / new: The TYPE of this call's result is not written yet in this position.
+call_type	12205	placed	line 12559 / key / old: call_type / new: The TYPE of this call's result is not written yet in this position.
+call_type	18820	placed	line 19310 / key / old: call_type / new: The TYPE of this call's result is not written yet in this position.
+call_type	18839	placed	line 19329 / key / old: call_type / new: The TYPE of this call's result is not written yet in this position.
+cast	12282	kept-compare	G1 cast at line 12636
+cast	12286	kept-compare	G1 cast at line 12640
+cast	12296	kept-compare	G1 cast at line 12650
+cast_type	18949	placed	line 19451 / key / old: cast_type / new: The TYPE named by this cast is not written yet.
+cast_type_spelling	18967	placed	line 19469 / key / old: cast_type_spelling / new: A TYPE of this cast has no spelling in the output yet.
+condition	7882	placed	line 8000 / key / old: condition / new: An `if:` with no body is not written yet.
+context_address	12524	placed	line 12892 / key / old: context_address / new: The address of a place of the caller's context is not written yet.
+context_chain	9148	placed	line 9287 / key / old: context_chain / new: A chain of contexts (a name taken from an outer caller through several calls) is
+context_member	9975	placed	line 10233 / key / old: context_member / new: A member of a context used as a name is not written yet.
+context_member	10610	placed	line 10868 / key / old: context_member / new: A member of a context used as a name is not written yet.
+context_spelling	9903	placed	line 10161 / key / old: context_spelling / new: A context name written in this form is not written yet.
+context_spelling	9984	placed	line 10242 / key / old: context_spelling / new: A context name written in this form is not written yet.
+context_spelling	10626	placed	line 10884 / key / old: context_spelling / new: A context name written in this form is not written yet.
+context_type	6643	placed	line 6761 / key / old: context_type / new: The TYPE of a context name is not written yet here.
+context_type	9150	placed	line 9289 / key / old: context_type / new: The TYPE of a context name is not written yet here.
+context_type	9172	placed	line 9311 / key / old: context_type / new: The TYPE of a context name is not written yet here.
+declaration	11638	placed	line 11972 / sentence / old: a declaration handed to a call is the piece it calls / new: This single declaration is not written yet in this position.
+declaration	11640	kept-compare	G1 declaration at line 11976
+declaration	11682	kept-compare	G1 declaration at line 12018
+declaration	18430	kept-compare	G1 declaration at line 18914
+declaration_form	8191	placed	line 8311 / key / old: declaration_form / new: A declaration written with this few parts is not written yet.
+declaration_head	8314	missing	declaration_head / list line 8314 / if: LowerOut\text_char_to_int\put(text '\n') != 0 / the place of this condition carries: key array_of_structure
+declaration_name	8195	placed	line 8315 / key / old: declaration_name / new: A declaration with no name here is not written yet.
+depth	2248	placed	line 2350 / key / old: depth / new: A depth or index path that names no place of the graph is not written yet.
+depth	6590	placed	line 6708 / key / old: depth / new: A depth or index path that names no place of the graph is not written yet.
+depth	12028	placed	line 12378 / key / old: depth / new: Internal limit: the translator's table for depth has no room here (not a form of
+depth	12068	placed	line 12422 / key / old: depth / new: Internal limit: the translator's table for depth has no room here (not a form of
+depth	12192	placed	line 12546 / key / old: depth / new: Internal limit: the translator's table for depth has no room here (not a form of
+depth	12216	placed	line 12570 / key / old: depth / new: Internal limit: the translator's table for depth has no room here (not a form of
+depth	12239	placed	line 12593 / key / old: depth / new: Internal limit: the translator's table for depth has no room here (not a form of
+depth	12298	placed	line 12652 / key / old: depth / new: Internal limit: the translator's table for depth has no room here (not a form of
+depth	12383	placed	line 12737 / key / old: depth / new: The depth modifier (depth:) of a path is not written in this position.
+depth	12399	placed	line 12753 / key / old: depth / new: Internal limit: the translator's table for depth has no room here (not a form of
+depth	12565	placed	line 12939 / key / old: depth / new: Internal limit: the translator's table for depth has no room here (not a form of
+depth	12655	placed	line 13046 / key / old: depth / new: Internal limit: the translator's table for depth has no room here (not a form of
+depth	12678	placed	line 13071 / key / old: depth / new: The depth modifier (depth:) of a path is not written in this position.
+depth	12694	placed	line 13087 / key / old: depth / new: Internal limit: the translator's table for depth has no room here (not a form of
+depth	12713	placed	line 13106 / key / old: depth / new: Internal limit: the translator's table for depth has no room here (not a form of
+depth	17100	placed	line 17584 / key / old: depth / new: Internal limit: the translator's table for depth has no room here (not a form of
+depth	17331	placed	line 17815 / key / old: depth / new: Internal limit: the translator's table for depth has no room here (not a form of
+depth	17523	placed	line 18007 / key / old: depth / new: Internal limit: the translator's table for depth has no room here (not a form of
+depth	19115	placed	line 19625 / key / old: depth / new: A depth or index path that names no place of the graph is not written yet.
+depth	19256	placed	line 19766 / key / old: depth / new: A depth or index path that names no place of the graph is not written yet.
+depth	20210	placed	line 20723 / key / old: depth / new: A depth or index path that names no place of the graph is not written yet.
+depth	20303	placed	line 20840 / key / old: depth / new: A depth or index path that names no place of the graph is not written yet.
+dereference	19112	placed	line 19622 / key / old: dereference / new: A dereference (postfix `@`) of this path is not written yet.
+entry_lexical	9791	placed	line 10049 / key / old: entry_lexical / new: The lexical entry of a block call is not written yet.
+entry_lexical	9795	placed	line 10053 / key / old: entry_lexical / new: The lexical entry of a block call is not written yet.
+flat_name	17938	placed	line 18422 / key / old: flat_name / new: A name in a one-line (flat) path is not written yet.
+frame_arity	12167	placed	line 12521 / key / old: frame_arity / new: A frame call with this number of arguments is not written yet.
+frame_arity	18806	placed	line 19296 / key / old: frame_arity / new: A frame call with this number of arguments is not written yet.
+frame_arity	18853	placed	line 19343 / key / old: frame_arity / new: A frame call with this number of arguments is not written yet.
+frame_call	19060	placed	line 19562 / key / old: frame_call / new: A frame call in a one-line path is not written yet.
+frame_head	8051	placed	line 8171 / key / old: frame_head / new: The head of this frame is not written yet.
+frame_nogroup	11994	placed	line 12339 / key / old: frame_nogroup / new: A call whose group of arguments is ambiguous (several groups, none named) is ref
+frame_unnamed	11937	placed	line 12276 / key / old: frame_unnamed / new: A frame with an unnamed operand is not written yet.
+frame_unnamed_text	19062	placed	line 19564 / key / old: frame_unnamed_text / new: A frame with an unnamed text operand is not written yet.
+graph_place_cell	21447	placed	line 22054 / key / old: graph_place_cell / new: A cell of the graph at this place is not written yet.
+graph_place_none	21462	placed	line 22069 / key / old: graph_place_none / new: A place of the graph with no value and no TYPE is not written yet.
+graph_place_owner	21227	placed	line 21834 / key / old: graph_place_owner / new: The owner of this place of the graph is not found in the graph yet.
+graph_place_owner	21238	placed	line 21845 / key / old: graph_place_owner / new: The owner of this place of the graph is not found in the graph yet.
+graph_place_owner	21445	placed	line 22052 / key / old: graph_place_owner / new: The owner of this place of the graph is not found in the graph yet.
+graph_place_read	1985	placed	line 2087 / key / old: graph_place_read / new: Reading this place of the graph through a path is not written yet.
+graph_place_read	3164	placed	line 3266 / key / old: graph_place_read / new: Reading this place of the graph through a path is not written yet.
+graph_place_read	17896	placed	line 18380 / key / old: graph_place_read / new: Reading this place of the graph through a path is not written yet.
+graph_place_read	19972	placed	line 20489 / key / old: graph_place_read / new: Reading this place of the graph through a path is not written yet.
+graph_place_read	21231	placed	line 21838 / key / old: graph_place_read / new: Reading this place of the graph through a path is not written yet.
+graph_place_read	21307	placed	line 21914 / key / old: graph_place_read / new: Reading this place of the graph through a path is not written yet.
+graph_place_read	21465	placed	line 22072 / key / old: graph_place_read / new: Reading this place of the graph through a path is not written yet.
+graph_place_read	21517	placed	line 22124 / key / old: graph_place_read / new: Reading this place of the graph through a path is not written yet.
+graph_place_read	22599	placed	line 23206 / key / old: graph_place_read / new: Reading this place of the graph through a path is not written yet.
+graph_place_read	22676	placed	line 23283 / key / old: graph_place_read / new: Reading this place of the graph through a path is not written yet.
+graph_place_type	3171	placed	line 3273 / key / old: graph_place_type / new: The TYPE of this place of the graph is not written yet.
+graph_place_type	21314	placed	line 21921 / key / old: graph_place_type / new: The TYPE of this place of the graph is not written yet.
+graph_place_type	21486	placed	line 22093 / key / old: graph_place_type / new: The TYPE of this place of the graph is not written yet.
+group_member	2902	placed	line 3004 / key / old: group_member / new: A member of a group written without a label is not written yet.
+group_of_many	11924	placed	line 12261 / sentence / old: a group of statements handed to a call is the piece it calls / new: A group that holds several values here is not written yet.
+group_of_many	18779	placed	line 19269 / key / old: group_of_many / new: A group of several parts used where one operand is expected is not written yet.
+group_place_type	2638	placed	line 2740 / key / old: group_place_type / new: A group assignment whose place TYPE cannot be read is not written yet.
+group_place_type	2715	placed	line 2817 / key / old: group_place_type / new: A group assignment whose place TYPE cannot be read is not written yet.
+group_place_type	2732	placed	line 2834 / key / old: group_place_type / new: A group assignment whose place TYPE cannot be read is not written yet.
+group_place_type	2784	placed	line 2886 / key / old: group_place_type / new: A group assignment whose place TYPE cannot be read is not written yet.
+group_place_type	2800	placed	line 2902 / key / old: group_place_type / new: A group assignment whose place TYPE cannot be read is not written yet.
+group_place_type	2818	placed	line 2920 / key / old: group_place_type / new: A group assignment whose place TYPE cannot be read is not written yet.
+group_place_type	2842	placed	line 2944 / key / old: group_place_type / new: A group assignment whose place TYPE cannot be read is not written yet.
+header_type	8726	placed	line 8846 / key / old: header_type / new: The TYPE of this method's header or result is not written yet.
+header_type	8770	placed-multi	placed x2; same-as-placed x1 / line 8846; line 8890 / key / old: header_type / new: The TYPE of this method's header or result is not written yet.; line 8902 / key / old: header_type / new: The TYPE of this method's header or result is not written yet.
+header_type	8782	same-as-placed	line 8902
+header_type	8805	placed	line 8925 / key / old: header_type / new: The TYPE of this method's header or result is not written yet.
+header_type	8823	placed	line 8943 / key / old: header_type / new: The TYPE of this method's header or result is not written yet.
+header_type	8954	placed	line 9074 / key / old: header_type / new: The TYPE of this method's header or result is not written yet.
+header_type	8992	placed	line 9112 / key / old: header_type / new: The TYPE of this method's header or result is not written yet.
+header_type	10733	placed	line 10991 / key / old: header_type / new: The TYPE of this method's header or result is not written yet.
+hidden_foreign_type	19893	placed	line 20410 / key / old: hidden_foreign_type / new: A foreign TYPE that is hidden from the program is not written yet.
+input_source	19736	missing	input_source / list line 19736 / if: names_seen != 0 / the place of this condition carries: key a declared value that names another input, to be c
+input_source	19762	placed	line 20275 / key / old: input_source / new: The source of this input's initial value is not written yet.
+lmx	12583	placed	line 12957 / key / old: lmx / new: The TYPE `lmx` (a link) in this operation is not written yet.
+lmx	12668	placed	line 13061 / key / old: lmx / new: The TYPE `lmx` (a link) in this operation is not written yet.
+lmx	12726	placed	line 13119 / key / old: lmx / new: The TYPE `lmx` (a link) in this operation is not written yet.
+method_entry	12529	placed	line 12897 / key / old: method_entry / new: The entry of a method named by a path is not written yet.
+method_ref_hidden	12526	placed	line 12894 / key / old: method_ref_hidden / new: A reference to a method that is hidden here is not written yet.
+name	11775	kept-compare	G1 name at line 12114
+name	11881	kept-compare	G1 name at line 12220
+name	12025	kept-compare	G1 name at line 12373
+name	12362	kept-compare	G1 name at line 12716
+name	18579	kept-compare	G1 name at line 19063
+name_type	11806	placed	line 12145 / key / old: name_type / new: A name whose TYPE is not known here is not written yet.
+name_type	18585	placed	line 19069 / key / old: name_type / new: A name whose TYPE is not known here is not written yet.
+need_table_closure	9249	placed	line 9388 / key / old: need_table_closure / new: The translator's table closure for this graph is not built yet (not a form of th
+need_table_nodes	9243	placed	line 9382 / key / old: need_table_nodes / new: The translator's table of nodes for this graph is not built yet (not a form of t
+need_table_places	9219	placed	line 9358 / key / old: need_table_places / new: The translator's table of places for this graph is not built yet (not a form of 
+no_local_memory	16085	placed	line 16569 / key / old: no_local_memory / new: The translator has no working memory left for this local (not a form of the lang
+operand_comment	18419	placed	line 18903 / key / old: operand_comment / new: A comment written as an operand is not written yet.
+operand_depth	18413	placed	line 18897 / key / old: operand_depth / new: A depth operand in this position is not written yet.
+operand_disabled	11656	placed	line 11992 / key / old: operand_disabled / new: A disabled operand is not written yet in this position.
+operand_disabled	18415	placed	line 18899 / key / old: operand_disabled / new: A disabled operand is not written yet in this position.
+operand_field	11657	missing	operand_field / list line 11657 / if: field = Printer\field\disabled_group || field = Printer\field\disa / the place of this condition carries: key operand_disabled
+operand_float	11737	placed	line 12073 / key / old: operand_float / new: A floating-point operand is not written yet in this position.
+operand_form	18422	missing	operand_form / list line 18422 / if: field = Printer\field\literal / the place of this condition carries: key operand_literal
+operand_integer	11761	placed	line 12095 / sentence / old: a whole number past the widest machine TYPE is a bigint / new: An integer operand that is too large for the number table is not written yet.
+operand_literal	18421	placed	line 18905 / key / old: operand_literal / new: A literal operand is not written yet in this position.
+operand_mark	11652	placed	line 11988 / key / old: operand_mark / new: A mark operand (`@` or a similar mark) is not written yet in this position.
+operand_mark	18411	placed	line 18895 / key / old: operand_mark / new: A mark operand (`@` or a similar mark) is not written yet in this position.
+operand_noname_characters	11676	placed	line 12012 / key / old: operand_noname_characters / new: An unnamed text operand is not written yet.
+operand_noname_record	11679	missing	operand_noname_record / list line 11679 / if: written_early = Types\arena_to_ref_lmx\literal_spelling(arena) / the place of this condition carries: key operand_noname_spelling
+operand_noname_spelling	11678	placed	line 12014 / key / old: operand_noname_spelling / new: An unnamed spelled operand is not written yet.
+operand_noname_untyped	11673	placed	line 12009 / key / old: operand_noname_untyped / new: An unnamed operand without a TYPE is not written yet.
+operand_noname_untyped	11685	placed	line 12021 / key / old: operand_noname_untyped / new: An unnamed operand without a TYPE is not written yet.
+operand_row	11732	placed	line 12068 / key / old: operand_row / new: A numbered row of this operand (outside rows 1 to 6) is not written yet.
+operand_skip	11654	placed	line 11990 / key / old: operand_skip / new: A skipped operand is not written yet in this position.
+operand_skip	18417	placed	line 18901 / key / old: operand_skip / new: A skipped operand is not written yet in this position.
+operand_square	18409	placed	line 18893 / key / old: operand_square / new: A square operand (an index or an Array) is not written yet in this position.
+operand_square	18611	placed	line 19095 / key / old: operand_square / new: A square operand (an index or an Array) is not written yet in this position.
+operand_square	18723	placed	line 19213 / key / old: operand_square / new: A square operand (an index or an Array) is not written yet in this position.
+operand_string_mark	11650	placed	line 11986 / key / old: operand_string_mark / new: A string mark operand is not written yet in this position.
+path_computed	17076	placed	line 17560 / key / old: path_computed / new: A path into a computed value is not written yet.
+path_end	12540	placed	line 12909 / key / old: path_end / new: The end of this path is not written yet.
+path_from_address_of_pointer	12343	placed	line 12697 / key / old: path_from_address_of_pointer / new: A path that starts at the address of a pointer is not written yet.
+path_index_element	17547	placed	line 18031 / key / old: path_index_element / new: An index of an element of a path is not written yet.
+path_index_held	17540	placed	line 18024 / key / old: path_index_held / new: An index of a held value in a path is not written yet.
+path_index_member	17521	placed	line 18005 / key / old: path_index_member / new: An index of a member of a path is not written yet.
+path_index_name	17518	placed	line 18002 / key / old: path_index_name / new: An index named by a name in a path is not written yet.
+path_level	12462	placed	line 12819 / key / old: path_level / new: A path that climbs named levels (a name counted up to a level) is not written ye
+path_level	16976	placed	line 17460 / key / old: path_level / new: A path that climbs named levels (a name counted up to a level) is not written ye
+path_level	17050	placed	line 17534 / key / old: path_level / new: A path that climbs named levels (a name counted up to a level) is not written ye
+path_level	17058	placed	line 17542 / key / old: path_level / new: A path that climbs named levels (a name counted up to a level) is not written ye
+path_level	17224	placed	line 17708 / key / old: path_level / new: A path that climbs named levels (a name counted up to a level) is not written ye
+path_noname	17068	placed	line 17552 / key / old: path_noname / new: An unnamed path step is not written yet.
+path_noname	17072	placed	line 17556 / key / old: path_noname / new: An unnamed path step is not written yet.
+path_other	17247	placed	line 17731 / key / old: path_other / new: This kind of path step is not written yet.
+path_step	20280	placed	line 20817 / key / old: path_step / new: This path step is not written yet.
+path_step	20293	placed	line 20830 / key / old: path_step / new: This path step is not written yet.
+path_use	11951	placed	line 12291 / key / old: path_use / new: A path used in this way is not written yet.
+path_use	19101	placed	line 19611 / key / old: path_use / new: A path used in this way is not written yet.
+record_text	7548	placed	line 7666 / key / old: record_text / new: A record written as text is not written yet.
+required	7611	placed	line 7729 / key / old: required / new: A `required` actual is not written yet in this position.
+return_local_address	7717	placed	line 7835 / key / old: return_local_address / new: Returning the address of a local is not written yet.
+sign	12563	placed	line 12932 / key / old: sign / new: This operator sign in an expression is not written yet.
+sign	12624	placed	line 13015 / key / old: sign / new: This operator sign in an expression is not written yet.
+sign	12646	placed	line 13037 / key / old: sign / new: This operator sign in a prefix or suffix position is not written yet.
+sign	12692	placed	line 13085 / key / old: sign / new: This operator sign in a prefix or suffix position is not written yet.
+square	7260	kept-compare	G1 square at line 7378
+square	7272	kept-compare	G1 square at line 7390
+square	7283	kept-compare	G1 square at line 7401
+square	7292	kept-compare	G1 square at line 7410
+square	7295	kept-compare	G1 square at line 7413
+square	7298	kept-compare	G1 square at line 7416
+square	11647	kept-compare	G1 square at line 11983
+square	12013	kept-compare	G1 square at line 12358
+square	12016	kept-compare	G1 square at line 12361
+square	12054	kept-compare	G1 square at line 12408
+square	12065	kept-compare	G1 square at line 12419
+square	12154	kept-compare	G1 square at line 12508
+square	15204	kept-compare	G1 square at line 15597
+square	17515	kept-compare	G1 square at line 17999
+square	17544	kept-compare	G1 square at line 18028
+square	18628	kept-compare	G1 square at line 19112
+square	18708	kept-compare	G1 square at line 19198
+square	18742	kept-compare	G1 square at line 19232
+square	18747	kept-compare	G1 square at line 19237
+statement_depth	7590	placed	line 7708 / key / old: statement_depth / new: A statement with a depth is not written yet.
+statement_disabled	7592	placed	line 7710 / key / old: statement_disabled / new: A disabled statement is not written yet.
+statement_field	7595	missing	statement_field / list line 7595 / if: field = Printer\field\literal / the place of this condition carries: key statement_literal
+statement_literal	7594	placed	line 7712 / key / old: statement_literal / new: A statement that is a literal is not written yet.
+statement_square	7588	placed	line 7706 / key / old: statement_square / new: A statement that is a square region is not written yet.
+statement_word	7466	placed	line 7584 / key / old: statement_word / new: A statement that is a bare word is not written yet.
+structure	12545	placed	line 12914 / key / old: structure / new: A step into a Structure in this position is not written yet.

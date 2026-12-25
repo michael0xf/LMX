@@ -675,6 +675,14 @@ The record of such a number names how it is written — `{typeDecimal value}`, `
 
 A numeric constant under `const` with a finished record is also known to the builder. A variable, user call or user operator leaves the part of the expression that depends on it in the graph. For example, `f() + (2 + 2)` retains the call and addition of `4`. Grouping alone executes no user code and makes no write to a destination. Effect order, conditional evaluation and argument group boundaries are preserved. A side effect cannot run at graph construction and an undefined result cannot be assigned an invented value.
 
+<a id="builder-static-address"></a>
+**A static address.** The builder computes a written address, `p :@int @(\cell)`, and stores the record of a pointer, under four conditions. The author's decision, 25 December 2026 ([the words](../../LMX_blog/2026-12-25-builder-computes-static-addresses.md)): «разрешите при этих четырёх условиях» (“allow it under these four conditions”); the conditions are worded by fable_pc.
+
+1. Every step of the reference is static: names back and up, the scope sign `\`, literal indexes. Where a step depends on a value of the execution, the reference stays as written and is computed in the frame.
+2. Names are resolved in one way: the builder asks the same method as the translator.
+3. A target declared later in the text is settled at the end of the construction, before any code runs. A target that is not found is refused by words.
+4. The result is an ordinary record of a pointer. `copy`, `merge`, a transfer between arenas and `sys.toLmx` treat it as a pointer written during the run. An element of an Array that can be resized is kept as a descriptor and an index.
+
 ### Literals and field names
 
 A numeric atom that remains part of an unresolved expression is retained in the clean graph as a typed spelling, not as a ready machine value with numeric bytes. The form `0.1` does not become `double` merely because it is written as a decimal. Suffixes are part of the spelling and are retained: `0.1f` and `0.1L` keep their explicitly selected precision when a value is obtained as `float` or `ldouble`. The spelling does not waive ordinary admission requirements of the receiving role.

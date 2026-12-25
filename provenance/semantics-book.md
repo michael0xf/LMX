@@ -1153,6 +1153,14 @@ A thin handle does not prove resource validity or authority; its wrapper contrac
 
 Числовая константа под `const` с уже готовой записью тоже известна построителю. Обычная переменная, пользовательский вызов или пользовательский оператор оставляют зависящую от них часть выражения в графе. Например, в `f() + (2 + 2)` сохраняются вызов и сложение с `4`. Группировка сама по себе не исполняет пользовательский код и не производит запись в место назначения. Сохраняются порядок эффектов, условное вычисление и границы передачи групп. Нельзя вычислить при построении действие с побочным эффектом или приписать значение операции с неопределённым результатом.
 
+<a id="builder-static-address"></a>
+**Статический адрес.** Построитель вычисляет написанный адрес, `p :@int @(\cell)`, и сохраняет запись указателя при четырёх условиях. Решение автора от 25 декабря 2026 года ([слова](../../LMX_blog/2026-12-25-builder-computes-static-addresses.md)): «разрешите при этих четырёх условиях»; условия сформулировал fable_pc.
+
+1. Все шаги ссылки статические: имена назад и вверх, знак области `\`, индексы-литералы. Если шаг зависит от значения времени исполнения, ссылка остаётся как написана и вычисляется в кадре.
+2. Имена разрешаются одним способом: построитель спрашивает тот же метод, что и транслятор.
+3. Цель, объявленная позже по тексту, доделывается в конце построения, до запуска любого кода. Если цель не нашлась, это отказ словами.
+4. Результат — обычная запись указателя. `copy`, `merge`, перенос между аренами и `sys.toLmx` обращаются с ней так же, как с указателем, записанным во время работы. Элемент массива, который можно изменить в размере, хранится как описатель и индекс.
+
 ### Литерал и имя поля
 
 Числовой атом, оставшийся частью неразрешённого выражения, сохраняется в чистом графе как типизированное написание, а не как готовое машинное значение с числовыми байтами. Форма `0.1` не становится `double` из-за десятичной записи. Суффиксы входят в написание и не отбрасываются: `0.1f` и `0.1L` сохраняют явно выбранную точность, когда значение получается как `float` или `ldouble`. Это написание не снимает обычных требований допуска принимающей роли.
@@ -1912,6 +1920,14 @@ The record of such a number names how it is written — `{typeDecimal value}`, `
 | `y :[2 + 2]int` | Source head `[2 + 2]int`, computed extent 4 | Apply the ordinary Array declaration contract |
 
 A numeric constant under `const` with a finished record is also known to the builder. A variable, user call or user operator leaves the part of the expression that depends on it in the graph. For example, `f() + (2 + 2)` retains the call and addition of `4`. Grouping alone executes no user code and makes no write to a destination. Effect order, conditional evaluation and argument group boundaries are preserved. A side effect cannot run at graph construction and an undefined result cannot be assigned an invented value.
+
+<a id="builder-static-address"></a>
+**A static address.** The builder computes a written address, `p :@int @(\cell)`, and stores the record of a pointer, under four conditions. The author's decision, 25 December 2026 ([the words](../../LMX_blog/2026-12-25-builder-computes-static-addresses.md)): «разрешите при этих четырёх условиях» (“allow it under these four conditions”); the conditions are worded by fable_pc.
+
+1. Every step of the reference is static: names back and up, the scope sign `\`, literal indexes. Where a step depends on a value of the execution, the reference stays as written and is computed in the frame.
+2. Names are resolved in one way: the builder asks the same method as the translator.
+3. A target declared later in the text is settled at the end of the construction, before any code runs. A target that is not found is refused by words.
+4. The result is an ordinary record of a pointer. `copy`, `merge`, a transfer between arenas and `sys.toLmx` treat it as a pointer written during the run. An element of an Array that can be resized is kept as a descriptor and an index.
 
 ### Literals and field names
 

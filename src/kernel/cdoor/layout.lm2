@@ -813,6 +813,9 @@ immutable:
             print :ulonglong
             named :ulonglong
             age :size_t
+        InitialPlace:
+            cell :@@
+            outer :@InitialPlace
         InterpreterState:
             arena :@KernelArena
             # the Structure that the computed step of a path has pointed at, between the two readers of the path (Interpreter state_holder_to_int recorded and based); 0 at any other time
@@ -849,6 +852,8 @@ immutable:
             margin :size_t
             # the slot of the place the last target named, 0 where the target was reached through a pointer
             aimed_at :@@
+            # the Structure a path went through to a last step with an index, `h\f[i]`: element() takes the Array among its fields, then forgets it
+            path_base :@KernelLmx
             # the translator's walk, opened where a name is first asked of it: a name means one thing to both (Walk state_name_to_ref_lmx, the imports with it)
             names :@WalkState
             # the record that a write or a dereference found
@@ -1181,6 +1186,8 @@ immutable:
             # THE CALLS OF C that the methods of the unit write, one line for each distinct key: `!name result actual…[ sign number]`; a program gets a wrapper and a row for each
             # (kernel/native_thunks.lm2), by which the interpreter makes the same call
             c_keys :@LowerText
+            # the places whose declared values are being written, the innermost first (Walk state_slot_text_to_int initial)
+            valuing :@InitialPlace
             # the call whose checks are being listed (kernel/walk.lm2, state_holder_cell_to_int\listed): the names of the inputs, the cell of each actual, 0 where the call
             # leaves the input out, their count and the Frame of the call. 0 where a check is listed for no call
             check_names :@@, check_values :@@, check_count :size_t, check_call :@KernelLmx

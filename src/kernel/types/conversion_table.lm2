@@ -74,7 +74,7 @@ immutable:
             arena :@KernelArena
             @char: number
             return: int
-            # the rows of an address, which the former table kept as its Address rows (an address into a size_t, a size_t into an address, an address into an int): written with the bare pointer of the closed set, which
+            # the rows of an address, which the former table kept as its Address rows (an address into a size_t, a size_t into an address; an address into an int has no row, an explicit cast says it): written with the bare pointer of the closed set, which
             # stands for every pointer, and the number TYPE of the set (the second spelling of the size, usize, is the same TYPE here and its row is the first one). 0, or 1 where a spelling is no TYPE of the set, or
             # memory is short
             from:
@@ -223,7 +223,6 @@ immutable:
                 refused :int 0
                 refused := refused + ConversionTable\arena_number_to_int\from(arena "size_t")  # addr, lm_stg_convert_address_size_t
                 refused := refused + ConversionTable\arena_number_to_int\into(arena "size_t")  # addr, lm_stg_convert_size_t_address
-                refused := refused + ConversionTable\arena_number_to_int\from(arena "int")  # addr, lm_stg_convert_address_int
                 refused := refused + ConversionTable\add\forbidden(arena "void" "int")  # none, forbidden
                 refused := refused + ConversionTable\add\forbidden(arena "void" "long")  # none, forbidden
                 refused := refused + ConversionTable\add\forbidden(arena "void" "uint32_t")  # none, forbidden

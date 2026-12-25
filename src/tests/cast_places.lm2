@@ -43,7 +43,7 @@ CastPlaces:
         p :@int
         return: int
         half:
-            return: p
+            return: (cast: (int) p)
         ---
     ---
     return: int
@@ -73,21 +73,21 @@ CastPlaces:
         if: CastPlaces\back\size(p) != a
             return: 8
         half :int (cast: (int) a)
-        n :int p
+        n :int (cast: (int) p)
         if: n != half
             return: 9
         n := 0
-        n := p
+        n := (cast: (int) p)
         if: n != half
             return: 10
-        if: CastPlaces\number\given(p) != half
+        if: CastPlaces\number\given((cast: (int) p)) != half
             return: 11
         if: CastPlaces\low\half(p) != half
             return: 12
         @int: first := a, second := a
         if: first@ != 3 || second@ != 3
             return: 13
-        int: third := p, fourth := p
+        int: third := (cast: (int) p), fourth := (cast: (int) p)
         if: third != half || fourth != half
             return: 14
         return: 0

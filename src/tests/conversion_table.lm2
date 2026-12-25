@@ -74,16 +74,16 @@ ConversionCheck:
             return: 19
         if: ConversionTable\row\find(arena int_type uchar_type) != 0
             return: 24
-        # the rows of an address, written with the bare pointer of the closed set: an address into a size_t and into an int, a size_t into an address, and no other (an int into an address has no row, an
+        # the rows of an address, written with the bare pointer of the closed set: an address into a size_t, a size_t into an address, and no other (neither an int into an address nor an address into an int has a row, an
         # address into a uchar or a long has none)
         @KernelLmx: bare := Types\arena_to_ref_lmx\pointer(arena)
-        if: ConversionTable\admits\allowed(arena bare size_type) != 1 || ConversionTable\admits\allowed(arena size_type bare) != 1 || ConversionTable\admits\allowed(arena bare int_type) != 1
+        if: ConversionTable\admits\allowed(arena bare size_type) != 1 || ConversionTable\admits\allowed(arena size_type bare) != 1 || ConversionTable\admits\allowed(arena bare int_type) != 0
             return: 32
         if: ConversionTable\admits\allowed(arena int_type bare) != 0 || ConversionTable\admits\allowed(arena bare uchar_type) != 0 || ConversionTable\admits\allowed(arena bare long_type) != 0
             return: 33
-        # a place takes a pointer to any TYPE into an int or a size_t by those rows, and into no other number (a uchar)
+        # a place takes a pointer to any TYPE into a size_t by those rows, and into no other number (an int, a uchar)
         @KernelLmx: pointer_to_int := Types\arena_item\pointer(arena int_type)
-        if: pointer_to_int = 0 || Admission\arena_into_from_to_int\admitted(arena int_type pointer_to_int) != 1 || Admission\arena_into_from_to_int\admitted(arena size_type pointer_to_int) != 1
+        if: pointer_to_int = 0 || Admission\arena_into_from_to_int\admitted(arena int_type pointer_to_int) != 0 || Admission\arena_into_from_to_int\admitted(arena size_type pointer_to_int) != 1
             return: 34
         if: Admission\arena_into_from_to_int\admitted(arena uchar_type pointer_to_int) != 0
             return: 35

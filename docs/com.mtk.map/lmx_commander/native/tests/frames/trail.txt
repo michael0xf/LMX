@@ -1,0 +1,20 @@
+Left                  Files                  Commands               Terminals              Tools                  Options                Right
+>
+Left > dir22 > Панель > Файлы                                                   Right > Tools
+  1  Каталог                                                                      1  Приложения
+  2  Файлы                                                                        2  Калькулятор
+  3  Терминалы и закладки                                                         3  MP3-плеер
+  4  Сортировка                                                                   4  Блокнот
+  5  Команды                                                                      5  Архивы ZIP
+  6  Поиск имён                                                                   6  Процессы
+  7  Том и папки
+  8  Выделения
+  9  Значки приложений
+ 10  Калькулятор
+ 11  MP3-плеер
+ 12  Блокнот
+ 13  Архивы ZIP
+ 14  Контакты
+ 15  Уведомления
+ 2 / 18  LMX Commander                                                           1 / 6  LMX Commander
+1 Help          2 Menu          3 View          4 Edit          5 Copy          6 RenMov        7 MkDir         8 Delete        9 PullDn        10 Quit

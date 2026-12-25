@@ -16,11 +16,11 @@ for name in document syntax tools playlist list shell terminal viewer; do
     cp "$docs/$name.lm2" "$dir/src/modules/"
 done
 cp "$docs/ports/vterm.lm2" "$dir/src/modules/"
-for name in window sessions switcher marks tools_ui operations api text; do
+for name in window embedded sessions switcher marks tools_ui operations api text; do
     cp "$here/$name.lm2" "$dir/src/modules/"
 done
 # Keep the original UTF-8 bytes. The LMX Reader interprets these on startup.
-for name in layout menus; do
+for name in layout menus example; do
     printf 'static unsigned char nc_%s_doc[] = {\n' "$name"
     od -An -v -tu1 "$docs/$name.lmx" | awk '{for(i=1;i<=NF;i++)printf "%s,",$i;print ""}'
     echo '0};'

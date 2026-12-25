@@ -1,0 +1,15 @@
+Original:
+    x :int 5
+    y :int 8
+
+Make:
+    n :int 0
+    return: lmx
+    source:
+        \n += 1
+        return: @Original
+Probe:
+    return: int
+    run:
+        out :@ (copy(Make\source()))
+        return: out\y + Make\n

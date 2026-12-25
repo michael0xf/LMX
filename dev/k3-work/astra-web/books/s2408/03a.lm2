@@ -1,0 +1,8 @@
+immutable:
+    Box:
+        x :int 1
+Probe:
+    return: int
+    run:
+        Box\x := 8
+        return: Box\x

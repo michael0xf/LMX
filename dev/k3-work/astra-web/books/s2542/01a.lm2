@@ -1,0 +1,12 @@
+Original:
+    x :int 5
+    y :int 8
+
+Replacement:
+    y :int 9
+Combined:
+    merge(@Original @Replacement)
+Probe:
+    return: int
+    run:
+        return: Combined\y

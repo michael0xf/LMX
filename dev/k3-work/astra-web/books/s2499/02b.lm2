@@ -1,0 +1,11 @@
+Original:
+    x :int 5
+    y :int 8
+
+Copied:
+    copy(@Original)
+Probe:
+    return: int
+    run:
+        Original\x := 7
+        return: Copied\y

@@ -23,3 +23,8 @@ nothing (load 12). 1-2 % by my guess for a rule on the size, so none (Opus agree
 122.5 M asks of the address table: hits 118.9 M look at 1.53 places, misses 3.6 M at 2.72; mean 1.56, worst 193;
 1.7 % of asks look at seven places or more. Own samples of the chain: index find 14.1 %, lookup 5.7, row_find 1.6,
 to_ref_name_index 1.4: the three wrappers are 8.7 % with a call for the hash besides.
+
+## Seconds in a quiet window (25 December, 05:32-05:35; quiet.sh; load 3 -> 1)
+
+One translation of in204b, user s, three runs each in turn: tool of 207 24.0 / 23.7 / 23.0; 207 with among2 and thunks
+21.7 / 21.5 / 21.3; tool of 208 23.7 / 23.4 / 23.6. The loaded figures of the night (80 s) were three times these.

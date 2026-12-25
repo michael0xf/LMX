@@ -1,0 +1,1 @@
+bigint_into_pointer	bigint_into_pointer.lm2	BigintIntoPointer\run	refused:11	the conversion table has no route from a bigint to a pointer

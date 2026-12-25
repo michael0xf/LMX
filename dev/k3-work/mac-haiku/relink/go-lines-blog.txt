@@ -1,4 +1,4 @@
-# the journal's lines the author allowed (25 December 2026, Opus): links only, no quotations; line numbers at the dry run's commit
+# the journal's lines Opus allowed (25 December 2026): links only, no quotations; line numbers at the dry run's commit
 LMX_blog/2026-11-22.md:13
 LMX_blog/2026-11-23.md:126
 LMX_blog/2026-11-23.md:75

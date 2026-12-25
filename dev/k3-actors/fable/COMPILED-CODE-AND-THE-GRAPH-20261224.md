@@ -591,3 +591,12 @@ address. My condition: «a computed declared value stays at the head» only for 
 no call and no read of a place; an initializer that calls or reads a place is not run at the head (7.6.2). Asked
 with the result: the call count of one translation before and after; the int case and the two-calls case stay in
 the table.
+
+**The mend is written (fifth, main 6f230a2e8, dev/k3-work/fifth/percall; read by me, run by him).** The local of a
+call site is declared at the head and the value is copied inside the call (`Records\place_source_bytes_to_ref`),
+one local per call site; walk.lm2 `hidden`, the foreign branch only. Cases stale_int (7), stale_zero, stale_bump
+(2 and 2), stale_twice (two calls in one expression), stale_loop, stale_actual: PASS; 168 of 168 named before the
+last three were added. The computed kind (`n :int base + 1` read by a callee) is refused by words today, so
+nothing that calls or reads a place runs at the head; a literal value stays there. Calls of one translation
+(speed's calls.sh): 2 966 375 028 before, 2 963 066 536 after. Not run, by his own line: the whole table, and the
+interpreter's answer to the same cases (one rule, so the same numbers are owed). Accepted by design.

@@ -1280,3 +1280,26 @@ loaded machine. The six refused references are again cells 30, 36, 40-42, 56 of 
 that record in one step: it follows the PARENT header of the first item it takes (a 26-cell record). He is finding
 what that first item is. To hold against it when the line comes: 15.7.2 «The check concerns `Thread.parent`, not
 structural `Lmx.parent` or lexical visibility», and `parent` is a header, not containment (13.6).
+
+**speed's line (25 Dec; his run) and where it stands.** The walk's first item is the new Thread's own record (26
+cells) whose `parent` header is `arena\root`; the Thread's graph (2 cells) and the program's root (715 cells,
+parent 0) come after. So the walk climbs from the Thread's record into the arena's bookkeeping record and its 57
+cells (name indexes, type tables), meets six references into the Stub's arena: `owner_refused`, 6 375 314 items.
+The program's graph is not what refuses. main's tool with an empty graph: ok, 2 items, 35 us (another tool AND
+another graph).
+
+Read by me, reparent.lm2 :265-320: `scan` starts at `message\graph`; for each Structure it follows the `parent`
+header (:290), then the cells. Leaning (D, not ruled): following `parent` is right (the lexical chain is used:
+13.6, and merge's «lexical chains to a zero parent»); the faulty side is a kernel record whose `parent` holds the
+arena's bookkeeping record, since a lexical chain ends at 0. Asked of speed before a ruling: the control on the
+same tool (graph of 0 cells, and of 2 cells both 0), and the chain of the first steps with who writes each header
+and who reads the Thread record's `parent`.
+
+**speed's two facts (25 Dec; his runs, the same scratch join204 and case).** Controls: a graph of 0 cells — ok, 2
+items; of 2 cells both 0 — ok, 3 items; neither climbs into `arena\root`; only the filled graph does. Who writes
+the header: the Thread record gets `parent = arena\root` in `Message arena_description_count create`
+(message.lm2:102); the Post box, Service and DeliverService records and `arena\root\types` likewise (post.lm2:30,
+service.lm2:32, deliver.lm2:137, types.lm2:359). The graph's own parent is 0 and the program root's is 0. He
+withdrew «it climbs by the Thread record's parent»: his trace named the first item that refers to `arena\root`,
+not the step that put it on the list; the real step is being traced. So my leaning above is not confirmed either:
+the way in is something reached from the program's root or the tests. No ruling until his trace.

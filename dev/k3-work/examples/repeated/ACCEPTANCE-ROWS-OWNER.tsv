@@ -1,0 +1,6 @@
+repeated_owner_read	repeated_owner_read.lm2	REPEATED_OWNER_READ\run	58	examples: a repeated place of the owner, both read by a method below
+repeated_owner_given	repeated_owner_given.lm2	REPEATED_OWNER_GIVEN\run	34	examples: a repeated place of the owner, the values the call gave, read below
+repeated_owner_write	repeated_owner_write.lm2	REPEATED_OWNER_WRITE\run	59	examples: a repeated place of the owner, the second written from below
+repeated_owner_deep	repeated_owner_deep.lm2	REPEATED_OWNER_DEEP\run	85	examples: a repeated place of the owner, two levels below
+repeated_owner_bare	repeated_owner_bare.lm2	REPEATED_OWNER_BARE\run	refused:11 the name is declared more than once at this level; write (i)name in Model\low	examples: a bare read of the owner's repeated name
+interpreter_repeated_owner	interpreter_repeated_owner.lm2	InterpreterRepeatedOwner\run	0	examples: the same texts asked of the interpreter

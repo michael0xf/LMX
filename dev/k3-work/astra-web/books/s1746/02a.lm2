@@ -1,0 +1,15 @@
+Count:
+    hits :int 0
+    return: int
+    fail:
+        throws: NotChosen
+        \hits += 1
+        throw: NotChosen()
+Probe:
+    return: int
+    run:
+        n :int 1 ? 42 : Count\fail()
+        catch:
+            NotChosen:
+                return: Count\hits
+        return: Count\hits

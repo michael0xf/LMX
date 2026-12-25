@@ -1,0 +1,17 @@
+Failures:
+    Missing
+    Invalid
+Check:
+    run:
+        throws: copy(@Failures)
+        throw: Missing()
+Probe:
+    return: int
+    run:
+        Check\run()
+        catch:
+            Missing:
+                return: 4
+            Invalid:
+                return: 8
+        return: 0

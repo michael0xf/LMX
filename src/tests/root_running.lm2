@@ -1,0 +1,10 @@
+# a program that takes its graph in its own text by the kernel's way for an entry: it holds its root as a value and must come out whole
+include: "<stddef.h>"
+
+RootRunning:
+    import: @layout
+    return: int
+    run:
+        g :@KernelLmx Calls\method_to_ref_lmx\running("root_running")
+        return: (cast: (int) (g = 0))
+end: RootRunning

@@ -15,19 +15,8 @@ immutable:
             prefix :int 2
             suffix :int 4
         ---
-        arena_slot_to_lmx:
-            arena :@KernelArena
-            slot :@@
-            return: @KernelLmx
         ---
-        arena_data_name_to_int:
-            arena :@KernelArena
-            @KernelLmx: data name
-            return: int
         ---
-        row_to_int:
-            row :@ExpressionSign
-            return: int
         ---
         arena_name_to_int:
             arena :@KernelArena

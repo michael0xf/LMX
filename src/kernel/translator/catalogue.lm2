@@ -21,6 +21,70 @@ include: "<stddef.h>"
 immutable:
     Catalogue:
         import: @layout
+        # A PACKAGE OF ONE FILE, named as its folder (`db/db.lm2`): THE FILE IS THE STRUCTURE of that name (the author, 25 December). The tool joins such a file under the line `name:`
+        # (kernel/tool.lm2), and the rows of the file read alone begin with that name too, so that a path of the catalogue is the path a program writes
+        file_name_to_int:
+            file :@char
+            name :@KernelLmx
+            return: int
+            # 1 where file is `<name>.lm2`, name the last part of the folder's path (`modules/db`)
+            package_file:
+                size :size_t length(name)
+                word :@char (cast: (@char) name\storage)
+                from :size_t size
+                while: from > 0U && word[from - 1U] != '/'
+                    from := from - 1U
+                size := size - from
+                if: Memory\text\measure(file) != size + 4U
+                    return: 0
+                if: Memory\left_right_count\compare(file word + from size) != 0 || Memory\left_right_count\compare(file + size ".lm2" 4U) != 0
+                    return: 0
+                return: 1
+        ---
+        path_out_to_int:
+            path :@char
+            named :@size_t
+            return: size_t
+            # where path is `.../NAME/NAME.lm2`, that file is there and the folder holds no other source: the place in path where NAME stands, its length in named@; else 0
+            packaged:
+                named@ := 0U
+                end :size_t Memory\text\measure(path)
+                slash :size_t end
+                while: slash > 0U && path[slash - 1U] != '/' && path[slash - 1U] != '\\'
+                    slash := slash - 1U
+                if: slash < 2U || end - slash < 5U || Memory\left_right_count\compare(path + end - 4U ".lm2" 4U) != 0
+                    return: 0U
+                size :size_t end - slash - 4U
+                from :size_t slash - 1U
+                while: from > 0U && path[from - 1U] != '/' && path[from - 1U] != '\\'
+                    from := from - 1U
+                if: slash - 1U - from != size || Memory\left_right_count\compare(path + from path + slash size) != 0
+                    return: 0U
+                folder :@char (cast: (@char) Memory\count_size\allocate(slash 1U))
+                if: folder = 0
+                    return: 0U
+                Memory\destination_source_count\copy(folder path slash - 1U)
+                folder[slash - 1U] := 0
+                directory :@ Platform\path\open_directory(folder)
+                Memory\address\free(folder)
+                if: directory = 0
+                    return: 0U
+                sources :size_t 0U
+                there :int 0
+                entry :@char Platform\directory_to_ref_char\next_name(directory)
+                while: entry != 0
+                    long :size_t Memory\text\measure(entry)
+                    if: long > 4U && (Memory\left_right_count\compare(entry + long - 4U ".lm2" 4U) = 0 || Memory\left_right_count\compare(entry + long - 4U ".lm3" 4U) = 0 || Memory\left_right_count\compare(entry + long - 4U ".lmx" 4U) = 0)
+                        sources := sources + 1U
+                        if: long = end - slash && Memory\left_right_count\compare(entry path + slash long) = 0
+                            there := 1
+                    entry := Platform\directory_to_ref_char\next_name(directory)
+                Platform\directory\close(directory)
+                if: sources != 1U || there = 0
+                    return: 0U
+                named@ := size
+                return: from
+        ---
         number_path_text:
             number :size_t
             path :@char
@@ -45,10 +109,22 @@ immutable:
                 arena :@KernelArena 0
                 document :@P0Document 0
                 code :int 1
+                # THE FILE OF A PACKAGE is read into the Structure of its name, as the tool reads it: the document `name:` first, then the file continues that Structure
+                framed :int 0
                 if: text != 0
+                    named :size_t 0U
+                    at :size_t Catalogue\path_out_to_int\packaged(path @named)
                     arena := Arena\chunk_size\create(4096U)
                     if: arena != 0 && Types\arena_to_int\start(arena) = 0
-                        document := Reader\arena_source_count\read(arena text count)
+                        if: named = 0U
+                            document := Reader\arena_source_count\read(arena text count)
+                        else:
+                            framed := 1
+                            head :@LowerText LowerOut\to_ref_text\new()
+                            if: head != 0 && LowerOut\text_bytes_count_to_int\add(head path + at named) = 0 && LowerOut\text_word_to_int\add(head ":\n") = 0
+                                document := Reader\arena_source_count\read(arena head\bytes head\used)
+                            LowerOut\text_to_int\release(head)
+                refused :@P0Document 0
                 if: document != 0
                     code := 0
                     if: document\code != 0
@@ -58,6 +134,17 @@ immutable:
                     else:
                         if: Builder\arena_root\graph(arena document\root) != 0
                             code := 1
+                if: framed != 0 && code = 0
+                    cells :@@ (cast: (@@) document\root\storage)
+                    settled :size_t 0U
+                    went :int Builder\arena_root_bytes_count_refusal\continued(arena (cast: (@KernelLmx) cells[0]) text count @refused @settled)
+                    if: went = 2
+                        code := 2
+                        if: refused\code = 99
+                            code := 3
+                    else:
+                        if: went != 0
+                            code := 1
                 LowerOut\text_word_to_int\add(sink "F ")
                 LowerOut\text_number_to_int\write(sink number)
                 LowerOut\text_char_to_int\put(sink ' ')
@@ -65,10 +152,15 @@ immutable:
                 LowerOut\text_char_to_int\put(sink '\n')
                 if: document != 0
                     if: code = 2 || code = 3
-                        Catalogue\arena_number_document_text\refusal(arena number document sink)
+                        if: refused != 0
+                            Catalogue\arena_number_document_text\refusal(arena number refused sink)
+                        else:
+                            Catalogue\arena_number_document_text\refusal(arena number document sink)
                     if: code = 0
                         Catalogue\arena_number_structure_text\rows(arena number document\root sink)
                     Document\document\close(document)
+                if: refused != 0
+                    Document\document\close(refused)
                 if: text != 0
                     Memory\address\free(text)
                 if: arena != 0

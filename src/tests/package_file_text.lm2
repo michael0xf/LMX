@@ -1,0 +1,10 @@
+include: "<stddef.h>" "<string.h>"
+
+# a text of a package's file that holds an empty line keeps it: the file is read as the document it is
+PackageFileText:
+    return: int
+    run:
+        word :@char parts.Text\lines()
+        if: c.strcmp(word "one\n\ntwo") != 0
+            return: (cast: (int) c.strlen(word))
+        return: 0

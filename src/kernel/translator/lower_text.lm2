@@ -168,8 +168,4 @@ immutable:
                     return: LowerOut\text_char_to_int\put(text '`')
                 return: LowerOut\text_bytes_count_to_int\add(text bytes count)
         ---
-        text_text_start_bytes_indent_to_int:
-            @LowerText: text other
-            size_t: start bytes indent
-            return: int
         ---

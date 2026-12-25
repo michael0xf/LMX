@@ -99,11 +99,6 @@ immutable:
                     return: 0U
                 return: (fields\count)@
             ---
-        service_index:
-            service :@KernelLmx
-            index :size_t
-            return: @KernelLmx
-            ---
         service_address_to_size_t:
             service :@KernelLmx
             address :@

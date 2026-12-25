@@ -1,0 +1,15 @@
+include: "<stddef.h>"
+
+# repeated_input_write: a group that declares `x` twice takes two inputs; (1)x written in the body
+Model:
+    x :int 5
+    x :int 8
+    return: int
+    read:
+        (1)x := (1)x + (0)x
+        return: (1)x
+REPEATED_INPUT_WRITE:
+    import: @layout
+    return: int
+    run:
+        return: Model\read(5, 8)

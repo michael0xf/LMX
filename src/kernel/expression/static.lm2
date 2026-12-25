@@ -574,11 +574,6 @@ immutable:
                 # a number written in base 8 or 16 has the TYPE of its base (C99 6.4.4.1) and is not open; the lone `0` is the zero
                 return: (cast: (int) (ending = 0 && (radix = 10U || count - at = 1U)))
         ---
-        arena_type_result_to_int:
-            arena :@KernelArena
-            type :@KernelLmx
-            result :@StaticValue
-            return: int
         ---
         arena_type_operand_result_to_int:
             arena :@KernelArena

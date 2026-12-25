@@ -1,0 +1,889 @@
+file	line	enclosing_headers	callee	words	kind	p_words	l_book_lines	decision_mechanical
+builder.lm2	246	owed: > if: target = 0	Printer\arena_name_word\equals	Thread	P	Thread	-	Printer\arena_name_word\equals in 'if' with Thread
+builder.lm2	248	owed: > if: target = 0	Printer\arena_name_word\equals	Message	P	Message	-	Printer\arena_name_word\equals in 'if' with Message
+builder.lm2	287	arena_structure_at_to_int: > aimed:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+builder.lm2	304	aimed: > if: Printer\arena_place\field(arena inner) = Printer\field\f	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+builder.lm2	353	while: at < length(level) > if: Printer\arena_place\field(arena cells + at) = Printer\fi	Walk\lmx_text_to_int\among	return | if | else | while | break | continue | throws | throw | catch | post | test | os | import	P	os	return@grammar:15;if@grammar:17;else@grammar:17;while@semantics:609;break@semantics:1266;continue@semantics:1734;throws@semantics:1137;throw@semantics:1671;catch@semantics:340;post@semantics:3158;test@semantics:66;import@grammar:1113	Walk\lmx_text_to_int\among in 'if' with return if else while break continue throws throw catch post test os im
+builder.lm2	358	if: name != 0 && length(name) != 0U && Builder\char_to_int\w > while: i < length(child)	Printer\arena_name_word\equals	return	L	-	return@grammar:15	Printer\arena_name_word\equals in 'if' with return
+builder.lm2	406	imported: > while: at < length(level)	Printer\arena_name_word\equals	import	L	-	import@grammar:1113	Printer\arena_name_word\equals in 'if' with import
+builder.lm2	428	arena_level_slot_name_to_int: > exposed:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+builder.lm2	553	while: i > 0U && (made != 0 || baseless != 0) > if: Printer\arena_place\field(arena @slots[i - 1U]) = Printe	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+builder.lm2	755	pointed: > while: 1 = 1	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+builder.lm2	1021	else: > if: kind = Printer\field\frame	Memory\left_right_count\compare	sys.priority	L	-	sys.priority@semantics:291	Memory\left_right_count\compare in 'if' with sys.priority
+builder.lm2	1036	else: > else:	Printer\arena_name_word\equals	sys	P	sys	-	Printer\arena_name_word\equals in 'if' with sys
+builder.lm2	1208	arena_member_to_ref_ref: > value:	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+builder.lm2	1275	arena_word_to_int: > statement:	Printer\arena_name_word\equals	return	L	-	return@grammar:15	Printer\arena_name_word\equals in 'if' with return
+builder.lm2	1277	arena_word_to_int: > statement:	Printer\arena_name_word\equals	if	L	-	if@grammar:17	Printer\arena_name_word\equals in 'if' with if
+builder.lm2	1279	arena_word_to_int: > statement:	Printer\arena_name_word\equals	else	L	-	else@grammar:17	Printer\arena_name_word\equals in 'if' with else
+builder.lm2	1281	arena_word_to_int: > statement:	Printer\arena_name_word\equals	while	L	-	while@semantics:609	Printer\arena_name_word\equals in 'if' with while
+builder.lm2	1283	arena_word_to_int: > statement:	Printer\arena_name_word\equals	until	L	-	until@grammar:15	Printer\arena_name_word\equals in 'if' with until
+builder.lm2	1283	arena_word_to_int: > statement:	Printer\arena_name_word\equals	break	L	-	break@semantics:1266	Printer\arena_name_word\equals in 'if' with break
+builder.lm2	1283	arena_word_to_int: > statement:	Printer\arena_name_word\equals	continue	L	-	continue@semantics:1734	Printer\arena_name_word\equals in 'if' with continue
+builder.lm2	1283	arena_word_to_int: > statement:	Printer\arena_name_word\equals	os	P	os	-	Printer\arena_name_word\equals in 'if' with os
+builder.lm2	1283	arena_word_to_int: > statement:	Printer\arena_name_word\equals	default	L	-	default@semantics:1704	Printer\arena_name_word\equals in 'if' with default
+catalogue.lm2	424	signed: > while: at < length(group) && whole != 0	Printer\arena_name_word\equals	return	L	-	return@grammar:15	Printer\arena_name_word\equals in 'if' with return
+door.lm2	507	arena_graph_to_ref_ref: > ended:	Printer\arena_name_word\equals	end	L	-	end@grammar:15	Printer\arena_name_word\equals in 'if' with end
+exchange.lm2	550	covered: > while: at < length(method)	Printer\arena_name_word\equals	throws	L	-	throws@semantics:1137	Printer\arena_name_word\equals in 'if' with throws
+exchange.lm2	916	if: signs != 0 && state != 0 > while: state\list != 0 && at < length(method\parent)	Printer\arena_name_word\equals	return	L	-	return@grammar:15	Printer\arena_name_word\equals in 'if' with return
+graph.lm2	113	kind: > if: family != Types\arena_to_ref_lmx\structure(arena)	Printer\arena_name_word\equals	#	L	-	#@grammar:148	Printer\arena_name_word\equals in 'if' with #
+interpreter.lm2	348	arena_slot_to_int_context: > block:	Printer\arena_name_word\equals	context	P	context	-	Printer\arena_name_word\equals in 'return' with context
+interpreter.lm2	380	if: Printer\arena_place\field(arena cells + at) = Printer\fi > while: member < length(grouped)	Printer\arena_name_word\equals	:=	L	-	:=@grammar:345	Printer\arena_name_word\equals in 'if' with :=
+interpreter.lm2	834	state_type_to_ref_lmx_record: > registered:	Printer\arena_name_word\equals	layout	P	layout	-	Printer\arena_name_word\equals in 'if' with layout
+interpreter.lm2	837	state_type_to_ref_lmx_record: > registered:	Printer\arena_name_word\equals	foreign	P	foreign	-	Printer\arena_name_word\equals in 'if' with foreign
+interpreter.lm2	837	state_type_to_ref_lmx_record: > registered:	Printer\arena_name_word\equals	scalar	P	scalar	-	Printer\arena_name_word\equals in 'if' with scalar
+interpreter.lm2	960	handed: > if: flow = Interpreter\flows\next && inputs = 2U && sys_name	Printer\arena_name_word\equals	sys	P	sys	-	Printer\arena_name_word\equals in 'if' with sys
+interpreter.lm2	960	handed: > if: flow = Interpreter\flows\next && inputs = 2U && sys_name	Walk\lmx_text_to_int\among	translate | thread	P	thread	-	Walk\lmx_text_to_int\among in 'if' with translate thread
+interpreter.lm2	1000	while: flow = Interpreter\flows\next && at < count > if: inner != stands	Printer\arena_name_word\equals	:=	L	-	:=@grammar:345	Printer\arena_name_word\equals in 'if' with :=
+interpreter.lm2	1008	handed: > while: flow = Interpreter\flows\next && at < count	Printer\arena_name_word\equals	:=	L	-	:=@grammar:345	Printer\arena_name_word\equals in 'if' with :=
+interpreter.lm2	1138	named: > if: field = Printer\field\frame	Printer\arena_name_word\equals	var@	L	-	var@@grammar:743	Printer\arena_name_word\equals in 'if' with var@
+interpreter.lm2	1399	begun: > if: Printer\arena_place\field(arena steps) = Printer\field\g	Printer\arena_name_word\equals	cast	L	-	-	Printer\arena_name_word\equals in 'if' with cast
+interpreter.lm2	1565	state_holder_to_int: > declared_address:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+interpreter.lm2	1651	if: group_here != 0 > while: m < length(members)	Printer\arena_name_word\equals	:=	L	-	:=@grammar:345	Printer\arena_name_word\equals in 'if' with :=
+interpreter.lm2	1995	state_sign_left_right_result_to_int: > computed_floating:	Printer\arena_name_word\equals	**	L	-	**@grammar:743	Printer\arena_name_word\equals in 'if' with **
+interpreter.lm2	2015	computed_floating: > if: right = 0	Printer\arena_name_word\equals	!	L	-	!@semantics:555	Printer\arena_name_word\equals in 'if' with !
+interpreter.lm2	2050	computed_floating: > else:	Printer\arena_name_word\equals	=	L	-	=@grammar:288	Printer\arena_name_word\equals in 'if' with =
+interpreter.lm2	2052	computed_floating: > else:	Printer\arena_name_word\equals	!=	L	-	!=@semantics:560	Printer\arena_name_word\equals in 'if' with !=
+interpreter.lm2	2114	state_type_to_int: > header:	Printer\arena_name_word\equals	KernelLmx	K	-	-	Printer\arena_name_word\equals in 'return' with KernelLmx
+interpreter.lm2	2229	state_word_to_ref_lmx: > typed:	Printer\arena_name_word\equals	lmx	L	-	lmx@grammar:812	Printer\arena_name_word\equals in 'if' with lmx
+interpreter.lm2	2264	by_path: > else:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+interpreter.lm2	2372	state_slot_to_ref_lmx: > based_address:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+interpreter.lm2	2402	state_slot_to_ref_lmx: > structured:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+interpreter.lm2	2441	state_slot_to_ref_lmx: > resulting:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+interpreter.lm2	2501	state_slot_to_ref_lmx: > told:	Printer\arena_name_word\equals	cast	L	-	-	Printer\arena_name_word\equals in 'if' with cast
+interpreter.lm2	2507	state_slot_to_ref_lmx: > told:	Walk\lmx_text_to_int\among	< | > | <= | >= | = | != | && | || | !	L	-	<@semantics:559;>@semantics:559;<=@grammar:743;>=@semantics:559;=@grammar:288;!=@semantics:560;&&@grammar:743;!@semantics:555	Walk\lmx_text_to_int\among in 'if' with < > <= >= = != && || !
+interpreter.lm2	2509	state_slot_to_ref_lmx: > told:	Walk\lmx_text_to_int\among	- | + | ~	L	-	-@grammar:1052;+@grammar:705;~@semantics:555	Walk\lmx_text_to_int\among in 'if' with - + ~
+interpreter.lm2	2519	state_slot_to_ref_lmx: > told:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+interpreter.lm2	2529	state_slot_to_ref_lmx: > told:	Printer\arena_name_word\equals	?:	L	-	-	Printer\arena_name_word\equals in 'if' with ?:
+interpreter.lm2	2558	state_slot_to_ref_lmx: > of_element:	Printer\arena_name_word\equals	var[]	L	-	-	Printer\arena_name_word\equals in 'while' with var[]
+interpreter.lm2	2589	state_slot_to_ref_lmx: > spelled:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+interpreter.lm2	2853	state_type_slot_object_to_int: > given:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+interpreter.lm2	3127	state_type_slot_to_int: > written:	Printer\arena_name_word\equals	[	L	-	[@grammar:501	Printer\arena_name_word\equals in 'return' with [
+interpreter.lm2	3182	listed: > while: at < count	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'expression' with @
+interpreter.lm2	3723	state_slot_to_int: > literal_list:	Printer\arena_name_word\equals	[	L	-	[@grammar:501	Printer\arena_name_word\equals in 'if' with [
+interpreter.lm2	3738	state_slot_to_int: > call_list:	Printer\arena_name_word\equals	[	L	-	[@grammar:501	Printer\arena_name_word\equals in 'if' with [
+interpreter.lm2	3749	state_slot_to_int: > postcondition:	Printer\arena_name_word\equals	until	L	-	until@grammar:15	Printer\arena_name_word\equals in 'return' with until
+interpreter.lm2	3772	state_slot_to_int: > subscript:	Printer\arena_name_word\equals	var[]	L	-	-	Printer\arena_name_word\equals in 'while' with var[]
+interpreter.lm2	3794	state_slot_to_int: > code_like:	Printer\arena_name_word\equals	throw	L	-	throw@semantics:1671	Printer\arena_name_word\equals in 'if' with throw
+interpreter.lm2	3794	state_slot_to_int: > code_like:	Printer\arena_name_word\equals	return	L	-	return@grammar:15	Printer\arena_name_word\equals in 'if' with return
+interpreter.lm2	3794	state_slot_to_int: > code_like:	Printer\arena_name_word\equals	break	L	-	break@semantics:1266	Printer\arena_name_word\equals in 'if' with break
+interpreter.lm2	3794	state_slot_to_int: > code_like:	Printer\arena_name_word\equals	continue	L	-	continue@semantics:1734	Printer\arena_name_word\equals in 'if' with continue
+interpreter.lm2	3794	state_slot_to_int: > code_like:	Printer\arena_name_word\equals	for	L	-	for@grammar:665	Printer\arena_name_word\equals in 'if' with for
+interpreter.lm2	3794	state_slot_to_int: > code_like:	Printer\arena_name_word\equals	each	L	-	each@semantics:1337	Printer\arena_name_word\equals in 'if' with each
+interpreter.lm2	3799	code_like: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	var++	L	-	var++@grammar:743	Printer\arena_name_word\equals in 'if' with var++
+interpreter.lm2	3799	code_like: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	++var	L	-	++var@grammar:743	Printer\arena_name_word\equals in 'if' with ++var
+interpreter.lm2	3799	code_like: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	var--	L	-	var--@grammar:743	Printer\arena_name_word\equals in 'if' with var--
+interpreter.lm2	3799	code_like: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	--var	L	-	--var@grammar:743	Printer\arena_name_word\equals in 'if' with --var
+interpreter.lm2	3801	code_like: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	!=	L	-	!=@semantics:560	Printer\arena_name_word\equals in 'return' with !=
+interpreter.lm2	3801	code_like: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	==	L	-	==@semantics:547	Printer\arena_name_word\equals in 'return' with ==
+interpreter.lm2	3801	code_like: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	<=	L	-	<=@grammar:743	Printer\arena_name_word\equals in 'return' with <=
+interpreter.lm2	3801	code_like: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	>=	L	-	>=@semantics:559	Printer\arena_name_word\equals in 'return' with >=
+interpreter.lm2	3857	state_slot_to_int: > calling:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+interpreter.lm2	3869	state_slot_to_int: > behind_group:	Printer\arena_name_word\equals	var[]	L	-	-	Printer\arena_name_word\equals in 'if' with var[]
+interpreter.lm2	3876	state_slot_to_int: > evaluated_address:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+interpreter.lm2	3890	state_slot_to_int: > evaluated_address:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+interpreter.lm2	3890	state_slot_to_int: > evaluated_address:	Printer\arena_name_word\equals	var@	L	-	var@@grammar:743	Printer\arena_name_word\equals in 'if' with var@
+interpreter.lm2	3890	state_slot_to_int: > evaluated_address:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+interpreter.lm2	4112	state_slot_to_int: > element:	Printer\arena_name_word\equals	var[]	L	-	-	Printer\arena_name_word\equals in 'while' with var[]
+interpreter.lm2	4302	state_slot_to_int: > statement:	Printer\arena_name_word\equals	include	L	-	include@grammar:1087	Printer\arena_name_word\equals in 'if' with include
+interpreter.lm2	4309	state_slot_to_int: > statement:	Printer\arena_name_word\equals	break	L	-	break@semantics:1266	Printer\arena_name_word\equals in 'if' with break
+interpreter.lm2	4311	state_slot_to_int: > statement:	Printer\arena_name_word\equals	continue	L	-	continue@semantics:1734	Printer\arena_name_word\equals in 'if' with continue
+interpreter.lm2	4317	state_slot_to_int: > statement:	Printer\arena_name_word\equals	return	L	-	return@grammar:15	Printer\arena_name_word\equals in 'if' with return
+interpreter.lm2	4321	state_slot_to_int: > statement:	Printer\arena_name_word\equals	throws	L	-	throws@semantics:1137	Printer\arena_name_word\equals in 'if' with throws
+interpreter.lm2	4321	state_slot_to_int: > statement:	Printer\arena_name_word\equals	catch	L	-	catch@semantics:340	Printer\arena_name_word\equals in 'if' with catch
+interpreter.lm2	4324	state_slot_to_int: > statement:	Memory\left_right_count\compare	c.	L	-	c.@semantics:3556	Memory\left_right_count\compare in 'if' with c.
+interpreter.lm2	4332	state_slot_to_int: > statement:	Printer\arena_name_word\equals	post	L	-	post@semantics:3158	Printer\arena_name_word\equals in 'if' with post
+interpreter.lm2	4334	state_slot_to_int: > statement:	Printer\arena_name_word\equals	throw	L	-	throw@semantics:1671	Printer\arena_name_word\equals in 'if' with throw
+interpreter.lm2	4392	state_slot_to_int: > statement:	Printer\arena_name_word\equals	each	L	-	each@semantics:1337	Printer\arena_name_word\equals in 'if' with each
+interpreter.lm2	4394	state_slot_to_int: > statement:	Printer\arena_name_word\equals	for	L	-	for@grammar:665	Printer\arena_name_word\equals in 'if' with for
+interpreter.lm2	4396	state_slot_to_int: > statement:	Printer\arena_name_word\equals	required	L	-	required@grammar:807	Printer\arena_name_word\equals in 'if' with required
+interpreter.lm2	4399	state_slot_to_int: > statement:	Printer\arena_name_word\equals	test	L	-	test@semantics:66	Printer\arena_name_word\equals in 'if' with test
+interpreter.lm2	4405	state_slot_to_int: > statement:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+interpreter.lm2	4408	state_slot_to_int: > statement:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+interpreter.lm2	4416	statement: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+interpreter.lm2	4418	statement: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	var++	L	-	var++@grammar:743	Printer\arena_name_word\equals in 'if' with var++
+interpreter.lm2	4418	statement: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	++var	L	-	++var@grammar:743	Printer\arena_name_word\equals in 'if' with ++var
+interpreter.lm2	4418	statement: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	var--	L	-	var--@grammar:743	Printer\arena_name_word\equals in 'if' with var--
+interpreter.lm2	4418	statement: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	--var	L	-	--var@grammar:743	Printer\arena_name_word\equals in 'if' with --var
+interpreter.lm2	4421	statement: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	!=	L	-	!=@semantics:560	Printer\arena_name_word\equals in 'if' with !=
+interpreter.lm2	4421	statement: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	<=	L	-	<=@grammar:743	Printer\arena_name_word\equals in 'if' with <=
+interpreter.lm2	4421	statement: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	>=	L	-	>=@semantics:559	Printer\arena_name_word\equals in 'if' with >=
+interpreter.lm2	4465	if: what = Builder\cells\value > if: Records\value\type_of(held) = Types\arena_to_ref_lmx\nam	Printer\arena_name_word\equals	c.lmx_thread_current	K	-	-	Printer\arena_name_word\equals in 'if' with c.lmx_thread_current
+interpreter.lm2	4483	if: what = Builder\cells\value > if: Records\value\type_of(held) = Types\arena_to_ref_lmx\nam	Memory\left_right_count\compare	c.	L	-	c.@semantics:3556	Memory\left_right_count\compare in 'if' with c.
+interpreter.lm2	4618	state_slot_to_int: > operated:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+interpreter.lm2	4620	state_slot_to_int: > operated:	Printer\arena_name_word\equals	var@	L	-	var@@grammar:743	Printer\arena_name_word\equals in 'if' with var@
+interpreter.lm2	4628	state_slot_to_int: > operated:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+interpreter.lm2	4630	state_slot_to_int: > operated:	Printer\arena_name_word\equals	var++	L	-	var++@grammar:743	Printer\arena_name_word\equals in 'if' with var++
+interpreter.lm2	4630	state_slot_to_int: > operated:	Printer\arena_name_word\equals	++var	L	-	++var@grammar:743	Printer\arena_name_word\equals in 'if' with ++var
+interpreter.lm2	4630	state_slot_to_int: > operated:	Printer\arena_name_word\equals	var--	L	-	var--@grammar:743	Printer\arena_name_word\equals in 'if' with var--
+interpreter.lm2	4630	state_slot_to_int: > operated:	Printer\arena_name_word\equals	--var	L	-	--var@grammar:743	Printer\arena_name_word\equals in 'if' with --var
+interpreter.lm2	4632	state_slot_to_int: > operated:	Printer\arena_name_word\equals	?:	L	-	-	Printer\arena_name_word\equals in 'if' with ?:
+interpreter.lm2	4693	state_slot_to_int: > called:	Printer\arena_name_word\equals	cast	L	-	-	Printer\arena_name_word\equals in 'if' with cast
+interpreter.lm2	4695	state_slot_to_int: > called:	Printer\arena_name_word\equals	sizeof	L	-	-	Printer\arena_name_word\equals in 'if' with sizeof
+interpreter.lm2	4697	state_slot_to_int: > called:	Printer\arena_name_word\equals	sys.alignof	L	-	-	Printer\arena_name_word\equals in 'if' with sys.alignof
+interpreter.lm2	4701	state_slot_to_int: > called:	Printer\arena_name_word\equals	moveField	P	moveField	-	Printer\arena_name_word\equals in 'if' with moveField
+interpreter.lm2	4705	state_slot_to_int: > called:	Printer\arena_name_word\equals	sys.changeParent	L	-	sys.changeParent@semantics:2364	Printer\arena_name_word\equals in 'if' with sys.changeParent
+interpreter.lm2	4707	state_slot_to_int: > called:	Printer\arena_name_word\equals	parent	P	parent	-	Printer\arena_name_word\equals in 'if' with parent
+interpreter.lm2	4709	state_slot_to_int: > called:	Printer\arena_name_word\equals	type	P	type	-	Printer\arena_name_word\equals in 'if' with type
+interpreter.lm2	4711	state_slot_to_int: > called:	Printer\arena_name_word\equals	sys.thread	L	-	-	Printer\arena_name_word\equals in 'if' with sys.thread
+interpreter.lm2	4716	state_slot_to_int: > called:	Printer\arena_name_word\equals	sys.endturn	L	-	-	Printer\arena_name_word\equals in 'if' with sys.endturn
+interpreter.lm2	4720	state_slot_to_int: > called:	Printer\arena_name_word\equals	length	L	-	length@grammar:923	Printer\arena_name_word\equals in 'if' with length
+interpreter.lm2	4739	state_slot_to_int: > called:	Printer\arena_name_word\equals	length	L	-	length@grammar:923	Printer\arena_name_word\equals in 'if' with length
+interpreter.lm2	4751	state_slot_to_int: > called:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+interpreter.lm2	4756	if: Printer\arena_name_word\equals(arena word "\\") != 0 > if: length(holder) = 1U	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+interpreter.lm2	4840	state_slot_to_int: > called:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+interpreter.lm2	4883	state_slot_to_int: > called:	Printer\arena_name_word\equals	linear	L	-	linear@grammar:768	Printer\arena_name_word\equals in 'if' with linear
+interpreter.lm2	4983	sized: > if: width = 0U && arrayed_type = 0 && Printer\arena_place\fi	Memory\left_right_count\compare	c.	L	-	c.@semantics:3556	Memory\left_right_count\compare in 'if' with c.
+interpreter.lm2	5020	calls_free: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+interpreter.lm2	5020	calls_free: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	var@	L	-	var@@grammar:743	Printer\arena_name_word\equals in 'if' with var@
+interpreter.lm2	5024	calls_free: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	!=	L	-	!=@semantics:560	Printer\arena_name_word\equals in 'if' with !=
+interpreter.lm2	5024	calls_free: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	<=	L	-	<=@grammar:743	Printer\arena_name_word\equals in 'if' with <=
+interpreter.lm2	5024	calls_free: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	>=	L	-	>=@semantics:559	Printer\arena_name_word\equals in 'if' with >=
+interpreter.lm2	5026	calls_free: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	.:	L	-	.:@grammar:743	Printer\arena_name_word\equals in 'if' with .:
+interpreter.lm2	5026	calls_free: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	var++	L	-	var++@grammar:743	Printer\arena_name_word\equals in 'if' with var++
+interpreter.lm2	5026	calls_free: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	++var	L	-	++var@grammar:743	Printer\arena_name_word\equals in 'if' with ++var
+interpreter.lm2	5026	calls_free: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	var--	L	-	var--@grammar:743	Printer\arena_name_word\equals in 'if' with var--
+interpreter.lm2	5026	calls_free: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	--var	L	-	--var@grammar:743	Printer\arena_name_word\equals in 'if' with --var
+interpreter.lm2	5029	calls_free: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	/	L	-	/@grammar:1049	Printer\arena_name_word\equals in 'if' with /
+interpreter.lm2	5029	calls_free: > if: what = Builder\cells\operation	Printer\arena_name_word\equals	%	L	-	%@semantics:556	Printer\arena_name_word\equals in 'if' with %
+interpreter.lm2	5121	state_slot_to_int: > casted:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+interpreter.lm2	5123	casted: > if: kind = 0 && Printer\arena_place\field(arena typed_at) = 	Memory\left_right_count\compare	c.	L	-	c.@semantics:3556	Memory\left_right_count\compare in 'if' with c.
+interpreter.lm2	5269	if: Printer\arena_place\field(arena slot) = Printer\field\de > else:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+interpreter.lm2	5436	targeted: > if: Printer\arena_place\field(arena slot) != Printer\field\f	Printer\arena_name_word\equals	success	P	success	-	Printer\arena_name_word\equals in 'if' with success
+interpreter.lm2	5453	state_slot_to_int: > targeted:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+interpreter.lm2	5457	if: Printer\arena_name_word\equals(arena Names\arena_slot\lo > if: length(holder) = 1U	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+interpreter.lm2	5470	state_slot_to_int: > targeted:	Printer\arena_name_word\equals	var@	L	-	var@@grammar:743	Printer\arena_name_word\equals in 'if' with var@
+interpreter.lm2	5534	state_slot_to_int: > addressed:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+interpreter.lm2	5585	state_slot_to_int: > fronted:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+interpreter.lm2	5767	state_slot_to_int: > assigned:	Printer\arena_name_word\equals	:=	L	-	:=@grammar:345	Printer\arena_name_word\equals in 'if' with :=
+interpreter.lm2	5770	state_slot_to_int: > assigned:	Printer\arena_name_word\equals	:=	L	-	:=@grammar:345	Printer\arena_name_word\equals in 'if' with :=
+interpreter.lm2	5798	assigned: > if: of_record = Types\arena_to_ref_lmx\structure(arena) && I	Printer\arena_name_word\equals	:=	L	-	:=@grammar:345	Printer\arena_name_word\equals in 'if' with :=
+interpreter.lm2	5807	state_slot_to_int: > assigned:	Printer\arena_name_word\equals	:=	L	-	:=@grammar:345	Printer\arena_name_word\equals in 'if' with :=
+interpreter.lm2	5836	assigned: > if: Interpreter\state_type_to_ref_lmx\element(state of_recor	Printer\arena_name_word\equals	:=	L	-	:=@grammar:345	Printer\arena_name_word\equals in 'if' with :=
+interpreter.lm2	5841	assigned: > if: Interpreter\state_type_to_ref_lmx\element(state of_recor	Printer\arena_name_word\equals	:=	L	-	:=@grammar:345	Printer\arena_name_word\equals in 'if' with :=
+interpreter.lm2	5870	state_slot_to_int: > assigned:	Printer\arena_name_word\equals	:=	L	-	:=@grammar:345	Printer\arena_name_word\equals in 'if' with :=
+interpreter.lm2	5878	state_slot_to_int: > assigned:	Printer\arena_name_word\equals	:=	L	-	:=@grammar:345	Printer\arena_name_word\equals in 'if' with :=
+interpreter.lm2	5936	stepped: > if: Interpreter\state_type_to_int\pointered(state of_record)	Printer\arena_name_word\equals	var++	L	-	var++@grammar:743	Printer\arena_name_word\equals in 'if' with var++
+interpreter.lm2	5936	stepped: > if: Interpreter\state_type_to_int\pointered(state of_record)	Printer\arena_name_word\equals	++var	L	-	++var@grammar:743	Printer\arena_name_word\equals in 'if' with ++var
+interpreter.lm2	5955	stepped: > if: Interpreter\state_type_to_int\pointered(state of_record)	Printer\arena_name_word\equals	var++	L	-	var++@grammar:743	Printer\arena_name_word\equals in 'if' with var++
+interpreter.lm2	5955	stepped: > if: Interpreter\state_type_to_int\pointered(state of_record)	Printer\arena_name_word\equals	var--	L	-	var--@grammar:743	Printer\arena_name_word\equals in 'if' with var--
+interpreter.lm2	5963	state_slot_to_int: > stepped:	Printer\arena_name_word\equals	var++	L	-	var++@grammar:743	Printer\arena_name_word\equals in 'expression' with var++
+interpreter.lm2	5963	state_slot_to_int: > stepped:	Printer\arena_name_word\equals	++var	L	-	++var@grammar:743	Printer\arena_name_word\equals in 'expression' with ++var
+interpreter.lm2	5964	state_slot_to_int: > stepped:	Printer\arena_name_word\equals	var++	L	-	var++@grammar:743	Printer\arena_name_word\equals in 'expression' with var++
+interpreter.lm2	5964	state_slot_to_int: > stepped:	Printer\arena_name_word\equals	var--	L	-	var--@grammar:743	Printer\arena_name_word\equals in 'expression' with var--
+interpreter.lm2	6251	acts: > if: length(block) = 1U	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+interpreter.lm2	6251	acts: > if: length(block) = 1U	Printer\arena_name_word\equals	:=	L	-	:=@grammar:345	Printer\arena_name_word\equals in 'if' with :=
+interpreter.lm2	6581	handler: > while: over < length(code)	Printer\arena_name_word\equals	catch	L	-	catch@semantics:340	Printer\arena_name_word\equals in 'if' with catch
+interpreter.lm2	6715	untyped: > if: length(names) = 1U && Printer\arena_place\field(state\ar	Printer\arena_name_word\equals	:=	L	-	:=@grammar:345	Printer\arena_name_word\equals in 'if' with :=
+interpreter.lm2	6726	state_block_to_ref_lmx: > modified:	Printer\arena_name_word\equals	const	L	-	const@grammar:1111	Printer\arena_name_word\equals in 'if' with const
+interpreter.lm2	6726	state_block_to_ref_lmx: > modified:	Printer\arena_name_word\equals	required	L	-	required@grammar:807	Printer\arena_name_word\equals in 'if' with required
+interpreter.lm2	6726	state_block_to_ref_lmx: > modified:	Printer\arena_name_word\equals	context	P	context	-	Printer\arena_name_word\equals in 'if' with context
+interpreter.lm2	6745	state_block_to_ref_lmx: > body:	Printer\arena_name_word\equals	@@	L	-	-	Printer\arena_name_word\equals in 'if' with @@
+interpreter.lm2	6767	state_block_to_ref_lmx: > named:	Printer\arena_name_word\equals	:=	L	-	:=@grammar:345	Printer\arena_name_word\equals in 'if' with :=
+interpreter.lm2	7308	state_slot_name_seen_to_int: > overwrites:	Printer\arena_name_word\equals	:=	L	-	:=@grammar:345	Printer\arena_name_word\equals in 'if' with :=
+interpreter.lm2	7356	reads: > if: word != 0	Printer\arena_name_word\equals	sizeof	L	-	-	Printer\arena_name_word\equals in 'if' with sizeof
+interpreter.lm2	7356	reads: > if: word != 0	Printer\arena_name_word\equals	type	P	type	-	Printer\arena_name_word\equals in 'if' with type
+interpreter.lm2	7358	reads: > if: word != 0	Printer\arena_name_word\equals	sys.name	L	-	sys.name@semantics:3966	Printer\arena_name_word\equals in 'if' with sys.name
+interpreter.lm2	7358	reads: > if: word != 0	Printer\arena_name_word\equals	satisfies	L	-	satisfies@grammar:953	Printer\arena_name_word\equals in 'if' with satisfies
+interpreter.lm2	7360	reads: > if: word != 0	Printer\arena_name_word\equals	:=	L	-	:=@grammar:345	Printer\arena_name_word\equals in 'if' with :=
+interpreter.lm2	7362	reads: > if: word != 0	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+interpreter.lm2	7377	state_slot_name_seen_to_int: > reads:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+interpreter.lm2	7552	if: Interpreter\state_block_to_ref_lmx\named(state names_of  > if: seen@ = position	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+interpreter.lm2	7632	if: Builder\list_place_to_int\cell(state\list cells + at) =  > if: head != 0	Printer\arena_name_word\equals	lmx	L	-	lmx@grammar:812	Printer\arena_name_word\equals in 'if' with lmx
+interpreter.lm2	7939	sourced: > while: at < length(holder)	Printer\arena_name_word\equals	copy	L	-	copy@semantics:322	Printer\arena_name_word\equals in 'expression' with copy
+interpreter.lm2	7940	sourced: > while: at < length(holder)	Printer\arena_name_word\equals	merge	L	-	merge@grammar:719	Printer\arena_name_word\equals in 'expression' with merge
+interpreter.lm2	7954	while: at < length(holder) > while: k < length(call)	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+interpreter.lm2	8211	arena_method_to_ref: > coded:	Printer\arena_name_word\equals	row	P	row	-	Printer\arena_name_word\equals in 'if' with row
+interpreter.lm2	8211	arena_method_to_ref: > coded:	Printer\arena_name_word\equals	address	P	address	-	Printer\arena_name_word\equals in 'if' with address
+interpreter.lm2	8247	state_group_method_from_count_to_int: > by_row:	Printer\arena_name_word\equals	row	P	row	-	Printer\arena_name_word\equals in 'if' with row
+interpreter.lm2	8602	state_slot_word_to_int: > zero_of:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+interpreter.lm2	8606	state_slot_word_to_int: > zero_of:	Printer\arena_name_word\equals	sys.c	L	-	-	Printer\arena_name_word\equals in 'if' with sys.c
+interpreter.lm2	8606	state_slot_word_to_int: > zero_of:	Printer\arena_name_word\equals	zero	P	zero	-	Printer\arena_name_word\equals in 'if' with zero
+interpreter_numbers.lm2	338	applied: > if: right = 0	Printer\arena_name_word\equals	+	L	-	+@grammar:705	Printer\arena_name_word\equals in 'if' with +
+interpreter_numbers.lm2	341	applied: > if: right = 0	Printer\arena_name_word\equals	-	L	-	-@grammar:1052	Printer\arena_name_word\equals in 'if' with -
+interpreter_numbers.lm2	349	applied: > else:	Printer\arena_name_word\equals	+	L	-	+@grammar:705	Printer\arena_name_word\equals in 'if' with +
+interpreter_numbers.lm2	351	applied: > else:	Printer\arena_name_word\equals	-	L	-	-@grammar:1052	Printer\arena_name_word\equals in 'if' with -
+interpreter_numbers.lm2	353	applied: > else:	Printer\arena_name_word\equals	*	L	-	*@grammar:1044	Printer\arena_name_word\equals in 'if' with *
+interpreter_numbers.lm2	355	applied: > else:	Printer\arena_name_word\equals	/	L	-	/@grammar:1049	Printer\arena_name_word\equals in 'if' with /
+interpreter_numbers.lm2	357	applied: > else:	Printer\arena_name_word\equals	%	L	-	%@semantics:556	Printer\arena_name_word\equals in 'if' with %
+interpreter_numbers.lm2	359	applied: > else:	Printer\arena_name_word\equals	**	L	-	**@grammar:743	Printer\arena_name_word\equals in 'if' with **
+interpreter_numbers.lm2	362	applied: > else:	Printer\arena_name_word\equals	**	L	-	**@grammar:743	Printer\arena_name_word\equals in 'if' with **
+interpreter_numbers.lm2	368	else: > if: method = 0	Printer\arena_name_word\equals	=	L	-	=@grammar:288	Printer\arena_name_word\equals in 'if' with =
+interpreter_numbers.lm2	370	else: > if: method = 0	Printer\arena_name_word\equals	!=	L	-	!=@semantics:560	Printer\arena_name_word\equals in 'if' with !=
+interpreter_numbers.lm2	372	else: > if: method = 0	Printer\arena_name_word\equals	<	L	-	<@semantics:559	Printer\arena_name_word\equals in 'if' with <
+interpreter_numbers.lm2	374	else: > if: method = 0	Printer\arena_name_word\equals	<=	L	-	<=@grammar:743	Printer\arena_name_word\equals in 'if' with <=
+interpreter_numbers.lm2	376	else: > if: method = 0	Printer\arena_name_word\equals	>	L	-	>@semantics:559	Printer\arena_name_word\equals in 'if' with >
+interpreter_numbers.lm2	378	else: > if: method = 0	Printer\arena_name_word\equals	>=	L	-	>=@semantics:559	Printer\arena_name_word\equals in 'if' with >=
+interpreter_numbers.lm2	384	state_sign_left_right_result_to_int: > applied:	Printer\arena_name_word\equals	**	L	-	**@grammar:743	Printer\arena_name_word\equals in 'expression' with **
+interpreter_numbers.lm2	439	raises: > while: at < length(node)	Printer\arena_name_word\equals	**	L	-	**@grammar:743	Printer\arena_name_word\equals in 'if' with **
+interpreter_numbers.lm2	439	raises: > while: at < length(node)	Printer\arena_name_word\equals	**=	L	-	**=@semantics:571	Printer\arena_name_word\equals in 'if' with **=
+interpreter_post.lm2	92	if: field = Printer\field\frame && name != 0 > if: Walk\arena_name_to_int\heads_statement(arena name) != 0	Walk\lmx_text_to_int\among	return | throws | catch	L	-	return@grammar:15;throws@semantics:1137;catch@semantics:340	Walk\lmx_text_to_int\among in 'expression' with return throws catch
+interpreter_post.lm2	94	if: field = Printer\field\frame && name != 0 > else:	Walk\lmx_text_to_int\among	import | include | end | os | layout | test	P	os;layout	import@grammar:1113;include@grammar:1087;end@grammar:15;test@semantics:66	Walk\lmx_text_to_int\among in 'if' with import include end os layout test
+interpreter_post.lm2	143	arena_slot_to_int: > tells:	Printer\arena_name_word\equals	door.tell	K	-	-	Printer\arena_name_word\equals in 'return' with door.tell
+interpreter_post.lm2	262	state_limits_wait_to_int: > limited:	Printer\arena_name_word\equals	ms	P	ms	-	Printer\arena_name_word\equals in 'if' with ms
+interpreter_post.lm2	271	state_limits_wait_to_int: > limited:	Printer\arena_name_word\equals	time	P	time	-	Printer\arena_name_word\equals in 'if' with time
+interpreter_post.lm2	325	state_slot_wait_asking_to_int: > row:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+interpreter_post.lm2	407	filled: > while: at < length(actuals)	Printer\arena_name_word\equals	:=	L	-	:=@grammar:345	Printer\arena_name_word\equals in 'if' with :=
+l1_emit_decl.lm2	422	struct_name: > write:	L1Text\words\equals\text	lmx	L	-	lmx@grammar:812	L1Text\words\equals\text in 'if' with lmx
+l1_emit_expr.lm2	289	write: > if: kind = 2	L1Text\words\equals\text	var@	L	-	var@@grammar:743	L1Text\words\equals\text in 'if' with var@
+l1_emit_expr.lm2	294	if: kind = 2 > else:	L1Text\words\equals\text	++var	L	-	++var@grammar:743	L1Text\words\equals\text in 'if' with ++var
+l1_emit_expr.lm2	294	if: kind = 2 > else:	L1Text\words\equals\text	--var	L	-	--var@grammar:743	L1Text\words\equals\text in 'if' with --var
+l1_emit_expr.lm2	310	place_sign: > is:	L1Text\words\equals\text	var@	L	-	var@@grammar:743	L1Text\words\equals\text in 'if' with var@
+l1_emit_expr.lm2	312	place_sign: > is:	L1Text\words\equals\text	var[]	L	-	-	L1Text\words\equals\text in 'if' with var[]
+l1_emit_expr.lm2	409	ident_operand: > write:	L1Text\words\equals\text	sys	P	sys	-	L1Text\words\equals\text in 'if' with sys
+l1_emit_expr.lm2	701	integer_suffix: > of:	L1Text\words\equals\text	int	P	int	-	L1Text\words\equals\text in 'if' with int
+l1_emit_expr.lm2	703	integer_suffix: > of:	L1Text\words\equals\text	unsigned int	P	unsigned int	-	L1Text\words\equals\text in 'if' with unsigned int
+l1_emit_expr.lm2	705	integer_suffix: > of:	L1Text\words\equals\text	long	P	long	-	L1Text\words\equals\text in 'if' with long
+l1_emit_expr.lm2	707	integer_suffix: > of:	L1Text\words\equals\text	unsigned long	P	unsigned long	-	L1Text\words\equals\text in 'if' with unsigned long
+l1_emit_expr.lm2	709	integer_suffix: > of:	L1Text\words\equals\text	long long	P	long long	-	L1Text\words\equals\text in 'if' with long long
+l1_emit_expr.lm2	711	integer_suffix: > of:	L1Text\words\equals\text	unsigned long long	P	unsigned long long	-	L1Text\words\equals\text in 'if' with unsigned long long
+l1_emit_expr.lm2	1100	one: > step:	L1Text\words\equals\text	var++	L	-	var++@grammar:743	L1Text\words\equals\text in 'if' with var++
+l1_emit_expr.lm2	1100	one: > step:	L1Text\words\equals\text	var--	L	-	var--@grammar:743	L1Text\words\equals\text in 'if' with var--
+l1_emit_expr.lm2	1103	one: > step:	L1Text\words\equals\text	var@	L	-	var@@grammar:743	L1Text\words\equals\text in 'if' with var@
+l1_emit_expr.lm2	1106	one: > step:	L1Text\words\equals\text	var[]	L	-	-	L1Text\words\equals\text in 'if' with var[]
+l1_emit_expr.lm2	1110	step: > if: name != 0 && Printer\arena_name\composite(arena name) = 	named_cell\is	sys	P	sys	-	named_cell\is in 'if' with sys
+l1_emit_expr.lm2	1110	step: > if: name != 0 && Printer\arena_name\composite(arena name) = 	named_cell\is	sys.c	L	-	-	named_cell\is in 'if' with sys.c
+l1_emit_expr.lm2	1113	if: name != 0 && Printer\arena_name\composite(arena name) =  > if: named_cell\is(value 0U "sys") != 0 || named_cell\is(valu	named_cell\is	changeParent	P	changeParent	-	named_cell\is in 'if' with changeParent
+l1_emit_expr.lm2	1118	if: name != 0 && Printer\arena_name\composite(arena name) =  > if: named_cell\is(value 0U "sys") != 0 || named_cell\is(valu	named_cell\is	alignof	P	alignof	-	named_cell\is in 'if' with alignof
+l1_emit_expr.lm2	1118	if: name != 0 && Printer\arena_name\composite(arena name) =  > if: named_cell\is(value 0U "sys") != 0 || named_cell\is(valu	named_cell\is	zero	P	zero	-	named_cell\is in 'if' with zero
+l1_emit_expr.lm2	1118	if: name != 0 && Printer\arena_name\composite(arena name) =  > if: named_cell\is(value 0U "sys") != 0 || named_cell\is(valu	named_cell\is	callback	P	callback	-	named_cell\is in 'if' with callback
+l1_emit_expr.lm2	1149	while: k < length(name) > if: Printer\arena_place\field(arena parts + k) = Printer\fie	L1Text\words\equals\text	var@	L	-	var@@grammar:743	L1Text\words\equals\text in 'if' with var@
+l1_emit_expr.lm2	1193	step: > if: value != 0 && Records\value\type_of((cast: (@byte) value	L1Text\words\equals\text	sizeof	L	-	-	L1Text\words\equals\text in 'if' with sizeof
+l1_emit_expr.lm2	1427	sys_form: > of:	named_cell\is	sys.alignof	L	-	-	named_cell\is in 'if' with sys.alignof
+l1_emit_expr.lm2	1433	sys_form: > of:	named_cell\is	sys.c	L	-	-	named_cell\is in 'if' with sys.c
+l1_emit_expr.lm2	1433	sys_form: > of:	named_cell\is	\\	L	-	-	named_cell\is in 'if' with \\
+l1_emit_expr.lm2	1433	sys_form: > of:	named_cell\is	zero	P	zero	-	named_cell\is in 'if' with zero
+l1_emit_expr.lm2	1435	sys_form: > of:	named_cell\is	sys	P	sys	-	named_cell\is in 'if' with sys
+l1_emit_expr.lm2	1435	sys_form: > of:	named_cell\is	\\	L	-	-	named_cell\is in 'if' with \\
+l1_emit_expr.lm2	1439	sys_form: > of:	named_cell\is	alignof	P	alignof	-	named_cell\is in 'if' with alignof
+l1_emit_expr.lm2	1441	sys_form: > of:	named_cell\is	c	P	c	-	named_cell\is in 'if' with c
+l1_emit_expr.lm2	1446	sys_form: > of:	named_cell\is	\\	L	-	-	named_cell\is in 'if' with \\
+l1_emit_expr.lm2	1448	sys_form: > of:	named_cell\is	zero	P	zero	-	named_cell\is in 'if' with zero
+l1_emit_expr.lm2	1448	sys_form: > of:	named_cell\is	callback	P	callback	-	named_cell\is in 'if' with callback
+l1_emit_expr.lm2	1484	sys_write: > write:	named_cell\is	alignof	P	alignof	-	named_cell\is in 'if' with alignof
+l1_emit_expr.lm2	1484	sys_write: > write:	named_cell\is	sys.alignof	L	-	-	named_cell\is in 'if' with sys.alignof
+l1_emit_expr.lm2	1492	sys_write: > write:	named_cell\is	callback	P	callback	-	named_cell\is in 'if' with callback
+l1_receivers.lm2	172	scalar_check: > write:	L1Text\words\equals\text	char	P	char	-	L1Text\words\equals\text in 'if' with char
+l1_receivers.lm2	172	scalar_check: > write:	L1Text\words\equals\text	wchar_t	P	wchar_t	-	L1Text\words\equals\text in 'if' with wchar_t
+l1_text.lm2	43	spelled_prefix: > of:	Memory\left_right_count\compare	lmwm_	K	-	-	Memory\left_right_count\compare in 'if' with lmwm_
+l1_text.lm2	46	spelled_prefix: > of:	Memory\left_right_count\compare	lmw_	K	-	-	Memory\left_right_count\compare in 'if' with lmw_
+l1_text.lm2	93	struct_tag: > is:	L1Text\words\equals\text	timespec	P	timespec	-	L1Text\words\equals\text in 'return' with timespec
+l1_text.lm2	93	struct_tag: > is:	L1Text\words\equals\text	dirent	P	dirent	-	L1Text\words\equals\text in 'return' with dirent
+l1_text.lm2	106	ctype: > of:	L1Text\words\equals\text	void	P	void	-	L1Text\words\equals\text in 'if' with void
+l1_text.lm2	108	ctype: > of:	L1Text\words\equals\text	bool	P	bool	-	L1Text\words\equals\text in 'if' with bool
+l1_text.lm2	110	ctype: > of:	L1Text\words\equals\text	char	P	char	-	L1Text\words\equals\text in 'if' with char
+l1_text.lm2	112	ctype: > of:	L1Text\words\equals\text	schar	P	schar	-	L1Text\words\equals\text in 'if' with schar
+l1_text.lm2	114	ctype: > of:	L1Text\words\equals\text	uchar	P	uchar	-	L1Text\words\equals\text in 'if' with uchar
+l1_text.lm2	116	ctype: > of:	L1Text\words\equals\text	short	P	short	-	L1Text\words\equals\text in 'if' with short
+l1_text.lm2	118	ctype: > of:	L1Text\words\equals\text	ushort	P	ushort	-	L1Text\words\equals\text in 'if' with ushort
+l1_text.lm2	120	ctype: > of:	L1Text\words\equals\text	int	P	int	-	L1Text\words\equals\text in 'if' with int
+l1_text.lm2	122	ctype: > of:	L1Text\words\equals\text	uint	P	uint	-	L1Text\words\equals\text in 'if' with uint
+l1_text.lm2	124	ctype: > of:	L1Text\words\equals\text	long	P	long	-	L1Text\words\equals\text in 'if' with long
+l1_text.lm2	126	ctype: > of:	L1Text\words\equals\text	ulong	P	ulong	-	L1Text\words\equals\text in 'if' with ulong
+l1_text.lm2	128	ctype: > of:	L1Text\words\equals\text	longlong	P	longlong	-	L1Text\words\equals\text in 'if' with longlong
+l1_text.lm2	130	ctype: > of:	L1Text\words\equals\text	ulonglong	P	ulonglong	-	L1Text\words\equals\text in 'if' with ulonglong
+l1_text.lm2	132	ctype: > of:	L1Text\words\equals\text	float	P	float	-	L1Text\words\equals\text in 'if' with float
+l1_text.lm2	134	ctype: > of:	L1Text\words\equals\text	double	P	double	-	L1Text\words\equals\text in 'if' with double
+l1_text.lm2	136	ctype: > of:	L1Text\words\equals\text	ldouble	P	ldouble	-	L1Text\words\equals\text in 'if' with ldouble
+l1_text.lm2	138	ctype: > of:	L1Text\words\equals\text	size_t	P	size_t	-	L1Text\words\equals\text in 'if' with size_t
+l1_text.lm2	140	ctype: > of:	L1Text\words\equals\text	ptrdiff_t	P	ptrdiff_t	-	L1Text\words\equals\text in 'if' with ptrdiff_t
+l1_text.lm2	142	ctype: > of:	L1Text\words\equals\text	intptr_t	P	intptr_t	-	L1Text\words\equals\text in 'if' with intptr_t
+l1_text.lm2	144	ctype: > of:	L1Text\words\equals\text	uintptr_t	P	uintptr_t	-	L1Text\words\equals\text in 'if' with uintptr_t
+l1_text.lm2	146	ctype: > of:	L1Text\words\equals\text	wchar_t	P	wchar_t	-	L1Text\words\equals\text in 'if' with wchar_t
+l1_text.lm2	148	ctype: > of:	L1Text\words\equals\text	int8_t	P	int8_t	-	L1Text\words\equals\text in 'if' with int8_t
+l1_text.lm2	150	ctype: > of:	L1Text\words\equals\text	uint8_t	P	uint8_t	-	L1Text\words\equals\text in 'if' with uint8_t
+l1_text.lm2	152	ctype: > of:	L1Text\words\equals\text	int16_t	P	int16_t	-	L1Text\words\equals\text in 'if' with int16_t
+l1_text.lm2	154	ctype: > of:	L1Text\words\equals\text	uint16_t	P	uint16_t	-	L1Text\words\equals\text in 'if' with uint16_t
+l1_text.lm2	156	ctype: > of:	L1Text\words\equals\text	int32_t	P	int32_t	-	L1Text\words\equals\text in 'if' with int32_t
+l1_text.lm2	158	ctype: > of:	L1Text\words\equals\text	uint32_t	P	uint32_t	-	L1Text\words\equals\text in 'if' with uint32_t
+l1_text.lm2	160	ctype: > of:	L1Text\words\equals\text	int64_t	P	int64_t	-	L1Text\words\equals\text in 'if' with int64_t
+l1_text.lm2	162	ctype: > of:	L1Text\words\equals\text	uint64_t	P	uint64_t	-	L1Text\words\equals\text in 'if' with uint64_t
+l1_text.lm2	164	ctype: > of:	L1Text\words\equals\text	byte	P	byte	-	L1Text\words\equals\text in 'if' with byte
+l1_text.lm2	166	ctype: > of:	L1Text\words\equals\text	sbyte	P	sbyte	-	L1Text\words\equals\text in 'if' with sbyte
+l1_text.lm2	168	ctype: > of:	L1Text\words\equals\text	ssize_t	P	ssize_t	-	L1Text\words\equals\text in 'if' with ssize_t
+l1_text.lm2	170	ctype: > of:	L1Text\words\equals\text	lmx	L	-	lmx@grammar:812	L1Text\words\equals\text in 'if' with lmx
+l1_text.lm2	172	ctype: > of:	L1Text\words\equals\text	decimal	P	decimal	-	L1Text\words\equals\text in 'if' with decimal
+l1_text.lm2	174	ctype: > of:	L1Text\words\equals\text	real	P	real	-	L1Text\words\equals\text in 'if' with real
+l1_text.lm2	177	ctype: > of:	L1Text\words\equals\text	bigint	P	bigint	-	L1Text\words\equals\text in 'if' with bigint
+modifiers.lm2	25	while: at < length(divided) > if: word != 0 && Printer\arena_place\field(arena cells + at)	Printer\arena_name_word\equals	default	L	-	default@semantics:1704	Printer\arena_name_word\equals in 'if' with default
+modifiers.lm2	119	arena_name_to_int: > modifier:	Memory\left_right_count\compare	const	L	-	const@grammar:1111	Memory\left_right_count\compare in 'if' with const
+modifiers.lm2	121	arena_name_to_int: > modifier:	Memory\left_right_count\compare	uninit	L	-	-	Memory\left_right_count\compare in 'if' with uninit
+modifiers.lm2	123	arena_name_to_int: > modifier:	Memory\left_right_count\compare	context	P	context	-	Memory\left_right_count\compare in 'if' with context
+modifiers.lm2	125	arena_name_to_int: > modifier:	Memory\left_right_count\compare	required	L	-	required@grammar:807	Memory\left_right_count\compare in 'if' with required
+modifiers.lm2	127	arena_name_to_int: > modifier:	Memory\left_right_count\compare	immutable	L	-	immutable@semantics:985	Memory\left_right_count\compare in 'if' with immutable
+modifiers.lm2	129	arena_name_to_int: > modifier:	Memory\left_right_count\compare	independent	L	-	independent@semantics:260	Memory\left_right_count\compare in 'if' with independent
+modifiers.lm2	168	branch: > while: at < length(owner)	Printer\arena_name_word\equals	case	L	-	case@grammar:1134	Printer\arena_name_word\equals in 'if' with case
+native_rows.lm2	46	reached: > while: each < to && each < length(base)	Printer\arena_name_word\equals	immutable	L	-	immutable@semantics:985	Printer\arena_name_word\equals in 'if' with immutable
+native_rows.lm2	51	reached: > while: each < to && each < length(base)	Printer\arena_name_word\equals	os	P	os	-	Printer\arena_name_word\equals in 'if' with os
+native_rows.lm2	199	source_destination_from_to_to_int: > carried:	Memory\left_right_count\compare	row	P	row	-	Memory\left_right_count\compare in 'if' with row
+native_rows.lm2	279	state_slot_to_int: > c_door:	Memory\left_right_count\compare	c.	L	-	c.@semantics:3556	Memory\left_right_count\compare in 'return' with c.
+native_rows.lm2	370	c_made: > while: flow = Interpreter\flows\next && (i < now_length || d	Memory\left_right_count\compare	c.	L	-	c.@semantics:3556	Memory\left_right_count\compare in 'if' with c.
+native_rows.lm2	376	c_made: > while: flow = Interpreter\flows\next && (i < now_length || d	Printer\arena_name_word\equals	cast	L	-	-	Printer\arena_name_word\equals in 'if' with cast
+native_rows.lm2	380	c_made: > while: flow = Interpreter\flows\next && (i < now_length || d	Memory\left_right_count\compare	c.	L	-	c.@semantics:3556	Memory\left_right_count\compare in 'if' with c.
+native_rows.lm2	487	c_made: > while: flow = Interpreter\flows\next && found = 0	Memory\left_right_count\compare	void	P	void	-	Memory\left_right_count\compare in 'if' with void
+native_thunks.lm2	221	taken: > while: at < L1Graph\slots\count(group)	Memory\left_right_count\compare	lm0_graph	K	-	-	Memory\left_right_count\compare in 'if' with lm0_graph
+native_thunks.lm2	224	taken: > while: at < L1Graph\slots\count(group)	Memory\left_right_count\compare	lm_	K	-	-	Memory\left_right_count\compare in 'if' with lm_
+native_thunks.lm2	301	fnptr: > while: i + 7U + size + 2U <= text\used	Memory\left_right_count\compare	fnptr: 	P	fnptr: 	-	Memory\left_right_count\compare in 'if' with fnptr: 
+native_thunks.lm2	593	text_bytes_count_number_to_int: > thunk:	Memory\left_right_count\compare	void	P	void	-	Memory\left_right_count\compare in 'expression' with void
+native_thunks.lm2	686	text_bytes_count_number_to_int: > c_thunk:	Memory\left_right_count\compare	sizeof	L	-	-	Memory\left_right_count\compare in 'if' with sizeof
+native_thunks.lm2	690	text_bytes_count_number_to_int: > c_thunk:	Memory\left_right_count\compare	value	P	value	-	Memory\left_right_count\compare in 'expression' with value
+native_thunks.lm2	693	text_bytes_count_number_to_int: > c_thunk:	Memory\left_right_count\compare	sizeof	L	-	-	Memory\left_right_count\compare in 'if' with sizeof
+native_thunks.lm2	696	c_thunk: > if: valued = 0 && (result_size != 6U || Memory\left_right_co	Memory\left_right_count\compare	void	P	void	-	Memory\left_right_count\compare in 'if' with void
+operand.lm2	41	arena_name_to_int: > suffix:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'return' with @
+operand.lm2	41	arena_name_to_int: > suffix:	Printer\arena_name_word\equals	++	L	-	++@grammar:1136	Printer\arena_name_word\equals in 'return' with ++
+operand.lm2	41	arena_name_to_int: > suffix:	Printer\arena_name_word\equals	--	L	-	--@grammar:1136	Printer\arena_name_word\equals in 'return' with --
+operations.lm2	211	arena_name_kind_left_right_answer_to_int: > unbounded:	Walk\lmx_text_to_int\among	** | **=	L	-	**@grammar:743;**=@semantics:571	Walk\lmx_text_to_int\among in 'if' with ** **=
+operations.lm2	241	arena_name_kind_left_right_answer_to_int: > unbounded:	Walk\lmx_text_to_int\among	+ | - | * | / | %	L	-	+@grammar:705;-@grammar:1052;*@grammar:1044;/@grammar:1049;%@semantics:556	Walk\lmx_text_to_int\among in 'if' with + - * / %
+operations.lm2	277	arena_name_kind_use_left_right_answer_to_int: > infix:	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+operations.lm2	280	arena_name_kind_use_left_right_answer_to_int: > infix:	Walk\lmx_text_to_int\among	**	L	-	**@grammar:743	Walk\lmx_text_to_int\among in 'if' with **
+operations.lm2	304	arena_name_kind_use_left_right_answer_to_int: > infix:	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+operations.lm2	306	infix: > if: Walk\lmx_text_to_int\among(name ":=") = 0 && (Types\aren	Walk\lmx_text_to_int\among	**=	L	-	**=@semantics:571	Walk\lmx_text_to_int\among in 'if' with **=
+operations.lm2	314	infix: > if: Walk\lmx_text_to_int\among(name ":=") = 0 && (Types\aren	Walk\lmx_text_to_int\among	+= | -= | *= | /=	L	-	+=@semantics:2446;-=@semantics:2446;*=@semantics:2446;/=@semantics:2446	Walk\lmx_text_to_int\among in 'if' with += -= *= /=
+operations.lm2	333	infix: > if: Walk\lmx_text_to_int\among(name ":=") = 0 && (Types\aren	Walk\lmx_text_to_int\among	+ | - | * | /	L	-	+@grammar:705;-@grammar:1052;*@grammar:1044;/@grammar:1049	Walk\lmx_text_to_int\among in 'if' with + - * /
+operations.lm2	374	arena_name_kind_use_left_right_answer_to_int: > infix:	Walk\lmx_text_to_int\among	%	L	-	%@semantics:556	Walk\lmx_text_to_int\among in 'if' with %
+operations.lm2	378	arena_name_kind_use_left_right_answer_to_int: > infix:	Walk\lmx_text_to_int\among	+	L	-	+@grammar:705	Walk\lmx_text_to_int\among in 'expression' with +
+operations.lm2	379	arena_name_kind_use_left_right_answer_to_int: > infix:	Walk\lmx_text_to_int\among	-	L	-	-@grammar:1052	Walk\lmx_text_to_int\among in 'expression' with -
+operations.lm2	939	while: at > 1U > if: field = Printer\field\group && length((cast: (@KernelLmx	Printer\arena_name_word\equals	choose	L	-	choose@grammar:1134	Printer\arena_name_word\equals in 'if' with choose
+printer.lm2	473	state_value: > suffix:	Printer\arena_name_word\equals	uint	P	uint	-	Printer\arena_name_word\equals in 'if' with uint
+printer.lm2	475	state_value: > suffix:	Printer\arena_name_word\equals	long	P	long	-	Printer\arena_name_word\equals in 'if' with long
+printer.lm2	477	state_value: > suffix:	Printer\arena_name_word\equals	ulong	P	ulong	-	Printer\arena_name_word\equals in 'if' with ulong
+printer.lm2	479	state_value: > suffix:	Printer\arena_name_word\equals	longlong	P	longlong	-	Printer\arena_name_word\equals in 'if' with longlong
+printer.lm2	481	state_value: > suffix:	Printer\arena_name_word\equals	ulonglong	P	ulonglong	-	Printer\arena_name_word\equals in 'if' with ulonglong
+scan.lm2	32	text_end_index_start_to_size_t: > scan_registry_compact_atom_piece:	signs_sign\among	<>*	L	-	-	signs_sign\among in 'if' with <>*
+scan.lm2	35	text_end_index_start_to_size_t: > scan_registry_compact_atom_piece:	signs_sign\among	:!<>+-*/%&|^	L	-	-	signs_sign\among in 'if' with :!<>+-*/%&|^
+scan.lm2	37	text_end_index_start_to_size_t: > scan_registry_compact_atom_piece:	signs_sign\among	&|+-<>:*	L	-	-	signs_sign\among in 'if' with &|+-<>:*
+splice.lm2	454	text_count_start_to_size_t: > marked:	Memory\left_right_count\compare	/*@ 	L	-	-	Memory\left_right_count\compare in 'return' with /*@ 
+splice.lm2	542	text_row_to_int: > own:	Memory\left_right_count\compare	l_R0_R0_R0_	P	l_R0_R0_R0_	-	Memory\left_right_count\compare in 'return' with l_R0_R0_R0_
+static.lm2	60	arena_name_to_int: > operator:	Printer\arena_name_word\equals	+	L	-	+@grammar:705	Printer\arena_name_word\equals in 'if' with +
+static.lm2	62	arena_name_to_int: > operator:	Printer\arena_name_word\equals	-	L	-	-@grammar:1052	Printer\arena_name_word\equals in 'if' with -
+static.lm2	64	arena_name_to_int: > operator:	Printer\arena_name_word\equals	*	L	-	*@grammar:1044	Printer\arena_name_word\equals in 'if' with *
+static.lm2	66	arena_name_to_int: > operator:	Printer\arena_name_word\equals	**	L	-	**@grammar:743	Printer\arena_name_word\equals in 'if' with **
+static.lm2	68	arena_name_to_int: > operator:	Printer\arena_name_word\equals	/	L	-	/@grammar:1049	Printer\arena_name_word\equals in 'if' with /
+static.lm2	70	arena_name_to_int: > operator:	Printer\arena_name_word\equals	%	L	-	%@semantics:556	Printer\arena_name_word\equals in 'if' with %
+static.lm2	72	arena_name_to_int: > operator:	Printer\arena_name_word\equals	<<	L	-	<<@semantics:558	Printer\arena_name_word\equals in 'if' with <<
+static.lm2	74	arena_name_to_int: > operator:	Printer\arena_name_word\equals	>>	L	-	>>@semantics:558	Printer\arena_name_word\equals in 'if' with >>
+static.lm2	76	arena_name_to_int: > operator:	Printer\arena_name_word\equals	<	L	-	<@semantics:559	Printer\arena_name_word\equals in 'if' with <
+static.lm2	78	arena_name_to_int: > operator:	Printer\arena_name_word\equals	<=	L	-	<=@grammar:743	Printer\arena_name_word\equals in 'if' with <=
+static.lm2	80	arena_name_to_int: > operator:	Printer\arena_name_word\equals	>	L	-	>@semantics:559	Printer\arena_name_word\equals in 'if' with >
+static.lm2	82	arena_name_to_int: > operator:	Printer\arena_name_word\equals	>=	L	-	>=@semantics:559	Printer\arena_name_word\equals in 'if' with >=
+static.lm2	84	arena_name_to_int: > operator:	Printer\arena_name_word\equals	=	L	-	=@grammar:288	Printer\arena_name_word\equals in 'if' with =
+static.lm2	86	arena_name_to_int: > operator:	Printer\arena_name_word\equals	!=	L	-	!=@semantics:560	Printer\arena_name_word\equals in 'if' with !=
+static.lm2	88	arena_name_to_int: > operator:	Printer\arena_name_word\equals	&	L	-	&@semantics:561	Printer\arena_name_word\equals in 'if' with &
+static.lm2	90	arena_name_to_int: > operator:	Printer\arena_name_word\equals	^	L	-	^@semantics:561	Printer\arena_name_word\equals in 'if' with ^
+static.lm2	92	arena_name_to_int: > operator:	Printer\arena_name_word\equals	|	L	-	|@grammar:1258	Printer\arena_name_word\equals in 'if' with |
+static.lm2	94	arena_name_to_int: > operator:	Printer\arena_name_word\equals	&&	L	-	&&@grammar:743	Printer\arena_name_word\equals in 'if' with &&
+static.lm2	96	arena_name_to_int: > operator:	Printer\arena_name_word\equals	||	L	-	-	Printer\arena_name_word\equals in 'if' with ||
+static.lm2	98	arena_name_to_int: > operator:	Printer\arena_name_word\equals	~	L	-	~@semantics:555	Printer\arena_name_word\equals in 'if' with ~
+static.lm2	100	arena_name_to_int: > operator:	Printer\arena_name_word\equals	!	L	-	!@semantics:555	Printer\arena_name_word\equals in 'if' with !
+stub.lm2	332	if: argc > 1 > if: Memory\text\measure(word) = 15U	Memory\left_right_count\compare	door.answered()	K	-	-	Memory\left_right_count\compare in 'expression' with door.answered()
+tables.lm2	23	read: > if: held != 0 && length(held) = 1U && held\storage != 0	Memory\left_right_count\compare	row	P	row	-	Memory\left_right_count\compare in 'if' with row
+tables.lm2	26	read: > if: held != 0 && length(held) = 1U && held\storage != 0	Memory\left_right_count\compare	address	P	address	-	Memory\left_right_count\compare in 'if' with address
+tool.lm2	117	name_to_int: > is_source:	Memory\left_right_count\compare	.lm2	P	.lm2	-	Memory\left_right_count\compare in 'if' with .lm2
+tool.lm2	119	name_to_int: > is_source:	Memory\left_right_count\compare	.lm3	P	.lm3	-	Memory\left_right_count\compare in 'if' with .lm3
+tool.lm2	121	name_to_int: > is_source:	Memory\left_right_count\compare	.lmx	P	.lmx	-	Memory\left_right_count\compare in 'return' with .lmx
+tool.lm2	552	while: at < L1Graph\slots\count(targets) > if: name != 0	Printer\arena_name_word\equals	win	K	-	-	Printer\arena_name_word\equals in 'if' with win
+tool.lm2	554	while: at < L1Graph\slots\count(targets) > if: name != 0	Printer\arena_name_word\equals	mac	K	-	-	Printer\arena_name_word\equals in 'if' with mac
+tool.lm2	732	if: length(asked) != 0U > if: length(asked) > 1U	Printer\arena_name_word\equals	whole	K	-	-	Printer\arena_name_word\equals in 'if' with whole
+unit.lm2	297	if: outcome = 0 > while: line_at < length(root) && outcome = 0	Printer\arena_name_word\equals	include	L	-	include@grammar:1087	Printer\arena_name_word\equals in 'if' with include
+unit.lm2	367	if: registered = 2 > while: looked < group_count && registry = 0	Printer\arena_name_word\equals	layout	P	layout	-	Printer\arena_name_word\equals in 'if' with layout
+unit.lm2	439	entry: > while: at < module_count	Printer\arena_name_word\equals	Stub	K	-	-	Printer\arena_name_word\equals in 'if' with Stub
+unit.lm2	446	while: inside < length(held) > if: Printer\arena_place\field(arena one) = Printer\field\fra	Printer\arena_name_word\equals	open	P	open	-	Printer\arena_name_word\equals in 'if' with open
+unit.lm2	448	while: inside < length(held) > if: Printer\arena_place\field(arena one) = Printer\field\fra	Printer\arena_name_word\equals	begin	P	begin	-	Printer\arena_name_word\equals in 'if' with begin
+unit.lm2	450	while: inside < length(held) > if: Printer\arena_place\field(arena one) = Printer\field\fra	Printer\arena_name_word\equals	load	P	load	-	Printer\arena_name_word\equals in 'if' with load
+unit.lm2	452	while: inside < length(held) > if: Printer\arena_place\field(arena one) = Printer\field\fra	Printer\arena_name_word\equals	landing	P	landing	-	Printer\arena_name_word\equals in 'if' with landing
+unit.lm2	454	while: inside < length(held) > if: Printer\arena_place\field(arena one) = Printer\field\fra	Printer\arena_name_word\equals	another	P	another	-	Printer\arena_name_word\equals in 'if' with another
+unit.lm2	456	while: inside < length(held) > if: Printer\arena_place\field(arena one) = Printer\field\fra	Printer\arena_name_word\equals	again	P	again	-	Printer\arena_name_word\equals in 'if' with again
+unit.lm2	458	while: inside < length(held) > if: Printer\arena_place\field(arena one) = Printer\field\fra	Printer\arena_name_word\equals	finish	P	finish	-	Printer\arena_name_word\equals in 'if' with finish
+unit.lm2	1076	os_branch: > while: at != 0 && at\parent != 0	Printer\arena_name_word\equals	os	P	os	-	Printer\arena_name_word\equals in 'if' with os
+unit.lm2	1086	arena_lmx_to_ref_lmx: > target:	Printer\arena_name_word\equals	default	L	-	default@semantics:1704	Printer\arena_name_word\equals in 'if' with default
+unit.lm2	1100	while: i < length(held) > if: Printer\arena_place\field(arena slots + i) = Printer\fie	Printer\arena_name_word\equals	default	L	-	default@semantics:1704	Printer\arena_name_word\equals in 'if' with default
+unit.lm2	1161	text_text_to_int: > prototypes:	Memory\left_right_count\compare	        	L	-	-	Memory\left_right_count\compare in 'while' with         
+unit.lm2	1464	state_name_to_int: > declares:	Walk\lmx_text_to_int\among	return | const | required | dynamic | immutable | independent | uninit | import	L	-	return@grammar:15;const@grammar:1111;required@grammar:807;immutable@semantics:985;independent@semantics:260;import@grammar:1113	Walk\lmx_text_to_int\among in 'if' with return const required dynamic immutable independent uninit import
+unit.lm2	1480	modules: > while: at < length(holder)	Printer\arena_name_word\equals	include	L	-	include@grammar:1087	Printer\arena_name_word\equals in 'if' with include
+unit.lm2	1480	modules: > while: at < length(holder)	Printer\arena_name_word\equals	end	L	-	end@grammar:15	Printer\arena_name_word\equals in 'if' with end
+unit.lm2	1583	if: printed != 0 > if: own_answer != 0	Memory\left_right_count\compare	context	P	context	-	Memory\left_right_count\compare in 'if' with context
+unit.lm2	1583	if: printed != 0 > if: own_answer != 0	Memory\left_right_count\compare	test (	P	test (	-	Memory\left_right_count\compare in 'if' with test (
+unit.lm2	1597	if: above != 0 > if: Walk\state_holder_up_text_to_int\hidden(state holder up 	Memory\left_right_count\compare	context	P	context	-	Memory\left_right_count\compare in 'if' with context
+unit.lm2	1792	state_slot_to_int: > nested:	Walk\lmx_text_to_int\among	if | else | while | until | break | continue | os | default | throws | throw | catch	P	os	if@grammar:17;else@grammar:17;while@semantics:609;until@grammar:15;break@semantics:1266;continue@semantics:1734;default@semantics:1704;throws@semantics:1137;throw@semantics:1671;catch@semantics:340	Walk\lmx_text_to_int\among in 'if' with if else while until break continue os default throws throw catch
+unit.lm2	1809	state_slot_to_int: > method:	Walk\lmx_text_to_int\among	if | else | while | until | break | continue | os | default | throws | throw | catch	P	os	if@grammar:17;else@grammar:17;while@semantics:609;until@grammar:15;break@semantics:1266;continue@semantics:1734;default@semantics:1704;throws@semantics:1137;throw@semantics:1671;catch@semantics:340	Walk\lmx_text_to_int\among in 'if' with if else while until break continue os default throws throw catch
+unit.lm2	1820	method: > while: j < length(inner)	Walk\lmx_text_to_int\among	if | else | while | until | return | break | continue | os | := | throws | throw | catch	P	os	if@grammar:17;else@grammar:17;while@semantics:609;until@grammar:15;return@grammar:15;break@semantics:1266;continue@semantics:1734;:=@grammar:345;throws@semantics:1137;throw@semantics:1671;catch@semantics:340	Walk\lmx_text_to_int\among in 'if' with if else while until return break continue os := throws throw catch
+unit.lm2	1951	cell: > if: field = Printer\field\frame	Walk\lmx_text_to_int\among	cast | sizeof	L	-	-	Walk\lmx_text_to_int\among in 'if' with cast sizeof
+unit.lm2	1962	if: name != 0 && Operations\list_name_to_ref_sign\row(state\ > if: sign\kind = Operations\kinds\assignment && length(statem	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+unit.lm2	1978	state_list_key_at_to_int: > cell:	Walk\lmx_text_to_int\among	break | continue | return | until | end | else	L	-	break@semantics:1266;continue@semantics:1734;return@grammar:15;until@grammar:15;end@grammar:15;else@grammar:17	Walk\lmx_text_to_int\among in 'if' with break continue return until end else
+unit.lm2	2067	root: > if: outcome != 0	Memory\left_right_count\compare	name	P	name	-	Memory\left_right_count\compare in 'if' with name
+unit.lm2	2067	root: > if: outcome != 0	Memory\left_right_count\compare	call_	P	call_	-	Memory\left_right_count\compare in 'if' with call_
+unit.lm2	2067	root: > if: outcome != 0	Memory\left_right_count\compare	path	P	path	-	Memory\left_right_count\compare in 'if' with path
+unit.lm2	2067	root: > if: outcome != 0	Memory\left_right_count\compare	square	P	square	-	Memory\left_right_count\compare in 'if' with square
+unit.lm2	2067	root: > if: outcome != 0	Memory\left_right_count\compare	operand	P	operand	-	Memory\left_right_count\compare in 'if' with operand
+unit.lm2	2067	root: > if: outcome != 0	Memory\left_right_count\compare	declaration	P	declaration	-	Memory\left_right_count\compare in 'if' with declaration
+unit.lm2	2188	block: > if: outcome = 0 && state\group != 0 && state\method != 0 && 	Printer\arena_name_word\equals	return	L	-	return@grammar:15	Printer\arena_name_word\equals in 'if' with return
+unit.lm2	2233	block: > else:	Memory\left_right_count\compare	name	P	name	-	Memory\left_right_count\compare in 'if' with name
+unit.lm2	2233	block: > else:	Memory\left_right_count\compare	fram	P	fram	-	Memory\left_right_count\compare in 'if' with fram
+unit.lm2	2233	block: > else:	Memory\left_right_count\compare	path	P	path	-	Memory\left_right_count\compare in 'if' with path
+unit.lm2	2233	block: > else:	Memory\left_right_count\compare	refu	P	refu	-	Memory\left_right_count\compare in 'if' with refu
+unit.lm2	2233	block: > else:	Memory\left_right_count\compare	cast	L	-	-	Memory\left_right_count\compare in 'if' with cast
+unit.lm2	2233	block: > else:	Memory\left_right_count\compare	oper	P	oper	-	Memory\left_right_count\compare in 'if' with oper
+unit.lm2	2233	block: > else:	Memory\left_right_count\compare	decl	P	decl	-	Memory\left_right_count\compare in 'if' with decl
+unit.lm2	2233	block: > else:	Memory\left_right_count\compare	flat	P	flat	-	Memory\left_right_count\compare in 'if' with flat
+unit.lm2	2233	block: > else:	Memory\left_right_count\compare	call	P	call	-	Memory\left_right_count\compare in 'if' with call
+unit.lm2	2233	block: > else:	Memory\left_right_count\compare	stat	P	stat	-	Memory\left_right_count\compare in 'if' with stat
+unit.lm2	2296	key_to_int: > selected:	Memory\left_right_count\compare	layout	P	layout	-	Memory\left_right_count\compare in 'if' with layout
+unit.lm2	2306	selected: > if: groups[0] = '*'	Memory\left_right_count\compare	sys.c	L	-	-	Memory\left_right_count\compare in 'if' with sys.c
+unit.lm2	2306	selected: > if: groups[0] = '*'	Memory\left_right_count\compare	layout	P	layout	-	Memory\left_right_count\compare in 'if' with layout
+unit.lm2	2308	selected: > if: groups[0] = '*'	Memory\left_right_count\compare	tls	P	tls	-	Memory\left_right_count\compare in 'if' with tls
+unit.lm2	2311	selected: > if: groups[0] = '*'	Memory\left_right_count\compare	run	P	run	-	Memory\left_right_count\compare in 'if' with run
+unit_declarations.lm2	22	scalar: > while: at < length(record)	Printer\arena_name_word\equals	foreign	P	foreign	-	Printer\arena_name_word\equals in 'if' with foreign
+unit_declarations.lm2	22	scalar: > while: at < length(record)	Printer\arena_name_word\equals	scalar	P	scalar	-	Printer\arena_name_word\equals in 'if' with scalar
+unit_declarations.lm2	28	if: label != 0 && (Printer\arena_name_word\equals(arena labe > if: length(held) > 0U	Printer\arena_name_word\equals	foreign	P	foreign	-	Printer\arena_name_word\equals in 'if' with foreign
+unit_declarations.lm2	68	records: > while: item < length(holder)	Printer\arena_name_word\equals	::	L	-	::@grammar:575	Printer\arena_name_word\equals in 'if' with ::
+unit_declarations.lm2	77	while: item < length(holder) > while: field < length(record)	Printer\arena_name_word\equals	foreign	P	foreign	-	Printer\arena_name_word\equals in 'if' with foreign
+unit_declarations.lm2	149	lines: > while: item < length(holder)	Printer\arena_name_word\equals	include	L	-	include@grammar:1087	Printer\arena_name_word\equals in 'if' with include
+unit_declarations.lm2	196	branch_written: > while: item < count	Printer\arena_name_word\equals	os	P	os	-	Printer\arena_name_word\equals in 'if' with os
+unit_declarations.lm2	221	branch_lines: > while: item < count	Printer\arena_name_word\equals	os	P	os	-	Printer\arena_name_word\equals in 'if' with os
+unit_declarations.lm2	233	while: branch < length(branches) > if: Records\value\type_of((cast: (@byte) kept[branch])) = Ty	Printer\arena_name_word\equals	default	L	-	default@semantics:1704	Printer\arena_name_word\equals in 'if' with default
+unit_declarations.lm2	320	while: again != 0 > while: item < count	Printer\arena_name_word\equals	layout	P	layout	-	Printer\arena_name_word\equals in 'if' with layout
+unit_declarations.lm2	320	while: again != 0 > while: item < count	Printer\arena_name_word\equals	tls	P	tls	-	Printer\arena_name_word\equals in 'if' with tls
+unit_declarations.lm2	320	while: again != 0 > while: item < count	Printer\arena_name_word\equals	prototype	P	prototype	-	Printer\arena_name_word\equals in 'if' with prototype
+unit_declarations.lm2	321	while: item < count > if: ((Printer\arena_name_word\equals(arena name "layout") !=	Printer\arena_name_word\equals	layout	P	layout	-	Printer\arena_name_word\equals in 'if' with layout
+unit_declarations.lm2	328	while: item < count > if: ((Printer\arena_name_word\equals(arena name "layout") !=	Printer\arena_name_word\equals	tls	P	tls	-	Printer\arena_name_word\equals in 'if' with tls
+unit_declarations.lm2	328	while: item < count > if: ((Printer\arena_name_word\equals(arena name "layout") !=	Printer\arena_name_word\equals	prototype	P	prototype	-	Printer\arena_name_word\equals in 'if' with prototype
+unit_declarations.lm2	377	targets_known: > while: item < count	Printer\arena_name_word\equals	os	P	os	-	Printer\arena_name_word\equals in 'if' with os
+unit_declarations.lm2	385	while: branch < length(branches) > if: name != 0 && Records\value\type_of((cast: (@byte) kept[b	Printer\arena_name_word\equals	default	L	-	default@semantics:1704	Printer\arena_name_word\equals in 'if' with default
+unit_declarations.lm2	405	mixed: > while: item < count	Printer\arena_name_word\equals	prototype	P	prototype	-	Printer\arena_name_word\equals in 'expression' with prototype
+unit_declarations.lm2	406	mixed: > while: item < count	Printer\arena_name_word\equals	layout	P	layout	-	Printer\arena_name_word\equals in 'if' with layout
+unit_declarations.lm2	406	mixed: > while: item < count	Printer\arena_name_word\equals	tls	P	tls	-	Printer\arena_name_word\equals in 'if' with tls
+unit_declarations.lm2	462	while: at < length(held) > if: UnitDeclarations\arena_slot_to_int\is_data(arena cells +	Printer\arena_name_word\equals	return	L	-	return@grammar:15	Printer\arena_name_word\equals in 'if' with return
+unit_declarations.lm2	462	while: at < length(held) > if: UnitDeclarations\arena_slot_to_int\is_data(arena cells +	Walk\lmx_text_to_int\among	if | else | while | break | continue | throws | throw | catch	L	-	if@grammar:17;else@grammar:17;while@semantics:609;break@semantics:1266;continue@semantics:1734;throws@semantics:1137;throw@semantics:1671;catch@semantics:340	Walk\lmx_text_to_int\among in 'if' with if else while break continue throws throw catch
+unit_declarations.lm2	483	is_method: > while: at < length(held)	Walk\lmx_text_to_int\among	return | if | else | while | break | continue | throws | throw | catch	L	-	return@grammar:15;if@grammar:17;else@grammar:17;while@semantics:609;break@semantics:1266;continue@semantics:1734;throws@semantics:1137;throw@semantics:1671;catch@semantics:340	Walk\lmx_text_to_int\among in 'if' with return if else while break continue throws throw catch
+walk.lm2	374	gives: > while: at < length(holder)	Printer\arena_name_word\equals	copy	L	-	copy@semantics:322	Printer\arena_name_word\equals in 'expression' with copy
+walk.lm2	375	gives: > while: at < length(holder)	Printer\arena_name_word\equals	merge	L	-	merge@grammar:719	Printer\arena_name_word\equals in 'expression' with merge
+walk.lm2	389	while: at < length(holder) > while: k < length(call)	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+walk.lm2	457	while: which > 0U > while: k < length(operands)	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+walk.lm2	502	while: which > 0U > while: k < length(operands)	Printer\arena_name_word\equals	const	L	-	const@grammar:1111	Printer\arena_name_word\equals in 'if' with const
+walk.lm2	750	state_cell_check_to_int: > form:	Printer\arena_name_word\equals	test	L	-	test@semantics:66	Printer\arena_name_word\equals in 'if' with test
+walk.lm2	770	form: > while: at < length(frame_value)	Walk\lmx_text_to_int\among	if | else | while | until | return | break | continue | os | := | throws | throw | catch	P	os	if@grammar:17;else@grammar:17;while@semantics:609;until@grammar:15;return@grammar:15;break@semantics:1266;continue@semantics:1734;:=@grammar:345;throws@semantics:1137;throw@semantics:1671;catch@semantics:340	Walk\lmx_text_to_int\among in 'if' with if else while until return break continue os := throws throw catch
+walk.lm2	795	state_cell_check_to_int: > reference:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+walk.lm2	795	state_cell_check_to_int: > reference:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+walk.lm2	797	state_cell_check_to_int: > reference:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+walk.lm2	797	state_cell_check_to_int: > reference:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+walk.lm2	892	else: > else:	Printer\arena_name_word\equals	-	L	-	-@grammar:1052	Printer\arena_name_word\equals in 'if' with -
+walk.lm2	1014	state_slot_to_ref_lmx: > checking:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+walk.lm2	1016	state_slot_to_ref_lmx: > checking:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+walk.lm2	1069	state_type_to_int: > bare:	Printer\arena_name_word\equals	layout	P	layout	-	Printer\arena_name_word\equals in 'if' with layout
+walk.lm2	1122	pointer_word: > if: Operations\list_node_to_int\usage(state\ops body) = 3	Walk\lmx_text_to_int\among	++ | --	L	-	++@grammar:1136;--@grammar:1136	Walk\lmx_text_to_int\among in 'if' with ++ --
+walk.lm2	1128	state_path_to_ref_lmx: > pointer_word:	Walk\lmx_text_to_int\among	0	L	-	0@grammar:166	Walk\lmx_text_to_int\among in 'if' with 0
+walk.lm2	1198	groups_only: > while: at < length(body)	Walk\lmx_text_to_int\among	end | include | import | os	P	os	end@grammar:15;include@grammar:1087;import@grammar:1113	Walk\lmx_text_to_int\among in 'if' with end include import os
+walk.lm2	1258	passed_over: > while: at < length(holder)	Printer\arena_name_word\equals	case	L	-	case@grammar:1134	Printer\arena_name_word\equals in 'if' with case
+walk.lm2	1300	holds: > while: above != 0	Printer\arena_name_word\equals	immutable	L	-	immutable@semantics:985	Printer\arena_name_word\equals in 'if' with immutable
+walk.lm2	1565	copied: > while: at < count	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+walk.lm2	2080	state_held_field_copy_to_int: > assigned:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+walk.lm2	2285	state_through_to_ref_lmx: > first:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+walk.lm2	2719	if: answering != 0 > while: statement_at < length(answering)	Printer\arena_name_word\equals	return	L	-	return@grammar:15	Printer\arena_name_word\equals in 'if' with return
+walk.lm2	3186	state_held_field_text_to_int: > written:	Walk\lmx_text_to_int\among	length | parent | storage	P	parent;storage	length@grammar:923	Walk\lmx_text_to_int\among in 'if' with length parent storage
+walk.lm2	3359	state_default_to_ref: > value:	Walk\lmx_text_to_int\among	true | false | null | NULL | 0	P	true;false;null;NULL	0@grammar:166	Walk\lmx_text_to_int\among in 'if' with true false null NULL 0
+walk.lm2	3406	asked: > while: at < length(holder)	Printer\arena_name_word\equals	required	L	-	required@grammar:807	Printer\arena_name_word\equals in 'if' with required
+walk.lm2	3422	while: at < length(holder) > if: field = Printer\field\frame || field = Printer\field\gro	Printer\arena_name_word\equals	required	L	-	required@grammar:807	Printer\arena_name_word\equals in 'if' with required
+walk.lm2	3444	omitted: > while: at < 2U	Printer\arena_name_word\equals	nil	P	nil	-	Printer\arena_name_word\equals in 'if' with nil
+walk.lm2	3518	state_reads_to_int: > cell:	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+walk.lm2	3520	state_reads_to_int: > cell:	Walk\lmx_text_to_int\among	sizeof | type | sys.alignof | satisfies	P	type	satisfies@grammar:953	Walk\lmx_text_to_int\among in 'if' with sizeof type sys.alignof satisfies
+walk.lm2	3649	given: > while: at < length(call_node)	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+walk.lm2	3702	while: at < length(node) > if: Printer\arena_place\field(arena cells + at) = Printer\fi	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+walk.lm2	3741	method: > while: answer = 0 && at < length(node)	Walk\lmx_text_to_int\among	if | while | for | each | until | choose | else | os | catch | throws | context | import | include | break | continue	P	os;context	if@grammar:17;while@semantics:609;for@grammar:665;each@semantics:1337;until@grammar:15;choose@grammar:1134;else@grammar:17;catch@semantics:340;throws@semantics:1137;import@grammar:1113;include@grammar:1087;break@semantics:1266;continue@semantics:1734	Walk\lmx_text_to_int\among in 'if' with if while for each until choose else os catch throws context import inc
+walk.lm2	3744	method: > while: answer = 0 && at < length(node)	Walk\lmx_text_to_int\among	return | throw	L	-	return@grammar:15;throw@semantics:1671	Walk\lmx_text_to_int\among in 'if' with return throw
+walk.lm2	3746	method: > while: answer = 0 && at < length(node)	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+walk.lm2	3768	state_slot_to_int_surely: > cell:	Walk\lmx_text_to_int\among	sizeof | type | sys.alignof | satisfies | @ | choose	P	type	satisfies@grammar:953;@@grammar:667;choose@grammar:1134	Walk\lmx_text_to_int\among in 'if' with sizeof type sys.alignof satisfies @ choose
+walk.lm2	3778	state_slot_to_int_surely: > cell:	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+walk.lm2	3781	state_slot_to_int_surely: > cell:	Walk\lmx_text_to_int\among	&& | ||	L	-	&&@grammar:743	Walk\lmx_text_to_int\among in 'if' with && ||
+walk.lm2	4161	cell: > if: label != 0 && Printer\arena_name\composite(arena label) 	Walk\lmx_text_to_int\among	sizeof | type | sys.alignof | satisfies	P	type	satisfies@grammar:953	Walk\lmx_text_to_int\among in 'if' with sizeof type sys.alignof satisfies
+walk.lm2	4183	cell: > if: label != 0 && Printer\arena_name\composite(arena label) 	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+walk.lm2	4185	cell: > if: label != 0 && Printer\arena_name\composite(arena label) 	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+walk.lm2	4191	cell: > if: label != 0 && Printer\arena_name\composite(arena label) 	Walk\lmx_text_to_int\among	@	L	-	@@grammar:667	Walk\lmx_text_to_int\among in 'if' with @
+walk.lm2	4195	cell: > if: label != 0 && Printer\arena_name\composite(arena label) 	Walk\lmx_text_to_int\among	catch	L	-	catch@semantics:340	Walk\lmx_text_to_int\among in 'if' with catch
+walk.lm2	4218	cell: > if: label != 0 && Printer\arena_name\composite(arena label) 	Walk\lmx_text_to_int\among	undelivered | unanswered	L	-	undelivered@semantics:3167;unanswered@semantics:3168	Walk\lmx_text_to_int\among in 'if' with undelivered unanswered
+walk.lm2	4235	if: label != 0 && Printer\arena_name\composite(arena label)  > if: actual = 0 && field = Printer\field\frame	Walk\lmx_text_to_int\among	include | end | import | os | layout | tls | prototype | ::	P	os;layout;tls;prototype	include@grammar:1087;end@grammar:15;import@grammar:1113;::@grammar:575	Walk\lmx_text_to_int\among in 'if' with include end import os layout tls prototype ::
+walk.lm2	4238	if: label != 0 && Printer\arena_name\composite(arena label)  > if: actual = 0 && field = Printer\field\frame	Walk\lmx_text_to_int\among	if | else | while | until | case | return	L	-	if@grammar:17;else@grammar:17;while@semantics:609;until@grammar:15;case@grammar:1134;return@grammar:15	Walk\lmx_text_to_int\among in 'if' with if else while until case return
+walk.lm2	4254	cell: > if: label != 0 && Printer\arena_name\composite(arena label) 	Walk\lmx_text_to_int\among	@	L	-	@@grammar:667	Walk\lmx_text_to_int\among in 'if' with @
+walk.lm2	4315	cell: > if: label != 0 && Printer\arena_name\composite(arena label) 	Walk\lmx_text_to_int\among	if | else | while | until | case	L	-	if@grammar:17;else@grammar:17;while@semantics:609;until@grammar:15;case@grammar:1134	Walk\lmx_text_to_int\among in 'if' with if else while until case
+walk.lm2	4319	state_unset_to_int: > cell:	Walk\lmx_text_to_int\among	each	L	-	each@semantics:1337	Walk\lmx_text_to_int\among in 'if' with each
+walk.lm2	4339	state_unset_to_int: > cell:	Walk\lmx_text_to_int\among	if | else | while | until | case	L	-	if@grammar:17;else@grammar:17;while@semantics:609;until@grammar:15;case@grammar:1134	Walk\lmx_text_to_int\among in 'if' with if else while until case
+walk.lm2	4476	addressed: > if: above != 0	Printer\arena_name_word\equals	sys.thread	L	-	-	Printer\arena_name_word\equals in 'if' with sys.thread
+walk.lm2	4546	state_data_to_ref_lmx: > node:	Printer\arena_name_word\equals	layout	P	layout	-	Printer\arena_name_word\equals in 'if' with layout
+walk.lm2	4801	routed_into: > if: given\family = Types\arena_to_ref_lmx\characters(arena) 	Walk\lmx_text_to_int\among	\\	L	-	-	Walk\lmx_text_to_int\among in 'if' with \\
+walk.lm2	4895	state_into_value_text_to_int: > c_taken:	Walk\lmx_text_to_int\among	| | & | ^	L	-	|@grammar:1258;&@semantics:561;^@semantics:561	Walk\lmx_text_to_int\among in 'if' with | & ^
+walk.lm2	5084	state_admission_to_int: > admits:	Printer\arena_name_word\equals	0	L	-	0@grammar:166	Printer\arena_name_word\equals in 'if' with 0
+walk.lm2	5201	names_no_type: > if: marks > 0U && marks < length(given)	Walk\lmx_text_to_int\among	Thread | Message	P	Thread;Message	-	Walk\lmx_text_to_int\among in 'if' with Thread Message
+walk.lm2	5215	state_word_to_int: > undeclared:	Printer\arena_name_word\equals	nil	P	nil	-	Printer\arena_name_word\equals in 'if' with nil
+walk.lm2	5224	state_word_to_int: > undeclared:	Walk\lmx_text_to_int\among	return | if | while | else | break | continue | until | include | end | import | os | true | false | null | NULL | sys | c | py | const | required | immutable | independent | dynamic | context | unini	P	os;true;false;null;NULL;sys;c;py;context	return@grammar:15;if@grammar:17;while@semantics:609;else@grammar:17;break@semantics:1266;continue@semantics:1734;until@grammar:15;include@grammar:1087;end@grammar:15;import@grammar:1113;const@grammar:1111;required@grammar:807;immutable@semantics:985;independent@semantics:260;lmx@grammar:812	Walk\lmx_text_to_int\among in 'if' with return if while else break continue until include end import os true f
+walk.lm2	5253	state_word_to_int: > dotted:	Memory\left_right_count\compare	c.	L	-	c.@semantics:3556	Memory\left_right_count\compare in 'if' with c.
+walk.lm2	5255	state_word_to_int: > dotted:	Memory\left_right_count\compare	py.	P	py.	-	Memory\left_right_count\compare in 'if' with py.
+walk.lm2	5349	lmx_word_to_int: > type_word:	Walk\lmx_text_to_int\among	void | bool | char | schar | uchar | short | ushort | int | uint | long | ulong | longlong | ulonglong | float | double | ldouble | size_t | ptrdiff_t | intptr_t | uintptr_t | wchar_t | int8_t | uint8	P	void;bool;char;schar;uchar;short;ushort;int;uint;long;ulong;longlong;ulonglong;float;double;ldouble;size_t;ptrdiff_t;intptr_t;uintptr_t;wchar_t;int8_t;uint8_t;int16_t;uint16_t;int32_t;uint32_t;int64_t;uint64_t;byte;sbyte;ssize_t	lmx@grammar:812	Walk\lmx_text_to_int\among in 'return' with void bool char schar uchar short ushort int uint long ulong longlong u
+walk.lm2	5362	state_node_to_int: > os_level:	Printer\arena_name_word\equals	os	P	os	-	Printer\arena_name_word\equals in 'if' with os
+walk.lm2	5365	state_node_to_int: > os_level:	Printer\arena_name_word\equals	os	P	os	-	Printer\arena_name_word\equals in 'if' with os
+walk.lm2	5563	lmx_system_to_int: > is:	Memory\left_right_count\compare	sys.	P	sys.	-	Memory\left_right_count\compare in 'return' with sys.
+walk.lm2	5807	state_slot_kind_to_int: > declaring:	Walk\lmx_text_to_int\among	const | context | required | immutable | independent | uninit	P	context	const@grammar:1111;required@grammar:807;immutable@semantics:985;independent@semantics:260	Walk\lmx_text_to_int\among in 'if' with const context required immutable independent uninit
+walk.lm2	5953	state_index_to_int: > frame_cell:	Printer\arena_name_word\equals	os	P	os	-	Printer\arena_name_word\equals in 'if' with os
+walk.lm2	5956	state_index_to_int: > frame_cell:	Printer\arena_name_word\equals	import	L	-	import@grammar:1113	Printer\arena_name_word\equals in 'if' with import
+walk.lm2	6257	if: field = Printer\field\frame > if: head != 0 && levels = 0U && Modifiers\arena_name_to_int\	Printer\arena_name_word\equals	required	L	-	required@grammar:807	Printer\arena_name_word\equals in 'if' with required
+walk.lm2	6259	if: field = Printer\field\frame > if: head != 0 && levels = 0U && Modifiers\arena_name_to_int\	Printer\arena_name_word\equals	const	L	-	const@grammar:1111	Printer\arena_name_word\equals in 'if' with const
+walk.lm2	6261	if: field = Printer\field\frame > if: head != 0 && levels = 0U && Modifiers\arena_name_to_int\	Printer\arena_name_word\equals	context	P	context	-	Printer\arena_name_word\equals in 'if' with context
+walk.lm2	6643	state_slot_limit_into_to_int: > headed:	Walk\lmx_text_to_int\among	const | context | required | immutable | independent | uninit	P	context	const@grammar:1111;required@grammar:807;immutable@semantics:985;independent@semantics:260	Walk\lmx_text_to_int\among in 'if' with const context required immutable independent uninit
+walk.lm2	6791	while: at < length(body) > if: root_code != 0 && at + 1U = length(body) && Printer\aren	Walk\lmx_text_to_int\among	return | if | while | else | break | continue | until | include | end | import | os | throws | throw | catch	P	os	return@grammar:15;if@grammar:17;while@semantics:609;else@grammar:17;break@semantics:1266;continue@semantics:1734;until@grammar:15;include@grammar:1087;end@grammar:15;import@grammar:1113;throws@semantics:1137;throw@semantics:1671;catch@semantics:340	Walk\lmx_text_to_int\among in 'if' with return if while else break continue until include end import os throws
+walk.lm2	6797	cells: > while: at < length(body)	Printer\arena_name_word\equals	context	P	context	-	Printer\arena_name_word\equals in 'if' with context
+walk.lm2	7433	while: item < length(only) > if: Records\value\type_of((cast: (@byte) items[item])) = Typ	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+walk.lm2	7438	state_slot_indent_text_to_int: > array_block:	Printer\arena_name_word\equals	:=	L	-	:=@grammar:345	Printer\arena_name_word\equals in 'if' with :=
+walk.lm2	7453	array_block: > while: child < length(block)	Printer\arena_name_word\equals	:=	L	-	:=@grammar:345	Printer\arena_name_word\equals in 'if' with :=
+walk.lm2	7588	statement_once: > if: state\list != 0 && state\index + 1U < length(state\list)	Printer\arena_name_word\equals	until	L	-	until@grammar:15	Printer\arena_name_word\equals in 'if' with until
+walk.lm2	7600	state_slot_indent_text_to_int: > statement_once:	Walk\lmx_text_to_int\among	return	L	-	return@grammar:15	Walk\lmx_text_to_int\among in 'if' with return
+walk.lm2	7604	statement_once: > if: field = Printer\field\atom	Walk\lmx_text_to_int\among	return	L	-	return@grammar:15	Walk\lmx_text_to_int\among in 'if' with return
+walk.lm2	7611	statement_once: > if: field = Printer\field\atom	Walk\lmx_text_to_int\among	break | continue	L	-	break@semantics:1266;continue@semantics:1734	Walk\lmx_text_to_int\among in 'if' with break continue
+walk.lm2	7615	while: leaving < state\piece_leave_count > if: (cast: (@byte) state\piece_leaves[leaving]) = (cast: (@b	Walk\lmx_text_to_int\among	continue	L	-	continue@semantics:1734	Walk\lmx_text_to_int\among in 'if' with continue
+walk.lm2	7619	statement_once: > if: field = Printer\field\atom	Walk\lmx_text_to_int\among	break | continue | return	L	-	break@semantics:1266;continue@semantics:1734;return@grammar:15	Walk\lmx_text_to_int\among in 'if' with break continue return
+walk.lm2	7622	if: field = Printer\field\atom > if: name != 0 && Walk\lmx_text_to_int\among(word "break cont	Walk\lmx_text_to_int\among	return	L	-	return@grammar:15	Walk\lmx_text_to_int\among in 'if' with return
+walk.lm2	7769	state_slot_indent_text_to_int: > statement_once:	Walk\lmx_text_to_int\among	required	L	-	required@grammar:807	Walk\lmx_text_to_int\among in 'if' with required
+walk.lm2	7790	state_slot_indent_text_to_int: > statement_once:	Walk\lmx_text_to_int\among	throw	L	-	throw@semantics:1671	Walk\lmx_text_to_int\among in 'if' with throw
+walk.lm2	7792	state_slot_indent_text_to_int: > statement_once:	Walk\lmx_text_to_int\among	catch	L	-	catch@semantics:340	Walk\lmx_text_to_int\among in 'if' with catch
+walk.lm2	7794	state_slot_indent_text_to_int: > statement_once:	Walk\lmx_text_to_int\among	throws	L	-	throws@semantics:1137	Walk\lmx_text_to_int\among in 'if' with throws
+walk.lm2	7796	state_slot_indent_text_to_int: > statement_once:	Walk\lmx_text_to_int\among	post	L	-	post@semantics:3158	Walk\lmx_text_to_int\among in 'if' with post
+walk.lm2	7796	state_slot_indent_text_to_int: > statement_once:	Walk\lmx_text_to_int\among	ask | answer | timeout | undelivered | unanswered | catch	L	-	ask@semantics:3164;answer@semantics:3165;timeout@semantics:3166;undelivered@semantics:3167;unanswered@semantics:3168;catch@semantics:340	Walk\lmx_text_to_int\among in 'if' with ask answer timeout undelivered unanswered catch
+walk.lm2	7805	statement_once: > if: state\r0 != 0 && state\list = state\method && state\meth	Walk\lmx_text_to_int\among	include | end | import | os	P	os	include@grammar:1087;end@grammar:15;import@grammar:1113	Walk\lmx_text_to_int\among in 'if' with include end import os
+walk.lm2	7808	statement_once: > if: state\r0 != 0 && state\list = state\method && state\meth	Walk\lmx_text_to_int\among	layout | tls | prototype	P	layout;tls;prototype	-	Walk\lmx_text_to_int\among in 'if' with layout tls prototype
+walk.lm2	7811	statement_once: > if: state\r0 != 0 && state\list = state\method && state\meth	Walk\lmx_text_to_int\among	sys.c	L	-	-	Walk\lmx_text_to_int\among in 'if' with sys.c
+walk.lm2	7818	statement_once: > if: state\r0 != 0 && state\list = state\method && state\meth	Printer\arena_name_word\equals	::	L	-	::@grammar:575	Printer\arena_name_word\equals in 'if' with ::
+walk.lm2	7823	state_slot_indent_text_to_int: > statement_once:	Walk\lmx_text_to_int\among	void | bool | char | schar | uchar | short | ushort | int | uint | long | ulong | longlong | ulonglong | float | double | ldouble | size_t | ptrdiff_t | intptr_t | uintptr_t | wchar_t | int8_t | uint8	P	void;bool;char;schar;uchar;short;ushort;int;uint;long;ulong;longlong;ulonglong;float;double;ldouble;size_t;ptrdiff_t;intptr_t;uintptr_t;wchar_t;int8_t;uint8_t;int16_t;uint16_t;int32_t;uint32_t;int64_t;uint64_t;byte;sbyte;ssize_t	lmx@grammar:812	Walk\lmx_text_to_int\among in 'if' with void bool char schar uchar short ushort int uint long ulong longlong u
+walk.lm2	7933	state_slot_indent_text_to_int: > statement_once:	Printer\arena_name_word\equals	each	L	-	each@semantics:1337	Printer\arena_name_word\equals in 'if' with each
+walk.lm2	7937	state_slot_indent_text_to_int: > statement_once:	Printer\arena_name_word\equals	for	L	-	for@grammar:665	Printer\arena_name_word\equals in 'if' with for
+walk.lm2	7993	state_slot_indent_text_to_int: > statement_once:	Printer\arena_name_word\equals	until	L	-	until@grammar:15	Printer\arena_name_word\equals in 'if' with until
+walk.lm2	8096	state_slot_indent_text_to_int: > statement_once:	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+walk.lm2	8102	state_slot_indent_text_to_int: > statement_once:	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+walk.lm2	8112	state_slot_indent_text_to_int: > statement_once:	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+walk.lm2	8135	state_slot_indent_text_to_int: > statement_once:	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+walk.lm2	8148	state_slot_indent_text_to_int: > statement_once:	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+walk.lm2	8157	state_slot_indent_text_to_int: > statement_once:	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+walk.lm2	8202	state_slot_indent_text_to_int: > statement_once:	Walk\lmx_text_to_int\among	const	L	-	const@grammar:1111	Walk\lmx_text_to_int\among in 'if' with const
+walk.lm2	8238	state_slot_indent_text_to_int: > block_declares:	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+walk.lm2	8302	state_slot_indent_text_to_int: > view:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+walk.lm2	8557	state_head_text_to_int: > shown:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'while' with @
+walk.lm2	8569	if: Printer\arena_place\field(arena cursor) = Printer\field\ > if: step_name != 0 && Printer\arena_name\composite(arena ste	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'while' with @
+walk.lm2	8783	signature: > while: answer = 0 && at < made\used	Memory\left_right_count\compare	return:	P	return:	-	Memory\left_right_count\compare in 'if' with return:
+walk.lm2	8811	own: > while: block_at < length(holder)	Printer\arena_name_word\equals	context	P	context	-	Printer\arena_name_word\equals in 'if' with context
+walk.lm2	8962	own: > while: at < length(holder)	Printer\arena_name_word\equals	return	L	-	return@grammar:15	Printer\arena_name_word\equals in 'if' with return
+walk.lm2	8975	if: Printer\arena_place\field(arena cells + at) = Printer\fi > if: length(result_holder) = 1U	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'while' with @
+walk.lm2	9089	if: length(pair) = 2U > if: twice = 0 && shape != 0 && Walk\state_group_to_int\decla	Printer\arena_name_word\equals	layout	P	layout	-	Printer\arena_name_word\equals in 'if' with layout
+walk.lm2	9149	result_type: > while: at < length(holder)	Printer\arena_name_word\equals	return	L	-	return@grammar:15	Printer\arena_name_word\equals in 'if' with return
+walk.lm2	9162	if: Printer\arena_place\field(arena cells + at) = Printer\fi > if: length(result_holder) = 1U	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'while' with @
+walk.lm2	9209	weight: > while: at < length(holder)	Printer\arena_name_word\equals	while	L	-	while@semantics:609	Printer\arena_name_word\equals in 'if' with while
+walk.lm2	9765	while: each < state\handing\count > while: at != 0	Walk\lmx_text_to_int\among	@ | cast	L	-	@@grammar:667	Walk\lmx_text_to_int\among in 'if' with @ cast
+walk.lm2	9911	state_module_text_to_int: > printed:	Printer\arena_name_word\equals	external	P	external	-	Printer\arena_name_word\equals in 'if' with external
+walk.lm2	9927	state_made_to_int: > reached:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+walk.lm2	10071	block: > while: line_at < signature_text\used	Memory\left_right_count\compare	:@KernelLmx	K	-	-	Memory\left_right_count\compare in 'if' with :@KernelLmx
+walk.lm2	10150	while: each < state\ctx_count > while: at < length(group)	Printer\arena_name_word\equals	context	P	context	-	Printer\arena_name_word\equals in 'if' with context
+walk.lm2	10240	context_lines: > while: line < length(body)	Printer\arena_name_word\equals	context	P	context	-	Printer\arena_name_word\equals in 'if' with context
+walk.lm2	10242	while: line < length(body) > if: kind != Printer\field\frame || Printer\arena_name_word\e	Walk\lmx_text_to_int\among	if | else | while | for | each | until | choose | catch	L	-	if@grammar:17;else@grammar:17;while@semantics:609;for@grammar:665;each@semantics:1337;until@grammar:15;choose@grammar:1134;catch@semantics:340	Walk\lmx_text_to_int\among in 'if' with if else while for each until choose catch
+walk.lm2	10322	while: at < length(node) > if: kind = Printer\field\frame	Walk\lmx_text_to_int\among	:= | += | -= | *= | /= | %= | &= | |= | ^= | <<= | >>= | **= | ++ | --	L	-	:=@grammar:345;+=@semantics:2446;-=@semantics:2446;*=@semantics:2446;/=@semantics:2446;%=@semantics:2446;&=@semantics:2446;|=@semantics:2446;^=@semantics:2446;<<=@semantics:60;>>=@semantics:2446;**=@semantics:571;++@grammar:1136;--@grammar:1136	Walk\lmx_text_to_int\among in 'if' with := += -= *= /= %= &= |= ^= <<= >>= **= ++ --
+walk.lm2	10444	while: at < length(node) > if: kind = Printer\field\frame	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+walk.lm2	10479	declares: > while: at < length(node)	Printer\arena_name_word\equals	context	P	context	-	Printer\arena_name_word\equals in 'if' with context
+walk.lm2	10586	written: > while: at < length(node)	Printer\arena_name_word\equals	context	P	context	-	Printer\arena_name_word\equals in 'if' with context
+walk.lm2	10612	while: at < length(node) > if: kind = Printer\field\frame	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+walk.lm2	10788	while: flag = 3U && around != 0 && around\parent != 0 > while: own < length(around)	Printer\arena_name_word\equals	context	P	context	-	Printer\arena_name_word\equals in 'if' with context
+walk.lm2	10847	state_node_name_size_to_int_mention: > mentioned:	Walk\lmx_text_to_int\among	if | else | while | for | each | until | choose | catch	L	-	if@grammar:17;else@grammar:17;while@semantics:609;for@grammar:665;each@semantics:1337;until@grammar:15;choose@grammar:1134;catch@semantics:340	Walk\lmx_text_to_int\among in 'if' with if else while for each until choose catch
+walk.lm2	10989	if: outer != 0 > while: up < length(outer)	Printer\arena_name_word\equals	context	P	context	-	Printer\arena_name_word\equals in 'if' with context
+walk.lm2	10995	contextual: > while: at < length(holder)	Printer\arena_name_word\equals	context	P	context	-	Printer\arena_name_word\equals in 'if' with context
+walk.lm2	11076	arena_slot_to_int: > path:	Walk\lmx_text_to_int\among	\\	L	-	-	Walk\lmx_text_to_int\among in 'return' with \\
+walk.lm2	11113	written: > if: Walk\arena_type_to_int\array(arena type) != 0 || Walk\ar	Memory\left_right_count\compare	@c.	P	@c.	-	Memory\left_right_count\compare in 'if' with @c.
+walk.lm2	11133	written: > else:	Walk\lmx_text_to_int\among	char | schar | uchar | int8_t | uint8_t | short | ushort | int16_t | uint16_t | bool	P	char;schar;uchar;int8_t;uint8_t;short;ushort;int16_t;uint16_t;bool	-	Walk\lmx_text_to_int\among in 'if' with char schar uchar int8_t uint8_t short ushort int16_t uint16_t bool
+walk.lm2	11136	else: > else:	Walk\lmx_text_to_int\among	float	P	float	-	Walk\lmx_text_to_int\among in 'if' with float
+walk.lm2	11175	state_sized_to_int: > c_sized:	Memory\left_right_count\compare	c.	L	-	c.@semantics:3556	Memory\left_right_count\compare in 'if' with c.
+walk.lm2	11193	state_valued_to_int: > c_valued:	Memory\left_right_count\compare	c.	L	-	c.@semantics:3556	Memory\left_right_count\compare in 'if' with c.
+walk.lm2	11218	state_cell_needed_to_int: > c_needed:	Walk\lmx_text_to_int\among	+ | -	L	-	+@grammar:705;-@grammar:1052	Walk\lmx_text_to_int\among in 'if' with + -
+walk.lm2	11263	fraction: > if: Walk\state_model_text_to_int\spelled(state type spelled_	Memory\left_right_count\compare	float	P	float	-	Memory\left_right_count\compare in 'if' with float
+walk.lm2	11263	fraction: > if: Walk\state_model_text_to_int\spelled(state type spelled_	Memory\left_right_count\compare	double	P	double	-	Memory\left_right_count\compare in 'if' with double
+walk.lm2	11263	fraction: > if: Walk\state_model_text_to_int\spelled(state type spelled_	Memory\left_right_count\compare	ldouble	P	ldouble	-	Memory\left_right_count\compare in 'if' with ldouble
+walk.lm2	11287	state_slot_char_char_to_int: > c_call:	Memory\left_right_count\compare	c.	L	-	c.@semantics:3556	Memory\left_right_count\compare in 'if' with c.
+walk.lm2	11329	c_call: > while: i < now_length || depth > 0U	Memory\left_right_count\compare	c.	L	-	c.@semantics:3556	Memory\left_right_count\compare in 'if' with c.
+walk.lm2	11338	c_call: > while: i < now_length || depth > 0U	Printer\arena_name_word\equals	cast	L	-	-	Printer\arena_name_word\equals in 'if' with cast
+walk.lm2	11342	c_call: > while: i < now_length || depth > 0U	Memory\left_right_count\compare	c.	L	-	c.@semantics:3556	Memory\left_right_count\compare in 'if' with c.
+walk.lm2	11389	while: i < now_length || depth > 0U > if: typed != 0 || shown\type = 0	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+walk.lm2	11449	state_slot_to_int: > frame_address:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+walk.lm2	11459	frame_address: > if: kind = Printer\field\frame	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'return' with \\
+walk.lm2	11471	else: > if: inside_kind = Printer\field\frame	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'return' with \\
+walk.lm2	11610	state_slot_to_int: > untyped:	Walk\lmx_text_to_int\among	++ | -- | var++ | var-- | ++var | --var | := | += | -= | *= | /= | %= | &= | |= | ^= | <<= | >>=	L	-	++@grammar:1136;--@grammar:1136;var++@grammar:743;var--@grammar:743;++var@grammar:743;--var@grammar:743;:=@grammar:345;+=@semantics:2446;-=@semantics:2446;*=@semantics:2446;/=@semantics:2446;%=@semantics:2446;&=@semantics:2446;|=@semantics:2446;^=@semantics:2446;<<=@semantics:60;>>=@semantics:2446	Walk\lmx_text_to_int\among in 'expression' with ++ -- var++ var-- ++var --var := += -= *= /= %= &= |= ^= <<= >>=
+walk.lm2	11610	state_slot_to_int: > untyped:	Walk\lmx_text_to_int\among	@	L	-	@@grammar:667	Walk\lmx_text_to_int\among in 'expression' with @
+walk.lm2	11616	untyped: > if: writes != 0	Walk\lmx_text_to_int\among	@	L	-	@@grammar:667	Walk\lmx_text_to_int\among in 'if' with @
+walk.lm2	11664	state_slot_to_int: > callable:	Walk\lmx_text_to_int\among	return | const | required | dynamic | immutable | independent | uninit | import	L	-	return@grammar:15;const@grammar:1111;required@grammar:807;immutable@semantics:985;independent@semantics:260;import@grammar:1113	Walk\lmx_text_to_int\among in 'if' with return const required dynamic immutable independent uninit import
+walk.lm2	11664	state_slot_to_int: > callable:	Walk\lmx_text_to_int\among	if | else | while | until | break | continue | os | default | throws | throw | catch	P	os	if@grammar:17;else@grammar:17;while@semantics:609;until@grammar:15;break@semantics:1266;continue@semantics:1734;default@semantics:1704;throws@semantics:1137;throw@semantics:1671;catch@semantics:340	Walk\lmx_text_to_int\among in 'if' with if else while until break continue os default throws throw catch
+walk.lm2	11782	bigint_literal: > if: Printer\arena_place\field(arena cell) = Printer\field\fr	Printer\arena_name_word\equals	-	L	-	-@grammar:1052	Printer\arena_name_word\equals in 'if' with -
+walk.lm2	11804	open_operand: > if: field = Printer\field\frame	Walk\lmx_text_to_int\among	+ | -	L	-	+@grammar:705;-@grammar:1052	Walk\lmx_text_to_int\among in 'if' with + -
+walk.lm2	11886	real_literal: > if: Printer\arena_place\field(arena cell) = Printer\field\fr	Printer\arena_name_word\equals	-	L	-	-@grammar:1052	Printer\arena_name_word\equals in 'if' with -
+walk.lm2	11921	decimal_literal: > if: Printer\arena_place\field(arena cell) = Printer\field\fr	Printer\arena_name_word\equals	-	L	-	-@grammar:1052	Printer\arena_name_word\equals in 'if' with -
+walk.lm2	11998	state_slot_to_int: > place:	Walk\lmx_text_to_int\among	var[]	L	-	-	Walk\lmx_text_to_int\among in 'if' with var[]
+walk.lm2	12011	state_slot_to_int: > asks_type:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'while' with @
+walk.lm2	12017	state_slot_to_int: > asks_type:	Printer\arena_name_word\equals	type	P	type	-	Printer\arena_name_word\equals in 'if' with type
+walk.lm2	12030	state_slot_to_int: > lexical:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+walk.lm2	12064	if: state\piece_statement != 0 && (field = Printer\field\ato > if: said != 0	Walk\lmx_text_to_int\among	return | break | continue	L	-	return@grammar:15;break@semantics:1266;continue@semantics:1734	Walk\lmx_text_to_int\among in 'expression' with return break continue
+walk.lm2	12066	if: state\piece_statement != 0 && (field = Printer\field\ato > if: said != 0 && field = Printer\field\frame	Walk\lmx_text_to_int\among	return | if | while | throw	L	-	return@grammar:15;if@grammar:17;while@semantics:609;throw@semantics:1671	Walk\lmx_text_to_int\among in 'expression' with return if while throw
+walk.lm2	12327	word: > if: seen != 1	Printer\arena_name_word\equals	success	P	success	-	Printer\arena_name_word\equals in 'if' with success
+walk.lm2	12413	state_slot_out_to_int: > call:	Walk\lmx_text_to_int\among	var[]	L	-	-	Walk\lmx_text_to_int\among in 'if' with var[]
+walk.lm2	12415	state_slot_out_to_int: > call:	Walk\lmx_text_to_int\among	sizeof | length | sys.alignof	L	-	length@grammar:923	Walk\lmx_text_to_int\among in 'if' with sizeof length sys.alignof
+walk.lm2	12417	state_slot_out_to_int: > call:	Walk\lmx_text_to_int\among	parent	P	parent	-	Walk\lmx_text_to_int\among in 'if' with parent
+walk.lm2	12420	state_slot_out_to_int: > call:	Walk\lmx_text_to_int\among	type	P	type	-	Walk\lmx_text_to_int\among in 'if' with type
+walk.lm2	12423	state_slot_out_to_int: > call:	Walk\lmx_text_to_int\among	linear	L	-	linear@grammar:768	Walk\lmx_text_to_int\among in 'if' with linear
+walk.lm2	12435	state_slot_out_to_int: > call:	Walk\lmx_text_to_int\among	cast	L	-	-	Walk\lmx_text_to_int\among in 'if' with cast
+walk.lm2	12757	state_slot_out_to_int: > converted:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'while' with @
+walk.lm2	12789	start: > if: Printer\arena_place\field(arena slot) = Printer\field\fr	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+walk.lm2	12869	state_slot_out_to_int: > path:	Walk\lmx_text_to_int\among	sys.c	L	-	-	Walk\lmx_text_to_int\among in 'if' with sys.c
+walk.lm2	12869	state_slot_out_to_int: > path:	Walk\lmx_text_to_int\among	zero	P	zero	-	Walk\lmx_text_to_int\among in 'if' with zero
+walk.lm2	12886	if: Walk\state_slot_to_int\lexical(state slot) != 0 > if: Printer\arena_place\field(arena operands) = Printer\fiel	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+walk.lm2	13044	state_slot_out_to_int: > infix:	Walk\lmx_text_to_int\among	**	L	-	**@grammar:743	Walk\lmx_text_to_int\among in 'if' with **
+walk.lm2	13047	state_slot_out_to_int: > infix:	Walk\lmx_text_to_int\among	= | !=	L	-	=@grammar:288;!=@semantics:560	Walk\lmx_text_to_int\among in 'if' with = !=
+walk.lm2	13070	infix: > if: outcome = 0 && (Walk\arena_type_to_int\link(arena left\t	Walk\lmx_text_to_int\among	= | !=	L	-	=@grammar:288;!=@semantics:560	Walk\lmx_text_to_int\among in 'if' with = !=
+walk.lm2	13073	infix: > if: outcome = 0	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+walk.lm2	13079	infix: > if: outcome = 0	Walk\lmx_text_to_int\among	** | **= | :=	L	-	**@grammar:743;**=@semantics:571;:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with ** **= :=
+walk.lm2	13096	infix: > if: outcome = 0	Walk\lmx_text_to_int\among	+ | - | += | -=	L	-	+@grammar:705;-@grammar:1052;+=@semantics:2446;-=@semantics:2446	Walk\lmx_text_to_int\among in 'if' with + - += -=
+walk.lm2	13096	infix: > if: outcome = 0	Walk\lmx_text_to_int\among	*= | /= | %= | <<= | >>= | &= | |= | ^=	L	-	*=@semantics:2446;/=@semantics:2446;%=@semantics:2446;<<=@semantics:60;>>=@semantics:2446;&=@semantics:2446;|=@semantics:2446;^=@semantics:2446	Walk\lmx_text_to_int\among in 'if' with *= /= %= <<= >>= &= |= ^=
+walk.lm2	13104	infix: > if: outcome = 0	Walk\lmx_text_to_int\among	-	L	-	-@grammar:1052	Walk\lmx_text_to_int\among in 'if' with -
+walk.lm2	13127	infix: > if: outcome = 0	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+walk.lm2	13128	if: outcome = 0 > if: kind = Operations\kinds\assignment && Walk\lmx_text_to_i	Walk\lmx_text_to_int\among	.: | ::	L	-	.:@grammar:743;::@grammar:575	Walk\lmx_text_to_int\among in 'if' with .: ::
+walk.lm2	13308	state_slot_name_to_ref_lmx: > exposed:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+walk.lm2	13407	declaring: > while: at < length(frame)	Printer\arena_name_word\equals	return	L	-	return@grammar:15	Printer\arena_name_word\equals in 'if' with return
+walk.lm2	13407	declaring: > while: at < length(frame)	Printer\arena_name_word\equals	:=	L	-	:=@grammar:345	Printer\arena_name_word\equals in 'if' with :=
+walk.lm2	13422	looped: > while: around != 0 && around != state\method	Walk\lmx_text_to_int\among	while | for | until | each	L	-	while@semantics:609;for@grammar:665;until@grammar:15;each@semantics:1337	Walk\lmx_text_to_int\among in 'if' with while for until each
+walk.lm2	13450	if: kind = Printer\field\frame || kind = Printer\field\group > if: inner != 0	Walk\lmx_text_to_int\among	while | for | until | each	L	-	while@semantics:609;for@grammar:665;until@grammar:15;each@semantics:1337	Walk\lmx_text_to_int\among in 'if' with while for until each
+walk.lm2	13514	returns: > if: field = Printer\field\atom || field = Printer\field\fram	Walk\lmx_text_to_int\among	return	L	-	return@grammar:15	Walk\lmx_text_to_int\among in 'if' with return
+walk.lm2	13550	state_cells_size_to_int_ends: > ends:	Printer\arena_name_word\equals	return	L	-	return@grammar:15	Printer\arena_name_word\equals in 'if' with return
+walk.lm2	13552	state_cells_size_to_int_ends: > ends:	Printer\arena_name_word\equals	throw	L	-	throw@semantics:1671	Printer\arena_name_word\equals in 'if' with throw
+walk.lm2	13560	state_cells_size_to_int_ends: > ends:	Printer\arena_name_word\equals	else	L	-	else@grammar:17	Printer\arena_name_word\equals in 'if' with else
+walk.lm2	13573	ends: > while: back > 0U	Printer\arena_name_word\equals	if	L	-	if@grammar:17	Printer\arena_name_word\equals in 'expression' with if
+walk.lm2	13574	ends: > while: back > 0U	Printer\arena_name_word\equals	else	L	-	else@grammar:17	Printer\arena_name_word\equals in 'if' with else
+walk.lm2	13690	collected: > if: field = Printer\field\frame && head != 0	Walk\lmx_text_to_int\among	if | else | while | for | each | until | return | break | continue | throw | catch | := | cast | sizeof	L	-	if@grammar:17;else@grammar:17;while@semantics:609;for@grammar:665;each@semantics:1337;until@grammar:15;return@grammar:15;break@semantics:1266;continue@semantics:1734;throw@semantics:1671;catch@semantics:340;:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with if else while for each until return break continue throw catch := cast
+walk.lm2	13722	while: at < length(holder) > if: (cast: (@byte) (cells + at)) = (cast: (@byte) slot) && f	Walk\lmx_text_to_int\among	if | else | while | for | each | until | return | break | continue | throw | catch | := | cast | sizeof	L	-	if@grammar:17;else@grammar:17;while@semantics:609;for@grammar:665;each@semantics:1337;until@grammar:15;return@grammar:15;break@semantics:1266;continue@semantics:1734;throw@semantics:1671;catch@semantics:340;:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with if else while for each until return break continue throw catch := cast
+walk.lm2	13739	state_slot_to_int_piece_thrown: > leaving:	Walk\lmx_text_to_int\among	throw	L	-	throw@semantics:1671	Walk\lmx_text_to_int\among in 'if' with throw
+walk.lm2	14168	hoisted: > while: at < tail\used	Memory\left_right_count\compare	while: 	P	while: 	-	Memory\left_right_count\compare in 'expression' with while: 
+walk.lm2	14169	hoisted: > while: at < tail\used	Memory\left_right_count\compare	while: lm_u	P	while: lm_u	-	Memory\left_right_count\compare in 'if' with while: lm_u
+walk.lm2	14252	under: > if: field = Printer\field\frame && head != 0	Walk\lmx_text_to_int\among	choose	L	-	choose@grammar:1134	Walk\lmx_text_to_int\among in 'expression' with choose
+walk.lm2	14785	reads: > while: at < text\used	Memory\left_right_count\compare	lm0_graph	K	-	-	Memory\left_right_count\compare in 'if' with lm0_graph
+walk.lm2	14816	block: > if: Printer\arena_place\field(arena squared) = Printer\field	Printer\arena_name_word\equals	[	L	-	[@grammar:501	Printer\arena_name_word\equals in 'if' with [
+walk.lm2	14969	state_slot_to_int_piece: > names:	Walk\lmx_text_to_int\among	return	L	-	return@grammar:15	Walk\lmx_text_to_int\among in 'if' with return
+walk.lm2	14973	state_slot_to_int_piece: > names:	Walk\lmx_text_to_int\among	break | continue | redo | retry	P	redo;retry	break@semantics:1266;continue@semantics:1734	Walk\lmx_text_to_int\among in 'if' with break continue redo retry
+walk.lm2	14974	names: > if: name != 0 && Walk\lmx_text_to_int\among(name "break cont	Walk\lmx_text_to_int\among	redo | retry	P	redo;retry	-	Walk\lmx_text_to_int\among in 'if' with redo retry
+walk.lm2	14987	state_slot_to_int_piece: > names:	Walk\lmx_text_to_int\among	while | for | until | each	L	-	while@semantics:609;for@grammar:665;until@grammar:15;each@semantics:1337	Walk\lmx_text_to_int\among in 'if' with while for until each
+walk.lm2	15157	arena_name_to_int: > heads_statement:	Walk\lmx_text_to_int\among	if | else | while | break | continue | until | for | each | return | throws | throw | catch | post | cast | sizeof	L	-	if@grammar:17;else@grammar:17;while@semantics:609;break@semantics:1266;continue@semantics:1734;until@grammar:15;for@grammar:665;each@semantics:1337;return@grammar:15;throws@semantics:1137;throw@semantics:1671;catch@semantics:340;post@semantics:3158	Walk\lmx_text_to_int\among in 'return' with if else while break continue until for each return throws throw catch 
+walk.lm2	15295	state_holder_name_to_ref_lmx: > level:	Walk\lmx_text_to_int\among	layout | sys | tls | prototype | include | import | end | os | external | Thread | Message	P	layout;sys;tls;prototype;os;external;Thread;Message	include@grammar:1087;import@grammar:1113;end@grammar:15	Walk\lmx_text_to_int\among in 'if' with layout sys tls prototype include import end os external Thread Message
+walk.lm2	15319	state_holder_at_to_int: > cell:	Printer\arena_name_word\equals	os	P	os	-	Printer\arena_name_word\equals in 'if' with os
+walk.lm2	15351	state_holder_at_to_int: > import_cell:	Printer\arena_name_word\equals	import	L	-	import@grammar:1113	Printer\arena_name_word\equals in 'if' with import
+walk.lm2	15382	state_holder_import_to_int: > import_here:	Printer\arena_name_word\equals	import	L	-	import@grammar:1113	Printer\arena_name_word\equals in 'return' with import
+walk.lm2	15406	second: > while: at < length(group)	Printer\arena_name_word\equals	lmx	L	-	lmx@grammar:812	Printer\arena_name_word\equals in 'if' with lmx
+walk.lm2	15441	of_group: > while: at < length(holder)	Printer\arena_name_word\equals	lmx	L	-	lmx@grammar:812	Printer\arena_name_word\equals in 'if' with lmx
+walk.lm2	15472	state_auto_to_ref_lmx: > spelling:	Printer\arena_name_word\equals	bigint	P	bigint	-	Printer\arena_name_word\equals in 'if' with bigint
+walk.lm2	15540	state_text_to_char: > shared_type:	Printer\arena_name_word\equals	int	P	int	-	Printer\arena_name_word\equals in 'if' with int
+walk.lm2	15542	state_text_to_char: > shared_type:	Printer\arena_name_word\equals	uint	P	uint	-	Printer\arena_name_word\equals in 'if' with uint
+walk.lm2	15544	state_text_to_char: > shared_type:	Printer\arena_name_word\equals	long	P	long	-	Printer\arena_name_word\equals in 'if' with long
+walk.lm2	15546	state_text_to_char: > shared_type:	Printer\arena_name_word\equals	char	P	char	-	Printer\arena_name_word\equals in 'if' with char
+walk.lm2	15548	state_text_to_char: > shared_type:	Printer\arena_name_word\equals	double	P	double	-	Printer\arena_name_word\equals in 'if' with double
+walk.lm2	15617	value: > else:	Printer\arena_name_word\equals	type	P	type	-	Printer\arena_name_word\equals in 'if' with type
+walk.lm2	15619	value: > else:	Printer\arena_name_word\equals	cast	L	-	-	Printer\arena_name_word\equals in 'if' with cast
+walk.lm2	15636	while: at < length(group) > if: Printer\arena_place\field(arena cells + at) = Printer\fi	Printer\arena_name_word\equals	return	L	-	return@grammar:15	Printer\arena_name_word\equals in 'if' with return
+walk.lm2	15700	described: > if: array != 0	Printer\arena_name_word\equals	char	P	char	-	Printer\arena_name_word\equals in 'if' with char
+walk.lm2	15704	else: > if: Records\value\type_of((cast: (@byte) bound)) = Types\are	Printer\arena_name_word\equals	int	P	int	-	Printer\arena_name_word\equals in 'if' with int
+walk.lm2	15706	else: > if: Records\value\type_of((cast: (@byte) bound)) = Types\are	Printer\arena_name_word\equals	char	P	char	-	Printer\arena_name_word\equals in 'if' with char
+walk.lm2	15708	else: > if: Records\value\type_of((cast: (@byte) bound)) = Types\are	Printer\arena_name_word\equals	double	P	double	-	Printer\arena_name_word\equals in 'if' with double
+walk.lm2	15848	while: at < length(holder) > if: kind = Printer\field\frame	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'while' with @
+walk.lm2	15865	state_auto_holder_to_int: > opens:	Walk\lmx_text_to_int\among	if | else | while | return | break | continue | until | include | end | throw | catch	L	-	if@grammar:17;else@grammar:17;while@semantics:609;return@grammar:15;break@semantics:1266;continue@semantics:1734;until@grammar:15;include@grammar:1087;end@grammar:15;throw@semantics:1671;catch@semantics:340	Walk\lmx_text_to_int\among in 'if' with if else while return break continue until include end throw catch
+walk.lm2	15958	state_kernel_word_to_int: > hides:	Walk\lmx_text_to_int\among	layout | sys | tls | prototype | include | import | end | os | external	P	layout;sys;tls;prototype;os;external	include@grammar:1087;import@grammar:1113;end@grammar:15	Walk\lmx_text_to_int\among in 'if' with layout sys tls prototype include import end os external
+walk.lm2	16181	state_block_slot_to_int: > alike:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+walk.lm2	16191	alike: > else:	Walk\lmx_text_to_int\among	+ | - | * | / | % | < | > | <= | >= | = | != | && | || | ! | ~ | << | >> | & | | | ^ | ?:	L	-	+@grammar:705;-@grammar:1052;*@grammar:1044;/@grammar:1049;%@semantics:556;<@semantics:559;>@semantics:559;<=@grammar:743;>=@semantics:559;=@grammar:288;!=@semantics:560;&&@grammar:743;!@semantics:555;~@semantics:555;<<@semantics:558;>>@semantics:558;&@semantics:561;|@grammar:1258;^@semantics:561	Walk\lmx_text_to_int\among in 'if' with + - * / % < > <= >= = != && || ! ~ << >> & | ^ ?:
+walk.lm2	16202	state_block_slot_to_int: > signed:	Walk\lmx_text_to_int\among	+ | - | * | / | % | < | > | <= | >= | = | != | && | || | ! | ~ | << | >> | & | | | ^ | ?:	L	-	+@grammar:705;-@grammar:1052;*@grammar:1044;/@grammar:1049;%@semantics:556;<@semantics:559;>@semantics:559;<=@grammar:743;>=@semantics:559;=@grammar:288;!=@semantics:560;&&@grammar:743;!@semantics:555;~@semantics:555;<<@semantics:558;>>@semantics:558;&@semantics:561;|@grammar:1258;^@semantics:561	Walk\lmx_text_to_int\among in 'return' with + - * / % < > <= >= = != && || ! ~ << >> & | ^ ?:
+walk.lm2	16233	state_block_slot_to_int: > plain:	Walk\lmx_text_to_int\among	+ | - | * | / | % | < | > | <= | >= | = | != | && | || | ! | ~ | << | >> | & | | | ^ | ?:	L	-	+@grammar:705;-@grammar:1052;*@grammar:1044;/@grammar:1049;%@semantics:556;<@semantics:559;>@semantics:559;<=@grammar:743;>=@semantics:559;=@grammar:288;!=@semantics:560;&&@grammar:743;!@semantics:555;~@semantics:555;<<@semantics:558;>>@semantics:558;&@semantics:561;|@grammar:1258;^@semantics:561	Walk\lmx_text_to_int\among in 'if' with + - * / % < > <= >= = != && || ! ~ << >> & | ^ ?:
+walk.lm2	16250	state_name_to_int_move: > kernels:	Walk\lmx_text_to_int\among	moveField	P	moveField	-	Walk\lmx_text_to_int\among in 'if' with moveField
+walk.lm2	16370	structure: > while: holder != 0	Walk\lmx_text_to_int\among	layout | tls | prototype	P	layout;tls;prototype	-	Walk\lmx_text_to_int\among in 'if' with layout tls prototype
+walk.lm2	16477	while: at < length(body) > if: field = Printer\field\frame || field = Printer\field\dec	Printer\arena_name_word\equals	lmx	L	-	lmx@grammar:812	Printer\arena_name_word\equals in 'if' with lmx
+walk.lm2	16481	if: head != 0 && declared_name = name && Printer\arena_name_ > if: length(declaration) >= 3U	Printer\arena_name_word\equals	type	P	type	-	Printer\arena_name_word\equals in 'if' with type
+walk.lm2	16509	state_name_to_ref_lmx: > typedef:	Printer\arena_name_word\equals	layout	P	layout	-	Printer\arena_name_word\equals in 'if' with layout
+walk.lm2	16532	if: at = length(name) || path_bytes[at] = '\\' > if: current = 0	Walk\lmx_text_to_int\among	Thread | Message	P	Thread;Message	-	Walk\lmx_text_to_int\among in 'if' with Thread Message
+walk.lm2	16649	if: state\registries_known = 0 && registry_at = 0U > while: place < group_count	Printer\arena_name_word\equals	layout	P	layout	-	Printer\arena_name_word\equals in 'if' with layout
+walk.lm2	17043	owner_step: > if: slot_here != 0	Printer\arena_name_word\equals	Records	P	Records	-	Printer\arena_name_word\equals in 'if' with Records
+walk.lm2	17175	state_whole_to_int: > loop:	Printer\arena_name_word\equals	until	L	-	until@grammar:15	Printer\arena_name_word\equals in 'if' with until
+walk.lm2	17200	state_closed_to_int: > block:	Walk\lmx_text_to_int\among	if | else | while | for | until | return | break | continue | := | throw | catch	L	-	if@grammar:17;else@grammar:17;while@semantics:609;for@grammar:665;until@grammar:15;return@grammar:15;break@semantics:1266;continue@semantics:1734;:=@grammar:345;throw@semantics:1671;catch@semantics:340	Walk\lmx_text_to_int\among in 'if' with if else while for until return break continue := throw catch
+walk.lm2	17230	assigned: > while: member < length(block)	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+walk.lm2	17370	state_language_to_ref_lmx: > described:	Printer\arena_name_word\equals	Thread	P	Thread	-	Printer\arena_name_word\equals in 'if' with Thread
+walk.lm2	17372	state_language_to_ref_lmx: > described:	Printer\arena_name_word\equals	Message	P	Message	-	Printer\arena_name_word\equals in 'if' with Message
+walk.lm2	17403	state_language_to_int: > record:	Printer\arena_name_word\equals	Thread	P	Thread	-	Printer\arena_name_word\equals in 'if' with Thread
+walk.lm2	17403	state_language_to_int: > record:	Printer\arena_name_word\equals	Message	P	Message	-	Printer\arena_name_word\equals in 'if' with Message
+walk.lm2	17436	declares_result: > while: at < length(group)	Printer\arena_name_word\equals	return	L	-	return@grammar:15	Printer\arena_name_word\equals in 'if' with return
+walk.lm2	17457	while: at < length(group) > if: Printer\arena_place\field(arena slots + at) = Printer\fi	Printer\arena_name_word\equals	return	L	-	return@grammar:15	Printer\arena_name_word\equals in 'if' with return
+walk.lm2	17467	if: label != 0 && Printer\arena_name_word\equals(arena label > if: type = 0	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'while' with @
+walk.lm2	17727	state_step_out_to_int: > computed:	Walk\lmx_text_to_int\among	choose	L	-	choose@grammar:1134	Walk\lmx_text_to_int\among in 'if' with choose
+walk.lm2	17747	computed: > else:	Walk\lmx_text_to_int\among	type	P	type	-	Walk\lmx_text_to_int\among in 'if' with type
+walk.lm2	18018	while: outcome = 0 && i < length(invoked) > else:	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+walk.lm2	18225	state_slot_group_to_int: > labelled:	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+walk.lm2	18252	state_slot_origin_to_ref_lmx: > head:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'while' with @
+walk.lm2	18262	head: > if: Printer\arena_place\field(arena described) = Printer\fie	Printer\arena_name_word\equals	type	P	type	-	Printer\arena_name_word\equals in 'if' with type
+walk.lm2	18279	head: > if: Printer\arena_place\field(arena described) = Printer\fie	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'while' with @
+walk.lm2	18703	written: > if: field = Printer\field\atom || field = Printer\field\lite	Printer\arena_name_word\equals	0	L	-	0@grammar:166	Printer\arena_name_word\equals in 'if' with 0
+walk.lm2	18775	state_array_name_to_int: > addressed:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+walk.lm2	18873	state_operands_name_text_to_int: > two:	Walk\lmx_text_to_int\among	+= | -= | *= | /= | %=	L	-	+=@semantics:2446;-=@semantics:2446;*=@semantics:2446;/=@semantics:2446;%=@semantics:2446	Walk\lmx_text_to_int\among in 'if' with += -= *= /= %=
+walk.lm2	18875	state_operands_name_text_to_int: > two:	Walk\lmx_text_to_int\among	+ | - | * | / | % | = | != | < | <= | > | >=	L	-	+@grammar:705;-@grammar:1052;*@grammar:1044;/@grammar:1049;%@semantics:556;=@grammar:288;!=@semantics:560;<@semantics:559;<=@grammar:743;>@semantics:559;>=@semantics:559	Walk\lmx_text_to_int\among in 'if' with + - * / % = != < <= > >=
+walk.lm2	18894	state_operands_name_text_to_int: > two:	Walk\lmx_text_to_int\among	= | != | < | <= | > | >=	L	-	=@grammar:288;!=@semantics:560;<@semantics:559;<=@grammar:743;>@semantics:559;>=@semantics:559	Walk\lmx_text_to_int\among in 'if' with = != < <= > >=
+walk.lm2	18897	two: > if: Walk\lmx_text_to_int\among(name "= != < <= > >=") != 0	Walk\lmx_text_to_int\among	!=	L	-	!=@semantics:560	Walk\lmx_text_to_int\among in 'if' with !=
+walk.lm2	18899	two: > if: Walk\lmx_text_to_int\among(name "= != < <= > >=") != 0	Walk\lmx_text_to_int\among	<	L	-	<@semantics:559	Walk\lmx_text_to_int\among in 'if' with <
+walk.lm2	18901	two: > if: Walk\lmx_text_to_int\among(name "= != < <= > >=") != 0	Walk\lmx_text_to_int\among	<=	L	-	<=@grammar:743	Walk\lmx_text_to_int\among in 'if' with <=
+walk.lm2	18903	two: > if: Walk\lmx_text_to_int\among(name "= != < <= > >=") != 0	Walk\lmx_text_to_int\among	>	L	-	>@semantics:559	Walk\lmx_text_to_int\among in 'if' with >
+walk.lm2	18905	two: > if: Walk\lmx_text_to_int\among(name "= != < <= > >=") != 0	Walk\lmx_text_to_int\among	>=	L	-	>=@semantics:559	Walk\lmx_text_to_int\among in 'if' with >=
+walk.lm2	18907	state_operands_name_text_to_int: > two:	Walk\lmx_text_to_int\among	- | -=	L	-	-@grammar:1052;-=@semantics:2446	Walk\lmx_text_to_int\among in 'if' with - -=
+walk.lm2	18909	state_operands_name_text_to_int: > two:	Walk\lmx_text_to_int\among	* | *=	L	-	*@grammar:1044;*=@semantics:2446	Walk\lmx_text_to_int\among in 'if' with * *=
+walk.lm2	18911	state_operands_name_text_to_int: > two:	Walk\lmx_text_to_int\among	/ | /=	L	-	/@grammar:1049;/=@semantics:2446	Walk\lmx_text_to_int\among in 'if' with / /=
+walk.lm2	18913	state_operands_name_text_to_int: > two:	Walk\lmx_text_to_int\among	% | %=	L	-	%@semantics:556;%=@semantics:2446	Walk\lmx_text_to_int\among in 'if' with % %=
+walk.lm2	18956	state_operand_name_text_to_int: > before:	Walk\lmx_text_to_int\among	- | + | ++ | --	L	-	-@grammar:1052;+@grammar:705;++@grammar:1136;--@grammar:1136	Walk\lmx_text_to_int\among in 'if' with - + ++ --
+walk.lm2	18958	state_operand_name_text_to_int: > before:	Walk\lmx_text_to_int\among	+	L	-	+@grammar:705	Walk\lmx_text_to_int\among in 'if' with +
+walk.lm2	18961	state_operand_name_text_to_int: > before:	Walk\lmx_text_to_int\among	++ | --	L	-	++@grammar:1136;--@grammar:1136	Walk\lmx_text_to_int\among in 'if' with ++ --
+walk.lm2	18964	before: > if: Walk\lmx_text_to_int\among(name "++ --") != 0	Walk\lmx_text_to_int\among	--	L	-	--@grammar:1136	Walk\lmx_text_to_int\among in 'if' with --
+walk.lm2	18969	state_operand_name_text_to_int: > after:	Walk\lmx_text_to_int\among	++ | --	L	-	++@grammar:1136;--@grammar:1136	Walk\lmx_text_to_int\among in 'if' with ++ --
+walk.lm2	18972	state_operand_name_text_to_int: > after:	Walk\lmx_text_to_int\among	--	L	-	--@grammar:1136	Walk\lmx_text_to_int\among in 'if' with --
+walk.lm2	18990	state_operand_name_text_group_word_to_int: > called:	Memory\left_right\compare	place_to_bigint	K	-	-	Memory\left_right\compare in 'expression' with place_to_bigint
+walk.lm2	19173	state_slot_text_to_int: > named:	Printer\arena_name_word\equals	success	P	success	-	Printer\arena_name_word\equals in 'if' with success
+walk.lm2	19457	state_slot_text_to_int: > plain:	Walk\lmx_text_to_int\among	linear	L	-	linear@grammar:768	Walk\lmx_text_to_int\among in 'if' with linear
+walk.lm2	19466	state_slot_text_to_int: > plain:	Walk\lmx_text_to_int\among	type	P	type	-	Walk\lmx_text_to_int\among in 'if' with type
+walk.lm2	19513	state_slot_text_to_int: > plain:	Walk\lmx_text_to_int\among	length | parent	P	parent	length@grammar:923	Walk\lmx_text_to_int\among in 'if' with length parent
+walk.lm2	19517	plain: > if: Walk\lmx_text_to_int\among(name "length parent") != 0	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+walk.lm2	19532	plain: > if: Walk\lmx_text_to_int\among(name "length parent") != 0	Walk\lmx_text_to_int\among	length	L	-	length@grammar:923	Walk\lmx_text_to_int\among in 'if' with length
+walk.lm2	19540	state_slot_text_to_int: > plain:	Walk\lmx_text_to_int\among	sizeof	L	-	-	Walk\lmx_text_to_int\among in 'if' with sizeof
+walk.lm2	19542	state_slot_text_to_int: > plain:	Walk\lmx_text_to_int\among	sizeof	L	-	-	Walk\lmx_text_to_int\among in 'if' with sizeof
+walk.lm2	19550	plain: > if: Walk\lmx_system_to_int\is(name) != 0 || Walk\state_name_	Walk\lmx_text_to_int\among	sys.changeParent	L	-	sys.changeParent@semantics:2364	Walk\lmx_text_to_int\among in 'if' with sys.changeParent
+walk.lm2	19562	plain: > if: Walk\lmx_system_to_int\is(name) != 0 || Walk\state_name_	Walk\lmx_text_to_int\among	moveField	P	moveField	-	Walk\lmx_text_to_int\among in 'if' with moveField
+walk.lm2	19576	plain: > else:	Walk\lmx_text_to_int\among	cast	L	-	-	Walk\lmx_text_to_int\among in 'if' with cast
+walk.lm2	19590	while: at < length(holder) > if: emitted != 0U	Walk\lmx_text_to_int\among	cast	L	-	-	Walk\lmx_text_to_int\among in 'if' with cast
+walk.lm2	19597	plain: > while: at < length(holder)	Walk\lmx_text_to_int\among	cast	L	-	-	Walk\lmx_text_to_int\among in 'if' with cast
+walk.lm2	19604	if: at = 0U && Walk\lmx_text_to_int\among(name "cast") != 0 > if: made = 0 && Printer\arena_place\field(arena type_field) 	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'while' with @
+walk.lm2	19651	plain: > while: at < length(holder)	Walk\lmx_text_to_int\among	cast	L	-	-	Walk\lmx_text_to_int\among in 'if' with cast
+walk.lm2	19656	if: Walk\lmx_text_to_int\among(name "cast") != 0 && at = 1U > if: target_made != 0 && (Types\item_to_ref_lmx\numeric(targe	Walk\lmx_text_to_int\among	size_t | ssize_t | ptrdiff_t | intptr_t | uintptr_t	P	size_t;ssize_t;ptrdiff_t;intptr_t;uintptr_t	-	Walk\lmx_text_to_int\among in 'if' with size_t ssize_t ptrdiff_t intptr_t uintptr_t
+walk.lm2	19709	state_slot_text_to_int: > framed:	Walk\lmx_text_to_int\among	var[]	L	-	-	Walk\lmx_text_to_int\among in 'if' with var[]
+walk.lm2	19717	framed: > if: name != 0 && Operations\list_name_to_ref_sign\row(state\	Walk\lmx_text_to_int\among	cast | sizeof | length | parent | sys.alignof | type | linear	P	parent;type	length@grammar:923;linear@grammar:768	Walk\lmx_text_to_int\among in 'if' with cast sizeof length parent sys.alignof type linear
+walk.lm2	19717	framed: > if: name != 0 && Operations\list_name_to_ref_sign\row(state\	Walk\lmx_text_to_int\among	type | linear	P	type	linear@grammar:768	Walk\lmx_text_to_int\among in 'if' with type linear
+walk.lm2	19727	if: text_seen = 1 > while: probe_at < length(holder)	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+walk.lm2	19737	state_slot_text_to_int: > framed:	Walk\lmx_text_to_int\among	= | !=	L	-	=@grammar:288;!=@semantics:560	Walk\lmx_text_to_int\among in 'if' with = !=
+walk.lm2	19738	framed: > if: Walk\lmx_text_to_int\among(name "= !=") != 0 && Walk\sta	Printer\arena_name_word\equals	=	L	-	=@grammar:288	Printer\arena_name_word\equals in 'if' with =
+walk.lm2	19746	state_slot_text_to_int: > framed:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+walk.lm2	19858	through_call: > while: outcome = 0 && k < length(holder)	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+walk.lm2	19948	call_text: > if: state\r0 != 0 && state\method = state\code_root	Printer\arena_name_word\equals	current	P	current	-	Printer\arena_name_word\equals in 'if' with current
+walk.lm2	19948	call_text: > if: state\r0 != 0 && state\method = state\code_root	Printer\arena_name_word\equals	ref_lmx	K	-	-	Printer\arena_name_word\equals in 'if' with ref_lmx
+walk.lm2	19961	if: (after != 0U || want_cast != 0) && state\callee != 0 > while: result_group != 0 && result_find < length(result_grou	Printer\arena_name_word\equals	return	L	-	return@grammar:15	Printer\arena_name_word\equals in 'if' with return
+walk.lm2	19971	if: length(result_frame) = 1U > while: result_more != 0	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+walk.lm2	20344	state_slot_text_to_int: > c_pointed:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+walk.lm2	20367	state_slot_text_to_int: > c_pointed:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'while' with @
+walk.lm2	20373	state_slot_text_to_int: > c_pointed:	Memory\left_right_count\compare	c.	L	-	c.@semantics:3556	Memory\left_right_count\compare in 'if' with c.
+walk.lm2	20677	if: Printer\arena_place\field(state\arena held_cell) = Print > if: Walk\state_cell_check_to_int\reference(state value_cell)	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+walk.lm2	20681	if: Walk\state_cell_check_to_int\reference(state value_cell) > else:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+walk.lm2	20857	state_slot_text_to_int: > path:	Walk\lmx_text_to_int\among	sys.c	L	-	-	Walk\lmx_text_to_int\among in 'if' with sys.c
+walk.lm2	20857	state_slot_text_to_int: > path:	Walk\lmx_text_to_int\among	zero	P	zero	-	Walk\lmx_text_to_int\among in 'if' with zero
+walk.lm2	21103	state_slot_text_to_int: > infix:	Walk\lmx_text_to_int\among	** | **=	L	-	**@grammar:743;**=@semantics:571	Walk\lmx_text_to_int\among in 'if' with ** **=
+walk.lm2	21105	infix: > if: Walk\lmx_text_to_int\among(name "** **=") != 0	Walk\lmx_text_to_int\among	**=	L	-	**=@semantics:571	Walk\lmx_text_to_int\among in 'int' with **=
+walk.lm2	21170	if: Walk\lmx_text_to_int\among(name "** **=") != 0 > if: floating_power != 0	Memory\left_right\compare	float	P	float	-	Memory\left_right\compare in 'if' with float
+walk.lm2	21174	if: Walk\lmx_text_to_int\among(name "** **=") != 0 > if: floating_power != 0	Memory\left_right\compare	double	P	double	-	Memory\left_right\compare in 'if' with double
+walk.lm2	21178	if: Walk\lmx_text_to_int\among(name "** **=") != 0 > if: floating_power != 0	Memory\left_right\compare	ldouble	P	ldouble	-	Memory\left_right\compare in 'if' with ldouble
+walk.lm2	21189	if: Walk\lmx_text_to_int\among(name "** **=") != 0 > if: floating_power = 0 && compound != 0	Memory\left_right\compare	uint	P	uint	-	Memory\left_right\compare in 'if' with uint
+walk.lm2	21191	if: Walk\lmx_text_to_int\among(name "** **=") != 0 > if: floating_power = 0 && compound != 0	Memory\left_right\compare	long	P	long	-	Memory\left_right\compare in 'if' with long
+walk.lm2	21193	if: Walk\lmx_text_to_int\among(name "** **=") != 0 > if: floating_power = 0 && compound != 0	Memory\left_right\compare	ulong	P	ulong	-	Memory\left_right\compare in 'if' with ulong
+walk.lm2	21195	if: Walk\lmx_text_to_int\among(name "** **=") != 0 > if: floating_power = 0 && compound != 0	Memory\left_right\compare	longlong	P	longlong	-	Memory\left_right\compare in 'if' with longlong
+walk.lm2	21197	if: Walk\lmx_text_to_int\among(name "** **=") != 0 > if: floating_power = 0 && compound != 0	Memory\left_right\compare	ulonglong	P	ulonglong	-	Memory\left_right\compare in 'if' with ulonglong
+walk.lm2	21199	if: Walk\lmx_text_to_int\among(name "** **=") != 0 > if: floating_power = 0 && compound != 0	Memory\left_right\compare	float	P	float	-	Memory\left_right\compare in 'if' with float
+walk.lm2	21201	if: Walk\lmx_text_to_int\among(name "** **=") != 0 > if: floating_power = 0 && compound != 0	Memory\left_right\compare	double	P	double	-	Memory\left_right\compare in 'if' with double
+walk.lm2	21203	if: Walk\lmx_text_to_int\among(name "** **=") != 0 > if: floating_power = 0 && compound != 0	Memory\left_right\compare	ldouble	P	ldouble	-	Memory\left_right\compare in 'if' with ldouble
+walk.lm2	21205	if: Walk\lmx_text_to_int\among(name "** **=") != 0 > if: floating_power = 0 && compound != 0	Memory\left_right\compare	decimal	P	decimal	-	Memory\left_right\compare in 'if' with decimal
+walk.lm2	21209	infix: > if: Walk\lmx_text_to_int\among(name "** **=") != 0	Memory\left_right\compare	bigint	P	bigint	-	Memory\left_right\compare in 'if' with bigint
+walk.lm2	21216	infix: > if: Walk\lmx_text_to_int\among(name "** **=") != 0	Memory\left_right\compare	bigint	P	bigint	-	Memory\left_right\compare in 'if' with bigint
+walk.lm2	21222	if: branch != 0 > while: branch_at < length(branch)	Printer\arena_name_word\equals	by	P	by	-	Printer\arena_name_word\equals in 'if' with by
+walk.lm2	21255	state_slot_text_to_int: > infix:	Walk\lmx_text_to_int\among	+= | -= | *= | /=	L	-	+=@semantics:2446;-=@semantics:2446;*=@semantics:2446;/=@semantics:2446	Walk\lmx_text_to_int\among in 'if' with += -= *= /=
+walk.lm2	21281	if: (signs_roots\decimal_written != 0 || signs_roots\real_wr > if: into_side = 1 && from_side != 0	Walk\lmx_text_to_int\among	-=	L	-	-=@semantics:2446	Walk\lmx_text_to_int\among in 'if' with -=
+walk.lm2	21283	if: (signs_roots\decimal_written != 0 || signs_roots\real_wr > if: into_side = 1 && from_side != 0	Walk\lmx_text_to_int\among	*=	L	-	*=@semantics:2446	Walk\lmx_text_to_int\among in 'if' with *=
+walk.lm2	21285	if: (signs_roots\decimal_written != 0 || signs_roots\real_wr > if: into_side = 1 && from_side != 0	Walk\lmx_text_to_int\among	/=	L	-	/=@semantics:2446	Walk\lmx_text_to_int\among in 'if' with /=
+walk.lm2	21336	state_slot_text_to_int: > infix:	Walk\lmx_text_to_int\among	+ | - | * | / | = | != | < | <= | > | >=	L	-	+@grammar:705;-@grammar:1052;*@grammar:1044;/@grammar:1049;=@grammar:288;!=@semantics:560;<@semantics:559;<=@grammar:743;>@semantics:559;>=@semantics:559	Walk\lmx_text_to_int\among in 'if' with + - * / = != < <= > >=
+walk.lm2	21366	infix: > if: sides != 0	Walk\lmx_text_to_int\among	= | != | < | <= | > | >=	L	-	=@grammar:288;!=@semantics:560;<@semantics:559;<=@grammar:743;>@semantics:559;>=@semantics:559	Walk\lmx_text_to_int\among in 'if' with = != < <= > >=
+walk.lm2	21369	if: sides != 0 > if: Walk\lmx_text_to_int\among(name "= != < <= > >=") != 0	Walk\lmx_text_to_int\among	!=	L	-	!=@semantics:560	Walk\lmx_text_to_int\among in 'if' with !=
+walk.lm2	21371	if: sides != 0 > if: Walk\lmx_text_to_int\among(name "= != < <= > >=") != 0	Walk\lmx_text_to_int\among	<	L	-	<@semantics:559	Walk\lmx_text_to_int\among in 'if' with <
+walk.lm2	21373	if: sides != 0 > if: Walk\lmx_text_to_int\among(name "= != < <= > >=") != 0	Walk\lmx_text_to_int\among	<=	L	-	<=@grammar:743	Walk\lmx_text_to_int\among in 'if' with <=
+walk.lm2	21375	if: sides != 0 > if: Walk\lmx_text_to_int\among(name "= != < <= > >=") != 0	Walk\lmx_text_to_int\among	>	L	-	>@semantics:559	Walk\lmx_text_to_int\among in 'if' with >
+walk.lm2	21377	if: sides != 0 > if: Walk\lmx_text_to_int\among(name "= != < <= > >=") != 0	Walk\lmx_text_to_int\among	>=	L	-	>=@semantics:559	Walk\lmx_text_to_int\among in 'if' with >=
+walk.lm2	21379	infix: > if: sides != 0	Walk\lmx_text_to_int\among	-	L	-	-@grammar:1052	Walk\lmx_text_to_int\among in 'if' with -
+walk.lm2	21381	infix: > if: sides != 0	Walk\lmx_text_to_int\among	*	L	-	*@grammar:1044	Walk\lmx_text_to_int\among in 'if' with *
+walk.lm2	21383	infix: > if: sides != 0	Walk\lmx_text_to_int\among	/	L	-	/@grammar:1049	Walk\lmx_text_to_int\among in 'if' with /
+walk.lm2	21448	state_slot_text_to_int: > infix:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+walk.lm2	21455	state_slot_text_to_int: > infix:	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'expression' with :=
+walk.lm2	21486	state_slot_text_to_int: > infix:	Printer\arena_name_word\equals	&&	L	-	&&@grammar:743	Printer\arena_name_word\equals in 'if' with &&
+walk.lm2	21486	state_slot_text_to_int: > infix:	Printer\arena_name_word\equals	||	L	-	-	Printer\arena_name_word\equals in 'if' with ||
+walk.lm2	21487	infix: > if: state\piece_hoist_count > logical_marks && (Printer\aren	Printer\arena_name_word\equals	||	L	-	-	Printer\arena_name_word\equals in 'return' with ||
+walk.lm2	21495	state_slot_text_to_int: > prefix:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+walk.lm2	21502	state_slot_text_to_int: > prefix:	Walk\lmx_text_to_int\among	- | +	L	-	-@grammar:1052;+@grammar:705	Walk\lmx_text_to_int\among in 'if' with - +
+walk.lm2	21503	prefix: > if: (one_roots\decimal_written != 0 || one_roots\real_writte	Walk\lmx_text_to_int\among	+	L	-	+@grammar:705	Walk\lmx_text_to_int\among in 'if' with +
+walk.lm2	21524	state_slot_text_to_int: > prefix:	Walk\lmx_text_to_int\among	++ | --	L	-	++@grammar:1136;--@grammar:1136	Walk\lmx_text_to_int\among in 'if' with ++ --
+walk.lm2	21526	prefix: > if: (one_roots\decimal_written != 0 || one_roots\real_writte	Walk\lmx_text_to_int\among	--	L	-	--@grammar:1136	Walk\lmx_text_to_int\among in 'if' with --
+walk.lm2	21551	state_slot_text_to_int: > prefix:	Walk\lmx_text_to_int\among	++ | --	L	-	++@grammar:1136;--@grammar:1136	Walk\lmx_text_to_int\among in 'if' with ++ --
+walk.lm2	21553	state_slot_text_to_int: > prefix:	Walk\lmx_text_to_int\among	@	L	-	@@grammar:667	Walk\lmx_text_to_int\among in 'if' with @
+walk.lm2	21569	state_slot_text_to_int: > suffix:	Walk\lmx_text_to_int\among	++ | --	L	-	++@grammar:1136;--@grammar:1136	Walk\lmx_text_to_int\among in 'if' with ++ --
+walk.lm2	21576	state_slot_text_to_int: > suffix:	Walk\lmx_text_to_int\among	++ | --	L	-	++@grammar:1136;--@grammar:1136	Walk\lmx_text_to_int\among in 'if' with ++ --
+walk.lm2	21578	suffix: > if: (after_roots\decimal_written != 0 || after_roots\real_wr	Walk\lmx_text_to_int\among	--	L	-	--@grammar:1136	Walk\lmx_text_to_int\among in 'if' with --
+walk.lm2	21599	state_slot_text_to_int: > suffix:	Walk\lmx_text_to_int\among	@	L	-	@@grammar:667	Walk\lmx_text_to_int\among in 'if' with @
+walk.lm2	21660	state_slot_binding_text_to_int: > bind_write:	Printer\arena_name_word\equals	translate	K	-	-	Printer\arena_name_word\equals in 'if' with translate
+walk.lm2	21660	state_slot_binding_text_to_int: > bind_write:	Printer\arena_name_word\equals	thread	P	thread	-	Printer\arena_name_word\equals in 'if' with thread
+walk.lm2	21660	state_slot_binding_text_to_int: > bind_write:	Printer\arena_name_word\equals	sys	P	sys	-	Printer\arena_name_word\equals in 'if' with sys
+walk.lm2	21663	state_slot_binding_text_to_int: > bind_write:	Printer\arena_name_word\equals	priority	P	priority	-	Printer\arena_name_word\equals in 'if' with priority
+walk.lm2	21663	state_slot_binding_text_to_int: > bind_write:	Printer\arena_name_word\equals	priority	P	priority	-	Printer\arena_name_word\equals in 'if' with priority
+walk.lm2	21667	state_slot_binding_text_to_int: > bind_write:	Printer\arena_name_word\equals	thread	P	thread	-	Printer\arena_name_word\equals in 'if' with thread
+walk.lm2	21689	bind_write: > while: k < length(holder)	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+walk.lm2	22041	state_slot_member_to_int: > kernel_member:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+walk.lm2	22100	while: at < length(node) > if: Records\value\type_of((cast: (@byte) cells[at])) = Types	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+walk.lm2	22105	if: Printer\arena_name_word\equals(arena Names\arena_slot\lo > if: length(child) > 1U	Printer\arena_name_word\equals	graph	P	graph	-	Printer\arena_name_word\equals in 'if' with graph
+walk.lm2	22105	if: Printer\arena_name_word\equals(arena Names\arena_slot\lo > if: length(child) > 1U	Printer\arena_name_word\equals	parent	P	parent	-	Printer\arena_name_word\equals in 'if' with parent
+walk.lm2	22108	while: at < length(node) > if: Records\value\type_of((cast: (@byte) cells[at])) = Types	Printer\arena_name_word\equals	parent	P	parent	-	Printer\arena_name_word\equals in 'if' with parent
+walk.lm2	22116	else: > if: program != 0	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+walk.lm2	22341	state_declared_to_ref_lmx: > aimed:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+walk.lm2	22350	aimed: > if: Printer\arena_place\field(arena inner) = Printer\field\f	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+walk.lm2	22390	state_owner_leaf_text_to_int: > graph_place:	Printer\arena_name_word\equals	:=	L	-	:=@grammar:345	Printer\arena_name_word\equals in 'if' with :=
+walk.lm2	22574	state_method_slot_whole_to_ref_lmx: > described:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+walk.lm2	22583	described: > if: field = Printer\field\frame	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+walk.lm2	22602	described: > while: at < count && target != 0	Printer\arena_name_word\equals	throws	L	-	throws@semantics:1137	Printer\arena_name_word\equals in 'if' with throws
+walk.lm2	22691	while: i < length(list) > else:	Printer\arena_name_word\equals	copy	L	-	copy@semantics:322	Printer\arena_name_word\equals in 'if' with copy
+walk.lm2	22701	if: field = Printer\field\frame && name != 0 && Printer\aren > if: target = 0 && length((cast: (@KernelLmx) (names + i)@)) 	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'while' with @
+walk.lm2	22703	if: field = Printer\field\frame && name != 0 && Printer\aren > if: target = 0 && length((cast: (@KernelLmx) (names + i)@)) 	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+walk.lm2	22712	if: target = 0 && length((cast: (@KernelLmx) (names + i)@))  > if: Printer\arena_place\field(arena of_sign) = Printer\field	Printer\arena_name_word\equals	throws	L	-	throws@semantics:1137	Printer\arena_name_word\equals in 'if' with throws
+walk.lm2	22825	whole: > while: place != 0	Printer\arena_name_word\equals	?:	L	-	-	Printer\arena_name_word\equals in 'if' with ?:
+walk.lm2	22830	whole: > while: place != 0	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+walk.lm2	22980	else: > if: field = Printer\field\frame && label != 0 && Builder\are	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+walk.lm2	23308	stored: > while: at < length(given) && outcome = 0	Printer\arena_name_word\equals	:=	L	-	:=@grammar:345	Printer\arena_name_word\equals in 'if' with :=
+walk.lm2	23374	state_root_slot_unsure_indent_text_to_int: > taken_out:	Walk\lmx_text_to_int\among	sizeof | type | length | sys.alignof | satisfies	P	type	length@grammar:923;satisfies@grammar:953	Walk\lmx_text_to_int\among in 'if' with sizeof type length sys.alignof satisfies
+walk.lm2	23382	taken_out: > if: field = Printer\field\frame && name != 0	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'expression' with \\
+walk.lm2	23383	taken_out: > if: field = Printer\field\frame && name != 0	Printer\arena_name_word\equals	&&	L	-	&&@grammar:743	Printer\arena_name_word\equals in 'expression' with &&
+walk.lm2	23383	taken_out: > if: field = Printer\field\frame && name != 0	Printer\arena_name_word\equals	||	L	-	-	Printer\arena_name_word\equals in 'expression' with ||
+walk.lm2	23384	taken_out: > if: field = Printer\field\frame && name != 0	Printer\arena_name_word\equals	?:	L	-	-	Printer\arena_name_word\equals in 'expression' with ?:
+walk.lm2	23458	state_root_slot_unsure_indent_text_to_int: > statement_calls:	Walk\lmx_text_to_int\among	:=	L	-	:=@grammar:345	Walk\lmx_text_to_int\among in 'if' with :=
+walk.lm2	23754	state_slot_name_to_int: > asked_otherwise:	Printer\arena_name_word\equals	choose	L	-	choose@grammar:1134	Printer\arena_name_word\equals in 'if' with choose
+walk.lm2	23788	while: at < length(holder) > if: field = Printer\field\frame && head != 0	Walk\lmx_text_to_int\among	&& | || | choose	L	-	&&@grammar:743;choose@grammar:1134	Walk\lmx_text_to_int\among in 'if' with && || choose
+walk.lm2	23790	while: at < length(holder) > if: field = Printer\field\frame && head != 0	Walk\lmx_text_to_int\among	while | until	L	-	while@semantics:609;until@grammar:15	Walk\lmx_text_to_int\among in 'if' with while until
+walk.lm2	23792	while: at < length(holder) > if: field = Printer\field\frame && head != 0	Printer\arena_name_word\equals	for	L	-	for@grammar:665	Printer\arena_name_word\equals in 'if' with for
+walk.lm2	23830	if: field = Printer\field\square > while: item_at < length(listed)	Printer\arena_name_word\equals	-	L	-	-@grammar:1052	Printer\arena_name_word\equals in 'if' with -
+walk.lm2	24218	if: field != Printer\field\comment && field != Printer\field > if: field = Printer\field\frame	Walk\lmx_text_to_int\among	ask	L	-	ask@semantics:3164	Walk\lmx_text_to_int\among in 'if' with ask
+walk.lm2	24220	if: field != Printer\field\comment && field != Printer\field > if: field = Printer\field\frame	Walk\lmx_text_to_int\among	answer	L	-	answer@semantics:3165	Walk\lmx_text_to_int\among in 'if' with answer
+walk.lm2	24222	if: field != Printer\field\comment && field != Printer\field > if: field = Printer\field\frame	Walk\lmx_text_to_int\among	undelivered	L	-	undelivered@semantics:3167	Walk\lmx_text_to_int\among in 'if' with undelivered
+walk.lm2	24224	if: field != Printer\field\comment && field != Printer\field > if: field = Printer\field\frame	Walk\lmx_text_to_int\among	catch	L	-	catch@semantics:340	Walk\lmx_text_to_int\among in 'if' with catch
+walk.lm2	24226	if: field != Printer\field\comment && field != Printer\field > if: field = Printer\field\frame	Walk\lmx_text_to_int\among	unanswered	L	-	unanswered@semantics:3168	Walk\lmx_text_to_int\among in 'if' with unanswered
+walk.lm2	24228	if: field != Printer\field\comment && field != Printer\field > if: field = Printer\field\frame	Walk\lmx_text_to_int\among	timeout	L	-	timeout@semantics:3166	Walk\lmx_text_to_int\among in 'if' with timeout
+walk.lm2	24328	state_handler_word_serial_indent_text_to_int: > limited:	Printer\arena_name_word\equals	ms	P	ms	-	Printer\arena_name_word\equals in 'if' with ms
+walk.lm2	24338	state_handler_word_serial_indent_text_to_int: > limited:	Printer\arena_name_word\equals	time	P	time	-	Printer\arena_name_word\equals in 'if' with time
+walk.lm2	24405	state_word_number_indent_text_to_int: > opened:	Memory\left_right\compare	post_wait	K	-	-	Memory\left_right\compare in 'if' with post_wait
+walk.lm2	24409	state_word_number_indent_text_to_int: > opened:	Memory\left_right\compare	post_lmx	K	-	-	Memory\left_right\compare in 'if' with post_lmx
+walk.lm2	24409	state_word_number_indent_text_to_int: > opened:	Memory\left_right\compare	post_to_names_actuals	K	-	-	Memory\left_right\compare in 'if' with post_to_names_actuals
+walk.lm2	24409	state_word_number_indent_text_to_int: > opened:	Memory\left_right\compare	post_names_actuals	K	-	-	Memory\left_right\compare in 'if' with post_names_actuals
+walk.lm2	24439	state_slot_serial_answer_indent_text_to_int: > row:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'if' with \\
+walk.lm2	24495	row: > while: at < given	Printer\arena_name_word\equals	:=	L	-	:=@grammar:345	Printer\arena_name_word\equals in 'if' with :=
+walk.lm2	24588	row: > while: at < given	Printer\arena_name_word\equals	@KernelLmx	K	-	-	Printer\arena_name_word\equals in 'expression' with @KernelLmx
+writer.lm2	515	arena_slot_to_int: > colon_headed:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+writer.lm2	515	arena_slot_to_int: > colon_headed:	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+writer.lm2	518	arena_slot_to_int: > colon_headed:	Printer\arena_name_word\equals	#	L	-	#@grammar:148	Printer\arena_name_word\equals in 'if' with #
+writer.lm2	869	push: > if: kind = Printer\field\frame	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+writer.lm2	990	open: > if: role = Writer\role\operation	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+writer.lm2	992	open: > if: role = Writer\role\operation	Printer\arena_name_word\equals	@	L	-	@@grammar:667	Printer\arena_name_word\equals in 'if' with @
+writer.lm2	1232	argued: > while: at <= 2U && at < length(node)	Printer\arena_name_word\equals	:=	L	-	:=@grammar:345	Printer\arena_name_word\equals in 'if' with :=
+writer.lm2	1235	while: at <= 2U && at < length(node) > if: Printer\arena_place\field(arena cells + at) = Printer\fi	Printer\arena_name_word\equals	args	K	-	-	Printer\arena_name_word\equals in 'if' with args
+writer.lm2	1553	arena_name_to_int: > index:	Printer\arena_name_word\equals	var[]	L	-	-	Printer\arena_name_word\equals in 'return' with var[]
+writer.lm2	1573	arena_name_to_int: > kept:	Printer\arena_name_word\equals	:	L	-	:@grammar:667	Printer\arena_name_word\equals in 'return' with :
+writer.lm2	1573	arena_name_to_int: > kept:	Printer\arena_name_word\equals	::	L	-	::@grammar:575	Printer\arena_name_word\equals in 'return' with ::
+writer.lm2	1573	arena_name_to_int: > kept:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'return' with \\
+writer.lm2	1573	arena_name_to_int: > kept:	Printer\arena_name_word\equals	.	L	-	.@grammar:433	Printer\arena_name_word\equals in 'return' with .
+writer.lm2	1693	arena_list_to_size_t: > valued:	Printer\arena_name_word\equals	\\	L	-	-	Printer\arena_name_word\equals in 'while' with \\

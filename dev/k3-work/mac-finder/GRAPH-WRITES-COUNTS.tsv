@@ -36,7 +36,7 @@ lmx-dev/kernel-3/kernel/interpreter_numbers.lm2	0	0	31	0	31
 lmx-dev/kernel-3/kernel/interpreter_post.lm2	11	0	8	0	19
 lmx-dev/kernel-3/kernel/l1_emit_expr.lm2	22	0	2	1	25
 lmx-dev/kernel-3/kernel/l1_emit_fn.lm2	12	0	14	1	27
-lmx-dev/kernel-3/kernel/l1_emit_stmt.lm2	5	4	4	2	15
+lmx-dev/kernel-3/kernel/l1_emit_stmt.lm2	9	0	4	2	15
 lmx-dev/kernel-3/kernel/l1_unit.lm2	0	0	7	0	7
 lmx-dev/kernel-3/kernel/literal.lm2	1	0	0	0	1
 lmx-dev/kernel-3/kernel/lower_text.lm2	5	0	5	0	10
@@ -187,7 +187,7 @@ lmx-dev/kernel-3/tests/native_row.lm2	10	0	0	0	10
 lmx-dev/kernel-3/tests/nested_count.lm2	0	1	0	0	1
 lmx-dev/kernel-3/tests/nested_whole.lm2	0	4	0	0	4
 lmx-dev/kernel-3/tests/occurrences.lm2	0	1	0	0	1
-lmx-dev/kernel-3/tests/ownership.lm2	4	1	1	0	6
+lmx-dev/kernel-3/tests/ownership.lm2	5	0	1	0	6
 lmx-dev/kernel-3/tests/path_store.lm2	0	2	0	0	2
 lmx-dev/kernel-3/tests/path_written_head.lm2	0	1	0	0	1
 lmx-dev/kernel-3/tests/piece_call.lm2	0	1	0	0	1

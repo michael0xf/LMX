@@ -1460,10 +1460,10 @@ A		lmx-dev/kernel-3/kernel/l1_emit_stmt.lm2	850	fresh\at	fresh	body	body/push_fr
 A		lmx-dev/kernel-3/kernel/l1_emit_stmt.lm2	851	fresh\count	fresh	body	body/push_frame/L1EmitStmt	848	fresh :@L1StmtFrame (frames + depth)		fresh\count := count
 A		lmx-dev/kernel-3/kernel/l1_emit_stmt.lm2	852	fresh\closes	fresh	body	body/push_frame/L1EmitStmt	848	fresh :@L1StmtFrame (frames + depth)		fresh\closes := closes
 A		lmx-dev/kernel-3/kernel/l1_emit_stmt.lm2	929	above\at	above	run	run/else_open/L1EmitStmt	919	@L1StmtFrame: above := frames + (top - 1U), frame := frames + top		above\at := above\at + 1U
-B	0	lmx-dev/kernel-3/kernel/l1_emit_stmt.lm2	932	frame\list	frame	run	run/else_open/L1EmitStmt				frame\list := else_struct
-B	0	lmx-dev/kernel-3/kernel/l1_emit_stmt.lm2	933	frame\at	frame	run	run/else_open/L1EmitStmt				frame\at := 0U
-B	0	lmx-dev/kernel-3/kernel/l1_emit_stmt.lm2	934	frame\count	frame	run	run/else_open/L1EmitStmt				frame\count := count
-B	0	lmx-dev/kernel-3/kernel/l1_emit_stmt.lm2	935	frame\closes	frame	run	run/else_open/L1EmitStmt				frame\closes := 1
+A		lmx-dev/kernel-3/kernel/l1_emit_stmt.lm2	932	frame\list	frame	run	run/else_open/L1EmitStmt	919	@L1StmtFrame: above := frames + (top - 1U), frame := frames + top		frame\list := else_struct
+A		lmx-dev/kernel-3/kernel/l1_emit_stmt.lm2	933	frame\at	frame	run	run/else_open/L1EmitStmt	919	@L1StmtFrame: above := frames + (top - 1U), frame := frames + top		frame\at := 0U
+A		lmx-dev/kernel-3/kernel/l1_emit_stmt.lm2	934	frame\count	frame	run	run/else_open/L1EmitStmt	919	@L1StmtFrame: above := frames + (top - 1U), frame := frames + top		frame\count := count
+A		lmx-dev/kernel-3/kernel/l1_emit_stmt.lm2	935	frame\closes	frame	run	run/else_open/L1EmitStmt	919	@L1StmtFrame: above := frames + (top - 1U), frame := frames + top		frame\closes := 1
 E		lmx-dev/kernel-3/kernel/l1_emit_stmt.lm2	993	operations\cells	operations	else	else/block_text/L1EmitStmt	34	operations :@OperationList 0	не группа: место объявлено выше метода (структурная запись)	operations\cells := group
 C	0	lmx-dev/kernel-3/kernel/l1_emit_stmt.lm2	994	frame\at	frame	else	else/block_text/L1EmitStmt	975	frame :@L1StmtFrame (frames + top)		frame\at := frame\at + 1U
 C	0	lmx-dev/kernel-3/kernel/l1_emit_stmt.lm2	999	frame\at	frame	else	else/block_text/L1EmitStmt	975	frame :@L1StmtFrame (frames + top)		frame\at := frame\at + 1U
@@ -5326,7 +5326,7 @@ B	1	lmx-dev/kernel-3/tests/nested_whole.lm2	20	Pair\right\x	Pair	run	run/NestedW
 B	1	lmx-dev/kernel-3/tests/occurrences.lm2	21	S\(1)x	S	run	run/Occurrences				S\(1)x := 30
 A		lmx-dev/kernel-3/tests/ownership.lm2	79	tail\used	tail	squeeze	squeeze/arena_room_to_size_t/OwnershipCheck	74	tail :@KernelChunk arena\last		tail\used := top - room
 C	0	lmx-dev/kernel-3/tests/ownership.lm2	80	arena\chunk_size	arena	squeeze	squeeze/arena_room_to_size_t/OwnershipCheck	68	arena :@KernelArena		arena\chunk_size := (cast: (size_t) -1) / 2U
-B	0	lmx-dev/kernel-3/tests/ownership.lm2	169	parent_arena\chunk_size	parent_arena	by_add	by_add/canonical_scenario_room/canonical_to_int/OwnershipCheck				parent_arena\chunk_size := size
+A		lmx-dev/kernel-3/tests/ownership.lm2	169	parent_arena\chunk_size	parent_arena	by_add	by_add/canonical_scenario_room/canonical_to_int/OwnershipCheck	158	parent_arena := canonical_count\create(canonical 0U)		parent_arena\chunk_size := size
 A		lmx-dev/kernel-3/tests/ownership.lm2	202	squeezed\chunk_size	squeezed	by_move	by_move/canonical_scenario_room/canonical_to_int/OwnershipCheck	197	squeezed :@KernelArena parent_arena		squeezed\chunk_size := size
 A		lmx-dev/kernel-3/tests/ownership.lm2	241	squeezed\chunk_size	squeezed	by_adoption	by_adoption/canonical_scenario_room/canonical_to_int/OwnershipCheck	236	squeezed :@KernelArena owner_arena		squeezed\chunk_size := size
 A		lmx-dev/kernel-3/tests/ownership.lm2	282	parent_arena\chunk_size	parent_arena	by_publication	by_publication/canonical_scenario_room/canonical_to_int/OwnershipCheck	256	parent_arena :@KernelArena canonical_count\create(canonical 0U)		parent_arena\chunk_size := size

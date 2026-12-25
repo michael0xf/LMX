@@ -27,8 +27,8 @@ out=sys.argv[1]; os.makedirs(out,exist_ok=True)
 for case in sys.argv[2:]:
     entry=table[case][2]; steps=entry.split('\\'); G='Own'+''.join(w.capitalize() for w in case.split('_'))
     if entry=='-': print(case,'its entry is the root: not made'); continue
-    walk=''.join('        at := %s\\holder_name\\step(at "%s")\n        if: at = 0\n            return: 1\n%s'%(G,s,'        group := at\n' if k==len(steps)-2 else '') for k,s in enumerate(steps))
-    marks=''.join('        at := %s\\holder_name\\step(group "%s")\n        if: at != 0\n            left := left + %s\\arena_holder\\addressed(arena at)\n'%(G,m,G) for m in modules(os.path.join(tests,table[case][1])))+'        at := group\n'
+    walk=''.join('        at := %s\\holder_name\\step(at "%s" 1)\n        if: at = 0\n            return: 1\n%s'%(G,s,'        group := at\n' if k==len(steps)-2 else '') for k,s in enumerate(steps))
+    marks=''.join('        at := %s\\holder_name\\step(group "%s" 0)\n        if: at != 0\n            left := left + %s\\arena_holder\\addressed(arena at)\n'%(G,m,G) for m in modules(os.path.join(tests,table[case][1])))+'        at := group\n'
     open(os.path.join(out,'own_%s.lm2'%case),'w',encoding='utf-8').write('''include: "<stddef.h>"
 
 # made by dev/k3-work/texts/own-count/own_count.py: the entry of the case `%s`, compiled with this program, run by the interpreter
@@ -37,10 +37,14 @@ for case in sys.argv[2:]:
     holder_name:
         holder :@KernelLmx
         name :@char
+        # 1 where the name is a step of the entry; a module that the translator has left out is no fault
+        wanted :int
         return: @KernelLmx
         step:
             arena :@KernelArena Thread\\item_to_ref_KernelArena\\arena(Thread\\ref_lmx\\current())
             found :@@ Walk\\arena_named_to_ref_ref\\found(arena holder Names\\arena_bytes_count\\find(arena name Memory\\text\\measure(name)))
+            if: found = 0 && wanted = 0
+                return: 0
             if: found = 0
                 c.printf("NOT-RUN %s no name %%s in the program\\n" name)
                 return: 0

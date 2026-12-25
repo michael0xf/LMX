@@ -1,0 +1,21 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+Root:
+    X:
+        v :int 7
+    Holder:
+        p :@X 0
+        q :@X 0
+SharedRef1:
+    import: @layout
+    return: int
+    run:
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        Root\Holder\p := @(Root\X)
+        Root\Holder\q := @(Root\X)
+        text :@KernelLmx sys.toLmx(arena @Root)
+        if: text = 0
+            return: 4
+        c.fputs((cast: (@char) text\storage) c.stderr)
+        return: 5

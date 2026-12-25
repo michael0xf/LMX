@@ -15,4 +15,6 @@ Compiled, 206 refuses honestly a TYPE from a caller's `char` («the TYPE of this
 
 Left apart: at_group_input. The method `go` has no row in the program at all, so its address is refused by the interpreter: which methods the translator gives a row.
 
-PROOF (RP5): running, not ended.
+PROOF (RP5, macOS, 25 December, over c9e72137e): generations equal, C f1d03780413bb273; the C and the text of main by the two tools the same byte for byte; 136 cases asked, 136 passed.
+
+It lies, by words, after interp-method and no-value, and before top-rows and slot-view; built together, the four tests of these give 0.

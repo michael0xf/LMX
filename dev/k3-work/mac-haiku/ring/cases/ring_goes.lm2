@@ -1,0 +1,20 @@
+include: "<stddef.h>"
+
+# Four changes that go: none of them makes a Structure its own ancestor; the last takes the link away (0 stores at once).
+RingGoes:
+    import: @layout
+    A:
+        value :int 1
+    B:
+        value :int 2
+    C:
+        value :int 3
+    D:
+        value :int 4
+    return: int
+    run:
+        sys.changeParent(@A @B)
+        sys.changeParent(@C @A)
+        sys.changeParent(@B @D)
+        sys.changeParent(@D 0)
+        return: 0

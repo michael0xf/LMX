@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# sys.changeParent(@A @A): a Structure made its own parent. The program stops by the interpreter's words with exit 16 and writes nothing.
+RingOfOne:
+    import: @layout
+    A:
+        value :int 1
+    return: int
+    run:
+        sys.changeParent(@A @A)
+        return: 0

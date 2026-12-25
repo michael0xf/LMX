@@ -1,0 +1,51 @@
+--- a/lmx-dev/kernel-3/kernel/records.lm2
++++ b/lmx-dev/kernel-3/kernel/records.lm2
+@@ -342,6 +342,22 @@
+             taken:
+                 Memory\destination_source_count\copy(place source bytes)
+                 return: place
++        ---
++        # sys.changeParent(item, parent) of the program (LMX_semantics 13.6; interpreter.lm2 refuses the same change): the walk up from parent by the header parent
++        # meets item where item would become its own ancestor, and then the program stops with the interpreter's words and exit 16, writing nothing; any other change
++        # stores parent in the header of item alone (0 stores at once: the walk does not start)
++        change_parent:
++            item :@KernelLmx
++            parent :@KernelLmx
++            return: int
++            ancestor :@KernelLmx parent
++            while: ancestor != 0
++                if: ancestor = item
++                    c.fprintf(c.stderr "a change of the parent that would make a Structure its own ancestor\n")
++                    c.exit(16)
++                ancestor := ancestor\parent
++            item\parent := parent
++            return: 0
+         ---
+         owner_name_index_to_ref:
+             owner :@KernelLmx
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -18115,9 +18115,21 @@
+                     of_array :int Walk\state_slot_text_to_int\array_size(state operands text)
+                     if: of_array >= 0
+                         return: of_array
+-                # the operator of the language `sys.alignof(T)` is written as L1 spells it, `sys\alignof(T)` (L1 section 17, the table of the operators of the machine)
++                # the operator of the language `sys.alignof(T)` is written as L1 spells it, `sys\alignof(T)` (L1 section 17, the table of the operators of the machine);
++                # `sys.changeParent(S, P)` is written as the call of the kernel's method Records\change_parent (records.lm2), which walks up from P and stops by words where it would make a ring
+                 if: Walk\lmx_system_to_int\is(name) != 0
+-                    if: LowerOut\text_word_to_int\add(text "sys\\") != 0 || LowerOut\text_bytes_count_to_int\add(text (cast: (@char) name\storage) + 4U length(name) - 4U) != 0 || LowerOut\text_char_to_int\put(text '(') != 0
++                    change_call :@KernelLmx 0
++                    if: Walk\lmx_text_to_int\among(name "sys.changeParent") != 0
++                        change_call := Walk\state_text_text_to_ref_lmx\library(state "Records" "change_parent")
++                        if: change_call = 0
++                            return: Walk\state_form_to_int\note(state "sys.changeParent")
++                        kept_callee :@KernelLmx state\callee
++                        state\callee := change_call
++                        named :int Walk\state_slot_text_to_int\named_path(state 0 text)
++                        state\callee := kept_callee
++                        if: named != 0 || LowerOut\text_char_to_int\put(text '(') != 0
++                            return: 2
++                    if: change_call = 0 && (LowerOut\text_word_to_int\add(text "sys\\") != 0 || LowerOut\text_bytes_count_to_int\add(text (cast: (@char) name\storage) + 4U length(name) - 4U) != 0 || LowerOut\text_char_to_int\put(text '(') != 0)
+                         return: 2
+                 else:
+                     # a cast is written as the language spells it, `(cast: (T) expression)` (L1 section 21), and no other call: the TYPE group, a space, the expression

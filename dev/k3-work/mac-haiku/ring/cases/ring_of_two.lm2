@@ -1,0 +1,14 @@
+include: "<stddef.h>"
+
+# A takes B as parent; then B takes A, which is B's own child: the second change makes a ring of two and stops with exit 16.
+RingOfTwo:
+    import: @layout
+    A:
+        value :int 1
+    B:
+        value :int 2
+    return: int
+    run:
+        sys.changeParent(@A @B)
+        sys.changeParent(@B @A)
+        return: 0

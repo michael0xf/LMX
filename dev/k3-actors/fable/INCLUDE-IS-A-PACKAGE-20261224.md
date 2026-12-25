@@ -276,3 +276,17 @@ Nothing is laid into one file. Not asked and left as he wrote them: roots named 
 (`branch.lm2` → `MixBranch`). Relayed to Opus for the journal and to mac-numbers; the mechanical pass over the
 references inside the ten files is Opus's to give. To check with the kernel's `include`: a ring of includes among
 the ten.
+
+## The source of an `import` in the kernel: one word at the root (found 25 Dec; D; a piece of the kernel order)
+
+`Walk\state_slot_name_to_ref_lmx\exposed` (main walk.lm2 :13180-13230) finds the source of an `import` by ONE word
+at the ROOT of the tree (the top of the method's chain of parents; an operand longer than one word gives 0),
+remembered by word (`import_word` / `import_owner`). Its comment's basis: «`include` inserts the named file into
+the current source» and Opus's derivation of 17 December from it. That sentence is gone since today (a file is a
+Structure named by the file, reached from the frame), and the author's word on the star needs an address:
+`import: @sys.platform`, `import: @math.cephes\case`. By the book (:2935) the sources «follow the CODE-argument
+contract». So with the LMX `include`: the operand is resolved as an ordinary address from the place the import is
+written — a path, the nearest name, a dotted first step — by the one resolver F. Rows: `import: @parts.Parser`
+after `include: "parts.lm2"`; `import: @Outer\Inner`; a nearer `Library` against a root one. Meanwhile coder's F
+repeats the translator (the memo's key is word + root, his correction of my «the import cell») and keeps «find the
+source» as one function to be replaced whole. Sent to Opus for the order.

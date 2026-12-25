@@ -6,5 +6,5 @@ a=$(git -C "$U" remote get-url origin); hide() { sed -E 's#(https?://)[^/@[:spac
 h=$(GIT_TERMINAL_PROMPT=0 git ls-remote "$a" "refs/heads/$B" 2>/dev/null | cut -f1); [ "${h:-0}" = "$O" ] || { echo "STOP: $B stands at ${h:-nothing}, not at $O"; exit 3; }
 git -C "$F" cat-file -e "$N^{commit}" || { echo "STOP: $N is not in $F"; exit 3; }
 l=$O; [ "$O" = 0 ] && l=
-GIT_TERMINAL_PROMPT=0 git -C "$F" push --atomic --force-with-lease="refs/heads/$B:$l" "$a" "$N:refs/heads/$B" 2>&1 | hide | grep -v '^remote: *$' | tail -8
+GIT_TERMINAL_PROMPT=0 git -C "$F" push --atomic --force-with-lease="refs/heads/${B}:${l}" "$a" "${N}:refs/heads/${B}" 2>&1 | hide | grep -v '^remote: *$' | tail -8
 h=$(GIT_TERMINAL_PROMPT=0 git ls-remote "$a" "refs/heads/$B" 2>/dev/null | cut -f1); [ "$h" = "$N" ] && echo "SENT $B $N" || { echo "NOT SENT: $B stands at $h"; exit 1; }

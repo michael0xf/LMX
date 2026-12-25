@@ -14,7 +14,7 @@ own code renamed within the turn; the row passes, mac-opus asks whether by a sec
 This last variant: **generations equal, 257 of 257 cases**. Seconds, parser_random wrapped, before (main's tool, 215):
 **1185 s user**, 1.24 GB; after: running (speed reports it).
 Open: walk_check is NOT proved to its end (cut at 1800 s after 1 359 asks, 0 differences); float_printer ran to its end
-with 0 asks, fold_random_gen with 57 731 and 0; haiku's four cases (two of three pass on 215 by haiku's report).
+with 0 asks, fold_random_gen with 57 731 and 0; haiku's four cases pass on 215 (haiku's report, the fourth in 22d4a85fe); speed runs them with the mend.
 No arena memory under a kept list is given out again within a turn but by collection, revert and join (an arena gives
 no single record back), and `forgets` moves at each, also for a list of the same age.
 

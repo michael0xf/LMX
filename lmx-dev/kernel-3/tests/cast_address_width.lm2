@@ -1,0 +1,23 @@
+include: "<stddef.h>"
+CastAddress:
+    import: @layout
+    return: int
+    run:
+        x :int 5
+        p :@int @x
+        wide :size_t (cast: (size_t) p)
+        a :int (cast: (int) p)
+        b :uchar (cast: (uchar) p)
+        c :ushort (cast: (ushort) p)
+        d :long (cast: (long) p)
+        e :ulong (cast: (ulong) p)
+        f :ulonglong (cast: (ulonglong) p)
+        g :uint (cast: (uint) @x)
+        if: a != (cast: (int) wide) || b != (cast: (uchar) wide) || c != (cast: (ushort) wide)
+            return: 1
+        if: d != (cast: (long) wide) || e != (cast: (ulong) wide) || f != (cast: (ulonglong) wide) || g != (cast: (uint) wide)
+            return: 2
+        q :@int (cast: (@int) wide)
+        if: q@ != 5
+            return: 3
+        return: 0

@@ -1,0 +1,44 @@
+include: "<stddef.h>"
+
+# FORMS OF THE INTERPRETER (24 December 2026): a field through `p@` and `p[0]`, a block of names headed by an Array TYPE, a call through a pointer that an outer level declares.
+# Each case is a text of its own. The number of the case that failed, 0 where all are right
+InterpreterMethod:
+    import: @layout
+    text_expected:
+        text :@char
+        expected :ulonglong
+        # the words of a refusal, 0 where a value is expected
+        words :@char 0
+        return: int
+        # 1 where the text gives what is expected
+        gives:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            refused :@P0Document 0
+            graph :@KernelLmx L1Graph\arena_bytes_count_refusal\read(arena text Memory\text\measure(text) @refused)
+            if: graph = 0
+                return: 0
+            cells :@@ (cast: (@@) graph\storage)
+            group :@KernelLmx (cast: (@KernelLmx) cells[length(graph) - 1U])
+            method :@KernelLmx (cast: (@KernelLmx) ((cast: (@@) group\storage))[length(group) - 1U])
+            graph\parent := Thread\item_to_ref_lmx\graph(Thread\ref_lmx\current())
+            value :@StaticValue (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: value = 0
+                return: 0
+            rule :@char 0
+            flow :int Interpreter\arena_group_method_arguments_result_rule_to_int\run(arena group method 0 value @rule 0 0)
+            right :int 0
+            if: words = 0
+                right := (cast: (int) (flow = Interpreter\flows\returned && value\state = Static\states\known && value\magnitude = expected))
+            else:
+                right := (cast: (int) (rule != 0 && Memory\text\measure(rule) = Memory\text\measure(words) && Memory\left_right_count\compare(rule words Memory\text\measure(words)) = 0))
+            if: right = 0 && rule != 0
+                Platform\text\line(rule)
+            Memory\address\free(value)
+            return: right
+    return: int
+    run:
+        if: InterpreterMethod\text_expected\gives("plain:\n    return: int\n    m:\n        return: 1\n    m:\n        return: 2\ngiven:\n    a :int\n    return: int\n    m:\n        return: a\n    m:\n        return: a + 1\nDone:\n    return: int\n    go:\n        return: 7\nWork:\n    @: iteration\n    return: int\n    take:\n        return: 1\n---\nmain:\n    return: int\n    run:\n        return: plain\\(0)m() * 1000 + plain\\(1)m() * 100 + given\\(1)m(5) * 10 + given\\(0)m(5)\n" 1265 0) = 0
+            return: 1
+        if: InterpreterMethod\text_expected\gives("plain:\n    return: int\n    m:\n        return: 1\n    m:\n        return: 2\ngiven:\n    a :int\n    return: int\n    m:\n        return: a\n    m:\n        return: a + 1\nDone:\n    return: int\n    go:\n        return: 7\nWork:\n    @: iteration\n    return: int\n    take:\n        return: 1\n---\nmain:\n    return: int\n    run:\n        return: plain\\(2)m()\n" 0 "the occurrence selects no field of that name") = 0
+            return: 2
+        return: 0

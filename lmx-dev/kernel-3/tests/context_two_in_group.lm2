@@ -1,0 +1,43 @@
+include: "<stddef.h>"
+
+# two callers in one group: one reaches a write under its `context:` place, the other has a plain place and reaches only a read; the plain place is of the other's code, not of the group
+Context:
+    context: x :int
+    Worker:
+        work:
+            x := 9
+
+Library:
+    x :int 10
+    Reader:
+        return: int
+        fromCaller:
+            context: x :int
+            return: x
+
+Middle:
+    through:
+        Context\Worker\work()
+
+Between:
+    return: int
+    through:
+        return: Library\Reader\fromCaller()
+
+P:
+    return: int
+    one:
+        context: x :int 5
+        Middle\through()
+        return: x
+    two:
+        x :int 21
+        return: Between\through()
+
+ContextTwoInGroup:
+    import: @layout
+    return: int
+    run:
+        if: P\one() != 9
+            return: 1
+        return: P\two()

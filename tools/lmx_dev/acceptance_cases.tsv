@@ -763,3 +763,11 @@ copy_path_stored	copy_path_stored.lm2	PostCopyStored\turn	0	an explicit store in
 interpreter_steps	interpreter_steps.lm2	InterpreterSteps\run	0	steps over records of the registry of C in the interpreter: p + n, p[i]\field, an index inside of a path, a path that begins at a cast
 interpreter_number_steps	../programs/interpreter_number_steps.lm2	-	0	packages: numbers; ++ and -- of a decimal and a bigint in the interpreter
 to_lmx_forward	to_lmx_forward.lm2	ToLmxForward\run	0	a reference to a Structure declared later in the printed one is written @(\B) and read back
+context_missing_unused	context_missing_unused.lm2	ContextMissingUnused\run	7	a context: place that no caller gives and no reached statement uses
+context_missing_used	context_missing_used.lm2	ContextMissingUsed\run	16	a context: place that no caller gives stops the program where it is read
+context_two_in_group	context_two_in_group.lm2	ContextTwoInGroup\run	21	two callers of one group, one writing through context: and one with a plain place that only reads
+through_kernel	through_kernel.lm2	ThroughKernel\run	0	kernel code reads and writes through a pointer field of the graph
+cast_address_width	cast_address_width.lm2	CastAddress\run	0	an address cast to integers of other widths goes through the pointer width
+interpreter_method	interpreter_method.lm2	InterpreterMethod\run	0	in the interpreter `(n)m(…)` calls the occurrence of that number and refuses one that is not there; `@X\a` as a value is the address
+interpreter_no_value	interpreter_no_value.lm2	InterpreterNoValue\run	0	a method that ends without return: or leaves by a bare return gives no value: the call goes, a use of the value is refused
+registration_walk	registration_walk.lm2	RegistrationWalkCheck\run	0	a Thread whose graph holds one field, filled before it is registered, is taken: the walk does not follow a parent that is the root record of the arena of its own record; a reference into a stranger's arena is refused as before

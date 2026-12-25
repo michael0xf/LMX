@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Translate each single-file package of the library with kernel 217's tool, one after another (the short way).
+"""Translate each single-file package of the library with kernel 218's tool, one after another (the short way).
 
 Usage (from the repository root): python3 -B dev/k3-work/mac-haiku/library-count/run_library.py RUN [pkg ...]
 RUN names the result folder build/mac-haiku/library-count/results/RUN (a new name for each run: nothing is removed).
-Each package's probe is copied into the 217 kernel's tests folder (build copy), prepared by tools/lmx_dev/prepare_case.sh with
+Each package's probe is copied into the KERNEL's tests folder (a build copy of kernel 218), prepared by tools/lmx_dev/prepare_case.sh with
 LMX_CASE_PACKAGES=<pkg> and LMX_PACKAGES=<pkgs>, then translated by the tool. The result per package: the preparation, the tool's
-exit code and the tool's words. Written to results/RUN/results.tsv.
+exit code and the tool's words. Written to results/RUN/results.tsv; a package's case folder is removed once its row is read.
+Environment: TOOL (default: product 2 of the unpatched 218, build/mac-haiku/library-count/gen218/b/3/lmx) and KERNEL (default:
+build/mac-haiku/library-count/k218, a copy of kernel-3 at 218 without the array-count patch).
 """
 import os
 import shutil
@@ -15,8 +17,8 @@ from pathlib import Path
 
 ROOT = Path.cwd()
 OUT = ROOT / "build/mac-haiku/library-count"
-KERNEL = ROOT / "build/mac-haiku/k217/lmx-dev/kernel-3"
-TOOL = ROOT / "build/mac-haiku/tool217/lmx"
+KERNEL = Path(os.environ.get("KERNEL", OUT / "k218")).resolve()
+TOOL = Path(os.environ.get("TOOL", OUT / "gen218/b/3/lmx")).resolve()
 PKGS = OUT / "pkgs"
 PROBES = OUT / "probes"
 
@@ -48,6 +50,7 @@ def main():
         row = run_one(run, pkg)
         rows.append(row)
         print("\t".join(row), flush=True)
+        shutil.rmtree(OUT / "results" / run / pkg, ignore_errors=True)
     (OUT / "results" / run / "results.tsv").write_text("".join("\t".join(r) + "\n" for r in rows), encoding="utf-8")
     translated = [r[0] for r in rows if r[2] == "0"]
     print(f"done: {len(rows)} packages, translated {len(translated)}", flush=True)

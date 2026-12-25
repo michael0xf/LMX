@@ -1,0 +1,14 @@
+# the root taken by the scope sign and handed as an argument (fable_pc, road 1): must come out whole
+include: "<stddef.h>"
+
+RootScope:
+    import: @layout
+    return: int
+    keep:
+        root :@KernelLmx
+        return: int
+        given:
+            return: (cast: (int) (root = 0))
+    run:
+        return: keep\given((cast: (@KernelLmx) @(\)))
+end: RootScope

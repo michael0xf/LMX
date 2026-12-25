@@ -1,0 +1,10 @@
+# COMPILED (helper, for fifth and coder, 24 December 2026): the same text as the interpreter's T3, compiled: `link :@Model 0` declared INSIDE the method,
+# read through. Expected: 5 (today's rule, owed: a null pointer of Model's TYPE, so the value is read through it; see the table for what the run gives).
+Model:
+    value :int 5
+DeclZeroMethod:
+    return: int
+    run:
+        link :@Model 0
+        return: link\value
+end: DeclZeroMethod

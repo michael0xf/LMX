@@ -62,3 +62,4 @@ root_group_twice	root_group_twice.lm2	GroupReturnD\run	refused:15	an operation w
 root_group_next	root_group_next.lm2	GroupReturnE\run	refused:15	an operation whose operands only a conversion joins, not written yet
 root_book_p_e099	root_book_p_e099.lm2	P_E099_NOTHROWS\run	0	example 99 without throws: a group of three elements returned (book :1857)
 include_file	include_file.lm2	IncFile\run	refused:15	an include of a file is not written yet
+decl_zero_method	decl_zero_method.lm2	DeclZeroMethod\run	134	a read through a null owner stops in the words of a null pointer

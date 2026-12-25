@@ -289,7 +289,10 @@ immutable:
             input :@char
             return: @
             read:
-                if: owner = 0 || index >= length(owner)
+                # a null owner is a dereference of a null pointer (LMX_semantics :1512, :1944), in the words the interpreter says it in
+                if: owner = 0
+                    Platform\text\abort("a dereference of a null pointer")
+                if: index >= length(owner)
                     c.fputs("the graph holds no place for the input " c.stderr)
                     c.fputs(input c.stderr)
                     c.fputs(" of the method " c.stderr)

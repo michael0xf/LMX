@@ -270,6 +270,24 @@ immutable:
                         if: included = 2
                             outcome := 1
                             Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "an os: branch that has no row in the table of targets" root)
+                    # `include: "file.lm2"` (LMX_grammar, the file's names come into the frame) is not written yet: only a header name in angle brackets is a line of C
+                    if: outcome = 0
+                        lines_of :@@ (cast: (@@) root\storage)
+                        line_at :size_t 0U
+                        while: line_at < length(root) && outcome = 0
+                            if: Printer\arena_place\field(arena lines_of + line_at) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena lines_of + line_at) "include") != 0
+                                given :@KernelLmx (cast: (@KernelLmx) (lines_of + line_at)@)
+                                if: length(given) != 0U
+                                    spelled_line :@KernelLmx WalkText\arena_slot_to_lmx\item(arena (cast: (@@) given\storage))
+                                    if: spelled_line != 0
+                                        line_bytes :@char (cast: (@char) spelled_line\storage)
+                                        angle_at :size_t 0U
+                                        while: angle_at < length(spelled_line) && line_bytes[angle_at] != '<'
+                                            angle_at := angle_at + 1U
+                                        if: angle_at = length(spelled_line)
+                                            outcome := 1
+                                            Unit\arena_refused_word_node_to_int\note(arena @(state\unwritten) "an include of a file is not written yet" given)
+                            line_at := line_at + 1U
                     # an include: written inside a module, on its own level, is that module's (LMX_grammar :1093: it inserts the file where the line stands, and is seen from there
                     # by the ordinary visibility): written only where a method of the module, or of a group in it, is in the unit; the line once. An include: at the root is everybody's
                     # and is written above, as ever
@@ -1448,6 +1466,10 @@ immutable:
                                 Unit\arena_refused_word_node_to_int\note(state\arena Unit\state_to_ref_array\list(state) why state\wanted)
                                 return: 1
                         up := up\parent
+                    # then the places its methods' bodies take from their callers
+                    if: Walk\state_holder_size_text_size_to_int\context_taken(state holder 0U state\unit 8U) != 0
+                        Unit\arena_refused_word_node_to_int\note(state\arena Unit\state_to_ref_array\list(state) state\form state\wanted)
+                        return: 1
                     # the last hidden formal of a group that has a method with `throws:`: the place the number of its failure is written to
                     if: Walk\state_holder_to_int_faults\any(state holder) != 0
                         if: LowerOut\text_word_to_int\add(state\unit "        lm_f :@size_t\n") != 0
@@ -1940,8 +1962,10 @@ immutable:
                 state\heads := 0
                 state\cell_count := 0U
                 state\own_mask := 0ULL
-                state\root_used := LowerOut\to_ref_text\new()
-                if: state\root_used = 0
+                state\head_places := (cast: (@HeadPlaces) Memory\count_size\allocate(1U sizeof(HeadPlaces)))
+                if: state\head_places != 0
+                    Memory\destination_value_count\fill(state\head_places 0 sizeof(HeadPlaces))
+                if: state\head_places = 0
                     return: 1
                 # the Array formals of the group are the method's own Arrays, the given elements copied into them
                 arrayed :int 0
@@ -1982,9 +2006,13 @@ immutable:
                 # the places of the root the body named stand before it
                 if: outcome = 0
                     outcome := Walk\state_root_places_to_int\opened(state made 4U)
-                if: state\root_used != 0
-                    LowerOut\text_to_int\release(state\root_used)
-                    state\root_used := 0
+                if: state\head_places != 0
+                    Memory\address\free(state\head_places\names)
+                    Memory\address\free(state\head_places\sources)
+                    Memory\address\free(state\head_places\occurrences)
+                    Memory\address\free(state\head_places\kinds)
+                    Memory\address\free(state\head_places)
+                    state\head_places := 0
                 LowerOut\text_bytes_count_to_int\add(made body_text\bytes body_text\used)
                 LowerOut\text_to_int\release(body_text)
                 line :@LowerText LowerOut\to_ref_text\new()

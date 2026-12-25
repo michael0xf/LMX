@@ -193,3 +193,50 @@ nothing into the graph, so `decimal: include: "decimal.lm2"` would need two dots
 through the frame and leave two spellings for one library; the tool laying files under one root is a graph no
 text shows. The author's catalogue has one file a package already. Two connected files of one name: refused by
 the general rule. Not opened: the kernel's own tree, laid by the tool from many files, included by nobody.
+
+## Astra's patch landed (25 Dec; one commit, 1587 files, applied by Opus): her report and my rulings
+
+Report: dev/documentation/astra/file-roots-20261225/ (fable_pc.md, README.ru.md, packages.tsv, files.tsv,
+locations.tsv.gz, mcp.txt). Her claims, not checked by me: the wrapper roots gone from all 27 binding packages;
+104 extensions renamed by their files (`CurlNative` → `base_curl.`); 8 858 places of finder's list mended; 70 438
+example blocks and ten sections' hashes checked through MCP; 32 707 main methods kept. Checked by me: the
+grammar's two paragraphs at line 1093 — the Russian word for word as approved, the English the same by sense.
+Her boundaries, kept right: the multi-file package left to the kernel; no rule for two files of one name; the main
+file and the kernel's own roots untouched; `standard.` by its file.
+
+Rulings on the tests of docs/core_catalog/tools (to Opus; I ran none):
+- test_package_notation.py: (1) `math\transform` after an include — the old rule; expectation becomes the dot.
+  (2, 3) `GumboNative` as a package by the suffix of its name — we do not guess; a package is a connected file
+  named by the file; ask the same with a file's name given as a known root. (4) `result.kind` rewritten into
+  `result\kind` — no more: a dotted name is looked up only among what is connected, so the text is wrong and a
+  silent repair hides it; keep the other half (a local path is not given a dot).
+- test_type_source_links.py: `float_complex`, `double_complex` now in typed/audio.lm2 — right, a file names its
+  package.
+- test_refresh_binding_aliases.py, three red before the patch: fixtures to the rule; if red after that, a real
+  fault of the refresh tool, back to me.
+- steps/docs-edits-log.md :815: a link to a journal entry the filter removed — Opus.
+
+## The catalogue tools' tests after the patch (helper's runs, 25 Dec; my rulings; I ran none)
+
+The whole folder docs/core_catalog/tools: 49 files, 475 tests. Astra's nine points came from runs of 55 and 30
+tests. helper's table: dev/k3-work/helper/CATALOGUE-RED-20261225.md. After the mends: 31 red under .venv/lmx-dev
+(475 ran), 27 under .venv/site (508 ran; the four fontTools files pass there). Not mended, of the environment or
+of Windows: 21 want files never committed (third_party/lmx_c99_compact/vendor/example/api.c, …/sample/api.h,
+docs/core_catalog/examples/sample.c), 1 a git object absent in this clone, 4 Windows path separators, 4 the
+interpreter without fontTools.
+
+Mended by helper on my rulings: the old wrapper and the old spellings in fixtures (test_package_notation 17/17,
+test_type_source_links 22/22, native type table, implementation help); a DEFECT OF THE TOOL — `package_code` knew
+a package on one road by a list and on another by the suffix `Native`; now one set of known file roots, the
+library roots and the file names of bindings/ and extensions/, read by every road (9cd6e8da2); three fixtures
+written with CRLF on Windows now written as bytes; the alias fixture rebuilt from 17 real lines of math.lm2 and
+two real index rows after a control run on bindings/control.lm2 showed the tool right for real data.
+
+**Two rulings of mine on this folder were wrong and are withdrawn.** (1) I called `UnboundLocalError: 'policy'` a
+fault of the tool from its name; it was the test reading a name a failed loop never bound. (2) On
+test_group_removal I ruled «the test stays, widen the reader's pattern», by the author's rule that writings of a
+Structure are interchangeable. That rule is for readers of the language; this tool patches lines of files its own
+generator writes, and the rule for it is «no second parser of our own text». helper showed the strict check
+(refresh_binding_aliases.py :70–72) accepts only what the writer writes, so a hand-written group is refused by
+words and the group branch (:77–89) is unreachable. Ruled now: the test and the unreachable branch go together;
+the reader is not widened.

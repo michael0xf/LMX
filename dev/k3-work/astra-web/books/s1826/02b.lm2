@@ -1,11 +1,14 @@
 Step:
+    kind :int
     run:
         throws: Again Skip
+        if: kind > 0
+            throw: Skip(kind)
         throw: Again()
 Probe:
     return: int
     run:
-        Step\run()
+        Step\run(0)
         catch:
             detail :int
             Again:

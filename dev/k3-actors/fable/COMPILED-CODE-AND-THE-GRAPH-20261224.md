@@ -1099,3 +1099,17 @@ lasts with the frame unless the program publishes it — stores its address into
 индексу» — «или через лексическое окружение». Three ways to write into the graph: the leading `\`; an index; the
 lexical environment (a path whose first name is declared nowhere in the frame and is found lexically in the
 graph). The leading `\` is the surest.
+
+**«The nearest declaration of the name is a place»: counted and tried (coder, 214 and 215, his runs).** 433 asks
+of the search climb past a nearer place of the name to a Structure above; 45 distinct places. I refused marks at
+the call sites and asked for a trial instead: the search stops at the nearer place (names with the dot go on).
+Result on 215: the kernel's ready C BYTE-EQUAL (but for the mark line) — not one of the 433 climbs was needed; the
+answer was found and dropped. What stood above each time was a GROUP of the same module named like the input of
+its methods: `Writer\state` 364, `Writer\form` 17, `Names\arena` / `Arena\arena` / `Ownership\arena` 33,
+`Admission\walk` 10, `Exchange\ask` 8, one `canonical` in `Types`. Owed: the same comparison of C over every row
+of the table by both tools; then one change with mac-opus's mend of the needs.
+
+Earlier the same day on 214 (one translation of the kernel, 329 thousand asks, F with the level's lists):
+mismatches 0; the twin of the walk's «group of declarations» check equal at the walk's three places; «list =
+scan» 0 of 19 749; records lost 0, extra 0; the case `import: Platform.*` with an own `text_code` above shows
+today's builder writing a record that F rightly does not.

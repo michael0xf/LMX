@@ -1,0 +1,184 @@
+--- a/lmx-dev/kernel-3/kernel/walk.lm2
++++ b/lmx-dev/kernel-3/kernel/walk.lm2
+@@ -12948,7 +12948,7 @@
+                 if: outcome = 0 && state\headed != 0
+                     state\wanted := state\headed
+                     state\headed := 0
+-                    return: Walk\state_form_to_int\note(state "path_level" "A path that climbs named levels (a name counted up to a level) is not written yet.")
++                    return: Walk\state_form_to_int\note(state "path_level" "A path that ends on a head word names no value: the path is not written yet.")
+                 if: outcome = 0 && state\callee = 0
+                     state\callee := kept_callee
+                 if: value_due != 0 && outcome = 0 && out\container != 0
+@@ -17646,8 +17646,12 @@
+                 met :c.NameHit sys.c\zero(c.NameHit)
+                 met\level := 2
+                 Walk\state_container_cell_into_to_int\visit(state out\container (cast: (size_t) at) @met)
+-                if: met\hits != 1 || met\unknown != 0 || met\type = 0
+-                    return: Walk\state_form_to_int\note(state "path_level" "A path that climbs named levels (a name counted up to a level) is not written yet.")
++                if: met\hits = 0
++                    return: Walk\state_form_to_int\note(state "path_level" "A name after a head word names no place of that head here: the path is not written yet.")
++                if: met\hits > 1
++                    return: Walk\state_form_to_int\note(state "path_level" "A name after a head word names several places of that head here: the path is not written yet.")
++                if: met\unknown != 0 || met\type = 0
++                    return: Walk\state_form_to_int\note(state "path_level" "A name after a head word names a place whose TYPE is not known here: the path is not written yet.")
+                 state\pathtype := met\type
+                 state\steptype := met\type
+                 out\path_cell := met\cell
+@@ -17720,8 +17724,12 @@
+                     met :c.NameHit sys.c\zero(c.NameHit)
+                     met\level := 2
+                     Walk\state_container_cell_into_to_int\visit(state holder holder_at @met)
+-                    if: met\hits != 1 || met\unknown != 0 || met\type = 0
+-                        return: Walk\state_form_to_int\note(state "path_level" "A path that climbs named levels (a name counted up to a level) is not written yet.")
++                    if: met\hits = 0
++                        return: Walk\state_form_to_int\note(state "path_level" "A name met on a path through a record or a declaration names no place of that container here: the path is not written yet.")
++                    if: met\hits > 1
++                        return: Walk\state_form_to_int\note(state "path_level" "A name met on a path through a record or a declaration names several places of that container here: the path is not written yet.")
++                    if: met\unknown != 0 || met\type = 0
++                        return: Walk\state_form_to_int\note(state "path_level" "A name met on a path through a record or a declaration names a place whose TYPE is not known here: the path is not written yet.")
+                     state\pathtype := met\type
+                     state\steptype := met\type
+                     out\path_cell := met\cell
+@@ -17729,7 +17737,7 @@
+                     out\container := 0
+                     return: 0
+                 if: Records\value\type_of((cast: (@byte) cell@)) != Types\arena_to_ref_lmx\structure(arena)
+-                    return: Walk\state_form_to_int\note(state "path_level" "A path that climbs named levels (a name counted up to a level) is not written yet.")
++                    return: Walk\state_form_to_int\note(state "path_level" "A path steps into a value that is not a Structure here: the path is not written yet.")
+                 out\container := (cast: (@KernelLmx) cell@)
+                 return: 0
+             # a computed step, `light\(choose(type(pixel)))\white()`: «A computed slot receives the current path Structure as its selection context. The operation name `choose` and names inside its arguments resolve
+@@ -17895,7 +17903,9 @@
+                                 state\headed_in := out\container
+                                 state\headed_number := -1
+                                 return: 0
+-                            return: Walk\state_form_to_int\note(state "path_level" "A path that climbs named levels (a name counted up to a level) is not written yet.")
++                            if: met\hits = 0
++                                return: Walk\state_form_to_int\note(state "path_level" "A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet.")
++                            return: Walk\state_form_to_int\note(state "path_level" "A step names one declared place whose TYPE is not known here, and no TYPE word of a declaring block: the path is not written yet.")
+                         if: Walk\state_holder_name_to_size_t\occurrence(state out\container name (cast: (size_t) -1) 0 1 0 0) > 1U
+                             return: Walk\state_rule_to_int\refuse(state "the name is declared more than once at this level; write (i)name")
+                         out\container := inner
+--- a/lmx-dev/kernel-3/kernel/reader.lm2
++++ b/lmx-dev/kernel-3/kernel/reader.lm2
+@@ -2841,6 +2841,48 @@
+                 ops\part := at
+                 return: 0
+         ---
++        state_sign_words_to_ref_char:
++            state :@ReadState
++            ops :@OperationList
++            at :size_t
++            return: @char
++            # the words `X` is no operator of LMX, for the sign X that stands at at in the text, when the table of the operations holds no sign X:
++            # X is the run of the operator characters at at (LMX_semantics.en.md:547: `==` itself is not an LMX operation); 0 where there is none
++            unknown:
++                arena :@KernelArena state\arena
++                signs :@char "=<>!+-*/%&|^~?:@"
++                text :@char state\text
++                backtick :@char "`"
++                tail :@char " is no operator of LMX"
++                run :size_t 0U
++                going :int 1
++                while: going != 0 && at + run < state\end
++                    member :int 0
++                    k :size_t 0U
++                    while: signs[k] != 0
++                        if: signs[k] = text[at + run]
++                            member := 1
++                        k := k + 1U
++                    if: member = 0
++                        going := 0
++                    if: member != 0
++                        run := run + 1U
++                if: run = 0U
++                    return: 0
++                name :@KernelLmx Names\arena_bytes_count\intern(arena (text + at) run)
++                if: ops != 0 && Operations\list_name_to_ref_sign\row(ops name) != 0
++                    return: 0
++                size :size_t run + Memory\text\measure(tail) + 3U
++                words :@char (cast: (@char) Arena\arena_count_alignment\allocate(state\scratch size 1U))
++                if: words = 0
++                    return: 0
++                Memory\destination_source_count\copy(words backtick 1U)
++                Memory\destination_source_count\copy(words + 1U text + at run)
++                Memory\destination_source_count\copy(words + run + 1U backtick 1U)
++                Memory\destination_source_count\copy(words + run + 2U tail Memory\text\measure(tail))
++                words[run + 2U + Memory\text\measure(tail)] := 0
++                return: words
++        ---
+         state_ops_to_int:
+             state :@ReadState
+             ops :@OperationList
+@@ -2865,6 +2907,11 @@
+                         where := ops\part
+                 if: outcome = 5
+                     words := "a colon with no question mark before it"
++                # a sign the table of the operations does not hold: its own words, `X` is no operator of LMX (LMX_semantics.en.md:547)
++                if: outcome != 1 && outcome != 2 && outcome != 3 && outcome != 4 && outcome != 5
++                    sign_words :@char Reader\state_sign_words_to_ref_char\unknown(state ops where)
++                    if: sign_words != 0
++                        words := sign_words
+                 return: Reader\state_code_at_message\refuse(state 200 + outcome where words)
+         ---
+         state_line_end_to_size_t:
+--- a/lmx-dev/kernel-3/tests/refused_eq.lm2
++++ b/lmx-dev/kernel-3/tests/refused_eq.lm2
+@@ -1,7 +1,7 @@
+ # 25 December 2026, mac-haiku (for mac-sonnet, the nine refusal-word rows): the translator of kernel 213 (self-built generation 3) says:
+ # exit 9 at line 7 of this file: an expression that the rules of the operations refuse. Line 7 is the == expression, as the comment below says.
+-# Book: LMX_semantics.en.md line 1162: "`==` itself is not an LMX operation, and the translator refuses it". The words are generic (they do not name ==);
+-# reading MATCH on the place, generic words.
++# Book: LMX_semantics.en.md:547 (the precedence section): "`==` itself is not an LMX operation, and the translator refuses it".
++# reading MATCH on the place; the words name the sign (`==` is no operator of LMX), by the rule of the Reader.
+ # "The correspondence follows the operation's meaning: LMX `:=` matches C assignment `=`, and LMX `=` matches C equality `==`; `==` itself is not an LMX operation, and the translator refuses it." (html/LMX_semantics.en.md:517); expected refused:9: the tool refuses `==` at the Reader (exit 9, "an expression that the rules of the operations refuse"), and that meets the sentence
+ RefusedEq:
+     import: @layout
+--- a/lmx-dev/kernel-3/tests/root_group_count.lm2
++++ b/lmx-dev/kernel-3/tests/root_group_count.lm2
+@@ -1,12 +1,12 @@
+ # 25 December 2026, mac-haiku (for mac-sonnet, the nine refusal-word rows): the translator of kernel 213 (self-built generation 3) says:
+ # exit 11: the two sides of a group assignment have different numbers of places (count is checked before the first store) in GroupReturnB\run.
+-# Book: LMX_semantics.en.md line 1440 ("Place count, shape and admission are checked before writing"); the line 2322 cited below is stale. The check is a
++# Book: LMX_semantics.en.md:2451 (the group assignment): "then checks count, shape and admission before the first store".
+ # rule refusal, not a form not written yet, so the expected exit is 11 (the table's expectation). The 15 below is the coder's guess, which the book does not
+ # state. MATCH on the words; the comment's exit is corrected here to 11.
+ include: "<stddef.h>"
+ 
+ # group-return-b: f gives two values, the left group has three names (count mismatch).
+-# Book: LMX_semantics.en.md section 14.2 (line 2322): count, shape and admission are checked
++# Book: LMX_semantics.en.md:2451, the same sentence (the count is checked before the first store).
+ # before the first store. The book gives no numeric refusal code.
+ # docs/spec/examples/assignment_forms negative example 014 (a shape mismatch) is a diagnostic
+ # with catchable_lmx_exception: false; section 10.3 (line 1712) keeps some diagnostics outside catch.
+--- a/tools/lmx_dev/acceptance_cases.tsv
++++ b/tools/lmx_dev/acceptance_cases.tsv
+@@ -94,7 +94,7 @@
+ numbers_pairs	numbers_pairs.lm2	NumbersPairsCheck\run	0	the bare number and its computation are one record or two, by their expectations (LMX_semantics :181; numbers.lm2:19-22)
+ pointer_return	pointer_return.lm2	PointerReturn\run	0	a result @Model is a place of that requirement
+ folded_field	folded_field.lm2	FoldedField\run	0	an expression of literals is folded in the graph
+-refused_eq	refused_eq.lm2	RefusedEq\run	refused:9	a == is not an LMX operation: the Reader refuses it (html/LMX_semantics.en.md:517); refused on 0b4387cf2
++refused_eq	refused_eq.lm2	RefusedEq\run	refused:9 `==` is no operator of LMX	a == is not an LMX operation: the Reader refuses it (LMX_semantics.en.md:547: `==` itself is not an LMX operation); refused on 0b4387cf2
+ view_slots	view_slots.lm2	ViewSlots\run	0	a view of slots replaces an address
+ routed_actuals	routed_actuals.lm2	RoutedActuals\run	0	actuals converted by routes
+ executor_close_deferred	executor.lm2	ExecutorCheck\watchdog\run	0	the close deferred by the watcher, its retry and one release
+@@ -493,8 +493,8 @@
+ rows_interpreted	rows_interpreted.lm2	RowsInterpreted\run	0	the interpreter calls kernel methods by their rows
+ kw_dot	../programs/kw_dot.lm2	KwDot\run	refused:11 the place is immutable: nothing writes it in KwDot\run	by the dot
+ kw_dot_compound	../programs/kw_dot_compound.lm2	KwDotCompound\run	refused:11 the place is immutable: nothing writes it in KwDotCompound\run	a compound write by the dot
+-kw_bare	../programs/kw_bare.lm2	KwBare\run	refused:15	not written yet: path_level status (the write under immutable by the backslash path is not reached)
+-kw_bare_compound	../programs/kw_bare_compound.lm2	KwBareCompound\run	refused:15	not written yet: path_level status (the compound write under immutable by the backslash path is not reached)
++kw_bare	../programs/kw_bare.lm2	KwBare\run	refused:15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. status in KwBare\run	the step status under Thread names no declared place: the sentence of that step is printed (the write under immutable by the backslash path is not reached)
++kw_bare_compound	../programs/kw_bare_compound.lm2	KwBareCompound\run	refused:15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. status in KwBareCompound\run	the step status under Thread names no declared place: the sentence of that step is printed (the compound write under immutable by the backslash path is not reached)
+ at_group_input	at_group_input.lm2	AtGroupInput\run	0	`@: x` alone in a group is an input
+ lmx_field	lmx_field.lm2	LmxField\run	0	a field of the TYPE lmx: nothing, compared with 0; takes @Structure and is compared with it
+ post_catch_values	post_catch_values.lm2	PostCatchValues\turn	0	the values of a failure that comes back from a post, in their order
+@@ -558,7 +558,7 @@
+ root_for_forms	root_for_forms.lm2	RootFor\run	0	for: the step after continue, no pass, break, nested, two beside each other with an i of their own
+ root_until_none	root_until_none.lm2	RootNone\run	refused:11 until closes no block in RootNone\run	until closes no block
+ root_until_call	root_until_call.lm2	RootCall\run	refused:11 until closes no block bump in RootCall\run	a call is not taken as a loop body
+-bare_thread_path	../programs/bare_thread_path.lm2	BareThreadPath\run	refused:15	not written yet: path_level status (the bare path to a kernel group is not reached)
++bare_thread_path	../programs/bare_thread_path.lm2	BareThreadPath\run	refused:15 A step names no Structure, no declared place, and no TYPE word of a declaring block here: the path is not written yet. status in BareThreadPath\run	the step status under Thread names no declared place: the sentence of that step is printed (the bare path to a kernel group is not reached)
+ power_fold	power_fold.lm2	PowerFold\run	0	packages: number; ** of written numbers folded, the fold and the run agree; **= of a place once
+ power_fold_constants	power_fold_constants.lm2	PowerFoldConstants\run	0	** of written numbers needs no library
+ power_real	power_real.lm2	PowerReal\run	0	packages: number; ** with a floating exponent: C pow, powf, powl

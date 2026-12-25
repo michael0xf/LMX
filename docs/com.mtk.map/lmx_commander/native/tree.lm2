@@ -1,0 +1,507 @@
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<cJSON.h>"
+include: "<wchar.h>"
+
+# One window owns the trusted private channel at a time (Alt+N or Alt+W).
+# The address names a document while navigating. Only the owner's cursor
+# identifies the place for writing. No received text is ever executed.
+NcTree:
+    State:
+        path :@char 0
+        nextPath :@char 0
+        cursor :@char 0
+        doc :@ 0
+        focus :int 0
+        nextFocus :int 0
+        position :int 0
+        revision :int 0
+        mask :int 0
+        sealed :int 0
+        history :int 0
+        input :@char 0
+        mode :int 0
+        result :@char 0
+        leaving :int 0
+    ---
+    view:
+        clear:
+            c.cJSON_Delete((cast: (@c.cJSON) State\doc))
+            State\doc := 0
+            State\mode := 0
+            if: State\input != 0
+                c.memset(State\input 0 512U)
+        release:
+            view\clear()
+            c.free(State\cursor)
+            State\cursor := 0
+            State\sealed := 0
+            State\history := 0
+            State\position := 0
+            State\mask := 0
+            State\revision := 0
+    panel:
+        return: int
+        close:
+            NcShared\view\close()
+            view\release()
+            c.free(State\input)
+            c.free(State\path)
+            c.free(State\nextPath)
+            State\path := 0
+            State\nextPath := 0
+            State\input := 0
+            State\result := 0
+            State\leaving := 0
+            return: 0
+        open:
+            panel\close()
+            exe :@char c.getenv("LMX_TREE_CLIENT")
+            if: exe = 0 || exe[0] != '/'
+                State\result := "Set LMX_TREE_CLIENT to the absolute path of the trusted client"
+                return: 1
+            NcShared\State\request := (cast: (@char) c.malloc(32768U))
+            NcShared\State\response := (cast: (@char) c.malloc(163841U))
+            State\input := (cast: (@char) c.calloc(512U 1U))
+            State\path := (cast: (@char) c.calloc(8193U 1U))
+            State\nextPath := (cast: (@char) c.calloc(8193U 1U))
+            if: State\input = 0 || State\path = 0 || State\nextPath = 0 || NcShared\State\request = 0 || NcShared\State\response = 0
+                panel\close()
+                State\result := "Cannot start panel"
+                return: 1
+            State\focus := 0
+            NcShared\State\tree := 1
+            return: query\send(1)
+    data:
+        return: @c.cJSON
+        cells:
+            return: c.cJSON_GetObjectItemCaseSensitive((cast: (@c.cJSON) State\doc) "cells")
+    field:
+        obj :@c.cJSON
+        name :@char
+        return: @char
+        text:
+            return: c.cJSON_GetStringValue(c.cJSON_GetObjectItemCaseSensitive(obj name))
+    kind:
+        return: int
+        business:
+            owner :@char field\text((cast: (@c.cJSON) State\doc) "owner")
+            if: owner != 0 && State\history = 0 && State\sealed = 0
+                if: c.strcmp(owner "orders") = 0
+                    return: 1
+                if: c.strcmp(owner "stock") = 0
+                    return: 2
+            return: 0
+    # Split the three keyboard fields in a local copy. The business
+    # service makes the final decision on these values.
+    order:
+        req :@c.cJSON
+        return: int
+        add:
+            line :[512]char
+            id :@char c.strcpy(@line[0] State\input)
+            sku :@char c.strchr(id 32)
+            if: sku = 0 || sku = id
+                return: 0
+            sku[0] := 0
+            sku := sku + 1U
+            qty :@char c.strchr(sku 32)
+            if: qty = 0 || qty = sku
+                return: 0
+            qty[0] := 0
+            qty := qty + 1U
+            if: qty[0] = 0 || c.strlen(qty) > 9U || c.strspn(qty "0123456789") != c.strlen(qty) || c.atoi(qty) < 1
+                return: 0
+            c.cJSON_AddStringToObject(req "number" id)
+            c.cJSON_AddStringToObject(req "sku" sku)
+            c.cJSON_AddNumberToObject(req "qty" c.atoi(qty))
+            return: 1
+    # 1 open, 2 snapshot, 3 edit, 4 history, 5 business method,
+    # 6 move and 7 close. NcShared retains the exact frame for an R retry.
+    query:
+        op :int
+        return: int
+        send:
+            id :[33]char
+            req :@c.cJSON c.cJSON_CreateObject()
+            if: req = 0 || NcShared\identifier\make(@id[0]) = 0
+                c.cJSON_Delete(req)
+                State\result := "Cannot prepare request"
+                return: 1
+            name :@char "snapshot"
+            if: op = 1
+                name := "open"
+            if: op = 3
+                name := "edit"
+                c.cJSON_AddNumberToObject(req "baseRevision" State\revision)
+                c.cJSON_AddNumberToObject(req "remove" 0)
+                list :@c.cJSON c.cJSON_AddArrayToObject(req "cells")
+                c.cJSON_AddItemToArray(list c.cJSON_CreateString(State\input))
+            if: op = 4
+                name := "history"
+                c.cJSON_AddNumberToObject(req "revision" State\revision - 1)
+            if: op = 5
+                name := "createOrder"
+                if: kind\business() = 2
+                    name := "createStock"
+                if: kind\business() = 0 || order\add(req) = 0
+                    c.cJSON_Delete(req)
+                    State\result := "Expected number SKU quantity"
+                    return: 1
+            if: op = 6
+                name := "move"
+                c.cJSON_AddNumberToObject(req "position" State\focus)
+            if: op = 7
+                name := "close"
+            if: op != 1 && op != 4 && State\cursor != 0
+                c.cJSON_AddStringToObject(req "cursor" State\cursor)
+            if: State\sealed
+                c.cJSON_AddBoolToObject(req "sealed" 1)
+            c.cJSON_AddStringToObject(req "op" name)
+            c.cJSON_AddStringToObject(req "id" @id[0])
+            c.cJSON_AddStringToObject(req "path" State\path)
+            text :@char c.cJSON_PrintUnformatted(req)
+            c.cJSON_Delete(req)
+            if: text = 0 || c.strlen(text) > 32766U
+                c.cJSON_free(text)
+                State\result := "Request too large"
+                return: 1
+            c.snprintf(NcShared\State\request 32768U "%s\n" text)
+            c.cJSON_free(text)
+            State\result := 0
+            view\clear()
+            return: NcShared\query\send(op)
+    route:
+        return: int
+        enter:
+            row :@c.cJSON c.cJSON_GetArrayItem(data\cells() State\focus)
+            if: State\history || row = 0 || c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(row "document")) = 0
+                State\result := "Select a branch"
+                return: 1
+            dot :@char "."
+            if: c.strlen(State\path) = 0U
+                dot := ""
+            n :int c.snprintf(State\nextPath 8193U "%s%s%d" State\path dot State\focus)
+            if: n < 0 || n > 8192
+                State\result := "Address too long"
+                return: 1
+            State\nextFocus := 0
+            return: route\change()
+        up:
+            if: c.strlen(State\path) = 0U
+                return: 1
+            c.strcpy(State\nextPath State\path)
+            dot :@char c.strrchr(State\nextPath 46)
+            if: dot = 0
+                State\nextFocus := c.atoi(State\path)
+                c.strcpy(State\nextPath "")
+            else:
+                State\nextFocus := c.atoi(dot + 1U)
+                dot[0] := 0
+            return: route\change()
+        change:
+            if: State\cursor != 0 && NcShared\State\retry = 0
+                return: query\send(7)
+            return: route\resume()
+        resume:
+            if: State\leaving
+                return: panel\close()
+            view\release()
+            State\focus := State\nextFocus
+            c.strcpy(State\path State\nextPath)
+            return: query\send(1)
+    reply:
+        return: int
+        lost:
+            if: NcShared\State\phase = 7
+                NcShared\State\phase := 0
+                route\resume()
+                return: 1
+            NcShared\State\retry := NcShared\State\phase
+            NcShared\State\phase := 0
+            view\clear()
+            State\result := "No reply   R Retry"
+            return: 1
+        refresh:
+            if: NcShared\State\retry
+                State\result := 0
+                return: NcShared\query\send(NcShared\State\retry)
+            if: State\cursor = 0 && kind\business() = 0
+                return: query\send(1)
+            return: query\send(2)
+    issue:
+        why :@char
+        return: int
+        show:
+            if: why = 0
+                return: reply\lost()
+            if: c.strcmp(why "offline") = 0 || c.strcmp(why "outcomeUnknown") = 0
+                reply\lost()
+                State\result := "Offline or no reply   R Retry"
+                return: 1
+            NcShared\State\phase := 0
+            view\clear()
+            State\result := "Refused by owner   R Refresh"
+            if: c.strcmp(why "staleRevision") = 0
+                State\result := "Conflict   Revision changed   R Refresh"
+            if: c.strcmp(why "denied") = 0 || c.strcmp(why "closed") = 0
+                view\release()
+                State\result := "Closed   Access denied"
+            if: c.strcmp(why "noRoute") = 0
+                State\result := "Link removed   R Refresh"
+            if: c.strcmp(why "unknownCursor") = 0
+                view\release()
+                State\result := "Cursor expired   R Reopen"
+            return: 1
+    result:
+        doc :@c.cJSON
+        return: int
+        accept:
+            phase :int NcShared\State\phase
+            if: phase = 7
+                c.cJSON_Delete(doc)
+                NcShared\State\phase := 0
+                route\resume()
+                return: 1
+            if: c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(doc "ok")) = 0
+                issue\show(field\text(doc "error"))
+                c.cJSON_Delete(doc)
+                return: 1
+            if: phase = 5
+                c.cJSON_Delete(doc)
+                return: query\send(2)
+            rev :int NcShared\number\get(doc "revision" 2147483647)
+            cells :@c.cJSON c.cJSON_GetObjectItemCaseSensitive(doc "cells")
+            owner :@char field\text(doc "owner")
+            mask :int NcShared\number\get(doc "mask" 7)
+            if: rev < 0 || c.cJSON_IsArray(cells) = 0 || (phase != 4 && (owner = 0 || mask < 0))
+                c.cJSON_Delete(doc)
+                return: reply\lost()
+            State\history := (phase = 4)
+            if: phase != 4
+                path :@char field\text(doc "path")
+                if: path != 0 && c.strlen(path) <= 8192U && c.strspn(path "0123456789.") = c.strlen(path)
+                    c.strcpy(State\path path)
+                key :@char field\text(doc "cursor")
+                if: key != 0 && State\cursor = 0
+                    State\cursor := c.strdup(key)
+                State\position := NcShared\number\get(doc "position" 4096)
+                State\mask := mask
+                if: c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(doc "sealed")) || c.strcmp(owner "secure") = 0
+                    State\sealed := 1
+            count :int c.cJSON_GetArraySize(cells)
+            if: State\focus >= count
+                State\focus := count - 1
+            if: State\focus < 0
+                State\focus := 0
+            State\doc := (cast: (@) doc)
+            State\revision := rev
+            NcShared\State\phase := 0
+            if: phase = 3
+                State\result := "Inserted"
+            return: 1
+    agent:
+        return: int
+        read:
+            if: State\doc = 0 || State\sealed || State\history || (State\mask & 1) = 0
+                return: -2
+            text :@char c.cJSON_PrintUnformatted(data\cells())
+            if: text = 0
+                return: -2
+            NcApi\output\status("ok")
+            NcApi\field\text("path" State\path)
+            NcApi\field\text("owner" field\text((cast: (@c.cJSON) State\doc) "owner"))
+            NcApi\number\add("revision" State\revision)
+            NcApi\number\add("mask" State\mask)
+            NcApi\number\add("position" State\position)
+            NcApi\field\text("cellsJson" text)
+            c.cJSON_free(text)
+            return: 0
+    proposal:
+        text :@char
+        return: int
+        stage:
+            if: text = 0 || c.strlen(text) > 511U
+                return: -1
+            if: State\doc = 0 || State\cursor = 0 || State\mode || State\history || State\sealed || (State\mask & 2) = 0
+                return: -2
+            # Accept only visible characters for the keyboard's review.
+            state :c.mbstate_t sys.c\zero(c.mbstate_t)
+            p :@char text
+            while: p[0] != 0
+                letter :c.wchar_t sys.c\zero(c.wchar_t)
+                n :size_t c.mbrtowc(@letter p 4U @state)
+                if: n = 0U || n > 4U || c.wcwidth(letter) < 1
+                    return: -1
+                p += n
+            if: NcConsole\measure\length(text) > NcConsole\device\width() - 2
+                return: -1
+            c.strcpy(State\input text)
+            State\mode := 3
+            State\result := 0
+            NcApi\Wire\redraw := 1
+            return: 1
+    screen:
+        width :int
+        height :int
+        return: int
+        draw:
+            s :[8448]char
+            buf :@char @s[0]
+            path :@char State\path
+            if: path = 0 || path[0] = 0
+                path := "/"
+            c.snprintf(buf 8448U "Mix tree   %s" path)
+            NcConsole\line\put(0 0 width 41 buf)
+            doc :@c.cJSON (cast: (@c.cJSON) State\doc)
+            footer :@char "R Refresh   Backspace Up   Esc Close"
+            if: width < 48 || height < 10
+                NcConsole\line\put(2 0 width 5 "Resize   Esc Back")
+                NcConsole\cursor\finish(-1 0)
+                return: 1
+            if: doc != 0
+                if: State\history
+                    who :int NcShared\number\get(doc "author" 5)
+                    c.snprintf(buf 8448U "History %d   Author #%d   Read only" State\revision who)
+                    footer := "H Previous   R Current   Backspace Up   Esc Close"
+                else:
+                    owner :@char field\text(doc "owner")
+                    c.snprintf(buf 8448U "Owner %s   Revision %d   Rights %d" owner State\revision State\mask)
+                    footer := "Enter Open   Backspace Up   R Refresh   Esc Close"
+                NcConsole\line\put(1 0 width 46 buf)
+                if: State\history = 0 && State\cursor != 0
+                    c.snprintf(buf 8448U "Cursor %d   M Move   I Insert" State\position)
+                    if: (State\mask & 2) = 0
+                        c.snprintf(buf 8448U "Cursor %d   M Move   Read only" State\position)
+                    if: State\sealed
+                        c.strcat(buf "   H History")
+                    NcConsole\line\put(2 0 width 3 buf)
+                if: kind\business()
+                    NcConsole\line\put(2 0 width 3 "C Create   number SKU quantity")
+                i :int State\focus - (height - 7)
+                if: i < 0
+                    i := 0
+                item :@c.cJSON c.cJSON_GetArrayItem(data\cells() i)
+                y :int 3
+                while: item != 0 && y < height - 3
+                    color :int 40
+                    if: i = State\focus
+                        color := 41
+                    if: c.cJSON_IsTrue(c.cJSON_GetObjectItemCaseSensitive(item "document"))
+                        title :@char field\text(item "owner")
+                        if: title = 0
+                            title := "document"
+                        c.snprintf(buf 8448U "%d   [%s]" i title)
+                    else:
+                        value :@char c.cJSON_PrintUnformatted(item)
+                        if: value = 0
+                            break
+                        c.snprintf(buf 8448U "%d   %s" i value)
+                        c.cJSON_free(value)
+                    NcConsole\line\put(y 0 width color buf)
+                    item := item\next
+                    y += 1
+                    i += 1
+            if: State\mode
+                label :@char "Insert at cursor"
+                if: State\mode = 2
+                    label := "Create   number SKU quantity"
+                footer := "Enter Send   Esc Cancel"
+                if: State\mode = 3
+                    label := "Agent   Insert at cursor"
+                    footer := "F2 Confirm   Esc Cancel"
+                    if: NcConsole\measure\length(State\input) > width - 2
+                        footer := "Resize   Esc Cancel"
+                if: State\result != 0
+                    label := State\result
+                NcConsole\line\put(height - 3 0 width 3 label)
+                NcConsole\line\put(height - 2 0 width 6 State\input)
+            else:
+                if: State\result != 0
+                    NcConsole\line\put(height - 2 0 width 5 State\result)
+            if: NcShared\State\phase
+                NcConsole\line\put(2 0 width 6 "Waiting for owner")
+                footer := "Esc Close"
+            NcConsole\line\put(height - 1 0 width 46 footer)
+            NcConsole\cursor\finish(-1 0)
+            return: 1
+    keyboard:
+        k :int
+        return: int
+        prompt:
+            if: k = 27
+                c.memset(State\input 0 512U)
+                State\mode := 0
+                State\result := "Cancelled"
+                return: 1
+            if: NcConsole\device\width() < 48 || NcConsole\device\height() < 10
+                return: 1
+            if: State\mode = 3
+                if: k = 1002 && NcConsole\measure\length(State\input) <= NcConsole\device\width() - 2
+                    return: query\send(3)
+                return: 1
+            text :@char State\input
+            n :int (cast: (int) c.strlen(text))
+            if: k = 13 && n > 0
+                if: State\mode = 2
+                    return: query\send(5)
+                return: query\send(3)
+            State\result := 0
+            if: k = 8 && n > 0
+                n -= 1
+                while: n > 0 && (text[n] & 192) = 128
+                    n -= 1
+                text[n] := 0
+            if: k = 2000
+                ch :@char NcConsole\text\key()
+                if: c.strlen(ch) + c.strlen(text) < 512U
+                    c.strcat(text ch)
+                    if: NcConsole\measure\length(text) > NcConsole\device\width() - 2
+                        text[n] := 0
+                        State\result := "Line full"
+            return: 1
+        press:
+            if: State\mode
+                return: keyboard\prompt(k)
+            if: k = 27
+                if: NcShared\State\phase
+                    return: panel\close()
+                State\leaving := 1
+                return: route\change()
+            if: NcShared\State\phase || NcShared\State\tree = 0
+                return: 1
+            if: k = 8
+                return: route\up()
+            letter :int 0
+            if: k = 2000
+                keys :@char NcConsole\text\key()
+                letter := keys[0]
+                if: letter >= 'A' && letter <= 'Z'
+                    letter += 32
+            if: letter = 'r'
+                return: reply\refresh()
+            if: State\doc = 0
+                return: 1
+            State\result := 0
+            if: k = 1101 && State\focus > 0
+                State\focus -= 1
+            if: k = 1102 && State\focus + 1 < c.cJSON_GetArraySize(data\cells())
+                State\focus += 1
+            if: k = 1105
+                State\focus := 0
+            if: k = 1106 && c.cJSON_GetArraySize(data\cells()) > 0
+                State\focus := c.cJSON_GetArraySize(data\cells()) - 1
+            if: letter = 'h' && State\sealed && State\revision > 0
+                return: query\send(4)
+            if: State\history
+                return: 1
+            if: k = 13
+                return: route\enter()
+            if: letter = 'm' && State\cursor != 0
+                return: query\send(6)
+            if: letter = 'i' && State\cursor != 0 && (State\mask & 2)
+                State\mode := 1
+            if: letter = 'c' && kind\business()
+                State\mode := 2
+            return: 1

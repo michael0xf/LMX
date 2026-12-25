@@ -60,6 +60,27 @@ NcSessions:
             if: flags < 0 || c.fcntl(fd c.F_SETFD c.FD_CLOEXEC) < 0
                 return: -1
             return: c.fcntl(fd c.F_SETFL (flags | c.O_NONBLOCK))
+    # Called only after fork. Only the two trusted clients need access to
+    # connector settings. The shell never receives them, even for a PTY.
+    environment:
+        client :int
+        tree :int
+        filter:
+            env :@@char (cast: (@@char) c.environ)
+            i :int 0
+            keep :int 0
+            while: env[i] != 0
+                entry :@char env[i]
+                i += 1
+                if: c.strncmp(entry "LMX_WWM_" 8U) = 0 || c.strncmp(entry "LMX_COMMANDER_" 14U) = 0
+                    continue
+                if: tree = 0 && c.strncmp(entry "LMX_TREE_" 9U) = 0
+                    continue
+                if: client = 0 && c.strncmp(entry "LMX_MIX_" 8U) = 0
+                    continue
+                env[keep] := entry
+                keep += 1
+            env[keep] := 0
     # Three pairs in one temporary table. Output is the master/slave pair
     # for a PTY, or the child's stdout pipe. Input is the separate stdin
     # pipe in plain mode. Ready carries errors only and closes on exec.
@@ -91,6 +112,7 @@ NcSessions:
             c.signal(c.SIGHUP c.SIG_DFL)
             c.signal(c.SIGTERM c.SIG_DFL)
             c.signal(c.SIGTSTP c.SIG_DFL)
+            NcSessions\environment\filter(0 0)
             if: tty && c.setenv("TERM" "xterm-256color" 1) != 0
                 return: -1
             return: c.execl("/bin/sh" "sh" "-c" cmd (cast: (@char) 0))

@@ -8,6 +8,7 @@ NcWindow:
         count :int 0
         top :int 0
         focus :int -1
+        mode :int 0
         menu :@ 0
         caption :@char 0
         saved :int 0
@@ -31,6 +32,13 @@ NcWindow:
         line :@char 0
         note :@char 0
         quit :int 0
+        phase :int 0
+        op :int 0
+        agent :int 0
+        inputMode :int 0
+        source :@char 0
+        target :@char 0
+        active :int 0
     ---
     assets:
         text :@char
@@ -110,11 +118,240 @@ NcWindow:
             if: ok = 0
                 return: 0
             return: p
+    program:
+        p :@Page
+        text :@char
+        pty :int
+        return: int
+        start:
+            id :int NcSessions\launch\start(c.nc_base(p\folder) text pty c.nc_height() - 1 c.nc_width())
+            if: id < 0
+                State\note := "Cannot start program"
+                return: 1
+            State\shown := 0
+            State\active := id
+            return: 1
+    console:
+        return: int
+        submit:
+            s :@char State\line
+            p :@Page side\get(State\side)
+            buf :[4100]char
+            c.snprintf(@buf[0] 4100U "> %s" s)
+            recorded :int NcSessions\note\append(@buf[0])
+            if: NcSessions\job\alive(0)
+                c.strcat(s "\n")
+                sent :int NcSessions\input\send(0 s)
+                if: sent != 0
+                    State\note := "Input queue full"
+            else:
+                if: c.strncmp(s "pty " 4U) = 0
+                    spawned :int program\start(p s + 4U 1)
+                else:
+                    if: s[0] != 0
+                        launched :int program\start(p s 0)
+            s[0] := 0
+            return: 1
+        paint:
+            w :int c.nc_width()
+            h :int c.nc_height() - 1
+            y :int 0
+            id :int State\active
+            if: id > 0
+                c.nc_put(0 0 w 1 NcSessions\text\name(id))
+                while: y < h
+                    c.nc_put(y + 1 0 w 3 NcSessions\screen\line(id y))
+                    y += 1
+                c.nc_end(NcSessions\job\y(id) + 1 NcSessions\job\x(id))
+                return: 1
+            n :int NcSessions\tick\lines()
+            offset :int n - h
+            if: offset < 0
+                offset := 0
+            while: y < h
+                c.nc_put(y 0 w 3 NcSessions\text\log(offset + y))
+                y += 1
+            return: 0
+    child:
+        k :int
+        return: int
+        forward:
+            id :int State\active
+            if: k = 2000
+                sent :int NcSessions\input\send(id c.nc_keytext())
+                return: 1
+            if: k > 0 && k <= 31
+                ch :[2]char
+                ch[0] := (cast: (char) k)
+                ch[1] := 0
+                passed :int NcSessions\input\send(id @ch[0])
+                return: 1
+            if: k >= 1101 && k <= 1110
+                vt :int k - 1096
+                if: k >= 1103 && k <= 1104
+                    vt := k - 1090
+                if: k >= 1105 && k <= 1106
+                    vt := k - 1094
+                if: k >= 1107
+                    vt := k - 1100
+                out :int NcSessions\keyboard\send(id vt 0 0)
+            return: 1
+    terminals:
+        p :@Page
+        return: int
+        show:
+            exitCode :int listing\close(p)
+            p\saved := p\focus
+            p\oldTop := p\top
+            p\mode := 1
+            p\caption := "Terminals"
+            p\count := 2 + NcSessions\tick\count()
+            return: shift\move(p 10)
+        select:
+            index :int p\focus
+            closed :int listing\close(p)
+            if: index < 2
+                State\side := index
+                State\active := 0
+                State\shown := 1
+            else:
+                id :int NcSessions\index\id(index - 2)
+                if: id > 0
+                    State\active := id
+                    State\shown := 0
+            return: 1
+    # Job phases: 0 idle, 1 human confirmation, 2 running, 3 conflict.
+    proposal:
+        op :int
+        fromPath :@char
+        toPath :@char
+        external :int
+        return: int
+        offer:
+            if: State\phase != 0 || State\inputMode != 0
+                return: -2
+            if: fromPath = 0 || toPath = 0 || c.strlen(fromPath) >= 8192U || c.strlen(toPath) >= 8192U
+                return: -1
+            if: c.nc_safe_path(fromPath) = 0 || c.nc_safe_path(toPath) = 0
+                State\note := "Unsupported characters in name"
+                return: -1
+            rc :int CmdFiles\job\start(op fromPath toPath)
+            if: rc != 1
+                State\note := "Cannot prepare operation"
+                return: -1
+            c.strcpy(State\source fromPath)
+            c.strcpy(State\target toPath)
+            State\op := op
+            State\phase := 1
+            State\agent := external
+            State\shown := 1
+            return: 1
+    files:
+        p :@Page
+        op :int
+        return: int
+        prepare:
+            closeCode :int listing\close(p)
+            if: op = 7
+                State\inputMode := 7
+                c.strcpy(State\line "")
+                return: 1
+            leaf :@char c.nc_name(p\folder p\focus)
+            if: c.strcmp(leaf "..") = 0 || leaf[0] = 0
+                State\note := "Select a file or directory"
+                return: 1
+            source :@char c.nc_path(p\folder leaf)
+            target :@char ""
+            if: op = 5 || op = 6
+                peer :@Page side\get(1 - State\side)
+                target := c.nc_path(peer\folder leaf)
+                if: c.strcmp(target source) = 0 || c.strlen(State\line) > 0U
+                    if: c.strlen(State\line) = 0U
+                        State\inputMode := op
+                        return: 1
+                    target := c.nc_path(peer\folder State\line)
+            proposed :int proposal\offer(op source target 0)
+            c.strcpy(State\line "")
+            return: 1
+    operation:
+        return: int
+        paint:
+            w :int c.nc_width()
+            y :int c.nc_height() / 2 - 2
+            label :@char "DELETE"
+            if: State\op = 5
+                label := "COPY"
+            if: State\op = 6
+                label := "MOVE"
+            if: State\op = 7
+                label := "MKDIR"
+            origin :@char "Keyboard"
+            if: State\agent
+                origin := "Agent"
+            buf :[512]char
+            c.snprintf(@buf[0] 512U "%s  %s" origin label)
+            c.nc_put(y 0 w 5 @buf[0])
+            c.nc_put(y + 1 0 w 3 State\source)
+            c.nc_put(y + 2 0 w 3 State\target)
+            if: State\phase = 1
+                if: c.nc_length(State\source) > w || c.nc_length(State\target) > w
+                    c.nc_put(y + 3 0 w 5 "Enlarge terminal to inspect both names    Esc Cancel")
+                else:
+                    c.nc_put(y + 3 0 w 4 "Y Confirm   Esc Cancel")
+            if: State\phase = 2
+                c.snprintf(@buf[0] 512U "%lld files   %lld bytes   Esc Cancel" CmdFiles\progress\files() CmdFiles\progress\bytes())
+                c.nc_put(y + 3 0 w 1 @buf[0])
+            if: State\phase = 3
+                c.nc_put(y + 3 0 w 4 "Conflict   R Retry   Esc Cancel")
+            c.nc_end(-1 0)
+            return: 1
+        refresh:
+            i :int 0
+            while: i < 2
+                p :@Page side\get(i)
+                if: p\mode = 0 && p\menu = 0
+                    changed :int listing\refresh(p)
+                i += 1
+            return: 1
+        step:
+            rc :int CmdFiles\drive\step()
+            if: rc = 1
+                return: 1
+            if: rc = 2
+                State\phase := 3
+                return: 1
+            State\phase := 0
+            State\note := "Done"
+            if: rc < 0
+                State\note := c.strerror(CmdFiles\drive\error())
+            return: refresh()
+    consent:
+        k :int
+        return: int
+        press:
+            if: k = 27 || k = 3
+                status :int CmdFiles\drive\cancel()
+                State\phase := 0
+                State\note := "Cancelled"
+                return: operation\refresh()
+            if: k != 2000
+                return: 1
+            text :@char c.nc_keytext()
+            if: State\phase = 1 && (text[0] = 'y' || text[0] = 'Y')
+                if: c.nc_length(State\source) > c.nc_width() || c.nc_length(State\target) > c.nc_width() || c.nc_height() < 10
+                    State\note := "Enlarge terminal to inspect both names"
+                    return: 1
+                State\phase := 2
+            if: State\phase = 3 && (text[0] = 'r' || text[0] = 'R')
+                rc :int CmdFiles\drive\retry()
+                State\phase := 2
+            return: 1
     listing:
         p :@Page
         return: int
         close:
-            if: p\menu != 0
+            if: p\menu != 0 || p\mode != 0
+                p\mode := 0
                 p\menu := 0
                 p\focus := p\saved
                 p\top := p\oldTop
@@ -131,6 +368,8 @@ NcWindow:
         key :@char
         return: int
         show:
+            if: p\mode != 0
+                wasOpen :int listing\close(p)
             section :@KernelLmx data\item(State\menus key)
             items :@KernelLmx data\payload(State\menus key)
             if: items = 0
@@ -168,23 +407,32 @@ NcWindow:
         paint:
             ok :int shift\move(p 9)
             title :@char c.nc_base(p\folder)
-            if: p\menu != 0
+            if: p\menu != 0 || p\mode != 0
                 title := p\caption
             c.nc_put(p\y p\x p\w selected title)
             i :int p\top
             buf :[512]char
             while: i < p\count && i - p\top < p\h - 2
                 style :int 0
-                if: p\menu != 0
-                    row :@KernelLmx rows\at(p\menu i)
-                    c.snprintf(@buf[0] 512U "%3d  %s" (i + 1) label\text(row))
+                if: p\mode = 1
+                    if: i = 0
+                        c.strcpy(@buf[0] "  1  Left")
+                    if: i = 1
+                        c.strcpy(@buf[0] "  2  Right")
+                    if: i >= 2
+                        id :int NcSessions\index\id(i - 2)
+                        c.snprintf(@buf[0] 512U "%3d  PTY #%d %s" (i + 1) id NcSessions\text\name(id))
                 else:
-                    leaf :@char c.nc_name(p\folder i)
-                    mark :@char " "
-                    if: c.nc_folder(p\folder i)
-                        mark := "/"
-                        style := 2
-                    c.snprintf(@buf[0] 512U "%3d %s%s" (i + 1) mark leaf)
+                    if: p\menu != 0
+                        row :@KernelLmx rows\at(p\menu i)
+                        c.snprintf(@buf[0] 512U "%3d  %s" (i + 1) label\text(row))
+                    else:
+                        leaf :@char c.nc_name(p\folder i)
+                        mark :@char " "
+                        if: c.nc_folder(p\folder i)
+                            mark := "/"
+                            style := 2
+                        c.snprintf(@buf[0] 512U "%3d %s%s" (i + 1) mark leaf)
                 if: i = p\focus
                     style := 8
                     if: selected
@@ -261,8 +509,16 @@ NcWindow:
                         p\h := space / 2
                     result :int panel\paint(p (i = State\side))
                     i += 1
+            else:
+                if: console\paint()
+                    return: 0
             c.nc_put(prompt 0 2 3 "> ")
             c.nc_put(prompt 2 w - 2 3 State\line)
+            if: State\inputMode > 0
+                c.nc_put(prompt 0 2 4 "? ")
+                c.nc_put(prompt + 1 0 w 4 "Destination name    Enter Review    Esc Cancel")
+            if: State\phase > 0
+                return: operation\paint()
             if: State\note != 0
                 c.nc_put(prompt 0 w 4 State\note)
             c.nc_end(prompt 2 + c.nc_length(State\line))
@@ -276,6 +532,27 @@ NcWindow:
                 State\side := (c.strcmp(key "RIGHTMENU") = 0)
                 closeCode :int listing\close(p)
                 return: menuOpen\show(side\get(State\side) "SIDE")
+            if: c.strcmp(key "TERMINALS") = 0
+                return: terminals\show(p)
+            if: c.strcmp(key "RUN") = 0 || c.strcmp(key "OUTPUT") = 0 || c.strcmp(key "HISTORY") = 0
+                State\active := 0
+                State\shown := 0
+                return: 1
+            if: c.strcmp(key "CANCEL") = 0
+                stopped :int NcSessions\job\stop(State\active)
+                return: 1
+            if: c.strcmp(key "PTYCAT") = 0
+                return: program\start(p "cat -n" 1)
+            if: c.strcmp(key "PTYLESS") = 0
+                return: program\start(p "less -c" 1)
+            if: c.strcmp(key "F5") = 0
+                return: files\prepare(p 5)
+            if: c.strcmp(key "F6") = 0
+                return: files\prepare(p 6)
+            if: c.strcmp(key "F7") = 0
+                return: files\prepare(p 7)
+            if: c.strcmp(key "F8") = 0
+                return: files\prepare(p 8)
             if: c.strcmp(key "BROWSE") = 0
                 return: listing\close(p)
             if: c.strcmp(key "ROOT") = 0
@@ -293,6 +570,8 @@ NcWindow:
         p :@Page
         return: int
         open:
+            if: p\mode = 1
+                return: terminals\select(p)
             if: p\focus < 0
                 return: 0
             if: p\menu != 0
@@ -331,13 +610,47 @@ NcWindow:
         return: int
         press:
             State\note := 0
-            if: k < 0 || k = 1010
+            if: k < 0 || (k = 1010 && State\phase = 0)
                 State\quit := 1
                 return: 1
+            if: k = 1201
+                fit :int NcSessions\fit\resize(c.nc_height() - 1 c.nc_width())
+                return: 1
+            if: State\phase != 0
+                return: consent\press(k)
+            if: State\inputMode != 0
+                if: k = 27
+                    State\inputMode := 0
+                    c.strcpy(State\line "")
+                    return: 1
+                if: k = 13
+                    typed :int State\inputMode
+                    State\inputMode := 0
+                    owner :@Page side\get(State\side)
+                    if: typed = 7
+                        created :int proposal\offer(7 "" c.nc_path(owner\folder State\line) 0)
+                        c.strcpy(State\line "")
+                        return: 1
+                    return: files\prepare(owner typed)
+                if: k != 8 && k != 2000
+                    return: 1
             if: k = 15
                 State\shown := 1 - State\shown
                 return: 1
             p :@Page side\get(State\side)
+            if: k = 1416
+                State\shown := 1
+                return: terminals\show(p)
+            if: State\shown = 0 && State\active > 0
+                return: child\forward(k)
+            if: k = 4
+                eof :int NcSessions\job\eof(0)
+                return: 1
+            if: k = 3
+                terminated :int NcSessions\job\stop(0)
+                return: 1
+            if: k = 13 && (State\shown = 0 || c.strlen(State\line) > 0U)
+                return: console\submit()
             if: k = 9
                 State\side := 1 - State\side
             if: k = 21
@@ -371,6 +684,55 @@ NcWindow:
             if: k = 2000 && c.strlen(State\line) < 4091U
                 c.strcat(State\line c.nc_keytext())
             return: 1
+    # Project the current panel state. Commands only stage file proposals.
+    agent:
+        op :int
+        source :@char
+        target :@char
+        return: int
+        dispatch:
+            if: op = 1
+                label :@char "left"
+                if: State\side = 1
+                    label := "right"
+                a :@Page side\get(0)
+                b :@Page side\get(1)
+                NcApi\field\text("side" label)
+                NcApi\field\text("left" c.nc_base(a\folder))
+                NcApi\field\text("right" c.nc_base(b\folder))
+                NcApi\number\add("phase" State\phase)
+                NcApi\number\add("sessions" NcSessions\tick\count())
+                NcApi\number\add("visible" State\shown)
+                return: 0
+            index :int (c.strcmp(source "right") = 0)
+            p :@Page side\get(index)
+            n :int c.nc_size(p\folder)
+            i :int NcApi\tick\offset()
+            if: op = 2
+                NcApi\field\text("path" c.nc_base(p\folder))
+                NcApi\number\add("count" n)
+                pos :int p\focus
+                if: p\menu != 0 || p\mode != 0
+                    pos := p\saved
+                NcApi\number\add("cursor" pos)
+                end :int i + NcApi\tick\limit()
+                while: i < n && i < end
+                    NcApi\row\item(i c.nc_name(p\folder i) c.nc_folder(p\folder i))
+                    i += 1
+                return: 0
+            if: State\phase != 0 || State\inputMode != 0 || State\shown = 0 || c.strlen(State\line) != 0U
+                return: -2
+            if: op = 3
+                State\side := index
+                return: 0
+            if: op = 4
+                if: i >= n
+                    return: -1
+                was :int listing\close(p)
+                p\focus := i
+                shifted :int shift\move(p 9)
+                return: 0
+            return: proposal\offer(op source target 1)
     loop:
         return: int
         serve:
@@ -380,14 +742,37 @@ NcWindow:
             line :[4096]char
             line[0] := 0
             State\line := @line[0]
+            src :[8192]char
+            dst :[8192]char
+            State\source := @src[0]
+            State\target := @dst[0]
+            listening :int NcApi\tick\open()
+            if: listening < 0
+                State\note := "Cannot open local API"
             dirty :int 1
             while: State\quit = 0
                 if: dirty
                     painted :int surface\draw()
                     dirty := 0
-                k :int c.nc_read(100)
+                pause :int 60
+                if: State\phase = 2
+                    pause := 0
+                k :int c.nc_read(pause)
                 if: k != 0
                     dirty := event\press(k)
+                else:
+                    if: State\phase = 2
+                        dirty := operation\step()
+                if: k = 0 && NcApi\tick\pump()
+                    dirty := 1
+                if: NcSessions\tick\pump()
+                    if: State\active > 0 && NcSessions\job\alive(State\active) = 0
+                        State\active := 0
+                    dirty := 1
+            if: State\phase != 0
+                aborted :int CmdFiles\drive\cancel()
+            endpoint :int NcApi\tick\close()
+            stopped :int NcSessions\tick\close()
             c.nc_restore()
             return: 0
     app:

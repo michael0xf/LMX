@@ -1,0 +1,343 @@
+include: "<port_api.h>"
+include: "<stdio.h>"
+
+# The owner of the terminal runs one request at a time in its event loop.
+# A request can propose an operation. Only the keyboard can confirm it.
+NcApi:
+    import: @layout
+    Wire:
+        data :@char 0
+        reply :@char 0
+        used :int 0
+        lengthOfReply :int 0
+        sent :int 0
+        failed :int 0
+        first :int 0
+        count :int 0
+        redraw :int 0
+    ---
+    output:
+        word :@char
+        write:
+            if: word = 0 || NcApi\Wire\failed != 0
+                return
+            n :size_t c.strlen(word)
+            at :int NcApi\Wire\lengthOfReply
+            if: n >= (cast: (size_t) (262144 - at))
+                NcApi\Wire\failed := 1
+                return
+            c.memcpy(NcApi\Wire\reply + at word n)
+            NcApi\Wire\lengthOfReply += (cast: (int) n)
+        # Escape controls, quotes and backslashes. The octal spelling of
+        # an opening brace prevents a filename from acquiring a Mix mark.
+        quoted:
+            NcApi\output\write("\"")
+            i :int 0
+            out :@char NcApi\Wire\reply
+            at :int NcApi\Wire\lengthOfReply
+            while: word != 0 && word[i] != 0
+                if: at > 262138
+                    NcApi\Wire\failed := 1
+                    return
+                ch :char word[i]
+                if: (ch >= 0 && ch < 32) || ch = 127 || ch = 123
+                    c.snprintf(out + at 5U "\\%03o" (cast: (uint) ch))
+                    at += 4
+                else:
+                    if: ch = 34 || ch = 92
+                        out[at] := 92
+                        at += 1
+                    out[at] := ch
+                    at += 1
+                i += 1
+            NcApi\Wire\lengthOfReply := at
+            NcApi\output\write("\"")
+        status:
+            NcApi\Wire\lengthOfReply := 0
+            NcApi\Wire\failed := 0
+            NcApi\output\write("reply:\n    status: ")
+            NcApi\output\quoted(word)
+            NcApi\output\write("\n")
+    field:
+        key :@char
+        value :@char
+        text:
+            NcApi\output\write("    ")
+            NcApi\output\write(key)
+            NcApi\output\write(": ")
+            NcApi\output\quoted(value)
+            NcApi\output\write("\n")
+    number:
+        key :@char
+        value :int
+        add:
+            digits :[32]char
+            c.snprintf(@digits[0] 32U "%d\n" value)
+            NcApi\output\write("    ")
+            NcApi\output\write(key)
+            NcApi\output\write(": ")
+            NcApi\output\write(@digits[0])
+    row:
+        index :int
+        name :@char
+        directory :int
+        item:
+            NcApi\output\write("    item:\n")
+            NcApi\number\add("    index" index)
+            NcApi\field\text("    name" name)
+            NcApi\number\add("    directory" directory)
+    description:
+        show:
+            NcApi\output\status("ok")
+            NcApi\field\text("service" "LMX Commander")
+            NcApi\field\text("request" "message:\n    op: \"status\"")
+            NcApi\field\text("frame" "One UTF-8 LMX message, at most 16383 bytes. End with a blank line or close the write side.")
+            NcApi\field\text("operation" "describe")
+            NcApi\field\text("operation" "status")
+            NcApi\field\text("operation" "list side [offset=0 limit=32] (maximum limit 128)")
+            NcApi\field\text("operation" "focus side")
+            NcApi\field\text("operation" "cursor side offset")
+            NcApi\field\text("operation" "copy source target")
+            NcApi\field\text("operation" "move source target")
+            NcApi\field\text("operation" "mkdir target")
+            NcApi\field\text("operation" "delete source")
+            NcApi\field\text("fields" "op, side, source and target are strings. Use side \"left\" or \"right\" and absolute paths. offset and limit are integers, starting at 0 and 1 respectively.")
+            NcApi\field\text("response" "reply.status: ok, invalid, busy, pending or tooLarge. pending only means that a proposal is on screen.")
+            NcApi\field\text("statusFields" "side, left, right, phase (0 idle, 1 confirm, 2 running, 3 conflict), sessions, visible")
+            NcApi\field\text("listFields" "path, count, cursor and repeated item with index (zero based), name, directory (1 or 0)")
+            NcApi\field\text("confirmation" "Writes require local confirmation. The API cannot confirm, type keys or launch commands.")
+    # Read only a single literal in each field. Reject unexpected fields,
+    # repetitions and embedded NUL. Nothing from the message is executed.
+    scalar:
+        arena :@KernelArena
+        msg :@KernelLmx
+        name :@char
+        return: @char
+        text:
+            value :@KernelLmx MixaData\string\get(arena msg name)
+            if: value = 0
+                return: 0
+            n :size_t length(value)
+            if: n = 0U || n > 4095U || c.memchr(value\storage 0 n) != 0
+                return: 0
+            text :@char (cast: (@char) Arena\arena_count_alignment\allocate(arena n + 1U 1U))
+            if: text != 0
+                c.memcpy(text value\storage n)
+                text[n] := 0
+            return: text
+    integer:
+        arena :@KernelArena
+        msg :@KernelLmx
+        name :@char
+        return: int
+        read:
+            field :@KernelLmx MixaData\lookup\get(arena msg name 0U)
+            if: field = 0 || length(field) != 1U
+                return: -1
+            asked :c.CellAsked sys.c\zero(c.CellAsked)
+            Graph\cell_asked\fill(arena (cast: (@@) field\storage) @asked)
+            if: asked\kind != Printer\field\literal
+                return: -1
+            raw :@byte asked\value
+            if: Types\value_to_ref_lmx\family(raw) != Types\arena_to_ref_lmx\written_decimal(arena)
+                return: -1
+            if: Types\arena_record_to_ref_lmx\numeric(arena raw) != Types\arena_to_ref_lmx\integer(arena)
+                return: -1
+            return: (cast: (@int) raw)@
+    path:
+        name :@char
+        return: int
+        valid:
+            if: name = 0 || name[0] != 47 || name[1] = 0
+                return: 0
+            i :int 1
+            while: name[i] != 0
+                if: (name[i] >= 0 && name[i] < 32) || name[i] = 127
+                    return: 0
+                i += 1
+            return: 1
+    operation:
+        word :@char
+        return: int
+        code:
+            if: word = 0
+                return: -1
+            if: c.strcmp(word "describe") = 0
+                return: 0
+            if: c.strcmp(word "status") = 0
+                return: 1
+            if: c.strcmp(word "list") = 0
+                return: 2
+            if: c.strcmp(word "focus") = 0
+                return: 3
+            if: c.strcmp(word "cursor") = 0
+                return: 4
+            if: c.strcmp(word "copy") = 0
+                return: 5
+            if: c.strcmp(word "move") = 0
+                return: 6
+            if: c.strcmp(word "mkdir") = 0
+                return: 7
+            if: c.strcmp(word "delete") = 0
+                return: 8
+            return: -1
+    message:
+        arena :@KernelArena
+        root :@KernelLmx
+        return: int
+        dispatch:
+            msg :@KernelLmx MixaData\lookup\get(arena root "message" 0U)
+            if: length(root) != 1U || msg = 0
+                return: -1
+            action :@char NcApi\scalar\text(arena msg "op")
+            op :int NcApi\operation\code(action)
+            if: op < 0
+                return: -1
+            if: op = 0 && length(msg) = 1U
+                NcApi\description\show()
+                return: 0
+            if: op = 0
+                return: -1
+            source :@char ""
+            target :@char ""
+            expected :size_t 1U
+            NcApi\Wire\first := 0
+            NcApi\Wire\count := 32
+            digits :[32]char
+            if: op >= 2 && op <= 4
+                source := NcApi\scalar\text(arena msg "side")
+                if: source = 0 || (c.strcmp(source "left") != 0 && c.strcmp(source "right") != 0)
+                    return: -1
+                expected += 1U
+                if: op = 4 || (op = 2 && MixaData\lookup\get(arena msg "offset" 0U) != 0)
+                    from :int NcApi\integer\read(arena msg "offset")
+                    if: from < 0 || from > 2147483519
+                        return: -1
+                    NcApi\Wire\first := from
+                    expected += 1U
+                    if: op = 4
+                        c.snprintf(@digits[0] 32U "%d" from)
+                        target := @digits[0]
+                if: op = 2 && MixaData\lookup\get(arena msg "limit" 0U) != 0
+                    amount :int NcApi\integer\read(arena msg "limit")
+                    if: amount < 1 || amount > 128
+                        return: -1
+                    NcApi\Wire\count := amount
+                    expected += 1U
+            if: op >= 5 && op != 7
+                source := NcApi\scalar\text(arena msg "source")
+                if: NcApi\path\valid(source) = 0
+                    return: -1
+                expected += 1U
+            if: op >= 5 && op != 8
+                target := NcApi\scalar\text(arena msg "target")
+                if: NcApi\path\valid(target) = 0
+                    return: -1
+                expected += 1U
+            if: length(msg) != expected
+                return: -1
+            NcApi\output\status("ok")
+            result :int NcWindow\agent\dispatch(op source target)
+            if: op >= 3 && result >= 0
+                NcApi\Wire\redraw := 1
+            return: result
+    read:
+        data :@char
+        bytes :int
+        return: int
+        request:
+            if: c.memchr(data 0 (cast: (size_t) bytes)) != 0
+                return: -1
+            # Empty frame is a discovery request.
+            if: c.strspn(data " \t\r\n") = (cast: (size_t) bytes)
+                NcApi\description\show()
+                return: 0
+            arena :@KernelArena Arena\chunk_size\create(4096U)
+            if: arena = 0
+                return: -2
+            code :int -1
+            if: Types\arena_to_int\start(arena) = 0
+                doc :@P0Document Reader\arena_source_count\read(arena data (cast: (size_t) bytes))
+                if: doc != 0
+                    if: doc\code = 0 && Builder\arena_root\graph(arena doc\root) = 0
+                        code := NcApi\message\dispatch(arena doc\root)
+                    Document\document\close(doc)
+            Arena\arena\release(arena)
+            return: code
+    tick:
+        return: int
+        offset:
+            return: NcApi\Wire\first
+        limit:
+            return: NcApi\Wire\count
+        open:
+            if: NcApi\Wire\data != 0
+                return: 1
+            code :int c.nc_api_open()
+            if: code != 1
+                return: code
+            NcApi\Wire\data := (cast: (@char) c.malloc(16385U))
+            NcApi\Wire\reply := (cast: (@char) c.malloc(262144U))
+            if: NcApi\Wire\data = 0 || NcApi\Wire\reply = 0
+                NcApi\tick\close()
+                return: -1
+            return: 1
+        reset:
+            c.nc_api_drop()
+            NcApi\Wire\used := 0
+            NcApi\Wire\lengthOfReply := 0
+            NcApi\Wire\sent := 0
+            NcApi\Wire\failed := 0
+            return: 0
+        close:
+            NcApi\tick\reset()
+            c.nc_api_close()
+            c.free(NcApi\Wire\data)
+            c.free(NcApi\Wire\reply)
+            NcApi\Wire\data := 0
+            NcApi\Wire\reply := 0
+            return: 0
+        pump:
+            data :@char NcApi\Wire\data
+            if: data = 0
+                return: 0
+            ready :int c.nc_api_accepted()
+            if: ready < 0
+                return: NcApi\tick\reset()
+            if: ready = 0
+                return: 0
+            redraw :int 0
+            if: NcApi\Wire\lengthOfReply = 0
+                at :int NcApi\Wire\used
+                got :int c.nc_api_read(data + at 16384 - at)
+                if: got = 0
+                    return: 0
+                if: got < -1
+                    return: NcApi\tick\reset()
+                if: got > 0
+                    at += got
+                    NcApi\Wire\used := at
+                data[at] := 0
+                if: got > 0 && at < 16384 && c.strstr(data "\n\n") = 0 && c.strstr(data "\r\n\r\n") = 0
+                    return: 0
+                result :int -1
+                NcApi\Wire\redraw := 0
+                if: at < 16384
+                    result := NcApi\read\request(data at)
+                if: result = 1
+                    NcApi\output\status("pending")
+                    NcApi\field\text("reason" "Awaiting confirmation in Commander")
+                if: result = -2
+                    NcApi\output\status("busy")
+                if: result < 0 && result != -2
+                    NcApi\output\status("invalid")
+                if: at >= 16384 || NcApi\Wire\failed != 0
+                    NcApi\output\status("tooLarge")
+                redraw := NcApi\Wire\redraw
+            sent :int NcApi\Wire\sent
+            n :int c.nc_api_write(NcApi\Wire\reply + sent NcApi\Wire\lengthOfReply - sent)
+            if: n < 0 || n + sent = NcApi\Wire\lengthOfReply
+                NcApi\tick\reset()
+            else:
+                NcApi\Wire\sent += n
+            return: redraw

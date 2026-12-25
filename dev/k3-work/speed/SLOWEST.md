@@ -10,7 +10,7 @@ Ordered by what I think is lost in a day. «—» is not measured yet; a figure 
 | 4 | the site's search index and other tools everybody waits for | about 15 min (lead's figure) | at each publication | — | to measure |
 | 5 | translation of an ordinary small program | — | every user's build | — | goal under 1.5 s; to measure |
 | 6 | the collector at endturn | — | every turn of every Thread | — | to measure |
-| 7 | the start of a small program | 2.3 ms (mine, tool 208) | every run | Reader 0.9 ms, types 0.5, native rows 0.6 | fifth writes it |
+| 0 | **the start of any program today** (208 to 212): it reads the kernel's text | 3.7 s and about 130 MB (helper, 24 December); quiet figure to come | every run of anybody, every one of the 796 rows of the acceptance | Reader and Builder over the kernel's text | fifth's slice 2; with its own text it will be about 2.3 ms (mine) |
 
 ## Inside one translation (inclusive shares of samples, tool 211, in204c)
 

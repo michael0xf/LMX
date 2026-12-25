@@ -2165,6 +2165,11 @@ immutable:
                     met :c.NameHit sys.c\zero(c.NameHit)
                     met\level := 2
                     Walk\state_container_limit_into_to_int\scan(state structure (cast: (size_t) -1) @met)
+                    if: met\hits = 1 && Printer\arena_place\field(arena met\cell) = Printer\field\declaration
+                        aimed_at :@KernelLmx Walk\state_declared_to_ref_lmx\aimed(state structure met\cell)
+                        if: aimed_at != 0
+                            through_aim :int Walk\state_through_fields_text_to_int\written(state holder length(holder) - 1U i aimed_at structure met\cell met\type text)
+                            return: through_aim
                     if: met\hits != 1 || met\type = 0
                         return: -1
                     if: Printer\arena_place\field(arena met\cell) = Printer\field\record && Walk\arena_type_to_int\pointer(arena met\type) != 0
@@ -2284,6 +2289,12 @@ immutable:
                     met :c.NameHit sys.c\zero(c.NameHit)
                     met\level := 2
                     Walk\state_container_limit_into_to_int\scan(state model (cast: (size_t) -1) @met)
+                    if: met\hits = 1 && met\unknown = 0 && Printer\arena_place\field(arena met\cell) = Printer\field\declaration
+                        # a member declared as written with `@path`: the read starts anew at the Structure that the path reaches
+                        aimed_next :@KernelLmx Walk\state_declared_to_ref_lmx\aimed(state model met\cell)
+                        if: aimed_next != 0
+                            restarted :int Walk\state_through_fields_text_to_int\written(state holder at step aimed_next model met\cell met\type text)
+                            return: restarted
                     if: met\hits != 1 || met\unknown != 0 || met\type = 0 || Printer\arena_place\field(arena met\cell) = Printer\field\declaration
                         return: -1
                     number := Records\arena_list_slot_to_size_t\index(arena model met\cell)
@@ -7358,6 +7369,10 @@ immutable:
                         return: 0
                     if: Walk\state_holder_name_body_to_int\declares(state state\method name body) != 0
                         return: 0
+                # `return: TYPE` in a Structure that holds methods is DATA: it describes their result and is no action (the author, 6 December: return in DATA describes, in CODE it acts)
+                if: said = Builder\cells\word_return && length(body) = 1U && state\list = state\method && Printer\arena_place\field(arena inner) = Printer\field\atom && Walk\lmx_text_to_int\among(Names\arena_slot\lookup(arena inner) "void bool char schar uchar short ushort int uint long ulong longlong ulonglong float double ldouble size_t ptrdiff_t intptr_t uintptr_t wchar_t int8_t uint8_t int16_t uint16_t int32_t uint32_t int64_t uint64_t byte sbyte ssize_t lmx") != 0
+                    if: Walk\state_holder_to_int\holds_code(state state\method) != 0
+                        return: 0
                 if: said = Builder\cells\word_return
                     if: length(body) > 1U
                         return: Walk\state_rule_to_int\refuse(state "return: takes one value; several are written as a group")
@@ -9142,6 +9157,14 @@ immutable:
                                             if: Unit\state_slot_to_int\method(state found_cells + found_at) != 0
                                                 is_group := 1
                                             found_at := found_at + 1U
+                                        # a Structure that holds ready values alone, `S: a :int 1`, is data and takes nothing
+                                        if: is_group = 0 && length(found) != 0U
+                                            ready :size_t 0U
+                                            while: ready < length(found) && (Printer\arena_place\field(arena found_cells + ready) = Printer\field\record || Printer\arena_place\field(arena found_cells + ready) = Printer\field\comment)
+                                                ready := ready + 1U
+                                            if: ready = length(found)
+                                                is_group := 1
+                                            ---
                                     if: step = 0 && below != 0 && inside = 0 && found\parent != 0 && (cast: (@byte) found\parent) = (cast: (@byte) owner) && is_group = 0
                                         every :size_t 0U
                                         while: every < table\place_count
@@ -18898,6 +18921,25 @@ immutable:
                 return: written
             # the ready initial value of the input whose cell is in state want_cell, written as the source has it (`x :int 3` gives 3, `a := 1` gives the value cell of the pair), and zero where the input has none
             initial:
+                valued :@@ state\want_cell
+                outer :@InitialPlace state\valuing
+                asked_again :@InitialPlace outer
+                while: asked_again != 0
+                    if: asked_again\cell = valued
+                        state\wanted := Names\arena_slot\lookup(state\arena valued)
+                        return: Walk\state_rule_to_int\refuse(state "the declared value of a place needs that place before it has a value")
+                    asked_again := asked_again\outer
+                here :@InitialPlace (cast: (@InitialPlace) Memory\count_size\allocate(1U sizeof(InitialPlace)))
+                if: here = 0
+                    return: 2
+                here\cell := valued
+                here\outer := outer
+                state\valuing := here
+                came :int Walk\state_slot_text_to_int\initial_of_cell(state slot text)
+                state\valuing := outer
+                Memory\address\free(here)
+                return: came
+            initial_of_cell:
                 arena :@KernelArena state\arena
                 cell :@@ state\want_cell
                 field :int Printer\arena_place\field(arena cell)
@@ -20561,6 +20603,52 @@ immutable:
                     at := at + 1U
                 return: owner
         ---
+        # A DECLARATION AS WRITTEN whose value is `@path`, `link :@Model @Model` (the builder computes no address): the Structure that the path reaches, found by the lexical
+        # levels of the declaration, the only one of its name at a step, and the one the TYPE names; 0 for every other cell. A store by name into such a declaration is
+        # refused (LMX_semantics 14.1.1); another slot copied over it later reaches compiled code at the next explicit compilation and endturn (LMX_semantics, edit-api-placement)
+        state_declared_to_ref_lmx:
+            state :@WalkState
+            structure :@KernelLmx
+            cell :@@
+            return: @KernelLmx
+            aimed:
+                arena :@KernelArena state\arena
+                if: structure = 0 || cell = 0 || Printer\arena_place\field(arena cell) != Printer\field\declaration
+                    return: 0
+                body :@KernelLmx (cast: (@KernelLmx) cell@)
+                if: length(body) != 3U
+                    return: 0
+                cells :@@ (cast: (@@) body\storage)
+                marks :size_t 0U
+                word :@KernelLmx Builder\arena_slot_depth_to_ref_lmx\pointed(arena cells + 1U @marks)
+                if: word = 0 || marks != 1U
+                    return: 0
+                if: Printer\arena_place\field(arena cells + 2U) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena cells + 2U) "@") = 0
+                    return: 0
+                over :@KernelLmx (cast: (@KernelLmx) cells[2])
+                if: length(over) != 1U
+                    return: 0
+                inner :@@ (cast: (@@) over\storage)
+                first :@@ inner
+                count :size_t 1U
+                if: Printer\arena_place\field(arena inner) = Printer\field\frame
+                    if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena inner) "\\") = 0
+                        return: 0
+                    steps :@KernelLmx (cast: (@KernelLmx) inner[0])
+                    first := (cast: (@@) steps\storage)
+                    count := length(steps)
+                label :@KernelLmx Names\arena_slot\lookup(arena first)
+                if: label = 0
+                    return: 0
+                reached :@KernelLmx Builder\arena_level_name_to_ref_lmx\upward(arena structure label)
+                step :size_t 1U
+                while: reached != 0 && step < count
+                    reached := Builder\arena_level_name_to_ref_lmx\only(arena reached Names\arena_slot\lookup(arena first + step))
+                    step := step + 1U
+                if: reached = 0 || reached != Builder\arena_level_name_to_ref_lmx\upward(arena structure word)
+                    return: 0
+                return: reached
+        ---
         state_owner_leaf_text_to_int:
             state :@WalkState
             owner :@KernelLmx
@@ -20590,6 +20678,9 @@ immutable:
                 # a field that the graph holds as its declaration (`j :int f()`, and every pointer to a Structure of the source, `link :@Model 0`, whose TYPE the graph's builder does not know) has no value of its
                 # own: «An explicit path reads the selected field, including the record of a computed declaration, without executing it» (LMX_semantics :928); its read, store and address as a value are not written
                 if: Printer\arena_place\field(arena leaf) = Printer\field\declaration
+                    aimed_at :@KernelLmx Walk\state_declared_to_ref_lmx\aimed(state owner leaf)
+                    if: aimed_at != 0
+                        return: Walk\state_owner_text_to_int\graph_node(state aimed_at text)
                     return: Walk\state_form_to_int\note(state "the field is a declaration that is not one record")
                 if: place_type = 0 && place_text = 0
                     return: Walk\state_form_to_int\note(state "graph_place_none")

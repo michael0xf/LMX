@@ -751,12 +751,6 @@ immutable:
                             # the target stands later in the printed Structure itself, which has no name in the text: from a cell standing directly in it the scope
                             # sign leads there, `@(\B)` (LMX_grammar 6.1; LMX_semantics :920); from a cell of a Structure inside it no writing is given yet
                             if: below != 0U
-                                # said with its cell and its target (fable_pc: no writing goes «one level up»): the enclosing named Structure prints it, there the ancestor has its name
-                                if: state\saved != 0 && slot != 0
-                                    from_name :@KernelLmx Names\arena_slot\lookup(arena slot)
-                                    to_name :@KernelLmx Names\arena_address\lookup(arena (cast: (@) aim))
-                                    if: from_name != 0 && to_name != 0
-                                        c.fprintf(c.stderr "sys.toLmx: the cell %.*s points at %.*s, declared later, and no named Structure inside the printed one holds both: print the named Structure that holds them\n" (cast: (int) length(from_name)) (cast: (@char) from_name\storage) (cast: (int) length(to_name)) (cast: (@char) to_name\storage))
                                 return: 1
                             start := 0U
                             ahead := 1

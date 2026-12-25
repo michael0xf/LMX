@@ -1,0 +1,5 @@
+repeated_default_both	repeated_default_both.lm2	REPEATED_DEFAULT_BOTH\run	58	examples: an input of a repeated name left out, both left out: each its own place
+repeated_default_written	repeated_default_written.lm2	REPEATED_DEFAULT_WRITTEN\run	52	examples: an input of a repeated name left out, the place of the second written before the call
+repeated_default_one	repeated_default_one.lm2	REPEATED_DEFAULT_ONE\run	72	examples: an input of a repeated name left out, one given by number, the other left out
+repeated_default_running	repeated_default_running.lm2	REPEATED_DEFAULT_RUNNING\run	32	examples: an input of a repeated name left out, a method that calls itself: the one left out is the running call's
+interpreter_repeated_default	interpreter_repeated_default.lm2	InterpreterRepeatedDefault\run	0	examples: the same texts asked of the interpreter

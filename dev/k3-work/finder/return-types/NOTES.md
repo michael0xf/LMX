@@ -10,7 +10,7 @@ The method: the nearest heading `name:` above the line (not if/else/while/until/
 Result: **0 hits** in 875 files (hits-ruleA.tsv has the header only). Return TYPE lines at the signature indent are signatures, e.g. programs/array_pointer.lm2:11 `return: int` under `Take:` (indent 8, its formals at 8).
 
 ## Rule B — child-level TYPE returns that follow a statement in the header
-A `return: TYPE` at the signature indent, but after a non-declaration statement of the same method (`test:`, `throws:`, `catch:`, `if:`, a call, …). These are still signatures of their method; they are listed because they are the only lines the pattern finds that sit after statements. Result: **18 hits** in 18 files (hits-ruleB.tsv; counts-ruleB.tsv).
+A `return: TYPE` at the signature indent, but after a non-declaration statement of the same method (`test:`, `throws:`, `catch:`, `if:`, a call, …). These are still signatures of their method; they are listed because they are the only lines the pattern finds that sit after statements. Result: **19 hits** in 19 files (15 `int`, 3 `@char`, 1 `@KernelLmx`) (hits-ruleB.tsv; counts-ruleB.tsv).
 - kernel: kernel/types.lm2:28 (`arena_to_int`), kernel/l1_unit.lm2:298 (`join`), kernel/l1_path.lm2:16 (`L1Path`, group), kernel/l1_emit_fn.lm2:36 (`L1EmitFn`, group).
 - tests (acceptance test files): refused_test_{zero, two_calls, throws, second, returns_two, returns_minus, override, no_input}.lm2 (method `counted`, `CheckX`, `TestX` after `test:`); test_{data_group, expression, in_data, override_rev, uncalled, unknown_candidate, unreadable}.lm2 (method `counted`, `CheckX`, after `test:`).
 

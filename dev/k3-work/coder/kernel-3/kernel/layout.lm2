@@ -1058,6 +1058,12 @@ immutable:
         FailureVisit:
             method :@KernelLmx
             above :@FailureVisit
+        # an alias read that is being followed, a local of that read: the name it reads, the method it reads from, and the read it was
+        # reached from (above); a read that meets the same name from the same method again has gone round a ring
+        PathVisit:
+            given :@KernelLmx
+            method :@KernelLmx
+            above :@PathVisit
         # the names of the failures that a method declares, in the order of its `throws:` (Walk state_method_faults_to_int); visits are the methods whose lists are being read
         FailureList:
             names :@@

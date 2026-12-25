@@ -70,6 +70,39 @@ immutable:
         state_to_int:
             state :@WalkState
             return: int
+            # THE PLATFORMS THE METHOD BEING WRITTEN STANDS ON, a bit for each row of the table of targets (kernel/target.lm2) and the next bit for `default:`: all of them
+            # for a method under no `os:`; its branch's one for a named branch; for `default:` what is left when the named branches that have this method are taken out,
+            # which is the #if the writer puts round its body (kernel/unit.lm2)
+            platforms:
+                arena :@KernelArena state\arena
+                rows :int 0
+                while: Target\row_column\cell((cast: (size_t) rows) 0) != 0
+                    rows += 1
+                all :int (1 << (rows + 1)) - 1
+                if: state\method = 0
+                    return: all
+                branch :@KernelLmx Unit\arena_lmx_to_ref_lmx\os_branch(arena state\method)
+                if: branch = 0 || branch\parent = 0
+                    return: all
+                held :@KernelLmx branch\parent
+                others :@@ (cast: (@@) held\storage)
+                mask :int all
+                i :size_t 0U
+                while: i < length(held)
+                    other :@KernelLmx (cast: (@KernelLmx) others[i])
+                    if: Printer\arena_place\field(arena others + i) = Printer\field\frame
+                        name :@KernelLmx Names\arena_slot\lookup(arena others + i)
+                        row :int 0
+                        while: name != 0 && row < rows
+                            at :@char Target\row_column\cell((cast: (size_t) row) 0)
+                            if: Printer\arena_name_word\equals(arena name at) != 0
+                                if: (cast: (@byte) other) = (cast: (@byte) branch)
+                                    return: 1 << row
+                                if: Unit\arena_node_branch_to_ref_lmx\variant(arena state\method other) != 0
+                                    mask := mask & (all - (1 << row))
+                            row += 1
+                    i += 1U
+                return: mask
             # 1 where the method whose text is written is the system's: its cell of the root is one of those that `components` gave (KernelArena system_end), or
             # nobody told where that is. The code of the root is the program's
             system_method:
@@ -9875,7 +9908,9 @@ immutable:
                 line :@LowerText LowerOut\to_ref_text\new()
                 if: line = 0
                     return: 2
-                if: LowerOut\text_char_to_int\put(line '!') != 0 || LowerOut\text_bytes_count_to_int\add(line (cast: (@char) name\storage) + 2U length(name) - 2U) != 0 || LowerOut\text_char_to_int\put(line ' ') != 0 || LowerOut\text_word_to_int\add(line result) != 0
+                # the second byte of the line is the platforms the call is written on ('0' and the mask): its thunk stands under the same `os:`
+                mask :int Walk\state_to_int\platforms(state)
+                if: LowerOut\text_char_to_int\put(line '!') != 0 || LowerOut\text_char_to_int\put(line (cast: (char) ('0' + mask))) != 0 || LowerOut\text_bytes_count_to_int\add(line (cast: (@char) name\storage) + 2U length(name) - 2U) != 0 || LowerOut\text_char_to_int\put(line ' ') != 0 || LowerOut\text_word_to_int\add(line result) != 0
                     LowerOut\text_to_int\release(line)
                     return: 2
                 i :size_t 0U
@@ -9940,13 +9975,14 @@ immutable:
                 if: (tail != 0 && LowerOut\text_word_to_int\add(line tail) != 0) || LowerOut\text_char_to_int\put(line '\n') != 0
                     LowerOut\text_to_int\release(line)
                     return: 2
-                # once for each distinct key
+                # once for each distinct key, on every platform that writes it
                 keys :@LowerText state\c_keys
                 from :size_t 0U
                 at :size_t 0U
                 while: at < keys\used
                     if: keys\bytes[at] = '\n'
-                        if: at + 1U - from = line\used && Memory\left_right_count\compare(keys\bytes + from line\bytes line\used) = 0
+                        if: at + 1U - from = line\used && Memory\left_right_count\compare(keys\bytes + from + 2U line\bytes + 2U line\used - 2U) = 0
+                            keys\bytes[from + 1U] := (cast: (char) ('0' + (((cast: (int) keys\bytes[from + 1U]) - '0') | mask)))
                             LowerOut\text_to_int\release(line)
                             return: 0
                         from := at + 1U
@@ -17459,6 +17495,22 @@ immutable:
                         emitted := emitted + 1U
                         continue
                     # a fraction written in a call of C stands in the C as written (LMX_grammar 1.3, the C99 model): with no suffix it is a double, not the widest
+                    # an address cast to an integer of another width goes through the unsigned integer of the pointer's width, or TinyCC refuses the C. The record of
+                    # a TYPE does not tell this width (long is 8 bytes here and 4 on Windows, one C text for both), so the TYPEs of the pointer's width are named
+                    through_width :int 0
+                    if: Walk\lmx_text_to_int\among(name "cast") != 0 && at = 1U
+                        target_slot :@@ Walk\state_grouped_to_ref_ref\left(state operands)
+                        target_made :@KernelLmx Walk\state_slot_origin_to_ref_lmx\head(state target_slot 0)
+                        if: target_made != 0 && (Types\item_to_ref_lmx\numeric(target_made) = Types\arena_to_ref_lmx\signed_class(arena) || Types\item_to_ref_lmx\numeric(target_made) = Types\arena_to_ref_lmx\unsigned_class(arena))
+                            target_name :@KernelLmx Types\arena_type_to_ref_lmx\internal_name(arena target_made)
+                            if: target_name != 0 && Walk\lmx_text_to_int\among(target_name "size_t ssize_t ptrdiff_t intptr_t uintptr_t") = 0 && Walk\state_size_to_int\grown(state 1U) = 0
+                                operand_at :@WalkType Walk\state_to_ref_type\cell(state)
+                                operand_told :int Walk\state_slot_out_to_int\type(state operands + at operand_at)
+                                state\top := state\top - 1U
+                                if: operand_told = 0 && operand_at\type != 0 && Walk\arena_type_to_int\pointer(arena operand_at\type) != 0
+                                    through_width := 1
+                    if: through_width != 0 && LowerOut\text_word_to_int\add(text "(cast: (size_t) ") != 0
+                        return: 2
                     outer_open :@KernelLmx state\open_type
                     if: name != 0 && CDoor\arena_name_to_int\door(arena name) != 0 && Walk\state_slot_to_int\written_fraction(state operands + at) != 0
                         state\open_type := Literal\arena_spelled\system(arena "double")
@@ -17466,6 +17518,8 @@ immutable:
                     state\open_type := outer_open
                     if: part != 0
                         return: part
+                    if: through_width != 0 && LowerOut\text_char_to_int\put(text ')') != 0
+                        return: 2
                     at := at + 1U
                     emitted := emitted + 1U
                 if: LowerOut\text_char_to_int\put(text ')') != 0

@@ -163,9 +163,6 @@ immutable:
                     Memory\address\free(signs)
                     return: Writer\failure\memory
                 failed :int Writer\arena_list\write(read arena structure list text place saved)
-                # a reference that no writing can name (outside what is printed, or later in the text with no named Structure around both): refused by words, never dropped
-                if: saved != 0 && failed = Writer\failure\target
-                    c.fputs("sys.toLmx: a reference has a target that the text cannot name from its place; no text is made\n" c.stderr)
                 Operations\list_to_int\release(list)
                 # the list holds the table until it is released
                 Memory\address\free(signs)
@@ -719,7 +716,6 @@ immutable:
                     common := common + 1U
                 # the first name of the path: an ancestor of the holder by its own name; else a branch written before the cell; else the common ancestor
                 start :size_t common
-                ahead :int 0
                 if: common = depth
                     if: depth = 0U
                         return: 1
@@ -745,15 +741,9 @@ immutable:
                             mine_at := at
                         at := at + 1U
                     if: first_at >= mine_at
-                        if: common != 0U
-                            start := common - 1U
-                        else:
-                            # the target stands later in the printed Structure itself, which has no name in the text: from a cell standing directly in it the scope
-                            # sign leads there, `@(\B)` (LMX_grammar 6.1; LMX_semantics :920); from a cell of a Structure inside it no writing is given yet
-                            if: below != 0U
-                                return: 1
-                            start := 0U
-                            ahead := 1
+                        if: common = 0U
+                            return: 1
+                        start := common - 1U
                 # steps from the start down to the target; each name one in its Structure, and the first one hidden by no nearer level
                 index :size_t depth - 1U - start
                 parent_of :@KernelLmx root
@@ -774,13 +764,11 @@ immutable:
                 # one step is `@S`; the address of a whole path of several is `@(a\b)`, for a prefix `@` binds before `\` (html/LMX_grammar 6.1)
                 steps_left :size_t index
                 if: mention = 0
-                    if: steps_left > 0U || ahead != 0
+                    if: steps_left > 0U
                         Printer\state_word\write(state\page "@(")
                     else:
                         Printer\state_word\write(state\page "@")
                     ---
-                if: ahead != 0
-                    Printer\state_word\write(state\page "\\")
                 Writer\state_name\spelled(state head)
                 while: index > 0U
                     under :@KernelLmx up[index]
@@ -790,7 +778,7 @@ immutable:
                         return: 1
                     Printer\state_word\write(state\page "\\")
                     Writer\state_name\spelled(state name)
-                if: (steps_left > 0U || ahead != 0) && mention = 0
+                if: steps_left > 0U && mention = 0
                     Printer\state_word\write(state\page ")")
                 return: 0
         ---

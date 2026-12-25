@@ -37,6 +37,15 @@ sed -e 's/ulimit -v \$((1212 \* 1024)) && //g' \
     -e "s|^export CFLAGS LIBS\$|CFLAGS=\"\$CFLAGS -DMAC_OS_X_VERSION_MIN_REQUIRED=110000\"; LIBS=; export CFLAGS LIBS|" \
     -e '/^sh "\$HERE\/win32_check\.sh"/,/"held_bytes=/c\
 true' \
-    -e '/^result() {/s/; }$/; [ "$1" != PASS ] || find "$folder" -mindepth 1 -maxdepth 1 ! -name result.tsv -exec rm -rf {} +; }/' \
+    -e '/^result() {/s/; }$/; [ "$1" != PASS ] || mac_trim "$folder"; }/' \
     "$ROOT/tools/lmx_dev/acceptance_by_tool_wsl.sh" > "$WORK/driver.sh" || exit 2
+# a passed case keeps only what tools/lmx_dev/own_judge.sh reads: the line of its C that says it is whole, and what it wrote to stderr
+cat > "$WORK/bin/mac_trim" <<'TRIM'
+#!/bin/sh
+f=$1; c=$f/product/lmx.c; kept=
+[ ! -f "$c" ] || { grep -m1 '(arena->kernel_end) = [1-9]' "$c" > "$f/own.c"; kept=1; }
+find "$f" -mindepth 1 -maxdepth 1 ! -name result.tsv ! -name own.c ! -name run.err -exec rm -rf {} +
+[ -z "$kept" ] || { mkdir -p "$f/product" && mv "$f/own.c" "$f/product/lmx.c"; }
+TRIM
+chmod +x "$WORK/bin/mac_trim"
 PATH="$WORK/bin:$PATH" exec bash "$WORK/driver.sh" "$WORK/checkout" "$GEN/3/lmx" "$OUT" "$@"

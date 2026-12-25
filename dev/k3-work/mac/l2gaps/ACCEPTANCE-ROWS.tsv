@@ -1,0 +1,3 @@
+l2_gap_run	l2_gap_run.lm2	GapRunCase\run	0	mac: a method named run of a module that is no method is called like another, compiled and by the interpreter (L2-GAPS 4)
+l2_gap_field	l2_gap_field.lm2	GapField\run	0	mac: @ of a field of a record of C held by value (L2-GAPS 3)
+l2_gap_cfield	l2_gap_cfield.lm2	GapCFieldCase\run	0	mac: a pointer to a TYPE of C in a field of DATA, read by its path, compiled and by the interpreter (L2-GAPS 2)

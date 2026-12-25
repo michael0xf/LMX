@@ -1,0 +1,41 @@
+#!/bin/sh
+# From the repository root, sh docs/com.mtk.map/lmx_commander/native/tests/text.sh TOOL
+set -eu
+test "$#" = 1
+tool=$(realpath "$1")
+port=$PWD/docs/com.mtk.map/lmx_commander/native
+. tools/lmx_dev/target_row.sh
+lmx_target "$(dirname "$tool")/lmx.build" "${ATOMIC:-}"
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+trap 'exit 1' HUP TERM INT
+mkdir -p "$work/src/modules" "$work/bin" "$work/run"
+cp "$port/text.lm2" "$work/src/modules/"
+cp "$port/tests/text.lm2" "$work/src/modules/check.lm2"
+printf 'recipe:\n    packages: modules\n    product: "lmx.c"\n    checks:\n' > "$work/src/recipe.lm2"
+printf '%s\n' 'TextCheck.tests\run()' > "$work/src/program.lm2"
+"$tool" "$work/src/recipe.lm2" "$work/src" "$work/src/program.lm2" "$work/bin"
+"${CC:-tcc}" $CFLAGS -I"$port" -o "$work/bin/lmx" "$work/bin/lmx.c" $LIBS
+(
+    cd "$work/run"
+    touch .test-created-here
+    printf 'Аβ🌍\r\nline1\r\nline2\r\n' >unicode
+    printf 'А🌍\r\nnew!\r\nline1\r\nline2\r\n' >expected
+    chmod 0640 unicode
+    dd if=/dev/zero of=large bs=1048576 count=3 status=none
+    { printf x; cat large; } >kept
+    printf independent >external
+    printf busy >rescue
+    touch empty
+    ln -s empty link
+    truncate -s 5368709120 sparse
+    "$work/bin/lmx" || { rc=$?; echo "failed text check $rc" >&2; exit "$rc"; }
+    cmp expected unicode
+    test "$(stat -c %a unicode)" = 640
+    test "$(cat large)" = independent
+    test "$(cat held)" = busy
+    test "$(cat empty)" = 1
+    test -z "$(find . -name '.lmx-part-*' -print)"
+    cmp kept rescue
+)
+echo 'PASS: text, UTF-8, CRLF, search, edit, save, cancel, conflict, Save As and 5 GiB sparse input'

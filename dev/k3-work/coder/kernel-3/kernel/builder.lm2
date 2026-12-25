@@ -1412,11 +1412,6 @@ immutable:
         # operation is undefined, E20 for a floating token), -1 where the
         # memory is short or the head is invalid (the status says which). The parts after the last one are the
         # base; the walk reads them right to left, the pass reads them left to right, one classification
-        arena_head_status_to_int:
-            arena :@KernelArena
-            head :@KernelLmx
-            status :@int
-            return: int
         ---
         # a character, a word or a number in decimal written into a text at used: the length written, or 255 where it does
         # not fit in the 255 characters the text holds - nothing is written then, so that a text never fills past its last byte
@@ -1468,11 +1463,6 @@ immutable:
         # Keep the complete written type expression. Never rename counters n0/e0,
         # intern an expression by spelling, or evaluate it in the builder's scope.
         # The descriptor is local recipe data; materialization belongs to a frame.
-        arena_head_status_template_to_ref_lmx:
-            arena :@KernelArena
-            head :@KernelLmx
-            status :@int
-            return: @KernelLmx
         ---
         arena_slot_to_ref_lmx:
             arena :@KernelArena
@@ -1840,10 +1830,6 @@ immutable:
                 Memory\address\free(nexts)
                 return: answer
         ---
-        arena_square_to_int:
-            arena :@KernelArena
-            square :@KernelLmx
-            return: int
         ---
         arena_value_name:
             arena :@KernelArena

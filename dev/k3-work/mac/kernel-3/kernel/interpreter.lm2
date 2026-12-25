@@ -1917,7 +1917,7 @@ immutable:
                     ats := Builder\word\ats(word)
                     if: ats = 0U || ats >= length(word)
                         return: 0
-                    shape := Interpreter\state_bytes_count_depth_to_ref_lmx\pathed(state (cast: (@char) word\storage) + ats length(word) - ats 0)
+                    shape := Interpreter\state_bytes_count_above_to_ref_lmx\pathed(state (cast: (@char) word\storage) + ats length(word) - ats (cast: (@PathVisit) 0))
                 else:
                     # the sign binds the first name: the Frame of the path holds the Frame of the sign over that name, then the steps
                     only :@@ (cast: (@@) word\storage)
@@ -1946,7 +1946,7 @@ immutable:
                             LowerOut\text_lmx_to_int\add(joined step)
                         at := at + 1U
                     if: whole = 1 && ats != 0U
-                        shape := Interpreter\state_bytes_count_depth_to_ref_lmx\pathed(state joined\bytes joined\used 0)
+                        shape := Interpreter\state_bytes_count_above_to_ref_lmx\pathed(state joined\bytes joined\used (cast: (@PathVisit) 0))
                     LowerOut\text_to_int\release(joined)
                 walking\method := stands
                 if: shape = 0
@@ -1956,18 +1956,19 @@ immutable:
                     return: 0
                 return: Builder\arena_type_count\pointers(arena described ats 0)
         ---
-        state_bytes_count_depth_to_ref_lmx:
+        state_bytes_count_above_to_ref_lmx:
             state :@InterpreterState
             bytes :@char
             count :size_t
-            # how many aliases have been followed
-            depth :int
+            # the alias reads being followed, the nearest first; 0 at the top (layout PathVisit). A read that meets the same name from the
+            # same method as one of them has gone round a ring: it is refused by name, so no count of aliases is kept
+            above :@PathVisit
             return: @KernelLmx
             # the Structure that the steps in bytes lead to, `Calls\Body`, each a Structure of the one before or an alias that stands in it, `Body :: @(Calls\body_data)`; an alias is read from where it stands. 0 where there
             # is none. The walk's place of asking (method) is moved by this and set back by who asks
             pathed:
                 walking :@WalkState state\names
-                if: walking = 0 || depth > 16 || count = 0U
+                if: walking = 0 || count = 0U
                     return: 0
                 holder :@KernelLmx 0
                 at :size_t 0U
@@ -1986,13 +1987,29 @@ immutable:
                     if: found = 0
                         if: holder != 0
                             walking\method := holder
+                        # the read of this name from this method, and the reads above it: the same read again is a ring, refused by name
+                        ring :@PathVisit above
+                        while: ring != 0
+                            if: ring\given = step && ring\method = walking\method
+                                # these words stand, whatever the place that asked says after them (state library_rule, as at the method address above)
+                                words :@char "an alias that leads back to itself from the same method is not interpreted"
+                                kept :@KernelLmx Names\arena_bytes_count\intern(state\arena words Memory\text\measure(words) + 1U)
+                                if: kept != 0
+                                    state\library_rule := (cast: (@char) kept\storage)
+                                Interpreter\state_rule_to_int\refuse(state "an alias that leads back to itself from the same method is not interpreted")
+                                return: 0
+                            ring := ring\above
+                        here :c.PathVisit sys.c\zero(c.PathVisit)
+                        here\given := step
+                        here\method := walking\method
+                        here\above := above
                         given :@KernelLmx Walk\state_name_to_ref_lmx\aliased(walking step)
                         if: given = 0
                             return: 0
                         given_ats :size_t Builder\word\ats(given)
                         if: given_ats >= length(given)
                             return: 0
-                        found := Interpreter\state_bytes_count_depth_to_ref_lmx\pathed(state (cast: (@char) given\storage) + given_ats length(given) - given_ats depth + 1)
+                        found := Interpreter\state_bytes_count_above_to_ref_lmx\pathed(state (cast: (@char) given\storage) + given_ats length(given) - given_ats @here)
                         if: found = 0
                             return: 0
                     holder := found
@@ -6857,9 +6874,11 @@ immutable:
                 if: Calls\arena_graph_body\put(arena graph @(Interpreter\arena_lexical_result\serve)) != 0 || Thread\arena_parent_child\add(Thread\item_to_ref_KernelArena\arena(asker), asker service) != Thread\status\ok
                     Platform\text\line("tool: the checks of the build were not run: the interpreter's Thread could not be set up")
                     return: 0
-                # A SCAFFOLD, NOT A RULE OF THE FORM: the cells are filled when the Thread stands among its parent's children and before its lane runs. The registration is
-                # where what a child holds is checked, so the order is to fill and then register; it comes back when that walk (Reparent) no longer grows with the square of
-                # what is held: for a program with its kernel it does not end in the time of a build
+                # A SCAFFOLD, NOT A RULE OF THE FORM: the cells are filled when the Thread stands among its parent's children and before its lane runs. The registration walks what a
+                # child holds (Reparent), so the order of the form is to fill and then register. With this order that walk is not run over the root: it hides no refusal, only a
+                # cost. In the kernel of now a `parent` that says «the arena's own» is followed into the arena's bookkeeping; with that mended (and a table for the list in
+                # `scan` of reparent.lm2) it answers ok on the graph of a whole program, and costs about 4 s at each build for one that carries the whole kernel. The order of
+                # the form comes back when a program's graph holds only its own cells
                 held :@@ (cast: (@@) graph\storage)
                 held[0] := root
                 held[1] := tests

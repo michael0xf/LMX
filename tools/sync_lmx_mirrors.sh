@@ -50,6 +50,15 @@ site_blocked=
 # незаконченные файлы других агентов, и раньше они попадали в зеркала. Источник — чистая выгрузка origin/main.
 git -C "$source_dir" fetch --quiet origin main
 revision=$(git -C "$source_dir" rev-parse refs/remotes/origin/main)
+# Сборщик сайта привязывает каждый исходник к коммиту на GitHub и для этого спрашивает git. Ему даётся отдельный
+# каталог git: HEAD — публикуемый коммит main, история — настоящая история LMX (объекты только читаются).
+# С git самих зеркал ссылки вели на коммиты зеркал, которых на GitHub нет.
+pins=$work/pins.git
+git init --quiet --bare "$pins"
+(cd "$source_dir" && cd "$(git rev-parse --git-common-dir)/objects" && pwd) > "$pins/objects/info/alternates"
+git --git-dir="$pins" config core.bare false
+git --git-dir="$pins" update-ref --no-deref HEAD "$revision"
+git --git-dir="$pins" read-tree "$revision"
 mkdir "$work/source"
 git -C "$source_dir" archive --format=tar "$revision" > "$work/source.tar"
 tar -xf "$work/source.tar" -C "$work/source"
@@ -57,6 +66,13 @@ rm -f "$work/source.tar"
 source_dir=$work/source
 printf 'Источник: main %s\n' "$revision"
 cd "$source_dir"
+
+# Запускает сборщик сайта в папке зеркала с историей LMX. Аргументы: зеркало, затем аргументы сборщика.
+build_index() {
+    built=$1
+    shift
+    GIT_DIR=$pins GIT_WORK_TREE=$built python3 "$built/tools/build_site_index.py" "$@"
+}
 
 # Локализует адреса сайта и репозитория в ресурсах зеркала после копирования.
 # Аргументы: зеркало, хост (gitlab или bitbucket) и папка проекта ($source_dir): по её дереву решается,
@@ -399,12 +415,12 @@ print(f"pruned {removed} stale mirror files not in source")
 PY
     localize_mirror "$mirror" "$host" "$source_dir"
     # Sitemap берёт базовый адрес из локализованного robots.txt зеркала.
-    python3 "$mirror/tools/build_site_index.py"
+    build_index "$mirror"
 done
 
 printf 'LMX → %s/lmx/\n' "$public_repo"
 # Сборщик берёт документы и адреса сайта из зеркала Bitbucket в рабочей папке.
-python3 "$bb_mirror/tools/build_site_index.py" --publish-to "$work/site"
+build_index "$bb_mirror" --publish-to "$work/site"
 # stage_site writes .nojekyll for GitHub Actions Pages; Bitbucket Pages publish
 # allowlist is site-only and rejects that host marker.
 rm -f "$work/site/.nojekyll"

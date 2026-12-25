@@ -30,3 +30,24 @@ root exist (arena\root handed on by the start, among them): finder's census is n
 | F: holders and the open climbs 2a | 497 | 364 | 69 |
 Climbs met first: Calls\lexical_graph_root 67, Builder ...\aimed 24. Holders besides the getter: Message graph view create 51, Deliver\letter\read 36.
 The hand cut is at fault for some of the «differs»: speed's cut_c.py renumbers only two readers and leaves system_end (cut_c_all_readers.py: mended).
+
+## The judge: the MENDED cut over all 715 products (main 222390610; cut_c_all_readers.py: every owner_index reader, system_end; cut-715.txt)
+alike 531, differ 127, not built 57 (the plain compile command lacks the packages' flags).
+
+| rule | own | alike | NOT alike | not built | whole though alike |
+| --- | --- | --- | --- | --- | --- |
+| D: takes the running root | 584 | 506 | 29 | 49 | 25 |
+| E: holders 1a 1b 1c | 524 | 464 | 11 | 49 | 67 |
+| F: and open climbs 2a | 497 | 439 | 9 | 49 | 92 |
+| E and Builder...aimed reached = whole | 498 | 440 | 9 | | |
+| my hand list | 506 | 448 | 9 | 49 | 83 |
+
+E's 11 (judge-E.txt), each read in a bounds-checked build or in the C:
+- 7 keep_bare, keep_outer, endturn_deep, endturn_past_catch, running_continue, running_endless, running_nested: the written `main` itself reads a kernel
+  cell by number for the turns (`Stub\again_turn(...owner_index(lm0_graph, 567U)...)`);
+- 3 pair, shared_ref_5, writer_marks: a method of the Writer reads its input `saved` from the root by number (index 712, a kernel cell);
+- 1 door_turns: a walked method through a row («a call of what is not one method of the program is not interpreted yet»): a call through an address.
+So 10 are by number (the translator writes those steps: point 1 counts them) and 1 is the doubt rule. With them E leaves no name.
+Climbs: Calls\lexical_graph\root is no holder (its one use in the translator, walk.lm2 ~9795, is lm0_graph of an address entry: point 1).
+Builder...aimed: 131 products reach it, all from their own methods (L1Graph read 108, Builder root_graph 20, Door 2, builder_continue 1), none by the
+start alone; counting them whole costs 24 alike programs.

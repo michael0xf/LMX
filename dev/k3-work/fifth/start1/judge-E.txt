@@ -1,0 +1,11 @@
+door_turns	DIFFERS exit whole 0 cut 139 Segmentation fault
+endturn_deep	DIFFERS exit whole 0 cut 139 Segmentation fault
+endturn_past_catch	DIFFERS exit whole 0 cut 139 Segmentation fault
+keep_bare	DIFFERS exit whole 1 cut 139 Segmentation fault
+keep_outer	DIFFERS exit whole 1 cut 139 Segmentation fault
+pair	DIFFERS exit whole 1 cut 134 Aborted
+running_continue	DIFFERS exit whole 0 cut 139 Segmentation fault
+running_endless	DIFFERS exit whole 0 cut 139 Segmentation fault
+running_nested	DIFFERS exit whole 0 cut 139 Segmentation fault
+shared_ref_5	DIFFERS exit whole 0 cut 134 Aborted
+writer_marks	DIFFERS exit whole 0 cut 134 Aborted

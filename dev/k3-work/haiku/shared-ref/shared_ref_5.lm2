@@ -1,0 +1,77 @@
+include: "<stddef.h>"
+
+# shared_ref_5.lm2 (haiku, 24 December 2026; coder's request: the first road, the graph declared in the program).
+# The graph is this program's own text: SharedRef5Root holds SharedRef5Holder, whose pointer place p is declared `:@SharedRef5Inside 0`, and
+# SharedRef5Inside (v :int 7). A second graph, read from its own text, holds SharedRef5Outside (v :int 9), which is not in the graph printed.
+# The program aims p at SharedRef5Outside (by the cell, since the target is not a path of this graph), then prints the root with the arena
+# of the CURRENT Thread. The target is outside what is printed: sys.toLmx must give 0 (no text), and the refusal must name the place of
+# p, so that the refused cell is p itself (code 6 where it is another cell; 5 where the refusal names nothing).
+# Was asked before (the old file read its graph from a base string, and printed a read container): the same two things, 0 and the place.
+# Asked now: the same two things, for a graph declared in the program. What sys.toLmx prints today: nothing; it returns 0, and the place
+# is named only through the refusal function (no words are printed; see the report).
+SharedRef5Root:
+    SharedRef5Holder:
+        p :@SharedRef5Inside 0
+    SharedRef5Inside:
+        v :int 7
+SharedRef5:
+    import: @layout
+    return: int
+    run:
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        outside_source :@char "SharedRef5Outside:\n    v :int 9\n"
+        outside_bytes :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena outside_source Memory\text\measure(outside_source)))
+        if: outside_bytes = 0
+            return: 10
+        outside_root :@KernelLmx sys.fromLmx(arena outside_bytes)
+        if: outside_root = 0
+            return: 10
+        outside :@KernelLmx SharedRef5\lookup\find(arena outside_root "SharedRef5Outside")
+        if: outside = 0
+            return: 11
+        root :@KernelLmx @SharedRef5Root
+        holder :@KernelLmx SharedRef5\lookup\find(arena root "SharedRef5Holder")
+        p :@KernelLmx SharedRef5\lookup\find(arena holder "p")
+        if: holder = 0 || p = 0
+            return: 9
+        if: SharedRef5\aim\set(p outside) != 0
+            return: 12
+        text :@KernelLmx sys.toLmx(arena @SharedRef5Root)
+        if: text != 0
+            return: 4
+        written :@KernelLmx 0
+        failing :@KernelLmx 0
+        failed :int Writer\arena_structure_to_int\refusal(arena @SharedRef5Root @written @failing)
+        if: failed = 0 || failing = 0
+            return: 5
+        if: failing != p
+            return: 6
+        return: 0
+    lookup:
+        arena :@KernelArena
+        structure :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        # the cell of structure whose name is word (a Structure or a place), 0 where there is none
+        find:
+            cells :@@ (cast: (@@) structure\storage)
+            at :size_t 0U
+            while: at < length(structure)
+                name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                if: name != 0 && Printer\arena_name_word\equals(arena name word) != 0
+                    return: (cast: (@KernelLmx) cells[at])
+                at := at + 1U
+            return: 0
+    ---
+    aim:
+        cell :@KernelLmx
+        target :@KernelLmx
+        return: int
+        # the pointer record itself gets the address of target: its first word, written through the record
+        set:
+            slots :@@ (cast: (@@) cell)
+            slots[0] := (cast: (@) target)
+            return: 0
+    ---
+end: SharedRef5

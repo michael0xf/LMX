@@ -1,0 +1,19 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+SrProbe2Root:
+    SrProbe2A:
+        next :@SrProbe2B 0
+    SrProbe2B:
+        next :@SrProbe2A 0
+SrProbeRun2B:
+    import: @layout
+    return: int
+    run:
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        SrProbe2Root\SrProbe2B\next := @(SrProbe2Root\SrProbe2A)
+        text :@KernelLmx sys.toLmx(arena @SrProbe2Root)
+        if: text = 0
+            return: 4
+        c.fputs((cast: (@char) text\storage) c.stderr)
+        return: 0

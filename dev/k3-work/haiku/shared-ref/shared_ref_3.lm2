@@ -1,0 +1,74 @@
+include: "<stddef.h>"
+
+# shared_ref_3.lm2 (haiku, 24 December 2026; coder's request: the first road, the graph declared in the program).
+# The graph is this program's own text: SharedRef3Root holds SharedRef3Parent, which holds SharedRef3Child, whose pointer place `owner` is
+# declared `:@SharedRef3Parent 0`. The program aims the place upward, at the Structure that holds the child, by path
+# (`Root\Parent\Child\owner := @(Root\Parent)`), prints the root with the arena of the CURRENT Thread, reads the printed text back with
+# sys.fromLmx, and checks that the owner place of the read graph reaches the read Parent, the one that holds the read Child.
+# Was asked before (the old file read its graph from a base string in a fresh arena): the printed text equal to the old markup
+# `Root: Parent(Child(owner :@Parent @Parent))`, the second print equal to the first, and the identity after the restore.
+# Asked now: the printed text is exactly the Writer's form for this place (4 spaces a level, the place's own TYPE, the target's path),
+# it is read back, the second print equals the first, and the owner reaches its Parent. A lost target gives 13, a target that is not the
+# read Parent gives 15.
+SharedRef3Root:
+    SharedRef3Parent:
+        SharedRef3Child:
+            owner :@SharedRef3Parent 0
+SharedRef3:
+    import: @layout
+    return: int
+    run:
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        SharedRef3Root\SharedRef3Parent\SharedRef3Child\owner := @(SharedRef3Root\SharedRef3Parent)
+        text :@KernelLmx sys.toLmx(arena @SharedRef3Root)
+        if: text = 0
+            return: 4
+        expected :@char "SharedRef3Parent:\n    SharedRef3Child:\n        owner :@SharedRef3Parent @SharedRef3Parent"
+        if: length(text) != Memory\text\measure(expected) || Memory\left_right_count\compare((cast: (@char) text\storage) expected Memory\text\measure(expected)) != 0
+            return: 5
+        again :@KernelLmx sys.fromLmx(arena text)
+        if: again = 0
+            return: 6
+        text2 :@KernelLmx sys.toLmx(arena again)
+        if: text2 = 0 || length(text2) != length(text) || Memory\left_right_count\compare((cast: (@char) text2\storage) (cast: (@char) text\storage) length(text)) != 0
+            return: 7
+        parent2 :@KernelLmx SharedRef3\lookup\find(arena again "SharedRef3Parent")
+        if: parent2 = 0
+            return: 9
+        child2 :@KernelLmx SharedRef3\lookup\find(arena parent2 "SharedRef3Child")
+        if: child2 = 0
+            return: 10
+        owner2 :@KernelLmx SharedRef3\lookup\find(arena child2 "owner")
+        if: owner2 = 0
+            return: 11
+        if: SharedRef3\read_target\address(owner2) = 0
+            return: 13
+        if: SharedRef3\read_target\address(owner2) != (cast: (@) parent2)
+            return: 15
+        return: 0
+    lookup:
+        arena :@KernelArena
+        structure :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        # the cell of structure whose name is word (a Structure or a place), 0 where there is none
+        find:
+            cells :@@ (cast: (@@) structure\storage)
+            at :size_t 0U
+            while: at < length(structure)
+                name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                if: name != 0 && Printer\arena_name_word\equals(arena name word) != 0
+                    return: (cast: (@KernelLmx) cells[at])
+                at := at + 1U
+            return: 0
+    ---
+    read_target:
+        cell :@KernelLmx
+        return: @
+        # the address the pointer record holds, read through the record itself
+        address:
+            slots :@@ (cast: (@@) cell)
+            return: slots[0]
+    ---
+end: SharedRef3

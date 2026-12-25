@@ -1,0 +1,19 @@
+include: "<stddef.h>"
+include: "<stdio.h>"
+SrProbe3Root:
+    import: @layout
+    SrProbe3Parent:
+        SrProbe3Child:
+            owner :@SrProbe3Parent 0
+SrProbeRun3I:
+    import: @layout
+    return: int
+    run:
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        SrProbe3Root\SrProbe3Parent\SrProbe3Child\owner := @(SrProbe3Root\SrProbe3Parent)
+        text :@KernelLmx sys.toLmx(arena @SrProbe3Root)
+        if: text = 0
+            return: 4
+        c.fputs((cast: (@char) text\storage) c.stderr)
+        return: 0

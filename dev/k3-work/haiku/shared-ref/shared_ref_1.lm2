@@ -1,0 +1,77 @@
+include: "<stddef.h>"
+
+# shared_ref_1.lm2 (haiku, 24 December 2026; coder's request: the first road, the graph declared in the program).
+# The graph is this program's own text: SharedRef1Root holds SharedRef1X (v :int 7) and SharedRef1Holder, whose pointer places p and q are
+# declared `:@SharedRef1X 0`. The program aims both places at X by path (`Root\Holder\p := @(Root\X)`), prints the root with the arena of the
+# CURRENT Thread (a fresh arena drops the program: exit 139), reads the printed text back with sys.fromLmx, and checks that the two places of
+# the read graph hold ONE target, which is the X of the read graph.
+# Was asked before (the old file read its graph from a base string in a fresh arena): the printed text equal to the old markup
+# `Root: X(...) Holder(...)`, the second print equal to the first, and the identity after the restore.
+# Asked now: the printed text is exactly the Writer's form for these places, it is read back, the second print equals the first, and the
+# two places hold one target after the read. A lost reference gives 13, two targets gives 14, a target that is not the read X gives 15.
+SharedRef1Root:
+    SharedRef1X:
+        v :int 7
+    SharedRef1Holder:
+        p :@SharedRef1X 0
+        q :@SharedRef1X 0
+SharedRef1:
+    import: @layout
+    return: int
+    run:
+        me :@KernelLmx Thread\ref_lmx\current()
+        arena :@KernelArena Thread\item_to_ref_KernelArena\arena(me)
+        SharedRef1Root\SharedRef1Holder\p := @(SharedRef1Root\SharedRef1X)
+        SharedRef1Root\SharedRef1Holder\q := @(SharedRef1Root\SharedRef1X)
+        text :@KernelLmx sys.toLmx(arena @SharedRef1Root)
+        if: text = 0
+            return: 4
+        expected :@char "SharedRef1X:\n    v :int 7\nSharedRef1Holder:\n    p :@SharedRef1X @SharedRef1X\n    q :@SharedRef1X @SharedRef1X"
+        if: length(text) != Memory\text\measure(expected) || Memory\left_right_count\compare((cast: (@char) text\storage) expected Memory\text\measure(expected)) != 0
+            return: 5
+        again :@KernelLmx sys.fromLmx(arena text)
+        if: again = 0
+            return: 6
+        text2 :@KernelLmx sys.toLmx(arena again)
+        if: text2 = 0 || length(text2) != length(text) || Memory\left_right_count\compare((cast: (@char) text2\storage) (cast: (@char) text\storage) length(text)) != 0
+            return: 7
+        x2 :@KernelLmx SharedRef1\lookup\find(arena again "SharedRef1X")
+        holder2 :@KernelLmx SharedRef1\lookup\find(arena again "SharedRef1Holder")
+        if: x2 = 0 || holder2 = 0
+            return: 9
+        p2 :@KernelLmx SharedRef1\lookup\find(arena holder2 "p")
+        q2 :@KernelLmx SharedRef1\lookup\find(arena holder2 "q")
+        if: p2 = 0 || q2 = 0
+            return: 10
+        if: SharedRef1\read_target\address(p2) = 0 || SharedRef1\read_target\address(q2) = 0
+            return: 13
+        if: SharedRef1\read_target\address(p2) != SharedRef1\read_target\address(q2)
+            return: 14
+        if: SharedRef1\read_target\address(p2) != (cast: (@) x2)
+            return: 15
+        return: 0
+    lookup:
+        arena :@KernelArena
+        structure :@KernelLmx
+        word :@char
+        return: @KernelLmx
+        # the cell of structure whose name is word (a Structure or a place), 0 where there is none
+        find:
+            cells :@@ (cast: (@@) structure\storage)
+            at :size_t 0U
+            while: at < length(structure)
+                name :@KernelLmx Names\arena_slot\lookup(arena cells + at)
+                if: name != 0 && Printer\arena_name_word\equals(arena name word) != 0
+                    return: (cast: (@KernelLmx) cells[at])
+                at := at + 1U
+            return: 0
+    ---
+    read_target:
+        cell :@KernelLmx
+        return: @
+        # the address the pointer record holds, read through the record itself
+        address:
+            slots :@@ (cast: (@@) cell)
+            return: slots[0]
+    ---
+end: SharedRef1

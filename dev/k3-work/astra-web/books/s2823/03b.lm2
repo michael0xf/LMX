@@ -1,0 +1,11 @@
+F:
+    angle :int
+    side :int
+    return: int
+    calc:
+        return: angle * side
+Probe:
+    return: int
+    run:
+        fn :@ partial(@(F\calc), prefix := (120))
+        return: fn(1)

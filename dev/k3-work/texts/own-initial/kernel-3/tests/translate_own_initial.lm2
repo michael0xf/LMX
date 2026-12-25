@@ -1,0 +1,51 @@
+# sys.translate AND A LINE DECLARED BY A CALL (25 December 2026): the value of a place is written into a call that asks for that place, and so without end, and the process fell by its stack. A Structure that holds
+# ready values alone takes nothing of its owner, so nothing is asked in vain; a place that its own first value does need is refused by words: it is not there yet (visibility goes back and up). Each text
+# is sent to sys.translate; the number of the one that failed, 0 where all are right
+TranslateOwnInitial:
+    import: @layout
+    source_words:
+        source :@char
+        # the words of the refusal that is expected, 0 where none is
+        words :@char
+        return: int
+        # 1 where the translation answers as expected
+        answers:
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            text :@KernelLmx (cast: (@KernelLmx) Literal\arena_bytes_count\text(arena source Memory\text\measure(source)))
+            graph :@KernelLmx sys.fromLmx(arena text)
+            if: graph = 0
+                return: 0
+            made :@KernelLmx sys.translate(graph)
+            if: made = 0
+                return: 0
+            answer :@SysTranslateFields (cast: (@SysTranslateFields) made\storage)
+            if: words = 0
+                return: (cast: (int) (length(answer\errors) = 0U))
+            if: length(answer\errors) = 0U
+                return: 0
+            errors :@@ (cast: (@@) answer\errors\storage)
+            first :@SysDiagnosticFields (cast: (@SysDiagnosticFields) (cast: (@KernelLmx) errors[0])\storage)
+            count :size_t Memory\text\measure(words)
+            if: first\rule = 0 || length(first\rule) < count
+                return: 0
+            return: (cast: (int) (Memory\left_right_count\compare(first\rule\storage words count) = 0))
+    ---
+    return: int
+    run:
+        # the called method reads a field of a Structure of data above: the value
+        if: TranslateOwnInitial\source_words\answers("S:\n    a :int 1\nPeeker:\n    return: int\n    read:\n        return: S\\a\nr :int Peeker\\read()\n" 0) = 0
+            return: 1
+        # the same one level deeper
+        if: TranslateOwnInitial\source_words\answers("Main:\n    S:\n        a :int 1\n    Peeker:\n        return: int\n        read:\n            return: S\\a\n    r :int Peeker\\read()\n    return: int\n    go:\n        return: r\nMain\\go()\n" 0) = 0
+            return: 2
+        # two lines that need each other: q for r, r for q
+        if: TranslateOwnInitial\source_words\answers("P:\n    return: int\n    read:\n        return: q\nR:\n    return: int\n    read:\n        return: r\nr :int P\\read()\nq :int R\\read()\nP\\read()\n" "the declared value of a place needs that place before it has a value") = 0
+            return: 3
+        # a line whose call reads the very place
+        if: TranslateOwnInitial\source_words\answers("P:\n    return: int\n    read:\n        return: r\nr :int P\\read()\nP\\read()\n" "the declared value of a place needs that place before it has a value") = 0
+            return: 4
+        # two lines, and the call as a statement after them
+        if: TranslateOwnInitial\source_words\answers("S:\n    a :int 1\nPeeker:\n    return: int\n    read:\n        return: S\\a\nr :int Peeker\\read()\nq :int Peeker\\read()\nPeeker\\read()\n" 0) = 0
+            return: 5
+        return: 0
+end: TranslateOwnInitial

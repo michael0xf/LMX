@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+translate_own_initial	translate_own_initial.lm2	TranslateOwnInitial\run	0	a line of the top level declared by a call: sys.translate gives its answer or a refusal by words, and never falls

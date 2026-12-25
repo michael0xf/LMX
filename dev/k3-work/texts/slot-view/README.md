@@ -28,4 +28,4 @@ r :int Peeker\read()
 ```
 A line of the top level declared by a call, the called method reads a field of the top: the call is written into its own hidden input without end (Walk hidden, bind, emit, call_text). `Peeker\read()` alone goes.
 
-PROOF (RP7): running, not ended.
+PROOF (RP7, macOS, 25 December, over c9e72137e): generations equal, the C of main by the two tools the same byte for byte; 129 cases asked, 129 passed. That run holds the kernel's change and the first eight cases of interpreter_slot_view; the tests were written on after it: interpreter_slot_view with thirteen cases, view_slots and view_slots_translated give 0 over 206 with interp-method, no-value, context-type, top-rows and mac-sonnet's root-field laid, and view_slots_translated is asked once more in the proof of ../own-initial.

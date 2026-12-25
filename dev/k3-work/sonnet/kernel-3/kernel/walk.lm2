@@ -9638,7 +9638,7 @@ immutable:
                                 method_here := Unit\state_slot_to_int\method(state cells + each)
                             if: method_here != 0
                                 if: Walk\state_name_node_size_to_int\calls(state name child wanted_callee 0U) != 0
-                                    if: Walk\state_name_node_size_to_int\declares(state name child child 0U) != 0 || Walk\state_name_node_size_to_int\declares(state name holder child 0U) != 0
+                                    if: Walk\state_name_node_size_to_int\declares(state name child child 0U) != 0 || Walk\state_name_node_size_to_int\declares_here(state name holder child 0U) != 0
                                         answer := 1
                                     known :size_t 0U
                                     while: known < count && (cast: (@byte) queue[known]) != (cast: (@byte) child)
@@ -9665,6 +9665,19 @@ immutable:
                 Memory\address\free(stack)
                 Memory\address\free(queue)
                 return: answer
+            # whether a place named name is written directly in node, not in the code of its methods: the DATA of a group is every method's, the code of one is its own
+            declares_here:
+                arena :@KernelArena state\arena
+                if: node = 0 || Records\value\type_of((cast: (@byte) node)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                cells :@@ (cast: (@@) node\storage)
+                at :size_t 0U
+                while: at < length(node)
+                    kind :int Printer\arena_place\field(arena cells + at)
+                    if: (kind = Printer\field\record || kind = Printer\field\declaration) && Names\arena_slot\lookup(arena cells + at) = name
+                        return: 1
+                    at := at + 1U
+                return: 0
             # whether a call somewhere in node names target
             calls:
                 arena :@KernelArena state\arena

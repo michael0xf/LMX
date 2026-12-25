@@ -1,0 +1,1 @@
+interpreter_whole	interpreter_whole.lm2	InterpreterWhole\run	0	in the interpreter A := B of declared Structures copies the fields; a different count or layout is refused before the first write, in the words of the compiled program

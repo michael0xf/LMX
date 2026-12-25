@@ -64,8 +64,19 @@ lay('''                if: Printer\\arena_place\\field(arena cells) = Printer\\f
                     if: into != 0
                         whole_from :@KernelLmx Interpreter\\state_slot_to_ref_lmx\\structured(state cells + 1U)
                         if: whole_from != 0
-                            if: whole_from != into && Arrays\\structure_fields_destination_source_to_int\\copy(into whole_from) != 0
+                            # refused before the first write, as the compiled program is refused (walk, state_structure_whole_to_int)
+                            if: length(into) != length(whole_from)
+                                return: Interpreter\\state_rule_to_int\\refuse(state "the two Structures have different numbers of fields")
+                            walking :@WalkState Interpreter\\state_to_ref_WalkState\\asked(state)
+                            if: walking = 0
                                 return: Interpreter\\flows\\memory
+                            if: Walk\\state_layout_to_int\\differs(walking into whole_from) != 0
+                                return: Interpreter\\state_rule_to_int\\refuse(state "a Structure assigned whole by a path")
+                            if: whole_from != into
+                                # the right side is held before the first write: it may stand inside the left
+                                held_fields :@KernelLmx Arrays\\duplicate_fields_to_ref_lmx\\made(whole_from)
+                                if: held_fields = 0 || Arrays\\structure_fields_destination_source_to_int\\copy(into held_fields) != 0
+                                    return: Interpreter\\flows\\memory
                             return: Interpreter\\flows\\next
                 aimed :int Interpreter\\state_slot_to_int\\targeted(state cells)''')
 

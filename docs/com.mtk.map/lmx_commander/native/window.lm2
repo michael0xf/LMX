@@ -13,6 +13,11 @@ NcWindow:
         caption :@char 0
         saved :int 0
         oldTop :int 0
+        provider :@ 0
+        slot :int 0
+        elapsed :int 0
+        formula :@char 0
+        answer :@char 0
         x :int 0
         y :int 0
         w :int 0
@@ -47,6 +52,7 @@ NcWindow:
         full :int 0
         caretX :int 0
         caretY :int 0
+        details :@char 0
     ---
     assets:
         text :@char
@@ -606,10 +612,181 @@ NcWindow:
                 rc :int CmdFiles\drive\retry()
                 State\phase := 2
             return: 1
+    # The trusted Tools menu supplies the action. Desktop files contribute
+    # only display metadata. The terminal never executes a launcher.
+    provider:
+        p :@Page
+        return: int
+        close:
+            if: p\provider != 0
+                CommanderTools\rows\close(p\provider)
+                p\provider := 0
+            return: 1
+        applications:
+            if: menuOpen\show(p "APPS") = 0
+                return: 0
+            slot :int 0
+            while: slot < p\count
+                row :@KernelLmx rows\at(p\menu slot)
+                if: c.strcmp(literal\read(row "key") "DESKTOP") = 0
+                    break
+                slot += 1
+            if: slot >= p\count
+                return: 1
+            folder :@char c.getenv("LMX_APPLICATIONS")
+            if: folder = 0
+                folder := "/usr/share/applications"
+            p\provider := CommanderTools\list\open(folder 1)
+            p\mode := 2
+            p\slot := slot
+            p\count += CommanderTools\rows\count(p\provider) - 1
+            return: shift\move(p 10)
+        player:
+            handle :@ CommanderTools\list\open(c.nc_base(p\folder) 2)
+            if: CommanderTools\rows\count(handle) = 0
+                CommanderTools\rows\close(handle)
+                State\note := "No MP3 files in this directory"
+                return: 1
+            closed :int listing\close(p)
+            p\saved := p\focus
+            p\oldTop := p\top
+            p\provider := handle
+            p\mode := 4
+            p\caption := literal\read(data\item(State\menus "PLAYER") "caption")
+            p\count := CommanderTools\rows\count(handle)
+            return: shift\move(p 10)
+        tick:
+            if: p\mode != 4
+                return: 0
+            current :int CommanderTools\rows\current(p\provider)
+            if: current < 0
+                return: 0
+            if: CommanderTools\player\step(p\provider 0 0) != 0
+                State\note := "Cannot decode MP3"
+                return: 1
+            now :int CommanderTools\rows\current(p\provider)
+            elapsed :int CommanderTools\rows\elapsed(p\provider)
+            if: current = now && p\elapsed = elapsed
+                return: 0
+            p\elapsed := elapsed
+            if: current != now && now >= 0
+                p\focus := now
+            return: 1
+        result:
+            answer :[128]char
+            if: CommanderTools\calc\evaluate(State\line @answer[0]) != 0
+                State\inputMode := 10
+                State\note := "Invalid expression    Backspace Correct    Esc Cancel"
+                return: 1
+            expression :@char c.strdup(State\line)
+            value :@char c.strdup(@answer[0])
+            if: expression = 0 || value = 0
+                c.free(expression)
+                c.free(value)
+                State\inputMode := 10
+                State\note := "Cannot save result"
+                return: 1
+            c.free(p\formula)
+            c.free(p\answer)
+            p\formula := expression
+            p\answer := value
+            c.strcpy(State\line "")
+            return: menuOpen\show(p "CALC_RESULT")
+    toolRow:
+        p :@Page
+        index :int
+        return: int
+        # A desktop row has no index in the command menu.
+        menu:
+            if: p\mode != 2 || index < p\slot
+                return: index
+            n :int CommanderTools\rows\count(p\provider)
+            if: index < p\slot + n
+                return: -1
+            return: index - n + 1
+    representation:
+        p :@Page
+        i :int
+        out :@char
+        return: int
+        paint:
+            if: p\mode = 4
+                playing :char ' '
+                if: CommanderTools\rows\current(p\provider) = i
+                    playing := '>'
+                return: c.snprintf(out 512U "%3d %c%s" (i + 1) playing CommanderTools\entry\label(p\provider i))
+            at :int toolRow\menu(p i)
+            if: at >= 0
+                row :@KernelLmx rows\at(p\menu at)
+                return: c.snprintf(out 512U "%3d  %s" (i + 1) label\text(row))
+            n :int i - p\slot
+            name :@char CommanderTools\entry\label(p\provider n)
+            icon :@char CommanderTools\entry\icon(p\provider n)
+            if: icon[0] = 0
+                return: c.snprintf(out 512U "%3d  %s" (i + 1) name)
+            return: c.snprintf(out 512U "%3d  %s  [%s]" (i + 1) name icon)
+    music:
+        p :@Page
+        key :int
+        return: int
+        press:
+            op :int 0
+            if: key = 13
+                op := 1
+                if: CommanderTools\rows\current(p\provider) = p\focus
+                    op := 2
+            if: key = 2000 && c.strcmp(c.nc_keytext() " ") = 0
+                op := 2
+                if: CommanderTools\rows\current(p\provider) < 0
+                    op := 1
+            if: key = 1107 || key = 1108
+                op := key - 1104
+            if: key = 24
+                op := 7
+            if: op = 0
+                return: 0
+            if: CommanderTools\player\step(p\provider op p\focus) != 0
+                State\note := "Cannot play track"
+            current :int CommanderTools\rows\current(p\provider)
+            if: current >= 0
+                p\focus := current
+            return: 1
+    tool:
+        p :@Page
+        key :@char
+        return: int
+        choose:
+            if: c.strcmp(key "CONTINUE") = 0 || c.strcmp(key "CORRECT") = 0
+                if: p\answer = 0 || p\formula = 0
+                    return: 0
+                if: c.strcmp(key "CONTINUE") = 0
+                    c.strcpy(State\line p\answer)
+                else:
+                    c.strcpy(State\line p\formula)
+                State\inputMode := 10
+                return: 1
+            items :@KernelLmx MixaTools\tools\entries(State\arena State\menus)
+            row :@KernelLmx data\item(items key)
+            if: row = 0
+                return: 0
+            action :int MixaTools\item\action(State\arena row)
+            if: action = 1 && c.strcmp(key "APPS") = 0
+                return: provider\applications(p)
+            if: action = 2
+                State\inputMode := 10
+                c.strcpy(State\line "")
+                return: 1
+            if: action = 3
+                return: provider\player(p)
+            if: action = 0
+                State\note := "Unknown tool action"
+                return: 1
+            return: 0
     listing:
         p :@Page
         return: int
         close:
+            provider\close(p)
             if: p\menu != 0 || p\mode != 0
                 p\mode := 0
                 p\menu := 0
@@ -671,6 +848,10 @@ NcWindow:
             title :@char c.nc_base(p\folder)
             if: p\menu != 0 || p\mode != 0
                 title := p\caption
+            resultTitle :[256]char
+            if: p\answer != 0 && p\menu != 0 && p\menu = data\payload(State\menus "CALC_RESULT")
+                c.snprintf(@resultTitle[0] 256U "%s  %s" title p\answer)
+                title := @resultTitle[0]
             c.nc_put(p\y p\x p\w selected title)
             i :int p\top
             buf :[512]char
@@ -685,9 +866,8 @@ NcWindow:
                         id :int NcSessions\index\id(i - 2)
                         c.snprintf(@buf[0] 512U "%3d  PTY #%d %s" (i + 1) id NcSessions\text\name(id))
                 else:
-                    if: p\menu != 0
-                        row :@KernelLmx rows\at(p\menu i)
-                        c.snprintf(@buf[0] 512U "%3d  %s" (i + 1) label\text(row))
+                    if: p\menu != 0 || p\mode = 4
+                        representation\paint(p i @buf[0])
                     else:
                         leaf :@char c.nc_name(p\folder i)
                         mark :@char " "
@@ -702,6 +882,9 @@ NcWindow:
                 c.nc_put(p\y + 1 + i - p\top p\x p\w style @buf[0])
                 i += 1
             c.snprintf(@buf[0] 512U " %d / %d  %s" (p\focus + 1) p\count State\title)
+            if: p\mode = 4
+                if: CommanderTools\line\draw(p\provider p\w @buf[0] 512U) <= 0
+                    c.strcpy(@buf[0] "Enter Play   Space Pause   Ctrl+X Stop")
             c.nc_put(p\y + p\h - 1 p\x p\w 6 @buf[0])
             return: ok
     buttons:
@@ -787,6 +970,8 @@ NcWindow:
                 c.nc_put(prompt + 1 0 w 4 "Destination name    Enter Review    Esc Cancel")
                 if: State\inputMode = 3
                     c.nc_put(prompt + 1 0 w 4 "Find text   Enter Search    Esc Cancel")
+                if: State\inputMode = 10
+                    c.nc_put(prompt + 1 0 w 4 "Калькулятор   Enter Calculate    Esc Cancel")
             if: State\phase > 0
                 return: operation\paint()
             if: State\note != 0
@@ -801,6 +986,8 @@ NcWindow:
         key :@char
         return: int
         choose:
+            if: tool\choose(p key)
+                return: 1
             if: c.strcmp(key "LEFTMENU") = 0 || c.strcmp(key "RIGHTMENU") = 0
                 State\side := (c.strcmp(key "RIGHTMENU") = 0)
                 closeCode :int listing\close(p)
@@ -849,8 +1036,16 @@ NcWindow:
                 return: terminals\select(p)
             if: p\focus < 0
                 return: 0
+            if: p\mode = 4
+                return: music\press(p 13)
             if: p\menu != 0
-                row :@KernelLmx rows\at(p\menu p\focus)
+                at :int toolRow\menu(p p\focus)
+                if: at < 0
+                    index :int p\focus - p\slot
+                    c.snprintf(State\details 1024U "%s   %s   %s" CommanderTools\entry\label(p\provider index) CommanderTools\entry\file(p\provider index) CommanderTools\entry\icon(p\provider index))
+                    State\note := State\details
+                    return: 1
+                row :@KernelLmx rows\at(p\menu at)
                 return: action\choose(p literal\read(row "key"))
             if: c.nc_folder(p\folder p\focus)
                 return: directory\change(p c.nc_path(p\folder c.nc_name(p\folder p\focus)))
@@ -872,6 +1067,9 @@ NcWindow:
                 p :@Page side\get(i)
                 if: x >= p\x && x < p\x + p\w && y >= p\y && y < p\y + p\h
                     State\side := i
+                    if: p\mode = 4 && y = p\y + p\h - 1
+                        CommanderTools\slider\click(p\provider p\w x - p\x)
+                        return: 1
                     n :int y - p\y - 1 + p\top
                     if: n >= p\top && n < p\count && y < p\y + p\h - 1
                         if: n = p\focus
@@ -902,6 +1100,8 @@ NcWindow:
                     typed :int State\inputMode
                     State\inputMode := 0
                     owner :@Page side\get(State\side)
+                    if: typed = 10
+                        return: provider\result(owner)
                     if: typed = 3
                         if: CmdText\search\find(State\line 1) != 1
                             State\note := "Text not found"
@@ -941,6 +1141,9 @@ NcWindow:
             if: k = 3
                 terminated :int NcSessions\job\stop(0)
                 return: 1
+            if: p\mode = 4 && State\shown && State\inputMode = 0 && c.strlen(State\line) = 0U
+                if: music\press(p k)
+                    return: 1
             if: k = 13 && (State\shown = 0 || c.strlen(State\line) > 0U)
                 return: console\submit()
             if: k = 9
@@ -961,6 +1164,7 @@ NcWindow:
             if: k = 13
                 return: entry\open(p)
             if: k = 1421
+                State\shown := 1
                 return: menuOpen\show(p "TOOLS")
             if: k >= 1001 && k <= 1010
                 row :@KernelLmx rows\at(State\bottom (k - 1001))
@@ -1038,6 +1242,8 @@ NcWindow:
             dst :[8192]char
             filename :[8192]char
             State\filename := @filename[0]
+            details :[1024]char
+            State\details := @details[0]
             State\source := @src[0]
             State\target := @dst[0]
             listening :int NcApi\tick\open()
@@ -1057,6 +1263,10 @@ NcWindow:
                 else:
                     if: State\phase = 2
                         dirty := operation\step()
+                if: provider\tick(side\get(0))
+                    dirty := 1
+                if: provider\tick(side\get(1))
+                    dirty := 1
                 if: k = 0 && NcApi\tick\pump()
                     dirty := 1
                 if: NcSessions\tick\pump()
@@ -1093,8 +1303,14 @@ NcWindow:
                 return: 3
             status :int loop\serve()
             l :@Page (cast: (@Page) State\left)
+            provider\close(l)
+            c.free(l\formula)
+            c.free(l\answer)
             c.nc_drop(l\folder)
             r :@Page (cast: (@Page) State\right)
+            provider\close(r)
+            c.free(r\formula)
+            c.free(r\answer)
             c.nc_drop(r\folder)
             Arena\arena\release(a)
             return: status

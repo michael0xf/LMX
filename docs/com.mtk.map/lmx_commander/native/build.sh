@@ -12,11 +12,11 @@ dir=$(mktemp -d "$out/.commander.XXXXXXXX")
 trap 'rm -rf "$dir"' EXIT
 trap 'exit 1' INT TERM HUP
 mkdir -p "$dir/src/modules" "$dir/bin"
-for name in document tools list shell terminal viewer; do
+for name in document tools playlist list shell terminal viewer; do
     cp "$docs/$name.lm2" "$dir/src/modules/"
 done
 cp "$docs/ports/vterm.lm2" "$dir/src/modules/"
-for name in window sessions operations api text; do
+for name in window sessions tools_ui operations api text; do
     cp "$here/$name.lm2" "$dir/src/modules/"
 done
 # Keep the original UTF-8 bytes. The LMX Reader interprets these on startup.
@@ -32,8 +32,14 @@ if [ -z "${ATOMIC:-}" ] && [ -f /usr/lib/x86_64-linux-gnu/libatomic.so.1 ]; then
     ATOMIC=/usr/lib/x86_64-linux-gnu/libatomic.so.1
 fi
 lmx_target "$(dirname "$tool")/lmx.build" "${ATOMIC:-}"
-vt=$root/third_party/lmx_c99_compact/vendor/libvterm
-${CC:-tcc} $CFLAGS -I"$vt/include" -std=c99 -I"$dir" -I"$here" -o "$dir/lmx_commander" "$dir/bin/lmx.c" "$vt/src/"*.c $LIBS
+vendor=$root/third_party/lmx_c99_compact/vendor
+vt=$vendor/libvterm
+audio=
+if [ "${LMX_TEST_AUDIO:-0}" = 1 ]; then audio=-DLMX_TEST_AUDIO; fi
+${CC:-tcc} $CFLAGS -I"$vt/include" -std=c99 $audio -DDECNUMDIGITS=34 \
+    -I"$vendor/miniaudio" -I"$vendor/decnumber" \
+    "$vendor/decnumber/decNumber.c" "$vendor/decnumber/decContext.c" \
+    -I"$dir" -I"$here" -o "$dir/lmx_commander" "$dir/bin/lmx.c" "$vt/src/"*.c -ldl $LIBS
 mv -f "$dir/bin/lmx.lmx" "$out/lmx_commander.lmx"
 mv -f "$dir/lmx_commander" "$out/lmx_commander"
 echo "built $out/lmx_commander"

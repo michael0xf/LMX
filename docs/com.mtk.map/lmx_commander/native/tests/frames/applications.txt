@@ -1,0 +1,20 @@
+Left         Files         Commands      Terminals    Tools         Options       Right
+>
+Приложения                                      /demo/Right
+  1  📁   Файлы                                    1 /..
+  2  🧮   Калькулятор                              2  10.MP3
+  3  🎧   MP3-плеер                                3  2.mp3
+  4  📝   Блокнот                                  4  Right.txt
+  5  🗄  Архивы
+  6  🖥  Процессы
+  7  ❓   Справка
+  8  📱   Устройство
+  9  Пример  [orange]
+
+
+
+
+
+
+ 1 / 9  LMX Commander                            1 / 4  LMX Commander
+1 Help   2 Menu    3 View   4 Edit    5 Copy    6 RenMov 7 MkDir   8 Delete 9 PullDn  10 Quit

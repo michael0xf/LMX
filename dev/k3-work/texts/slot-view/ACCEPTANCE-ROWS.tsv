@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_slot_view	interpreter_slot_view.lm2	InterpreterSlotView\run	0	slots :@[]@ @S in the interpreter: the addresses that the slots of a Structure hold are read and replaced

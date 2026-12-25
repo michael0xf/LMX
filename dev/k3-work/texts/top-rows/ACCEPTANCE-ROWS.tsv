@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+top_level_rows	top_level_rows.lm2	TopLevelRows\run	0	the row of machine code of a method that stands in a Structure of the top level itself is bound to it at a start

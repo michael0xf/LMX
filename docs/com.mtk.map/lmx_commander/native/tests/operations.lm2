@@ -95,6 +95,65 @@ FsCheck:
                 return: 38
             if: FsCheck\input\finish(8 "unlink" "") != 0
                 return: 39
+            if: FsCheck\input\finish(5 "links" "mirrored") != 0
+                return: 41
+            if: CmdFiles\drive\skipped() != 1 || c.strcmp(CmdFiles\report\name(0) "links/sub/pipe") != 0
+                return: 42
+            if: CmdFiles\report\name(1) != 0 || CmdFiles\report\name(-1) != 0
+                return: 43
+            if: FsCheck\input\finish(5 "links/sub/dangling" "conflict") != 2 || CmdFiles\drive\error() != c.EEXIST
+                return: 44
+            if: CmdFiles\drive\skip() != 0 || CmdFiles\drive\skipped() != 1 || c.strcmp(CmdFiles\report\name(0) "dangling") != 0
+                return: 45
+            if: FsCheck\input\finish(5 "merge" "skip") != 2
+                return: 46
+            if: CmdFiles\drive\skipped() != 0 || c.strcmp(CmdFiles\report\name(-1) "merge/sub/b") != 0
+                return: 47
+            if: CmdFiles\drive\skip() != 1 || FsCheck\test\drain() != 0
+                return: 48
+            if: CmdFiles\drive\skipped() != 1 || c.strcmp(CmdFiles\report\name(0) "merge/sub/b") != 0
+                return: 49
+            if: CmdFiles\drive\clear() != 0 || CmdFiles\drive\skipped() != 0
+                return: 50
+            if: FsCheck\input\start(5 "vanish" "restored") != 1 || c.rename("vanish" "backup") != 0
+                return: 51
+            if: FsCheck\test\drain() != 2 || CmdFiles\drive\error() != c.ENOENT
+                return: 52
+            if: c.rename("backup" "vanish") != 0 || CmdFiles\drive\retry() != 1 || FsCheck\test\drain() != 0
+                return: 53
+            if: FsCheck\input\finish(5 "absent" "no-output") != 2 || CmdFiles\drive\cancel() != 3
+                return: 54
+            if: FsCheck\input\finish(6 "fallback-from" "fallback-held") != 2 || CmdFiles\drive\error() != c.EEXIST
+                return: 55
+            if: CmdFiles\drive\cancel() != 3 || FsCheck\input\finish(6 "fallback-from" "fallback-move") != 0
+                return: 56
+            if: FsCheck\input\finish(5 "fallback-move" "fallback-copy") != 0
+                return: 57
+            if: FsCheck\input\finish(5 "fallback-move" "denied") != 2 || CmdFiles\drive\error() != c.EACCES
+                return: 58
+            if: CmdFiles\drive\retry() != 1 || FsCheck\test\drain() != 0
+                return: 59
+            if: FsCheck\input\finish(5 "fallback-move" "unsupported") != 2 || CmdFiles\drive\error() != c.EOPNOTSUPP
+                return: 60
+            if: CmdFiles\drive\skip() != 0 || c.cmd_check_events() != 5
+                return: 61
+            remote :@char c.getenv("LMX_CHECK_VOLUME")
+            if: remote != 0
+                dest :[4096]char
+                source :[4096]char
+                c.getcwd(@source[0] 3800U)
+                c.strcat(@source[0] "/cross")
+                c.snprintf(@dest[0] 4096U "%s/cross" remote)
+                if: CmdFiles\job\start(6 @source[0] @dest[0]) != 1 || FsCheck\test\drain() != 2
+                    return: 62
+                if: CmdFiles\drive\kind() != 2 || CmdFiles\drive\error() != c.EXDEV || CmdFiles\drive\cancel() != 3
+                    return: 63
+                if: CmdFiles\job\start(5 @source[0] @dest[0]) != 1 || FsCheck\test\drain() != 0
+                    return: 64
+                c.strcat(@source[0] "/file")
+                c.snprintf(@dest[0] 4096U "%s/moved" remote)
+                if: CmdFiles\job\start(6 @source[0] @dest[0]) != 1 || FsCheck\test\drain() != 0
+                    return: 65
             if: FsCheck\input\finish(8 "many" "") != 0
                 return: 40
             c.printf("Removed %lld directory entries\n" CmdFiles\progress\files())

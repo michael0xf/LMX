@@ -11,6 +11,8 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+typedef struct stat CmdFsStat;
+
 typedef struct CmdFsPath {
     struct CmdFsPath *up;
     int src, dst;
@@ -86,7 +88,7 @@ static int cmd_fs_stat(CmdFsPath *p) {
     struct stat *s = &p->entry;
     if (fstatat(p->src, p->source, s, AT_SYMLINK_NOFOLLOW) < 0) return -errno;
     if (p->up && s->st_dev != p->up->entry.st_dev) return -EXDEV;
-    return S_ISREG(s->st_mode) ? 1 : S_ISDIR(s->st_mode) ? 2 : 3;
+    return S_ISREG(s->st_mode) ? 1 : S_ISDIR(s->st_mode) ? 2 : S_ISLNK(s->st_mode) ? 3 : 4;
 }
 
 static int cmd_fs_same(CmdFsPath *p, int contents) {
@@ -176,10 +178,6 @@ static int cmd_fs_remove(CmdFsPath *p, int directory) {
     return unlinkat(p->src, p->source, directory ? AT_REMOVEDIR : 0) < 0 ? -errno : 0;
 }
 
-static int cmd_fs_move(CmdFsPath *p) {
-    return renameat2(p->src, p->source, p->dst, p->target, RENAME_NOREPLACE) < 0 ? -errno : 0;
-}
-
 static int cmd_fs_vacant(CmdFsPath *p) {
     struct stat s;
     if (fstatat(p->dst, p->target, &s, AT_SYMLINK_NOFOLLOW) == 0) return -EEXIST;
@@ -236,14 +234,6 @@ static int cmd_fs_finish(CmdFsPath *p, CmdFsFile *file) {
     if (fchmod(fd, p->entry.st_mode & 0777) < 0) return -errno;
     file->output = -1;
     return close(fd) < 0 ? -errno : 0;
-}
-
-static int cmd_fs_publish(CmdFsPath *p, CmdFsFile *file) {
-    if (!cmd_fs_ours(p, file)) return -ESTALE;
-    if (renameat2(p->dst, file->work, p->dst, p->target, RENAME_NOREPLACE) < 0)
-        return -errno;
-    file->work[0] = 0;
-    return 0;
 }
 
 static void cmd_fs_release(CmdFsPath *p, CmdFsFile *file) {

@@ -1,53 +1,49 @@
-# Catalogue tests: red table (helper, 25 December 2026)
+# Catalogue tests: red table (helper, 25 December 2026, final)
 
-Folder `docs/core_catalog/tools`: 49 files, 475 tests. Each file run once with the project's `.venv/lmx-dev`.
-Now: **35 red in 12 files**. The four fontTools files pass under `.venv/site` (12, 8, 10 and 7 tests OK); with that
-interpreter the count is **31 red**. Nothing was fixed in this table except what fable_pc ruled: the refresh alias test
-(commit `4cb9a6e2a`, one stated difference) and the commit before it.
+Folder `docs/core_catalog/tools` on main at `0f1593ebb` (the branch removal). One run per file, both interpreters.
 
-"Her patch" is Astra's commit `d7c6df59a` ("Use the included file as the package root"); `01826ee99` is the commit before
-Astra's first patch `063a7e7ca`.
+| interpreter | files | ran | red | passed |
+| --- | --- | --- | --- | --- |
+| `.venv/lmx-dev` | 49 | 476 | **30** | 446 |
+| `.venv/site` (has fontTools) | 49 | 509 | **26** | 483 |
 
-| file | red | first line of each kind | sort | red before her patch? | cause and evidence |
-| --- | --- | --- | --- | --- | --- |
-| test_native_type_table.py | 2 | TypeTableError: Registered DATA is absent: api\demo\Args | (1) today's rule | no: the key was `api\demo\Args` before | her patch, by this line of its diff (`native_type_table.py`): `-    locations = source_locations(text)` / `+    locations = source_locations(text, source_file)`; with the file `bindings/api.lm2` the first component is the file stem (`api\api\demo\Args`), and the fixture text starts with an `api:` group |
-| test_implementation_help.py | 4 | ValueError: Invalid implementation repository path: 'third_party\\lmx_c99_compact\\vendor\\demo\\inspect.c' | (2) Windows only | yes | Windows path separators (3 ERROR, 1 FAIL) |
-| test_implementation_help.py | 1 | AssertionError: 'int: line := 7' not found (text has `line :int 7`) | (3) something else | yes: older | at `01826ee99` the renderer already wrote `line :int` (`build_library_help.py:216`), and the test expected `int: line := 7` (`test_implementation_help.py:144`); her patch did not change that rendering line |
-| test_source_implementation_namespaces.py | 1 | AssertionError: Lists differ: [] != [('lmx_ea_memcpy', 'memcpy')] | (2) Windows only | yes: older | neither the module (last changed `99262ab7c`, 8 Dec), the test nor `extract_inventory.py` is in her patch; the test writes its files with `write_text`, which gives CRLF on Windows, and the module's `#define` pattern does not accept `\r` (checked: the LF text matches, the CRLF text does not) |
-| test_refresh_binding_aliases.py | 1 | ValueError: Indexed alias does not match its source: math.a (test_group_removal_...) | (3) something else | not determined from the text | the check (`refresh_binding_aliases.py:72`) is the same before and after her patch; the writer `compact_aliases` returns its lines unchanged (identity at `01826ee99` too), so the shared head the test removes is not produced; decision with fable_pc |
-| test_argument_documentation.py | 16 | ValueError: Source differs from pinned revision fixed-source-revision: third_party/lmx_c99_compact/vendor/example/api.c | (3) | yes | the file is in no commit (`git log --all`: never added, never deleted) |
-| test_argument_preprocessed_documentation.py | 1 | ValueError: Source differs from pinned revision exact-revision: third_party/lmx_c99_compact/vendor/sample/api.h | (3) | yes | the same: never committed |
-| test_worked_examples.py | 4 | ValueError: Expected UTF-8 source with LF endings: docs\core_catalog\examples\sample.c | (3) | yes | the same: never committed |
-| test_argument_semantics.py | 1 | CalledProcessError: git show 43981fc...:third_party/lmx_c99_compact/vendor/pnetcdf/src/include/pnetcdf.h.in | (3) | yes | the git object is not in this clone |
-| test_build_reading_pages.py | 1 | ImportError: No module named 'fontTools' | (3) | yes | the interpreter; passes under `.venv/site` (12 tests OK) |
-| test_lesson_figures.py | 1 | ImportError: No module named 'fontTools' | (3) | yes | the interpreter; passes under `.venv/site` (8 tests OK) |
-| test_reading_art_layout.py | 1 | ImportError: No module named 'fontTools' | (3) | yes | the interpreter; passes under `.venv/site` (10 tests OK) |
-| test_reading_space.py | 1 | ImportError: No module named 'fontTools' | (3) | yes | the interpreter; passes under `.venv/site` (7 tests OK) |
+History of the lmx-dev count: 44 red at the start (475 ran, before any edit); 35 after the first commits; 31 after the
+rulings; 30 after the branch removal. `ran` includes four import placeholders (one per fontTools file).
 
-## Totals
+## Red now, all of the environment or of Windows
 
-- (1) today's rule: **2** (her patch: the file-root rule, `native_type_table.py`).
-- (2) Windows only: **5** (4 path separators in test_implementation_help, 1 CRLF line ending in the namespace test).
-- (3) something else: **28** = 21 fixture files no commit has ever contained, 4 fontTools (green under `.venv/site`),
-  1 git object absent from this clone, 1 expectation older than the renderer (`int: line := 7`), 1 group test of
-  the refresh alias file (its shape: no shared head is written).
+| file | red | cause | sort |
+| --- | --- | --- | --- |
+| test_argument_documentation.py | 16 | fixtures in no commit (`third_party/lmx_c99_compact/vendor/example/api.c`) | (3) environment |
+| test_worked_examples.py | 4 | `docs/core_catalog/examples/sample.c` in no commit | (3) environment |
+| test_argument_preprocessed_documentation.py | 1 | `vendor/sample/api.h` in no commit | (3) environment |
+| test_argument_semantics.py | 1 | git object `43981fc...` absent from this clone | (3) environment |
+| test_implementation_help.py | 4 | Windows path separators: `Invalid implementation repository path` (three ERROR, one FAIL) | (2) Windows only |
+| test_build_reading_pages.py, test_lesson_figures.py, test_reading_art_layout.py, test_reading_space.py | 1 each | `fontTools` missing from `.venv/lmx-dev`; all four green under `.venv/site` (12, 8, 10, 7 tests) | (3) interpreter |
 
-## The three checks
+Totals, lmx-dev (30 red): (1) today's rule 0; (2) Windows only 4; (3) environment 26 (21 fixtures in no commit, the git
+object, the four fontTools). Under `.venv/site` (26 red): 21 + the git object + the four Windows tests.
 
-1. `test_implementation_help`, `int: line := 7` against `line :int 7`: **older**, by `build_library_help.py:216` at `01826ee99`
-   (the renderer already writes `line :int`) and `test_implementation_help.py:144` at the same commit.
-2. `test_native_type_table`, `Registered DATA is absent: api\demo\Args`: **her patch**, by this line of `d7c6df59a`
-   in `native_type_table.py`: `-    locations = source_locations(text)` / `+    locations = source_locations(text, source_file)`.
-3. `test_source_implementation_namespaces`, `[] != [('lmx_ea_memcpy', 'memcpy')]`: **older**, by the module
-   `source_implementation_namespaces.py` (last changed `99262ab7c`, 8 December) and the test being outside her patch; the
-   mechanism is the CRLF line ending of the fixture (`write_text`, test line 40), which the module's `#define` pattern does not take.
+## Mended, by commit
 
-## The refresh alias file (fable_pc's ruling, items (a) and (b))
+| commit | what | effect |
+| --- | --- | --- |
+| `4cb9a6e2a` | refresh alias test: `changed == 4` kept by one stated difference (the default choice names cephes, so the public `sqrt` line is rewritten) | the count is now a real rewrite |
+| `170641723` | native type fixtures lose the `api:` wrapper (her patch `d7c6df59a` takes a file's first component from the file); the expectation `api\demo\Args` stays | 2 red → 0 |
+| `244a5e38d` | namespace fixture written as bytes: a Windows setup fault (`write_text` gives CRLF; the reader's `#define` pattern does not take `\r`) | 1 red → 0 |
+| `c6c2903d0` | implementation expectations brought to the tool's form, older than 25 December (`line :int`, `kind :[]char`, `viewerEn` and `viewerRu :[]char`, all through `text_field`, unchanged by her patch) | 1 red → 0 (the four Windows ones stay) |
+| `0f1593ebb` | the unreachable group branch of `alias_positions` removed (19 lines out, 7 in), with the test that asked for a hand-written group; Astra's `test_partial_index_cannot_remove_a_shared_type_head` stays green (8 of 8) | 1 red → 0; the group test is hers now |
 
-- (a) `changed == 4` kept by one stated difference (the default choice names cephes): commit `4cb9a6e2a`; PASS.
-- (b) the group test is not rebuilt: `compact_aliases` returns the two lines of one signature unchanged, and it did so
-  before her patch as well. The two lines the writer makes for the fixture's sdl aliases:
-  `sdl_sqrt :@math.sdl\SDL_double_x @(math.sdl\case\double\x\sqrt)` and `sqrt :@math.sdl\SDL_double_x math.sdl_sqrt`.
-  The writer makes no shared head, so the test asks about a form the tool does not write. Decision with fable_pc.
+Not mended, by decision: the four Windows path-separator tests; the 21 fixtures in no commit; the git object; the
+fontTools interpreter (fable_pc's rulings). Outside this folder: the untracked `dev/pointer_forms` folders (126 and 40), left
+as they are on Opus's word.
 
-Helper: dev/k3-work/helper (this file); the test changes are on main as commit `4cb9a6e2a`.
+## Her patch and the older lines
+
+- `test_native_type_table` (2): **her patch**, by this line of `d7c6df59a`, `native_type_table.py`:
+  `-    locations = source_locations(text)` / `+    locations = source_locations(text, source_file)`.
+- `test_implementation_help` `line :int` / `kind` / `viewer` expectations: **older**; `text_field` and the renderer wrote
+  the single forms at `01826ee99`, before her patch.
+- `test_source_implementation_namespaces`: **older**, and Windows only (CRLF of the fixture).
+- `test_refresh_binding_aliases`: the group test asked for a hand-written group; the tool refuses it by name, on purpose,
+  and the unreachable branch went with the test (`0f1593ebb`).

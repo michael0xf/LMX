@@ -1,5 +1,21 @@
 # Methods nobody calls: kernel 214 → kernel 216 (helper, 25 December 2026)
 
+## Rule for the next removal (Opus's ask, five lines)
+
+1. Remove a method only when no caller remains in the tool (as a call, as a quoted name, as `object\method(`) and none in kernel-3 tests, programs, lmx-dev/libraries and docs/runtime_server; finder's four-column table is the check.
+2. A refusal names the form where the translator stopped, not always the missing method: find the guilty row by putting methods back (`apply_all.py`, skip arguments), never by the name alone.
+3. Remove on a COPY of the tree (`apply20.py`, or `apply_all.py` with `remove_methods.py`), never on the shared checkout; equal generations alone do not prove a removal.
+4. A candidate is judged on its own tree with its own tool: the sharp cases first, then the whole table (`acceptance_by_tool_wsl.sh` with no case list) through `room_wsl_q.sh`, only when Opus calls it.
+5. The patch stays in your folder until Opus publishes the kernel commit; a helper never pushes a kernel tree.
+
+## Judgement of the twenty candidates (25 December, 14:50)
+
+- Base: kernel 216 without removals (Opus's `/tmp/k3-tree-opus-t240`). The twenty candidate removals (`apply20.py`) applied to a copy, `/tmp/k3-helper-217/cand20`: 13 files, 20 blocks.
+- Generations of the copy: GENERATIONS EQUAL (product 3 equal to product 2; `b/3` and `b/4` identical).
+- The twenty sharp cases (the 20 REFUSED lines of the t241 trial) on the copy with its own tool (`b/3`): 20 of 20 PASS; 0 refused, 0 not built by TinyCC. `deadline_expiry` expects the abort (exit 134) and passes.
+- The whole table is not run: Opus's call, after the evening go.
+- Status: the twenty remain a proposal for 217 until the whole table passes.
+
 > **STATUS: WITHDRAWN. Do not lay any patch from this folder.** The 46 removals were checked only by generations,
 > and equal generations show only that the TOOL does not call a method. The kernel's text goes into every PROGRAM,
 > and the programs, tests and forms the translator writes for them call methods the tool never needs.
@@ -14,8 +30,8 @@
 > lmx-dev/libraries and docs/runtime_server; (3) its name not written as text in the translator; (4) a whole acceptance
 > table green without it. Finder's four-column check (RIGHT-LIST-CHECK-20261225.tsv): 21 rows are clean on all four
 > columns; `watch` is one of them and is refused by the trial, so 20 remain candidates: rows 13, 15, 17, 27, 29, 40, 41,
-> 42, 52, 56, 57, 58, 59, 69, 80, 83, 95, 97, 98, 100. Condition (4) is not yet run on them. Until a list passes (4),
-> the MANIFEST and both patches are a proposal, not a removal.
+> 42, 52, 56, 57, 58, 59, 69, 80, 83, 95, 97, 98, 100. Condition (4) for the sharp twenty passes on their own tree (20 of 20, below); the whole table is not run yet.
+> Until the whole table passes, the twenty are a proposal, not a removal.
 
 Base: kernel 214, commit 94b9d978d. Source of the candidates: finder's sweep
 (dev/k3-work/finder/UNCALLED-214-REFS-20261225.tsv, 96 rows: 77 NO-REF, 19 REF; the file column

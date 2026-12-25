@@ -14,3 +14,7 @@ words naming a fault of the classification. Rows: ../start3/tests (root_scope, r
 
 Added after 216 (Opus's service was whole by one false doubt): the taking of the graph that the walk writes for an entry asks nothing
 (state\entry_taking; a program's own call of it asks). The scope-sign doubt is removed (the form is not written). Rows: ../start3/ACCEPTANCE-ROWS.tsv.
+
+16:37, over db1799ad2 (216): generations equal; 89 of 89 rows (every row that hands a method by its address, and the new ones); own 44, whole 39,
+own not PASS 0; the classes asked by rows right (callback_graph and callback_foreign own; root_running whole; door_road own, words). Files here are 216's
+plus walk/unit/layout of this change.

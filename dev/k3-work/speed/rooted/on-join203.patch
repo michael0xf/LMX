@@ -1,0 +1,41 @@
+diff --git lmx-dev/kernel-3/kernel/walk.lm2 lmx-dev/kernel-3/kernel/walk.lm2
+index 8f0d5bf..0e00770 100644
+--- lmx-dev/kernel-3/kernel/walk.lm2
++++ lmx-dev/kernel-3/kernel/walk.lm2
+@@ -5779,6 +5779,25 @@ immutable:
+                 made\ready := 1
+                 return: made
+         ---
++        state_container_name_to_int:
++            state :@WalkState
++            container :@KernelLmx
++            name :@KernelLmx
++            return: int
++            # 1 where the index of the names of container has no entry of name: no group of that name stands in it, under its modifiers too, and a search of its cells
++            # would find none (an `import` of a package of the kernel asks the root for a word that it never holds, at every name that is looked up). 0 where there is
++            # an entry, or no index
++            absent:
++                index :@ScopeIndex Walk\state_container_to_ref_index\get(state container 1)
++                if: index = 0
++                    return: 0
++                entry :size_t index\heads[((cast: (size_t) (cast: (uintptr_t) name)) >> 4U) & (index\buckets - 1U)]
++                while: entry != 0U
++                    if: index\keys[entry - 1U] = (cast: (@) name)
++                        return: 0
++                    entry := index\next[entry - 1U]
++                return: 1
++        ---
+         state_container_limit_into_to_int:
+             state :@WalkState
+             container :@KernelLmx
+@@ -11312,7 +11331,9 @@ immutable:
+                         top := top\parent
+                     if: top = 0
+                         return: 0
+-                    slot_here :@@ Walk\arena_named_to_ref_ref\found(arena top source)
++                    slot_here :@@ 0
++                    if: Walk\state_container_name_to_int\absent(state top source) = 0
++                        slot_here := Walk\arena_named_to_ref_ref\found(arena top source)
+                     # a parsed source that sys.translate looks at stands apart from the program's graph: what it imports of its own is looked for there second
+                     if: slot_here = 0 && state\code_root != 0 && state\code_root\parent != 0
+                         slot_here := Walk\arena_named_to_ref_ref\found(arena state\code_root source)

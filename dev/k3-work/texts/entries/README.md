@@ -11,18 +11,20 @@ C, or machine code, calls a method by its address. Where the method reads the gr
    - the Thread has a graph of its own (`sys.thread`): not written yet, for the machine code reads by the places of the program's root. The question is asked of the graph (`arena\program_graph`, set at the start), never whether the Thread is the first.
 
 ## What stays refused
-`method_ref_hidden`: a method that writes the INPUTS of the method that calls C. I had let the entry make those places for any signature and took it back: `calls := calls + 1` then went to the graph's cell, while the same method called directly writes the caller's own; the program built and gave another number in silence (`refused_callback_hidden`). fable_pc, 25 December, by 17.2, 17.3 and 17.3.2: it stays refused, for the owner may be active and machine code cannot find its frame. For the two general signatures no owner can be active (a new lane), so the entry is right to exist; but what it hands must be a place of the call's own, filled by the usual sources, and never the cell of the graph: only a path written with `\` writes the graph. That is the next part, after the count of who leans on it (dev/k3-work/mac-finder/entries-hidden.md).
+`method_ref_hidden`: a method that writes the INPUTS of the method that calls C. I had let the entry make those places for any signature and took it back: `calls := calls + 1` was lost, while the same method called directly writes the caller's own; the program built and gave another number in silence (`refused_callback_hidden`). fable_pc, 25 December, by 17.2, 17.3 and 17.3.2: it stays refused, for the owner may be active and machine code cannot find its frame.
+
+For the two general signatures no owner can be active, so their entry is right to exist, and a bare name gets a place of the call's own. **I had said that such a write goes to the cell of the graph: that was wrong, I had not looked.** The entry passes the places as for a foreign owner, and those are copies since fifth's percall. `entry_own_place`: called twice, 6 and 6, the cell stays 5; `entry_own_seen`: only the path wrote the graph. Nothing is to be built.
 
 ## How
 - `walk.lm2` writes after the name of a method whose address is taken its usual mark and then a second one, with the entry's name; `unit.lm2` keeps the one that is due, after the closure over what is written. When all is written, the methods addressed that read the graph get their entries, which may put more on the work list.
 - A method that the running tool's own C holds (kernel/splice.lm2) has no numbered mark, and none is added: found on the MCP server, not on the tests.
 
 ## Files
-`apply.py KERNELFOLDER` lays it by words: layout, native_thunks, interpreter, stub, calls, walk, unit. Four rows in ACCEPTANCE-ROWS.tsv.
+`apply.py KERNELFOLDER` lays it by words: layout, native_thunks, interpreter, stub, calls, walk, unit. Six rows in ACCEPTANCE-ROWS.tsv.
 
 ## Checked, before the proof
 - The four tests, compiled: 0, 16 by words, 7 with no entry in its C, refused. By the interpreter: `callback_graph` 0, `callback_foreign` 16 by the same words; `callback_plain` is refused there for another cause (`c.pthread_t`).
 - The MCP server in its form of this morning (the input `letter` left out), which 212 refused: builds, three entries, its own check.sh ends 0.
 - NOT run: the stop in a Thread made by `sys.thread`. By reading, the interpreter refuses earlier, for the copied method has no row.
 
-PROOF (RP22, macOS, 25 December, over 213, 6487dcdc4, by the short way): generations equal, C a50655924a84d987; 264 cases asked, 264 passed. The C of main differs from that by 213 in nothing but the field `address` of the rows (one line of the struct, one value a row: taken off, the two are equal); its text is the same.
+PROOF (RP22, macOS, 25 December, over 213, 6487dcdc4, by the short way): generations equal, C a50655924a84d987; 264 cases asked, 264 passed (`entry_own_place` and `entry_own_seen` came after it and ran by themselves: 153 and 65). The C of main differs from that by 213 in nothing but the field `address` of the rows (one line of the struct, one value a row: taken off, the two are equal); its text is the same.

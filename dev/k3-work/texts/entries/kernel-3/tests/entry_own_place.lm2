@@ -1,0 +1,22 @@
+# a method of a general signature called by its address has no active owner: a bare name gets a place of the call's own, filled from the graph (LMX_semantics 17.2, 17.3.2), and the graph's cell is
+# written only by a path
+EntryOwnPlaceData:
+    x :int 1
+EntryOwnPlace:
+    import: @layout
+    calls :int 5
+    seen :int 0
+    lexical:
+        lexical :@KernelLmx
+        return: int
+        bump:
+            calls := calls + 1
+            EntryOwnPlace\seen := calls
+            return: calls
+    return: int
+    run:
+        entry :@Calls\Host @(lexical\bump)
+        first :int entry(@EntryOwnPlaceData)
+        second :int entry(@EntryOwnPlaceData)
+        return: first * 100 + second * 10 + EntryOwnPlace\calls
+end: EntryOwnPlace

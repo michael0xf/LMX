@@ -1,0 +1,9 @@
+Calc:
+    return: int
+    one:
+        return: 7
+---
+main:
+    return: int
+    run:
+        return: Calc\one()

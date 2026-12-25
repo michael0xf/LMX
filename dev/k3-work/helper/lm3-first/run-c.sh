@@ -6,7 +6,7 @@
 C=${1:?the case folder name, for example case-lm3c}
 shift
 [ $# -ge 1 ] || { echo "usage: run-c.sh CASE NAME..." >&2; exit 2; }
-P=/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/lm3-first/probes/c
+P=${PROBES:-/mnt/c/Nyasha_Planet/LMX/dev/k3-work/helper/lm3-first/probes/c}
 ROOT=/tmp/k3-helper-lm3-217-20261225-190030
 BIN=$ROOT/$C/product/lmx
 [ -x "$BIN" ] || { echo "no built runner: $BIN" >&2; exit 2; }

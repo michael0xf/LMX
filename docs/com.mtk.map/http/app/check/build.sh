@@ -1,6 +1,7 @@
 #!/bin/sh
 # Builds the http check application: build.sh TOOL OUT, TOOL an LMX tool of this machine, OUT a new folder. The C compiler is $CC (tcc where it is not named),
 # ATOMIC the atomic library where the target needs one; TARGET=win takes the Windows rows from another machine, with a win32 compiler in CC. The product is OUT/product/lmx.
+# Another application over the package: MODULES its modules and PROGRAM its program, paths from the root of the checkout.
 set -u
 [ $# = 2 ] || { echo "build.sh TOOL OUT" >&2; exit 2; }
 TOOL=$(cd "$(dirname "$1")" && pwd)/$(basename "$1") || exit 2
@@ -9,8 +10,11 @@ mkdir -p "$2/src/modules" "$2/product" || exit 2
 OUT=$(cd "$2" && pwd)
 ROOT=$(cd "$(dirname "$0")/../../../../.." && pwd)
 APP=$ROOT/docs/com.mtk.map/http/app
-cp "$APP/http.lm2" "$APP/check/site.lm2" "$OUT/src/modules/" || exit 2
-(cd "$OUT" && "$TOOL" "$APP/check/recipe.lm2" "$OUT/src" "$APP/check/program.lm2" "$OUT/product") > "$OUT/tool.out" 2>&1 || { tail -n 5 "$OUT/tool.out"; exit 3; }
+cp "$APP/http.lm2" "$OUT/src/modules/" || exit 2
+for module in ${MODULES:-docs/com.mtk.map/http/app/check/site.lm2}; do
+    cp "$ROOT/$module" "$OUT/src/modules/" || exit 2
+done
+(cd "$OUT" && "$TOOL" "$APP/check/recipe.lm2" "$OUT/src" "$ROOT/${PROGRAM:-docs/com.mtk.map/http/app/check/program.lm2}" "$OUT/product") > "$OUT/tool.out" 2>&1 || { tail -n 5 "$OUT/tool.out"; exit 3; }
 [ "${TARGET:-}" != win ] || uname() { printf 'MINGW\n'; }
 . "$ROOT/tools/lmx_dev/target_row.sh"
 . "$ROOT/tools/lmx_dev/packages.sh"

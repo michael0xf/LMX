@@ -15,8 +15,8 @@ echo 'MapProbe.run()' > "$out/program.lm2"
 cd "$out"
 "$tool" "$here/../app/check/recipe.lm2" "$out/src" "$out/program.lm2" "$out/out"
 . "$root/tools/lmx_dev/target_row.sh"
-lmx_target "$(dirname "$tool")/lmx.build" ""
-compiler=${CC:-gcc}
-"$compiler" $CFLAGS -O0 -o "$out/out/lmx" "$out/out/lmx.c" $LIBS
+lmx_target "$(dirname "$tool")/lmx.build" "${ATOMIC:-}"
+compiler=${CC:-tcc}
+$compiler $CFLAGS -O0 -o "$out/out/lmx" "$out/out/lmx.c" $LIBS
 "$out/out/lmx"
 echo "Mix owner, pages and cursors OK"

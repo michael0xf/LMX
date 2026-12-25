@@ -175,6 +175,8 @@ MapPages:
                 reason :@char
                 MapFailure:
                     return: 0
+            # both ways above return already; TinyCC sees the end of the function as reachable and asks for a value there
+            return: 0
     storage:
         close:
             page :@Page MapTypes\Pool\pages

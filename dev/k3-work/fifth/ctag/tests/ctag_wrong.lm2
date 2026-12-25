@@ -1,0 +1,17 @@
+# a field stated of a wrong TYPE is refused by the C compiler: `tm_year` is an int, not a pointer
+include: "<stddef.h>"
+include: "<time.h>"
+
+layout:
+    tm:
+        foreign: "<time.h>" "struct tm"
+        tm_year :@char
+---
+CTagWrong:
+    import: @layout
+    return: int
+    run:
+        t :c.tm sys.c\zero(c.tm)
+        p :@char t\tm_year
+        return: (cast: (int) (p = 0))
+end: CTagWrong

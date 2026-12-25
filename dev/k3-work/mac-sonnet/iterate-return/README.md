@@ -1,6 +1,6 @@
 # iterate-return: how a piece handed to an input ends
 
-**Proven on Linux by opus** (25 December): 109 of 109, with `interpreter_check`, `piece_call` and 89 programs of the books. The proof on macOS (generations and the count over 212) is running. `apply.py KERNELFOLDER` lays over 212 (`222390610`); it changes `layout.lm2`, `interpreter.lm2` and adds rows to `tests/interpreter_check.lm2`. It keeps the line ends of the files it changes.
+**Proven** (25 December). Linux, opus: 109 of 109, with `interpreter_check`, `piece_call` and 89 programs of the books. macOS, over 212: generations equal, `interpreter_check` without a failure, the C and text of main the same, 168 rows of the count with no wrong value (136 the table's answer, `piece_call` among them), kernel-method calls 2478965054 → 2484142407 (+0.2 %, Mac tcc). `apply.py KERNELFOLDER` lays over 212 (`222390610`); it changes `layout.lm2`, `interpreter.lm2` and adds rows to `tests/interpreter_check.lm2`. It keeps the line ends of the files it changes.
 
 Rule: the author, 24 December, and `dev/k3-actors/fable/ITERATE-SUPPLIED-CODE-20261224.md`, «How a piece ends».
 

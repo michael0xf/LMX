@@ -36,6 +36,10 @@ Refused by adjacency still: `x@y`, `a*@b`, `a *b`, `(a)-b`, `p\- f`, `p\ -f`. A 
 
 Of the 43 rows that «name a pair», 38 are a bracket, a quote or a mark left open, a word with no boundary, or the parts of `?:`: the rule is the book's own and none depends on which two signs meet. Five named a pair: `\\`, `\@`, `@\`, the dot before a backquote, the sign glued on both sides. All five are gone.
 
+## Proof, 24 December, macOS, over the files of 204 (901f5c563)
+
+Generations equal, C b017e3b0d76302eb. 163 cases, 160 passed. The three red are not of this part: walk_check holds the record path_address, which opus has taken out of 204; real_places wants a package that main's acceptance does not know; pointer_field is refused by the finished tool of 59632aa69 over clean main as well, on the Mac (given to mac-sonnet). The C of the kernel by a tool without this part, clean: to be compared when 204 is published.
+
 ## To do
 
 1. The walk and the interpreter: `p\@f` answers what `p\(@f)` answers. Today both are refused with 15, by different words (call_method against path_noname): the step `@f` is taken for a call.

@@ -1,0 +1,2 @@
+interpreter_store_table	interpreter_store_table.lm2	InterpreterStoreTable\run	0	a store into a place asks the conversion table, as the translator does
+interpreter_required	interpreter_required.lm2	InterpreterRequired\run	0	a required input that no actual supplies is refused at the call, before the body

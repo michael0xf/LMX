@@ -1,4 +1,4 @@
-# apply.py KERNELFOLDER, interpreter.lm2, over 216 (db1799ad2a). NOT PROVEN yet.
+# apply.py KERNELFOLDER, interpreter.lm2, over 217 (9685b27632). NOT PROVEN yet.
 # `T :lmx` of a call is the common TYPE of the arguments at all the group's inputs of the TYPE T, as the translator has it: the typed arguments' (C's common TYPE of two
 # machine numbers), else the written numbers' (LMX_semantics, the operator forms: «It infers a common type from the available operands using the usual rules, including
 # literal conversions»; :448 «under the common operation-type rules»). The interpreter took each input's own, and the first argument's for a block `T: a b c`.

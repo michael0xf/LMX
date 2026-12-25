@@ -4,7 +4,33 @@ LMX Commander is a two-panel file manager with a command line. To copy a file, o
 
 The panel containing the list cursor is the *current panel*. **Tab** moves the cursor to the other panel. Pressing **F5** now copies in the opposite direction. **Ctrl+U** exchanges the panels, including their contents and navigation histories.
 
-[API for agents](agents.en.md) · [HTTP service example](#service)
+[API for agents](agents.en.md) · [Using the terminal](#native) · [HTTP service example](#service)
+
+<a id="native"></a>
+## Using the Linux terminal
+
+Start `lmx_commander` in a UTF-8 terminal. The [build](../docs/com.mtk.map/lmx_commander/native/README.md) produces an executable and its program graph, `lmx_commander.lmx`. Keep the two files together. To select the initial directories, set both paths at launch.
+
+```sh
+LMX_LEFT="$PWD" LMX_RIGHT="$PWD/docs" ./lmx_commander
+```
+
+In this example the panels show `Left` and `Right`. The cursor is on `заказ.lmx`. Press **F5**. A prompt appears in the middle of the [screen](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/copy.txt).
+
+```text
+
+Keyboard  COPY
+/demo/Left/заказ.lmx
+/demo/Right/заказ.lmx
+```
+
+Check both names. Press **Y** to start copying or **Esc** to cancel. If a path is cut off, enlarge the terminal. On error, correct the cause and press **R** to retry or **S** to skip the current entry. Commander lists skipped entries when the operation ends.
+
+When moving a directory across volumes, choose **C** and confirm the copy. Compare the two trees. To remove the original, select it, press **F8** and confirm deletion separately.
+
+When a [connected agent](../docs/com.mtk.map/lmx_commander/native/API.md) proposes a copy, the first line reads `Agent` in place of `Keyboard`. An empty request returns the interface description. The agent can read the directory listings, select a panel and position the cursor. Confirmation requires a keystroke in the terminal.
+
+The following sections show both the graphical window and excerpts from the terminal. The [Commander document](#document) defines the menus in both views.
 
 <a id="screen"></a>
 ## Screen and menus
@@ -42,6 +68,16 @@ Suppose you need to copy the directory `src` and all its contents except `src/tm
 
 Choose **Selections** from the panel menu. The list shows selected [paths](reading/files-paths.en.md#reading-content) and exclusions. You can change an individual mark, clear all marks or perform an operation on the entire group. **F5** copies the whole group regardless of the position of the cursor in this list. In this example the copy of `a.txt` will be at `src/tmp/a.txt` under the destination directory. The other files in `tmp` will be omitted.
 
+In the terminal press **Alt+M** to open the [current selection](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/collection.txt). A plus sign marks an included path and a minus sign marks an exception. Here `again` is the only file copied from `tree/a`. Use **↑** and **↓** in the [confirmation prompt](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/group.txt) to inspect each path.
+
+```text
+Выделения                                       /demo/Right
+  1 +/demo/Left/tree                              1 /..
+  2 +/demo/Left/tree/a/again                      2 *other
+  3 +/demo/Left/single
+  4 -/demo/Left/tree/a
+```
+
 <a id="view"></a>
 ## Viewing and searching
 
@@ -58,6 +94,20 @@ The **all** button extends the search to documents in the histories of both pane
 The header of each panel records the navigation history, including menu choices. **Ctrl+B** goes back one step and **Ctrl+F** goes forward. After a step back, the later entries remain available in a lighter colour. Opening a different document from that point replaces the rest of the path.
 
 [![After returning to the directory, reply.lmx remains in the panel header.](../docs/com.mtk.map/lmx_commander/lmx-commander-history.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-history.png)
+
+### Editing in the terminal
+
+Press **F3** to open the [order file](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/view.txt). Press **F3** again to use the full width. Return to the file list and press **F4**. Type `# Тест` and press **Enter**. The asterisk in the [editor title](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/edit.txt) marks unsaved changes.
+
+```text
+/demo/Left                                      Edit *  /demo/Left/order.lmx
+  1 /..                                             1 # Тест
+  2  order.lmx                                      2 order:
+                                                    3     id: "A17"
+                                                    4     city: "Киев"
+```
+
+**F2** asks for confirmation before writing. If another program has changed the file on disk, press **A** and enter a new name for your copy. Relative names start in the original file’s directory. **Esc** closes the editor. Commander asks before discarding unsaved changes.
 
 <a id="terminal"></a>
 ## Command line and terminals
@@ -77,6 +127,16 @@ A program that controls its own screen and cursor runs in a separate terminal. W
 To try a separate terminal, choose **Tools → Processes → Terminal · cat -n**. Type two lines, pressing **Enter** after each one. The terminal echoes the input and the program prints each line with its number.
 
 [![The cat program numbers two lines in its own terminal.](../docs/com.mtk.map/lmx_commander/lmx-commander-child.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-child.png)
+
+In the terminal type `pty cat -n` and press **Enter**. Type `A17` and press **Enter** again. The [process screen](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/pty.txt) shows your input followed by the numbered response.
+
+```text
+cat -n
+A17
+     1  A17
+```
+
+Press **Ctrl+O**, then **Alt+T**. Select `cat -n` from the [sessions list](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/sessions.txt). Press **Ctrl+D** at the beginning of a line to finish.
 
 <a id="bookmarks"></a>
 ## Bookmarks and switching programs
@@ -98,6 +158,8 @@ Select a panel and press **Alt+Y** or click **Tools** on the top row. Move the c
 
 ### Applications
 
+In the [terminal list](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/applications.txt), the name of a Linux launcher is followed by its icon name in brackets. **Enter** displays the launcher details without executing its `Exec` field.
+
 Built-in applications come first, followed by shortcuts from the computer. Each entry has an icon and a name. Press **Enter** on a built-in program to open it in the same panel. On a system shortcut, **Enter** displays the application details.
 
 The illustration shows Linux application icons below the built-in programs. To find an application in a long list, type part of its name in the search box.
@@ -105,6 +167,8 @@ The illustration shows Linux application icons below the built-in programs. To f
 [![Internal commands and Linux applications with their icons.](../docs/com.mtk.map/lmx_commander/lmx-commander-apps.png)](../docs/com.mtk.map/lmx_commander/lmx-commander-apps.png)
 
 ### Calculator
+
+Enter `0.1+0.2` and press **Enter**. The [panel title](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/calculator.txt) shows `0.3`. Select the first row, append `+2` and press **Enter** again to get `2.3`.
 
 Leave the application list on the left. On the right choose **Tools → Calculator**. Suppose two items cost 120 and 80 and delivery adds 15 percent. Enter `(120+80)*1.15` and press **Enter**. The right panel shows the total including delivery.
 
@@ -114,7 +178,13 @@ Choose **Continue with result** to use the total in the next calculation. To cor
 
 ### MP3 player
 
-Choose **Tools → MP3 player → Open directory**. The player starts with the first MP3 file and continues in filename order. It skips subdirectories. To start at a different track, move the cursor to it and press **Enter**.
+In the terminal, open the directory of recordings, press **Alt+Y** and choose **MP3-плеер**. Select a track and press **Enter**. The playback controls appear at the bottom of the [panel](https://github.com/michael0xf/LMX/blob/main/docs/com.mtk.map/lmx_commander/native/tests/frames/player.txt). Press **Space** to pause or **Ctrl+X** to stop.
+
+```text
+= 2.mp3                 [*----------] 0:00/0:06
+```
+
+In the graphical window, choose **Tools → MP3 player → Open directory**. The player starts with the first MP3 file and continues in filename order. It skips subdirectories. To start at a different track, move the cursor to it and press **Enter**.
 
 One control line above the list shows the filename, position slider, elapsed time and total duration. In the illustration, 12 seconds of a 30-second track have elapsed.
 

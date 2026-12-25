@@ -1,6 +1,6 @@
 # SCRIPTS-QUEUE-20261225 — head (finder, main f33842456 at the pull; read only)
 
-Scope: every script tracked on main outside lmx-dev/old, third_party, dev/ and steps/ (647 files: 517 Python, 64 mjs, 40 sh, 24 js... see below). dev/ and steps/ are counted in the SCRIPTS-TO-LM3 list only.
+Scope: every script tracked on main outside lmx-dev/old, third_party, dev/ and steps/ (647 files: 517 py, 64 mjs, 40 sh, 9 ps1, 7 ts, 6 js, 4 bat). dev/ and steps/ are counted in the SCRIPTS-TO-LM3 list only.
 
 | class | Python (517) | all languages (647) | meaning |
 |---|---|---|---|
@@ -12,7 +12,7 @@ Scope: every script tracked on main outside lmx-dev/old, third_party, dev/ and s
 | LIVE-NOT-PYTHON | 0 | 25 | live, not Python (sh, mjs, js, bat, ps1, ts) — outside the Python rule |
 | NOT-RUN | 346 | 413 | no living caller found: the list for the author's word, SCRIPTS-NOT-RUN-20261225.tsv |
 
-Live Python in total: 67 (EXCEPTION 1 + LMX-DONE 4 + LIVE-FIRST 3 + LIVE-REST 59). Of the 59 LIVE-REST, 13 are reached through tools/lmx_dev (the MCP service, via .mcp.json → start.sh → entry.py).
+Live Python in total: 67 (EXCEPTION 1 + LMX-DONE 4 + LIVE-FIRST 3 + LIVE-REST 59). The MCP service (.mcp.json → tools/lmx_dev/start.sh → entry.py) is the chain of the lmx-dev Python files.
 
 Method (what "live" means here):
 - Roots: AGENTS.md, AGENT_RULES.md, READ.ME, to_*.md, steps/current*.md, .github/workflows, .mcp.json, check.sh / build.sh of the folders, top-level tools/ files, tools/lmx_dev/start.sh, html/*.js and *.html.

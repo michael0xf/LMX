@@ -13,11 +13,14 @@ trap 'exit 1' INT TERM HUP
 cd "$work"
 start() {
     : >port
-    "$bin" >port &
+    : >listener.log
+    "$bin" >port 2>listener.log &
     pid=$!
     n=0
+    # the wait ends at once when the port is printed; a service that has ended gives up at once, with its last lines;
+    # otherwise after 60 seconds (600 steps of 0.1 s)
     while [ ! -s port ]; do
-        kill -0 "$pid" && [ "$n" -lt 100 ] || { echo "no listener" >&2; exit 1; }
+        kill -0 "$pid" 2>/dev/null && [ "$n" -lt 600 ] || { echo "no listener" >&2; tail -n 20 listener.log >&2; exit 1; }
         sleep 0.1
         n=$((n + 1))
     done

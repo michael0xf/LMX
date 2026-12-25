@@ -63,3 +63,25 @@ passed it, it is unjudged. (Coming: a package becomes one root cell, the author'
      call, so the program's method inherits it through the closure and the product is whole.
   3. What a method's DECLARATIONS ask is that method's own (`state\declarations_of`): they are walked with no call recorded (`writing` 0), and used to
      land on the root, which made a product whole whichever method it was. This moves products in one direction only, towards own; the table judges it.
+
+## The doubt by a read (fable_pc's ruling, 25 December; replaces «a path ending in the word graph»)
+The rule «reaches a HOLDER of the root value» is an identity; the word was its stand-in, and by it 89 products and the LMX Commander were whole for a
+METHOD named graph and for a letter's graph. In the code:
+1. A part of a path that is a Frame is a call (`Builder\arena_root\graph(…)`): the head of a call reads no field.
+2. A read of `graph` is doubt unless the walk knows the record holds no running root: a Structure of the program, or `MessageFields` (by the pointer's
+   TYPE). `ThreadFields`, `KernelContext`, and a record the walk does not know stay doubt. A read of `program_graph` or `own_top` is doubt.
+3. A program's own call of a getter is whole by the closure over the calls (the callee reads the field), as before.
+
+The fields that hold the running root (finder, dev/k3-work/finder/ROOT-FIELDS-20261225.tsv, checked by reading; a closure by the field's NAME is no use:
+it grows to 333 fields, `graph` being a field of three records):
+| record | field | the line that puts the root there |
+|---|---|---|
+| KernelArena | program_graph | stub.lm2:389 |
+| ThreadFields (the cell MessageFields.graph views) | graph | message.lm2:109, from stub.lm2:325 |
+| KernelContext | graph | thread.lm2:884 |
+| InterpreterState | own_top | interpreter.lm2:8480 (the getter) |
+| a Structure selected by sys.translate | parent | translator.lm2:485 (kernel reads of `parent` are not doubt, as before) |
+No line puts the running root into a letter: MessageFields.graph of a letter is not on the list.
+
+THE THREE NUMBERS (25 December, the whole table over 217 + this rule): products whole in 217: 280; of them own now (changed side): 29; alike with their
+whole run (verdict, stdout, stderr): 29; not alike: 0. Own 627, whole 245, own not PASS 0 (own_judge.sh); no product changed side towards whole.

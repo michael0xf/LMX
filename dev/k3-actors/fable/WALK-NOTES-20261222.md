@@ -1490,3 +1490,23 @@ the running program and a restored one alike; a path bound by the activation sta
 code made before the edit stays until an explicit compilation and `endturn` (:3365). Open between mac-opus and me:
 when the interpreter binds (at the activation's entry, or when first reached as :1548 says); the case is rewritten
 to what is specified if it is the second.
+
+**Section 38, the author's next sentence (25 Dec, my chat, word for word):** «поскольку у тебя в примере все
+присваивания были не в кадре а в грфе то каким образом может toLmx сохранять что-то иное?» He reads the example's
+stores as stores into the graph. Withdrawn, mine: «the guide's `destination` lives only in the frame».
+
+**His three sentences together** (the name is the record's; a written path stays bound to its slot; only the
+frame and the graph, and `sys.toLmx` saves the graph) need the binding of a path IN the graph, coming back through
+the text. The book: grammar 6.1 «`S\field\method(args)` is retained as one LMX Structure headed `\`. Ordinary slots
+of its `storage` contain pointers»; 15.3.3 (:3012) «The graph holds interned name bytes; an earlier spelling can
+be recovered only from retained source text»; the author, 30 Nov: «NAME вы ищете только при печати lmx текста,
+_оно не ключ_». (D, not yet said back by him:) a step of a written path is a reference to a place, bound when the
+graph is built; `sys.toLmx` prints it by the name the place has now (after the slot copy `destination\(0)y`); the
+restored program selects the same slot.
+
+**The fault** is that our kernel keeps a step as a spelled name which the translator, the interpreter and the
+Writer each look up again: hence compiled against interpreted on view_slots (mac-opus: for a method entered after
+the store, 22 compiled, a refusal interpreted) and my wrong sentence to him. The same missing piece as on 24 Dec:
+one owner of the resolution of a reference atom, the grouper, at the build. Asked of finder: how a path's steps
+lie in the graph today and who resolves them (dev/k3-work/finder/path-steps). Owed by me: a page for Opus. Held:
+mac-opus's binding (both forms), view_slots. The guide patch may land.

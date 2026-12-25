@@ -1,0 +1,7 @@
+# fifth, 25 December: rows of share 3 slice 2 (own or whole). The tests are in start3/tests -> lmx-dev/kernel-3/tests.
+# note `whole:` / `own:` — own_judge.sh asks that class of the product; `says=WORDS;` — the words asked in run.err.
+root_scope	root_scope.lm2	RootScope\run	refused:15	today the walk refuses `\` as a value (form not written); when it is written this row must answer 0 and be `whole:`
+root_kept	root_kept.lm2	RootKept\run	refused:15	today the walk refuses `\` as a value (form not written); when it is written this row must answer 0 and be `whole:`
+root_climb	root_climb.lm2	RootClimb\run	0	whole: a climb by the member `parent`
+root_parent_call	root_parent_call.lm2	RootParentCall\run	0	whole: the word `parent(x)`
+door_road	door_road.lm2	DoorRoad\run	abort	own: says=fault of the classification; a door set through the address of the member stops by words

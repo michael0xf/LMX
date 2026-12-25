@@ -1,0 +1,44 @@
+# number	program	verdict	title	the book's place (html anchor)	located by	quote the book gives	interpreter row in COUNT-208 (name, the interpreter, words)
+7	g007	yes	1.3 Numbers	html/LMX_grammar.en.md#numbers	quote	Numeric literals use the ANSI C/C99 model	none
+8	g008	yes	1.4.1 Ordinary quotes	html/LMX_grammar.en.md#c-strings	quote	follow C99	none
+9	g009	yes	1.4.1 Ordinary quotes	html/LMX_grammar.en.md#c-strings	quote	A backslash immediately followed by a physical line ending splices that ending out of the value	none
+11	g011	yes	1.4.2 Multiline quoted text	html/LMX_grammar.en.md#raw-quotes	quote	the value is `hello`	none
+12	g012	yes	1.4.2 Multiline quoted text	html/LMX_grammar.en.md#raw-quotes	quote	The values are `a""""b` and `a''''''b`	none
+13	g013	yes	1.4.2 Multiline quoted text	html/LMX_grammar.en.md#raw-quotes	quote	To begin the text with quotes of the same kind, choose a different delimiter	none
+14	g014	yes	1.4.2 Multiline quoted text	html/LMX_grammar.en.md#raw-quotes	quote	with N = 3 spanning several lines	none
+15	g015	yes	1.4.3 Block text	html/LMX_grammar.en.md#block-text	quote	The value is `line one`, a line break and `line two`	none
+16	g016	yes	1.4.3 Block text	html/LMX_grammar.en.md#block-text	quote	The value contains the lines `===` and `====`	none
+24	g024	yes		not located	not located	`g024` (`Point\x`, `Point\y`) → значение	none
+30	g030	yes	2.6.2 Optional semantic end	html/LMX_grammar.en.md#close	quote	`D` has three sibling fields headed by `Point`, `end` and `int`	none
+31	g031	yes		not located	not located	`return: x * x` … returns the product	none
+32	g032	yes	2.6.4 Blank physical lines	html/LMX_grammar.en.md#blank-line-boundary	quote	`Root` and `Next` are separate root fields	none
+60	g060	yes	7.2.1 What the tree preserves	html/LMX_grammar.en.md#graph-records-and-execution	quote	In `Plain\int\value` the value is known	none
+61	g061	yes	7.3 Doors to other languages	html/LMX_grammar.en.md#foreign	quote	`c.*` provides access to C	none
+62	g062	yes	7.4 Literals and the outer Structure	html/LMX_grammar.en.md#fixtures	quote	a four-quote run contributes three quotes without closing the literal	none
+63	g063	yes	7.4 Literals and the outer Structure	html/LMX_grammar.en.md#fixtures	quote	All text between the fences forms one field of `doc`	none
+64	e064	yes	2.5. Floating-point values	html/LMX_semantics.en.md#double-type	quote	The variable `x` receives the value `1.5`, while `pending` has only its declared type	none
+65	e065	yes	5.4.2. An anonymous block	html/LMX_semantics.en.md#receiver-structure-sequences	quote	`Holder\anon()` returns 4: the nested block updates r in the same call	none
+66	e066	yes	5.5. Single declarations and type groups	html/LMX_semantics.en.md#receiver-args-only	quote	`Object\count` has no intermediate type step	none
+68	e068	yes	5.5. Single declarations and type groups	html/LMX_semantics.en.md#receiver-args-only	quote	the value `1` belongs only to c	none
+81	r081	yes	7.2.3. Declarations under modifiers and explicit paths	html/LMX_semantics.en.md#data-root-declaration-execution	quote	it cannot obtain a result from `Inner()`	none
+91	e091	yes	Example. `return` inside a branch	html/LMX_semantics.en.md#early-return-example	quote	Four successive calls to `stream\next()` … return `5`, `10`, `15`, `-1`	none
+92	e092	yes	8.2. Block levels, return and end	html/LMX_semantics.en.md#completion-semantics	quote	When `place = 0`, `result@` receives the length of the item	none
+96	e096	yes	Example. Evaluating the selected branch	html/LMX_semantics.en.md#lazy-conditional-example	quote	`LazyConditional\run()` returns **42**	none
+100	e100	yes	11.4. References, copying and local places	html/LMX_semantics.en.md#method-reference-assignment	quote	If `right` addressed 8, the caller reads 4	none
+110	e110	yes	14.2. Updates and group assignment	html/LMX_semantics.en.md#group-assign	quote	The final values are c = 1, b = 2 and a = 3	none
+111	e111	yes	14.2. Updates and group assignment	html/LMX_semantics.en.md#group-assign	quote	The final values are `A\x` = 7 and `A\y` = 8; `B` is unchanged	none
+117	e117	yes	17.2. Common headers and call-owned places	html/LMX_semantics.en.md#retained-data-frame	quote	In all three cases `change` writes 10 to its own place and returns 10. Method `outer` returns **5**. The graph holds **1**	none
+118	e118	yes	17.2. Common headers and call-owned places	html/LMX_semantics.en.md#retained-data-frame	quote	The result of `outer` is **10** and `Example\x` in the graph is still **1**	none
+119	e119	yes	17.3.2. Filling an own place	html/LMX_semantics.en.md#binding-autofill	quote	`work` receives 5 in its own input place, then changes that place to 9. The caller's local remains 5	none
+123	e123	yes	17.3.9. Two bodies with a common header	html/LMX_semantics.en.md#own-default-root-example	quote	The explicit write to `\seen` stores 9 in the graph. Using `C(x := 12)` would store 12	none
+42	g042	partial	3.6 A user operator	html/LMX_grammar.en.md#custom-operator-example	quote	first yields `210`, and multiplication then gives **420**	none
+44	g044	partial	4.1 A single declaration and its complete type	html/LMX_grammar.en.md#paths	quote	The first declaration creates the direct field `value` of type `int`; the second creates `p` of type `@int`	none
+47	g047	partial	4.2 Attached groups	html/LMX_grammar.en.md#paths	quote	In the named Array, `arr` is followed by `:=` and a square group	none
+75	e075	partial	6.2.1. Expression and array boundaries	html/LMX_semantics.en.md#expression-structural-grouping	quote	The graph itself is valid	none
+76	e076	partial	6.2.2. `linear`	html/LMX_semantics.en.md#expression-notation	quote	The values are 14 and 20 respectively	none
+79	e079	partial	7.2.1. Stored fields and the DATA of a call	html/LMX_semantics.en.md#graph-data-and-call-validation	quote	`Model\read(5,8)` … return 8	none
+80	e080	partial	7.2.2. Call forms	html/LMX_semantics.en.md#structural-call	quote	These three independent calls leave Counter's steps equal to 12: they use 5, 2 and 5	none
+106	e106	partial	`case` branches and implementation selection	html/LMX_semantics.en.md#choose-type-branch	quote	`choose` considers only `case` branches in order	none
+124	e124	partial	17.3.10. An explicit actual on every call: `required`	html/LMX_semantics.en.md#required-receiver	quote	Returns 7: the actual is explicit	none
+67	e067	partial	5.5. Single declarations and type groups	html/LMX_semantics.en.md#receiver-args-only	quote	Its explicit element path is `Object\int\count`	book_e067: same
+99	e099	partial	Example. Copying elements and passing a pointer	html/LMX_semantics.en.md#array-copy-reference-example	quote	returns the group **`(8 99 99)`**	root_book_p_e099: same

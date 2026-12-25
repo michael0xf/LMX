@@ -653,7 +653,7 @@ immutable:
                     row := Builder\arena_levels_to_ref_row\get(arena levels top)
                 if: row != 0
                     place :size_t Builder\row_name_to_size_t\place(row source)
-                    if: row\names[place] != 0
+                    if: row\names[place] != 0 && row\matches[place] = 1U
                         owner := (cast: (@KernelLmx) row\held[place])
                 if: owner = 0
                     found :@@ Walk\arena_named_to_ref_ref\found(arena top source)

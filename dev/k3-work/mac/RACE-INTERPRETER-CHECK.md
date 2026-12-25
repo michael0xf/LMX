@@ -6,11 +6,13 @@
 
 `checked` is cut in three for the case: `started` (made, lane running), `asked` (as before), `service_to_int\ended`.
 
-**The cells are filled after the Thread is registered** and before its lane runs. `Thread\arena_parent_child\add` walks all that a new child holds; with the root already in the graph that walk goes over the program and its kernel and did not end within a case's time (the seven `refused_test_*` hung; the stack stood in `Reparent child_proposed_preflight` → `arena_items_value_append`, which grows with the square). That walk is worth a look of its own: any Thread started with a large graph meets it.
+**The cells are filled after the Thread is registered** and before its lane runs. `Thread\arena_parent_child\add` walks all that a new child holds; with the root already in the graph that walk goes over the program and its kernel and did not end within a case's time (the seven `refused_test_*` hung; the stack stood in `Reparent child_proposed_preflight` → `arena_items_value_append`, which grows with the square). That walk is worth a look of its own: any Thread started with a large graph meets it. The order is temporary: with the cells filled first the walk answers ok on the small programs of `interpreter_check` (5 of 5, and 300 runs in six lanes), so it hides no refusal there; for a program with its kernel its answer was not seen.
 
 **Checked.** Generations equal; 75 of 75 neighbours PASS (interpreter, mail, Thread, every check of a build).
 
 **Case.** `interpreter_check`, `argument_expected_to_int\idled`: it waits for the mark of the walk (`own\collected`) before the first request and again before the second, so no clock decides. 5 of 5 green; with the two cells left 0, 5 of 5 red, both requests.
+
+**After the mend** (2b1527bec, six lanes): 0 of 234 red.
 
 **Before the mend**, for the record: six lanes, 13 of 186 and 30 of 156 red; a 50 ms pause before the letter, 5 of 5 red.
 

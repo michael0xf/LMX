@@ -211,3 +211,11 @@ Written `c.X` actuals among them, which go into the thunk as written (section 5,
 `c.RUSAGE_SELF`, `c.DEC_INIT_DECQUAD`. So slice 1 (statements) does not alone free all eleven: nine of them also need a
 comparison or a taken value. Other actuals are values the walk knows (`@x`, a cast to a pointer is `@`, `sizeof` a size_t,
 `ldouble` keeps its own name).
+
+## 8. Rows of calls under `os:` (24 December 2026, for 205)
+
+A call written only under `os:` has its thunk there too, or the one C text of all platforms names what a platform has not (`SO_NOSIGPIPE` under `mac:`, the author's server on Linux). The second byte of a key line is the platforms of the method that writes the call: a bit for each row of `Target` and the next for `default:`, told by the same question the writer asks for the `#if` of the method (`Walk state_to_int\platforms`). A key that several branches write has the union; all of them is a thunk with no guard.
+
+The natives are L1, not walked: a method under `os:` there is the module itself for `default:` and the same path under the top group `os:` for a named branch, and it is called by its C name. So a guarded row names an unguarded thunk `thunk\sN` that calls `thunk_os\sN`; on a platform that does not write the call the body is `return: 1`. The count and order of the rows are the same on every platform.
+
+Case `c_call_platforms`: names that only another platform has, in `win:`, `mac:` and `default:`, and a row after them that the interpreter runs. The tool of 204 does not build it.

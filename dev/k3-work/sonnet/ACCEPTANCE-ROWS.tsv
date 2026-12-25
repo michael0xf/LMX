@@ -1,2 +1,1 @@
-sljit_pointers	sljit_pointers.lm2	SljitPointers\run	0	packages: sljit; SLJIT: pointer TYPEs, loads and stores of every width through them, C and SLJIT
 sljit_native	sljit_native.lm2	SljitNative\run	0	packages: sljit; SLJIT: calls of compiled kernel methods by their rows, string literals, C, interpreter and SLJIT

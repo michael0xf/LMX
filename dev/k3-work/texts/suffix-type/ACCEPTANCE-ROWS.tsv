@@ -1,0 +1,2 @@
+# case	test file	entry	expected exit	note
+interpreter_suffix_type	interpreter_suffix_type.lm2	InterpreterSuffixType\run	0	a number written with a suffix that stands alone has the TYPE of its suffix

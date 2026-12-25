@@ -1,0 +1,665 @@
+# case	the table	the interpreter	whose	words
+base	0	same
+physical	0	same
+names	0	same
+conversions	0	same
+lexer	0	slow
+literal_typed	0	same
+p0_right_tail	0	same
+p0_square_terminal	0	same
+builder_pair	0	same
+parser_stream	0	same
+parser_set	0	slow
+parser_service	0	refused	texts	the running program holds no machine code of a method whose address is taken as `@`: asking
+parser_parallel	0	same
+printer	0	same
+parser_random	0	slow
+static_rules	0	same
+graph_tables	0	same
+arrays	0	same
+mark_byte	0	same
+places	0	same
+places_context	0	same
+places_graph	0	same
+mail	0	same
+memory	0	same
+ownership	0	same
+name_identity	0	same
+names_index	0	same
+child	0	same
+callback	0	same
+running_message	0	same
+thread_leave	0	same
+collect_current	0	same
+forms	0	same
+thread	0	same
+running	0	refused	texts	the running program holds no machine code of a method whose address is taken as `@`: owner_read
+executor	0	same
+watchdog_past	abort	not measured		exit 134: lmx: the overall close deadline expired with the close still running; aborting rather than returning a partially closed runtime
+watchdog_deferred	0	same
+executor_mail	0	same
+deadline_expiry	abort	not measured		exit 134: lmx: the overall close deadline expired with the close still running; aborting rather than returning a partially closed runtime
+l1_graph	0	same
+l1_text	0	same
+l1_state	0	same
+l1_emit_expr	0	same
+l1_emit_stmt	0	same
+l1_emit_decl	0	same
+l1_emit_header	0	same
+l1_receivers	0	same
+l1_emit_fn	0	same
+l1_platform	0	same
+l1_unit	0	same
+reader_check	0	slow
+kernel_lines	0	other value		1 for 0
+fold	0	same
+l1_two_routes	0	same
+definition_collision_check	0	same
+graph_tool_types	0	same
+walk_check	0	slow
+extents	0	same
+skip_read	abort	not measured		exit 134: the graph holds a skipped position where a value is read, for the input y of the method SkipRead
+types_arenas	0	same
+test_uncalled	0	same
+test_data_group	0	same
+named_through	0	same
+deep_pointer	0	same
+stored_no_operand	0	same
+absent_places	0	same
+c_words	0	same
+shape_input	0	same
+pair	0	slow
+pointer_model	0	same
+disabled_places	0	same
+occurrences	0	same
+doc_examples	0	same
+counted_calls	0	same
+struct_occurrence	0	same
+numbers_pairs	0	same
+pointer_return	0	same
+folded_field	0	same
+view_slots	0	same
+routed_actuals	0	same
+executor_close_deferred	0	same
+fold_random_gen	0	same
+fold_random	0	refused; a wrong value with 209	texts	sizeof(9LL) was 4: mended, ../suffix-type
+float_midpoint	0	same
+conditional	0	same
+local_array_init	0	same
+postfix_update	0	same
+walk_random_gen	0	same
+walk_random_s1	0	same
+walk_random_s2	0	same
+walk_random_s3	0	same
+walk_random_c1	0	same
+walk_random_c2	0	same
+walk_random_c3	0	same
+walk_random_s1_negative_control	1	same
+walk_random_s2_negative_control	1	same
+walk_random_s3_negative_control	1	same
+walk_random_c1_negative_control	1	same
+walk_random_c2_negative_control	1	same
+walk_random_c3_negative_control	1	same
+walk_random_s1_branch_control	1	same
+walk_random_s2_branch_control	1	same
+walk_random_s3_branch_control	1	same
+walk_random_c1_branch_control	1	same
+walk_random_c2_branch_control	1	same
+walk_random_c3_branch_control	1	same
+pointer_field	0	same
+pointer_field_zero	0	same
+held_bytes	0	same
+float_printer	0	same
+walk_v3_hand9	0	same
+walk_v3_hand9_negative_control	1	same
+walk_v3_refused_p2_pointer	0	same
+walk_v3_p5_slots	0	same
+walk_v3_p5_slots_negative_control	1	same
+walk_v3_s1	0	same
+walk_v3_s1_negative_control	1	same
+walk_v3_s2	0	same
+walk_v3_s2_negative_control	1	same
+walk_v3_s3	0	same
+walk_v3_s3_negative_control	1	same
+walk_random_gen3	0	same
+routed_places	0	same
+zeroed_object	0	same
+data_rows	0	same
+pointer_deref_field	0	same
+interpreter_check	0	same
+walk_v3_p1_explicit	0	same
+walk_v3_p1_explicit_negative_control	1	same
+holder_field	0	same
+signed_numbers	0	same
+modified_name	0	same
+step_names_modifier	0	same
+modified_row_direct	0	same
+immutable_read	0	same
+returned_cell	0	same
+test_in_data	3	same
+collision_assertions	0	same
+deliver_letter	0	same
+enter_array_probe	0	same
+enter_probe	0	same
+losses_return_element	0	same
+losses	0	same
+recipe	0	same
+squares	0	same
+thread_methods	0	same
+repair_graph	0	same
+terra_arena_page_index	0	same
+returned_local	0	same
+losses_return_local	0	same
+losses_return_input	0	same
+stack_left	0	same
+returned_value	0	refused	mac	an address of this form is not interpreted yet
+losses_return_expression	0	refused	mac	an address of this form is not interpreted yet
+losses_return_local_array	0	refused	mac	a pointer place takes a pointer of its TYPE or 0
+platform_file	0	same
+interpreter_random_s1	0	same
+interpreter_random_s2	0	same
+interpreter_random_s3	0	same
+losses_type_groups	0	same
+layout_scalar	0	same
+layout_scalar_wrong	cc:refused	not measured		not compiled: lmx.c:3002:36: error: 'lm_check_int64_t_size' declared as an array with a negative size
+path_store	0	same
+walk_v3_p1_decl_paren	0	same
+walk_v3_p1_decl_paren_negative_control	1	same
+path_into_literals	0	same
+path_group_address	0	same
+return_of_address	0	not measured		not translated: the conversion table has no route from the TYPE of the initial value to the declared TYPE held
+signs_table	0	same
+array_of_model_pointers	0	same
+array_of_structures	0	same
+prefix_address_path	0	same
+climbed_parent	0	same
+writer_marks	0	same
+family_types	0	refused	mac-sonnet	a floating value returned where an integer is due is not interpreted yet
+family_types_control	1	refused	mac-sonnet	a floating value returned where an integer is due is not interpreted yet
+layout_alias	0	same
+branch_copy	0	same
+test_of_requirement	3	not measured		not translated: tool: the check of the build positive returned 0: the build stops
+pointer_part	0	same
+splice_check	0	same
+nested_same_name	0	same
+element_copy	0	same
+int_family	0	same
+int_control	1	same
+pointer_family	0	same
+pointer_control	1	same
+double_family	0	refused	mac-sonnet	a floating value into a place of an integer TYPE is not interpreted yet
+double_control	1	refused	mac-sonnet	a floating value into a place of an integer TYPE is not interpreted yet
+int_pow	0	not measured		not translated: the sys operations are not written in this slice (section 7l)
+element_list	0	same
+join_index	0	same
+copy_address	0	same
+index_paths	0	same
+array_assign	0	same
+graph_copy_bytes	two:graph_copy_run.lm2:GraphCopyRun\run:0	other value		2 for two:graph_copy_run.lm2:GraphCopyRun\run:0
+computed_default	0	same
+default_of_sibling	0	same
+arrays_family	0	same
+arrays_control	1	same
+prototype_result	0	same
+thread_stack	0	same
+start_by_path	path:0	other value		0 for path:0
+service_text	0	same
+control_calls_family	0	same
+control_calls_control	1	same
+char_array_text	0	same
+control_calls_c23	0	not measured		not translated: a form is not written yet: an operation whose operands only a conversion joins p
+control_calls_c24	0	not measured		not translated: a form is not written yet: an operation whose operands only a conversion joins p
+context_input	0	same
+target_branches	0	same
+implicit_declaration	cc:refused	not measured		not compiled: lmx.c:94666:20: error: call to undeclared function 'lmx_undeclared_probe'; ISO C99 and later do not support implicit function declarations [-Wimplicit-funct
+unread_default	0	same
+cast_places	0	refused	mac	a pointer place takes a pointer of its TYPE or 0
+lexical_path	0	refused	examples	a path of one step to what the graph does not declare is not interpreted yet
+choose_type	0	same
+fold_bases	0	same
+left_out_unread	0	same
+array_declared_from_array	0	same
+signature_aliases	0	same
+end_without_value	0	refused	mac-sonnet	a call that gives no value is used as a value
+left_out_from_frame	0	same
+group_assign	0	same
+group_structure	0	same
+type_of_name	0	refused	mac-sonnet	a place of this TYPE is not interpreted yet: double
+number_to_pointer	0	refused	mac	a pointer place takes a pointer of its TYPE or 0
+sized_literals	0	same
+lmx_places	0	refused	mac-sonnet	a place of this TYPE is not interpreted yet: @@
+group_pointer	0	refused	examples	a group of several expressions has no one value
+throws_depth	0	same
+throws_depth_control	0	same
+throws_propagate	0	same
+throws_propagate_control	0	same
+catch_after_call	0	same
+catch_after_call_control	0	same
+catch_before_call	0	same
+catch_before_call_control	0	same
+catch_break	0	same
+catch_break_control	0	same
+catch_nested_blocks	0	same
+catch_nested_blocks_control	0	same
+catch_rethrow	0	same
+catch_rethrow_control	0	same
+context_type_block	0	same
+number_in_record	0	same
+unset_then_written	0	same
+conversion_rule	0	same
+group_occurrence	0	refused	examples	a group of several expressions has no one value
+group_occurrence_written	0	refused	examples	a group of several expressions has no one value
+fold_quotient	0	same
+long_numerals	0	same
+throws_value	0	same
+throws_value_control	0	same
+throws_value_taken	0	same
+throws_value_taken_control	0	same
+throws_value_two	0	same
+throws_value_two_control	0	same
+throws_value_before_exit	0	same
+throws_value_before_exit_control	0	same
+throws_value_depth	0	same
+throws_value_depth_control	0	same
+throws_value_rethrow	0	same
+throws_value_rethrow_control	0	same
+throws_value_shared	0	same
+throws_value_shared_control	0	same
+throws_value_rethrow_nested	0	same
+throws_value_rethrow_control_nested	0	same
+throws_values	0	same
+c_type_result	0	refused	mac-sonnet	a method whose group describes no integer result is not interpreted yet
+unset_shadowed	0	same
+builder_continue	0	same
+throws_in_sum	0	same
+throws_in_sum_control	0	same
+throws_in_argument	0	same
+throws_in_argument_control	0	same
+throws_in_two	0	same
+throws_in_two_control	0	same
+throws_in_condition	0	same
+throws_in_condition_control	0	same
+call_result	0	refused	mac-sonnet	a place of this TYPE is not interpreted yet: int
+call_result_more	0	refused	mac-sonnet	a place of this TYPE is not interpreted yet: int
+context_type	0	same
+array_input	0	refused	mac-sonnet	a place of this TYPE is not interpreted yet
+group_arrays	0	same
+group_arrays_mixed	0	same
+throws_chain	0	same
+test_in_code	3	refused	texts	a call of what is not one method of the program is not interpreted yet
+test_unknown_candidate	3	same
+array_resized	0	same
+array_flat_six	0	same
+array_run_length_same	0	same
+array_run_length_short	134	right refusal		a failure that no caller handles left the method that was started
+array_grown	0	same
+group_elements	0	same
+array_shape_parted	0	same
+group_run_length	134	right refusal		a failure that no caller handles left the method that was started
+array_result	0	same
+unset_void_written	0	same
+unset_locals_63	0	same
+unset_locals_64	0	same
+unset_locals_65	0	same
+unset_locals_96	0	same
+test_override_rev	3	not measured		not translated: tool: the check of the build positive returned 0: the build stops
+valued_path_read	0	same
+endturn_deep	0	turn ended
+endturn_past_catch	0	turn ended
+endturn_not_reached	9	same
+array_other_type	0	same
+running_endless	0	not measured		not translated: the name is declared more than once at this level; write (i)name Thread
+running_continue	0	not measured		not translated: the name is declared more than once at this level; write (i)name Thread
+running_nested	0	not measured		not translated: the name is declared more than once at this level; write (i)name Thread
+running_operation	0	not measured		not translated: the name is declared more than once at this level; write (i)name Thread
+running_answer	0	same
+array_fill	0	same
+array_block_copy	0	same
+mail_admit_ends	0	turn ended
+mail_admit_posts	0	same
+mail_admit_takes	0	same
+mail_admit_skips	0	same
+turn_lent	0	same
+translate_asked	0	same
+array_longlong_from_long	0	same
+group_pointer_takes_array	0	same
+choose_uint_or_ulong	0	same
+platforms_same	0	same
+omitted_under_shadow	0	same
+turn_lent_root	0	turn ended
+platforms_operation	0	same
+choose_operation	0	refused	texts	a call of what is not one method of the program is not interpreted yet
+dl_07_dyn_longer	0	same
+dl_08_dyn_shorter	0	same
+dl_09_dyn_empty	0	same
+dl_10_2d_open_six	0	same
+dl_13_2d_flat_six	0	same
+in_08_2d_flat_six	0	same
+in_15_open_2d_from_six	0	same
+dl_12_2d_same	0	same
+dl_17_dyn_assign_two	0	same
+dl_18_dyn_assign_five	0	same
+in_07_2d_same	0	same
+array_list_self	0	same
+sljit_int	0	refused	mac	a value of this TYPE from a call of C is not interpreted yet
+nested_whole	0	same
+door_text	0	same
+platforms_asked	0	same
+const_table_call	0	same
+const_table_refused	15	same
+const_table_sum	0	same
+refused_rows_a	0	same
+refused_rows_b	0	same
+refused_rows_c	0	same
+refused_rows_d	0	same
+refused_rows_e	0	same
+refused_rows_f	0	same
+refused_rows_g	0	same
+native_row	0	same
+axes_63_declared	0	same
+zero_last_declared	0	same
+zero_first_declared	0	same
+at_limit_declared	134	refused	mac-sonnet	a place of this TYPE is not interpreted yet
+zero_last_value	0	same
+zero_first_value	0	same
+b4_array_input_emitter	0	same
+c4_unit_reader_refused	0	same
+conversion_memory	0	same
+orphan_carry	0	same
+orphan_print_after_adopt	0	same
+p6_address_dump	0	same
+immutable_frame_copy	83	same
+group_fill	0	same
+mail_own_word	0	same
+root_turns_three	3	turn ended
+success_write	0	turn ended
+success_local	5	same
+door_input	0	same
+signature_inline	0	refused	texts	a declared value is named before it is computed at the call
+exchange	0	same
+sys_thread	0	same
+sys_thread_two	7	same
+native_rows_check	0	same
+bell	0	same
+root_read	0	not measured		not translated: a form is not written yet: name limit
+root_write	0	not measured		not translated: a form is not written yet: name k
+root_hidden	0	same
+keep_count	3	turn ended
+keep_bare	1	turn ended
+book_e105	0	not measured		not translated: a form is not written yet: name pixel
+post_form	0	same
+throws_copy_operator	21	same
+keep_outer	1	turn ended
+array_literal	0	same
+signature_literal	0	same
+required_supplied	12	refused	texts	a call of what is not one method of the program is not interpreted yet
+required_missing	16	refused	texts	a call of what is not one method of the program is not interpreted yet
+exchange_loop	0	same
+common_table	0	same
+root_once	0	not measured		not translated: a form is not written yet: name k
+root_slot	0	not measured		not translated: a form is not written yet: name k
+two_threads	0	turn ended
+sljit_wide	0	refused	mac	a value of this TYPE from a call of C is not interpreted yet
+shared_ref_5	0	same
+include_inside	0	same
+include_unreached	0	same
+own_service	0	same
+root_service	8	not measured		not translated: the name is declared more than once at this level; write (i)name Thread
+own_thread	0	not measured		not translated: the name is declared more than once at this level; write (i)name Thread
+post_named	0	turn ended
+dot_call	0	same
+native_rows_call	0	refused	mac-numbers	the library of this method is not among the components of the build (packages: numbers): Decimal
+block_defaults	0	same
+dot_own_thread	0	not measured		not translated: the name is declared more than once at this level; write (i)name Thread
+post_values	0	turn ended
+shared_ref_1	0	same
+shared_ref_2	0	same
+shared_ref_3	0	same
+type_of_array	0	same
+platform_names	0	same
+book_e067	0	same
+book_g023	0	same
+root_int_block	0	same
+dot_import	0	same
+root_int_write	0	same
+post_undelivered	0	turn ended
+post_result	0	turn ended
+post_catch	0	turn ended
+shared_ref_4	0	same
+root_call	0	not measured		not translated: a form is not written yet: call_method sumPtr
+post_graphs	0	turn ended
+book_e085	0	not measured		not translated: a form is not written yet: call_method sumPtr
+book_e087	0	not measured		not translated: a form is not written yet: call_method chosen
+decimal_signs	0	same
+decimal_ops	0	same
+decimal_values	0	same
+decimal_compare	0	same
+power_check	0	same
+operator_branches	0	same
+post_timeout	0	turn ended
+root_kernel_name	0	not measured		not translated: a form is not written yet: call_method chosen
+decimal_compare_signs	0	same
+catalogue_calls_start	0	same
+rows_interpreted	0	refused	texts	a name that no place of the method has is not interpreted yet
+at_group_input	0	same with 209		the running program holds no machine code of a method whose address is taken as `@`: go
+lmx_field	0	same
+post_catch_values	0	turn ended
+model_input	0	turn ended
+hex_reader	0	slow
+decimal_beside_int	0	same
+choose_kept_type	0	refused	texts	a call of what is not one method of the program is not interpreted yet
+sizeof_array	0	same
+piece_call	0	refused	texts	an operation of this sign is not interpreted yet
+dot_os_member	7	same
+book_example_103	0	same
+type_array_element	0	refused	examples	a statement of this form is not interpreted yet
+type_array_formal	0	refused	examples	a statement of this form is not interpreted yet
+type_body_reads	0	same
+type_formal_argument	0	same
+type_formal_condition	0	same
+type_formal_local	0	same
+type_return_and_named	0	same
+type_word_places	0	same
+post_actual_fails	0	turn ended
+post_interpreted	0	turn ended
+linear_grouping	0	same
+root_book_e072	0	same
+root_through	0	same
+type_word_names	0	same
+post_open_wait	0	turn ended
+memory_returned	0	same
+local_decimal	0	same
+type_word_input	0	same
+path_through_root	0	same
+linear_own	0	same
+root_through_own	0	same
+post_several	0	turn ended
+decimal_places	0	same
+decimal_case_array	0	same with 209		a call of what is not one method of the program is not interpreted yet
+post_nine	0	turn ended
+post_made_inside	0	turn ended
+type_of_primitive	0	refused	texts	a read of a place that holds no value
+decimal_from_int	0	same
+thread_names	0	not measured		not translated: the name is declared more than once at this level; write (i)name Thread
+post_main	0	turn ended
+post_main_fails	0	turn ended
+decimal_int_sign	0	same
+power_signs	0	same
+layout_import	0	same
+root_until_forms	0	refused	texts	a call of what is not one method of the program is not interpreted yet
+root_for_forms	0	refused	texts	a call of what is not one method of the program is not interpreted yet
+power_fold	0	same
+power_fold_constants	0	same
+power_real	0	same
+root_until_fence	0	same
+root_until_method	0	same
+door_turns	0	turn ended
+control_calls_c04	0	same
+control_calls_c20	0	not measured		not translated: a form is not written yet: an operation whose operands only a conversion joins p
+control_calls_c21	0	not measured		not translated: a form is not written yet: an operation whose operands only a conversion joins p
+decimal_bare_operands	0	same
+catalogue_text	0	same
+post_bare_number	0	turn ended
+post_ends_native	0	turn ended
+post_ends_turn	0	turn ended
+pointer_field_initial	0	same
+type_from_actual	0	refused	mac-numbers	a written number with a fraction is decimal, which the interpreter does not hold yet
+array_pointer	0	same
+collect_waits	0	same
+array_links_copy	0	refused	examples	a name that no place of the method has is not interpreted yet
+iterate_book	0	refused	mac-sonnet	an expression of this form is not interpreted yet
+iterate_twice	0	refused	mac-sonnet	an expression of this form is not interpreted yet
+decimal_text	0	same
+decimal_field	0	same
+decimal_print	0	same
+type_given_back	0	same
+made_reach	0	same
+array_pointer_null	16	right refusal		a dereference of a null pointer
+sizeof_pointed	8	same
+decimal_fold_quantum	0	same
+decimal_field_minus	0	same
+interpreter_inputs	0	same
+iterate_named	0	refused	mac-sonnet	an expression of this form is not interpreted yet
+post_native_made	0	turn ended
+type_of_value	0	same
+interpreter_pointers	0	same
+root_list_call	0	same with 209		a value that is no number is not interpreted yet
+decimal_local	0	same
+decimal_input	0	same
+decimal_result	0	same
+decimal_add	0	same
+decimal_type_array	0	same
+decimal_type_keep	0	same
+named_lookup	0	same
+interpreter_records	0	same
+interpreter_signatures	0	same
+root_field_index	0	not measured		not compiled: lmx.c:94699:13: error: no member named 'f' in 'struct KernelLmx'
+root_field_copy	0	not measured		not compiled: lmx.c:94712:15: error: no member named 'f' in 'struct KernelLmx'
+type_written	0	refused	texts	a name that no place of the method has is not interpreted yet
+sqlite_methods	0	same
+bigint_print	0	same
+bigint_method_local	0	same
+type_block_of_structure	0	refused	examples	more arguments than the method has inputs
+root_cast_forms	0	same
+atoms_in_graph	0	same
+interpreter_bare	0	same
+interpreter_sizes	0	same
+interpreter_reach	0	same
+interpreter_zero	0	same
+each_forms	0	same
+turn_lent_ground	0	same
+array_computed	0	same
+level_wide	0	same
+interpreter_index	0	same
+interpreter_heads	0	same
+interpreter_sizeof	0	same
+array_two_axes_index	0	same
+interpreter_through	0	same
+interpreter_kept	0	same
+os_native_rows	0	same
+root_group_swap	0	same with 209		an assignment of this form is not interpreted yet
+root_group_three	0	same with 209		an assignment of this form is not interpreted yet
+interpreter_owner	0	same
+root_book_p_e099	0	same
+interpreter_parent	0	same
+interpreter_stopped	0	turn ended
+bigint_signs	0	same
+bigint_add_sub	0	refused	mac-numbers	an operation with no value
+bigint_mul	0	same
+bigint_divide	0	same
+bigint_compare	0	same
+bigint_unary_place	0	same
+bigint_int_beside	0	same
+bigint_methods	0	same
+bigint_power	0	same
+sodium_vectors	0	not measured		not compiled: Undefined symbols for architecture arm64:
+array_three_axes	0	same
+c_rows_forms	0	same
+iterate_square	0	refused	mac-sonnet	an expression of this form is not interpreted yet
+owner_lent	0	same
+owner_given	0	same
+interpreter_alias	0	same
+interpreter_live	0	same
+interpreter_standing	0	other value		2 for 0
+interpreter_turns_hold	0	same
+square_forms	0	refused	examples	a declaration of this form is not interpreted yet
+interpreter_number	0	same
+bigint_integers	0	same
+path_written_head	0	same
+interpreter_context	0	other value		14 for 0
+copy_path_inside	0	turn ended
+copy_path_outside	2	turn ended
+copy_path_block	0	turn ended
+c_call_strcmp	0	same
+c_call_strstr	0	same
+c_call_printf_int	0	same
+c_call_printf_char	0	same
+c_call_snprintf	0	same
+c_call_fflush	0	same
+c_call_atomic_store_4	0	same
+c_call_atomic_load_4	0	same
+c_call_compare_strcmp	0	same
+c_call_compare_strstr	0	same
+c_call_taken_assigned	0	same
+c_call_taken_returned	0	same
+c_call_printf_double	0	same
+c_call_taken_input	0	same
+c_call_taken_pointee	0	same
+c_fraction_written	0	refused	mac-numbers	a call of a function of C that the program's own text does not call this way
+array_listed_structures	0	same
+interpreter_lent	0	same
+context_middle	0	same
+context_chain	0	same
+book_e120	0	same
+book_e121	0	same
+interpreter_forms	0	same
+interpreter_told	0	same
+interpreter_sys	0	same
+interpreter_copy	0	same
+copy_merge_frame	0	same
+decl_zero_method	134	right refusal		a dereference of a null pointer
+sys_priority	0	refused	mac-sonnet	a place of this TYPE is not interpreted yet
+to_lmx_fresh	0	same
+interpreter_over_text	0	same
+ai_message	0	same
+interpreter_alias_chain	0	same
+c_call_platforms	0	same
+point_numerals	0	refused	mac-numbers	an operation of this sign is not interpreted yet
+decimal_point_numerals	0	same
+sizeof_told	0	same with 209		a sizeof of a division or a remainder by what is not a written number other than zero is not interpreted yet
+pointer_path_nested	0	same
+real_places	0	refused	mac-numbers	a place of this TYPE is not interpreted yet: real
+interpreter_forest	0	same
+interpreter_groups	0	same
+computed_step	0	same
+interpreter_computed_step	0	same
+stale_int	7	same
+stale_bump	221	same
+stale_zero	0	same
+stale_twice	41	same
+stale_loop	6	same
+stale_actual	14	same
+interpreter_whole	0	same
+c_type_place	0	same
+stale_interp	0	same
+interpreter_fill	0	same
+context_callback_same_name	7	same
+context_forward	0	same
+context_chain_through	9	same
+context_chain_line	21	same
+copy_path_stored	0	turn ended
+interpreter_steps	0	same
+to_lmx_forward	0	same
+context_missing_unused	7	same
+context_missing_used	16	right refusal		a read of a place that holds no value
+context_two_in_group	21	same
+through_kernel	0	same
+cast_address_width	0	same
+interpreter_method	0	same
+interpreter_no_value	0	same
+registration_walk	0	same
+interpreter_context_type	0	other value		10 for 0
+interpreter_slot_view	0	same
+view_slots_translated	0	same
+translate_own_initial	0	same
+interpreter_path	0	same

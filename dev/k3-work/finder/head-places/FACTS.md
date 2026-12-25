@@ -26,7 +26,7 @@ Bases: main 7a5685e3b; join205 worktree, committed HEAD 105aabc86, with UNCOMMIT
 
 ## (3) store_bare.lm2 (dev/k3-work/fifth/store/tests/store_bare.lm2)
 - The caller `StoreBare\run` writes `Shared\p := @(Shared\cell)` (line 16 of the case).
-- The callee `Shared\use\one` reads `p@` (line 9 of the case: `return: p@`); `Shared` declares `p :@int` with no value (line 4).
+- The callee `Shared\use\one` reads `p@` (line 10 of the case: `return: p@`); `Shared` declares `p :@int` with no value (line 6).
 - The read goes through `graph_input` (WT 18138) with `input_named` = 1, because `one` names `p`.
 - No `context:` on `p`, so `state_node_text_size_to_int\writes` (WT 9511) is not reached: the store `Shared\p := …` in the caller is not looked at by the head read.
 - Facts only; the run result was not checked (no WSL, no build).

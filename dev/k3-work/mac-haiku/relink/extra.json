@@ -1,0 +1,57 @@
+{
+ "commits": {
+  "0f2fb14f71a7ef37329576fc54d3b8dcf0451657": "c15d3733e9e51cd9ae6d0fafb3f6604a645f9a51",
+  "39f65b1c0ce8ab1a2abaa27292e1d296ae6ecd4d": "5f32ebd51bf804376e0c6f0a137a4fd37ad2e5ef",
+  "bae436a8be19e54d7e08355e30a9194ad382e675": "70a8b9b07ca83ac523db7623cf2189592e309c02",
+  "41d52cc15f74eabf9d6669627b0ede146401b477": "aa49101bd749ffaa51d98e3c135ea5c43906f6af",
+  "90bdeb70be6a706a92293225a4119bac6fd06497": "1c75af6a9cd244e37ead1931ae7991675f7e711c"
+ },
+ "report": [
+  {
+   "short": "0f2fb14f71a7",
+   "old": "0f2fb14f71a7ef37329576fc54d3b8dcf0451657",
+   "date_utc": "2026-12-09 07:48:26",
+   "author": "haiku",
+   "matches": 1,
+   "new": "c15d3733e9e51cd9ae6d0fafb3f6604a645f9a51",
+   "old_in_repo": "fetched, tree present"
+  },
+  {
+   "short": "39f65b1c0ce8",
+   "old": "39f65b1c0ce8ab1a2abaa27292e1d296ae6ecd4d",
+   "date_utc": "2026-12-08 05:28:03",
+   "author": "haiku",
+   "matches": 1,
+   "new": "5f32ebd51bf804376e0c6f0a137a4fd37ad2e5ef",
+   "old_in_repo": "fetched, tree present"
+  },
+  {
+   "short": "bae436a8be19",
+   "old": "bae436a8be19e54d7e08355e30a9194ad382e675",
+   "date_utc": "2026-12-09 22:35:18",
+   "author": "Mikhail Kravchenko",
+   "matches": 1,
+   "new": "70a8b9b07ca83ac523db7623cf2189592e309c02",
+   "old_in_repo": "fetched, tree present"
+  },
+  {
+   "short": "41d52cc15f74",
+   "old": "41d52cc15f74eabf9d6669627b0ede146401b477",
+   "date_utc": "2026-12-11 12:07:11",
+   "author": "Mikhail Kravchenko",
+   "matches": 1,
+   "new": "aa49101bd749ffaa51d98e3c135ea5c43906f6af",
+   "old_in_repo": "fetched, tree present"
+  },
+  {
+   "short": "90bdeb70be6a",
+   "old": "90bdeb70be6a706a92293225a4119bac6fd06497",
+   "date_utc": "2026-12-11 10:58:41",
+   "author": "Mikhail Kravchenko",
+   "matches": 1,
+   "new": "1c75af6a9cd244e37ead1931ae7991675f7e711c",
+   "old_in_repo": "fetched, tree present"
+  }
+ ],
+ "candidates": 12113
+}
